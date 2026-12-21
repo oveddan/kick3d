@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pulisic's bicycle kick, rebuilt in 3D</title>
+<style>
+:root {
+  --paper: #f5f2eb;
+  --paper-2: #ebe6db;
+  --ink: #17203a;
+  --ink-2: #4a5268;
+  --rule: #d6d0c3;
+  --accent: #d9482b;
+  --navy: #1d2b4f;
+  --focus: #1f6feb;
+  --lift: #0b7f72;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #e6e2d8; color: var(--ink); font-family: var(--sans); -webkit-text-size-adjust: 100%; }
+#stage { position: fixed; inset: 0; }
+#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; outline: none; }
+#stage canvas:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+
+.card {
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(23,32,58,.06), 0 8px 24px rgba(23,32,58,.08);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+
+/* Intro */
+#intro { position: fixed; top: max(16px, env(safe-area-inset-top)); left: max(16px, env(safe-area-inset-left)); width: min(410px, calc(100vw - 32px)); padding: 16px 18px 14px; }
+#intro h1 { text-wrap: balance; font-family: var(--serif); font-weight: 600; font-size: 25px; line-height: 1.12; margin: 0 0 8px; letter-spacing: -0.005em; }
+#intro p { margin: 0; font-size: 14px; line-height: 1.42; color: var(--ink-2); }
+#intro .warn { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--rule); color: var(--ink); font-weight: 600; font-size: 13.5px; }
+#intro .sample { margin-top: 10px; padding: 7px 10px; border-radius: 6px; background: #fbe3c4; color: #5c3200; font-size: 13px; font-weight: 600; line-height: 1.35; }
+#intro .sample span { font-weight: 400; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font-size: 12.5px; color: var(--ink-2); list-style: none; padding: 0; }
+.legend li { display: flex; align-items: center; gap: 6px; }
+.sw { width: 18px; height: 6px; border-radius: 3px; display: inline-block; }
+.sw.navy { background: var(--navy); }
+.sw.kick { background: var(--accent); }
+.sw.trail { background: #7b4bc4; }
+.sw.grey { background: #8a90a0; width: 10px; height: 10px; border-radius: 50%; }
+.legend li.nospeed:not(.on) { display: none; }
+.sw.thick { background: var(--ink); height: 9px; }
+.sw.est { background: #c9d0e2; border: 1.5px solid #17203a; width: 10px; height: 10px; border-radius: 50%; }
+.sw.ramp { width: 64px; height: 8px; border: 1px solid #17203a55; }
+.sw.ball { background: #fff; border: 1px solid #9a968c; height: 6px; }
+.legend li[hidden] { display: none; }
+
+/* Dock */
+#dock { position: fixed; left: 50%; transform: translateX(-50%); bottom: max(14px, env(safe-area-inset-bottom)); width: min(860px, calc(100vw - 24px)); padding: 10px 12px 12px; display: grid; gap: 10px; }
+.row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.views { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px; margin: -2px; }
+.views::-webkit-scrollbar { display: none; }
+.views-label { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-2); white-space: nowrap; }
+
+button { font: inherit; color: inherit; }
+.chip, .seg button, .tog {
+  appearance: none; border: 1px solid var(--rule); background: var(--paper); color: var(--ink);
+  border-radius: 999px; padding: 7px 12px; font-size: 13.5px; line-height: 1; white-space: nowrap; cursor: pointer; min-height: 34px;
+}
+.chip:hover, .seg button:hover, .tog:hover { background: var(--paper-2); }
+.chip[aria-pressed="true"], .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.tog { display: inline-flex; align-items: center; gap: 7px; }
+.tog .box { width: 14px; height: 14px; border-radius: 3px; border: 1.5px solid var(--ink-2); display: inline-block; position: relative; }
+.tog[aria-pressed="true"] .box { background: var(--ink); border-color: var(--ink); }
+.tog[aria-pressed="true"] .box::after { content: ""; position: absolute; left: 3.5px; top: 0.5px; width: 4px; height: 8px; border: solid var(--paper); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+#play { width: 44px; height: 44px; border-radius: 50%; border: none; background: var(--ink); color: var(--paper); cursor: pointer; display: grid; place-items: center; flex: none; }
+#play svg { width: 18px; height: 18px; fill: currentColor; }
+#play:hover { background: #2b375a; }
+
+.scrub { position: relative; flex: 1; min-width: 120px; padding-top: 18px; }
+.scrub input { width: 100%; margin: 0; height: 28px; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; --p: 50%; }
+.scrub input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--ink) 0 var(--p), #cfc8b8 var(--p) 100%); }
+.scrub input::-moz-range-track { height: 6px; border-radius: 3px; background: #cfc8b8; }
+.scrub input::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--ink); }
+.scrub input::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); margin-top: -6px; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+.scrub input::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); }
+.mark { position: absolute; top: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; background: none; border: 0; padding: 0; cursor: pointer; --c: var(--accent); }
+.mark.takeoff { --c: var(--lift); }
+.mark.first { --c: #8a5a00; }
+.mark span { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--c); line-height: 1; padding: 5px 5px 3px; margin: -5px -5px -3px; border-radius: 4px; }
+.mark:hover span { background: color-mix(in srgb, var(--c) 14%, transparent); }
+.mark i { width: 2px; height: 22px; background: var(--c); margin-top: 2px; border-radius: 1px; pointer-events: none; }
+.mark.lean { transform: translateX(calc(-100% + 1px)); align-items: flex-end; }
+.mark.lean-r { transform: translateX(-1px); align-items: flex-start; }
+.mark[hidden] { display: none; }
+/* labels live on the jump buttons below, so the marks on the scrubber are plain lines that never collide */
+.mark span { display: none; }
+.mark { top: 14px; width: 14px; }
+.mark i { height: 16px; }
+.mark.ev { --c: #2f7d6b; pointer-events: none; }
+.mark.ev.goal { --c: var(--accent); }
+.scrub { padding-top: 12px; }
+.jumps { display: flex; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-top: 8px; }
+.jumps::-webkit-scrollbar { display: none; }
+.jumps button { flex: none; white-space: nowrap; font: 600 12.5px/1 var(--sans); border: 1px solid var(--rule); background: var(--paper); color: var(--ink); border-radius: 999px; padding: 7px 10px; cursor: pointer; }
+.jumps button:hover { background: var(--paper-2); }
+.jumps button[hidden] { display: none; }
+.keytick { position: absolute; top: 26px; width: 1px; height: 8px; background: #a59e8e; pointer-events: none; transform: translateX(-50%); }
+
+.readout { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--ink-2); width: 150px; text-align: right; flex: none; }
+.seg { display: inline-flex; gap: 4px; flex: none; align-items: center; }
+.seg-l { font-size: 12px; color: var(--ink-2); margin-right: 2px; }
+.opts { flex-wrap: wrap; row-gap: 6px; }
+
+/* keypoint overlay, tooltip */
+.card, #dock, #intro { z-index: 2; }
+#jts { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+.jt { position: absolute; left: 0; top: 0; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: transparent; pointer-events: none; }
+.jt:focus-visible { outline: 3px solid var(--focus); outline-offset: 0; }
+.jt[hidden] { display: none; }
+.jl { display: none; position: absolute; left: 26px; top: 6px; font-size: 11px; font-weight: 600; line-height: 1; color: var(--ink); background: color-mix(in srgb, var(--paper) 90%, transparent); border: 1px solid var(--rule); border-radius: 3px; padding: 2px 4px; white-space: nowrap; }
+#jts.labels .jl { display: block; }
+#mtable tr.grp.long th { text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 700; }
+#mtable td.bv { text-align: right; }
+#mtable td.bv .u { color: var(--ink-2); margin-left: 3px; font-size: 11px; display: inline-block; min-width: 2.2em; text-align: left; }
+.cam-label.to-label { background: var(--lift); color: #fff; border-color: var(--lift); transform: none; }
+#embed-tag { display: none; position: fixed; left: 8px; bottom: 8px; z-index: 3; font-size: 11px; line-height: 1; font-weight: 600; color: #5c3200; background: color-mix(in srgb, #fbe3c4 88%, transparent); border-radius: 4px; padding: 4px 6px; pointer-events: none; }
+.embed #embed-tag { display: block; }
+.embed #intro, .embed #dock, .embed #motion, .embed #hint { display: none !important; }
+.embed .cam-label.kick-label, .embed .to-label { display: none !important; }
+.embed #stage canvas { touch-action: pan-y; }
+#tip { position: fixed; left: 0; top: 0; z-index: 6; pointer-events: none; background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; padding: 5px 9px; border-radius: 6px; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+#tip[hidden] { display: none; }
+
+/* motion table */
+#motion { position: fixed; z-index: 2; right: max(16px, env(safe-area-inset-right)); top: 16px; bottom: var(--panel-bottom, 180px); width: 340px; padding: 10px 10px 6px; display: flex; flex-direction: column; min-height: 0; }
+#motion[hidden] { display: none; }
+.mhead { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.mhead h2 { margin: 0; font-family: var(--serif); font-size: 17px; font-weight: 600; flex: 1; }
+.testmark { background: #b3261e; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 3px 6px; border-radius: 4px; }
+.mnote { margin: 2px 0 6px; padding: 6px 8px; border-radius: 6px; background: #fbe3c4; color: #5c3200; font-size: 12.5px; line-height: 1.35; font-weight: 600; }
+.mwrap { overflow: auto; min-height: 0; flex: 1; }
+#mtable { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+#mtable col.c1 { width: 41%; } #mtable col.c2 { width: 31%; } #mtable col.c3 { width: 28%; }
+#mtable thead th { position: sticky; top: 0; background: var(--paper); z-index: 1; text-align: right; font-size: 11.5px; font-weight: 700; color: var(--ink-2); padding: 3px 4px; border-bottom: 1px solid var(--rule); }
+#mtable thead th:first-child { text-align: left; }
+#mtable thead small { font-weight: 400; margin-left: 4px; }
+#mtable tr.grp th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-2); padding: 7px 4px 2px; }
+#mtable tbody tr:not(.grp) { height: 22px; cursor: default; }
+#mtable tbody th { text-align: left; font-weight: 500; padding: 1px 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#mtable td { padding: 1px 4px; text-align: right; white-space: nowrap; }
+#mtable td.sp { display: table-cell; }
+.bar { display: inline-block; width: 22px; height: 6px; background: #ddd7c9; border-radius: 3px; overflow: hidden; vertical-align: middle; margin-right: 6px; }
+.bar i { display: block; height: 100%; width: 0; border-radius: 3px; }
+.num { display: inline-block; min-width: 3.9em; text-align: right; }
+.num.unc { color: #7a7f8f; }
+#mtable tr.est th, #mtable tr.est .num { color: #707789; }
+#mtable tr.est .bar { opacity: .55; }
+#mtable tbody tr:not(.grp):hover, #mtable tr.hl { background: #dbe6fb; }
+#mtable tr:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.seg button { padding: 7px 10px; }
+
+#hint { font-size: 12px; color: var(--ink-2); }
+kbd { font-family: var(--sans); font-size: 11px; border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px; padding: 1px 5px; background: var(--paper); }
+
+#labels { position: fixed; inset: 0; pointer-events: none; }
+.cam-label.kick-label { background: var(--accent); color: #fff; border-color: var(--accent); }
+.cam-label { position: absolute; transform: translate(-50%, -130%); font-size: 12px; font-weight: 600; background: var(--paper); color: var(--ink); border: 1px solid var(--rule); border-radius: 4px; padding: 2px 6px; white-space: nowrap; }
+
+#err { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; font-size: 15px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 720px) {
+  #motion { left: 12px; right: 12px; top: auto; width: auto; bottom: var(--panel-bottom, 180px); max-height: 40vh; }
+  #mtable { font-size: 12px; }
+  .legend { font-size: 11.5px; gap: 4px 10px; }
+  .legend .extra { display: none; }
+  .seg-l { display: none; }
+  #intro { padding: 12px 14px 11px; width: calc(100vw - 24px); left: 12px; top: max(12px, env(safe-area-inset-top)); }
+  #intro h1 { font-size: 20px; margin-bottom: 5px; }
+  #intro p { font-size: 13px; }
+  #intro .warn { margin-top: 7px; padding-top: 7px; font-size: 12.5px; }
+  #intro .sample { margin-top: 7px; font-size: 12px; padding: 5px 8px; }
+  #intro .sample span { display: none; }
+  .readout { display: none; }
+  #hint { display: none; }
+  .views-label { display: none; }
+  .tog .txt-long { display: none; }
+  #dock { padding: 8px 10px 10px; gap: 8px; }
+  #dock .row:first-child { flex-wrap: wrap; row-gap: 6px; }
+  .views { flex: 1 1 100%; overflow: visible; flex-wrap: wrap; gap: 5px; }
+  .chip, .tog, .seg button { padding: 6px 10px; font-size: 13px; min-height: 32px; }
+}
+@media (max-width: 720px) and (max-height: 500px) {
+  #intro .how { display: none; }
+}
+</style>
+<!-- IMPORTMAP:START -->
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three.module.js",
+  "three/addons/controls/OrbitControls.js": "./vendor/OrbitControls.js"
+} }
+</script>
+<!-- IMPORTMAP:END -->
+</head>
+<body>
+<main>
+  <div id="stage" aria-describedby="scene-desc"></div>
+  <p id="scene-desc" class="sr">A 3D skeleton of a footballer doing a bicycle kick near the penalty spot: small spheres for the joints, thin bones between them, coloured by how fast each joint moves or by leg. The ball's path is a white line. A ring on the grass marks where he leaves the ground, and faint copies of the skeleton show earlier moments. Drag to turn the view, pinch or scroll to zoom. A table of the hips' (his body's centre) speed, upward speed and height, and of each keypoint's speed and acceleration is in the Motion panel.</p>
+
+  <section id="intro" class="card" aria-labelledby="title">
+    <h1 id="title">Pulisic's bicycle kick, rebuilt in 3D</h1>
+    <p class="how">Rebuilt from broadcast replays. The cameras were found from the pitch lines, and the joints were marked by AI models. Bone lengths are assumed, not measured.</p>
+    <p class="sample" id="sample-note" hidden>Placeholder motion, so the speed colours and the launch are placeholders too. <span>Only the moment of contact comes from the reconstruction. The movement around it, including the take-off, is made up.</span></p>
+    <ul class="legend" aria-label="Key">
+      <li data-for="speed"><span>Slower</span><i class="sw ramp" id="ramp"></i><span>Faster</span></li>
+      <li data-for="speed" class="nospeed" id="nospeed-key"><i class="sw grey"></i>Grey: no speed for this joint</li>
+      <li data-for="speed" class="extra"><i class="sw thick"></i>Kicking leg: thicker bones</li>
+      <li data-for="legs"><i class="sw kick"></i>Kicking leg</li>
+      <li data-for="legs"><i class="sw trail"></i>Trailing leg</li>
+      <li data-for="legs"><i class="sw navy"></i>Arms and trunk</li>
+      <li class="extra"><i class="sw est"></i>Pale: estimated, not seen</li>
+      <li class="extra"><i class="sw ball"></i>Ball path</li>
+    </ul>
+    <p class="warn">Approximate reconstruction. Speeds and accelerations are rough estimates.</p>
+  </section>
+
+  <section id="dock" class="card" aria-label="Playback and views">
+    <div class="row">
+      <span class="views-label" id="views-label">View</span>
+      <div class="views" role="group" aria-labelledby="views-label" id="views"></div>
+
+    </div>
+    <div class="row opts">
+      <div class="seg" role="group" aria-label="Colour by" id="colours"><span class="seg-l" aria-hidden="true">Colour</span>
+        <button data-mode="speed" aria-pressed="true" title="Colour each joint by how fast it moves">Speed</button>
+        <button data-mode="legs" aria-pressed="false" title="Colour by leg">Legs</button></div>
+      <button class="tog" id="labels-tog" aria-pressed="false" title="Name every joint (L)"><span class="box" aria-hidden="true"></span><span>Labels</span></button>
+            <button class="tog" id="show-cams" aria-pressed="false" title="Show where the broadcast cameras were (C)"><span class="box" aria-hidden="true"></span><span>Cameras<span class="txt-long"> on pitch</span></span></button>
+      <button class="tog" id="ghosts-tog" aria-pressed="true" title="Faint copies of earlier moments, shown while paused (G)"><span class="box" aria-hidden="true"></span><span>Ghosts</span></button>
+      <button class="tog" id="motion-tog" aria-pressed="false" aria-controls="motion" title="Speed and acceleration table (M)"><span class="box" aria-hidden="true"></span><span>Motion<span class="txt-long"> table</span></span></button>
+    </div>
+    <div class="row">
+      <button id="play" aria-label="Play" title="Play or pause (Space)"><svg viewBox="0 0 20 20" aria-hidden="true"><path id="play-icon" d="M5 3l12 7-12 7z"/></svg></button>
+      <div class="scrub" id="scrub">
+        <button class="mark first" id="firstsign-mark" title="Jump to the first visible sign of the jump (J)" aria-label="Jump to the first visible sign of the jump" hidden><span>First sign</span><i></i></button>
+        <button class="mark takeoff" id="takeoff-mark" title="Jump to take-off (T)" aria-label="Jump to take-off"><span>Take-off</span><i></i></button>
+        <button class="mark contact" id="contact-mark" title="Jump to contact" aria-label="Jump to contact"><span>Contact</span><i></i></button>
+        <input type="range" id="scrubber" min="0" max="24" step="any" value="0" aria-label="Moment in the kick">
+      </div>
+      <div class="readout" id="readout" aria-hidden="true"></div>
+      <div class="seg" role="group" aria-label="Playback speed" id="speeds">
+        <button data-speed="1" aria-pressed="false" title="Real speed">1×</button>
+        <button data-speed="0.25" aria-pressed="false" title="Quarter speed">¼×</button>
+        <button data-speed="0.1" aria-pressed="true" title="One tenth speed">⅒×</button>
+      </div>
+    </div>
+    <div class="jumps" id="jumps" role="group" aria-label="Jump to a moment">
+      <button data-jump="cross" hidden>Cross</button>
+      <button data-jump="first" hidden>First sign</button>
+      <button data-jump="takeoff" hidden>Take-off</button>
+      <button data-jump="contact">Contact</button>
+      <button data-jump="goal" hidden>Goal</button>
+    </div>
+    <div id="hint"><kbd>Space</kbd> play · <kbd>←</kbd><kbd>→</kbd> one frame · <kbd>1</kbd>–<kbd id="hint-last">4</kbd> cameras · <kbd>0</kbd> free view · <kbd>C</kbd> camera markers · <kbd>L</kbd> labels · <kbd>T</kbd> take-off · <kbd>J</kbd> first sign (when shown) · <kbd>G</kbd> ghosts · <kbd>M</kbd> motion table</div>
+  </section>
+  <aside id="motion" class="card" aria-labelledby="motion-h" hidden>
+    <div class="mhead"><h2 id="motion-h">Motion of each keypoint</h2><span class="testmark" id="testmark" hidden>TEST DATA</span><button class="chip" id="motion-close" aria-label="Hide the motion table">Hide</button></div>
+    <p class="mnote" id="motion-note" hidden>Placeholder motion, so no figures yet, for the body or the launch. The table fills in when real movement is loaded.</p>
+    <div class="mwrap"><table id="mtable">
+      <caption class="sr">Speed and acceleration of each keypoint at the moment shown</caption>
+      <colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
+      <thead><tr><th scope="col">Keypoint</th><th scope="col">Speed<small>m/s</small></th><th scope="col">Accel.<small>m/s²</small></th></tr></thead>
+    </table></div>
+  </aside>
+  <div id="labels" aria-hidden="true"></div>
+  <div id="embed-tag" aria-hidden="true"></div>
+  <div id="jts" role="group" aria-label="Keypoints. Tab into the group, arrow keys move between joints."></div>
+  <div id="tip" hidden aria-hidden="true"></div>
+  <div id="live" class="sr" aria-live="polite"></div>
+</main>
+<!-- DATA:START -->
+<script src="data.js"></script>
+<!-- DATA:END -->
+<!-- APP:START -->
+<script type="module" src="app.js"></script>
+<!-- APP:END -->
+</body>
+</html>

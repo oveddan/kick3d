@@ -1,0 +1,485 @@
+{
+ "joints": {
+  "ball": {
+   "xyz": [
+    7.511,
+    -7.118,
+    1.838
+   ],
+   "views": [
+    "live",
+    "side",
+    "goal"
+   ],
+   "err_px": {
+    "live": 8.68,
+    "side": 5.38,
+    "goal": 8.87
+   },
+   "sight_line_angles_deg": {
+    "live-side": 30.0,
+    "live-goal": 7.0,
+    "side-goal": 32.0
+   },
+   "front_check_px": 23.6
+  },
+  "head": {
+   "xyz": [
+    6.57,
+    -7.094,
+    1.251
+   ],
+   "views": [
+    "live",
+    "side",
+    "goal"
+   ],
+   "err_px": {
+    "live": 1.76,
+    "side": 2.93,
+    "goal": 4.98
+   },
+   "sight_line_angles_deg": {
+    "live-side": 30.0,
+    "live-goal": 10.0,
+    "side-goal": 30.0
+   },
+   "front_check_px": 10.2
+  },
+  "kick_ank": {
+   "xyz": [
+    7.496,
+    -7.149,
+    1.749
+   ],
+   "views": [
+    "live",
+    "side"
+   ],
+   "err_px": {
+    "live": 1.46,
+    "side": 1.49
+   },
+   "sight_line_angles_deg": {
+    "live-side": 30.0
+   },
+   "front_check_px": 11.0
+  },
+  "kick_hip": {
+   "xyz": [
+    7.237,
+    -7.046,
+    1.234
+   ],
+   "views": [
+    "live",
+    "side"
+   ],
+   "err_px": {
+    "live": 1.11,
+    "side": 1.14
+   },
+   "sight_line_angles_deg": {
+    "live-side": 30.0
+   },
+   "front_check_px": null
+  },
+  "kick_knee": {
+   "xyz": [
+    7.302,
+    -7.287,
+    1.458
+   ],
+   "views": [
+    "live",
+    "side",
+    "goal"
+   ],
+   "err_px": {
+    "live": 3.25,
+    "side": 2.45,
+    "goal": 7.37
+   },
+   "sight_line_angles_deg": {
+    "live-side": 30.0,
+    "live-goal": 8.0,
+    "side-goal": 32.0
+   },
+   "front_check_px": 26.9
+  },
+  "reach_elb": {
+   "xyz": [
+    6.692,
+    -7.101,
+    0.713
+   ],
+   "views": [
+    "live",
+    "side",
+    "goal"
+   ],
+   "err_px": {
+    "live": 4.37,
+    "side": 0.86,
+    "goal": 5.58
+   },
+   "sight_line_angles_deg": {
+    "live-side": 30.0,
+    "live-goal": 12.0,
+    "side-goal": 31.0
+   },
+   "front_check_px": 31.7
+  },
+  "reach_sho": {
+   "xyz": [
+    6.703,
+    -7.094,
+    1.028
+   ],
+   "views": [
+    "live",
+    "side",
+    "goal"
+   ],
+   "err_px": {
+    "live": 6.28,
+    "side": 10.07,
+    "goal": 13.02
+   },
+   "sight_line_angles_deg": {
+    "live-side": 30.0,
+    "live-goal": 11.0,
+    "side-goal": 31.0
+   },
+   "front_check_px": 23.6
+  },
+  "reach_wri": {
+   "xyz": [
+    6.692,
+    -7.02,
+    0.446
+   ],
+   "views": [
+    "live",
+    "side",
+    "goal"
+   ],
+   "err_px": {
+    "live": 3.38,
+    "side": 0.76,
+    "goal": 6.53
+   },
+   "sight_line_angles_deg": {
+    "live-side": 30.0,
+    "live-goal": 13.0,
+    "side-goal": 32.0
+   },
+   "front_check_px": 20.3
+  },
+  "trail_ank": {
+   "xyz": [
+    7.79,
+    -7.267,
+    0.693
+   ],
+   "views": [
+    "live",
+    "side"
+   ],
+   "err_px": {
+    "live": 0.54,
+    "side": 0.39
+   },
+   "sight_line_angles_deg": {
+    "live-side": 30.0
+   },
+   "front_check_px": 3.5
+  },
+  "trail_hip": {
+   "xyz": [
+    7.314,
+    -7.101,
+    0.955
+   ],
+   "views": [
+    "live",
+    "side"
+   ],
+   "err_px": {
+    "live": 2.13,
+    "side": 1.4
+   },
+   "sight_line_angles_deg": {
+    "live-side": 30.0
+   },
+   "front_check_px": null
+  },
+  "trail_knee": {
+   "xyz": [
+    7.562,
+    -6.873,
+    0.915
+   ],
+   "views": [
+    "live",
+    "side"
+   ],
+   "err_px": {
+    "live": 2.66,
+    "side": 1.91
+   },
+   "sight_line_angles_deg": {
+    "live-side": 30.0
+   },
+   "front_check_px": 29.1
+  }
+ },
+ "segments": {
+  "kick_thigh": 0.335,
+  "kick_shin": 0.375,
+  "trail_thigh": 0.339,
+  "trail_shin": 0.506,
+  "upper_arm": 0.315,
+  "forearm": 0.28,
+  "hip_width": 0.294,
+  "head_to_shoulder": 0.26
+ },
+ "checks": {
+  "ball_to_kick_ankle_m": 0.095,
+  "hand_z_m": 0.446
+ },
+ "cross_validation": {
+  "live": [
+   {
+    "joint": "ball",
+    "px": 14.3,
+    "cm": 18.0
+   },
+   {
+    "joint": "head",
+    "px": 3.0,
+    "cm": 3.8
+   },
+   {
+    "joint": "kick_knee",
+    "px": 9.3,
+    "cm": 11.7
+   },
+   {
+    "joint": "reach_elb",
+    "px": 9.5,
+    "cm": 12.1
+   },
+   {
+    "joint": "reach_sho",
+    "px": 12.3,
+    "cm": 15.6
+   },
+   {
+    "joint": "reach_wri",
+    "px": 8.8,
+    "cm": 11.2
+   }
+  ],
+  "side": [
+   {
+    "joint": "ball",
+    "px": 45.3,
+    "cm": 59.0
+   },
+   {
+    "joint": "head",
+    "px": 21.9,
+    "cm": 28.5
+   },
+   {
+    "joint": "kick_knee",
+    "px": 5.2,
+    "cm": 6.7
+   },
+   {
+    "joint": "reach_elb",
+    "px": 7.3,
+    "cm": 9.4
+   },
+   {
+    "joint": "reach_sho",
+    "px": 21.8,
+    "cm": 28.3
+   },
+   {
+    "joint": "reach_wri",
+    "px": 9.5,
+    "cm": 12.3
+   }
+  ],
+  "goal": [
+   {
+    "joint": "ball",
+    "px": 15.6,
+    "cm": 22.6
+   },
+   {
+    "joint": "head",
+    "px": 7.3,
+    "cm": 10.1
+   },
+   {
+    "joint": "kick_knee",
+    "px": 9.9,
+    "cm": 14.4
+   },
+   {
+    "joint": "reach_elb",
+    "px": 9.3,
+    "cm": 13.2
+   },
+   {
+    "joint": "reach_sho",
+    "px": 16.8,
+    "cm": 23.5
+   },
+   {
+    "joint": "reach_wri",
+    "px": 9.2,
+    "cm": 13.0
+   }
+  ]
+ },
+ "timing": [
+  {
+   "k": -2,
+   "ball_rms_px": 12.32303145604549,
+   "ball_xyz": [
+    7.41,
+    -6.99,
+    1.88
+   ],
+   "ankle_rms_px": 9.926295837673642,
+   "ankle_xyz": [
+    7.61,
+    -7.31,
+    1.63
+   ],
+   "ball_ankle_m": 0.4559660938004899
+  },
+  {
+   "k": -1,
+   "ball_rms_px": 8.953319948838288,
+   "ball_xyz": [
+    7.49,
+    -7.09,
+    1.85
+   ],
+   "ankle_rms_px": 4.806998775211762,
+   "ankle_xyz": [
+    7.66,
+    -7.35,
+    1.7
+   ],
+   "ball_ankle_m": 0.337295003022413
+  },
+  {
+   "k": 0,
+   "ball_rms_px": 7.807651021569907,
+   "ball_xyz": [
+    7.51,
+    -7.12,
+    1.84
+   ],
+   "ankle_rms_px": 2.1079332091993646,
+   "ankle_xyz": [
+    7.52,
+    -7.17,
+    1.76
+   ],
+   "ball_ankle_m": 0.09415828419483857
+  },
+  {
+   "k": 1,
+   "ball_rms_px": 8.477656868329696,
+   "ball_xyz": [
+    7.46,
+    -7.07,
+    1.82
+   ],
+   "ankle_rms_px": 2.6914708452435634,
+   "ankle_xyz": [
+    7.5,
+    -7.15,
+    1.75
+   ],
+   "ball_ankle_m": 0.10538979644961577
+  },
+  {
+   "k": 2,
+   "ball_rms_px": 8.369307313999364,
+   "ball_xyz": [
+    7.4,
+    -7.01,
+    1.81
+   ],
+   "ankle_rms_px": 2.6062201260081523,
+   "ankle_xyz": [
+    7.43,
+    -7.08,
+    1.74
+   ],
+   "ball_ankle_m": 0.10234267784766166
+  }
+ ],
+ "timing_ball_grid": {
+  "live-2_side-2": 14.643529063669973,
+  "live-2_side-1": 13.60640833577471,
+  "live-2_side0": 13.67588433939275,
+  "live-2_side1": 14.494403033810206,
+  "live-2_side2": 14.254066697336171,
+  "live-1_side-2": 12.711793576672662,
+  "live-1_side-1": 10.406701840739332,
+  "live-1_side0": 9.90894121984533,
+  "live-1_side1": 10.673631983619432,
+  "live-1_side2": 10.473465633400652,
+  "live0_side-2": 12.32303145604549,
+  "live0_side-1": 8.953319948838288,
+  "live0_side0": 7.807651021569907,
+  "live0_side1": 8.477656868329696,
+  "live0_side2": 8.369307313999364,
+  "live1_side-2": 13.760744527224286,
+  "live1_side-1": 9.856609121767432,
+  "live1_side0": 8.254480996702917,
+  "live1_side1": 9.083724689733302,
+  "live1_side2": 9.162569596059726,
+  "live2_side-2": 14.153500329835584,
+  "live2_side-1": 9.905233057284748,
+  "live2_side0": 8.009501923649507,
+  "live2_side1": 8.700880640493828,
+  "live2_side2": 8.846321040049034
+ },
+ "knee_deg": {
+  "kick": {
+   "value": 110.9,
+   "std": 30.1,
+   "p5": 50.3,
+   "p95": 149.3
+  },
+  "trail": {
+   "value": 81.9,
+   "std": 32.6,
+   "p5": 32.6,
+   "p95": 136.9
+  }
+ },
+ "knee_deg_camera_resolve": {
+  "kick": {
+   "min": 108.6,
+   "max": 118.7,
+   "n": 21
+  },
+  "trail": {
+   "min": 81.7,
+   "max": 82.1,
+   "n": 21
+  }
+ },
+ "camera_resolve_max_joint_move_cm": 6.4
+}

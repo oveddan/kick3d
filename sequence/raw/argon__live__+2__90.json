@@ -1,0 +1,189 @@
+{
+ "points": {
+  "head": {
+   "status": "occluded",
+   "xy_grid": [
+    285.0,
+    405.0
+   ],
+   "xy_frame": [
+    457.5,
+    541.5
+   ]
+  },
+  "neck": {
+   "status": "occluded",
+   "xy_grid": [
+    305.0,
+    420.0
+   ],
+   "xy_frame": [
+    463.5,
+    546.0
+   ]
+  },
+  "reach_sho": {
+   "status": "visible",
+   "xy_grid": [
+    335.0,
+    475.0
+   ],
+   "xy_frame": [
+    472.5,
+    562.5
+   ]
+  },
+  "reach_elb": {
+   "status": "visible",
+   "xy_grid": [
+    358.0,
+    555.0
+   ],
+   "xy_frame": [
+    479.4,
+    586.5
+   ]
+  },
+  "reach_wri": {
+   "status": "visible",
+   "xy_grid": [
+    372.0,
+    628.0
+   ],
+   "xy_frame": [
+    483.6,
+    608.4
+   ]
+  },
+  "other_sho": {
+   "status": "occluded",
+   "xy_grid": [
+    325.0,
+    390.0
+   ],
+   "xy_frame": [
+    469.5,
+    537.0
+   ]
+  },
+  "other_elb": {
+   "status": "occluded",
+   "xy_grid": [
+    350.0,
+    355.0
+   ],
+   "xy_frame": [
+    477.0,
+    526.5
+   ]
+  },
+  "other_wri": {
+   "status": "cannot_place",
+   "xy_grid": null
+  },
+  "kick_hip": {
+   "status": "visible",
+   "xy_grid": [
+    385.0,
+    445.0
+   ],
+   "xy_frame": [
+    487.5,
+    553.5
+   ]
+  },
+  "kick_knee": {
+   "status": "visible",
+   "xy_grid": [
+    425.0,
+    355.0
+   ],
+   "xy_frame": [
+    499.5,
+    526.5
+   ]
+  },
+  "kick_ank": {
+   "status": "visible",
+   "xy_grid": [
+    480.0,
+    258.0
+   ],
+   "xy_frame": [
+    516.0,
+    497.4
+   ]
+  },
+  "kick_toe": {
+   "status": "visible",
+   "xy_grid": [
+    495.0,
+    215.0
+   ],
+   "xy_frame": [
+    520.5,
+    484.5
+   ]
+  },
+  "trail_hip": {
+   "status": "visible",
+   "xy_grid": [
+    415.0,
+    485.0
+   ],
+   "xy_frame": [
+    496.5,
+    565.5
+   ]
+  },
+  "trail_knee": {
+   "status": "visible",
+   "xy_grid": [
+    515.0,
+    492.0
+   ],
+   "xy_frame": [
+    526.5,
+    567.6
+   ]
+  },
+  "trail_ank": {
+   "status": "visible",
+   "xy_grid": [
+    480.0,
+    570.0
+   ],
+   "xy_frame": [
+    516.0,
+    591.0
+   ]
+  },
+  "trail_toe": {
+   "status": "visible",
+   "xy_grid": [
+    468.0,
+    600.0
+   ],
+   "xy_frame": [
+    512.4,
+    600.0
+   ]
+  },
+  "ball": {
+   "status": "cannot_place",
+   "xy_grid": null
+  }
+ },
+ "tag": "argon__live__+2__90",
+ "attempts": 1,
+ "view": "live",
+ "offset": 2,
+ "frame": 275,
+ "box": [
+  372,
+  420,
+  300
+ ],
+ "rot": 90,
+ "model_id": "google/gemini-4-argon"
+}

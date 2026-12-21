@@ -1,0 +1,21 @@
+{
+ "labelled_by": "AI agent by eye",
+ "how": "from the 240 px tiles of sequence/players_sheet.jpg (the 28 crops, one look) plus the three control crops, which are regions that do not contain him by construction. null = not sure, not scored. Small sample: it shows gross failures, not fine accuracy.",
+ "crops": {
+  "live-12":  {"player_present": true, "whole_body_inside": true,  "defender_covers_hips": false},
+  "live+0":   {"player_present": true, "whole_body_inside": true,  "defender_covers_hips": null},
+  "live+8":   {"player_present": true, "whole_body_inside": null,  "defender_covers_hips": null},
+  "side-12":  {"player_present": true, "whole_body_inside": true,  "defender_covers_hips": false},
+  "side+0":   {"player_present": true, "whole_body_inside": true,  "defender_covers_hips": false},
+  "side+12":  {"player_present": true, "whole_body_inside": true,  "defender_covers_hips": false},
+  "front-12": {"player_present": true, "whole_body_inside": true,  "defender_covers_hips": false},
+  "front+0":  {"player_present": true, "whole_body_inside": true,  "defender_covers_hips": false},
+  "front+8":  {"player_present": true, "whole_body_inside": null,  "defender_covers_hips": false},
+  "low-12":   {"player_present": true, "whole_body_inside": true,  "defender_covers_hips": null},
+  "low+0":    {"player_present": true, "whole_body_inside": true,  "defender_covers_hips": null},
+  "low+12":   {"player_present": true, "whole_body_inside": null,  "defender_covers_hips": false},
+  "ctrl-live+0":  {"player_present": false, "whole_body_inside": false, "defender_covers_hips": null},
+  "ctrl-side+0":  {"player_present": false, "whole_body_inside": false, "defender_covers_hips": null},
+  "ctrl-front+0": {"player_present": false, "whole_body_inside": false, "defender_covers_hips": null}
+ }
+}

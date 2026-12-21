@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pulisic’s bicycle kick, rebuilt in 3D from the TV replays</title>
+<meta name="description" content="How five broadcast replays, the pitch markings and five AI models were combined into a 3D skeleton of Christian Pulisic's bicycle kick against Haiti.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="at-hero">
+<a class="skip" href="#explore">Skip to the synced player</a>
+
+<main class="scrolly" id="top">
+  <div class="stage" id="stage">
+    <div class="viewport" id="viewport">
+      <!-- the synced player: one clock drives the 3D scene and every replay angle -->
+      <div class="player" id="player" role="region" aria-label="Synced player: the 3D scene and the broadcast replays">
+        <div class="big" id="big">
+          <canvas id="bigcanvas" aria-hidden="true"></canvas>
+          <p class="big-label" id="biglabel" aria-live="polite"></p>
+        </div>
+        <iframe id="scene" title="3D model of the kick" tabindex="-1"></iframe>
+        <div class="tiles" id="tiles" role="group" aria-label="Camera angles. Choose one to show it large."></div>
+        <div class="bar" id="bar" role="group" aria-label="Playback">
+          <button class="ib" type="button" id="b-play" aria-label="Play">▶</button>
+          <button class="ib" type="button" id="b-prev" aria-label="Back one frame">‹</button>
+          <button class="ib" type="button" id="b-next" aria-label="Forward one frame">›</button>
+          <div class="scrub">
+            <input type="range" id="scrub" min="-40" max="16" step="1" value="0" aria-label="Moment, in frames from contact">
+            <div class="ticks" id="ticks" aria-hidden="true"></div>
+          </div>
+          <output id="time" class="time" for="scrub">Contact</output>
+          <div class="seg" role="group" aria-label="Speed">
+            <button type="button" data-rate="1" aria-pressed="false">1×</button>
+            <button type="button" data-rate="0.25" aria-pressed="true">¼×</button>
+            <button type="button" data-rate="0.1" aria-pressed="false">⅒×</button>
+          </div>
+          <div class="jumps" id="jumps" role="group" aria-label="Jump to a moment"></div>
+          <button class="tb tog" type="button" id="b-skel" aria-pressed="false">Skeleton on video</button>
+        </div>
+        <div class="explore-head" id="explore-head">
+          <h2>Explore it yourself</h2>
+          <p>One clock drives the 3D scene and every replay. Drag the 3D view to turn it. Pick an angle to show it large. Arrow keys step one frame.</p>
+          <p class="limit">Approximate: one kick, bone lengths assumed, and nobody measured his real pose. <a href="../scene/kick3d.html">Full 3D scene with the speed table →</a></p>
+        </div>
+      </div>
+      <div class="loading" id="loading" aria-hidden="true"><span>Loading the 3D scene</span></div>
+      <div class="plates" id="plates"></div>
+      <div class="tagline" aria-hidden="true">
+        <span class="pill pill-sample if-sample" title="Only the moment of contact is reconstructed so far. The movement either side of it is made up.">Placeholder movement</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="steps">
+    <section class="step step-hero" data-step="open" aria-labelledby="h-open">
+      <div class="card hero">
+        <p class="kicker">USA v Haiti · Christian Pulisic</p>
+        <h1 id="h-open">A bicycle kick, rebuilt in 3D from the TV replays</h1>
+        <p class="dek">The broadcast replayed Pulisic’s goal from six angles. From those replays and the lines on the pitch, we rebuilt his body in 3D at the instant his boot met the ball.</p>
+        <p class="scroll-cue" aria-hidden="true">Scroll <span>↓</span></p>
+      </div>
+    </section>
+
+    <section class="step" data-step="replays" aria-labelledby="h-replays">
+      <div class="card">
+        <p class="num">1 <span>The replays</span></p>
+        <h2 id="h-replays">Five cameras, one clock</h2>
+        <p>Here is the whole move at real speed, from the cross to the net. We found the frame where the ball meets his boot in every replay and lined the angles up on it; each could be off by about one frame.</p>
+        <p>One clock moves them all, and the 3D scene with them.</p>
+      </div>
+    </section>
+
+    <section class="step" data-step="lines" aria-labelledby="h-lines">
+      <div class="card">
+        <p class="num">2 <span>Finding the cameras</span></p>
+        <h2 id="h-lines">The pitch is a ruler</h2>
+        <p>Pitch markings are the same size everywhere: a 16.5 m box, a goal 7.32 m wide and 2.44 m high. Where those lines fall in a frame gives the camera’s position, direction and zoom.</p>
+        <p>The main and side cameras fit the lines to about half a pixel. The penalty spot, which the solver never saw, landed within about 7 cm of its true place.</p>
+      </div>
+    </section>
+
+    <section class="step" data-step="cameras" aria-labelledby="h-cameras">
+      <div class="card">
+        <p class="num">3 <span>Finding the cameras</span></p>
+        <h2 id="h-cameras">Cameras placed around the pitch</h2>
+        <p>Four cameras build the pose; the in-goal camera is kept as a check. The far-end camera stood <span data-fact="cam_front">103</span> m from him on a zoom so long that we solved its whole shot at once, as one camera that only turns and zooms.</p>
+      </div>
+    </section>
+
+    <section class="step" data-step="joints" aria-labelledby="h-joints">
+      <div class="card">
+        <p class="num">4 <span>Marking the joints</span></p>
+        <h2 id="h-joints">Where the sight lines cross</h2>
+        <p>AI models marked 12 points on his body in every view, plus the ball. A mark in one picture puts the joint somewhere on a line out from that camera. Where the lines from several cameras cross is the joint in 3D.</p>
+        <p>For his kicking toe, four lines pass within <span data-fact="rays_max_miss_cm">7.6</span> cm of one point.</p>
+      </div>
+    </section>
+
+    <section class="step" data-step="vote" aria-labelledby="h-vote">
+      <div class="card">
+        <p class="num">5 <span>Checking</span></p>
+        <h2 id="h-vote">Five models, one vote</h2>
+        <p>Gemini 4 Argon, Gemini 4 Neon, GPT-6.3 Astra, GPT-6.2 Sol and Claude Opus 5.5 each marked every view twice: upright, and turned on its side, since he is nearly upside down.</p>
+        <p>Per joint we kept the middle answer and dropped outliers, with at least three in agreement. In the main camera one model marked the defender. It was outvoted, and all <span data-fact="vote_dropped">13</span> of its points were dropped.</p>
+      </div>
+    </section>
+
+    <section class="step" data-step="launch" aria-labelledby="h-launch">
+      <div class="card">
+        <p class="num">6 <span>The launch</span></p>
+        <h2 id="h-launch">Into the air</h2>
+        <p>From his last step to contact, in every angle at once.</p>
+        <div class="readouts">
+          <div class="ro" id="ro-first" hidden>
+            <span class="ro-label">First visible sign of the jump</span>
+            <span class="ro-val"><b data-ro="first">–</b> <i>s before contact</i></span>
+          </div>
+          <div class="ro">
+            <span class="ro-label">Hips rising at take-off</span>
+            <span class="ro-val"><b data-ro="up">–</b> <i>m/s</i></span>
+          </div>
+          <div class="ro">
+            <span class="ro-label">Kicking foot at contact</span>
+            <span class="ro-val"><b data-fact="toe_h">–</b> <i>m up</i></span>
+            <span class="ro-sub">hips <b data-fact="hip_h">–</b> m</span>
+          </div>
+        </div>
+        <p class="note if-sample"><span class="pill pill-sample">Placeholder movement</span> Contact is real; speeds appear when the movement is.</p>
+        <button class="btn" type="button" data-act="launch">Play the jump again</button>
+        <button class="btn" type="button" data-act="firstsign" id="b-first-step" hidden>Jump to the first sign</button>
+      </div>
+    </section>
+
+    <section class="step" data-step="strike" aria-labelledby="h-strike">
+      <div class="card">
+        <p class="num">7 <span>The strike</span></p>
+        <h2 id="h-strike">Speed, from hip to toe</h2>
+        <p>At a tenth of real speed. Colour shows speed, <span class="sw sw-slow">purple</span> slow to <span class="sw sw-fast">yellow</span> fast, on the 3D body and drawn over the footage.</p>
+        <div class="bars" id="bars" role="table" aria-label="Speed of the kicking leg and the ball">
+          <div class="bar-h" role="row"><span role="columnheader">Kicking leg</span><span role="columnheader">Speed now</span><span role="columnheader">Fastest</span></div>
+        </div>
+        <p class="order if-real" id="order" aria-live="polite"></p>
+        <p class="note if-sample"><span class="pill pill-sample">Placeholder movement</span> Bars fill in with the real movement.</p>
+        <button class="btn" type="button" data-act="strike">Play the strike again</button>
+      </div>
+    </section>
+
+    <section class="step" data-step="post" aria-labelledby="h-post">
+      <div class="card">
+        <p class="num">8 <span>The finish</span></p>
+        <h2 id="h-post">Off the far post</h2>
+        <p id="post-text">The ball leaves his boot at <b data-fact="ball_out">–</b> m/s (<span data-fact="ball_kmh">–</span> km/h), bounces <span data-fact="bounces">once</span> in the six-yard box and goes in off the <span data-fact="post_side">inside of the far post</span>, <b data-fact="post_s">–</b> s after contact.</p>
+        <p class="note">From the ball track: the ball found in every replay and fitted as one flight per bounce.</p>
+        <button class="btn" type="button" data-act="post">Play it again</button>
+      </div>
+    </section>
+
+    <section class="step step-explore" data-step="explore" id="explore" aria-labelledby="h-explore">
+      <div class="card sr">
+        <h2 id="h-explore">Explore it yourself</h2>
+        <p>The player above is now full size. Use its play, frame and speed buttons, or the arrow keys.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <p>Cameras solved from the pitch markings with our own code; joints marked by five AI models and combined by a vote fixed in advance; footage from the match broadcast, for internal use only.</p>
+  </div>
+</footer>
+
+<script src="../scene/data.js"></script>
+<script src="frames/frames.js"></script>
+<script src="fig/figures.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1075 @@
+{
+ "summary": {
+  "both@noise x0.5": {
+   "n": 100,
+   "true_tau": [
+    0.3,
+    0,
+    -0.25,
+    0.5
+   ],
+   "tau_mean": [
+    0.31,
+    0.0,
+    -0.26,
+    0.5
+   ],
+   "tau_sd": [
+    0.25,
+    0.0,
+    0.26,
+    0.19
+   ],
+   "true_shift": [
+    [
+     1.5,
+     -1
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     -2,
+     1.5
+    ],
+    [
+     -10,
+     3
+    ]
+   ],
+   "shift_mean": [
+    [
+     1.7,
+     -1.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     -1.8,
+     1.5
+    ],
+    [
+     -9.1,
+     3.2
+    ]
+   ],
+   "shift_sd": [
+    [
+     0.7,
+     0.6
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.4,
+     1.0
+    ],
+    [
+     3.6,
+     3.1
+    ]
+   ],
+   "heldout_rms_px": {
+    "null": 13.42,
+    "time": 11.38,
+    "shift": 9.35,
+    "both": 7.16
+   },
+   "verdicts": {
+    "both": 44,
+    "camera/mark shift": 39,
+    "nothing detectable": 3,
+    "something beyond null, cannot tell which": 14
+   },
+   "slow_fast_agree_fraction": 0.03,
+   "slow_fast_max_abs_tau_difference_median": 0.89
+  },
+  "both@noise x1.0": {
+   "n": 100,
+   "true_tau": [
+    0.3,
+    0,
+    -0.25,
+    0.5
+   ],
+   "tau_mean": [
+    0.33,
+    0.0,
+    -0.15,
+    0.51
+   ],
+   "tau_sd": [
+    0.3,
+    0.0,
+    0.33,
+    0.21
+   ],
+   "true_shift": [
+    [
+     1.5,
+     -1
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     -2,
+     1.5
+    ],
+    [
+     -10,
+     3
+    ]
+   ],
+   "shift_mean": [
+    [
+     1.8,
+     -1.1
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     -1.6,
+     1.4
+    ],
+    [
+     -8.1,
+     2.6
+    ]
+   ],
+   "shift_sd": [
+    [
+     0.9,
+     0.9
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.4,
+     1.3
+    ],
+    [
+     3.8,
+     3.4
+    ]
+   ],
+   "heldout_rms_px": {
+    "null": 15.35,
+    "time": 13.55,
+    "shift": 12.57,
+    "both": 10.7
+   },
+   "verdicts": {
+    "both": 25,
+    "camera/mark shift": 10,
+    "nothing detectable": 17,
+    "something beyond null, cannot tell which": 48
+   },
+   "slow_fast_agree_fraction": 0.05,
+   "slow_fast_max_abs_tau_difference_median": 0.96
+  },
+  "both@noise x2.0": {
+   "n": 100,
+   "true_tau": [
+    0.3,
+    0,
+    -0.25,
+    0.5
+   ],
+   "tau_mean": [
+    0.27,
+    0.0,
+    -0.03,
+    0.46
+   ],
+   "tau_sd": [
+    0.42,
+    0.0,
+    0.42,
+    0.36
+   ],
+   "true_shift": [
+    [
+     1.5,
+     -1
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     -2,
+     1.5
+    ],
+    [
+     -10,
+     3
+    ]
+   ],
+   "shift_mean": [
+    [
+     1.8,
+     -1.1
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     -1.7,
+     1.2
+    ],
+    [
+     -8.9,
+     2.7
+    ]
+   ],
+   "shift_sd": [
+    [
+     1.4,
+     1.2
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     2.0,
+     2.0
+    ],
+    [
+     5.5,
+     4.8
+    ]
+   ],
+   "heldout_rms_px": {
+    "null": 22.1,
+    "time": 20.26,
+    "shift": 20.27,
+    "both": 18.61
+   },
+   "verdicts": {
+    "both": 2,
+    "nothing detectable": 67,
+    "something beyond null, cannot tell which": 31
+   },
+   "slow_fast_agree_fraction": 0.06,
+   "slow_fast_max_abs_tau_difference_median": 0.95
+  },
+  "none@noise x0.5": {
+   "n": 100,
+   "true_tau": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tau_mean": [
+    0.04,
+    0.0,
+    0.02,
+    0.01
+   ],
+   "tau_sd": [
+    0.34,
+    0.0,
+    0.31,
+    0.27
+   ],
+   "true_shift": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "shift_mean": [
+    [
+     -0.0,
+     -0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.1,
+     -0.0
+    ],
+    [
+     -0.0,
+     -0.1
+    ]
+   ],
+   "shift_sd": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.7,
+     0.6
+    ],
+    [
+     1.3,
+     1.4
+    ]
+   ],
+   "heldout_rms_px": {
+    "null": 7.71,
+    "time": 7.51,
+    "shift": 7.82,
+    "both": 7.57
+   },
+   "verdicts": {
+    "nothing detectable": 96,
+    "something beyond null, cannot tell which": 2,
+    "timing": 2
+   },
+   "slow_fast_agree_fraction": 0.11,
+   "slow_fast_max_abs_tau_difference_median": 0.72
+  },
+  "none@noise x1.0": {
+   "n": 100,
+   "true_tau": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tau_mean": [
+    0.03,
+    0.0,
+    -0.0,
+    0.01
+   ],
+   "tau_sd": [
+    0.43,
+    0.0,
+    0.38,
+    0.34
+   ],
+   "true_shift": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "shift_mean": [
+    [
+     0.1,
+     0.1
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     -0.1,
+     0.1
+    ],
+    [
+     0.4,
+     0.4
+    ]
+   ],
+   "shift_sd": [
+    [
+     0.7,
+     0.7
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.9,
+     1.0
+    ],
+    [
+     2.4,
+     1.9
+    ]
+   ],
+   "heldout_rms_px": {
+    "null": 10.84,
+    "time": 10.43,
+    "shift": 11.06,
+    "both": 10.67
+   },
+   "verdicts": {
+    "nothing detectable": 95,
+    "something beyond null, cannot tell which": 2,
+    "timing": 3
+   },
+   "slow_fast_agree_fraction": 0.15,
+   "slow_fast_max_abs_tau_difference_median": 0.84
+  },
+  "none@noise x2.0": {
+   "n": 100,
+   "true_tau": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tau_mean": [
+    0.06,
+    0.0,
+    0.05,
+    0.02
+   ],
+   "tau_sd": [
+    0.5,
+    0.0,
+    0.46,
+    0.43
+   ],
+   "true_shift": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "shift_mean": [
+    [
+     -0.0,
+     0.2
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.1,
+     0.1
+    ],
+    [
+     -0.2,
+     -0.0
+    ]
+   ],
+   "shift_sd": [
+    [
+     1.3,
+     1.3
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.6,
+     1.8
+    ],
+    [
+     4.2,
+     3.8
+    ]
+   ],
+   "heldout_rms_px": {
+    "null": 19.0,
+    "time": 17.83,
+    "shift": 19.49,
+    "both": 18.34
+   },
+   "verdicts": {
+    "nothing detectable": 91,
+    "something beyond null, cannot tell which": 3,
+    "timing": 6
+   },
+   "slow_fast_agree_fraction": 0.19,
+   "slow_fast_max_abs_tau_difference_median": 0.66
+  },
+  "shift@noise x0.5": {
+   "n": 100,
+   "true_tau": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tau_mean": [
+    0.02,
+    0.0,
+    0.0,
+    -0.02
+   ],
+   "tau_sd": [
+    0.39,
+    0.0,
+    0.4,
+    0.41
+   ],
+   "true_shift": [
+    [
+     3,
+     -2
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     -4,
+     3
+    ],
+    [
+     -20,
+     6
+    ]
+   ],
+   "shift_mean": [
+    [
+     3.3,
+     -2.1
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     -3.4,
+     2.9
+    ],
+    [
+     -18.5,
+     5.4
+    ]
+   ],
+   "shift_sd": [
+    [
+     0.4,
+     0.4
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     1.6,
+     1.1
+    ]
+   ],
+   "heldout_rms_px": {
+    "null": 20.11,
+    "time": 19.26,
+    "shift": 7.6,
+    "both": 7.7
+   },
+   "verdicts": {
+    "camera/mark shift": 100
+   },
+   "slow_fast_agree_fraction": 0.03,
+   "slow_fast_max_abs_tau_difference_median": 1.37
+  },
+  "shift@noise x1.0": {
+   "n": 100,
+   "true_tau": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tau_mean": [
+    0.02,
+    0.0,
+    -0.01,
+    -0.0
+   ],
+   "tau_sd": [
+    0.44,
+    0.0,
+    0.45,
+    0.45
+   ],
+   "true_shift": [
+    [
+     3,
+     -2
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     -4,
+     3
+    ],
+    [
+     -20,
+     6
+    ]
+   ],
+   "shift_mean": [
+    [
+     3.3,
+     -2.1
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     -3.2,
+     2.7
+    ],
+    [
+     -18.6,
+     5.4
+    ]
+   ],
+   "shift_sd": [
+    [
+     0.8,
+     0.8
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.9,
+     0.9
+    ],
+    [
+     2.9,
+     1.9
+    ]
+   ],
+   "heldout_rms_px": {
+    "null": 21.8,
+    "time": 20.46,
+    "shift": 11.46,
+    "both": 10.9
+   },
+   "verdicts": {
+    "both": 1,
+    "camera/mark shift": 99
+   },
+   "slow_fast_agree_fraction": 0.0,
+   "slow_fast_max_abs_tau_difference_median": 1.17
+  },
+  "shift@noise x2.0": {
+   "n": 100,
+   "true_tau": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tau_mean": [
+    0.01,
+    0.0,
+    0.01,
+    0.03
+   ],
+   "tau_sd": [
+    0.48,
+    0.0,
+    0.49,
+    0.47
+   ],
+   "true_shift": [
+    [
+     3,
+     -2
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     -4,
+     3
+    ],
+    [
+     -20,
+     6
+    ]
+   ],
+   "shift_mean": [
+    [
+     3.3,
+     -2.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     -3.2,
+     2.9
+    ],
+    [
+     -18.3,
+     5.1
+    ]
+   ],
+   "shift_sd": [
+    [
+     1.4,
+     1.4
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.8,
+     2.0
+    ],
+    [
+     5.0,
+     3.9
+    ]
+   ],
+   "heldout_rms_px": {
+    "null": 26.32,
+    "time": 25.08,
+    "shift": 19.32,
+    "both": 18.22
+   },
+   "verdicts": {
+    "both": 2,
+    "camera/mark shift": 61,
+    "nothing detectable": 8,
+    "something beyond null, cannot tell which": 29
+   },
+   "slow_fast_agree_fraction": 0.16,
+   "slow_fast_max_abs_tau_difference_median": 0.96
+  },
+  "time@noise x0.5": {
+   "n": 100,
+   "true_tau": [
+    0.6,
+    0,
+    -0.5,
+    1.0
+   ],
+   "tau_mean": [
+    0.52,
+    0.0,
+    -0.55,
+    0.91
+   ],
+   "tau_sd": [
+    0.11,
+    0.0,
+    0.11,
+    0.15
+   ],
+   "true_shift": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "shift_mean": [
+    [
+     0.1,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.5,
+     0.2
+    ],
+    [
+     0.7,
+     -0.3
+    ]
+   ],
+   "shift_sd": [
+    [
+     1.3,
+     0.8
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     2.0,
+     2.0
+    ],
+    [
+     6.3,
+     5.2
+    ]
+   ],
+   "heldout_rms_px": {
+    "null": 13.9,
+    "time": 7.29,
+    "shift": 13.52,
+    "both": 7.43
+   },
+   "verdicts": {
+    "nothing detectable": 3,
+    "timing": 97
+   },
+   "slow_fast_agree_fraction": 0.3,
+   "slow_fast_max_abs_tau_difference_median": 0.44
+  },
+  "time@noise x1.0": {
+   "n": 100,
+   "true_tau": [
+    0.6,
+    0,
+    -0.5,
+    1.0
+   ],
+   "tau_mean": [
+    0.52,
+    0.0,
+    -0.56,
+    0.87
+   ],
+   "tau_sd": [
+    0.14,
+    0.0,
+    0.17,
+    0.21
+   ],
+   "true_shift": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "shift_mean": [
+    [
+     -0.1,
+     -0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.3,
+     0.2
+    ],
+    [
+     -0.5,
+     -0.3
+    ]
+   ],
+   "shift_sd": [
+    [
+     1.4,
+     1.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     2.4,
+     2.1
+    ],
+    [
+     6.3,
+     5.7
+    ]
+   ],
+   "heldout_rms_px": {
+    "null": 15.88,
+    "time": 10.43,
+    "shift": 15.7,
+    "both": 10.67
+   },
+   "verdicts": {
+    "nothing detectable": 13,
+    "something beyond null, cannot tell which": 4,
+    "timing": 83
+   },
+   "slow_fast_agree_fraction": 0.06,
+   "slow_fast_max_abs_tau_difference_median": 0.89
+  },
+  "time@noise x2.0": {
+   "n": 100,
+   "true_tau": [
+    0.6,
+    0,
+    -0.5,
+    1.0
+   ],
+   "tau_mean": [
+    0.36,
+    0.0,
+    -0.38,
+    0.71
+   ],
+   "tau_sd": [
+    0.34,
+    0.0,
+    0.4,
+    0.24
+   ],
+   "true_shift": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "shift_mean": [
+    [
+     0.4,
+     0.1
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.1
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "shift_sd": [
+    [
+     1.8,
+     1.5
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     2.4,
+     2.7
+    ],
+    [
+     7.2,
+     6.5
+    ]
+   ],
+   "heldout_rms_px": {
+    "null": 22.14,
+    "time": 18.39,
+    "shift": 22.31,
+    "both": 18.93
+   },
+   "verdicts": {
+    "nothing detectable": 69,
+    "something beyond null, cannot tell which": 7,
+    "timing": 24
+   },
+   "slow_fast_agree_fraction": 0.06,
+   "slow_fast_max_abs_tau_difference_median": 1.12
+  },
+  "_noise_free_fit_rms_in_sigma": {
+   "time": {
+    "null": 1.162,
+    "time": 0.009,
+    "shift": 0.807,
+    "both": 0.009
+   },
+   "shift": {
+    "null": 1.215,
+    "time": 1.192,
+    "shift": 0.051,
+    "both": 0.053
+   }
+  }
+ },
+ "draws": 100,
+ "noise_px": null
+}

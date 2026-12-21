@@ -1,0 +1,1082 @@
+{
+ "note": "Arm marks (both shoulders, elbows, wrists) for the early frames -90..-40 every 5 in live and side, placed by eye by an AI agent (Claude) from enlarged crops (5.5x) with a pixel grid, without a fitted skeleton drawn on them, because the model marks put the shoulders too close together and the arms inside the torso. Reach arm = his right arm (image right while he stands with his back to both cameras at -90), followed frame by frame. Pixel coordinates in the full frame at frame = contact + offset; sigma 1 sd in px. Hidden arms are left out.",
+ "author": "AI agent (Claude), by eye",
+ "joints": [
+  "reach_sho",
+  "reach_elb",
+  "reach_wri",
+  "other_sho",
+  "other_elb",
+  "other_wri"
+ ],
+ "offsets": [
+  -90,
+  -85,
+  -80,
+  -75,
+  -70,
+  -65,
+  -60,
+  -55,
+  -50,
+  -45,
+  -40
+ ],
+ "views": [
+  "live",
+  "side"
+ ],
+ "contact_frames": {
+  "live": 273,
+  "side": 3206,
+  "front": 2664,
+  "low": 3654
+ },
+ "marks": [
+  {
+   "view": "live",
+   "offset": -90,
+   "frame": 183,
+   "joint": "other_sho",
+   "xy": [
+    476.0,
+    516.5
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -90,
+   "frame": 183,
+   "joint": "other_elb",
+   "xy": [
+    472.9,
+    534.5
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "live",
+   "offset": -90,
+   "frame": 183,
+   "joint": "other_wri",
+   "xy": [
+    472.9,
+    549.9
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -90,
+   "frame": 183,
+   "joint": "reach_sho",
+   "xy": [
+    513.0,
+    515.6
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -90,
+   "frame": 183,
+   "joint": "reach_elb",
+   "xy": [
+    517.5,
+    534.5
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "live",
+   "offset": -90,
+   "frame": 183,
+   "joint": "reach_wri",
+   "xy": [
+    521.1,
+    549.9
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -85,
+   "frame": 188,
+   "joint": "other_sho",
+   "xy": [
+    479.1,
+    517.7
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -85,
+   "frame": 188,
+   "joint": "other_elb",
+   "xy": [
+    475.1,
+    537.5
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "live",
+   "offset": -85,
+   "frame": 188,
+   "joint": "other_wri",
+   "xy": [
+    475.8,
+    552.9
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -85,
+   "frame": 188,
+   "joint": "reach_sho",
+   "xy": [
+    513.4,
+    517.7
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -85,
+   "frame": 188,
+   "joint": "reach_elb",
+   "xy": [
+    520.6,
+    537.5
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "live",
+   "offset": -85,
+   "frame": 188,
+   "joint": "reach_wri",
+   "xy": [
+    524.2,
+    552.9
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -80,
+   "frame": 193,
+   "joint": "other_sho",
+   "xy": [
+    480.7,
+    522.3
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "live",
+   "offset": -80,
+   "frame": 193,
+   "joint": "other_elb",
+   "xy": [
+    477.1,
+    538.5
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "live",
+   "offset": -80,
+   "frame": 193,
+   "joint": "reach_sho",
+   "xy": [
+    513.2,
+    518.7
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -80,
+   "frame": 193,
+   "joint": "reach_elb",
+   "xy": [
+    518.6,
+    540.3
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "live",
+   "offset": -80,
+   "frame": 193,
+   "joint": "reach_wri",
+   "xy": [
+    523.1,
+    556.6
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -75,
+   "frame": 198,
+   "joint": "reach_sho",
+   "xy": [
+    512.2,
+    521.5
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -75,
+   "frame": 198,
+   "joint": "reach_elb",
+   "xy": [
+    517.6,
+    543.1
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "live",
+   "offset": -75,
+   "frame": 198,
+   "joint": "reach_wri",
+   "xy": [
+    521.2,
+    563.9
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -70,
+   "frame": 203,
+   "joint": "reach_sho",
+   "xy": [
+    510.4,
+    524.7
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -70,
+   "frame": 203,
+   "joint": "reach_elb",
+   "xy": [
+    514.9,
+    548.1
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "live",
+   "offset": -70,
+   "frame": 203,
+   "joint": "reach_wri",
+   "xy": [
+    518.5,
+    570.7
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -65,
+   "frame": 208,
+   "joint": "reach_sho",
+   "xy": [
+    506.8,
+    528.5
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "live",
+   "offset": -65,
+   "frame": 208,
+   "joint": "reach_elb",
+   "xy": [
+    510.5,
+    551.9
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "live",
+   "offset": -65,
+   "frame": 208,
+   "joint": "reach_wri",
+   "xy": [
+    514.1,
+    570.9
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -60,
+   "frame": 213,
+   "joint": "reach_sho",
+   "xy": [
+    501.1,
+    527.7
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "live",
+   "offset": -60,
+   "frame": 213,
+   "joint": "reach_elb",
+   "xy": [
+    504.8,
+    551.1
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "live",
+   "offset": -60,
+   "frame": 213,
+   "joint": "reach_wri",
+   "xy": [
+    513.8,
+    571.0
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -60,
+   "frame": 213,
+   "joint": "other_wri",
+   "xy": [
+    500.2,
+    567.4
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "live",
+   "offset": -55,
+   "frame": 218,
+   "joint": "reach_sho",
+   "xy": [
+    498.5,
+    532.1
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "live",
+   "offset": -55,
+   "frame": 218,
+   "joint": "reach_elb",
+   "xy": [
+    509.4,
+    548.3
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "live",
+   "offset": -55,
+   "frame": 218,
+   "joint": "reach_wri",
+   "xy": [
+    522.0,
+    556.5
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -50,
+   "frame": 223,
+   "joint": "reach_sho",
+   "xy": [
+    498.3,
+    531.1
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "live",
+   "offset": -50,
+   "frame": 223,
+   "joint": "reach_elb",
+   "xy": [
+    512.8,
+    541.0
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "live",
+   "offset": -50,
+   "frame": 223,
+   "joint": "reach_wri",
+   "xy": [
+    529.0,
+    544.6
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -50,
+   "frame": 223,
+   "joint": "other_sho",
+   "xy": [
+    476.7,
+    527.5
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "live",
+   "offset": -50,
+   "frame": 223,
+   "joint": "other_elb",
+   "xy": [
+    469.4,
+    543.7
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "live",
+   "offset": -50,
+   "frame": 223,
+   "joint": "other_wri",
+   "xy": [
+    467.6,
+    555.5
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "live",
+   "offset": -45,
+   "frame": 228,
+   "joint": "reach_sho",
+   "xy": [
+    497.1,
+    529.3
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "live",
+   "offset": -45,
+   "frame": 228,
+   "joint": "reach_elb",
+   "xy": [
+    509.8,
+    543.7
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "live",
+   "offset": -45,
+   "frame": 228,
+   "joint": "reach_wri",
+   "xy": [
+    526.0,
+    550.9
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -40,
+   "frame": 233,
+   "joint": "reach_sho",
+   "xy": [
+    493.1,
+    530.7
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "live",
+   "offset": -40,
+   "frame": 233,
+   "joint": "reach_elb",
+   "xy": [
+    497.7,
+    552.3
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "live",
+   "offset": -40,
+   "frame": 233,
+   "joint": "reach_wri",
+   "xy": [
+    502.2,
+    568.6
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -90,
+   "frame": 3116,
+   "joint": "other_sho",
+   "xy": [
+    922.3,
+    446.8
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -90,
+   "frame": 3116,
+   "joint": "other_elb",
+   "xy": [
+    916.9,
+    467.5
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "side",
+   "offset": -90,
+   "frame": 3116,
+   "joint": "other_wri",
+   "xy": [
+    916.3,
+    483.8
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -90,
+   "frame": 3116,
+   "joint": "reach_sho",
+   "xy": [
+    953.9,
+    446.8
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -90,
+   "frame": 3116,
+   "joint": "reach_elb",
+   "xy": [
+    958.4,
+    465.7
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "side",
+   "offset": -90,
+   "frame": 3116,
+   "joint": "reach_wri",
+   "xy": [
+    960.2,
+    482.9
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -85,
+   "frame": 3121,
+   "joint": "other_sho",
+   "xy": [
+    926.3,
+    450.7
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -85,
+   "frame": 3121,
+   "joint": "other_elb",
+   "xy": [
+    920.0,
+    468.7
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "side",
+   "offset": -85,
+   "frame": 3121,
+   "joint": "other_wri",
+   "xy": [
+    917.3,
+    486.8
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -85,
+   "frame": 3121,
+   "joint": "reach_sho",
+   "xy": [
+    957.0,
+    449.8
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -85,
+   "frame": 3121,
+   "joint": "reach_elb",
+   "xy": [
+    962.4,
+    468.7
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "side",
+   "offset": -85,
+   "frame": 3121,
+   "joint": "reach_wri",
+   "xy": [
+    959.7,
+    483.2
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -80,
+   "frame": 3126,
+   "joint": "other_sho",
+   "xy": [
+    930.1,
+    452.5
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -80,
+   "frame": 3126,
+   "joint": "other_elb",
+   "xy": [
+    924.7,
+    470.5
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "side",
+   "offset": -80,
+   "frame": 3126,
+   "joint": "other_wri",
+   "xy": [
+    923.8,
+    485.0
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "side",
+   "offset": -80,
+   "frame": 3126,
+   "joint": "reach_sho",
+   "xy": [
+    959.9,
+    450.7
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -80,
+   "frame": 3126,
+   "joint": "reach_elb",
+   "xy": [
+    964.4,
+    468.7
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "side",
+   "offset": -80,
+   "frame": 3126,
+   "joint": "reach_wri",
+   "xy": [
+    965.3,
+    485.0
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -75,
+   "frame": 3131,
+   "joint": "other_sho",
+   "xy": [
+    932.0,
+    455.4
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "side",
+   "offset": -75,
+   "frame": 3131,
+   "joint": "other_elb",
+   "xy": [
+    926.6,
+    472.5
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "side",
+   "offset": -75,
+   "frame": 3131,
+   "joint": "reach_sho",
+   "xy": [
+    960.9,
+    452.7
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -75,
+   "frame": 3131,
+   "joint": "reach_elb",
+   "xy": [
+    965.4,
+    474.3
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "side",
+   "offset": -75,
+   "frame": 3131,
+   "joint": "reach_wri",
+   "xy": [
+    963.6,
+    496.0
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -70,
+   "frame": 3136,
+   "joint": "reach_sho",
+   "xy": [
+    962.1,
+    456.7
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -70,
+   "frame": 3136,
+   "joint": "reach_elb",
+   "xy": [
+    966.6,
+    478.3
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "side",
+   "offset": -70,
+   "frame": 3136,
+   "joint": "reach_wri",
+   "xy": [
+    968.4,
+    496.4
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -65,
+   "frame": 3141,
+   "joint": "reach_sho",
+   "xy": [
+    962.4,
+    459.5
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "side",
+   "offset": -65,
+   "frame": 3141,
+   "joint": "reach_elb",
+   "xy": [
+    967.8,
+    481.1
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "side",
+   "offset": -65,
+   "frame": 3141,
+   "joint": "reach_wri",
+   "xy": [
+    973.2,
+    499.2
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -65,
+   "frame": 3141,
+   "joint": "other_wri",
+   "xy": [
+    966.0,
+    497.4
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "side",
+   "offset": -60,
+   "frame": 3146,
+   "joint": "reach_sho",
+   "xy": [
+    966.1,
+    461.3
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "side",
+   "offset": -60,
+   "frame": 3146,
+   "joint": "reach_elb",
+   "xy": [
+    970.6,
+    479.3
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "side",
+   "offset": -60,
+   "frame": 3146,
+   "joint": "reach_wri",
+   "xy": [
+    982.3,
+    497.4
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -55,
+   "frame": 3151,
+   "joint": "reach_sho",
+   "xy": [
+    972.8,
+    462.1
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "side",
+   "offset": -55,
+   "frame": 3151,
+   "joint": "reach_elb",
+   "xy": [
+    980.9,
+    478.3
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "side",
+   "offset": -55,
+   "frame": 3151,
+   "joint": "reach_wri",
+   "xy": [
+    992.7,
+    485.6
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -50,
+   "frame": 3156,
+   "joint": "reach_sho",
+   "xy": [
+    979.5,
+    461.1
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "side",
+   "offset": -50,
+   "frame": 3156,
+   "joint": "reach_elb",
+   "xy": [
+    990.3,
+    471.0
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "side",
+   "offset": -50,
+   "frame": 3156,
+   "joint": "reach_wri",
+   "xy": [
+    1003.9,
+    474.6
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -50,
+   "frame": 3156,
+   "joint": "other_sho",
+   "xy": [
+    943.4,
+    459.3
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "side",
+   "offset": -50,
+   "frame": 3156,
+   "joint": "other_elb",
+   "xy": [
+    935.3,
+    473.7
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "side",
+   "offset": -50,
+   "frame": 3156,
+   "joint": "other_wri",
+   "xy": [
+    934.4,
+    486.4
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "side",
+   "offset": -45,
+   "frame": 3161,
+   "joint": "reach_sho",
+   "xy": [
+    981.6,
+    461.1
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "side",
+   "offset": -45,
+   "frame": 3161,
+   "joint": "reach_elb",
+   "xy": [
+    993.3,
+    473.7
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "side",
+   "offset": -45,
+   "frame": 3161,
+   "joint": "reach_wri",
+   "xy": [
+    1006.9,
+    479.1
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -45,
+   "frame": 3161,
+   "joint": "other_sho",
+   "xy": [
+    950.0,
+    459.3
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "side",
+   "offset": -45,
+   "frame": 3161,
+   "joint": "other_elb",
+   "xy": [
+    944.6,
+    477.3
+   ],
+   "sigma": 7.0
+  },
+  {
+   "view": "side",
+   "offset": -40,
+   "frame": 3166,
+   "joint": "reach_sho",
+   "xy": [
+    983.2,
+    459.7
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "side",
+   "offset": -40,
+   "frame": 3166,
+   "joint": "reach_elb",
+   "xy": [
+    989.5,
+    479.5
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "side",
+   "offset": -40,
+   "frame": 3166,
+   "joint": "reach_wri",
+   "xy": [
+    996.7,
+    495.8
+   ],
+   "sigma": 4.0
+  }
+ ]
+}

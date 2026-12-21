@@ -1,0 +1,53 @@
+{
+ "inflate": {
+  "fast": {
+   "speed": 2,
+   "accel": 4
+  },
+  "slow": {
+   "speed": 1,
+   "accel": 3
+  }
+ },
+ "no_accel": [],
+ "calibrated": true,
+ "foot_speed_near_contact": {
+  "n": 12,
+  "true_speed_median": 10.6,
+  "abs_err_median": 0.88,
+  "abs_err_p90": 2.4,
+  "note": "kicking ankle/toe speed at offsets -2, 0, +2, fitted minus true, synthetic motion with peak foot speed about 20 m/s"
+ },
+ "note": "from sequence/test_fit.py: factor on the refit sd so that |estimate - truth| < 2 sd in >= 90% of cases; accel omitted where even x6 does not reach that (accel) ; speed capped at x12",
+ "coverage": {
+  "fast_speed_at_x1": 0.79,
+  "fast_speed_median_abs_err": 0.36,
+  "fast_speed_median_true": 3.02,
+  "fast_accel_at_x1": 0.74,
+  "fast_accel_median_abs_err": 23.46,
+  "fast_accel_median_true": 24.31,
+  "slow_speed_at_x1": 0.96,
+  "slow_speed_median_abs_err": 0.16,
+  "slow_speed_median_true": 2.39,
+  "slow_accel_at_x1": 0.73,
+  "slow_accel_median_abs_err": 12.19,
+  "slow_accel_median_true": 24.63,
+  "accel_head_after_inflate": 0.91,
+  "accel_neck_after_inflate": 0.87,
+  "accel_reach_sho_after_inflate": 0.93,
+  "accel_reach_elb_after_inflate": 0.96,
+  "accel_reach_wri_after_inflate": 0.93,
+  "accel_other_sho_after_inflate": 0.92,
+  "accel_other_elb_after_inflate": 0.93,
+  "accel_other_wri_after_inflate": 0.93,
+  "accel_kick_hip_after_inflate": 0.91,
+  "accel_kick_knee_after_inflate": 0.93,
+  "accel_kick_ank_after_inflate": 0.91,
+  "accel_kick_toe_after_inflate": 0.85,
+  "accel_trail_hip_after_inflate": 0.93,
+  "accel_trail_knee_after_inflate": 0.92,
+  "accel_trail_ank_after_inflate": 0.93,
+  "accel_trail_toe_after_inflate": 0.86,
+  "accel_ball_after_inflate": 1.0
+ }
+}

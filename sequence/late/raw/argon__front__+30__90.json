@@ -1,0 +1,140 @@
+{
+ "points": {
+  "head": {
+   "status": "cannot_place",
+   "xy_grid": null
+  },
+  "neck": {
+   "status": "cannot_place",
+   "xy_grid": null
+  },
+  "reach_sho": {
+   "status": "cannot_place",
+   "xy_grid": null
+  },
+  "reach_elb": {
+   "status": "visible",
+   "xy_grid": [
+    224.0,
+    951.0
+   ],
+   "xy_frame": [
+    426.15999999999997,
+    755.3399999999999
+   ]
+  },
+  "reach_wri": {
+   "status": "visible",
+   "xy_grid": [
+    244.0,
+    856.0
+   ],
+   "xy_frame": [
+    432.96,
+    723.04
+   ]
+  },
+  "other_sho": {
+   "status": "cannot_place",
+   "xy_grid": null
+  },
+  "other_elb": {
+   "status": "cannot_place",
+   "xy_grid": null
+  },
+  "other_wri": {
+   "status": "cannot_place",
+   "xy_grid": null
+  },
+  "kick_hip": {
+   "status": "visible",
+   "xy_grid": [
+    27.0,
+    960.0
+   ],
+   "xy_frame": [
+    359.18,
+    758.4
+   ]
+  },
+  "kick_knee": {
+   "status": "visible",
+   "xy_grid": [
+    169.0,
+    875.0
+   ],
+   "xy_frame": [
+    407.46,
+    729.5
+   ]
+  },
+  "kick_ank": {
+   "status": "visible",
+   "xy_grid": [
+    200.0,
+    807.0
+   ],
+   "xy_frame": [
+    418.0,
+    706.38
+   ]
+  },
+  "kick_toe": {
+   "status": "visible",
+   "xy_grid": [
+    255.0,
+    702.0
+   ],
+   "xy_frame": [
+    436.7,
+    670.68
+   ]
+  },
+  "trail_hip": {
+   "status": "occluded",
+   "xy_grid": [
+    64.0,
+    951.0
+   ],
+   "xy_frame": [
+    371.76,
+    755.3399999999999
+   ]
+  },
+  "trail_knee": {
+   "status": "visible",
+   "xy_grid": [
+    76.0,
+    862.0
+   ],
+   "xy_frame": [
+    375.84,
+    725.0799999999999
+   ]
+  },
+  "trail_ank": {
+   "status": "cannot_place",
+   "xy_grid": null
+  },
+  "trail_toe": {
+   "status": "cannot_place",
+   "xy_grid": null
+  },
+  "ball": {
+   "status": "cannot_place",
+   "xy_grid": null
+  }
+ },
+ "tag": "argon__front__+30__90",
+ "attempts": 1,
+ "view": "front",
+ "offset": 30,
+ "frame": 2694,
+ "box": [
+  350,
+  432,
+  340
+ ],
+ "rot": 90,
+ "model_id": "google/gemini-4-argon"
+}

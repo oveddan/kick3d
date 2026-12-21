@@ -1,0 +1,180 @@
+{
+ "views": [
+  "live",
+  "high_wide",
+  "behind",
+  "side_slow",
+  "low_goal",
+  "pitch_level"
+ ],
+ "joints": {
+  "head": {
+   "xyz": [
+    10.772,
+    -1.723,
+    1.632
+   ]
+  },
+  "hip": {
+   "xyz": [
+    11.473,
+    -1.807,
+    1.434
+   ]
+  },
+  "kick_ankle": {
+   "xyz": [
+    11.861,
+    -1.897,
+    2.262
+   ]
+  },
+  "other_ankle": {
+   "xyz": [
+    12.197,
+    -1.992,
+    1.041
+   ]
+  }
+ },
+ "per_view": {
+  "live": {
+   "height_px": 170.0,
+   "head": {
+    "all_px": 47.4,
+    "loo_px": 54.8
+   },
+   "hip": {
+    "all_px": 36.1,
+    "loo_px": 41.6
+   },
+   "kick_ankle": {
+    "all_px": 51.9,
+    "loo_px": 60.0
+   },
+   "other_ankle": {
+    "all_px": 41.2,
+    "loo_px": 47.6
+   },
+   "median_all_px": 44.3,
+   "median_all_pct": 26.1,
+   "median_loo_px": 51.2,
+   "median_loo_pct": 30.1
+  },
+  "high_wide": {
+   "height_px": 176.1,
+   "head": {
+    "all_px": 35.6,
+    "loo_px": 41.3
+   },
+   "hip": {
+    "all_px": 34.4,
+    "loo_px": 39.9
+   },
+   "kick_ankle": {
+    "all_px": 35.8,
+    "loo_px": 41.6
+   },
+   "other_ankle": {
+    "all_px": 37.2,
+    "loo_px": 41.9
+   },
+   "median_all_px": 35.7,
+   "median_all_pct": 20.3,
+   "median_loo_px": 41.5,
+   "median_loo_pct": 23.6
+  },
+  "behind": {
+   "height_px": 141.0,
+   "head": {
+    "all_px": 12.4,
+    "loo_px": 13.9
+   },
+   "hip": {
+    "all_px": 20.3,
+    "loo_px": 22.5
+   },
+   "kick_ankle": {
+    "all_px": 25.2,
+    "loo_px": 27.8
+   },
+   "other_ankle": {
+    "all_px": 49.0,
+    "loo_px": 53.8
+   },
+   "median_all_px": 22.8,
+   "median_all_pct": 16.2,
+   "median_loo_px": 25.1,
+   "median_loo_pct": 17.8
+  },
+  "side_slow": {
+   "height_px": 400.3,
+   "head": {
+    "all_px": 16.7,
+    "loo_px": 54.2
+   },
+   "hip": {
+    "all_px": 17.7,
+    "loo_px": 32.2
+   },
+   "kick_ankle": {
+    "all_px": 24.3,
+    "loo_px": 79.5
+   },
+   "other_ankle": {
+    "all_px": 35.0,
+    "loo_px": 67.9
+   },
+   "median_all_px": 21.0,
+   "median_all_pct": 5.2,
+   "median_loo_px": 61.1,
+   "median_loo_pct": 15.3
+  },
+  "low_goal": {
+   "height_px": 396.8,
+   "head": {
+    "all_px": 34.9,
+    "loo_px": 121.7
+   },
+   "hip": {
+    "all_px": 38.0,
+    "loo_px": 126.2
+   },
+   "kick_ankle": {
+    "all_px": 37.9,
+    "loo_px": 136.4
+   },
+   "other_ankle": {
+    "all_px": 47.2,
+    "loo_px": 160.2
+   },
+   "median_all_px": 38.0,
+   "median_all_pct": 9.6,
+   "median_loo_px": 131.3,
+   "median_loo_pct": 33.1
+  },
+  "pitch_level": {
+   "height_px": 198.7,
+   "head": {
+    "all_px": 9.1,
+    "loo_px": 11.0
+   },
+   "hip": {
+    "all_px": 21.5,
+    "loo_px": 25.8
+   },
+   "kick_ankle": {
+    "all_px": 15.0,
+    "loo_px": 16.5
+   },
+   "other_ankle": {
+    "all_px": 6.0,
+    "loo_px": 6.8
+   },
+   "median_all_px": 12.1,
+   "median_all_pct": 6.1,
+   "median_loo_px": 13.8,
+   "median_loo_pct": 6.9
+  }
+ }
+}

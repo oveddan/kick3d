@@ -1,0 +1,9 @@
+{
+ "_note": "By-eye marks (full-resolution px) of Ronaldo at each shot's contact frame, read off enlarged gridded crops (mark_crops.py) and the 0.73x gridded full frames. kick_ankle = the leg meeting the ball. Uncertainty is about 3-6 px in live/high_wide/behind/pitch_level (he is 90-130 px tall and partly hidden by De Sciglio #2), about 8 px in side_slow/low_goal. Only contact frames were marked (24 marks); the brief asked for about 8 frames per shot.",
+ "live":        {"frame": 431,  "head": [909, 489],  "hip": [973, 525],  "kick_ankle": [982, 442],  "other_ankle": [1014, 562]},
+ "high_wide":   {"frame": 1176, "head": [1170, 474], "hip": [1239, 500], "kick_ankle": [1274, 413], "other_ankle": [1317, 561]},
+ "behind":      {"frame": 1458, "head": [831, 436],  "hip": [843, 425],  "kick_ankle": [849, 369],  "other_ankle": [876, 466]},
+ "side_slow":   {"frame": 2704, "head": [1337, 562], "hip": [1207, 604], "kick_ankle": [1104, 439], "other_ankle": [1043, 682]},
+ "low_goal":    {"frame": 2924, "head": [1093, 446], "hip": [1152, 508], "kick_ankle": [1177, 318], "other_ankle": [1204, 604]},
+ "pitch_level": {"frame": 3160, "head": [998, 524],  "hip": [1066, 543], "kick_ankle": [1076, 475], "other_ankle": [1111, 584]}
+}

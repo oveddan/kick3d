@@ -1,0 +1,965 @@
+{
+ "_meta": {
+  "frames": {
+   "live": 273,
+   "side": 3206,
+   "front": 2664,
+   "goal": 3912,
+   "low": 3654
+  },
+  "method": "blind hand marks on 4-7x crops with neighbour frames; pass1 upright crops, pass2 rotated 90/270 at different scale; xy = mean; sigma = hypot(base*(2 if hard), spread/2), x1.5 if only one pass",
+  "frozen": "2026-12-17; change only for gross identity errors, logged in _changes",
+  "_changes": []
+ },
+ "live": {
+  "head": {
+   "xy": [
+    464.0,
+    539.5
+   ],
+   "sigma": 3.4,
+   "pass1": [
+    463,
+    542
+   ],
+   "pass2": [
+    465,
+    537
+   ],
+   "note": ""
+  },
+  "reach_sho": {
+   "xy": [
+    469.0,
+    558.0
+   ],
+   "sigma": 4.6,
+   "pass1": [
+    470,
+    556
+   ],
+   "pass2": [
+    468,
+    560
+   ],
+   "note": ""
+  },
+  "reach_elb": {
+   "xy": [
+    469.5,
+    584.0
+   ],
+   "sigma": 4.8,
+   "pass1": [
+    467,
+    583
+   ],
+   "pass2": [
+    472,
+    585
+   ],
+   "note": ""
+  },
+  "reach_wri": {
+   "xy": [
+    473.0,
+    600.5
+   ],
+   "sigma": 2.3,
+   "pass1": [
+    472,
+    601
+   ],
+   "pass2": [
+    474,
+    600
+   ],
+   "note": ""
+  },
+  "kick_hip": {
+   "xy": [
+    492.5,
+    552.5
+   ],
+   "sigma": 4.1,
+   "pass1": [
+    493,
+    552
+   ],
+   "pass2": [
+    492,
+    553
+   ],
+   "note": "hip joints at pelvis inside navy kit, estimated from thigh direction"
+  },
+  "trail_hip": {
+   "xy": [
+    496.5,
+    559.0
+   ],
+   "sigma": 4.2,
+   "pass1": [
+    496,
+    560
+   ],
+   "pass2": [
+    497,
+    558
+   ],
+   "note": ""
+  },
+  "kick_knee": {
+   "xy": [
+    501.0,
+    527.5
+   ],
+   "sigma": 4.5,
+   "pass1": [
+    505,
+    528
+   ],
+   "pass2": [
+    497,
+    527
+   ],
+   "note": ""
+  },
+  "trail_knee": {
+   "xy": [
+    511.0,
+    568.5
+   ],
+   "sigma": 4.2,
+   "pass1": [
+    510,
+    569
+   ],
+   "pass2": [
+    512,
+    568
+   ],
+   "note": "light skin of HIS bare knee just left of the defender's red-trimmed shorts; defender legs (white socks) are right of it. Unexplained white limb at (470-495,570-600) left of body NOT marked"
+  },
+  "kick_ank": {
+   "xy": [
+    513.0,
+    506.5
+   ],
+   "sigma": 3.4,
+   "pass1": [
+    514,
+    509
+   ],
+   "pass2": [
+    512,
+    504
+   ],
+   "note": ""
+  },
+  "trail_ank": {
+   "xy": [
+    519.0,
+    593.5
+   ],
+   "sigma": 4.2,
+   "pass1": [
+    518,
+    594
+   ],
+   "pass2": [
+    520,
+    593
+   ],
+   "note": "navy sock ends at neon/white boot; boot partly over defender's leg"
+  },
+  "kick_toe": {
+   "xy": [
+    517.5,
+    498.0
+   ],
+   "sigma": 4.2,
+   "pass1": [
+    518,
+    499
+   ],
+   "pass2": [
+    517,
+    497
+   ],
+   "note": ""
+  },
+  "trail_toe": {
+   "xy": [
+    524.0,
+    602.5
+   ],
+   "sigma": 4.5,
+   "pass1": [
+    526,
+    602
+   ],
+   "pass2": [
+    522,
+    603
+   ],
+   "note": ""
+  },
+  "ball": {
+   "xy": [
+    520.0,
+    495.0
+   ],
+   "sigma": 2.2,
+   "pass1": [
+    520,
+    494
+   ],
+   "pass2": [
+    520,
+    496
+   ],
+   "note": ""
+  }
+ },
+ "side": {
+  "head": {
+   "xy": [
+    958.5,
+    469.0
+   ],
+   "sigma": 2.7,
+   "pass1": [
+    960,
+    468
+   ],
+   "pass2": [
+    957,
+    470
+   ],
+   "note": ""
+  },
+  "reach_sho": {
+   "xy": [
+    964.0,
+    483.0
+   ],
+   "sigma": 4.1,
+   "pass1": [
+    963,
+    483
+   ],
+   "pass2": [
+    965,
+    483
+   ],
+   "note": ""
+  },
+  "reach_elb": {
+   "xy": [
+    965.0,
+    506.0
+   ],
+   "sigma": 4.1,
+   "pass1": [
+    965,
+    507
+   ],
+   "pass2": [
+    965,
+    505
+   ],
+   "note": ""
+  },
+  "reach_wri": {
+   "xy": [
+    965.0,
+    529.0
+   ],
+   "sigma": 3.0,
+   "pass1": [
+    967,
+    530
+   ],
+   "pass2": [
+    963,
+    528
+   ],
+   "note": ""
+  },
+  "kick_hip": {
+   "xy": [
+    993.5,
+    482.0
+   ],
+   "sigma": 4.5,
+   "pass1": [
+    994,
+    484
+   ],
+   "pass2": [
+    993,
+    480
+   ],
+   "note": ""
+  },
+  "trail_hip": {
+   "xy": [
+    1003.5,
+    491.0
+   ],
+   "sigma": 4.3,
+   "pass1": [
+    1002,
+    491
+   ],
+   "pass2": [
+    1005,
+    491
+   ],
+   "note": ""
+  },
+  "kick_knee": {
+   "xy": [
+    1007.5,
+    461.0
+   ],
+   "sigma": 2.3,
+   "pass1": [
+    1008,
+    462
+   ],
+   "pass2": [
+    1007,
+    460
+   ],
+   "note": ""
+  },
+  "trail_knee": {
+   "xy": [
+    1033.5,
+    499.5
+   ],
+   "sigma": 2.5,
+   "pass1": [
+    1035,
+    500
+   ],
+   "pass2": [
+    1032,
+    499
+   ],
+   "note": ""
+  },
+  "kick_ank": {
+   "xy": [
+    1024.5,
+    438.5
+   ],
+   "sigma": 4.3,
+   "pass1": [
+    1025,
+    437
+   ],
+   "pass2": [
+    1024,
+    440
+   ],
+   "note": ""
+  },
+  "trail_ank": {
+   "xy": [
+    1045.5,
+    519.0
+   ],
+   "sigma": 2.3,
+   "pass1": [
+    1046,
+    518
+   ],
+   "pass2": [
+    1045,
+    520
+   ],
+   "note": ""
+  },
+  "kick_toe": {
+   "xy": [
+    1032.5,
+    429.0
+   ],
+   "sigma": 4.7,
+   "pass1": [
+    1031,
+    427
+   ],
+   "pass2": [
+    1034,
+    431
+   ],
+   "note": ""
+  },
+  "trail_toe": {
+   "xy": [
+    1059.5,
+    528.5
+   ],
+   "sigma": 2.1,
+   "pass1": [
+    1060,
+    528
+   ],
+   "pass2": [
+    1059,
+    529
+   ],
+   "note": ""
+  },
+  "ball": {
+   "xy": [
+    1033.5,
+    425.0
+   ],
+   "sigma": 3.4,
+   "pass1": [
+    1036,
+    424
+   ],
+   "pass2": [
+    1031,
+    426
+   ],
+   "note": ""
+  }
+ },
+ "front": {
+  "head": {
+   "xy": [
+    539.0,
+    628.0
+   ],
+   "sigma": 5.5,
+   "pass1": [
+    540,
+    630
+   ],
+   "pass2": [
+    538,
+    626
+   ],
+   "note": "skin blob B, upper right of torso; blob A above-left is kick knee, blob C below is trail knee"
+  },
+  "reach_sho": {
+   "xy": [
+    551.0,
+    657.5
+   ],
+   "sigma": 5.7,
+   "pass1": [
+    552,
+    660
+   ],
+   "pass2": [
+    550,
+    655
+   ],
+   "note": ""
+  },
+  "reach_elb": {
+   "xy": [
+    555.5,
+    706.0
+   ],
+   "sigma": 5.1,
+   "pass1": [
+    555,
+    705
+   ],
+   "pass2": [
+    556,
+    707
+   ],
+   "note": ""
+  },
+  "reach_wri": {
+   "xy": [
+    558.0,
+    747.5
+   ],
+   "sigma": 2.5,
+   "pass1": [
+    558,
+    747
+   ],
+   "pass2": [
+    558,
+    748
+   ],
+   "note": ""
+  },
+  "kick_hip": {
+   "xy": [
+    504.0,
+    639.0
+   ],
+   "sigma": 5.5,
+   "pass1": [
+    506,
+    640
+   ],
+   "pass2": [
+    502,
+    638
+   ],
+   "note": ""
+  },
+  "trail_hip": {
+   "xy": [
+    502.0,
+    652.0
+   ],
+   "sigma": 5.4,
+   "pass1": [
+    504,
+    652
+   ],
+   "pass2": [
+    500,
+    652
+   ],
+   "note": ""
+  },
+  "kick_knee": {
+   "xy": [
+    520.0,
+    607.5
+   ],
+   "sigma": 3.5,
+   "pass1": [
+    518,
+    606
+   ],
+   "pass2": [
+    522,
+    609
+   ],
+   "note": ""
+  },
+  "trail_knee": {
+   "xy": [
+    522.0,
+    679.5
+   ],
+   "sigma": 2.7,
+   "pass1": [
+    521,
+    680
+   ],
+   "pass2": [
+    523,
+    679
+   ],
+   "note": ""
+  },
+  "kick_ank": {
+   "xy": [
+    516.0,
+    580.5
+   ],
+   "sigma": 5.7,
+   "pass1": [
+    517,
+    578
+   ],
+   "pass2": [
+    515,
+    583
+   ],
+   "note": "boot lost against white banner; toe not marked"
+  },
+  "trail_ank": {
+   "xy": [
+    489.5,
+    711.0
+   ],
+   "sigma": 2.7,
+   "pass1": [
+    489,
+    712
+   ],
+   "pass2": [
+    490,
+    710
+   ],
+   "note": ""
+  },
+  "trail_toe": {
+   "xy": [
+    469.0,
+    724.0
+   ],
+   "sigma": 3.4,
+   "pass1": [
+    468,
+    722
+   ],
+   "pass2": [
+    470,
+    726
+   ],
+   "note": ""
+  },
+  "ball": {
+   "xy": [
+    539.5,
+    551.0
+   ],
+   "sigma": 2.9,
+   "pass1": [
+    541,
+    551
+   ],
+   "pass2": [
+    538,
+    551
+   ],
+   "note": ""
+  }
+ },
+ "goal": {
+  "head": {
+   "xy": [
+    1279.0,
+    286.0
+   ],
+   "sigma": 5.9,
+   "pass1": [
+    1282,
+    287
+   ],
+   "pass2": [
+    1276,
+    285
+   ],
+   "note": ""
+  },
+  "reach_sho": {
+   "xy": [
+    1270.5,
+    299.5
+   ],
+   "sigma": 6.1,
+   "pass1": [
+    1274,
+    300
+   ],
+   "pass2": [
+    1267,
+    299
+   ],
+   "note": ""
+  },
+  "reach_elb": {
+   "xy": [
+    1266.0,
+    319.0
+   ],
+   "sigma": 6.5,
+   "pass1": [
+    1270,
+    318
+   ],
+   "pass2": [
+    1262,
+    320
+   ],
+   "note": ""
+  },
+  "reach_wri": {
+   "xy": [
+    1263.0,
+    338.0
+   ],
+   "sigma": 3.2,
+   "pass1": [
+    1265,
+    338
+   ],
+   "pass2": [
+    1261,
+    338
+   ],
+   "note": ""
+  },
+  "kick_hip": {
+   "xy": [
+    1253.0,
+    285.0
+   ],
+   "sigma": 5.9,
+   "pass1": [
+    1256,
+    286
+   ],
+   "pass2": [
+    1250,
+    284
+   ],
+   "note": ""
+  },
+  "trail_hip": {
+   "xy": [
+    1249.0,
+    295.0
+   ],
+   "sigma": 5.9,
+   "pass1": [
+    1252,
+    294
+   ],
+   "pass2": [
+    1246,
+    296
+   ],
+   "note": ""
+  },
+  "kick_knee": {
+   "xy": [
+    1252.0,
+    265.5
+   ],
+   "sigma": 5.9,
+   "pass1": [
+    1254,
+    263
+   ],
+   "pass2": [
+    1250,
+    268
+   ],
+   "note": ""
+  },
+  "trail_knee": {
+   "xy": [
+    1238.0,
+    307.5
+   ],
+   "sigma": 5.9,
+   "pass1": [
+    1240,
+    305
+   ],
+   "pass2": [
+    1236,
+    310
+   ],
+   "note": "lower body overlapped by defender #2; trail leg position guessed from navy shapes, large sigma"
+  },
+  "kick_ank": {
+   "xy": [
+    1239.0,
+    254.0
+   ],
+   "sigma": 5.2,
+   "pass1": [
+    1240,
+    253
+   ],
+   "pass2": [
+    1238,
+    255
+   ],
+   "note": ""
+  },
+  "trail_ank": {
+   "xy": [
+    1230.0,
+    322.5
+   ],
+   "sigma": 5.1,
+   "pass1": [
+    1231,
+    322
+   ],
+   "pass2": [
+    1229,
+    323
+   ],
+   "note": ""
+  },
+  "kick_toe": {
+   "xy": [
+    1234.0,
+    247.5
+   ],
+   "sigma": 5.1,
+   "pass1": [
+    1235,
+    247
+   ],
+   "pass2": [
+    1233,
+    248
+   ],
+   "note": ""
+  },
+  "ball": {
+   "xy": [
+    1230.0,
+    242.0
+   ],
+   "sigma": 3.4,
+   "pass1": [
+    1232,
+    241
+   ],
+   "pass2": [
+    1228,
+    243
+   ],
+   "note": ""
+  }
+ },
+ "low": {
+  "head": {
+   "xy": [
+    879.0,
+    595.5
+   ],
+   "sigma": 16.7,
+   "pass1": [
+    880,
+    600
+   ],
+   "pass2": [
+    878,
+    591
+   ],
+   "note": ""
+  },
+  "reach_sho": {
+   "xy": [
+    907.5,
+    677.5
+   ],
+   "sigma": 16.4,
+   "pass1": [
+    905,
+    680
+   ],
+   "pass2": [
+    910,
+    675
+   ],
+   "note": ""
+  },
+  "reach_elb": {
+   "xy": [
+    908.0,
+    774.5
+   ],
+   "sigma": 18.7,
+   "pass1": [
+    900,
+    780
+   ],
+   "pass2": [
+    916,
+    769
+   ],
+   "note": ""
+  },
+  "reach_wri": {
+   "xy": [
+    911.5,
+    868.5
+   ],
+   "sigma": 8.2,
+   "pass1": [
+    910,
+    868
+   ],
+   "pass2": [
+    913,
+    869
+   ],
+   "note": ""
+  },
+  "trail_hip": {
+   "xy": [
+    1097.5,
+    685.0
+   ],
+   "sigma": 16.9,
+   "pass1": [
+    1095,
+    690
+   ],
+   "pass2": [
+    1100,
+    680
+   ],
+   "note": ""
+  },
+  "trail_knee": {
+   "xy": [
+    1175.0,
+    702.5
+   ],
+   "sigma": 16.5,
+   "pass1": [
+    1172,
+    705
+   ],
+   "pass2": [
+    1178,
+    700
+   ],
+   "note": "heavy motion blur and a yellow-vest steward behind; kick leg not marked (blurred into defender's white shirt)"
+  },
+  "trail_ank": {
+   "xy": [
+    1210.5,
+    768.5
+   ],
+   "sigma": 18.1,
+   "pass1": [
+    1205,
+    775
+   ],
+   "pass2": [
+    1216,
+    762
+   ],
+   "note": ""
+  },
+  "trail_toe": {
+   "xy": [
+    1266.0,
+    812.0
+   ],
+   "sigma": 24.0,
+   "pass1": null,
+   "pass2": [
+    1266,
+    812
+   ],
+   "note": ""
+  },
+  "ball": {
+   "xy": [
+    1123.5,
+    419.0
+   ],
+   "sigma": 16.1,
+   "pass1": [
+    1125,
+    418
+   ],
+   "pass2": [
+    1122,
+    420
+   ],
+   "note": ""
+  }
+ }
+}

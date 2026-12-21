@@ -1,0 +1,46 @@
+{
+ "response": {
+  "model": "typesafe/jev-1.16-20261216",
+  "answers": {
+   "player_box": {
+    "type": "box",
+    "box": {
+     "top": 0.13,
+     "bottom": 0.81,
+     "left": 0.37,
+     "right": 0.71
+    },
+    "confidence": 0.75
+   }
+  },
+  "usage": {
+   "input_tokens": 3553,
+   "output_tokens": 21,
+   "cost": 7.4613e-05,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.000149226,
+    "upstream_inference_prompt_cost": 0.000149226,
+    "upstream_inference_completions_cost": 0
+   }
+  },
+  "id": "gen-dec-1797532118-ueutcm0OjJBRwvkFFt9o",
+  "provider": "TypeSafe"
+ },
+ "summary": {
+  "noul": {},
+  "leg": {},
+  "usable": null,
+  "usable_probs": null,
+  "box": {
+   "top": 0.13,
+   "bottom": 0.81,
+   "left": 0.37,
+   "right": 0.71
+  },
+  "unexpected": []
+ },
+ "tag": "decision__jev__front__-12__box",
+ "model_id": "typesafe/jev-1.16",
+ "cost": 7.4613e-05
+}

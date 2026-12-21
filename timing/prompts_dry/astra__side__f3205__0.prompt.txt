@@ -1,0 +1,18 @@
+This image is a zoomed crop from a soccer broadcast replay frame. The crop may be shown rotated by 90 degrees; mark what you see in the image as shown.
+
+It shows the player of the USA team wearing number 10 (dark navy kit) performing a bicycle kick, just before ball contact. His body is in the air. One arm reaches down toward the ground (the "reaching arm"; the other arm may be hidden). One leg swings up and strikes the ball (the "kicking leg"); the other leg is the "trailing leg". A defender or other players may overlap or hide parts of him; mark only this player.
+
+Mark these 13 points. Definitions:
+- head: centre of the head.
+- reach_sho, reach_elb, reach_wri: shoulder joint, elbow joint and wrist of the reaching arm.
+- kick_hip, trail_hip: the hip joint (centre of the femoral head, where the thigh meets the pelvis; not the edge of the shorts and not mid-thigh), of the kicking leg and of the trailing leg.
+- kick_knee, trail_knee: the knee joint centre.
+- kick_ank, trail_ank: the ankle joint, at the level of the ankle bones (malleoli), not the boot.
+- kick_toe, trail_toe: the tip of the boot.
+- ball: the centre of the ball.
+
+Coordinates are [x, y] on a 0-1000 grid over the whole image as shown to you: x = 0 is the left edge and x = 1000 the right edge, y = 0 is the top edge and y = 1000 the bottom edge.
+Give each point a status: "visible" (you can see it), "occluded" (hidden, but you can estimate where it is; give your best estimate) or "cannot_place" (no reasonable estimate; use null for xy).
+
+Reply with strict JSON only, no other text, in this form:
+{"points": {"head": {"xy": [x, y], "status": "visible"}, "reach_sho": {...}, ... all 13 names ...}}

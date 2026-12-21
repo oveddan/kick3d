@@ -1,0 +1,1837 @@
+{
+ "note": "Trailing-leg marks (trail_knee, trail_ank, trail_toe) for every frame from contact -21 to -4 in live, side and front, where the trailing leg swings fast. Placed by eye by an AI agent (Claude) from enlarged crops (live/side 5.5x, front 4.2x) with a pixel grid, without any fitted skeleton drawn on them. Pixel coordinates are in the full 1920x1080 frame at frame = contact + offset (live 273, side 3206, front 2664). Blurred boots are marked mid-blur with sigma_along along angle_deg (image coordinates) and sigma_across; sharp marks have one sigma (1 sd, px). Hidden joints are left out. The low view is not marked: before -12 he is not in its picture, and from -12 to -4 the camera pan blur makes the trailing leg unreadable.",
+ "author": "AI agent (Claude), by eye",
+ "joints": [
+  "trail_knee",
+  "trail_ank",
+  "trail_toe"
+ ],
+ "offsets": [
+  -21,
+  -20,
+  -19,
+  -18,
+  -17,
+  -16,
+  -15,
+  -14,
+  -13,
+  -12,
+  -11,
+  -10,
+  -9,
+  -8,
+  -7,
+  -6,
+  -5,
+  -4
+ ],
+ "views": [
+  "live",
+  "side",
+  "front"
+ ],
+ "contact_frames": {
+  "live": 273,
+  "side": 3206,
+  "front": 2664,
+  "low": 3654
+ },
+ "marks": [
+  {
+   "view": "live",
+   "offset": -21,
+   "frame": 252,
+   "joint": "trail_knee",
+   "xy": [
+    514.6,
+    606.2
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -21,
+   "frame": 252,
+   "joint": "trail_ank",
+   "xy": [
+    506.1,
+    621.9
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -21,
+   "frame": 252,
+   "joint": "trail_toe",
+   "xy": [
+    513.7,
+    630.9
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -20,
+   "frame": 253,
+   "joint": "trail_knee",
+   "xy": [
+    516.4,
+    604.3
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -20,
+   "frame": 253,
+   "joint": "trail_ank",
+   "xy": [
+    506.5,
+    621.4
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -20,
+   "frame": 253,
+   "joint": "trail_toe",
+   "xy": [
+    514.6,
+    631.4
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -19,
+   "frame": 254,
+   "joint": "trail_knee",
+   "xy": [
+    516.8,
+    598.6
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -19,
+   "frame": 254,
+   "joint": "trail_ank",
+   "xy": [
+    509.6,
+    620.2
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -19,
+   "frame": 254,
+   "joint": "trail_toe",
+   "xy": [
+    517.7,
+    632.0
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -18,
+   "frame": 255,
+   "joint": "trail_knee",
+   "xy": [
+    518.6,
+    596.5
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -18,
+   "frame": 255,
+   "joint": "trail_ank",
+   "xy": [
+    511.4,
+    617.2
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -18,
+   "frame": 255,
+   "joint": "trail_toe",
+   "xy": [
+    518.6,
+    629.9
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -17,
+   "frame": 256,
+   "joint": "trail_knee",
+   "xy": [
+    519.9,
+    589.7
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -17,
+   "frame": 256,
+   "joint": "trail_ank",
+   "xy": [
+    515.4,
+    613.1
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -17,
+   "frame": 256,
+   "joint": "trail_toe",
+   "xy": [
+    520.8,
+    627.6
+   ],
+   "sigma_along": 5.0,
+   "sigma_across": 3.0,
+   "angle_deg": 90.0,
+   "blur": true
+  },
+  {
+   "view": "live",
+   "offset": -16,
+   "frame": 257,
+   "joint": "trail_knee",
+   "xy": [
+    519.0,
+    585.5
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -16,
+   "frame": 257,
+   "joint": "trail_ank",
+   "xy": [
+    517.2,
+    608.9
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -16,
+   "frame": 257,
+   "joint": "trail_toe",
+   "xy": [
+    521.7,
+    620.7
+   ],
+   "sigma_along": 5.0,
+   "sigma_across": 3.0,
+   "angle_deg": 90.0,
+   "blur": true
+  },
+  {
+   "view": "live",
+   "offset": -15,
+   "frame": 258,
+   "joint": "trail_knee",
+   "xy": [
+    520.4,
+    581.3
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -15,
+   "frame": 258,
+   "joint": "trail_ank",
+   "xy": [
+    519.5,
+    600.2
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -15,
+   "frame": 258,
+   "joint": "trail_toe",
+   "xy": [
+    521.3,
+    611.1
+   ],
+   "sigma_along": 5.0,
+   "sigma_across": 3.0,
+   "angle_deg": 90.0,
+   "blur": true
+  },
+  {
+   "view": "live",
+   "offset": -14,
+   "frame": 259,
+   "joint": "trail_knee",
+   "xy": [
+    521.4,
+    577.1
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -14,
+   "frame": 259,
+   "joint": "trail_ank",
+   "xy": [
+    521.4,
+    596.9
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "live",
+   "offset": -14,
+   "frame": 259,
+   "joint": "trail_toe",
+   "xy": [
+    522.3,
+    606.0
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "live",
+   "offset": -13,
+   "frame": 260,
+   "joint": "trail_knee",
+   "xy": [
+    521.9,
+    569.3
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -13,
+   "frame": 260,
+   "joint": "trail_ank",
+   "xy": [
+    524.6,
+    588.2
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "live",
+   "offset": -12,
+   "frame": 261,
+   "joint": "trail_knee",
+   "xy": [
+    522.0,
+    566.1
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -12,
+   "frame": 261,
+   "joint": "trail_ank",
+   "xy": [
+    525.6,
+    583.2
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "live",
+   "offset": -11,
+   "frame": 262,
+   "joint": "trail_knee",
+   "xy": [
+    523.3,
+    563.9
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -11,
+   "frame": 262,
+   "joint": "trail_ank",
+   "xy": [
+    530.5,
+    576.5
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "live",
+   "offset": -11,
+   "frame": 262,
+   "joint": "trail_toe",
+   "xy": [
+    541.3,
+    574.7
+   ],
+   "sigma": 7.0
+  },
+  {
+   "view": "live",
+   "offset": -10,
+   "frame": 263,
+   "joint": "trail_knee",
+   "xy": [
+    522.4,
+    561.8
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -10,
+   "frame": 263,
+   "joint": "trail_ank",
+   "xy": [
+    531.4,
+    573.5
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "live",
+   "offset": -10,
+   "frame": 263,
+   "joint": "trail_toe",
+   "xy": [
+    540.4,
+    575.3
+   ],
+   "sigma": 7.0
+  },
+  {
+   "view": "live",
+   "offset": -9,
+   "frame": 264,
+   "joint": "trail_knee",
+   "xy": [
+    522.7,
+    568.0
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -9,
+   "frame": 264,
+   "joint": "trail_ank",
+   "xy": [
+    533.5,
+    573.4
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -9,
+   "frame": 264,
+   "joint": "trail_toe",
+   "xy": [
+    548.8,
+    566.2
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -8,
+   "frame": 265,
+   "joint": "trail_knee",
+   "xy": [
+    522.6,
+    567.0
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -8,
+   "frame": 265,
+   "joint": "trail_ank",
+   "xy": [
+    535.2,
+    574.2
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -8,
+   "frame": 265,
+   "joint": "trail_toe",
+   "xy": [
+    549.7,
+    567.0
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -7,
+   "frame": 266,
+   "joint": "trail_knee",
+   "xy": [
+    521.9,
+    566.2
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -7,
+   "frame": 266,
+   "joint": "trail_ank",
+   "xy": [
+    535.4,
+    574.3
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -7,
+   "frame": 266,
+   "joint": "trail_toe",
+   "xy": [
+    552.6,
+    567.1
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -6,
+   "frame": 267,
+   "joint": "trail_knee",
+   "xy": [
+    520.8,
+    568.1
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -6,
+   "frame": 267,
+   "joint": "trail_ank",
+   "xy": [
+    536.1,
+    576.2
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -6,
+   "frame": 267,
+   "joint": "trail_toe",
+   "xy": [
+    552.4,
+    570.8
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -5,
+   "frame": 268,
+   "joint": "trail_knee",
+   "xy": [
+    522.7,
+    567.4
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "live",
+   "offset": -5,
+   "frame": 268,
+   "joint": "trail_ank",
+   "xy": [
+    534.4,
+    578.2
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -5,
+   "frame": 268,
+   "joint": "trail_toe",
+   "xy": [
+    552.5,
+    573.7
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -4,
+   "frame": 269,
+   "joint": "trail_knee",
+   "xy": [
+    521.4,
+    567.7
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "live",
+   "offset": -4,
+   "frame": 269,
+   "joint": "trail_ank",
+   "xy": [
+    532.2,
+    580.3
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -4,
+   "frame": 269,
+   "joint": "trail_toe",
+   "xy": [
+    550.3,
+    577.6
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -21,
+   "frame": 3185,
+   "joint": "trail_knee",
+   "xy": [
+    1019.4,
+    523.9
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "side",
+   "offset": -21,
+   "frame": 3185,
+   "joint": "trail_ank",
+   "xy": [
+    1003.1,
+    547.3
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "side",
+   "offset": -21,
+   "frame": 3185,
+   "joint": "trail_toe",
+   "xy": [
+    995.0,
+    549.1
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "side",
+   "offset": -20,
+   "frame": 3186,
+   "joint": "trail_knee",
+   "xy": [
+    1022.9,
+    520.7
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "side",
+   "offset": -20,
+   "frame": 3186,
+   "joint": "trail_ank",
+   "xy": [
+    1006.3,
+    547.2
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "side",
+   "offset": -20,
+   "frame": 3186,
+   "joint": "trail_toe",
+   "xy": [
+    1000.0,
+    548.5
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "side",
+   "offset": -19,
+   "frame": 3187,
+   "joint": "trail_knee",
+   "xy": [
+    1022.8,
+    518.2
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "side",
+   "offset": -19,
+   "frame": 3187,
+   "joint": "trail_ank",
+   "xy": [
+    1016.8,
+    542.5
+   ],
+   "sigma_along": 6.0,
+   "sigma_across": 4.0,
+   "angle_deg": 90.0,
+   "blur": true
+  },
+  {
+   "view": "side",
+   "offset": -19,
+   "frame": 3187,
+   "joint": "trail_toe",
+   "xy": [
+    1008.7,
+    550.7
+   ],
+   "sigma_along": 6.0,
+   "sigma_across": 4.0,
+   "angle_deg": 90.0,
+   "blur": true
+  },
+  {
+   "view": "side",
+   "offset": -18,
+   "frame": 3188,
+   "joint": "trail_knee",
+   "xy": [
+    1024.2,
+    514.2
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "side",
+   "offset": -18,
+   "frame": 3188,
+   "joint": "trail_ank",
+   "xy": [
+    1023.4,
+    541.3
+   ],
+   "sigma_along": 6.0,
+   "sigma_across": 4.0,
+   "angle_deg": -60.0,
+   "blur": true
+  },
+  {
+   "view": "side",
+   "offset": -18,
+   "frame": 3188,
+   "joint": "trail_toe",
+   "xy": [
+    1020.7,
+    554.9
+   ],
+   "sigma_along": 7.0,
+   "sigma_across": 4.0,
+   "angle_deg": -60.0,
+   "blur": true
+  },
+  {
+   "view": "side",
+   "offset": -17,
+   "frame": 3189,
+   "joint": "trail_knee",
+   "xy": [
+    1026.8,
+    516.6
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -17,
+   "frame": 3189,
+   "joint": "trail_ank",
+   "xy": [
+    1026.8,
+    538.2
+   ],
+   "sigma_along": 6.0,
+   "sigma_across": 4.0,
+   "angle_deg": -45.0,
+   "blur": true
+  },
+  {
+   "view": "side",
+   "offset": -17,
+   "frame": 3189,
+   "joint": "trail_toe",
+   "xy": [
+    1029.5,
+    548.2
+   ],
+   "sigma_along": 7.0,
+   "sigma_across": 4.0,
+   "angle_deg": -45.0,
+   "blur": true
+  },
+  {
+   "view": "side",
+   "offset": -16,
+   "frame": 3190,
+   "joint": "trail_knee",
+   "xy": [
+    1028.9,
+    513.3
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -16,
+   "frame": 3190,
+   "joint": "trail_ank",
+   "xy": [
+    1028.9,
+    534.0
+   ],
+   "sigma_along": 5.0,
+   "sigma_across": 4.0,
+   "angle_deg": -40.0,
+   "blur": true
+  },
+  {
+   "view": "side",
+   "offset": -16,
+   "frame": 3190,
+   "joint": "trail_toe",
+   "xy": [
+    1035.2,
+    544.0
+   ],
+   "sigma_along": 7.0,
+   "sigma_across": 4.0,
+   "angle_deg": -40.0,
+   "blur": true
+  },
+  {
+   "view": "side",
+   "offset": -15,
+   "frame": 3191,
+   "joint": "trail_knee",
+   "xy": [
+    1031.3,
+    507.4
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -15,
+   "frame": 3191,
+   "joint": "trail_ank",
+   "xy": [
+    1034.0,
+    529.0
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -15,
+   "frame": 3191,
+   "joint": "trail_toe",
+   "xy": [
+    1045.8,
+    535.4
+   ],
+   "sigma_along": 6.0,
+   "sigma_across": 3.0,
+   "angle_deg": 0.0,
+   "blur": true
+  },
+  {
+   "view": "side",
+   "offset": -14,
+   "frame": 3192,
+   "joint": "trail_knee",
+   "xy": [
+    1032.0,
+    504.4
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -14,
+   "frame": 3192,
+   "joint": "trail_ank",
+   "xy": [
+    1038.8,
+    523.9
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -14,
+   "frame": 3192,
+   "joint": "trail_toe",
+   "xy": [
+    1049.7,
+    529.4
+   ],
+   "sigma_along": 6.0,
+   "sigma_across": 3.0,
+   "angle_deg": 0.0,
+   "blur": true
+  },
+  {
+   "view": "side",
+   "offset": -13,
+   "frame": 3193,
+   "joint": "trail_knee",
+   "xy": [
+    1033.1,
+    499.0
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -13,
+   "frame": 3193,
+   "joint": "trail_ank",
+   "xy": [
+    1043.9,
+    516.1
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -13,
+   "frame": 3193,
+   "joint": "trail_toe",
+   "xy": [
+    1058.0,
+    519.2
+   ],
+   "sigma_along": 5.0,
+   "sigma_across": 3.0,
+   "angle_deg": 0.0,
+   "blur": true
+  },
+  {
+   "view": "side",
+   "offset": -12,
+   "frame": 3194,
+   "joint": "trail_knee",
+   "xy": [
+    1035.1,
+    495.8
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -12,
+   "frame": 3194,
+   "joint": "trail_ank",
+   "xy": [
+    1047.7,
+    511.1
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -12,
+   "frame": 3194,
+   "joint": "trail_toe",
+   "xy": [
+    1062.2,
+    510.2
+   ],
+   "sigma_along": 5.0,
+   "sigma_across": 3.0,
+   "angle_deg": 0.0,
+   "blur": true
+  },
+  {
+   "view": "side",
+   "offset": -11,
+   "frame": 3195,
+   "joint": "trail_knee",
+   "xy": [
+    1033.7,
+    495.4
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -11,
+   "frame": 3195,
+   "joint": "trail_ank",
+   "xy": [
+    1049.9,
+    508.9
+   ],
+   "sigma": 3.0
+  },
+  {
+   "view": "side",
+   "offset": -11,
+   "frame": 3195,
+   "joint": "trail_toe",
+   "xy": [
+    1064.4,
+    501.7
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -10,
+   "frame": 3196,
+   "joint": "trail_knee",
+   "xy": [
+    1034.6,
+    494.3
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -10,
+   "frame": 3196,
+   "joint": "trail_ank",
+   "xy": [
+    1054.4,
+    504.2
+   ],
+   "sigma": 3.0
+  },
+  {
+   "view": "side",
+   "offset": -10,
+   "frame": 3196,
+   "joint": "trail_toe",
+   "xy": [
+    1068.9,
+    491.6
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -9,
+   "frame": 3197,
+   "joint": "trail_knee",
+   "xy": [
+    1034.0,
+    493.2
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -9,
+   "frame": 3197,
+   "joint": "trail_ank",
+   "xy": [
+    1055.6,
+    501.3
+   ],
+   "sigma": 3.0
+  },
+  {
+   "view": "side",
+   "offset": -9,
+   "frame": 3197,
+   "joint": "trail_toe",
+   "xy": [
+    1070.1,
+    490.5
+   ],
+   "sigma": 3.0
+  },
+  {
+   "view": "side",
+   "offset": -8,
+   "frame": 3198,
+   "joint": "trail_knee",
+   "xy": [
+    1034.8,
+    493.1
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -8,
+   "frame": 3198,
+   "joint": "trail_ank",
+   "xy": [
+    1057.3,
+    501.2
+   ],
+   "sigma": 3.0
+  },
+  {
+   "view": "side",
+   "offset": -8,
+   "frame": 3198,
+   "joint": "trail_toe",
+   "xy": [
+    1071.8,
+    490.4
+   ],
+   "sigma": 3.0
+  },
+  {
+   "view": "side",
+   "offset": -7,
+   "frame": 3199,
+   "joint": "trail_knee",
+   "xy": [
+    1035.1,
+    493.2
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -7,
+   "frame": 3199,
+   "joint": "trail_ank",
+   "xy": [
+    1058.5,
+    502.2
+   ],
+   "sigma": 3.0
+  },
+  {
+   "view": "side",
+   "offset": -7,
+   "frame": 3199,
+   "joint": "trail_toe",
+   "xy": [
+    1073.0,
+    493.2
+   ],
+   "sigma": 3.0
+  },
+  {
+   "view": "side",
+   "offset": -6,
+   "frame": 3200,
+   "joint": "trail_knee",
+   "xy": [
+    1034.0,
+    494.2
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -6,
+   "frame": 3200,
+   "joint": "trail_ank",
+   "xy": [
+    1058.3,
+    503.2
+   ],
+   "sigma": 3.0
+  },
+  {
+   "view": "side",
+   "offset": -6,
+   "frame": 3200,
+   "joint": "trail_toe",
+   "xy": [
+    1073.7,
+    497.8
+   ],
+   "sigma": 3.0
+  },
+  {
+   "view": "side",
+   "offset": -5,
+   "frame": 3201,
+   "joint": "trail_knee",
+   "xy": [
+    1033.2,
+    495.4
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -5,
+   "frame": 3201,
+   "joint": "trail_ank",
+   "xy": [
+    1057.6,
+    507.1
+   ],
+   "sigma": 3.0
+  },
+  {
+   "view": "side",
+   "offset": -5,
+   "frame": 3201,
+   "joint": "trail_toe",
+   "xy": [
+    1073.9,
+    501.7
+   ],
+   "sigma": 3.0
+  },
+  {
+   "view": "side",
+   "offset": -4,
+   "frame": 3202,
+   "joint": "trail_knee",
+   "xy": [
+    1033.0,
+    495.6
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -4,
+   "frame": 3202,
+   "joint": "trail_ank",
+   "xy": [
+    1057.3,
+    509.1
+   ],
+   "sigma": 3.0
+  },
+  {
+   "view": "side",
+   "offset": -4,
+   "frame": 3202,
+   "joint": "trail_toe",
+   "xy": [
+    1073.6,
+    505.5
+   ],
+   "sigma": 3.0
+  },
+  {
+   "view": "front",
+   "offset": -21,
+   "frame": 2643,
+   "joint": "trail_knee",
+   "xy": [
+    437.0,
+    772.2
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "front",
+   "offset": -21,
+   "frame": 2643,
+   "joint": "trail_ank",
+   "xy": [
+    445.2,
+    801.7
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "front",
+   "offset": -21,
+   "frame": 2643,
+   "joint": "trail_toe",
+   "xy": [
+    468.8,
+    819.4
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "front",
+   "offset": -20,
+   "frame": 2644,
+   "joint": "trail_knee",
+   "xy": [
+    446.4,
+    770.2
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "front",
+   "offset": -20,
+   "frame": 2644,
+   "joint": "trail_ank",
+   "xy": [
+    451.2,
+    799.7
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "front",
+   "offset": -20,
+   "frame": 2644,
+   "joint": "trail_toe",
+   "xy": [
+    470.1,
+    820.9
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "front",
+   "offset": -19,
+   "frame": 2645,
+   "joint": "trail_knee",
+   "xy": [
+    453.0,
+    759.1
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "front",
+   "offset": -19,
+   "frame": 2645,
+   "joint": "trail_ank",
+   "xy": [
+    456.6,
+    794.5
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "front",
+   "offset": -19,
+   "frame": 2645,
+   "joint": "trail_toe",
+   "xy": [
+    469.6,
+    820.5
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "front",
+   "offset": -18,
+   "frame": 2646,
+   "joint": "trail_knee",
+   "xy": [
+    462.9,
+    752.2
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "front",
+   "offset": -18,
+   "frame": 2646,
+   "joint": "trail_ank",
+   "xy": [
+    460.5,
+    790.0
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "front",
+   "offset": -18,
+   "frame": 2646,
+   "joint": "trail_toe",
+   "xy": [
+    466.4,
+    814.8
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "front",
+   "offset": -17,
+   "frame": 2647,
+   "joint": "trail_knee",
+   "xy": [
+    470.7,
+    743.2
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "front",
+   "offset": -17,
+   "frame": 2647,
+   "joint": "trail_ank",
+   "xy": [
+    463.6,
+    779.8
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "front",
+   "offset": -17,
+   "frame": 2647,
+   "joint": "trail_toe",
+   "xy": [
+    461.2,
+    810.5
+   ],
+   "sigma_along": 6.0,
+   "sigma_across": 4.0,
+   "angle_deg": 90.0,
+   "blur": true
+  },
+  {
+   "view": "front",
+   "offset": -16,
+   "frame": 2648,
+   "joint": "trail_knee",
+   "xy": [
+    480.3,
+    738.0
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "front",
+   "offset": -16,
+   "frame": 2648,
+   "joint": "trail_ank",
+   "xy": [
+    467.3,
+    771.0
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "front",
+   "offset": -16,
+   "frame": 2648,
+   "joint": "trail_toe",
+   "xy": [
+    463.8,
+    795.8
+   ],
+   "sigma_along": 6.0,
+   "sigma_across": 4.0,
+   "angle_deg": 90.0,
+   "blur": true
+  },
+  {
+   "view": "front",
+   "offset": -15,
+   "frame": 2649,
+   "joint": "trail_knee",
+   "xy": [
+    488.9,
+    726.0
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "front",
+   "offset": -15,
+   "frame": 2649,
+   "joint": "trail_ank",
+   "xy": [
+    473.6,
+    757.8
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "front",
+   "offset": -15,
+   "frame": 2649,
+   "joint": "trail_toe",
+   "xy": [
+    467.7,
+    781.5
+   ],
+   "sigma_along": 6.0,
+   "sigma_across": 4.0,
+   "angle_deg": 90.0,
+   "blur": true
+  },
+  {
+   "view": "front",
+   "offset": -14,
+   "frame": 2650,
+   "joint": "trail_knee",
+   "xy": [
+    498.1,
+    718.7
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "front",
+   "offset": -14,
+   "frame": 2650,
+   "joint": "trail_ank",
+   "xy": [
+    478.0,
+    747.0
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "front",
+   "offset": -14,
+   "frame": 2650,
+   "joint": "trail_toe",
+   "xy": [
+    474.4,
+    763.6
+   ],
+   "sigma_along": 6.0,
+   "sigma_across": 4.0,
+   "angle_deg": 90.0,
+   "blur": true
+  },
+  {
+   "view": "front",
+   "offset": -13,
+   "frame": 2651,
+   "joint": "trail_knee",
+   "xy": [
+    501.8,
+    706.7
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "front",
+   "offset": -13,
+   "frame": 2651,
+   "joint": "trail_ank",
+   "xy": [
+    482.9,
+    738.6
+   ],
+   "sigma": 7.0
+  },
+  {
+   "view": "front",
+   "offset": -12,
+   "frame": 2652,
+   "joint": "trail_knee",
+   "xy": [
+    508.3,
+    700.4
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "front",
+   "offset": -12,
+   "frame": 2652,
+   "joint": "trail_ank",
+   "xy": [
+    489.4,
+    731.1
+   ],
+   "sigma": 7.0
+  },
+  {
+   "view": "front",
+   "offset": -11,
+   "frame": 2653,
+   "joint": "trail_knee",
+   "xy": [
+    509.7,
+    694.8
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "front",
+   "offset": -11,
+   "frame": 2653,
+   "joint": "trail_ank",
+   "xy": [
+    497.9,
+    704.2
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "front",
+   "offset": -11,
+   "frame": 2653,
+   "joint": "trail_toe",
+   "xy": [
+    492.0,
+    720.8
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "front",
+   "offset": -10,
+   "frame": 2654,
+   "joint": "trail_knee",
+   "xy": [
+    517.6,
+    690.0
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "front",
+   "offset": -10,
+   "frame": 2654,
+   "joint": "trail_ank",
+   "xy": [
+    505.8,
+    699.4
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "front",
+   "offset": -10,
+   "frame": 2654,
+   "joint": "trail_toe",
+   "xy": [
+    498.7,
+    713.6
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "front",
+   "offset": -9,
+   "frame": 2655,
+   "joint": "trail_knee",
+   "xy": [
+    525.0,
+    687.3
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "front",
+   "offset": -9,
+   "frame": 2655,
+   "joint": "trail_ank",
+   "xy": [
+    517.9,
+    690.9
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "front",
+   "offset": -9,
+   "frame": 2655,
+   "joint": "trail_toe",
+   "xy": [
+    509.7,
+    709.8
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "front",
+   "offset": -8,
+   "frame": 2656,
+   "joint": "trail_knee",
+   "xy": [
+    530.0,
+    683.1
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "front",
+   "offset": -8,
+   "frame": 2656,
+   "joint": "trail_ank",
+   "xy": [
+    525.2,
+    691.4
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "front",
+   "offset": -8,
+   "frame": 2656,
+   "joint": "trail_toe",
+   "xy": [
+    507.5,
+    705.6
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "front",
+   "offset": -7,
+   "frame": 2657,
+   "joint": "trail_knee",
+   "xy": [
+    536.8,
+    684.5
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "front",
+   "offset": -7,
+   "frame": 2657,
+   "joint": "trail_ank",
+   "xy": [
+    529.7,
+    690.4
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "front",
+   "offset": -7,
+   "frame": 2657,
+   "joint": "trail_toe",
+   "xy": [
+    509.6,
+    706.9
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "front",
+   "offset": -6,
+   "frame": 2658,
+   "joint": "trail_knee",
+   "xy": [
+    538.7,
+    683.1
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "front",
+   "offset": -6,
+   "frame": 2658,
+   "joint": "trail_ank",
+   "xy": [
+    531.6,
+    693.8
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "front",
+   "offset": -6,
+   "frame": 2658,
+   "joint": "trail_toe",
+   "xy": [
+    508.0,
+    709.1
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "front",
+   "offset": -5,
+   "frame": 2659,
+   "joint": "trail_knee",
+   "xy": [
+    539.1,
+    681.8
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "front",
+   "offset": -5,
+   "frame": 2659,
+   "joint": "trail_ank",
+   "xy": [
+    532.0,
+    695.9
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "front",
+   "offset": -5,
+   "frame": 2659,
+   "joint": "trail_toe",
+   "xy": [
+    506.1,
+    708.9
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "front",
+   "offset": -4,
+   "frame": 2660,
+   "joint": "trail_knee",
+   "xy": [
+    538.4,
+    684.8
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "front",
+   "offset": -4,
+   "frame": 2660,
+   "joint": "trail_ank",
+   "xy": [
+    526.6,
+    698.9
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "front",
+   "offset": -4,
+   "frame": 2660,
+   "joint": "trail_toe",
+   "xy": [
+    498.3,
+    710.8
+   ],
+   "sigma": 4.0
+  }
+ ]
+}

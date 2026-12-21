@@ -1,0 +1,173 @@
+{
+ "video": "pulisic-bicycle-kick.mp4",
+ "shot": {
+  "first": 3362,
+  "last_clean": 3785,
+  "transitions": [
+   [
+    3352,
+    3361
+   ],
+   [
+    3786,
+    3798
+   ]
+  ],
+  "repeat": [
+   3774,
+   3775
+  ]
+ },
+ "contact_frame": 3654,
+ "how": "Hand traces (rough polylines, full-res pixels) on 3710 and 3740 and the six-yard front at contact; they seed the solve. Lines in every other frame are found by carrying the seed camera through background registration and snapping onto the paint (solve_low.py). Line names follow the template: viewed from the pitch, post_right is the LEFT post in the image.",
+ "seed_frames": {
+  "3740": {
+   "post_right": [
+    [
+     465,
+     780
+    ],
+    [
+     447,
+     195
+    ]
+   ],
+   "post_left": [
+    [
+     985,
+     700
+    ],
+    [
+     985,
+     212
+    ]
+   ],
+   "crossbar": [
+    [
+     450,
+     192
+    ],
+    [
+     985,
+     212
+    ]
+   ],
+   "goal_line": [
+    [
+     0,
+     838
+    ],
+    [
+     465,
+     780
+    ],
+    [
+     985,
+     705
+    ],
+    [
+     1920,
+     578
+    ]
+   ],
+   "six_front": [
+    [
+     1400,
+     850
+    ],
+    [
+     1920,
+     722
+    ]
+   ],
+   "six_right": [
+    [
+     0,
+     862
+    ],
+    [
+     1400,
+     850
+    ]
+   ]
+  },
+  "3710": {
+   "post_right": [
+    [
+     240,
+     780
+    ],
+    [
+     225,
+     185
+    ]
+   ],
+   "post_left": [
+    [
+     770,
+     700
+    ],
+    [
+     770,
+     210
+    ]
+   ],
+   "crossbar": [
+    [
+     225,
+     185
+    ],
+    [
+     770,
+     210
+    ]
+   ],
+   "goal_line": [
+    [
+     240,
+     780
+    ],
+    [
+     770,
+     705
+    ],
+    [
+     1920,
+     568
+    ]
+   ],
+   "six_front": [
+    [
+     1180,
+     846
+    ],
+    [
+     1920,
+     700
+    ]
+   ],
+   "six_right": [
+    [
+     0,
+     858
+    ],
+    [
+     1180,
+     846
+    ]
+   ]
+  },
+  "3654": {
+   "six_front": [
+    [
+     300,
+     1052
+    ],
+    [
+     1290,
+     820
+    ]
+   ]
+  }
+ }
+}

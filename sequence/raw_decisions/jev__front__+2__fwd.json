@@ -1,0 +1,208 @@
+{
+ "response": {
+  "model": "typesafe/jev-1.16-20261216",
+  "answers": {
+   "player_present": {
+    "type": "noul",
+    "noul": 0.71
+   },
+   "whole_body_inside": {
+    "type": "noul",
+    "noul": 0.69
+   },
+   "defender_covers_kick_leg": {
+    "type": "noul",
+    "noul": 0.04
+   },
+   "defender_covers_trail_leg": {
+    "type": "noul",
+    "noul": 0.04
+   },
+   "defender_covers_hips": {
+    "type": "noul",
+    "noul": 0.08
+   },
+   "heavy_blur_kick_foot": {
+    "type": "noul",
+    "noul": 0.86
+   },
+   "leg_kick_hip": {
+    "type": "choice",
+    "choice": "visible",
+    "probabilities": {
+     "visible": 0.81,
+     "hidden": 0.18,
+     "out_of_frame": 0.01
+    },
+    "confidence": 0.72
+   },
+   "leg_kick_knee": {
+    "type": "choice",
+    "choice": "visible",
+    "probabilities": {
+     "visible": 0.89,
+     "hidden": 0.05,
+     "out_of_frame": 0.06
+    },
+    "confidence": 0.83
+   },
+   "leg_kick_ank": {
+    "type": "choice",
+    "choice": "visible",
+    "probabilities": {
+     "visible": 0.9,
+     "hidden": 0.03,
+     "out_of_frame": 0.07
+    },
+    "confidence": 0.85
+   },
+   "leg_kick_toe": {
+    "type": "choice",
+    "choice": "visible",
+    "probabilities": {
+     "visible": 0.9,
+     "hidden": 0.02,
+     "out_of_frame": 0.08
+    },
+    "confidence": 0.85
+   },
+   "leg_trail_hip": {
+    "type": "choice",
+    "choice": "visible",
+    "probabilities": {
+     "visible": 0.72,
+     "hidden": 0.27,
+     "out_of_frame": 0.01
+    },
+    "confidence": 0.58
+   },
+   "leg_trail_knee": {
+    "type": "choice",
+    "choice": "visible",
+    "probabilities": {
+     "visible": 0.88,
+     "hidden": 0.08,
+     "out_of_frame": 0.04
+    },
+    "confidence": 0.82
+   },
+   "leg_trail_ank": {
+    "type": "choice",
+    "choice": "visible",
+    "probabilities": {
+     "visible": 0.88,
+     "hidden": 0.06,
+     "out_of_frame": 0.06
+    },
+    "confidence": 0.82
+   },
+   "leg_trail_toe": {
+    "type": "choice",
+    "choice": "visible",
+    "probabilities": {
+     "visible": 0.91,
+     "hidden": 0.02,
+     "out_of_frame": 0.07
+    },
+    "confidence": 0.86
+   },
+   "usable": {
+    "type": "score",
+    "score": 2.77,
+    "legend": {
+     "0": "Not usable: the player is missing or mostly hidden",
+     "1": "Poor: many body points cannot be located",
+     "2": "Fair: some body points are unclear",
+     "3": "Good: most body points can be located",
+     "4": "Very good: all body points can be located"
+    },
+    "probabilities": {
+     "0": 0.01,
+     "1": 0.09,
+     "2": 0.26,
+     "3": 0.41,
+     "4": 0.23
+    },
+    "confidence": 0.42
+   }
+  },
+  "usage": {
+   "input_tokens": 4839,
+   "output_tokens": 467,
+   "cost": 0.000101619,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.000203238,
+    "upstream_inference_prompt_cost": 0.000203238,
+    "upstream_inference_completions_cost": 0
+   }
+  },
+  "id": "gen-dec-1797532049-D13fvyqs7xoSacmk4T7o",
+  "provider": "TypeSafe"
+ },
+ "summary": {
+  "noul": {
+   "player_present": 0.71,
+   "whole_body_inside": 0.69,
+   "defender_covers_kick_leg": 0.04,
+   "defender_covers_trail_leg": 0.04,
+   "defender_covers_hips": 0.08,
+   "heavy_blur_kick_foot": 0.86
+  },
+  "leg": {
+   "kick_hip": {
+    "visible": 0.81,
+    "hidden": 0.18,
+    "out_of_frame": 0.01
+   },
+   "kick_knee": {
+    "visible": 0.89,
+    "hidden": 0.05,
+    "out_of_frame": 0.06
+   },
+   "kick_ank": {
+    "visible": 0.9,
+    "hidden": 0.03,
+    "out_of_frame": 0.07
+   },
+   "kick_toe": {
+    "visible": 0.9,
+    "hidden": 0.02,
+    "out_of_frame": 0.08
+   },
+   "trail_hip": {
+    "visible": 0.72,
+    "hidden": 0.27,
+    "out_of_frame": 0.01
+   },
+   "trail_knee": {
+    "visible": 0.88,
+    "hidden": 0.08,
+    "out_of_frame": 0.04
+   },
+   "trail_ank": {
+    "visible": 0.88,
+    "hidden": 0.06,
+    "out_of_frame": 0.06
+   },
+   "trail_toe": {
+    "visible": 0.91,
+    "hidden": 0.02,
+    "out_of_frame": 0.07
+   }
+  },
+  "usable": 2.7600000000000002,
+  "usable_probs": {
+   "0": 0.01,
+   "1": 0.09,
+   "2": 0.26,
+   "3": 0.41,
+   "4": 0.23
+  },
+  "box": null,
+  "unexpected": []
+ },
+ "tag": "decision__jev__front__+2__fwd",
+ "model_id": "typesafe/jev-1.16",
+ "cost": 0.000101619
+}

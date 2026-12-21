@@ -1,0 +1,1956 @@
+{
+ "note": "Kicking-leg marks (kick_knee, kick_ank, kick_toe) for every frame from contact -10 to +6 in live, side, front and low. Placed by eye by an AI agent (Claude) from enlarged crops of the video frames (side/live 6x, front 4.5x, low 2x) with a pixel grid, without any fitted skeleton drawn on them. Pixel coordinates are in the full 1920x1080 frame of each replay at frame = contact + offset (live 273, side 3206, front 2664, low 3654). Smeared (motion-blurred) boots are marked at the middle of the blur (mid-exposure) with an elongated uncertainty: sigma_along along the blur direction (angle_deg, image coordinates, 0 = to the right, 90 = down) and sigma_across across it. Sharp marks have one sigma. Hidden or unreadable joints are left out (not guessed); the low view near contact is mostly unreadable (camera pan blur), so it has few marks. sigma is 1 sd in px.",
+ "author": "AI agent (Claude), by eye",
+ "joints": [
+  "kick_knee",
+  "kick_ank",
+  "kick_toe"
+ ],
+ "offsets": [
+  -10,
+  -9,
+  -8,
+  -7,
+  -6,
+  -5,
+  -4,
+  -3,
+  -2,
+  -1,
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "contact_frames": {
+  "live": 273,
+  "side": 3206,
+  "front": 2664,
+  "low": 3654
+ },
+ "marks": [
+  {
+   "view": "live",
+   "offset": -10,
+   "frame": 263,
+   "joint": "kick_knee",
+   "xy": [
+    496.7,
+    585.3
+   ],
+   "sigma": 3.0
+  },
+  {
+   "view": "live",
+   "offset": -10,
+   "frame": 263,
+   "joint": "kick_ank",
+   "xy": [
+    489.2,
+    610.3
+   ],
+   "sigma": 3.0
+  },
+  {
+   "view": "live",
+   "offset": -10,
+   "frame": 263,
+   "joint": "kick_toe",
+   "xy": [
+    494.7,
+    629.8
+   ],
+   "sigma": 3.0
+  },
+  {
+   "view": "live",
+   "offset": -9,
+   "frame": 264,
+   "joint": "kick_knee",
+   "xy": [
+    499.2,
+    578.7
+   ],
+   "sigma": 3.0
+  },
+  {
+   "view": "live",
+   "offset": -9,
+   "frame": 264,
+   "joint": "kick_ank",
+   "xy": [
+    489.2,
+    601.7
+   ],
+   "sigma": 3.0
+  },
+  {
+   "view": "live",
+   "offset": -9,
+   "frame": 264,
+   "joint": "kick_toe",
+   "xy": [
+    492.5,
+    622.5
+   ],
+   "sigma": 3.0
+  },
+  {
+   "view": "live",
+   "offset": -8,
+   "frame": 265,
+   "joint": "kick_knee",
+   "xy": [
+    500.8,
+    572.7
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "live",
+   "offset": -8,
+   "frame": 265,
+   "joint": "kick_ank",
+   "xy": [
+    490.0,
+    591.8
+   ],
+   "sigma": 3.0
+  },
+  {
+   "view": "live",
+   "offset": -8,
+   "frame": 265,
+   "joint": "kick_toe",
+   "xy": [
+    487.5,
+    614.3
+   ],
+   "sigma_along": 5.0,
+   "sigma_across": 3.0,
+   "angle_deg": 90.0,
+   "blur": true
+  },
+  {
+   "view": "live",
+   "offset": -7,
+   "frame": 266,
+   "joint": "kick_knee",
+   "xy": [
+    501.7,
+    566.0
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "live",
+   "offset": -7,
+   "frame": 266,
+   "joint": "kick_ank",
+   "xy": [
+    491.7,
+    581.8
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": -7,
+   "frame": 266,
+   "joint": "kick_toe",
+   "xy": [
+    485.0,
+    602.7
+   ],
+   "sigma_along": 6.0,
+   "sigma_across": 3.0,
+   "angle_deg": 90.0,
+   "blur": true
+  },
+  {
+   "view": "live",
+   "offset": -6,
+   "frame": 267,
+   "joint": "kick_knee",
+   "xy": [
+    504.5,
+    551.7
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "live",
+   "offset": -6,
+   "frame": 267,
+   "joint": "kick_ank",
+   "xy": [
+    490.3,
+    570.8
+   ],
+   "sigma_along": 6.0,
+   "sigma_across": 3.0,
+   "angle_deg": 90.0,
+   "blur": true
+  },
+  {
+   "view": "live",
+   "offset": -6,
+   "frame": 267,
+   "joint": "kick_toe",
+   "xy": [
+    487.8,
+    587.5
+   ],
+   "sigma_along": 6.0,
+   "sigma_across": 3.0,
+   "angle_deg": 90.0,
+   "blur": true
+  },
+  {
+   "view": "live",
+   "offset": -5,
+   "frame": 268,
+   "joint": "kick_knee",
+   "xy": [
+    504.3,
+    542.3
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "live",
+   "offset": -5,
+   "frame": 268,
+   "joint": "kick_ank",
+   "xy": [
+    491.8,
+    559.8
+   ],
+   "sigma_along": 8.0,
+   "sigma_across": 3.0,
+   "angle_deg": 90.0,
+   "blur": true
+  },
+  {
+   "view": "live",
+   "offset": -5,
+   "frame": 268,
+   "joint": "kick_toe",
+   "xy": [
+    489.3,
+    569.8
+   ],
+   "sigma_along": 8.0,
+   "sigma_across": 3.0,
+   "angle_deg": 90.0,
+   "blur": true
+  },
+  {
+   "view": "live",
+   "offset": -4,
+   "frame": 269,
+   "joint": "kick_knee",
+   "xy": [
+    506.5,
+    533.0
+   ],
+   "sigma": 7.0
+  },
+  {
+   "view": "live",
+   "offset": -4,
+   "frame": 269,
+   "joint": "kick_ank",
+   "xy": [
+    495.7,
+    548.0
+   ],
+   "sigma_along": 9.0,
+   "sigma_across": 4.0,
+   "angle_deg": 90.0,
+   "blur": true
+  },
+  {
+   "view": "live",
+   "offset": -4,
+   "frame": 269,
+   "joint": "kick_toe",
+   "xy": [
+    494.0,
+    556.3
+   ],
+   "sigma_along": 9.0,
+   "sigma_across": 4.0,
+   "angle_deg": 90.0,
+   "blur": true
+  },
+  {
+   "view": "live",
+   "offset": -3,
+   "frame": 270,
+   "joint": "kick_ank",
+   "xy": [
+    498.0,
+    538.7
+   ],
+   "sigma_along": 9.0,
+   "sigma_across": 4.0,
+   "angle_deg": 90.0,
+   "blur": true
+  },
+  {
+   "view": "live",
+   "offset": -3,
+   "frame": 270,
+   "joint": "kick_toe",
+   "xy": [
+    498.3,
+    529.5
+   ],
+   "sigma_along": 9.0,
+   "sigma_across": 4.0,
+   "angle_deg": 90.0,
+   "blur": true
+  },
+  {
+   "view": "live",
+   "offset": -2,
+   "frame": 271,
+   "joint": "kick_ank",
+   "xy": [
+    504.5,
+    526.8
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "live",
+   "offset": -2,
+   "frame": 271,
+   "joint": "kick_toe",
+   "xy": [
+    507.8,
+    520.2
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "live",
+   "offset": -1,
+   "frame": 272,
+   "joint": "kick_knee",
+   "xy": [
+    499.0,
+    528.3
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "live",
+   "offset": -1,
+   "frame": 272,
+   "joint": "kick_ank",
+   "xy": [
+    509.0,
+    514.2
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "live",
+   "offset": -1,
+   "frame": 272,
+   "joint": "kick_toe",
+   "xy": [
+    517.3,
+    501.7
+   ],
+   "sigma_along": 9.0,
+   "sigma_across": 4.0,
+   "angle_deg": -60.0,
+   "blur": true
+  },
+  {
+   "view": "live",
+   "offset": 0,
+   "frame": 273,
+   "joint": "kick_knee",
+   "xy": [
+    498.7,
+    525.2
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "live",
+   "offset": 0,
+   "frame": 273,
+   "joint": "kick_ank",
+   "xy": [
+    514.5,
+    505.2
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": 0,
+   "frame": 273,
+   "joint": "kick_toe",
+   "xy": [
+    521.2,
+    488.5
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "live",
+   "offset": 1,
+   "frame": 274,
+   "joint": "kick_knee",
+   "xy": [
+    498.2,
+    527.0
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "live",
+   "offset": 1,
+   "frame": 274,
+   "joint": "kick_ank",
+   "xy": [
+    514.8,
+    500.0
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": 1,
+   "frame": 274,
+   "joint": "kick_toe",
+   "xy": [
+    523.2,
+    484.5
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "live",
+   "offset": 2,
+   "frame": 275,
+   "joint": "kick_knee",
+   "xy": [
+    495.7,
+    527.8
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "live",
+   "offset": 2,
+   "frame": 275,
+   "joint": "kick_ank",
+   "xy": [
+    514.8,
+    498.3
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": 2,
+   "frame": 275,
+   "joint": "kick_toe",
+   "xy": [
+    522.3,
+    481.2
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "live",
+   "offset": 3,
+   "frame": 276,
+   "joint": "kick_knee",
+   "xy": [
+    495.3,
+    530.3
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "live",
+   "offset": 3,
+   "frame": 276,
+   "joint": "kick_ank",
+   "xy": [
+    512.8,
+    500.3
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": 3,
+   "frame": 276,
+   "joint": "kick_toe",
+   "xy": [
+    517.0,
+    484.5
+   ],
+   "sigma": 7.0
+  },
+  {
+   "view": "live",
+   "offset": 4,
+   "frame": 277,
+   "joint": "kick_knee",
+   "xy": [
+    494.0,
+    532.3
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "live",
+   "offset": 4,
+   "frame": 277,
+   "joint": "kick_ank",
+   "xy": [
+    510.7,
+    503.2
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": 4,
+   "frame": 277,
+   "joint": "kick_toe",
+   "xy": [
+    515.7,
+    487.3
+   ],
+   "sigma": 7.0
+  },
+  {
+   "view": "live",
+   "offset": 5,
+   "frame": 278,
+   "joint": "kick_knee",
+   "xy": [
+    492.8,
+    532.7
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "live",
+   "offset": 5,
+   "frame": 278,
+   "joint": "kick_ank",
+   "xy": [
+    508.7,
+    502.7
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": 5,
+   "frame": 278,
+   "joint": "kick_toe",
+   "xy": [
+    513.7,
+    487.7
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "live",
+   "offset": 6,
+   "frame": 279,
+   "joint": "kick_knee",
+   "xy": [
+    492.7,
+    534.8
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "live",
+   "offset": 6,
+   "frame": 279,
+   "joint": "kick_ank",
+   "xy": [
+    506.8,
+    502.3
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "live",
+   "offset": 6,
+   "frame": 279,
+   "joint": "kick_toe",
+   "xy": [
+    511.0,
+    489.0
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "side",
+   "offset": -10,
+   "frame": 3196,
+   "joint": "kick_knee",
+   "xy": [
+    1019.8,
+    512.7
+   ],
+   "sigma": 3.0
+  },
+  {
+   "view": "side",
+   "offset": -10,
+   "frame": 3196,
+   "joint": "kick_ank",
+   "xy": [
+    1011.5,
+    541.0
+   ],
+   "sigma": 3.0
+  },
+  {
+   "view": "side",
+   "offset": -10,
+   "frame": 3196,
+   "joint": "kick_toe",
+   "xy": [
+    1016.5,
+    557.7
+   ],
+   "sigma": 3.0
+  },
+  {
+   "view": "side",
+   "offset": -9,
+   "frame": 3197,
+   "joint": "kick_knee",
+   "xy": [
+    1021.7,
+    509.2
+   ],
+   "sigma": 3.0
+  },
+  {
+   "view": "side",
+   "offset": -9,
+   "frame": 3197,
+   "joint": "kick_ank",
+   "xy": [
+    1012.5,
+    530.8
+   ],
+   "sigma": 3.0
+  },
+  {
+   "view": "side",
+   "offset": -9,
+   "frame": 3197,
+   "joint": "kick_toe",
+   "xy": [
+    1015.5,
+    551.7
+   ],
+   "sigma": 3.0
+  },
+  {
+   "view": "side",
+   "offset": -8,
+   "frame": 3198,
+   "joint": "kick_knee",
+   "xy": [
+    1024.0,
+    504.0
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "side",
+   "offset": -8,
+   "frame": 3198,
+   "joint": "kick_ank",
+   "xy": [
+    1014.5,
+    522.0
+   ],
+   "sigma": 3.0
+  },
+  {
+   "view": "side",
+   "offset": -8,
+   "frame": 3198,
+   "joint": "kick_toe",
+   "xy": [
+    1016.2,
+    542.8
+   ],
+   "sigma": 3.0
+  },
+  {
+   "view": "side",
+   "offset": -7,
+   "frame": 3199,
+   "joint": "kick_knee",
+   "xy": [
+    1023.7,
+    496.7
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "side",
+   "offset": -7,
+   "frame": 3199,
+   "joint": "kick_ank",
+   "xy": [
+    1018.2,
+    512.8
+   ],
+   "sigma": 3.0
+  },
+  {
+   "view": "side",
+   "offset": -7,
+   "frame": 3199,
+   "joint": "kick_toe",
+   "xy": [
+    1017.3,
+    533.7
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -6,
+   "frame": 3200,
+   "joint": "kick_knee",
+   "xy": [
+    1024.7,
+    486.2
+   ],
+   "sigma": 7.0
+  },
+  {
+   "view": "side",
+   "offset": -6,
+   "frame": 3200,
+   "joint": "kick_ank",
+   "xy": [
+    1019.3,
+    504.5
+   ],
+   "sigma_along": 5.0,
+   "sigma_across": 3.0,
+   "angle_deg": 90.0,
+   "blur": true
+  },
+  {
+   "view": "side",
+   "offset": -6,
+   "frame": 3200,
+   "joint": "kick_toe",
+   "xy": [
+    1020.7,
+    523.7
+   ],
+   "sigma_along": 6.0,
+   "sigma_across": 3.0,
+   "angle_deg": 90.0,
+   "blur": true
+  },
+  {
+   "view": "side",
+   "offset": -5,
+   "frame": 3201,
+   "joint": "kick_knee",
+   "xy": [
+    1025.7,
+    475.8
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "side",
+   "offset": -5,
+   "frame": 3201,
+   "joint": "kick_ank",
+   "xy": [
+    1024.8,
+    492.5
+   ],
+   "sigma_along": 7.0,
+   "sigma_across": 3.0,
+   "angle_deg": 90.0,
+   "blur": true
+  },
+  {
+   "view": "side",
+   "offset": -5,
+   "frame": 3201,
+   "joint": "kick_toe",
+   "xy": [
+    1021.5,
+    504.7
+   ],
+   "sigma_along": 7.0,
+   "sigma_across": 3.0,
+   "angle_deg": 90.0,
+   "blur": true
+  },
+  {
+   "view": "side",
+   "offset": -4,
+   "frame": 3202,
+   "joint": "kick_knee",
+   "xy": [
+    1022.7,
+    467.3
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "side",
+   "offset": -4,
+   "frame": 3202,
+   "joint": "kick_ank",
+   "xy": [
+    1026.8,
+    480.7
+   ],
+   "sigma_along": 8.0,
+   "sigma_across": 4.0,
+   "angle_deg": 90.0,
+   "blur": true
+  },
+  {
+   "view": "side",
+   "offset": -4,
+   "frame": 3202,
+   "joint": "kick_toe",
+   "xy": [
+    1027.7,
+    490.7
+   ],
+   "sigma_along": 8.0,
+   "sigma_across": 4.0,
+   "angle_deg": 90.0,
+   "blur": true
+  },
+  {
+   "view": "side",
+   "offset": -3,
+   "frame": 3203,
+   "joint": "kick_knee",
+   "xy": [
+    1017.5,
+    461.5
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "side",
+   "offset": -3,
+   "frame": 3203,
+   "joint": "kick_ank",
+   "xy": [
+    1031.7,
+    474.8
+   ],
+   "sigma_along": 8.0,
+   "sigma_across": 4.0,
+   "angle_deg": 80.0,
+   "blur": true
+  },
+  {
+   "view": "side",
+   "offset": -3,
+   "frame": 3203,
+   "joint": "kick_toe",
+   "xy": [
+    1034.2,
+    472.3
+   ],
+   "sigma_along": 8.0,
+   "sigma_across": 4.0,
+   "angle_deg": 80.0,
+   "blur": true
+  },
+  {
+   "view": "side",
+   "offset": -2,
+   "frame": 3204,
+   "joint": "kick_knee",
+   "xy": [
+    1016.3,
+    460.0
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -2,
+   "frame": 3204,
+   "joint": "kick_ank",
+   "xy": [
+    1034.3,
+    461.7
+   ],
+   "sigma_along": 7.0,
+   "sigma_across": 3.0,
+   "angle_deg": 80.0,
+   "blur": true
+  },
+  {
+   "view": "side",
+   "offset": -2,
+   "frame": 3204,
+   "joint": "kick_toe",
+   "xy": [
+    1037.2,
+    458.8
+   ],
+   "sigma_along": 8.0,
+   "sigma_across": 4.0,
+   "angle_deg": 80.0,
+   "blur": true
+  },
+  {
+   "view": "side",
+   "offset": -1,
+   "frame": 3205,
+   "joint": "kick_knee",
+   "xy": [
+    1012.0,
+    457.8
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": -1,
+   "frame": 3205,
+   "joint": "kick_ank",
+   "xy": [
+    1035.3,
+    448.7
+   ],
+   "sigma_along": 8.0,
+   "sigma_across": 4.0,
+   "angle_deg": 75.0,
+   "blur": true
+  },
+  {
+   "view": "side",
+   "offset": -1,
+   "frame": 3205,
+   "joint": "kick_toe",
+   "xy": [
+    1041.2,
+    438.7
+   ],
+   "sigma_along": 8.0,
+   "sigma_across": 4.0,
+   "angle_deg": 75.0,
+   "blur": true
+  },
+  {
+   "view": "side",
+   "offset": 0,
+   "frame": 3206,
+   "joint": "kick_knee",
+   "xy": [
+    1012.5,
+    452.3
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": 0,
+   "frame": 3206,
+   "joint": "kick_ank",
+   "xy": [
+    1029.2,
+    432.7
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": 0,
+   "frame": 3206,
+   "joint": "kick_toe",
+   "xy": [
+    1035.0,
+    417.3
+   ],
+   "sigma_along": 6.0,
+   "sigma_across": 4.0,
+   "angle_deg": 70.0,
+   "blur": true
+  },
+  {
+   "view": "side",
+   "offset": 1,
+   "frame": 3207,
+   "joint": "kick_knee",
+   "xy": [
+    1011.5,
+    456.5
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": 1,
+   "frame": 3207,
+   "joint": "kick_ank",
+   "xy": [
+    1026.0,
+    432.3
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "side",
+   "offset": 1,
+   "frame": 3207,
+   "joint": "kick_toe",
+   "xy": [
+    1032.3,
+    419.0
+   ],
+   "sigma": 7.0
+  },
+  {
+   "view": "side",
+   "offset": 2,
+   "frame": 3208,
+   "joint": "kick_knee",
+   "xy": [
+    1008.5,
+    460.5
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": 2,
+   "frame": 3208,
+   "joint": "kick_ank",
+   "xy": [
+    1020.2,
+    429.7
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "side",
+   "offset": 2,
+   "frame": 3208,
+   "joint": "kick_toe",
+   "xy": [
+    1026.8,
+    421.3
+   ],
+   "sigma": 7.0
+  },
+  {
+   "view": "side",
+   "offset": 3,
+   "frame": 3209,
+   "joint": "kick_knee",
+   "xy": [
+    1008.7,
+    462.3
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": 3,
+   "frame": 3209,
+   "joint": "kick_ank",
+   "xy": [
+    1013.3,
+    431.5
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": 4,
+   "frame": 3210,
+   "joint": "kick_knee",
+   "xy": [
+    1005.3,
+    464.3
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": 4,
+   "frame": 3210,
+   "joint": "kick_ank",
+   "xy": [
+    1009.0,
+    434.0
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": 5,
+   "frame": 3211,
+   "joint": "kick_knee",
+   "xy": [
+    1002.7,
+    463.8
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": 5,
+   "frame": 3211,
+   "joint": "kick_ank",
+   "xy": [
+    1004.7,
+    434.7
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": 6,
+   "frame": 3212,
+   "joint": "kick_knee",
+   "xy": [
+    1000.3,
+    465.8
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "side",
+   "offset": 6,
+   "frame": 3212,
+   "joint": "kick_ank",
+   "xy": [
+    1001.7,
+    437.0
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "front",
+   "offset": -10,
+   "frame": 2654,
+   "joint": "kick_knee",
+   "xy": [
+    474.9,
+    730.4
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "front",
+   "offset": -10,
+   "frame": 2654,
+   "joint": "kick_ank",
+   "xy": [
+    471.6,
+    764.9
+   ],
+   "sigma": 3.0
+  },
+  {
+   "view": "front",
+   "offset": -10,
+   "frame": 2654,
+   "joint": "kick_toe",
+   "xy": [
+    474.9,
+    798.2
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "front",
+   "offset": -9,
+   "frame": 2655,
+   "joint": "kick_knee",
+   "xy": [
+    479.2,
+    720.2
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "front",
+   "offset": -9,
+   "frame": 2655,
+   "joint": "kick_ank",
+   "xy": [
+    472.6,
+    749.8
+   ],
+   "sigma": 3.0
+  },
+  {
+   "view": "front",
+   "offset": -9,
+   "frame": 2655,
+   "joint": "kick_toe",
+   "xy": [
+    472.6,
+    788.7
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "front",
+   "offset": -8,
+   "frame": 2656,
+   "joint": "kick_knee",
+   "xy": [
+    484.9,
+    706.1
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "front",
+   "offset": -8,
+   "frame": 2656,
+   "joint": "kick_ank",
+   "xy": [
+    471.6,
+    729.4
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "front",
+   "offset": -8,
+   "frame": 2656,
+   "joint": "kick_toe",
+   "xy": [
+    467.1,
+    769.4
+   ],
+   "sigma_along": 7.0,
+   "sigma_across": 3.0,
+   "angle_deg": 90.0,
+   "blur": true
+  },
+  {
+   "view": "front",
+   "offset": -7,
+   "frame": 2657,
+   "joint": "kick_knee",
+   "xy": [
+    487.0,
+    691.7
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "front",
+   "offset": -7,
+   "frame": 2657,
+   "joint": "kick_ank",
+   "xy": [
+    467.0,
+    716.1
+   ],
+   "sigma_along": 7.0,
+   "sigma_across": 4.0,
+   "angle_deg": 90.0,
+   "blur": true
+  },
+  {
+   "view": "front",
+   "offset": -7,
+   "frame": 2657,
+   "joint": "kick_toe",
+   "xy": [
+    457.0,
+    746.1
+   ],
+   "sigma_along": 8.0,
+   "sigma_across": 4.0,
+   "angle_deg": 90.0,
+   "blur": true
+  },
+  {
+   "view": "front",
+   "offset": -6,
+   "frame": 2658,
+   "joint": "kick_knee",
+   "xy": [
+    497.9,
+    670.7
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "front",
+   "offset": -6,
+   "frame": 2658,
+   "joint": "kick_ank",
+   "xy": [
+    472.3,
+    692.9
+   ],
+   "sigma_along": 8.0,
+   "sigma_across": 4.0,
+   "angle_deg": -60.0,
+   "blur": true
+  },
+  {
+   "view": "front",
+   "offset": -6,
+   "frame": 2658,
+   "joint": "kick_toe",
+   "xy": [
+    453.4,
+    716.2
+   ],
+   "sigma_along": 8.0,
+   "sigma_across": 4.0,
+   "angle_deg": -60.0,
+   "blur": true
+  },
+  {
+   "view": "front",
+   "offset": -5,
+   "frame": 2659,
+   "joint": "kick_knee",
+   "xy": [
+    508.4,
+    654.1
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "front",
+   "offset": -5,
+   "frame": 2659,
+   "joint": "kick_ank",
+   "xy": [
+    476.2,
+    671.9
+   ],
+   "sigma_along": 9.0,
+   "sigma_across": 4.0,
+   "angle_deg": 90.0,
+   "blur": true
+  },
+  {
+   "view": "front",
+   "offset": -5,
+   "frame": 2659,
+   "joint": "kick_toe",
+   "xy": [
+    446.2,
+    683.0
+   ],
+   "sigma_along": 9.0,
+   "sigma_across": 4.0,
+   "angle_deg": 90.0,
+   "blur": true
+  },
+  {
+   "view": "front",
+   "offset": -4,
+   "frame": 2660,
+   "joint": "kick_knee",
+   "xy": [
+    515.7,
+    637.7
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "front",
+   "offset": -4,
+   "frame": 2660,
+   "joint": "kick_ank",
+   "xy": [
+    475.7,
+    649.9
+   ],
+   "sigma_along": 8.0,
+   "sigma_across": 4.0,
+   "angle_deg": 90.0,
+   "blur": true
+  },
+  {
+   "view": "front",
+   "offset": -4,
+   "frame": 2660,
+   "joint": "kick_toe",
+   "xy": [
+    451.2,
+    654.3
+   ],
+   "sigma_along": 8.0,
+   "sigma_across": 4.0,
+   "angle_deg": 90.0,
+   "blur": true
+  },
+  {
+   "view": "front",
+   "offset": -3,
+   "frame": 2661,
+   "joint": "kick_knee",
+   "xy": [
+    520.6,
+    621.0
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "front",
+   "offset": -3,
+   "frame": 2661,
+   "joint": "kick_ank",
+   "xy": [
+    482.8,
+    627.7
+   ],
+   "sigma_along": 8.0,
+   "sigma_across": 4.0,
+   "angle_deg": -60.0,
+   "blur": true
+  },
+  {
+   "view": "front",
+   "offset": -3,
+   "frame": 2661,
+   "joint": "kick_toe",
+   "xy": [
+    456.1,
+    629.9
+   ],
+   "sigma_along": 8.0,
+   "sigma_across": 4.0,
+   "angle_deg": -60.0,
+   "blur": true
+  },
+  {
+   "view": "front",
+   "offset": -2,
+   "frame": 2662,
+   "joint": "kick_knee",
+   "xy": [
+    528.6,
+    609.9
+   ],
+   "sigma": 7.0
+  },
+  {
+   "view": "front",
+   "offset": -2,
+   "frame": 2662,
+   "joint": "kick_ank",
+   "xy": [
+    495.2,
+    601.0
+   ],
+   "sigma_along": 9.0,
+   "sigma_across": 4.0,
+   "angle_deg": -50.0,
+   "blur": true
+  },
+  {
+   "view": "front",
+   "offset": -2,
+   "frame": 2662,
+   "joint": "kick_toe",
+   "xy": [
+    470.8,
+    598.8
+   ],
+   "sigma_along": 9.0,
+   "sigma_across": 4.0,
+   "angle_deg": -50.0,
+   "blur": true
+  },
+  {
+   "view": "front",
+   "offset": -1,
+   "frame": 2663,
+   "joint": "kick_knee",
+   "xy": [
+    523.0,
+    607.7
+   ],
+   "sigma": 7.0
+  },
+  {
+   "view": "front",
+   "offset": -1,
+   "frame": 2663,
+   "joint": "kick_ank",
+   "xy": [
+    504.1,
+    589.9
+   ],
+   "sigma": 7.0
+  },
+  {
+   "view": "front",
+   "offset": -1,
+   "frame": 2663,
+   "joint": "kick_toe",
+   "xy": [
+    496.3,
+    565.4
+   ],
+   "sigma_along": 9.0,
+   "sigma_across": 4.0,
+   "angle_deg": -70.0,
+   "blur": true
+  },
+  {
+   "view": "front",
+   "offset": 0,
+   "frame": 2664,
+   "joint": "kick_knee",
+   "xy": [
+    517.4,
+    606.2
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "front",
+   "offset": 0,
+   "frame": 2664,
+   "joint": "kick_ank",
+   "xy": [
+    519.7,
+    567.3
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "front",
+   "offset": 0,
+   "frame": 2664,
+   "joint": "kick_toe",
+   "xy": [
+    520.8,
+    548.4
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "front",
+   "offset": 1,
+   "frame": 2665,
+   "joint": "kick_knee",
+   "xy": [
+    515.7,
+    606.1
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "front",
+   "offset": 1,
+   "frame": 2665,
+   "joint": "kick_ank",
+   "xy": [
+    526.8,
+    559.4
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "front",
+   "offset": 1,
+   "frame": 2665,
+   "joint": "kick_toe",
+   "xy": [
+    530.1,
+    546.1
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "front",
+   "offset": 2,
+   "frame": 2666,
+   "joint": "kick_knee",
+   "xy": [
+    509.7,
+    603.1
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "front",
+   "offset": 2,
+   "frame": 2666,
+   "joint": "kick_ank",
+   "xy": [
+    530.8,
+    554.2
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "front",
+   "offset": 2,
+   "frame": 2666,
+   "joint": "kick_toe",
+   "xy": [
+    538.6,
+    540.9
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "front",
+   "offset": 3,
+   "frame": 2667,
+   "joint": "kick_knee",
+   "xy": [
+    506.2,
+    600.9
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "front",
+   "offset": 3,
+   "frame": 2667,
+   "joint": "kick_ank",
+   "xy": [
+    535.1,
+    554.2
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "front",
+   "offset": 3,
+   "frame": 2667,
+   "joint": "kick_toe",
+   "xy": [
+    544.0,
+    538.7
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "front",
+   "offset": 4,
+   "frame": 2668,
+   "joint": "kick_knee",
+   "xy": [
+    504.0,
+    601.8
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "front",
+   "offset": 4,
+   "frame": 2668,
+   "joint": "kick_ank",
+   "xy": [
+    535.1,
+    557.3
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "front",
+   "offset": 4,
+   "frame": 2668,
+   "joint": "kick_toe",
+   "xy": [
+    544.0,
+    540.7
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "front",
+   "offset": 5,
+   "frame": 2669,
+   "joint": "kick_knee",
+   "xy": [
+    505.1,
+    602.7
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "front",
+   "offset": 5,
+   "frame": 2669,
+   "joint": "kick_ank",
+   "xy": [
+    535.1,
+    557.1
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "front",
+   "offset": 5,
+   "frame": 2669,
+   "joint": "kick_toe",
+   "xy": [
+    545.1,
+    539.3
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "front",
+   "offset": 6,
+   "frame": 2670,
+   "joint": "kick_knee",
+   "xy": [
+    501.9,
+    605.7
+   ],
+   "sigma": 5.0
+  },
+  {
+   "view": "front",
+   "offset": 6,
+   "frame": 2670,
+   "joint": "kick_ank",
+   "xy": [
+    531.9,
+    560.1
+   ],
+   "sigma": 4.0
+  },
+  {
+   "view": "front",
+   "offset": 6,
+   "frame": 2670,
+   "joint": "kick_toe",
+   "xy": [
+    551.9,
+    540.1
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "low",
+   "offset": 0,
+   "frame": 3654,
+   "joint": "kick_ank",
+   "xy": [
+    1142.0,
+    427.0
+   ],
+   "sigma_along": 15.0,
+   "sigma_across": 8.0,
+   "angle_deg": 0.0,
+   "blur": true
+  },
+  {
+   "view": "low",
+   "offset": 0,
+   "frame": 3654,
+   "joint": "kick_toe",
+   "xy": [
+    1172.0,
+    362.0
+   ],
+   "sigma_along": 18.0,
+   "sigma_across": 9.0,
+   "angle_deg": 0.0,
+   "blur": true
+  },
+  {
+   "view": "low",
+   "offset": 1,
+   "frame": 3655,
+   "joint": "kick_ank",
+   "xy": [
+    1112.0,
+    394.0
+   ],
+   "sigma_along": 12.0,
+   "sigma_across": 7.0,
+   "angle_deg": 0.0,
+   "blur": true
+  },
+  {
+   "view": "low",
+   "offset": 1,
+   "frame": 3655,
+   "joint": "kick_toe",
+   "xy": [
+    1132.0,
+    332.0
+   ],
+   "sigma_along": 15.0,
+   "sigma_across": 8.0,
+   "angle_deg": 0.0,
+   "blur": true
+  },
+  {
+   "view": "low",
+   "offset": 2,
+   "frame": 3656,
+   "joint": "kick_ank",
+   "xy": [
+    1097.0,
+    367.0
+   ],
+   "sigma_along": 12.0,
+   "sigma_across": 7.0,
+   "angle_deg": 0.0,
+   "blur": true
+  },
+  {
+   "view": "low",
+   "offset": 2,
+   "frame": 3656,
+   "joint": "kick_toe",
+   "xy": [
+    1112.0,
+    327.0
+   ],
+   "sigma_along": 14.0,
+   "sigma_across": 8.0,
+   "angle_deg": 0.0,
+   "blur": true
+  },
+  {
+   "view": "low",
+   "offset": 3,
+   "frame": 3657,
+   "joint": "kick_ank",
+   "xy": [
+    1067.0,
+    362.0
+   ],
+   "sigma_along": 8.0,
+   "sigma_across": 6.0,
+   "angle_deg": 0.0,
+   "blur": true
+  },
+  {
+   "view": "low",
+   "offset": 3,
+   "frame": 3657,
+   "joint": "kick_toe",
+   "xy": [
+    1087.0,
+    317.0
+   ],
+   "sigma_along": 12.0,
+   "sigma_across": 7.0,
+   "angle_deg": 0.0,
+   "blur": true
+  },
+  {
+   "view": "low",
+   "offset": 4,
+   "frame": 3658,
+   "joint": "kick_ank",
+   "xy": [
+    1057.0,
+    367.0
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "low",
+   "offset": 4,
+   "frame": 3658,
+   "joint": "kick_toe",
+   "xy": [
+    1057.0,
+    322.0
+   ],
+   "sigma": 8.0
+  },
+  {
+   "view": "low",
+   "offset": 5,
+   "frame": 3659,
+   "joint": "kick_ank",
+   "xy": [
+    1039.5,
+    369.5
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "low",
+   "offset": 5,
+   "frame": 3659,
+   "joint": "kick_toe",
+   "xy": [
+    1042.0,
+    317.0
+   ],
+   "sigma": 8.0
+  },
+  {
+   "view": "low",
+   "offset": 6,
+   "frame": 3660,
+   "joint": "kick_knee",
+   "xy": [
+    1024.0,
+    469.0
+   ],
+   "sigma": 8.0
+  },
+  {
+   "view": "low",
+   "offset": 6,
+   "frame": 3660,
+   "joint": "kick_ank",
+   "xy": [
+    1032.0,
+    382.0
+   ],
+   "sigma": 6.0
+  },
+  {
+   "view": "low",
+   "offset": 6,
+   "frame": 3660,
+   "joint": "kick_toe",
+   "xy": [
+    1037.0,
+    334.5
+   ],
+   "sigma": 8.0
+  }
+ ]
+}

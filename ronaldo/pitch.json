@@ -1,0 +1,51 @@
+{
+ "stadium": "Juventus Stadium (Allianz Stadium), Turin",
+ "length_m": 105.0,
+ "width_m": 68.0,
+ "line_width_m": 0.12,
+ "source": "Wikipedia 'Juventus Stadium' infobox (field size 105 x 68 m), agreeing with Structurae and football ground guides; no official club document found. Also UEFA/FIFA's recommended size.",
+ "source_urls": [
+  "https://en.wikipedia.org/wiki/Juventus_Stadium",
+  "https://structurae.net/en/structures/allianz-stadium"
+ ],
+ "line_width_note": "0.12 m assumed (laws allow up to 0.12 m); the template uses line centres.",
+ "verified": {
+  "width_live": {
+   "n_frames": 26,
+   "touch_left_median_px": {
+    "64": 13.17,
+    "66": 5.66,
+    "67": 2.51,
+    "68": 0.92,
+    "69": 3.54,
+    "70": 6.61,
+    "72": 13.73
+   }
+  },
+  "width_high_wide": {
+   "n_frames": 29,
+   "touch_left_median_px": {
+    "64": 7.9,
+    "66": 3.09,
+    "67": 1.19,
+    "68": 2.21,
+    "69": 4.46,
+    "70": 6.79,
+    "72": 11.61
+   }
+  },
+  "length_pitch_level": {
+   "n_frames": 24,
+   "halfway_median_px": {
+    "100": 2.83,
+    "102": 2.78,
+    "104": 2.72,
+    "105": 2.72,
+    "106": 2.67,
+    "108": 2.66,
+    "110": 2.74
+   }
+  }
+ },
+ "verified_summary": "Width confirmed: with the cameras fixed by the penalty area and goal, the far touchline fits best at 68 m in live (0.9 px; 67 m 2.5 px, 69 m 3.5 px) and at 67-68 m in high_wide (1.2 / 2.2 px), so 68 +- 0.5 m. Length NOT verified: the only view of the halfway line is pitch_level, where it is nearly edge-on; its error is flat (2.66-2.83 px) from 100 to 110 m. The live camera solves to x = 52.0 m (beside the halfway line), which is consistent with 105 m but is not a measurement."
+}

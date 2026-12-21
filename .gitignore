@@ -1,0 +1,35 @@
+# environments and caches
+.venv/
+workflow/.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store
+
+# downloaded match video (large; get it again from the links in PLAN.md)
+video/
+
+# pictures cut from the video, rebuilt by scripts
+sequence/**/frames/
+sequence/**/crops/
+timing/frames/
+timing/crops_dry/
+demo/frames/
+
+# keypoint dataset images are broadcast footage: keep private (the check sheet may be tracked)
+dataset/**/*.jpg
+!dataset/pulisic/*/check.jpg
+
+# Ronaldo pose test set: broadcast footage, keep private; only the label check sheets may be tracked
+dataset/ronaldo_test/**/*.jpg
+!dataset/ronaldo_test/checks/check_*.jpg
+
+# frozen copy of the v1 demo (has frames cut from the video)
+v1/
+
+# SAM 3D Body baseline: crops of footage, raw answers and meshes stay local; figures too (rebuilt by scripts)
+baseline/sam3d/out*/
+baseline/sam3d/**/*.jpg
+baseline/sam3d/**/*.png
+ronaldo/work/**/*.jpg
+ronaldo/work/**/*.png

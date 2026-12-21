@@ -1,0 +1,12 @@
+[project]
+name = "pitchcam"
+version = "0.1.0"
+description = "Solve a camera's position, rotation and zoom from the markings of a regulation playing area."
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "opencv-python-headless"]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

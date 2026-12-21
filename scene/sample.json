@@ -1,0 +1,6916 @@
+{
+ "fps": 60,
+ "units": "m",
+ "note": "approximate reconstruction",
+ "sample": true,
+ "sample_note": "Contact pose from skeleton_v3 result2; all motion is synthetic placeholder.",
+ "bones": [
+  [
+   "head",
+   "neck"
+  ],
+  [
+   "neck",
+   "reach_sho"
+  ],
+  [
+   "neck",
+   "other_sho"
+  ],
+  [
+   "reach_sho",
+   "reach_elb"
+  ],
+  [
+   "reach_elb",
+   "reach_wri"
+  ],
+  [
+   "other_sho",
+   "other_elb"
+  ],
+  [
+   "other_elb",
+   "other_wri"
+  ],
+  [
+   "kick_hip",
+   "trail_hip"
+  ],
+  [
+   "kick_hip",
+   "kick_knee"
+  ],
+  [
+   "kick_knee",
+   "kick_ank"
+  ],
+  [
+   "kick_ank",
+   "kick_toe"
+  ],
+  [
+   "trail_hip",
+   "trail_knee"
+  ],
+  [
+   "trail_knee",
+   "trail_ank"
+  ],
+  [
+   "trail_ank",
+   "trail_toe"
+  ]
+ ],
+ "frames": [
+  {
+   "offset": -36,
+   "t": -0.6,
+   "key": true,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.816,
+      -6.611,
+      1.5083
+     ],
+     "status": "estimated"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.5017,
+      -6.722,
+      0.7499
+     ],
+     "status": "estimated"
+    },
+    "kick_hip": {
+     "xyz": [
+      6.8132,
+      -6.827,
+      1.0536
+     ],
+     "status": "estimated"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.1628,
+      -6.686,
+      0.932
+     ],
+     "status": "estimated"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.6623,
+      -6.776,
+      0.7308
+     ],
+     "status": "estimated"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.303,
+      -6.486,
+      1.2954
+     ],
+     "status": "estimated"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.6065,
+      -6.517,
+      1.3832
+     ],
+     "status": "estimated"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.0332,
+      -6.466,
+      1.2059
+     ],
+     "status": "estimated"
+    },
+    "trail_ank": {
+     "xyz": [
+      6.6289,
+      -6.877,
+      0.2259
+     ],
+     "status": "estimated"
+    },
+    "trail_hip": {
+     "xyz": [
+      6.8188,
+      -6.828,
+      0.8471
+     ],
+     "status": "estimated"
+    },
+    "trail_knee": {
+     "xyz": [
+      6.7793,
+      -6.645,
+      0.4942
+     ],
+     "status": "estimated"
+    },
+    "trail_toe": {
+     "xyz": [
+      6.601,
+      -6.995,
+      0.02
+     ],
+     "status": "estimated"
+    },
+    "neck": {
+     "xyz": [
+      6.816,
+      -6.6833,
+      1.3219
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.0255,
+      -6.9003,
+      1.13
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    7.126,
+    1.432,
+    0.11
+   ],
+   "body": {
+    "xyz": [
+     6.816,
+     -6.8275,
+     0.9503
+    ],
+    "speed": 0.0,
+    "speed_sd": 1.22,
+    "up_speed": 0.0,
+    "up_speed_sd": 1.17,
+    "height": 0.9503,
+    "height_sd": 0.12200000000000001
+   }
+  },
+  {
+   "offset": -35,
+   "t": -0.5833,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.816,
+      -6.611,
+      1.5083
+     ],
+     "status": "estimated"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.5017,
+      -6.722,
+      0.7499
+     ],
+     "status": "estimated"
+    },
+    "kick_hip": {
+     "xyz": [
+      6.8132,
+      -6.827,
+      1.0536
+     ],
+     "status": "estimated"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.1628,
+      -6.686,
+      0.932
+     ],
+     "status": "estimated"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.6623,
+      -6.776,
+      0.7308
+     ],
+     "status": "estimated"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.303,
+      -6.486,
+      1.2954
+     ],
+     "status": "estimated"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.6065,
+      -6.517,
+      1.3832
+     ],
+     "status": "estimated"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.0332,
+      -6.466,
+      1.2059
+     ],
+     "status": "estimated"
+    },
+    "trail_ank": {
+     "xyz": [
+      6.6289,
+      -6.877,
+      0.2259
+     ],
+     "status": "estimated"
+    },
+    "trail_hip": {
+     "xyz": [
+      6.8188,
+      -6.828,
+      0.8471
+     ],
+     "status": "estimated"
+    },
+    "trail_knee": {
+     "xyz": [
+      6.7793,
+      -6.645,
+      0.4942
+     ],
+     "status": "estimated"
+    },
+    "trail_toe": {
+     "xyz": [
+      6.601,
+      -6.995,
+      0.02
+     ],
+     "status": "estimated"
+    },
+    "neck": {
+     "xyz": [
+      6.816,
+      -6.6833,
+      1.3219
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.0255,
+      -6.9003,
+      1.13
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    7.136,
+    1.1987,
+    0.11
+   ],
+   "body": {
+    "xyz": [
+     6.816,
+     -6.8275,
+     0.9503
+    ],
+    "speed": 0.0,
+    "speed_sd": 1.2000000000000002,
+    "up_speed": 0.0,
+    "up_speed_sd": 1.1500000000000001,
+    "height": 0.9503,
+    "height_sd": 0.12000000000000001
+   }
+  },
+  {
+   "offset": -34,
+   "t": -0.5667,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.816,
+      -6.611,
+      1.5083
+     ],
+     "status": "estimated"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.5017,
+      -6.722,
+      0.7499
+     ],
+     "status": "estimated"
+    },
+    "kick_hip": {
+     "xyz": [
+      6.8132,
+      -6.827,
+      1.0536
+     ],
+     "status": "estimated"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.1628,
+      -6.686,
+      0.932
+     ],
+     "status": "estimated"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.6623,
+      -6.776,
+      0.7308
+     ],
+     "status": "estimated"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.303,
+      -6.486,
+      1.2954
+     ],
+     "status": "estimated"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.6065,
+      -6.517,
+      1.3832
+     ],
+     "status": "estimated"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.0332,
+      -6.466,
+      1.2059
+     ],
+     "status": "estimated"
+    },
+    "trail_ank": {
+     "xyz": [
+      6.6289,
+      -6.877,
+      0.2259
+     ],
+     "status": "estimated"
+    },
+    "trail_hip": {
+     "xyz": [
+      6.8188,
+      -6.828,
+      0.8471
+     ],
+     "status": "estimated"
+    },
+    "trail_knee": {
+     "xyz": [
+      6.7793,
+      -6.645,
+      0.4942
+     ],
+     "status": "estimated"
+    },
+    "trail_toe": {
+     "xyz": [
+      6.601,
+      -6.995,
+      0.02
+     ],
+     "status": "estimated"
+    },
+    "neck": {
+     "xyz": [
+      6.816,
+      -6.6833,
+      1.3219
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.0255,
+      -6.9003,
+      1.13
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    7.146,
+    0.9653,
+    0.11
+   ],
+   "body": {
+    "xyz": [
+     6.816,
+     -6.8275,
+     0.9503
+    ],
+    "speed": 0.0,
+    "speed_sd": 1.1800000000000002,
+    "up_speed": 0.0,
+    "up_speed_sd": 1.1300000000000001,
+    "height": 0.9503,
+    "height_sd": 0.11800000000000001
+   }
+  },
+  {
+   "offset": -33,
+   "t": -0.55,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.816,
+      -6.611,
+      1.5083
+     ],
+     "status": "estimated"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.5017,
+      -6.722,
+      0.7499
+     ],
+     "status": "estimated"
+    },
+    "kick_hip": {
+     "xyz": [
+      6.8132,
+      -6.827,
+      1.0536
+     ],
+     "status": "estimated"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.1628,
+      -6.686,
+      0.932
+     ],
+     "status": "estimated"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.6623,
+      -6.776,
+      0.7308
+     ],
+     "status": "estimated"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.303,
+      -6.486,
+      1.2954
+     ],
+     "status": "estimated"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.6065,
+      -6.517,
+      1.3832
+     ],
+     "status": "estimated"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.0332,
+      -6.466,
+      1.2059
+     ],
+     "status": "estimated"
+    },
+    "trail_ank": {
+     "xyz": [
+      6.6289,
+      -6.877,
+      0.2259
+     ],
+     "status": "estimated"
+    },
+    "trail_hip": {
+     "xyz": [
+      6.8188,
+      -6.828,
+      0.8471
+     ],
+     "status": "estimated"
+    },
+    "trail_knee": {
+     "xyz": [
+      6.7793,
+      -6.645,
+      0.4942
+     ],
+     "status": "estimated"
+    },
+    "trail_toe": {
+     "xyz": [
+      6.601,
+      -6.995,
+      0.02
+     ],
+     "status": "estimated"
+    },
+    "neck": {
+     "xyz": [
+      6.816,
+      -6.6833,
+      1.3219
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.0255,
+      -6.9003,
+      1.13
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    7.156,
+    0.732,
+    0.11
+   ],
+   "body": {
+    "xyz": [
+     6.816,
+     -6.8275,
+     0.9503
+    ],
+    "speed": 0.0,
+    "speed_sd": 1.1600000000000001,
+    "up_speed": 0.0,
+    "up_speed_sd": 1.11,
+    "height": 0.9503,
+    "height_sd": 0.116
+   }
+  },
+  {
+   "offset": -32,
+   "t": -0.5333,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.816,
+      -6.611,
+      1.5083
+     ],
+     "status": "estimated"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.5017,
+      -6.722,
+      0.7499
+     ],
+     "status": "estimated"
+    },
+    "kick_hip": {
+     "xyz": [
+      6.8132,
+      -6.827,
+      1.0536
+     ],
+     "status": "estimated"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.1628,
+      -6.686,
+      0.932
+     ],
+     "status": "estimated"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.6623,
+      -6.776,
+      0.7308
+     ],
+     "status": "estimated"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.303,
+      -6.486,
+      1.2954
+     ],
+     "status": "estimated"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.6065,
+      -6.517,
+      1.3832
+     ],
+     "status": "estimated"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.0332,
+      -6.466,
+      1.2059
+     ],
+     "status": "estimated"
+    },
+    "trail_ank": {
+     "xyz": [
+      6.6289,
+      -6.877,
+      0.2259
+     ],
+     "status": "estimated"
+    },
+    "trail_hip": {
+     "xyz": [
+      6.8188,
+      -6.828,
+      0.8471
+     ],
+     "status": "estimated"
+    },
+    "trail_knee": {
+     "xyz": [
+      6.7793,
+      -6.645,
+      0.4942
+     ],
+     "status": "estimated"
+    },
+    "trail_toe": {
+     "xyz": [
+      6.601,
+      -6.995,
+      0.02
+     ],
+     "status": "estimated"
+    },
+    "neck": {
+     "xyz": [
+      6.816,
+      -6.6833,
+      1.3219
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.0255,
+      -6.9003,
+      1.13
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    7.166,
+    0.4987,
+    0.11
+   ],
+   "body": {
+    "xyz": [
+     6.816,
+     -6.8275,
+     0.9503
+    ],
+    "speed": 0.0,
+    "speed_sd": 1.1400000000000001,
+    "up_speed": 0.0,
+    "up_speed_sd": 1.09,
+    "height": 0.9503,
+    "height_sd": 0.114
+   }
+  },
+  {
+   "offset": -31,
+   "t": -0.5167,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.816,
+      -6.611,
+      1.5083
+     ],
+     "status": "estimated"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.5017,
+      -6.722,
+      0.7499
+     ],
+     "status": "estimated"
+    },
+    "kick_hip": {
+     "xyz": [
+      6.8132,
+      -6.827,
+      1.0536
+     ],
+     "status": "estimated"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.1628,
+      -6.686,
+      0.932
+     ],
+     "status": "estimated"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.6623,
+      -6.776,
+      0.7308
+     ],
+     "status": "estimated"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.303,
+      -6.486,
+      1.2954
+     ],
+     "status": "estimated"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.6065,
+      -6.517,
+      1.3832
+     ],
+     "status": "estimated"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.0332,
+      -6.466,
+      1.2059
+     ],
+     "status": "estimated"
+    },
+    "trail_ank": {
+     "xyz": [
+      6.6289,
+      -6.877,
+      0.2259
+     ],
+     "status": "estimated"
+    },
+    "trail_hip": {
+     "xyz": [
+      6.8188,
+      -6.828,
+      0.8471
+     ],
+     "status": "estimated"
+    },
+    "trail_knee": {
+     "xyz": [
+      6.7793,
+      -6.645,
+      0.4942
+     ],
+     "status": "estimated"
+    },
+    "trail_toe": {
+     "xyz": [
+      6.601,
+      -6.995,
+      0.02
+     ],
+     "status": "estimated"
+    },
+    "neck": {
+     "xyz": [
+      6.816,
+      -6.6833,
+      1.3219
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.0255,
+      -6.9003,
+      1.13
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    7.176,
+    0.2653,
+    0.11
+   ],
+   "body": {
+    "xyz": [
+     6.816,
+     -6.8275,
+     0.9503
+    ],
+    "speed": 0.0,
+    "speed_sd": 1.12,
+    "up_speed": 0.0,
+    "up_speed_sd": 1.07,
+    "height": 0.9503,
+    "height_sd": 0.112
+   }
+  },
+  {
+   "offset": -30,
+   "t": -0.5,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.816,
+      -6.611,
+      1.5083
+     ],
+     "status": "seen"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.5017,
+      -6.722,
+      0.7499
+     ],
+     "status": "seen"
+    },
+    "kick_hip": {
+     "xyz": [
+      6.8132,
+      -6.827,
+      1.0536
+     ],
+     "status": "seen"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.1628,
+      -6.686,
+      0.932
+     ],
+     "status": "seen"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.6623,
+      -6.776,
+      0.7308
+     ],
+     "status": "seen"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.303,
+      -6.486,
+      1.2954
+     ],
+     "status": "seen"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.6065,
+      -6.517,
+      1.3832
+     ],
+     "status": "seen"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.0332,
+      -6.466,
+      1.2059
+     ],
+     "status": "seen"
+    },
+    "trail_ank": {
+     "xyz": [
+      6.6289,
+      -6.877,
+      0.2259
+     ],
+     "status": "seen"
+    },
+    "trail_hip": {
+     "xyz": [
+      6.8188,
+      -6.828,
+      0.8471
+     ],
+     "status": "seen"
+    },
+    "trail_knee": {
+     "xyz": [
+      6.7793,
+      -6.645,
+      0.4942
+     ],
+     "status": "seen"
+    },
+    "trail_toe": {
+     "xyz": [
+      6.601,
+      -6.995,
+      0.02
+     ],
+     "status": "seen"
+    },
+    "neck": {
+     "xyz": [
+      6.816,
+      -6.6833,
+      1.3219
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.0255,
+      -6.9003,
+      1.13
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    7.186,
+    0.032,
+    0.11
+   ],
+   "body": {
+    "xyz": [
+     6.816,
+     -6.8275,
+     0.9503
+    ],
+    "speed": 0.0,
+    "speed_sd": 1.1,
+    "up_speed": 0.0,
+    "up_speed_sd": 1.05,
+    "height": 0.9503,
+    "height_sd": 0.11
+   }
+  },
+  {
+   "offset": -29,
+   "t": -0.4833,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.816,
+      -6.611,
+      1.5083
+     ],
+     "status": "seen"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.5017,
+      -6.722,
+      0.7499
+     ],
+     "status": "seen"
+    },
+    "kick_hip": {
+     "xyz": [
+      6.8132,
+      -6.827,
+      1.0536
+     ],
+     "status": "seen"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.1628,
+      -6.686,
+      0.932
+     ],
+     "status": "seen"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.6623,
+      -6.776,
+      0.7308
+     ],
+     "status": "seen"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.303,
+      -6.486,
+      1.2954
+     ],
+     "status": "seen"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.6065,
+      -6.517,
+      1.3832
+     ],
+     "status": "seen"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.0332,
+      -6.466,
+      1.2059
+     ],
+     "status": "seen"
+    },
+    "trail_ank": {
+     "xyz": [
+      6.6289,
+      -6.877,
+      0.2259
+     ],
+     "status": "seen"
+    },
+    "trail_hip": {
+     "xyz": [
+      6.8188,
+      -6.828,
+      0.8471
+     ],
+     "status": "seen"
+    },
+    "trail_knee": {
+     "xyz": [
+      6.7793,
+      -6.645,
+      0.4942
+     ],
+     "status": "seen"
+    },
+    "trail_toe": {
+     "xyz": [
+      6.601,
+      -6.995,
+      0.02
+     ],
+     "status": "seen"
+    },
+    "neck": {
+     "xyz": [
+      6.816,
+      -6.6833,
+      1.3219
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.0255,
+      -6.9003,
+      1.13
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    7.196,
+    -0.2013,
+    1.8936
+   ],
+   "body": {
+    "xyz": [
+     6.816,
+     -6.8275,
+     0.9503
+    ],
+    "speed": 0.0,
+    "speed_sd": 1.08,
+    "up_speed": 0.0,
+    "up_speed_sd": 1.03,
+    "height": 0.9503,
+    "height_sd": 0.10800000000000001
+   }
+  },
+  {
+   "offset": -28,
+   "t": -0.4667,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.816,
+      -6.611,
+      1.5083
+     ],
+     "status": "seen"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.5017,
+      -6.722,
+      0.7499
+     ],
+     "status": "seen"
+    },
+    "kick_hip": {
+     "xyz": [
+      6.8132,
+      -6.827,
+      1.0536
+     ],
+     "status": "seen"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.1628,
+      -6.686,
+      0.932
+     ],
+     "status": "seen"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.6623,
+      -6.776,
+      0.7308
+     ],
+     "status": "seen"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.303,
+      -6.486,
+      1.2954
+     ],
+     "status": "seen"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.6065,
+      -6.517,
+      1.3832
+     ],
+     "status": "seen"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.0332,
+      -6.466,
+      1.2059
+     ],
+     "status": "seen"
+    },
+    "trail_ank": {
+     "xyz": [
+      6.6289,
+      -6.877,
+      0.2259
+     ],
+     "status": "seen"
+    },
+    "trail_hip": {
+     "xyz": [
+      6.8188,
+      -6.828,
+      0.8471
+     ],
+     "status": "seen"
+    },
+    "trail_knee": {
+     "xyz": [
+      6.7793,
+      -6.645,
+      0.4942
+     ],
+     "status": "seen"
+    },
+    "trail_toe": {
+     "xyz": [
+      6.601,
+      -6.995,
+      0.02
+     ],
+     "status": "seen"
+    },
+    "neck": {
+     "xyz": [
+      6.816,
+      -6.6833,
+      1.3219
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.0255,
+      -6.9003,
+      1.13
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    7.206,
+    -0.4347,
+    1.9296
+   ],
+   "body": {
+    "xyz": [
+     6.816,
+     -6.8275,
+     0.9503
+    ],
+    "speed": 0.0,
+    "speed_sd": 1.06,
+    "up_speed": 0.0,
+    "up_speed_sd": 1.01,
+    "height": 0.9503,
+    "height_sd": 0.10600000000000001
+   }
+  },
+  {
+   "offset": -27,
+   "t": -0.45,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.816,
+      -6.611,
+      1.5083
+     ],
+     "status": "seen"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.5017,
+      -6.722,
+      0.7499
+     ],
+     "status": "seen"
+    },
+    "kick_hip": {
+     "xyz": [
+      6.8132,
+      -6.827,
+      1.0536
+     ],
+     "status": "seen"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.1628,
+      -6.686,
+      0.932
+     ],
+     "status": "seen"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.6623,
+      -6.776,
+      0.7308
+     ],
+     "status": "seen"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.303,
+      -6.486,
+      1.2954
+     ],
+     "status": "seen"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.6065,
+      -6.517,
+      1.3832
+     ],
+     "status": "seen"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.0332,
+      -6.466,
+      1.2059
+     ],
+     "status": "seen"
+    },
+    "trail_ank": {
+     "xyz": [
+      6.6289,
+      -6.877,
+      0.2259
+     ],
+     "status": "seen"
+    },
+    "trail_hip": {
+     "xyz": [
+      6.8188,
+      -6.828,
+      0.8471
+     ],
+     "status": "seen"
+    },
+    "trail_knee": {
+     "xyz": [
+      6.7793,
+      -6.645,
+      0.4942
+     ],
+     "status": "seen"
+    },
+    "trail_toe": {
+     "xyz": [
+      6.601,
+      -6.995,
+      0.02
+     ],
+     "status": "seen"
+    },
+    "neck": {
+     "xyz": [
+      6.816,
+      -6.6833,
+      1.3219
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.0255,
+      -6.9003,
+      1.13
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    7.216,
+    -0.668,
+    1.9627
+   ],
+   "body": {
+    "xyz": [
+     6.816,
+     -6.8275,
+     0.9503
+    ],
+    "speed": 0.0,
+    "speed_sd": 1.04,
+    "up_speed": 0.0,
+    "up_speed_sd": 0.99,
+    "height": 0.9503,
+    "height_sd": 0.10400000000000001
+   }
+  },
+  {
+   "offset": -26,
+   "t": -0.4333,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.816,
+      -6.611,
+      1.5083
+     ],
+     "status": "seen"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.5017,
+      -6.722,
+      0.7499
+     ],
+     "status": "seen"
+    },
+    "kick_hip": {
+     "xyz": [
+      6.8132,
+      -6.827,
+      1.0536
+     ],
+     "status": "seen"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.1628,
+      -6.686,
+      0.932
+     ],
+     "status": "seen"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.6623,
+      -6.776,
+      0.7308
+     ],
+     "status": "seen"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.303,
+      -6.486,
+      1.2954
+     ],
+     "status": "seen"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.6065,
+      -6.517,
+      1.3832
+     ],
+     "status": "seen"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.0332,
+      -6.466,
+      1.2059
+     ],
+     "status": "seen"
+    },
+    "trail_ank": {
+     "xyz": [
+      6.6289,
+      -6.877,
+      0.2259
+     ],
+     "status": "seen"
+    },
+    "trail_hip": {
+     "xyz": [
+      6.8188,
+      -6.828,
+      0.8471
+     ],
+     "status": "seen"
+    },
+    "trail_knee": {
+     "xyz": [
+      6.7793,
+      -6.645,
+      0.4942
+     ],
+     "status": "seen"
+    },
+    "trail_toe": {
+     "xyz": [
+      6.601,
+      -6.995,
+      0.02
+     ],
+     "status": "seen"
+    },
+    "neck": {
+     "xyz": [
+      6.816,
+      -6.6833,
+      1.3219
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.0255,
+      -6.9003,
+      1.13
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    7.226,
+    -0.9013,
+    1.9932
+   ],
+   "body": {
+    "xyz": [
+     6.816,
+     -6.8275,
+     0.9503
+    ],
+    "speed": 0.0,
+    "speed_sd": 1.02,
+    "up_speed": 0.0,
+    "up_speed_sd": 0.97,
+    "height": 0.9503,
+    "height_sd": 0.10200000000000001
+   }
+  },
+  {
+   "offset": -25,
+   "t": -0.4167,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.816,
+      -6.611,
+      1.5083
+     ],
+     "status": "seen"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.5017,
+      -6.722,
+      0.7499
+     ],
+     "status": "seen"
+    },
+    "kick_hip": {
+     "xyz": [
+      6.8132,
+      -6.827,
+      1.0536
+     ],
+     "status": "seen"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.1628,
+      -6.686,
+      0.932
+     ],
+     "status": "seen"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.6623,
+      -6.776,
+      0.7308
+     ],
+     "status": "seen"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.303,
+      -6.486,
+      1.2954
+     ],
+     "status": "seen"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.6065,
+      -6.517,
+      1.3832
+     ],
+     "status": "seen"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.0332,
+      -6.466,
+      1.2059
+     ],
+     "status": "seen"
+    },
+    "trail_ank": {
+     "xyz": [
+      6.6289,
+      -6.877,
+      0.2259
+     ],
+     "status": "seen"
+    },
+    "trail_hip": {
+     "xyz": [
+      6.8188,
+      -6.828,
+      0.8471
+     ],
+     "status": "seen"
+    },
+    "trail_knee": {
+     "xyz": [
+      6.7793,
+      -6.645,
+      0.4942
+     ],
+     "status": "seen"
+    },
+    "trail_toe": {
+     "xyz": [
+      6.601,
+      -6.995,
+      0.02
+     ],
+     "status": "seen"
+    },
+    "neck": {
+     "xyz": [
+      6.816,
+      -6.6833,
+      1.3219
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.0255,
+      -6.9003,
+      1.13
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    7.236,
+    -1.1347,
+    2.021
+   ],
+   "body": {
+    "xyz": [
+     6.816,
+     -6.8275,
+     0.9503
+    ],
+    "speed": 0.0,
+    "speed_sd": 1.0,
+    "up_speed": 0.0,
+    "up_speed_sd": 0.95,
+    "height": 0.9503,
+    "height_sd": 0.1
+   }
+  },
+  {
+   "offset": -24,
+   "t": -0.4,
+   "key": true,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.816,
+      -6.611,
+      1.5083
+     ],
+     "status": "seen"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.5017,
+      -6.722,
+      0.7499
+     ],
+     "status": "seen"
+    },
+    "kick_hip": {
+     "xyz": [
+      6.8132,
+      -6.827,
+      1.0536
+     ],
+     "status": "seen"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.1628,
+      -6.686,
+      0.932
+     ],
+     "status": "seen"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.6623,
+      -6.776,
+      0.7308
+     ],
+     "status": "seen"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.303,
+      -6.486,
+      1.2954
+     ],
+     "status": "seen"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.6065,
+      -6.517,
+      1.3832
+     ],
+     "status": "seen"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.0332,
+      -6.466,
+      1.2059
+     ],
+     "status": "seen"
+    },
+    "trail_ank": {
+     "xyz": [
+      6.6289,
+      -6.877,
+      0.2259
+     ],
+     "status": "seen"
+    },
+    "trail_hip": {
+     "xyz": [
+      6.8188,
+      -6.828,
+      0.8471
+     ],
+     "status": "seen"
+    },
+    "trail_knee": {
+     "xyz": [
+      6.7793,
+      -6.645,
+      0.4942
+     ],
+     "status": "seen"
+    },
+    "trail_toe": {
+     "xyz": [
+      6.601,
+      -6.995,
+      0.02
+     ],
+     "status": "seen"
+    },
+    "neck": {
+     "xyz": [
+      6.816,
+      -6.6833,
+      1.3219
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.0255,
+      -6.9003,
+      1.13
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    7.246,
+    -1.368,
+    2.046
+   ],
+   "body": {
+    "xyz": [
+     6.816,
+     -6.8275,
+     0.9503
+    ],
+    "speed": 0.0,
+    "speed_sd": 0.98,
+    "up_speed": 0.0,
+    "up_speed_sd": 0.9299999999999999,
+    "height": 0.9503,
+    "height_sd": 0.098
+   }
+  },
+  {
+   "offset": -23,
+   "t": -0.3833,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.816,
+      -6.611,
+      1.5083
+     ],
+     "status": "seen"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.5017,
+      -6.722,
+      0.7499
+     ],
+     "status": "seen"
+    },
+    "kick_hip": {
+     "xyz": [
+      6.8132,
+      -6.827,
+      1.0536
+     ],
+     "status": "seen"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.1628,
+      -6.686,
+      0.932
+     ],
+     "status": "seen"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.6623,
+      -6.776,
+      0.7308
+     ],
+     "status": "seen"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.303,
+      -6.486,
+      1.2954
+     ],
+     "status": "seen"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.6065,
+      -6.517,
+      1.3832
+     ],
+     "status": "seen"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.0332,
+      -6.466,
+      1.2059
+     ],
+     "status": "seen"
+    },
+    "trail_ank": {
+     "xyz": [
+      6.6289,
+      -6.877,
+      0.2259
+     ],
+     "status": "seen"
+    },
+    "trail_hip": {
+     "xyz": [
+      6.8188,
+      -6.828,
+      0.8471
+     ],
+     "status": "seen"
+    },
+    "trail_knee": {
+     "xyz": [
+      6.7793,
+      -6.645,
+      0.4942
+     ],
+     "status": "seen"
+    },
+    "trail_toe": {
+     "xyz": [
+      6.601,
+      -6.995,
+      0.02
+     ],
+     "status": "seen"
+    },
+    "neck": {
+     "xyz": [
+      6.816,
+      -6.6833,
+      1.3219
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.0255,
+      -6.9003,
+      1.13
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    7.256,
+    -1.6013,
+    2.0683
+   ],
+   "body": {
+    "xyz": [
+     6.816,
+     -6.8275,
+     0.9503
+    ],
+    "speed": 0.0,
+    "speed_sd": 0.96,
+    "up_speed": 0.0,
+    "up_speed_sd": 0.91,
+    "height": 0.9503,
+    "height_sd": 0.096
+   }
+  },
+  {
+   "offset": -22,
+   "t": -0.3667,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.816,
+      -6.611,
+      1.5083
+     ],
+     "status": "seen"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.5017,
+      -6.722,
+      0.7499
+     ],
+     "status": "seen"
+    },
+    "kick_hip": {
+     "xyz": [
+      6.8132,
+      -6.827,
+      1.0536
+     ],
+     "status": "seen"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.1628,
+      -6.686,
+      0.932
+     ],
+     "status": "seen"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.6623,
+      -6.776,
+      0.7308
+     ],
+     "status": "seen"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.303,
+      -6.486,
+      1.2954
+     ],
+     "status": "seen"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.6065,
+      -6.517,
+      1.3832
+     ],
+     "status": "seen"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.0332,
+      -6.466,
+      1.2059
+     ],
+     "status": "seen"
+    },
+    "trail_ank": {
+     "xyz": [
+      6.6289,
+      -6.877,
+      0.2259
+     ],
+     "status": "seen"
+    },
+    "trail_hip": {
+     "xyz": [
+      6.8188,
+      -6.828,
+      0.8471
+     ],
+     "status": "seen"
+    },
+    "trail_knee": {
+     "xyz": [
+      6.7793,
+      -6.645,
+      0.4942
+     ],
+     "status": "seen"
+    },
+    "trail_toe": {
+     "xyz": [
+      6.601,
+      -6.995,
+      0.02
+     ],
+     "status": "seen"
+    },
+    "neck": {
+     "xyz": [
+      6.816,
+      -6.6833,
+      1.3219
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.0255,
+      -6.9003,
+      1.13
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    7.266,
+    -1.8347,
+    2.0879
+   ],
+   "body": {
+    "xyz": [
+     6.816,
+     -6.8275,
+     0.9503
+    ],
+    "speed": 0.0,
+    "speed_sd": 0.94,
+    "up_speed": 0.0,
+    "up_speed_sd": 0.89,
+    "height": 0.9503,
+    "height_sd": 0.094
+   }
+  },
+  {
+   "offset": -21,
+   "t": -0.35,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.816,
+      -6.611,
+      1.5083
+     ],
+     "status": "seen"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.5017,
+      -6.722,
+      0.7499
+     ],
+     "status": "seen"
+    },
+    "kick_hip": {
+     "xyz": [
+      6.8132,
+      -6.827,
+      1.0536
+     ],
+     "status": "seen"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.1628,
+      -6.686,
+      0.932
+     ],
+     "status": "seen"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.6623,
+      -6.776,
+      0.7308
+     ],
+     "status": "seen"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.303,
+      -6.486,
+      1.2954
+     ],
+     "status": "seen"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.6065,
+      -6.517,
+      1.3832
+     ],
+     "status": "seen"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.0332,
+      -6.466,
+      1.2059
+     ],
+     "status": "seen"
+    },
+    "trail_ank": {
+     "xyz": [
+      6.6289,
+      -6.877,
+      0.2259
+     ],
+     "status": "seen"
+    },
+    "trail_hip": {
+     "xyz": [
+      6.8188,
+      -6.828,
+      0.8471
+     ],
+     "status": "seen"
+    },
+    "trail_knee": {
+     "xyz": [
+      6.7793,
+      -6.645,
+      0.4942
+     ],
+     "status": "seen"
+    },
+    "trail_toe": {
+     "xyz": [
+      6.601,
+      -6.995,
+      0.02
+     ],
+     "status": "seen"
+    },
+    "neck": {
+     "xyz": [
+      6.816,
+      -6.6833,
+      1.3219
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.0255,
+      -6.9003,
+      1.13
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    7.276,
+    -2.068,
+    2.1048
+   ],
+   "body": {
+    "xyz": [
+     6.816,
+     -6.8275,
+     0.9503
+    ],
+    "speed": 0.0,
+    "speed_sd": 0.9199999999999999,
+    "up_speed": 0.0,
+    "up_speed_sd": 0.87,
+    "height": 0.9503,
+    "height_sd": 0.092
+   }
+  },
+  {
+   "offset": -20,
+   "t": -0.3333,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.816,
+      -6.611,
+      1.5083
+     ],
+     "status": "seen"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.5017,
+      -6.722,
+      0.7499
+     ],
+     "status": "seen"
+    },
+    "kick_hip": {
+     "xyz": [
+      6.8132,
+      -6.827,
+      1.0536
+     ],
+     "status": "seen"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.1628,
+      -6.686,
+      0.932
+     ],
+     "status": "seen"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.6623,
+      -6.776,
+      0.7308
+     ],
+     "status": "seen"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.303,
+      -6.486,
+      1.2954
+     ],
+     "status": "seen"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.6065,
+      -6.517,
+      1.3832
+     ],
+     "status": "seen"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.0332,
+      -6.466,
+      1.2059
+     ],
+     "status": "seen"
+    },
+    "trail_ank": {
+     "xyz": [
+      6.6289,
+      -6.877,
+      0.2259
+     ],
+     "status": "seen"
+    },
+    "trail_hip": {
+     "xyz": [
+      6.8188,
+      -6.828,
+      0.8471
+     ],
+     "status": "seen"
+    },
+    "trail_knee": {
+     "xyz": [
+      6.7793,
+      -6.645,
+      0.4942
+     ],
+     "status": "seen"
+    },
+    "trail_toe": {
+     "xyz": [
+      6.601,
+      -6.995,
+      0.02
+     ],
+     "status": "seen"
+    },
+    "neck": {
+     "xyz": [
+      6.816,
+      -6.6833,
+      1.3219
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.0255,
+      -6.9003,
+      1.13
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    7.286,
+    -2.3013,
+    2.1189
+   ],
+   "body": {
+    "xyz": [
+     6.816,
+     -6.8275,
+     0.9503
+    ],
+    "speed": 0.0,
+    "speed_sd": 0.9,
+    "up_speed": 0.0,
+    "up_speed_sd": 0.8500000000000001,
+    "height": 0.9503,
+    "height_sd": 0.09
+   }
+  },
+  {
+   "offset": -19,
+   "t": -0.3167,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.816,
+      -6.611,
+      1.5083
+     ],
+     "status": "seen"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.5017,
+      -6.722,
+      0.7499
+     ],
+     "status": "seen"
+    },
+    "kick_hip": {
+     "xyz": [
+      6.8132,
+      -6.827,
+      1.0536
+     ],
+     "status": "seen"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.1628,
+      -6.686,
+      0.932
+     ],
+     "status": "seen"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.6623,
+      -6.776,
+      0.7308
+     ],
+     "status": "seen"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.303,
+      -6.486,
+      1.2954
+     ],
+     "status": "seen"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.6065,
+      -6.517,
+      1.3832
+     ],
+     "status": "seen"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.0332,
+      -6.466,
+      1.2059
+     ],
+     "status": "seen"
+    },
+    "trail_ank": {
+     "xyz": [
+      6.6289,
+      -6.877,
+      0.2259
+     ],
+     "status": "seen"
+    },
+    "trail_hip": {
+     "xyz": [
+      6.8188,
+      -6.828,
+      0.8471
+     ],
+     "status": "seen"
+    },
+    "trail_knee": {
+     "xyz": [
+      6.7793,
+      -6.645,
+      0.4942
+     ],
+     "status": "seen"
+    },
+    "trail_toe": {
+     "xyz": [
+      6.601,
+      -6.995,
+      0.02
+     ],
+     "status": "seen"
+    },
+    "neck": {
+     "xyz": [
+      6.816,
+      -6.6833,
+      1.3219
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.0255,
+      -6.9003,
+      1.13
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    7.296,
+    -2.5347,
+    2.1303
+   ],
+   "body": {
+    "xyz": [
+     6.816,
+     -6.8275,
+     0.9503
+    ],
+    "speed": 0.0,
+    "speed_sd": 0.88,
+    "up_speed": 0.0,
+    "up_speed_sd": 0.8300000000000001,
+    "height": 0.9503,
+    "height_sd": 0.088
+   }
+  },
+  {
+   "offset": -18,
+   "t": -0.3,
+   "key": true,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.816,
+      -6.611,
+      1.5083
+     ],
+     "status": "seen"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.5017,
+      -6.722,
+      0.7499
+     ],
+     "status": "seen"
+    },
+    "kick_hip": {
+     "xyz": [
+      6.8132,
+      -6.827,
+      1.0536
+     ],
+     "status": "seen"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.1628,
+      -6.686,
+      0.932
+     ],
+     "status": "seen"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.6623,
+      -6.776,
+      0.7308
+     ],
+     "status": "seen"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.303,
+      -6.486,
+      1.2954
+     ],
+     "status": "seen"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.6065,
+      -6.517,
+      1.3832
+     ],
+     "status": "seen"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.0332,
+      -6.466,
+      1.2059
+     ],
+     "status": "seen"
+    },
+    "trail_ank": {
+     "xyz": [
+      6.6289,
+      -6.877,
+      0.2259
+     ],
+     "status": "seen"
+    },
+    "trail_hip": {
+     "xyz": [
+      6.8188,
+      -6.828,
+      0.8471
+     ],
+     "status": "seen"
+    },
+    "trail_knee": {
+     "xyz": [
+      6.7793,
+      -6.645,
+      0.4942
+     ],
+     "status": "seen"
+    },
+    "trail_toe": {
+     "xyz": [
+      6.601,
+      -6.995,
+      0.02
+     ],
+     "status": "seen"
+    },
+    "neck": {
+     "xyz": [
+      6.816,
+      -6.6833,
+      1.3219
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.0255,
+      -6.9003,
+      1.13
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    7.306,
+    -2.768,
+    2.139
+   ],
+   "body": {
+    "xyz": [
+     6.816,
+     -6.8275,
+     0.9503
+    ],
+    "speed": 1.284,
+    "speed_sd": 0.86,
+    "up_speed": 0.925,
+    "up_speed_sd": 0.81,
+    "height": 0.9503,
+    "height_sd": 0.08600000000000001
+   }
+  },
+  {
+   "offset": -17,
+   "t": -0.2833,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.8279,
+      -6.6343,
+      1.5391
+     ],
+     "status": "seen"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.5223,
+      -6.7453,
+      0.7887
+     ],
+     "status": "seen"
+    },
+    "kick_hip": {
+     "xyz": [
+      6.8303,
+      -6.8503,
+      1.0844
+     ],
+     "status": "seen"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.1813,
+      -6.7093,
+      0.9668
+     ],
+     "status": "seen"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.6831,
+      -6.7993,
+      0.7714
+     ],
+     "status": "seen"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.3174,
+      -6.5093,
+      1.3203
+     ],
+     "status": "seen"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.6199,
+      -6.5403,
+      1.4116
+     ],
+     "status": "seen"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.0486,
+      -6.4893,
+      1.2278
+     ],
+     "status": "seen"
+    },
+    "trail_ank": {
+     "xyz": [
+      6.6556,
+      -6.9003,
+      0.2546
+     ],
+     "status": "seen"
+    },
+    "trail_hip": {
+     "xyz": [
+      6.8383,
+      -6.8513,
+      0.8779
+     ],
+     "status": "seen"
+    },
+    "trail_knee": {
+     "xyz": [
+      6.8029,
+      -6.6683,
+      0.5246
+     ],
+     "status": "seen"
+    },
+    "trail_toe": {
+     "xyz": [
+      6.63,
+      -7.0183,
+      0.0484
+     ],
+     "status": "seen"
+    },
+    "neck": {
+     "xyz": [
+      6.8301,
+      -6.7067,
+      1.3527
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.0417,
+      -6.9237,
+      1.1632
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    7.316,
+    -3.0013,
+    2.145
+   ],
+   "body": {
+    "xyz": [
+     6.8343,
+     -6.8508,
+     0.9812
+    ],
+    "speed": 2.51,
+    "speed_sd": 0.8400000000000001,
+    "up_speed": 1.769,
+    "up_speed_sd": 0.79,
+    "height": 0.9812,
+    "height_sd": 0.084
+   }
+  },
+  {
+   "offset": -16,
+   "t": -0.2667,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.828,
+      -6.6577,
+      1.5667
+     ],
+     "status": "seen"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.5465,
+      -6.7687,
+      0.8394
+     ],
+     "status": "seen"
+    },
+    "kick_hip": {
+     "xyz": [
+      6.8453,
+      -6.8737,
+      1.1124
+     ],
+     "status": "seen"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.1999,
+      -6.7327,
+      1.0063
+     ],
+     "status": "seen"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.7078,
+      -6.8227,
+      0.8274
+     ],
+     "status": "seen"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.3249,
+      -6.5327,
+      1.3314
+     ],
+     "status": "seen"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.6243,
+      -6.5637,
+      1.4325
+     ],
+     "status": "seen"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.0593,
+      -6.5127,
+      1.2301
+     ],
+     "status": "seen"
+    },
+    "trail_ank": {
+     "xyz": [
+      6.6978,
+      -6.9237,
+      0.2773
+     ],
+     "status": "seen"
+    },
+    "trail_hip": {
+     "xyz": [
+      6.86,
+      -6.8747,
+      0.9062
+     ],
+     "status": "seen"
+    },
+    "trail_knee": {
+     "xyz": [
+      6.8361,
+      -6.6917,
+      0.552
+     ],
+     "status": "seen"
+    },
+    "trail_toe": {
+     "xyz": [
+      6.679,
+      -7.0417,
+      0.0704
+     ],
+     "status": "seen"
+    },
+    "neck": {
+     "xyz": [
+      6.8362,
+      -6.73,
+      1.3805
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.054,
+      -6.947,
+      1.198
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    7.326,
+    -3.2347,
+    2.1482
+   ],
+   "body": {
+    "xyz": [
+     6.8527,
+     -6.8742,
+     1.0093
+    ],
+    "speed": 2.397,
+    "speed_sd": 0.8200000000000001,
+    "up_speed": 1.606,
+    "up_speed_sd": 0.77,
+    "height": 1.0093,
+    "height_sd": 0.082
+   }
+  },
+  {
+   "offset": -15,
+   "t": -0.25,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.8178,
+      -6.681,
+      1.5901
+     ],
+     "status": "seen"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.5726,
+      -6.792,
+      0.9006
+     ],
+     "status": "seen"
+    },
+    "kick_hip": {
+     "xyz": [
+      6.8584,
+      -6.897,
+      1.1373
+     ],
+     "status": "seen"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.2179,
+      -6.756,
+      1.0495
+     ],
+     "status": "seen"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.7344,
+      -6.846,
+      0.8969
+     ],
+     "status": "seen"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.3274,
+      -6.556,
+      1.3293
+     ],
+     "status": "seen"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.6212,
+      -6.587,
+      1.4456
+     ],
+     "status": "seen"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.0674,
+      -6.536,
+      1.2145
+     ],
+     "status": "seen"
+    },
+    "trail_ank": {
+     "xyz": [
+      6.7538,
+      -6.947,
+      0.2957
+     ],
+     "status": "seen"
+    },
+    "trail_hip": {
+     "xyz": [
+      6.8836,
+      -6.898,
+      0.9322
+     ],
+     "status": "seen"
+    },
+    "trail_knee": {
+     "xyz": [
+      6.8779,
+      -6.715,
+      0.5771
+     ],
+     "status": "seen"
+    },
+    "trail_toe": {
+     "xyz": [
+      6.7457,
+      -7.065,
+      0.0881
+     ],
+     "status": "seen"
+    },
+    "neck": {
+     "xyz": [
+      6.8356,
+      -6.7533,
+      1.4045
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.0624,
+      -6.9703,
+      1.2335
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    7.336,
+    -3.468,
+    2.1488
+   ],
+   "body": {
+    "xyz": [
+     6.871,
+     -6.8975,
+     1.0347
+    ],
+    "speed": 2.291,
+    "speed_sd": 0.8,
+    "up_speed": 1.442,
+    "up_speed_sd": 0.75,
+    "height": 1.0347,
+    "height_sd": 0.08
+   }
+  },
+  {
+   "offset": -14,
+   "t": -0.2333,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.7989,
+      -6.7043,
+      1.608
+     ],
+     "status": "seen"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.5984,
+      -6.8153,
+      0.9707
+     ],
+     "status": "seen"
+    },
+    "kick_hip": {
+     "xyz": [
+      6.8698,
+      -6.9203,
+      1.1589
+     ],
+     "status": "seen"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.2345,
+      -6.7793,
+      1.0954
+     ],
+     "status": "seen"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.76,
+      -6.8693,
+      0.9778
+     ],
+     "status": "seen"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.3272,
+      -6.5793,
+      1.3148
+     ],
+     "status": "seen"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.6125,
+      -6.6103,
+      1.4506
+     ],
+     "status": "seen"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.0755,
+      -6.5593,
+      1.1828
+     ],
+     "status": "seen"
+    },
+    "trail_ank": {
+     "xyz": [
+      6.8221,
+      -6.9703,
+      0.3121
+     ],
+     "status": "seen"
+    },
+    "trail_hip": {
+     "xyz": [
+      6.9088,
+      -6.9213,
+      0.9559
+     ],
+     "status": "seen"
+    },
+    "trail_knee": {
+     "xyz": [
+      6.927,
+      -6.7383,
+      0.6013
+     ],
+     "status": "seen"
+    },
+    "trail_toe": {
+     "xyz": [
+      6.8279,
+      -7.0883,
+      0.1045
+     ],
+     "status": "seen"
+    },
+    "neck": {
+     "xyz": [
+      6.8292,
+      -6.7767,
+      1.424
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.067,
+      -6.9937,
+      1.2686
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    7.346,
+    -3.7013,
+    2.1466
+   ],
+   "body": {
+    "xyz": [
+     6.8893,
+     -6.9208,
+     1.0574
+    ],
+    "speed": 2.192,
+    "speed_sd": 0.78,
+    "up_speed": 1.279,
+    "up_speed_sd": 0.73,
+    "height": 1.0574,
+    "height_sd": 0.078
+   }
+  },
+  {
+   "offset": -13,
+   "t": -0.2167,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.7733,
+      -6.7277,
+      1.6189
+     ],
+     "status": "seen"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.6214,
+      -6.8387,
+      1.0479
+     ],
+     "status": "seen"
+    },
+    "kick_hip": {
+     "xyz": [
+      6.8801,
+      -6.9437,
+      1.1769
+     ],
+     "status": "seen"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.2487,
+      -6.8027,
+      1.143
+     ],
+     "status": "seen"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.7819,
+      -6.8927,
+      1.068
+     ],
+     "status": "seen"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.3266,
+      -6.6027,
+      1.2887
+     ],
+     "status": "seen"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.6001,
+      -6.6337,
+      1.447
+     ],
+     "status": "seen"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.0863,
+      -6.5827,
+      1.1369
+     ],
+     "status": "seen"
+    },
+    "trail_ank": {
+     "xyz": [
+      6.9005,
+      -6.9937,
+      0.3291
+     ],
+     "status": "seen"
+    },
+    "trail_hip": {
+     "xyz": [
+      6.9353,
+      -6.9447,
+      0.9778
+     ],
+     "status": "seen"
+    },
+    "trail_knee": {
+     "xyz": [
+      6.9819,
+      -6.7617,
+      0.6258
+     ],
+     "status": "seen"
+    },
+    "trail_toe": {
+     "xyz": [
+      6.923,
+      -7.1117,
+      0.1226
+     ],
+     "status": "seen"
+    },
+    "neck": {
+     "xyz": [
+      6.8182,
+      -6.8,
+      1.4379
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.0677,
+      -7.017,
+      1.3021
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    7.356,
+    -3.9347,
+    2.1416
+   ],
+   "body": {
+    "xyz": [
+     6.9077,
+     -6.9442,
+     1.0773
+    ],
+    "speed": 2.101,
+    "speed_sd": 0.76,
+    "up_speed": 1.116,
+    "up_speed_sd": 0.71,
+    "height": 1.0773,
+    "height_sd": 0.07600000000000001
+   }
+  },
+  {
+   "offset": -12,
+   "t": -0.2,
+   "key": true,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.7429,
+      -6.751,
+      1.6216
+     ],
+     "status": "seen"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.6395,
+      -6.862,
+      1.1302
+     ],
+     "status": "seen"
+    },
+    "kick_hip": {
+     "xyz": [
+      6.8895,
+      -6.967,
+      1.1912
+     ],
+     "status": "seen"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.2596,
+      -6.826,
+      1.191
+     ],
+     "status": "seen"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.7975,
+      -6.916,
+      1.1648
+     ],
+     "status": "seen"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.3281,
+      -6.626,
+      1.2522
+     ],
+     "status": "seen"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.5861,
+      -6.657,
+      1.4347
+     ],
+     "status": "seen"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.1027,
+      -6.606,
+      1.0792
+     ],
+     "status": "seen"
+    },
+    "trail_ank": {
+     "xyz": [
+      6.9869,
+      -7.017,
+      0.3488
+     ],
+     "status": "seen"
+    },
+    "trail_hip": {
+     "xyz": [
+      6.9625,
+      -6.968,
+      0.9979
+     ],
+     "status": "seen"
+    },
+    "trail_knee": {
+     "xyz": [
+      7.041,
+      -6.785,
+      0.6516
+     ],
+     "status": "seen"
+    },
+    "trail_toe": {
+     "xyz": [
+      7.0281,
+      -7.135,
+      0.1452
+     ],
+     "status": "seen"
+    },
+    "neck": {
+     "xyz": [
+      6.8041,
+      -6.8233,
+      1.4455
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.065,
+      -7.0403,
+      1.333
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    7.366,
+    -4.168,
+    2.134
+   ],
+   "body": {
+    "xyz": [
+     6.926,
+     -6.9675,
+     1.0946
+    ],
+    "speed": 2.019,
+    "speed_sd": 0.74,
+    "up_speed": 0.952,
+    "up_speed_sd": 0.69,
+    "height": 1.0946,
+    "height_sd": 0.07400000000000001
+   }
+  },
+  {
+   "offset": -11,
+   "t": -0.1833,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.7101,
+      -6.7743,
+      1.6155
+     ],
+     "status": "seen"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.6508,
+      -6.8853,
+      1.2151
+     ],
+     "status": "seen"
+    },
+    "kick_hip": {
+     "xyz": [
+      6.8984,
+      -6.9903,
+      1.2016
+     ],
+     "status": "seen"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.2668,
+      -6.8493,
+      1.238
+     ],
+     "status": "seen"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.8046,
+      -6.9393,
+      1.2652
+     ],
+     "status": "seen"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.3338,
+      -6.6493,
+      1.2068
+     ],
+     "status": "seen"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.5725,
+      -6.6803,
+      1.414
+     ],
+     "status": "seen"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.1265,
+      -6.6293,
+      1.0124
+     ],
+     "status": "seen"
+    },
+    "trail_ank": {
+     "xyz": [
+      7.0787,
+      -7.0403,
+      0.373
+     ],
+     "status": "seen"
+    },
+    "trail_hip": {
+     "xyz": [
+      6.9902,
+      -6.9913,
+      1.0165
+     ],
+     "status": "seen"
+    },
+    "trail_knee": {
+     "xyz": [
+      7.1025,
+      -6.8083,
+      0.6797
+     ],
+     "status": "seen"
+    },
+    "trail_toe": {
+     "xyz": [
+      7.1398,
+      -7.1583,
+      0.1744
+     ],
+     "status": "seen"
+    },
+    "neck": {
+     "xyz": [
+      6.7883,
+      -6.8467,
+      1.4462
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.059,
+      -7.0637,
+      1.3601
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    7.376,
+    -4.4013,
+    2.1236
+   ],
+   "body": {
+    "xyz": [
+     6.9443,
+     -6.9908,
+     1.1091
+    ],
+    "speed": 1.947,
+    "speed_sd": 0.72,
+    "up_speed": 0.789,
+    "up_speed_sd": 0.67,
+    "height": 1.1091,
+    "height_sd": 0.07200000000000001
+   }
+  },
+  {
+   "offset": -10,
+   "t": -0.1667,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.6769,
+      -6.7977,
+      1.6001
+     ],
+     "status": "seen"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.6542,
+      -6.9087,
+      1.2999
+     ],
+     "status": "seen"
+    },
+    "kick_hip": {
+     "xyz": [
+      6.9074,
+      -7.0137,
+      1.2081
+     ],
+     "status": "seen"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.2699,
+      -6.8727,
+      1.2826
+     ],
+     "status": "seen"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.802,
+      -6.9627,
+      1.3657
+     ],
+     "status": "seen"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.3453,
+      -6.6727,
+      1.1545
+     ],
+     "status": "seen"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.5611,
+      -6.7037,
+      1.3854
+     ],
+     "status": "seen"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.1594,
+      -6.6527,
+      0.9395
+     ],
+     "status": "seen"
+    },
+    "trail_ank": {
+     "xyz": [
+      7.173,
+      -7.0637,
+      0.4028
+     ],
+     "status": "seen"
+    },
+    "trail_hip": {
+     "xyz": [
+      7.018,
+      -7.0147,
+      1.0336
+     ],
+     "status": "seen"
+    },
+    "trail_knee": {
+     "xyz": [
+      7.1647,
+      -6.8317,
+      0.7103
+     ],
+     "status": "seen"
+    },
+    "trail_toe": {
+     "xyz": [
+      7.2544,
+      -7.1817,
+      0.2117
+     ],
+     "status": "seen"
+    },
+    "neck": {
+     "xyz": [
+      6.7724,
+      -6.87,
+      1.44
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.0506,
+      -7.087,
+      1.3824
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    7.386,
+    -4.6347,
+    2.1106
+   ],
+   "body": {
+    "xyz": [
+     6.9627,
+     -7.0142,
+     1.1209
+    ],
+    "speed": 1.887,
+    "speed_sd": 0.7,
+    "up_speed": 0.626,
+    "up_speed_sd": 0.65,
+    "height": 1.1209,
+    "height_sd": 0.07
+   }
+  },
+  {
+   "offset": -9,
+   "t": -0.15,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.6457,
+      -6.821,
+      1.5759
+     ],
+     "status": "seen"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.6495,
+      -6.932,
+      1.3818
+     ],
+     "status": "seen"
+    },
+    "kick_hip": {
+     "xyz": [
+      6.9167,
+      -7.037,
+      1.2108
+     ],
+     "status": "seen"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.2692,
+      -6.896,
+      1.3236
+     ],
+     "status": "seen"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.7894,
+      -6.986,
+      1.463
+     ],
+     "status": "seen"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.3636,
+      -6.696,
+      1.0974
+     ],
+     "status": "seen"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.5535,
+      -6.727,
+      1.35
+     ],
+     "status": "seen"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.2017,
+      -6.676,
+      0.8638
+     ],
+     "status": "seen"
+    },
+    "trail_ank": {
+     "xyz": [
+      7.2668,
+      -7.087,
+      0.4384
+     ],
+     "status": "seen"
+    },
+    "trail_hip": {
+     "xyz": [
+      7.0453,
+      -7.038,
+      1.0491
+     ],
+     "status": "seen"
+    },
+    "trail_knee": {
+     "xyz": [
+      7.2258,
+      -6.855,
+      0.7432
+     ],
+     "status": "seen"
+    },
+    "trail_toe": {
+     "xyz": [
+      7.3682,
+      -7.205,
+      0.2571
+     ],
+     "status": "seen"
+    },
+    "neck": {
+     "xyz": [
+      6.7578,
+      -6.8933,
+      1.4269
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.0405,
+      -7.1103,
+      1.3994
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    7.396,
+    -4.868,
+    2.0947
+   ],
+   "body": {
+    "xyz": [
+     6.981,
+     -7.0375,
+     1.1299
+    ],
+    "speed": 1.839,
+    "speed_sd": 0.6799999999999999,
+    "up_speed": 0.462,
+    "up_speed_sd": 0.63,
+    "height": 1.1299,
+    "height_sd": 0.068
+   }
+  },
+  {
+   "offset": -8,
+   "t": -0.1333,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.6183,
+      -6.8443,
+      1.5439
+     ],
+     "status": "seen"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.6371,
+      -6.9553,
+      1.4581
+     ],
+     "status": "seen"
+    },
+    "kick_hip": {
+     "xyz": [
+      6.9268,
+      -7.0603,
+      1.2098
+     ],
+     "status": "seen"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.2652,
+      -6.9193,
+      1.3596
+     ],
+     "status": "seen"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.7675,
+      -7.0093,
+      1.5538
+     ],
+     "status": "seen"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.3889,
+      -6.7193,
+      1.038
+     ],
+     "status": "seen"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.5507,
+      -6.7503,
+      1.3094
+     ],
+     "status": "seen"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.2529,
+      -6.6993,
+      0.7885
+     ],
+     "status": "seen"
+    },
+    "trail_ank": {
+     "xyz": [
+      7.3574,
+      -7.1103,
+      0.4792
+     ],
+     "status": "seen"
+    },
+    "trail_hip": {
+     "xyz": [
+      7.0719,
+      -7.0613,
+      1.0627
+     ],
+     "status": "seen"
+    },
+    "trail_knee": {
+     "xyz": [
+      7.284,
+      -6.8783,
+      0.7779
+     ],
+     "status": "seen"
+    },
+    "trail_toe": {
+     "xyz": [
+      7.4775,
+      -7.2283,
+      0.3098
+     ],
+     "status": "seen"
+    },
+    "neck": {
+     "xyz": [
+      6.7457,
+      -6.9167,
+      1.4077
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.0297,
+      -7.1337,
+      1.4106
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    7.406,
+    -5.1013,
+    2.0762
+   ],
+   "body": {
+    "xyz": [
+     6.9993,
+     -7.0608,
+     1.1363
+    ],
+    "speed": 1.805,
+    "speed_sd": 0.66,
+    "up_speed": 0.299,
+    "up_speed_sd": 0.61,
+    "height": 1.1363,
+    "height_sd": 0.066
+   }
+  },
+  {
+   "offset": -7,
+   "t": -0.1167,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.5963,
+      -6.8677,
+      1.5056
+     ],
+     "status": "seen"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.6185,
+      -6.9787,
+      1.5263
+     ],
+     "status": "seen"
+    },
+    "kick_hip": {
+     "xyz": [
+      6.9378,
+      -7.0837,
+      1.2055
+     ],
+     "status": "seen"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.2588,
+      -6.9427,
+      1.3897
+     ],
+     "status": "seen"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.7382,
+      -7.0327,
+      1.6351
+     ],
+     "status": "seen"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.4208,
+      -6.7427,
+      0.9786
+     ],
+     "status": "seen"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.5535,
+      -6.7737,
+      1.2654
+     ],
+     "status": "seen"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.3115,
+      -6.7227,
+      0.7162
+     ],
+     "status": "seen"
+    },
+    "trail_ank": {
+     "xyz": [
+      7.4422,
+      -7.1337,
+      0.5237
+     ],
+     "status": "seen"
+    },
+    "trail_hip": {
+     "xyz": [
+      7.0975,
+      -7.0847,
+      1.0743
+     ],
+     "status": "seen"
+    },
+    "trail_knee": {
+     "xyz": [
+      7.3381,
+      -6.9017,
+      0.8132
+     ],
+     "status": "seen"
+    },
+    "trail_toe": {
+     "xyz": [
+      7.5794,
+      -7.2517,
+      0.3677
+     ],
+     "status": "seen"
+    },
+    "neck": {
+     "xyz": [
+      6.7371,
+      -6.94,
+      1.3834
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.0193,
+      -7.157,
+      1.4159
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    7.416,
+    -5.3347,
+    2.055
+   ],
+   "body": {
+    "xyz": [
+     7.0177,
+     -7.0842,
+     1.1399
+    ],
+    "speed": 1.786,
+    "speed_sd": 0.64,
+    "up_speed": 0.136,
+    "up_speed_sd": 0.5900000000000001,
+    "height": 1.1399,
+    "height_sd": 0.064
+   }
+  },
+  {
+   "offset": -6,
+   "t": -0.1,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.5805,
+      -6.891,
+      1.4631
+     ],
+     "status": "seen"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.5956,
+      -7.002,
+      1.5848
+     ],
+     "status": "seen"
+    },
+    "kick_hip": {
+     "xyz": [
+      6.9501,
+      -7.107,
+      1.1982
+     ],
+     "status": "seen"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.2513,
+      -6.966,
+      1.4132
+     ],
+     "status": "seen"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.704,
+      -7.056,
+      1.7048
+     ],
+     "status": "seen"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.458,
+      -6.766,
+      0.9213
+     ],
+     "status": "seen"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.5617,
+      -6.797,
+      1.2198
+     ],
+     "status": "seen"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.3752,
+      -6.746,
+      0.6494
+     ],
+     "status": "seen"
+    },
+    "trail_ank": {
+     "xyz": [
+      7.5194,
+      -7.157,
+      0.5696
+     ],
+     "status": "seen"
+    },
+    "trail_hip": {
+     "xyz": [
+      7.1219,
+      -7.108,
+      1.0834
+     ],
+     "status": "seen"
+    },
+    "trail_knee": {
+     "xyz": [
+      7.3872,
+      -6.925,
+      0.8473
+     ],
+     "status": "seen"
+    },
+    "trail_toe": {
+     "xyz": [
+      7.6713,
+      -7.275,
+      0.4279
+     ],
+     "status": "seen"
+    },
+    "neck": {
+     "xyz": [
+      6.7327,
+      -6.9633,
+      1.3554
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.0103,
+      -7.1803,
+      1.4156
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    7.426,
+    -5.568,
+    2.031
+   ],
+   "body": {
+    "xyz": [
+     7.036,
+     -7.1075,
+     1.1408
+    ],
+    "speed": 1.781,
+    "speed_sd": 0.62,
+    "up_speed": -0.028,
+    "up_speed_sd": 0.5700000000000001,
+    "height": 1.1408,
+    "height_sd": 0.062
+   }
+  },
+  {
+   "offset": -5,
+   "t": -0.0833,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.5714,
+      -6.9143,
+      1.4185
+     ],
+     "status": "seen"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.5713,
+      -7.0253,
+      1.632
+     ],
+     "status": "seen"
+    },
+    "kick_hip": {
+     "xyz": [
+      6.9635,
+      -7.1303,
+      1.1883
+     ],
+     "status": "seen"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.244,
+      -6.9893,
+      1.4299
+     ],
+     "status": "seen"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.6683,
+      -7.0793,
+      1.7614
+     ],
+     "status": "seen"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.4987,
+      -6.7893,
+      0.8678
+     ],
+     "status": "seen"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.5748,
+      -6.8203,
+      1.1745
+     ],
+     "status": "seen"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.441,
+      -6.7693,
+      0.5895
+     ],
+     "status": "seen"
+    },
+    "trail_ank": {
+     "xyz": [
+      7.5876,
+      -7.1803,
+      0.6141
+     ],
+     "status": "seen"
+    },
+    "trail_hip": {
+     "xyz": [
+      7.1451,
+      -7.1313,
+      1.0896
+     ],
+     "status": "seen"
+    },
+    "trail_knee": {
+     "xyz": [
+      7.4307,
+      -6.9483,
+      0.8787
+     ],
+     "status": "seen"
+    },
+    "trail_toe": {
+     "xyz": [
+      7.7518,
+      -7.2983,
+      0.4868
+     ],
+     "status": "seen"
+    },
+    "neck": {
+     "xyz": [
+      6.7328,
+      -6.9867,
+      1.3251
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.0038,
+      -7.2037,
+      1.4103
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    7.436,
+    -5.8013,
+    2.0043
+   ],
+   "body": {
+    "xyz": [
+     7.0543,
+     -7.1308,
+     1.139
+    ],
+    "speed": 1.791,
+    "speed_sd": 0.6,
+    "up_speed": -0.191,
+    "up_speed_sd": 0.55,
+    "height": 1.139,
+    "height_sd": 0.060000000000000005
+   }
+  },
+  {
+   "offset": -4,
+   "t": -0.0667,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.5689,
+      -6.9377,
+      1.3742
+     ],
+     "status": "seen"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.5483,
+      -7.0487,
+      1.6674
+     ],
+     "status": "seen"
+    },
+    "kick_hip": {
+     "xyz": [
+      6.9782,
+      -7.1537,
+      1.1763
+     ],
+     "status": "seen"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.2383,
+      -7.0127,
+      1.4396
+     ],
+     "status": "seen"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.6346,
+      -7.1027,
+      1.8042
+     ],
+     "status": "seen"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.5406,
+      -6.8127,
+      0.8194
+     ],
+     "status": "seen"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.5918,
+      -6.8437,
+      1.1313
+     ],
+     "status": "seen"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.5055,
+      -6.7927,
+      0.5374
+     ],
+     "status": "seen"
+    },
+    "trail_ank": {
+     "xyz": [
+      7.6464,
+      -7.2037,
+      0.6541
+     ],
+     "status": "seen"
+    },
+    "trail_hip": {
+     "xyz": [
+      7.1671,
+      -7.1547,
+      1.0926
+     ],
+     "status": "seen"
+    },
+    "trail_knee": {
+     "xyz": [
+      7.4688,
+      -6.9717,
+      0.9052
+     ],
+     "status": "seen"
+    },
+    "trail_toe": {
+     "xyz": [
+      7.8203,
+      -7.3217,
+      0.5405
+     ],
+     "status": "seen"
+    },
+    "neck": {
+     "xyz": [
+      6.7372,
+      -7.01,
+      1.2941
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.0005,
+      -7.227,
+      1.4008
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    7.446,
+    -6.0347,
+    1.9749
+   ],
+   "body": {
+    "xyz": [
+     7.0727,
+     -7.1542,
+     1.1344
+    ],
+    "speed": 1.815,
+    "speed_sd": 0.58,
+    "up_speed": -0.354,
+    "up_speed_sd": 0.53,
+    "height": 1.1344,
+    "height_sd": 0.058
+   }
+  },
+  {
+   "offset": -3,
+   "t": -0.05,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.5722,
+      -6.961,
+      1.3325
+     ],
+     "status": "seen"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.5298,
+      -7.072,
+      1.6909
+     ],
+     "status": "seen"
+    },
+    "kick_hip": {
+     "xyz": [
+      6.9939,
+      -7.177,
+      1.1626
+     ],
+     "status": "seen"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.2358,
+      -7.036,
+      1.4428
+     ],
+     "status": "seen"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.6067,
+      -7.126,
+      1.8332
+     ],
+     "status": "seen"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.5813,
+      -6.836,
+      0.7772
+     ],
+     "status": "seen"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.6114,
+      -6.867,
+      1.0917
+     ],
+     "status": "seen"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.5652,
+      -6.816,
+      0.4934
+     ],
+     "status": "seen"
+    },
+    "trail_ank": {
+     "xyz": [
+      7.6957,
+      -7.227,
+      0.6865
+     ],
+     "status": "seen"
+    },
+    "trail_hip": {
+     "xyz": [
+      7.1881,
+      -7.178,
+      1.0917
+     ],
+     "status": "seen"
+    },
+    "trail_knee": {
+     "xyz": [
+      7.5016,
+      -6.995,
+      0.9251
+     ],
+     "status": "seen"
+    },
+    "trail_toe": {
+     "xyz": [
+      7.8769,
+      -7.345,
+      0.5847
+     ],
+     "status": "seen"
+    },
+    "neck": {
+     "xyz": [
+      6.7456,
+      -7.0333,
+      1.2639
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.0011,
+      -7.2503,
+      1.3881
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    7.456,
+    -6.268,
+    1.9427
+   ],
+   "body": {
+    "xyz": [
+     7.091,
+     -7.1775,
+     1.1271
+    ],
+    "speed": 1.854,
+    "speed_sd": 0.56,
+    "up_speed": -0.518,
+    "up_speed_sd": 0.51,
+    "height": 1.1271,
+    "height_sd": 0.056
+   }
+  },
+  {
+   "offset": -2,
+   "t": -0.0333,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.5807,
+      -6.9843,
+      1.2957
+     ],
+     "status": "seen"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.5186,
+      -7.0953,
+      1.7026
+     ],
+     "status": "seen"
+    },
+    "kick_hip": {
+     "xyz": [
+      7.0106,
+      -7.2003,
+      1.1475
+     ],
+     "status": "seen"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.2377,
+      -7.0593,
+      1.4398
+     ],
+     "status": "seen"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.5881,
+      -7.1493,
+      1.8487
+     ],
+     "status": "seen"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.6182,
+      -6.8593,
+      0.7415
+     ],
+     "status": "seen"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.6322,
+      -6.8903,
+      1.0572
+     ],
+     "status": "seen"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.6167,
+      -6.8393,
+      0.4573
+     ],
+     "status": "seen"
+    },
+    "trail_ank": {
+     "xyz": [
+      7.7359,
+      -7.2503,
+      0.7081
+     ],
+     "status": "seen"
+    },
+    "trail_hip": {
+     "xyz": [
+      7.2081,
+      -7.2013,
+      1.0868
+     ],
+     "status": "seen"
+    },
+    "trail_knee": {
+     "xyz": [
+      7.5298,
+      -7.0183,
+      0.9364
+     ],
+     "status": "seen"
+    },
+    "trail_toe": {
+     "xyz": [
+      7.922,
+      -7.3683,
+      0.6157
+     ],
+     "status": "seen"
+    },
+    "neck": {
+     "xyz": [
+      6.7574,
+      -7.0567,
+      1.236
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.0062,
+      -7.2737,
+      1.3731
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    7.466,
+    -6.5013,
+    1.9079
+   ],
+   "body": {
+    "xyz": [
+     7.1093,
+     -7.2008,
+     1.1171
+    ],
+    "speed": 1.906,
+    "speed_sd": 0.54,
+    "up_speed": -0.681,
+    "up_speed_sd": 0.49,
+    "height": 1.1171,
+    "height_sd": 0.054000000000000006
+   }
+  },
+  {
+   "offset": -1,
+   "t": -0.0167,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.5935,
+      -7.0077,
+      1.2656
+     ],
+     "status": "seen"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.5176,
+      -7.1187,
+      1.703
+     ],
+     "status": "seen"
+    },
+    "kick_hip": {
+     "xyz": [
+      7.028,
+      -7.2237,
+      1.1316
+     ],
+     "status": "seen"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.2454,
+      -7.0827,
+      1.4311
+     ],
+     "status": "seen"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.5823,
+      -7.1727,
+      1.8513
+     ],
+     "status": "seen"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.6491,
+      -6.8827,
+      0.7129
+     ],
+     "status": "seen"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.6528,
+      -6.9137,
+      1.0289
+     ],
+     "status": "seen"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.6569,
+      -6.8627,
+      0.4288
+     ],
+     "status": "seen"
+    },
+    "trail_ank": {
+     "xyz": [
+      7.7672,
+      -7.2737,
+      0.7161
+     ],
+     "status": "seen"
+    },
+    "trail_hip": {
+     "xyz": [
+      7.2274,
+      -7.2247,
+      1.0773
+     ],
+     "status": "seen"
+    },
+    "trail_knee": {
+     "xyz": [
+      7.5538,
+      -7.0417,
+      0.9375
+     ],
+     "status": "seen"
+    },
+    "trail_toe": {
+     "xyz": [
+      7.9563,
+      -7.3917,
+      0.6299
+     ],
+     "status": "seen"
+    },
+    "neck": {
+     "xyz": [
+      6.772,
+      -7.08,
+      1.2117
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.0162,
+      -7.297,
+      1.3569
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    7.476,
+    -6.7347,
+    1.8703
+   ],
+   "body": {
+    "xyz": [
+     7.1277,
+     -7.2242,
+     1.1044
+    ],
+    "speed": 1.971,
+    "speed_sd": 0.52,
+    "up_speed": -0.844,
+    "up_speed_sd": 0.47000000000000003,
+    "height": 1.1044,
+    "height_sd": 0.052000000000000005
+   }
+  },
+  {
+   "offset": 0,
+   "t": 0.0,
+   "key": true,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.61,
+      -7.031,
+      1.244
+     ],
+     "status": "seen"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.529,
+      -7.142,
+      1.692
+     ],
+     "status": "seen"
+    },
+    "kick_hip": {
+     "xyz": [
+      7.046,
+      -7.247,
+      1.115
+     ],
+     "status": "seen"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.26,
+      -7.106,
+      1.417
+     ],
+     "status": "seen"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.592,
+      -7.196,
+      1.841
+     ],
+     "status": "seen"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.672,
+      -6.906,
+      0.692
+     ],
+     "status": "seen"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.672,
+      -6.937,
+      1.008
+     ],
+     "status": "seen"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.683,
+      -6.886,
+      0.408
+     ],
+     "status": "seen"
+    },
+    "trail_ank": {
+     "xyz": [
+      7.79,
+      -7.297,
+      0.708
+     ],
+     "status": "seen"
+    },
+    "trail_hip": {
+     "xyz": [
+      7.246,
+      -7.248,
+      1.063
+     ],
+     "status": "seen"
+    },
+    "trail_knee": {
+     "xyz": [
+      7.574,
+      -7.065,
+      0.927
+     ],
+     "status": "seen"
+    },
+    "trail_toe": {
+     "xyz": [
+      7.98,
+      -7.415,
+      0.624
+     ],
+     "status": "seen"
+    },
+    "neck": {
+     "xyz": [
+      6.7891,
+      -7.1033,
+      1.1922
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.0316,
+      -7.3203,
+      1.3401
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    7.486,
+    -6.968,
+    1.83
+   ],
+   "body": {
+    "xyz": [
+     7.146,
+     -7.2475,
+     1.089
+    ],
+    "speed": 2.046,
+    "speed_sd": 0.5,
+    "up_speed": -1.008,
+    "up_speed_sd": 0.45,
+    "height": 1.089,
+    "height_sd": 0.05
+   }
+  },
+  {
+   "offset": 1,
+   "t": 0.0167,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.6232,
+      -7.0543,
+      1.207
+     ],
+     "status": "seen"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.4896,
+      -7.1653,
+      1.7135
+     ],
+     "status": "seen"
+    },
+    "kick_hip": {
+     "xyz": [
+      7.0635,
+      -7.2703,
+      1.0933
+     ],
+     "status": "seen"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.2479,
+      -7.1293,
+      1.4143
+     ],
+     "status": "seen"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.5382,
+      -7.2193,
+      1.8678
+     ],
+     "status": "seen"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.6982,
+      -6.9293,
+      0.6573
+     ],
+     "status": "seen"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.6935,
+      -6.9603,
+      0.9733
+     ],
+     "status": "seen"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.7135,
+      -6.9093,
+      0.3735
+     ],
+     "status": "seen"
+    },
+    "trail_ank": {
+     "xyz": [
+      7.8092,
+      -7.3203,
+      0.6934
+     ],
+     "status": "seen"
+    },
+    "trail_hip": {
+     "xyz": [
+      7.2652,
+      -7.2713,
+      1.0484
+     ],
+     "status": "seen"
+    },
+    "trail_knee": {
+     "xyz": [
+      7.5932,
+      -7.0883,
+      0.9124
+     ],
+     "status": "seen"
+    },
+    "trail_toe": {
+     "xyz": [
+      7.9992,
+      -7.4383,
+      0.6094
+     ],
+     "status": "seen"
+    },
+    "neck": {
+     "xyz": [
+      6.8041,
+      -7.1267,
+      1.1615
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.0412,
+      -7.3437,
+      1.3178
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    7.1193,
+    -6.7347,
+    1.812
+   ],
+   "body": {
+    "xyz": [
+     7.1643,
+     -7.2708,
+     1.0708
+    ],
+    "speed": 2.131,
+    "speed_sd": 0.52,
+    "up_speed": -1.171,
+    "up_speed_sd": 0.47000000000000003,
+    "height": 1.0708,
+    "height_sd": 0.052000000000000005
+   }
+  },
+  {
+   "offset": 2,
+   "t": 0.0333,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.6371,
+      -7.0777,
+      1.1671
+     ],
+     "status": "seen"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.4464,
+      -7.1887,
+      1.7267
+     ],
+     "status": "seen"
+    },
+    "kick_hip": {
+     "xyz": [
+      7.0811,
+      -7.2937,
+      1.0689
+     ],
+     "status": "seen"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.2342,
+      -7.1527,
+      1.4059
+     ],
+     "status": "seen"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.4802,
+      -7.2427,
+      1.885
+     ],
+     "status": "seen"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.725,
+      -6.9527,
+      0.6201
+     ],
+     "status": "seen"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.7155,
+      -6.9837,
+      0.936
+     ],
+     "status": "seen"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.7445,
+      -6.9327,
+      0.3366
+     ],
+     "status": "seen"
+    },
+    "trail_ank": {
+     "xyz": [
+      7.8282,
+      -7.3437,
+      0.676
+     ],
+     "status": "seen"
+    },
+    "trail_hip": {
+     "xyz": [
+      7.2842,
+      -7.2947,
+      1.031
+     ],
+     "status": "seen"
+    },
+    "trail_knee": {
+     "xyz": [
+      7.6122,
+      -7.1117,
+      0.895
+     ],
+     "status": "seen"
+    },
+    "trail_toe": {
+     "xyz": [
+      8.0182,
+      -7.4617,
+      0.592
+     ],
+     "status": "seen"
+    },
+    "neck": {
+     "xyz": [
+      6.8194,
+      -7.15,
+      1.128
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.051,
+      -7.367,
+      1.2925
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    6.7527,
+    -6.5013,
+    1.7912
+   ],
+   "body": {
+    "xyz": [
+     7.1827,
+     -7.2942,
+     1.05
+    ],
+    "speed": 2.225,
+    "speed_sd": 0.54,
+    "up_speed": -1.334,
+    "up_speed_sd": 0.49,
+    "height": 1.05,
+    "height_sd": 0.054000000000000006
+   }
+  },
+  {
+   "offset": 3,
+   "t": 0.05,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.6517,
+      -7.101,
+      1.1243
+     ],
+     "status": "seen"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.4001,
+      -7.212,
+      1.7313
+     ],
+     "status": "seen"
+    },
+    "kick_hip": {
+     "xyz": [
+      7.0988,
+      -7.317,
+      1.0417
+     ],
+     "status": "seen"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.2193,
+      -7.176,
+      1.3917
+     ],
+     "status": "seen"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.4187,
+      -7.266,
+      1.892
+     ],
+     "status": "seen"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.7523,
+      -6.976,
+      0.5804
+     ],
+     "status": "seen"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.7381,
+      -7.007,
+      0.8961
+     ],
+     "status": "seen"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.7761,
+      -6.956,
+      0.2972
+     ],
+     "status": "seen"
+    },
+    "trail_ank": {
+     "xyz": [
+      7.8472,
+      -7.367,
+      0.656
+     ],
+     "status": "seen"
+    },
+    "trail_hip": {
+     "xyz": [
+      7.3032,
+      -7.318,
+      1.011
+     ],
+     "status": "seen"
+    },
+    "trail_knee": {
+     "xyz": [
+      7.6312,
+      -7.135,
+      0.875
+     ],
+     "status": "seen"
+    },
+    "trail_toe": {
+     "xyz": [
+      8.0372,
+      -7.485,
+      0.572
+     ],
+     "status": "seen"
+    },
+    "neck": {
+     "xyz": [
+      6.8353,
+      -7.1733,
+      1.0916
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.0609,
+      -7.3903,
+      1.2641
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    6.386,
+    -6.268,
+    1.7677
+   ],
+   "body": {
+    "xyz": [
+     7.201,
+     -7.3175,
+     1.0264
+    ],
+    "speed": 2.327,
+    "speed_sd": 0.56,
+    "up_speed": -1.498,
+    "up_speed_sd": 0.51,
+    "height": 1.0264,
+    "height_sd": 0.056
+   }
+  },
+  {
+   "offset": 4,
+   "t": 0.0667,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.6669,
+      -7.1243,
+      1.0787
+     ],
+     "status": "seen"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.3512,
+      -7.2353,
+      1.7268
+     ],
+     "status": "seen"
+    },
+    "kick_hip": {
+     "xyz": [
+      7.1167,
+      -7.3403,
+      1.0118
+     ],
+     "status": "seen"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.2034,
+      -7.1993,
+      1.3717
+     ],
+     "status": "seen"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.3544,
+      -7.2893,
+      1.8886
+     ],
+     "status": "seen"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.7802,
+      -6.9993,
+      0.5383
+     ],
+     "status": "seen"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.7613,
+      -7.0303,
+      0.8537
+     ],
+     "status": "seen"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.8082,
+      -6.9793,
+      0.2554
+     ],
+     "status": "seen"
+    },
+    "trail_ank": {
+     "xyz": [
+      7.866,
+      -7.3903,
+      0.6332
+     ],
+     "status": "seen"
+    },
+    "trail_hip": {
+     "xyz": [
+      7.322,
+      -7.3413,
+      0.9882
+     ],
+     "status": "seen"
+    },
+    "trail_knee": {
+     "xyz": [
+      7.65,
+      -7.1583,
+      0.8522
+     ],
+     "status": "seen"
+    },
+    "trail_toe": {
+     "xyz": [
+      8.056,
+      -7.5083,
+      0.5492
+     ],
+     "status": "seen"
+    },
+    "neck": {
+     "xyz": [
+      6.8515,
+      -7.1967,
+      1.0524
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.071,
+      -7.4137,
+      1.2328
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    6.0193,
+    -6.0347,
+    1.7416
+   ],
+   "body": {
+    "xyz": [
+     7.2193,
+     -7.3408,
+     1.0
+    ],
+    "speed": 2.435,
+    "speed_sd": 0.58,
+    "up_speed": -1.661,
+    "up_speed_sd": 0.53,
+    "height": 1.0,
+    "height_sd": 0.058
+   }
+  },
+  {
+   "offset": 5,
+   "t": 0.0833,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.6829,
+      -7.1477,
+      1.0303
+     ],
+     "status": "seen"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.3003,
+      -7.2587,
+      1.7132
+     ],
+     "status": "seen"
+    },
+    "kick_hip": {
+     "xyz": [
+      7.1347,
+      -7.3637,
+      0.9792
+     ],
+     "status": "seen"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.1869,
+      -7.2227,
+      1.3456
+     ],
+     "status": "seen"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.2882,
+      -7.3127,
+      1.8745
+     ],
+     "status": "seen"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.8087,
+      -7.0227,
+      0.4936
+     ],
+     "status": "seen"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.785,
+      -7.0537,
+      0.8087
+     ],
+     "status": "seen"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.8409,
+      -7.0027,
+      0.2112
+     ],
+     "status": "seen"
+    },
+    "trail_ank": {
+     "xyz": [
+      7.8847,
+      -7.4137,
+      0.6078
+     ],
+     "status": "seen"
+    },
+    "trail_hip": {
+     "xyz": [
+      7.3407,
+      -7.3647,
+      0.9628
+     ],
+     "status": "seen"
+    },
+    "trail_knee": {
+     "xyz": [
+      7.6687,
+      -7.1817,
+      0.8268
+     ],
+     "status": "seen"
+    },
+    "trail_toe": {
+     "xyz": [
+      8.0747,
+      -7.5317,
+      0.5238
+     ],
+     "status": "seen"
+    },
+    "neck": {
+     "xyz": [
+      6.8683,
+      -7.22,
+      1.0105
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.0813,
+      -7.437,
+      1.1984
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    5.6527,
+    -5.8013,
+    1.7126
+   ],
+   "body": {
+    "xyz": [
+     7.2377,
+     -7.3642,
+     0.971
+    ],
+    "speed": 2.549,
+    "speed_sd": 0.6,
+    "up_speed": -1.824,
+    "up_speed_sd": 0.55,
+    "height": 0.971,
+    "height_sd": 0.060000000000000005
+   }
+  },
+  {
+   "offset": 6,
+   "t": 0.1,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.6995,
+      -7.171,
+      0.9791
+     ],
+     "status": "seen"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.248,
+      -7.282,
+      1.6902
+     ],
+     "status": "seen"
+    },
+    "kick_hip": {
+     "xyz": [
+      7.1528,
+      -7.387,
+      0.9438
+     ],
+     "status": "seen"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.17,
+      -7.246,
+      1.3135
+     ],
+     "status": "seen"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.2207,
+      -7.336,
+      1.8497
+     ],
+     "status": "seen"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.8377,
+      -7.046,
+      0.4465
+     ],
+     "status": "seen"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.8093,
+      -7.077,
+      0.7612
+     ],
+     "status": "seen"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.8742,
+      -7.026,
+      0.1646
+     ],
+     "status": "seen"
+    },
+    "trail_ank": {
+     "xyz": [
+      7.9032,
+      -7.437,
+      0.5796
+     ],
+     "status": "seen"
+    },
+    "trail_hip": {
+     "xyz": [
+      7.3592,
+      -7.388,
+      0.9346
+     ],
+     "status": "seen"
+    },
+    "trail_knee": {
+     "xyz": [
+      7.6872,
+      -7.205,
+      0.7986
+     ],
+     "status": "seen"
+    },
+    "trail_toe": {
+     "xyz": [
+      8.0932,
+      -7.555,
+      0.4956
+     ],
+     "status": "seen"
+    },
+    "neck": {
+     "xyz": [
+      6.8854,
+      -7.2433,
+      0.9658
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.0918,
+      -7.4603,
+      1.161
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    5.286,
+    -5.568,
+    1.681
+   ],
+   "body": {
+    "xyz": [
+     7.256,
+     -7.3875,
+     0.9392
+    ],
+    "speed": 2.669,
+    "speed_sd": 0.62,
+    "up_speed": -1.988,
+    "up_speed_sd": 0.5700000000000001,
+    "height": 0.9392,
+    "height_sd": 0.062
+   }
+  },
+  {
+   "offset": 7,
+   "t": 0.1167,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.7167,
+      -7.1943,
+      0.9251
+     ],
+     "status": "seen"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.1951,
+      -7.3053,
+      1.6578
+     ],
+     "status": "seen"
+    },
+    "kick_hip": {
+     "xyz": [
+      7.171,
+      -7.4103,
+      0.9057
+     ],
+     "status": "seen"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.1531,
+      -7.2693,
+      1.2754
+     ],
+     "status": "seen"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.1527,
+      -7.3593,
+      1.8139
+     ],
+     "status": "seen"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.8673,
+      -7.0693,
+      0.3969
+     ],
+     "status": "seen"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.8341,
+      -7.1003,
+      0.7112
+     ],
+     "status": "seen"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.908,
+      -7.0493,
+      0.1156
+     ],
+     "status": "seen"
+    },
+    "trail_ank": {
+     "xyz": [
+      7.9217,
+      -7.4603,
+      0.5488
+     ],
+     "status": "seen"
+    },
+    "trail_hip": {
+     "xyz": [
+      7.3777,
+      -7.4113,
+      0.9038
+     ],
+     "status": "seen"
+    },
+    "trail_knee": {
+     "xyz": [
+      7.7057,
+      -7.2283,
+      0.7678
+     ],
+     "status": "seen"
+    },
+    "trail_toe": {
+     "xyz": [
+      8.1117,
+      -7.5783,
+      0.4648
+     ],
+     "status": "seen"
+    },
+    "neck": {
+     "xyz": [
+      6.9031,
+      -7.2667,
+      0.9183
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.1024,
+      -7.4837,
+      1.1206
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    4.9193,
+    -5.3347,
+    1.6466
+   ],
+   "body": {
+    "xyz": [
+     7.2743,
+     -7.4108,
+     0.9047
+    ],
+    "speed": 2.792,
+    "speed_sd": 0.64,
+    "up_speed": -2.151,
+    "up_speed_sd": 0.5900000000000001,
+    "height": 0.9047,
+    "height_sd": 0.064
+   }
+  },
+  {
+   "offset": 8,
+   "t": 0.1333,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.7347,
+      -7.2177,
+      0.8683
+     ],
+     "status": "seen"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.142,
+      -7.3287,
+      1.6158
+     ],
+     "status": "seen"
+    },
+    "kick_hip": {
+     "xyz": [
+      7.1894,
+      -7.4337,
+      0.8649
+     ],
+     "status": "seen"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.1364,
+      -7.2927,
+      1.2312
+     ],
+     "status": "seen"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.085,
+      -7.3827,
+      1.7672
+     ],
+     "status": "seen"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.8973,
+      -7.0927,
+      0.3449
+     ],
+     "status": "seen"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.8595,
+      -7.1237,
+      0.6587
+     ],
+     "status": "seen"
+    },
+    "reach_wri": {
+     "xyz": [
+      6.9423,
+      -7.0727,
+      0.0643
+     ],
+     "status": "seen"
+    },
+    "trail_ank": {
+     "xyz": [
+      7.94,
+      -7.4837,
+      0.5152
+     ],
+     "status": "seen"
+    },
+    "trail_hip": {
+     "xyz": [
+      7.396,
+      -7.4347,
+      0.8702
+     ],
+     "status": "seen"
+    },
+    "trail_knee": {
+     "xyz": [
+      7.724,
+      -7.2517,
+      0.7342
+     ],
+     "status": "seen"
+    },
+    "trail_toe": {
+     "xyz": [
+      8.13,
+      -7.6017,
+      0.4312
+     ],
+     "status": "seen"
+    },
+    "neck": {
+     "xyz": [
+      6.9212,
+      -7.29,
+      0.8681
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.1133,
+      -7.507,
+      1.0773
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    4.5527,
+    -5.1013,
+    1.6096
+   ],
+   "body": {
+    "xyz": [
+     7.2927,
+     -7.4342,
+     0.8675
+    ],
+    "speed": 2.92,
+    "speed_sd": 0.66,
+    "up_speed": -2.314,
+    "up_speed_sd": 0.61,
+    "height": 0.8675,
+    "height_sd": 0.066
+   }
+  },
+  {
+   "offset": 9,
+   "t": 0.15,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.7534,
+      -7.241,
+      0.8089
+     ],
+     "status": "seen"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.0894,
+      -7.352,
+      1.5644
+     ],
+     "status": "seen"
+    },
+    "kick_hip": {
+     "xyz": [
+      7.2079,
+      -7.457,
+      0.8213
+     ],
+     "status": "seen"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.1204,
+      -7.316,
+      1.181
+     ],
+     "status": "seen"
+    },
+    "kick_toe": {
+     "xyz": [
+      7.0183,
+      -7.406,
+      1.7097
+     ],
+     "status": "seen"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.9279,
+      -7.116,
+      0.2906
+     ],
+     "status": "seen"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.8854,
+      -7.147,
+      0.6037
+     ],
+     "status": "seen"
+    },
+    "reach_wri": null,
+    "trail_ank": {
+     "xyz": [
+      7.9581,
+      -7.507,
+      0.4788
+     ],
+     "status": "seen"
+    },
+    "trail_hip": {
+     "xyz": [
+      7.4141,
+      -7.458,
+      0.8338
+     ],
+     "status": "seen"
+    },
+    "trail_knee": {
+     "xyz": [
+      7.7421,
+      -7.275,
+      0.6978
+     ],
+     "status": "seen"
+    },
+    "trail_toe": {
+     "xyz": [
+      8.1481,
+      -7.625,
+      0.3948
+     ],
+     "status": "seen"
+    },
+    "neck": {
+     "xyz": [
+      6.9397,
+      -7.3133,
+      0.8151
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.1244,
+      -7.5303,
+      1.0309
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    4.186,
+    -4.868,
+    1.5698
+   ],
+   "body": {
+    "xyz": [
+     7.311,
+     -7.4575,
+     0.8276
+    ],
+    "speed": 3.051,
+    "speed_sd": 0.6799999999999999,
+    "up_speed": -2.478,
+    "up_speed_sd": 0.63,
+    "height": 0.8276,
+    "height_sd": 0.068
+   }
+  },
+  {
+   "offset": 10,
+   "t": 0.1667,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.7727,
+      -7.2643,
+      0.7467
+     ],
+     "status": "estimated"
+    },
+    "kick_ank": {
+     "xyz": [
+      7.0381,
+      -7.3753,
+      1.5036
+     ],
+     "status": "estimated"
+    },
+    "kick_hip": {
+     "xyz": [
+      7.2265,
+      -7.4803,
+      0.7751
+     ],
+     "status": "estimated"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.1053,
+      -7.3393,
+      1.1248
+     ],
+     "status": "estimated"
+    },
+    "kick_toe": {
+     "xyz": [
+      6.9535,
+      -7.4293,
+      1.6415
+     ],
+     "status": "estimated"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.9591,
+      -7.1393,
+      0.2338
+     ],
+     "status": "estimated"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.9118,
+      -7.1703,
+      0.5463
+     ],
+     "status": "estimated"
+    },
+    "reach_wri": null,
+    "trail_ank": {
+     "xyz": [
+      7.9762,
+      -7.5303,
+      0.4398
+     ],
+     "status": "estimated"
+    },
+    "trail_hip": {
+     "xyz": [
+      7.4322,
+      -7.4813,
+      0.7948
+     ],
+     "status": "estimated"
+    },
+    "trail_knee": {
+     "xyz": [
+      7.7602,
+      -7.2983,
+      0.6588
+     ],
+     "status": "estimated"
+    },
+    "trail_toe": {
+     "xyz": [
+      8.1662,
+      -7.6483,
+      0.3558
+     ],
+     "status": "estimated"
+    },
+    "neck": {
+     "xyz": [
+      6.9587,
+      -7.3367,
+      0.7595
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.1358,
+      -7.5537,
+      0.9816
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    3.8193,
+    -4.6347,
+    1.5272
+   ],
+   "body": {
+    "xyz": [
+     7.3293,
+     -7.4808,
+     0.7849
+    ],
+    "speed": 3.185,
+    "speed_sd": 0.7,
+    "up_speed": -2.641,
+    "up_speed_sd": 0.65,
+    "height": 0.7849,
+    "height_sd": 0.07
+   }
+  },
+  {
+   "offset": 11,
+   "t": 0.1833,
+   "key": false,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.7927,
+      -7.2877,
+      0.6819
+     ],
+     "status": "estimated"
+    },
+    "kick_ank": {
+     "xyz": [
+      6.9886,
+      -7.3987,
+      1.4334
+     ],
+     "status": "estimated"
+    },
+    "kick_hip": {
+     "xyz": [
+      7.2452,
+      -7.5037,
+      0.7261
+     ],
+     "status": "estimated"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.0914,
+      -7.3627,
+      1.0627
+     ],
+     "status": "estimated"
+    },
+    "kick_toe": {
+     "xyz": [
+      6.8913,
+      -7.4527,
+      1.5627
+     ],
+     "status": "estimated"
+    },
+    "reach_elb": {
+     "xyz": [
+      6.9907,
+      -7.1627,
+      0.1747
+     ],
+     "status": "estimated"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.9388,
+      -7.1937,
+      0.4865
+     ],
+     "status": "estimated"
+    },
+    "reach_wri": null,
+    "trail_ank": {
+     "xyz": [
+      7.9941,
+      -7.5537,
+      0.398
+     ],
+     "status": "estimated"
+    },
+    "trail_hip": {
+     "xyz": [
+      7.4501,
+      -7.5047,
+      0.753
+     ],
+     "status": "estimated"
+    },
+    "trail_knee": {
+     "xyz": [
+      7.7781,
+      -7.3217,
+      0.617
+     ],
+     "status": "estimated"
+    },
+    "trail_toe": {
+     "xyz": [
+      8.1841,
+      -7.6717,
+      0.314
+     ],
+     "status": "estimated"
+    },
+    "neck": {
+     "xyz": [
+      6.9781,
+      -7.36,
+      0.7012
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.1473,
+      -7.577,
+      0.9293
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    3.4527,
+    -4.4013,
+    1.482
+   ],
+   "body": {
+    "xyz": [
+     7.3477,
+     -7.5042,
+     0.7395
+    ],
+    "speed": 3.322,
+    "speed_sd": 0.72,
+    "up_speed": -2.804,
+    "up_speed_sd": 0.67,
+    "height": 0.7395,
+    "height_sd": 0.07200000000000001
+   }
+  },
+  {
+   "offset": 12,
+   "t": 0.2,
+   "key": true,
+   "joints": {
+    "head": {
+     "xyz": [
+      6.8134,
+      -7.311,
+      0.6144
+     ],
+     "status": "estimated"
+    },
+    "kick_ank": {
+     "xyz": [
+      6.9415,
+      -7.422,
+      1.3542
+     ],
+     "status": "estimated"
+    },
+    "kick_hip": {
+     "xyz": [
+      7.2641,
+      -7.527,
+      0.6744
+     ],
+     "status": "estimated"
+    },
+    "kick_knee": {
+     "xyz": [
+      7.079,
+      -7.386,
+      0.995
+     ],
+     "status": "estimated"
+    },
+    "kick_toe": {
+     "xyz": [
+      6.8324,
+      -7.476,
+      1.4737
+     ],
+     "status": "estimated"
+    },
+    "reach_elb": {
+     "xyz": [
+      7.0228,
+      -7.186,
+      0.1133
+     ],
+     "status": "estimated"
+    },
+    "reach_sho": {
+     "xyz": [
+      6.9662,
+      -7.217,
+      0.4242
+     ],
+     "status": "estimated"
+    },
+    "reach_wri": null,
+    "trail_ank": {
+     "xyz": [
+      8.0119,
+      -7.577,
+      0.3535
+     ],
+     "status": "estimated"
+    },
+    "trail_hip": {
+     "xyz": [
+      7.4679,
+      -7.528,
+      0.7085
+     ],
+     "status": "estimated"
+    },
+    "trail_knee": {
+     "xyz": [
+      7.7959,
+      -7.345,
+      0.5725
+     ],
+     "status": "estimated"
+    },
+    "trail_toe": {
+     "xyz": [
+      8.2019,
+      -7.695,
+      0.2695
+     ],
+     "status": "estimated"
+    },
+    "neck": {
+     "xyz": [
+      6.9981,
+      -7.3833,
+      0.6401
+     ],
+     "status": "estimated"
+    },
+    "other_sho": {
+     "xyz": [
+      7.1591,
+      -7.6003,
+      0.8741
+     ],
+     "status": "estimated"
+    },
+    "other_elb": null,
+    "other_wri": null
+   },
+   "ball": [
+    3.086,
+    -4.168,
+    1.434
+   ],
+   "body": {
+    "xyz": [
+     7.366,
+     -7.5275,
+     0.6914
+    ],
+    "speed": 3.391,
+    "speed_sd": 0.74,
+    "up_speed": -2.886,
+    "up_speed_sd": 0.69,
+    "height": 0.6914,
+    "height_sd": 0.07400000000000001
+   }
+  }
+ ],
+ "takeoff": {
+  "offset": -18,
+  "offset_sd": 2.0,
+  "speed": 2.627,
+  "speed_sd": 0.6,
+  "up_speed": 1.932,
+  "up_speed_sd": 0.5
+ },
+ "cameras": [
+  {
+   "name": "live",
+   "position": [
+    52.174,
+    -58.856,
+    10.612
+   ],
+   "look": [
+    11.749,
+    -3.543,
+    1.234
+   ],
+   "fov": 11.301
+  },
+  {
+   "name": "side",
+   "position": [
+    16.823,
+    -58.598,
+    10.697
+   ],
+   "look": [
+    6.707,
+    -7.463,
+    0.415
+   ],
+   "fov": 14.862
+  },
+  {
+   "name": "front",
+   "position": [
+    110.358,
+    0.487,
+    8.001
+   ],
+   "look": [
+    6.904,
+    -4.033,
+    1.903
+   ],
+   "fov": 4.225
+  },
+  {
+   "name": "low",
+   "position": [
+    12.987,
+    -37.782,
+    1.621
+   ],
+   "look": [
+    6.972,
+    -7.277,
+    1.424
+   ],
+   "fov": 6.062
+  }
+ ]
+}

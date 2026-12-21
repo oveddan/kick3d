@@ -1,0 +1,513 @@
+{
+ "version": "1.0",
+ "inputs": [
+  {
+   "type": "WorkflowImage",
+   "name": "image"
+  },
+  {
+   "type": "WorkflowBatchInput",
+   "name": "view_name",
+   "kind": [
+    "string"
+   ],
+   "dimensionality": 1
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "joints",
+   "default_value": {}
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "cameras",
+   "default_value": {}
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "flag_sigmas",
+   "default_value": 3.0
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "draws",
+   "default_value": 200
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "seed",
+   "default_value": 0
+  }
+ ],
+ "dynamic_blocks_definitions": [
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "TriangulatePose",
+    "description": "Per-view joints and cameras in; 3D joints, reprojection errors per view, and joints where the views disagree out. With 3+ views names the suspect view by leave-one-out; with 2 views never names one.",
+    "inputs": {
+     "view_names": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ],
+      "value_types": [
+       "list"
+      ],
+      "is_dimensionality_reference": true
+     },
+     "joints": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter"
+      ],
+      "value_types": [
+       "dict"
+      ]
+     },
+     "cameras": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter"
+      ],
+      "value_types": [
+       "dict"
+      ]
+     },
+     "flag_sigmas": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter"
+      ],
+      "value_types": [
+       "float",
+       "integer"
+      ],
+      "has_default_value": true,
+      "default_value": 3.0,
+      "is_optional": true
+     }
+    },
+    "outputs": {
+     "points": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "dictionary"
+      ]
+     },
+     "detail": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "dictionary"
+      ]
+     },
+     "flags": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "list_of_values"
+      ]
+     },
+     "views_used": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "list_of_values"
+      ]
+     },
+     "skipped_views": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "dictionary"
+      ]
+     },
+     "unplaced": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "dictionary"
+      ]
+     },
+     "view_rms_px": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "dictionary"
+      ]
+     }
+    },
+    "output_dimensionality_offset": -1,
+    "get_parameters_enforcing_auto_batch_casting": [
+     "view_names"
+    ]
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "UNDISTORT_STEPS = 20\n\n\n@dataclass(frozen=True)\nclass Camera:\n    focal: float\n    \"\"\"Pixels.\"\"\"\n    rotation: np.ndarray\n    \"\"\"3x3, world to camera (x right, y down, z forward).\"\"\"\n    position: np.ndarray\n    \"\"\"Camera centre in template metres.\"\"\"\n    size: tuple[int, int]\n    k1: float = 0.0\n\n    @property\n    def centre(self) -> np.ndarray:\n        return np.array(self.size, dtype=float) / 2\n\n    @property\n    def projection(self) -> np.ndarray:\n        \"\"\"3x4 matrix for undistorted pixels.\"\"\"\n        k = np.array([[self.focal, 0, self.centre[0]], [0, self.focal, self.centre[1]], [0, 0, 1]])\n        return k @ np.column_stack([self.rotation, -self.rotation @ self.position])\n\n    def depth(self, points: np.ndarray) -> np.ndarray:\n        return ((np.atleast_2d(points) - self.position) @ self.rotation.T)[:, 2]\n\n    def project(self, points: np.ndarray) -> np.ndarray:\n        \"\"\"(N, 3) metres to (N, 2) pixels; NaN behind the camera.\"\"\"\n        cam = (np.atleast_2d(points) - self.position) @ self.rotation.T\n        xy = cam[:, :2] / np.where(cam[:, 2:] > 0.05, cam[:, 2:], np.nan)\n        r2 = (xy**2).sum(1, keepdims=True)\n        return self.focal * xy * (1 + self.k1 * r2) + self.centre\n\n    def normalise(self, pixels: np.ndarray) -> np.ndarray:\n        \"\"\"(N, 2) pixels to undistorted normalised coordinates.\"\"\"\n        bent = (np.atleast_2d(pixels) - self.centre) / self.focal\n        xy = bent\n        for _ in range(UNDISTORT_STEPS if self.k1 else 0):\n            xy = bent / (1 + self.k1 * (xy**2).sum(1, keepdims=True))\n        return xy\n\n    def rays(self, pixels: np.ndarray) -> np.ndarray:\n        \"\"\"Unit directions in the world for (N, 2) pixels.\"\"\"\n        xy = self.normalise(pixels)\n        d = np.column_stack([xy, np.ones(len(xy))]) @ self.rotation\n        return d / np.linalg.norm(d, axis=1, keepdims=True)\n\n    def on_ground(self, pixels: np.ndarray, height: float = 0.0) -> np.ndarray:\n        \"\"\"Where pixels meet the horizontal plane at `height`.\"\"\"\n        d = self.rays(pixels)\n        return self.position + d * ((height - self.position[2]) / d[:, 2])[:, None]\n\n\ndef triangulate(cameras: list[Camera], pixels: np.ndarray, sigmas: np.ndarray | None = None):\n    \"\"\"One 3D point from one pixel per camera: the point with the least (weighted) reprojection error.\n\n    Returns the point and each camera's error in pixels.\n    \"\"\"\n    pixels = np.asarray(pixels, dtype=float)\n    weight = 1 / (np.ones(len(cameras)) if sigmas is None else np.asarray(sigmas, dtype=float))\n    a, b = np.zeros((3, 3)), np.zeros(3)\n    for cam, px in zip(cameras, pixels):\n        d = cam.rays(px)[0]\n        m = np.eye(3) - np.outer(d, d)\n        a, b = a + m, b + m @ cam.position\n\n    def residuals(x: np.ndarray) -> np.ndarray:\n        return np.concatenate([(c.project(x)[0] - p) * w for c, p, w in zip(cameras, pixels, weight)])\n\n    x = least_squares(residuals, np.linalg.solve(a, b)).x\n    return x, np.array([np.linalg.norm(c.project(x)[0] - p) for c, p in zip(cameras, pixels)])\n\n\n\n\"\"\"The kick maths, written once.  The Workflow's custom Python blocks are generated from this file.\n\nPlain functions on plain dicts (JSON in, JSON out), so they are tested without the Workflows engine.\n`Camera` and `triangulate` are NOT redefined here: they come from `pitchcam.camera`, and\n`build_workflow.py` pastes their source into each block's code, so the Workflow runs the same maths as the scripts.\n\nInputs\n  joints   {view: {joint: {\"xy\": [x, y], \"sigma\": px, ...}}}      (the marks/*/joints.json shape)\n  cameras  {view: {\"focal\", \"rotation\", \"position\", \"size\", \"k1\"}}  (the results/*/cameras_v2.json shape)\n  views    list of view names, the order the views arrive in\n\nA view with no camera, or no joints, is skipped and named in `skipped_views`; it never raises.\n\"\"\"\n\n\n\nDEFAULT_SIGMA = 8.0\n\"\"\"Pixels, for a mark that carries no sigma.\"\"\"\n\nJOINT_ORDER = [\"head\", \"reach_sho\", \"reach_elb\", \"reach_wri\", \"trail_hip\", \"trail_knee\", \"trail_ank\",\n               \"kick_hip\", \"kick_knee\", \"kick_ank\", \"ball\"]\nEDGES = [[1, 2], [2, 3], [3, 4], [5, 6], [6, 7], [8, 9], [9, 10], [5, 8]]\n\"\"\"1-based pairs into JOINT_ORDER, for the keypoint visualiser.\"\"\"\n\nSEGMENTS = {\n    \"kick_thigh\": (\"kick_hip\", \"kick_knee\"), \"kick_shin\": (\"kick_knee\", \"kick_ank\"),\n    \"trail_thigh\": (\"trail_hip\", \"trail_knee\"), \"trail_shin\": (\"trail_knee\", \"trail_ank\"),\n    \"upper_arm\": (\"reach_sho\", \"reach_elb\"), \"forearm\": (\"reach_elb\", \"reach_wri\"),\n    \"hip_width\": (\"kick_hip\", \"trail_hip\"),\n}\nPLAUSIBLE_M = {\n    \"kick_thigh\": (0.33, 0.58), \"trail_thigh\": (0.33, 0.58), \"kick_shin\": (0.33, 0.55), \"trail_shin\": (0.33, 0.55),\n    \"upper_arm\": (0.22, 0.38), \"forearm\": (0.20, 0.34), \"hip_width\": (0.10, 0.32),\n}\n\"\"\"Adult lengths, for a WARNING only. Nothing is fitted to them.\"\"\"\nKNEES = {\"kick\": (\"kick_hip\", \"kick_knee\", \"kick_ank\"), \"trail\": (\"trail_hip\", \"trail_knee\", \"trail_ank\")}\n\n\ndef camera_from_json(d):\n    return Camera(float(d[\"focal\"]), np.array(d[\"rotation\"], dtype=float), np.array(d[\"position\"], dtype=float),\n                  tuple(d.get(\"size\", (1920, 1080))), float(d.get(\"k1\", 0.0)))\n\n\ndef _mark(joints, view, name):\n    m = (joints or {}).get(view, {}).get(name)\n    if not m or m.get(\"xy\") is None:\n        return None\n    return np.array(m[\"xy\"], dtype=float), float(m.get(\"sigma\") or DEFAULT_SIGMA)\n\n\ndef usable_views(joints, cameras, views):\n    \"\"\"({view: Camera}, {view: reason it was skipped}), keeping the order of `views`.\"\"\"\n    cams, skipped = {}, {}\n    for v in views:\n        c = (cameras or {}).get(v)\n        if not c:\n            skipped[v] = \"no camera\"\n        elif not (joints or {}).get(v):\n            skipped[v] = \"no joints\"\n        else:\n            try:\n                cams[v] = camera_from_json(c)\n            except (KeyError, TypeError, ValueError) as e:\n                skipped[v] = f\"bad camera ({e})\"\n    return cams, skipped\n\n\ndef _fit(cams, joints, name, views):\n    \"\"\"One joint from `views`: (point, {view: reprojection px}, {view: sigma}, {view: pixel}).\"\"\"\n    marks = {v: _mark(joints, v, name) for v in views}\n    vs = [v for v in views if marks[v] is not None]\n    px = np.array([marks[v][0] for v in vs])\n    sg = np.array([marks[v][1] for v in vs])\n    x, err = triangulate([cams[v] for v in vs], px, sg)\n    return x, dict(zip(vs, err)), dict(zip(vs, sg)), dict(zip(vs, px))\n\n\ndef _seen(joints, cams, name):\n    return [v for v in cams if _mark(joints, v, name) is not None]\n\n\ndef _z(errs, sigmas):\n    return {v: (float(errs[v] / sigmas[v]) if np.isfinite(errs[v]) else float(\"inf\")) for v in errs}\n\n\ndef triangulate_pose(joints, cameras, views, flag_sigmas=3.0):\n    \"\"\"3D joints, per-view reprojection errors, and the joints where the views disagree.\n\n    A joint is flagged when some view's reprojection error is more than `flag_sigmas` times that mark's sigma.\n    With 3+ views the suspect view is named by leave-one-out: the one view whose removal leaves the others\n    agreeing while the removed mark itself is off. If that is not clear-cut (two views would both explain it,\n    or none) nobody is named. With 2 views nobody is ever named, because two rays cannot say which is wrong.\n    A joint seen in only 2 views has \"cross_checked\": False: two rays nearly always meet, so a small error there\n    does not mean the marks are right.\n    \"\"\"\n    views = list(views)\n    cams, skipped = usable_views(joints, cameras, views)\n    names = sorted({n for v in cams for n in joints[v]})\n    points, detail, unplaced, flags = {}, {}, {}, []\n    for n in names:\n        vs = _seen(joints, cams, n)\n        if len(vs) < 2:\n            unplaced[n] = f\"seen in {len(vs)} usable view(s); need 2\"\n            continue\n        x, err, sg, px = _fit(cams, joints, n, vs)\n        z = _z(err, sg)\n        worst = max(z, key=z.get)\n        flagged = z[worst] > flag_sigmas\n        suspect, note = None, \"\"\n        if flagged and len(vs) == 2:\n            note = \"the 2 views disagree; with 2 views there is no way to say which is wrong\"\n        elif flagged:\n            cands = {}\n            for v in vs:\n                rest = [u for u in vs if u != v]\n                x2, e2, s2, _ = _fit(cams, joints, n, rest)\n                z2 = _z(e2, s2)\n                own = float(np.linalg.norm(cams[v].project(x2)[0] - np.array(_mark(joints, v, n)[0])) / sg[v])\n                if max(z2.values()) <= flag_sigmas and own > flag_sigmas:\n                    cands[v] = own\n            if len(cands) == 1:\n                suspect = next(iter(cands))\n                note = f\"without {suspect} the other views agree and {suspect}'s mark is {cands[suspect]:.1f} sigma off the result\"\n            elif cands:\n                note = \"more than one view could be the cause (\" + \", \".join(sorted(cands)) + \"); not naming one\"\n            else:\n                note = \"no single view explains it (leave-one-out leaves the rest still disagreeing)\"\n        points[n] = [float(c) for c in x]\n        detail[n] = {\"xyz\": points[n], \"views\": vs, \"reprojection_px\": {v: float(e) for v, e in err.items()},\n                     \"sigma_px\": {v: float(s) for v, s in sg.items()}, \"z\": z, \"flagged\": bool(flagged),\n                     \"suspect_view\": suspect, \"note\": note,\n                     \"cross_checked\": len(vs) >= 3}\n        if flagged:\n            flags.append({\"joint\": n, \"worst_view\": worst, \"worst_z\": z[worst], \"suspect_view\": suspect, \"note\": note})\n    rms = {}\n    for v in cams:\n        e = [d[\"reprojection_px\"][v] for d in detail.values() if v in d[\"reprojection_px\"]]\n        if e:\n            rms[v] = float(np.sqrt(np.mean(np.square(e))))\n    return {\"points\": points, \"detail\": detail, \"flags\": flags, \"views_used\": list(cams), \"skipped_views\": skipped,\n            \"unplaced\": unplaced, \"view_rms_px\": rms}\n\n\ndef _angle(a, b, c):\n    u, w = a - b, c - b\n    return float(np.degrees(np.arccos(np.clip(u @ w / np.linalg.norm(u) / np.linalg.norm(w), -1, 1))))\n\n\ndef leg_metrics(detail, joints, cameras, draws=200, seed=0, low=5.0, high=95.0):\n    \"\"\"Segment lengths, knee angles and ball height, each with a low-high percentile range from the marks' sigma.\n\n    The range comes from re-marking every joint in every view `draws` times with Gaussian noise of that mark's sigma\n    and re-triangulating. It says how much the pixel marks matter; it does NOT include camera error.\n    A knee angle is only ever reported together with its range.\n    \"\"\"\n    rng = np.random.default_rng(seed)\n    cams, _ = usable_views(joints, cameras, list(cameras or {}))\n    need = {j for a, b in SEGMENTS.values() for j in (a, b)} | {j for k in KNEES.values() for j in k} | {\"ball\"}\n    need = sorted(j for j in need if j in detail)\n    samples = {j: [] for j in need}\n    for _ in range(int(draws)):\n        for j in need:\n            vs = detail[j][\"views\"]\n            px = np.array([_mark(joints, v, j)[0] for v in vs]) + rng.normal(size=(len(vs), 2)) * np.array(\n                [[detail[j][\"sigma_px\"][v]] for v in vs])\n            samples[j].append(triangulate([cams[v] for v in vs], px, np.array([detail[j][\"sigma_px\"][v] for v in vs]))[0])\n    samples = {j: np.array(s) for j, s in samples.items()}\n    centre = {j: np.array(detail[j][\"xyz\"]) for j in need}\n\n    def band(values):\n        return [float(np.percentile(values, low)), float(np.percentile(values, high))]\n\n    lengths, warnings = {}, []\n    for s, (a, b) in SEGMENTS.items():\n        if a in centre and b in centre:\n            d = float(np.linalg.norm(centre[a] - centre[b]))\n            lengths[s] = {\"m\": d, \"range_m\": band(np.linalg.norm(samples[a] - samples[b], axis=1))}\n            lo, hi = PLAUSIBLE_M[s]\n            if not lo <= d <= hi:\n                warnings.append(f\"The {s.replace('_', ' ')} comes out {d:.2f} m long; an adult's is usually {lo:.2f} to {hi:.2f} m. \"\n                                \"A camera or a mark is probably off.\")\n        else:\n            warnings.append(f\"{s} not measured: {a if a not in centre else b} was not placed in 3D.\")\n    knees = {}\n    for leg, (h, k, a) in KNEES.items():\n        if all(j in centre for j in (h, k, a)):\n            angles = [_angle(samples[h][i], samples[k][i], samples[a][i]) for i in range(len(samples[h]))]\n            knees[leg] = {\"deg\": _angle(centre[h], centre[k], centre[a]), \"range_deg\": band(angles)}\n            if knees[leg][\"range_deg\"][1] - knees[leg][\"range_deg\"][0] > 40:\n                warnings.append(f\"{leg} knee angle is very uncertain: {knees[leg]['range_deg'][0]:.0f} to {knees[leg]['range_deg'][1]:.0f} degrees.\")\n        else:\n            miss = [j for j in (h, k, a) if j not in centre]\n            warnings.append(f\"{leg} knee angle not given: {', '.join(miss)} not placed in 3D.\")\n    ball = None\n    if \"ball\" in centre:\n        ball = {\"m\": float(centre[\"ball\"][2]), \"range_m\": band(samples[\"ball\"][:, 2])}\n        if ball[\"m\"] < -0.1 or ball[\"m\"] > 4.0:\n            warnings.append(f\"Ball height {ball['m']:.2f} m is not believable for a kick; check the cameras.\")\n    else:\n        warnings.append(\"Ball height not given: ball not placed in 3D.\")\n    return {\"lengths\": lengths, \"knee_angles\": knees, \"ball_height\": ball, \"warnings\": warnings,\n            \"range_note\": f\"{low:.0f}-{high:.0f}% from pixel marks only (sigma), {int(draws)} draws, seed {seed}; camera error not included\"}\n\n\ndef project_skeleton(points, joints, cameras, view):\n    \"\"\"The 3D joints and the original marks, in one view's pixels: {\"projected\": {joint: [x, y]}, \"marks\": {...}}.\n\n    A view with no camera has no projection ({}), but its marks are still returned.\n    \"\"\"\n    projected = {}\n    c = (cameras or {}).get(view)\n    if c:\n        cam = camera_from_json(c)\n        for n, p in (points or {}).items():\n            xy = cam.project(np.array(p, dtype=float)[None])[0]\n            if np.all(np.isfinite(xy)):\n                projected[n] = [float(xy[0]), float(xy[1])]\n    marks = {n: [float(m[\"xy\"][0]), float(m[\"xy\"][1])] for n, m in ((joints or {}).get(view) or {}).items() if m.get(\"xy\") is not None}\n    return {\"projected\": projected, \"marks\": marks}\n\n\ndef keypoint_arrays(pixels, size):\n    \"\"\"Fixed-slot arrays for the keypoint visualiser: (xy (K,2), confidence (K,), names (K,), ids (K,)).\n\n    A joint that is not placed gets (0, 0) and confidence 0, which the visualiser skips.\n    \"\"\"\n    xy = np.zeros((len(JOINT_ORDER), 2), dtype=np.float32)\n    conf = np.zeros(len(JOINT_ORDER), dtype=np.float32)\n    for i, n in enumerate(JOINT_ORDER):\n        p = (pixels or {}).get(n)\n        if p is not None and 0 <= p[0] < size[0] and 0 <= p[1] < size[1]:\n            xy[i], conf[i] = p, 1.0\n    return xy, conf, np.array(JOINT_ORDER, dtype=object), np.arange(len(JOINT_ORDER))\n\n\n\"\"\"The `run` functions of the custom blocks. Thin: they unpack engine objects and call kick3d.pose.\n\nPasted into each block's code after the source of kick3d.pose (see build_workflow.py), so names such as\n`triangulate_pose` and `np` / `sv` / `BlockResult` resolve there. Not imported by the tests directly except through\nthe generated code (tests/test_blocks.py) or with stand-in objects.\n\"\"\"\n\n\n\n\n\ndef run_triangulate_pose(self, view_names, joints, cameras, flag_sigmas=3.0):\n    result = triangulate_pose(joints, cameras, [str(v) for v in view_names], float(flag_sigmas))\n    return {k: result[k] for k in (\"points\", \"detail\", \"flags\", \"views_used\", \"skipped_views\", \"unplaced\", \"view_rms_px\")}\n\n\ndef run_leg_metrics(self, detail, joints, cameras, draws=200, seed=0):\n    return leg_metrics(detail, joints, cameras, int(draws), int(seed))\n\n\ndef _keypoint_detections(pixels, size):\n    xy, conf, names, ids = keypoint_arrays(pixels, size)\n    if not conf.any():\n        return sv.Detections.empty()\n    placed = xy[conf > 0]\n    box = np.array([[placed[:, 0].min(), placed[:, 1].min(), placed[:, 0].max(), placed[:, 1].max()]], dtype=float)\n    det = sv.Detections(xyxy=box, confidence=np.array([1.0]), class_id=np.array([0]),\n                        data={\"class_name\": np.array([\"kicker\"], dtype=object),\n                              \"detection_id\": np.array([str(uuid.uuid4())]),\n                              \"image_dimensions\": np.array([[size[1], size[0]]]),\n                              \"prediction_type\": np.array([\"keypoint-detection\"], dtype=object),\n                              \"keypoints_xy\": xy[None], \"keypoints_confidence\": conf[None],\n                              \"keypoints_class_name\": names[None], \"keypoints_class_id\": ids[None]})\n    return det\n\n\ndef run_project_skeleton(self, image, view_name, points, joints, cameras):\n    h, w = image.numpy_image.shape[:2]\n    shown = project_skeleton(points, joints, cameras, str(view_name))\n    return {\"skeleton_2d\": _keypoint_detections(shown[\"projected\"], (w, h)),\n            \"marks_2d\": _keypoint_detections(shown[\"marks\"], (w, h)),\n            \"reprojected_px\": shown[\"projected\"]}",
+    "run_function_name": "run_triangulate_pose",
+    "imports": [
+     "import uuid",
+     "from dataclasses import dataclass",
+     "from scipy.optimize import least_squares"
+    ]
+   }
+  },
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "LegMetrics",
+    "description": "Segment lengths, knee angles (always with a 5-95% range from the pixel sigma), ball height, and plain warnings.",
+    "inputs": {
+     "detail": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "step_output"
+      ],
+      "value_types": [
+       "dict"
+      ],
+      "selector_data_kind": {
+       "step_output": [
+        "dictionary"
+       ]
+      }
+     },
+     "joints": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter"
+      ],
+      "value_types": [
+       "dict"
+      ]
+     },
+     "cameras": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter"
+      ],
+      "value_types": [
+       "dict"
+      ]
+     },
+     "draws": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter"
+      ],
+      "value_types": [
+       "integer"
+      ],
+      "has_default_value": true,
+      "default_value": 200,
+      "is_optional": true
+     },
+     "seed": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter"
+      ],
+      "value_types": [
+       "integer"
+      ],
+      "has_default_value": true,
+      "default_value": 0,
+      "is_optional": true
+     }
+    },
+    "outputs": {
+     "lengths": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "dictionary"
+      ]
+     },
+     "knee_angles": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "dictionary"
+      ]
+     },
+     "ball_height": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "dictionary"
+      ]
+     },
+     "warnings": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "list_of_values"
+      ]
+     },
+     "range_note": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "string"
+      ]
+     }
+    }
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "UNDISTORT_STEPS = 20\n\n\n@dataclass(frozen=True)\nclass Camera:\n    focal: float\n    \"\"\"Pixels.\"\"\"\n    rotation: np.ndarray\n    \"\"\"3x3, world to camera (x right, y down, z forward).\"\"\"\n    position: np.ndarray\n    \"\"\"Camera centre in template metres.\"\"\"\n    size: tuple[int, int]\n    k1: float = 0.0\n\n    @property\n    def centre(self) -> np.ndarray:\n        return np.array(self.size, dtype=float) / 2\n\n    @property\n    def projection(self) -> np.ndarray:\n        \"\"\"3x4 matrix for undistorted pixels.\"\"\"\n        k = np.array([[self.focal, 0, self.centre[0]], [0, self.focal, self.centre[1]], [0, 0, 1]])\n        return k @ np.column_stack([self.rotation, -self.rotation @ self.position])\n\n    def depth(self, points: np.ndarray) -> np.ndarray:\n        return ((np.atleast_2d(points) - self.position) @ self.rotation.T)[:, 2]\n\n    def project(self, points: np.ndarray) -> np.ndarray:\n        \"\"\"(N, 3) metres to (N, 2) pixels; NaN behind the camera.\"\"\"\n        cam = (np.atleast_2d(points) - self.position) @ self.rotation.T\n        xy = cam[:, :2] / np.where(cam[:, 2:] > 0.05, cam[:, 2:], np.nan)\n        r2 = (xy**2).sum(1, keepdims=True)\n        return self.focal * xy * (1 + self.k1 * r2) + self.centre\n\n    def normalise(self, pixels: np.ndarray) -> np.ndarray:\n        \"\"\"(N, 2) pixels to undistorted normalised coordinates.\"\"\"\n        bent = (np.atleast_2d(pixels) - self.centre) / self.focal\n        xy = bent\n        for _ in range(UNDISTORT_STEPS if self.k1 else 0):\n            xy = bent / (1 + self.k1 * (xy**2).sum(1, keepdims=True))\n        return xy\n\n    def rays(self, pixels: np.ndarray) -> np.ndarray:\n        \"\"\"Unit directions in the world for (N, 2) pixels.\"\"\"\n        xy = self.normalise(pixels)\n        d = np.column_stack([xy, np.ones(len(xy))]) @ self.rotation\n        return d / np.linalg.norm(d, axis=1, keepdims=True)\n\n    def on_ground(self, pixels: np.ndarray, height: float = 0.0) -> np.ndarray:\n        \"\"\"Where pixels meet the horizontal plane at `height`.\"\"\"\n        d = self.rays(pixels)\n        return self.position + d * ((height - self.position[2]) / d[:, 2])[:, None]\n\n\ndef triangulate(cameras: list[Camera], pixels: np.ndarray, sigmas: np.ndarray | None = None):\n    \"\"\"One 3D point from one pixel per camera: the point with the least (weighted) reprojection error.\n\n    Returns the point and each camera's error in pixels.\n    \"\"\"\n    pixels = np.asarray(pixels, dtype=float)\n    weight = 1 / (np.ones(len(cameras)) if sigmas is None else np.asarray(sigmas, dtype=float))\n    a, b = np.zeros((3, 3)), np.zeros(3)\n    for cam, px in zip(cameras, pixels):\n        d = cam.rays(px)[0]\n        m = np.eye(3) - np.outer(d, d)\n        a, b = a + m, b + m @ cam.position\n\n    def residuals(x: np.ndarray) -> np.ndarray:\n        return np.concatenate([(c.project(x)[0] - p) * w for c, p, w in zip(cameras, pixels, weight)])\n\n    x = least_squares(residuals, np.linalg.solve(a, b)).x\n    return x, np.array([np.linalg.norm(c.project(x)[0] - p) for c, p in zip(cameras, pixels)])\n\n\n\n\"\"\"The kick maths, written once.  The Workflow's custom Python blocks are generated from this file.\n\nPlain functions on plain dicts (JSON in, JSON out), so they are tested without the Workflows engine.\n`Camera` and `triangulate` are NOT redefined here: they come from `pitchcam.camera`, and\n`build_workflow.py` pastes their source into each block's code, so the Workflow runs the same maths as the scripts.\n\nInputs\n  joints   {view: {joint: {\"xy\": [x, y], \"sigma\": px, ...}}}      (the marks/*/joints.json shape)\n  cameras  {view: {\"focal\", \"rotation\", \"position\", \"size\", \"k1\"}}  (the results/*/cameras_v2.json shape)\n  views    list of view names, the order the views arrive in\n\nA view with no camera, or no joints, is skipped and named in `skipped_views`; it never raises.\n\"\"\"\n\n\n\nDEFAULT_SIGMA = 8.0\n\"\"\"Pixels, for a mark that carries no sigma.\"\"\"\n\nJOINT_ORDER = [\"head\", \"reach_sho\", \"reach_elb\", \"reach_wri\", \"trail_hip\", \"trail_knee\", \"trail_ank\",\n               \"kick_hip\", \"kick_knee\", \"kick_ank\", \"ball\"]\nEDGES = [[1, 2], [2, 3], [3, 4], [5, 6], [6, 7], [8, 9], [9, 10], [5, 8]]\n\"\"\"1-based pairs into JOINT_ORDER, for the keypoint visualiser.\"\"\"\n\nSEGMENTS = {\n    \"kick_thigh\": (\"kick_hip\", \"kick_knee\"), \"kick_shin\": (\"kick_knee\", \"kick_ank\"),\n    \"trail_thigh\": (\"trail_hip\", \"trail_knee\"), \"trail_shin\": (\"trail_knee\", \"trail_ank\"),\n    \"upper_arm\": (\"reach_sho\", \"reach_elb\"), \"forearm\": (\"reach_elb\", \"reach_wri\"),\n    \"hip_width\": (\"kick_hip\", \"trail_hip\"),\n}\nPLAUSIBLE_M = {\n    \"kick_thigh\": (0.33, 0.58), \"trail_thigh\": (0.33, 0.58), \"kick_shin\": (0.33, 0.55), \"trail_shin\": (0.33, 0.55),\n    \"upper_arm\": (0.22, 0.38), \"forearm\": (0.20, 0.34), \"hip_width\": (0.10, 0.32),\n}\n\"\"\"Adult lengths, for a WARNING only. Nothing is fitted to them.\"\"\"\nKNEES = {\"kick\": (\"kick_hip\", \"kick_knee\", \"kick_ank\"), \"trail\": (\"trail_hip\", \"trail_knee\", \"trail_ank\")}\n\n\ndef camera_from_json(d):\n    return Camera(float(d[\"focal\"]), np.array(d[\"rotation\"], dtype=float), np.array(d[\"position\"], dtype=float),\n                  tuple(d.get(\"size\", (1920, 1080))), float(d.get(\"k1\", 0.0)))\n\n\ndef _mark(joints, view, name):\n    m = (joints or {}).get(view, {}).get(name)\n    if not m or m.get(\"xy\") is None:\n        return None\n    return np.array(m[\"xy\"], dtype=float), float(m.get(\"sigma\") or DEFAULT_SIGMA)\n\n\ndef usable_views(joints, cameras, views):\n    \"\"\"({view: Camera}, {view: reason it was skipped}), keeping the order of `views`.\"\"\"\n    cams, skipped = {}, {}\n    for v in views:\n        c = (cameras or {}).get(v)\n        if not c:\n            skipped[v] = \"no camera\"\n        elif not (joints or {}).get(v):\n            skipped[v] = \"no joints\"\n        else:\n            try:\n                cams[v] = camera_from_json(c)\n            except (KeyError, TypeError, ValueError) as e:\n                skipped[v] = f\"bad camera ({e})\"\n    return cams, skipped\n\n\ndef _fit(cams, joints, name, views):\n    \"\"\"One joint from `views`: (point, {view: reprojection px}, {view: sigma}, {view: pixel}).\"\"\"\n    marks = {v: _mark(joints, v, name) for v in views}\n    vs = [v for v in views if marks[v] is not None]\n    px = np.array([marks[v][0] for v in vs])\n    sg = np.array([marks[v][1] for v in vs])\n    x, err = triangulate([cams[v] for v in vs], px, sg)\n    return x, dict(zip(vs, err)), dict(zip(vs, sg)), dict(zip(vs, px))\n\n\ndef _seen(joints, cams, name):\n    return [v for v in cams if _mark(joints, v, name) is not None]\n\n\ndef _z(errs, sigmas):\n    return {v: (float(errs[v] / sigmas[v]) if np.isfinite(errs[v]) else float(\"inf\")) for v in errs}\n\n\ndef triangulate_pose(joints, cameras, views, flag_sigmas=3.0):\n    \"\"\"3D joints, per-view reprojection errors, and the joints where the views disagree.\n\n    A joint is flagged when some view's reprojection error is more than `flag_sigmas` times that mark's sigma.\n    With 3+ views the suspect view is named by leave-one-out: the one view whose removal leaves the others\n    agreeing while the removed mark itself is off. If that is not clear-cut (two views would both explain it,\n    or none) nobody is named. With 2 views nobody is ever named, because two rays cannot say which is wrong.\n    A joint seen in only 2 views has \"cross_checked\": False: two rays nearly always meet, so a small error there\n    does not mean the marks are right.\n    \"\"\"\n    views = list(views)\n    cams, skipped = usable_views(joints, cameras, views)\n    names = sorted({n for v in cams for n in joints[v]})\n    points, detail, unplaced, flags = {}, {}, {}, []\n    for n in names:\n        vs = _seen(joints, cams, n)\n        if len(vs) < 2:\n            unplaced[n] = f\"seen in {len(vs)} usable view(s); need 2\"\n            continue\n        x, err, sg, px = _fit(cams, joints, n, vs)\n        z = _z(err, sg)\n        worst = max(z, key=z.get)\n        flagged = z[worst] > flag_sigmas\n        suspect, note = None, \"\"\n        if flagged and len(vs) == 2:\n            note = \"the 2 views disagree; with 2 views there is no way to say which is wrong\"\n        elif flagged:\n            cands = {}\n            for v in vs:\n                rest = [u for u in vs if u != v]\n                x2, e2, s2, _ = _fit(cams, joints, n, rest)\n                z2 = _z(e2, s2)\n                own = float(np.linalg.norm(cams[v].project(x2)[0] - np.array(_mark(joints, v, n)[0])) / sg[v])\n                if max(z2.values()) <= flag_sigmas and own > flag_sigmas:\n                    cands[v] = own\n            if len(cands) == 1:\n                suspect = next(iter(cands))\n                note = f\"without {suspect} the other views agree and {suspect}'s mark is {cands[suspect]:.1f} sigma off the result\"\n            elif cands:\n                note = \"more than one view could be the cause (\" + \", \".join(sorted(cands)) + \"); not naming one\"\n            else:\n                note = \"no single view explains it (leave-one-out leaves the rest still disagreeing)\"\n        points[n] = [float(c) for c in x]\n        detail[n] = {\"xyz\": points[n], \"views\": vs, \"reprojection_px\": {v: float(e) for v, e in err.items()},\n                     \"sigma_px\": {v: float(s) for v, s in sg.items()}, \"z\": z, \"flagged\": bool(flagged),\n                     \"suspect_view\": suspect, \"note\": note,\n                     \"cross_checked\": len(vs) >= 3}\n        if flagged:\n            flags.append({\"joint\": n, \"worst_view\": worst, \"worst_z\": z[worst], \"suspect_view\": suspect, \"note\": note})\n    rms = {}\n    for v in cams:\n        e = [d[\"reprojection_px\"][v] for d in detail.values() if v in d[\"reprojection_px\"]]\n        if e:\n            rms[v] = float(np.sqrt(np.mean(np.square(e))))\n    return {\"points\": points, \"detail\": detail, \"flags\": flags, \"views_used\": list(cams), \"skipped_views\": skipped,\n            \"unplaced\": unplaced, \"view_rms_px\": rms}\n\n\ndef _angle(a, b, c):\n    u, w = a - b, c - b\n    return float(np.degrees(np.arccos(np.clip(u @ w / np.linalg.norm(u) / np.linalg.norm(w), -1, 1))))\n\n\ndef leg_metrics(detail, joints, cameras, draws=200, seed=0, low=5.0, high=95.0):\n    \"\"\"Segment lengths, knee angles and ball height, each with a low-high percentile range from the marks' sigma.\n\n    The range comes from re-marking every joint in every view `draws` times with Gaussian noise of that mark's sigma\n    and re-triangulating. It says how much the pixel marks matter; it does NOT include camera error.\n    A knee angle is only ever reported together with its range.\n    \"\"\"\n    rng = np.random.default_rng(seed)\n    cams, _ = usable_views(joints, cameras, list(cameras or {}))\n    need = {j for a, b in SEGMENTS.values() for j in (a, b)} | {j for k in KNEES.values() for j in k} | {\"ball\"}\n    need = sorted(j for j in need if j in detail)\n    samples = {j: [] for j in need}\n    for _ in range(int(draws)):\n        for j in need:\n            vs = detail[j][\"views\"]\n            px = np.array([_mark(joints, v, j)[0] for v in vs]) + rng.normal(size=(len(vs), 2)) * np.array(\n                [[detail[j][\"sigma_px\"][v]] for v in vs])\n            samples[j].append(triangulate([cams[v] for v in vs], px, np.array([detail[j][\"sigma_px\"][v] for v in vs]))[0])\n    samples = {j: np.array(s) for j, s in samples.items()}\n    centre = {j: np.array(detail[j][\"xyz\"]) for j in need}\n\n    def band(values):\n        return [float(np.percentile(values, low)), float(np.percentile(values, high))]\n\n    lengths, warnings = {}, []\n    for s, (a, b) in SEGMENTS.items():\n        if a in centre and b in centre:\n            d = float(np.linalg.norm(centre[a] - centre[b]))\n            lengths[s] = {\"m\": d, \"range_m\": band(np.linalg.norm(samples[a] - samples[b], axis=1))}\n            lo, hi = PLAUSIBLE_M[s]\n            if not lo <= d <= hi:\n                warnings.append(f\"The {s.replace('_', ' ')} comes out {d:.2f} m long; an adult's is usually {lo:.2f} to {hi:.2f} m. \"\n                                \"A camera or a mark is probably off.\")\n        else:\n            warnings.append(f\"{s} not measured: {a if a not in centre else b} was not placed in 3D.\")\n    knees = {}\n    for leg, (h, k, a) in KNEES.items():\n        if all(j in centre for j in (h, k, a)):\n            angles = [_angle(samples[h][i], samples[k][i], samples[a][i]) for i in range(len(samples[h]))]\n            knees[leg] = {\"deg\": _angle(centre[h], centre[k], centre[a]), \"range_deg\": band(angles)}\n            if knees[leg][\"range_deg\"][1] - knees[leg][\"range_deg\"][0] > 40:\n                warnings.append(f\"{leg} knee angle is very uncertain: {knees[leg]['range_deg'][0]:.0f} to {knees[leg]['range_deg'][1]:.0f} degrees.\")\n        else:\n            miss = [j for j in (h, k, a) if j not in centre]\n            warnings.append(f\"{leg} knee angle not given: {', '.join(miss)} not placed in 3D.\")\n    ball = None\n    if \"ball\" in centre:\n        ball = {\"m\": float(centre[\"ball\"][2]), \"range_m\": band(samples[\"ball\"][:, 2])}\n        if ball[\"m\"] < -0.1 or ball[\"m\"] > 4.0:\n            warnings.append(f\"Ball height {ball['m']:.2f} m is not believable for a kick; check the cameras.\")\n    else:\n        warnings.append(\"Ball height not given: ball not placed in 3D.\")\n    return {\"lengths\": lengths, \"knee_angles\": knees, \"ball_height\": ball, \"warnings\": warnings,\n            \"range_note\": f\"{low:.0f}-{high:.0f}% from pixel marks only (sigma), {int(draws)} draws, seed {seed}; camera error not included\"}\n\n\ndef project_skeleton(points, joints, cameras, view):\n    \"\"\"The 3D joints and the original marks, in one view's pixels: {\"projected\": {joint: [x, y]}, \"marks\": {...}}.\n\n    A view with no camera has no projection ({}), but its marks are still returned.\n    \"\"\"\n    projected = {}\n    c = (cameras or {}).get(view)\n    if c:\n        cam = camera_from_json(c)\n        for n, p in (points or {}).items():\n            xy = cam.project(np.array(p, dtype=float)[None])[0]\n            if np.all(np.isfinite(xy)):\n                projected[n] = [float(xy[0]), float(xy[1])]\n    marks = {n: [float(m[\"xy\"][0]), float(m[\"xy\"][1])] for n, m in ((joints or {}).get(view) or {}).items() if m.get(\"xy\") is not None}\n    return {\"projected\": projected, \"marks\": marks}\n\n\ndef keypoint_arrays(pixels, size):\n    \"\"\"Fixed-slot arrays for the keypoint visualiser: (xy (K,2), confidence (K,), names (K,), ids (K,)).\n\n    A joint that is not placed gets (0, 0) and confidence 0, which the visualiser skips.\n    \"\"\"\n    xy = np.zeros((len(JOINT_ORDER), 2), dtype=np.float32)\n    conf = np.zeros(len(JOINT_ORDER), dtype=np.float32)\n    for i, n in enumerate(JOINT_ORDER):\n        p = (pixels or {}).get(n)\n        if p is not None and 0 <= p[0] < size[0] and 0 <= p[1] < size[1]:\n            xy[i], conf[i] = p, 1.0\n    return xy, conf, np.array(JOINT_ORDER, dtype=object), np.arange(len(JOINT_ORDER))\n\n\n\"\"\"The `run` functions of the custom blocks. Thin: they unpack engine objects and call kick3d.pose.\n\nPasted into each block's code after the source of kick3d.pose (see build_workflow.py), so names such as\n`triangulate_pose` and `np` / `sv` / `BlockResult` resolve there. Not imported by the tests directly except through\nthe generated code (tests/test_blocks.py) or with stand-in objects.\n\"\"\"\n\n\n\n\n\ndef run_triangulate_pose(self, view_names, joints, cameras, flag_sigmas=3.0):\n    result = triangulate_pose(joints, cameras, [str(v) for v in view_names], float(flag_sigmas))\n    return {k: result[k] for k in (\"points\", \"detail\", \"flags\", \"views_used\", \"skipped_views\", \"unplaced\", \"view_rms_px\")}\n\n\ndef run_leg_metrics(self, detail, joints, cameras, draws=200, seed=0):\n    return leg_metrics(detail, joints, cameras, int(draws), int(seed))\n\n\ndef _keypoint_detections(pixels, size):\n    xy, conf, names, ids = keypoint_arrays(pixels, size)\n    if not conf.any():\n        return sv.Detections.empty()\n    placed = xy[conf > 0]\n    box = np.array([[placed[:, 0].min(), placed[:, 1].min(), placed[:, 0].max(), placed[:, 1].max()]], dtype=float)\n    det = sv.Detections(xyxy=box, confidence=np.array([1.0]), class_id=np.array([0]),\n                        data={\"class_name\": np.array([\"kicker\"], dtype=object),\n                              \"detection_id\": np.array([str(uuid.uuid4())]),\n                              \"image_dimensions\": np.array([[size[1], size[0]]]),\n                              \"prediction_type\": np.array([\"keypoint-detection\"], dtype=object),\n                              \"keypoints_xy\": xy[None], \"keypoints_confidence\": conf[None],\n                              \"keypoints_class_name\": names[None], \"keypoints_class_id\": ids[None]})\n    return det\n\n\ndef run_project_skeleton(self, image, view_name, points, joints, cameras):\n    h, w = image.numpy_image.shape[:2]\n    shown = project_skeleton(points, joints, cameras, str(view_name))\n    return {\"skeleton_2d\": _keypoint_detections(shown[\"projected\"], (w, h)),\n            \"marks_2d\": _keypoint_detections(shown[\"marks\"], (w, h)),\n            \"reprojected_px\": shown[\"projected\"]}",
+    "run_function_name": "run_leg_metrics",
+    "imports": [
+     "import uuid",
+     "from dataclasses import dataclass",
+     "from scipy.optimize import least_squares"
+    ]
+   }
+  },
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "ProjectSkeleton",
+    "description": "Projects the 3D joints into one view's pixels as keypoints, so built-in visualisation blocks can draw them; also returns that view's original marks as keypoints.",
+    "inputs": {
+     "image": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_image",
+       "step_output_image"
+      ],
+      "value_types": []
+     },
+     "view_name": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ],
+      "value_types": [
+       "string"
+      ]
+     },
+     "points": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "step_output"
+      ],
+      "value_types": [
+       "dict"
+      ],
+      "selector_data_kind": {
+       "step_output": [
+        "dictionary"
+       ]
+      }
+     },
+     "joints": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter"
+      ],
+      "value_types": [
+       "dict"
+      ]
+     },
+     "cameras": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter"
+      ],
+      "value_types": [
+       "dict"
+      ]
+     }
+    },
+    "outputs": {
+     "skeleton_2d": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "keypoint_detection_prediction"
+      ]
+     },
+     "marks_2d": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "keypoint_detection_prediction"
+      ]
+     },
+     "reprojected_px": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "dictionary"
+      ]
+     }
+    }
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "UNDISTORT_STEPS = 20\n\n\n@dataclass(frozen=True)\nclass Camera:\n    focal: float\n    \"\"\"Pixels.\"\"\"\n    rotation: np.ndarray\n    \"\"\"3x3, world to camera (x right, y down, z forward).\"\"\"\n    position: np.ndarray\n    \"\"\"Camera centre in template metres.\"\"\"\n    size: tuple[int, int]\n    k1: float = 0.0\n\n    @property\n    def centre(self) -> np.ndarray:\n        return np.array(self.size, dtype=float) / 2\n\n    @property\n    def projection(self) -> np.ndarray:\n        \"\"\"3x4 matrix for undistorted pixels.\"\"\"\n        k = np.array([[self.focal, 0, self.centre[0]], [0, self.focal, self.centre[1]], [0, 0, 1]])\n        return k @ np.column_stack([self.rotation, -self.rotation @ self.position])\n\n    def depth(self, points: np.ndarray) -> np.ndarray:\n        return ((np.atleast_2d(points) - self.position) @ self.rotation.T)[:, 2]\n\n    def project(self, points: np.ndarray) -> np.ndarray:\n        \"\"\"(N, 3) metres to (N, 2) pixels; NaN behind the camera.\"\"\"\n        cam = (np.atleast_2d(points) - self.position) @ self.rotation.T\n        xy = cam[:, :2] / np.where(cam[:, 2:] > 0.05, cam[:, 2:], np.nan)\n        r2 = (xy**2).sum(1, keepdims=True)\n        return self.focal * xy * (1 + self.k1 * r2) + self.centre\n\n    def normalise(self, pixels: np.ndarray) -> np.ndarray:\n        \"\"\"(N, 2) pixels to undistorted normalised coordinates.\"\"\"\n        bent = (np.atleast_2d(pixels) - self.centre) / self.focal\n        xy = bent\n        for _ in range(UNDISTORT_STEPS if self.k1 else 0):\n            xy = bent / (1 + self.k1 * (xy**2).sum(1, keepdims=True))\n        return xy\n\n    def rays(self, pixels: np.ndarray) -> np.ndarray:\n        \"\"\"Unit directions in the world for (N, 2) pixels.\"\"\"\n        xy = self.normalise(pixels)\n        d = np.column_stack([xy, np.ones(len(xy))]) @ self.rotation\n        return d / np.linalg.norm(d, axis=1, keepdims=True)\n\n    def on_ground(self, pixels: np.ndarray, height: float = 0.0) -> np.ndarray:\n        \"\"\"Where pixels meet the horizontal plane at `height`.\"\"\"\n        d = self.rays(pixels)\n        return self.position + d * ((height - self.position[2]) / d[:, 2])[:, None]\n\n\ndef triangulate(cameras: list[Camera], pixels: np.ndarray, sigmas: np.ndarray | None = None):\n    \"\"\"One 3D point from one pixel per camera: the point with the least (weighted) reprojection error.\n\n    Returns the point and each camera's error in pixels.\n    \"\"\"\n    pixels = np.asarray(pixels, dtype=float)\n    weight = 1 / (np.ones(len(cameras)) if sigmas is None else np.asarray(sigmas, dtype=float))\n    a, b = np.zeros((3, 3)), np.zeros(3)\n    for cam, px in zip(cameras, pixels):\n        d = cam.rays(px)[0]\n        m = np.eye(3) - np.outer(d, d)\n        a, b = a + m, b + m @ cam.position\n\n    def residuals(x: np.ndarray) -> np.ndarray:\n        return np.concatenate([(c.project(x)[0] - p) * w for c, p, w in zip(cameras, pixels, weight)])\n\n    x = least_squares(residuals, np.linalg.solve(a, b)).x\n    return x, np.array([np.linalg.norm(c.project(x)[0] - p) for c, p in zip(cameras, pixels)])\n\n\n\n\"\"\"The kick maths, written once.  The Workflow's custom Python blocks are generated from this file.\n\nPlain functions on plain dicts (JSON in, JSON out), so they are tested without the Workflows engine.\n`Camera` and `triangulate` are NOT redefined here: they come from `pitchcam.camera`, and\n`build_workflow.py` pastes their source into each block's code, so the Workflow runs the same maths as the scripts.\n\nInputs\n  joints   {view: {joint: {\"xy\": [x, y], \"sigma\": px, ...}}}      (the marks/*/joints.json shape)\n  cameras  {view: {\"focal\", \"rotation\", \"position\", \"size\", \"k1\"}}  (the results/*/cameras_v2.json shape)\n  views    list of view names, the order the views arrive in\n\nA view with no camera, or no joints, is skipped and named in `skipped_views`; it never raises.\n\"\"\"\n\n\n\nDEFAULT_SIGMA = 8.0\n\"\"\"Pixels, for a mark that carries no sigma.\"\"\"\n\nJOINT_ORDER = [\"head\", \"reach_sho\", \"reach_elb\", \"reach_wri\", \"trail_hip\", \"trail_knee\", \"trail_ank\",\n               \"kick_hip\", \"kick_knee\", \"kick_ank\", \"ball\"]\nEDGES = [[1, 2], [2, 3], [3, 4], [5, 6], [6, 7], [8, 9], [9, 10], [5, 8]]\n\"\"\"1-based pairs into JOINT_ORDER, for the keypoint visualiser.\"\"\"\n\nSEGMENTS = {\n    \"kick_thigh\": (\"kick_hip\", \"kick_knee\"), \"kick_shin\": (\"kick_knee\", \"kick_ank\"),\n    \"trail_thigh\": (\"trail_hip\", \"trail_knee\"), \"trail_shin\": (\"trail_knee\", \"trail_ank\"),\n    \"upper_arm\": (\"reach_sho\", \"reach_elb\"), \"forearm\": (\"reach_elb\", \"reach_wri\"),\n    \"hip_width\": (\"kick_hip\", \"trail_hip\"),\n}\nPLAUSIBLE_M = {\n    \"kick_thigh\": (0.33, 0.58), \"trail_thigh\": (0.33, 0.58), \"kick_shin\": (0.33, 0.55), \"trail_shin\": (0.33, 0.55),\n    \"upper_arm\": (0.22, 0.38), \"forearm\": (0.20, 0.34), \"hip_width\": (0.10, 0.32),\n}\n\"\"\"Adult lengths, for a WARNING only. Nothing is fitted to them.\"\"\"\nKNEES = {\"kick\": (\"kick_hip\", \"kick_knee\", \"kick_ank\"), \"trail\": (\"trail_hip\", \"trail_knee\", \"trail_ank\")}\n\n\ndef camera_from_json(d):\n    return Camera(float(d[\"focal\"]), np.array(d[\"rotation\"], dtype=float), np.array(d[\"position\"], dtype=float),\n                  tuple(d.get(\"size\", (1920, 1080))), float(d.get(\"k1\", 0.0)))\n\n\ndef _mark(joints, view, name):\n    m = (joints or {}).get(view, {}).get(name)\n    if not m or m.get(\"xy\") is None:\n        return None\n    return np.array(m[\"xy\"], dtype=float), float(m.get(\"sigma\") or DEFAULT_SIGMA)\n\n\ndef usable_views(joints, cameras, views):\n    \"\"\"({view: Camera}, {view: reason it was skipped}), keeping the order of `views`.\"\"\"\n    cams, skipped = {}, {}\n    for v in views:\n        c = (cameras or {}).get(v)\n        if not c:\n            skipped[v] = \"no camera\"\n        elif not (joints or {}).get(v):\n            skipped[v] = \"no joints\"\n        else:\n            try:\n                cams[v] = camera_from_json(c)\n            except (KeyError, TypeError, ValueError) as e:\n                skipped[v] = f\"bad camera ({e})\"\n    return cams, skipped\n\n\ndef _fit(cams, joints, name, views):\n    \"\"\"One joint from `views`: (point, {view: reprojection px}, {view: sigma}, {view: pixel}).\"\"\"\n    marks = {v: _mark(joints, v, name) for v in views}\n    vs = [v for v in views if marks[v] is not None]\n    px = np.array([marks[v][0] for v in vs])\n    sg = np.array([marks[v][1] for v in vs])\n    x, err = triangulate([cams[v] for v in vs], px, sg)\n    return x, dict(zip(vs, err)), dict(zip(vs, sg)), dict(zip(vs, px))\n\n\ndef _seen(joints, cams, name):\n    return [v for v in cams if _mark(joints, v, name) is not None]\n\n\ndef _z(errs, sigmas):\n    return {v: (float(errs[v] / sigmas[v]) if np.isfinite(errs[v]) else float(\"inf\")) for v in errs}\n\n\ndef triangulate_pose(joints, cameras, views, flag_sigmas=3.0):\n    \"\"\"3D joints, per-view reprojection errors, and the joints where the views disagree.\n\n    A joint is flagged when some view's reprojection error is more than `flag_sigmas` times that mark's sigma.\n    With 3+ views the suspect view is named by leave-one-out: the one view whose removal leaves the others\n    agreeing while the removed mark itself is off. If that is not clear-cut (two views would both explain it,\n    or none) nobody is named. With 2 views nobody is ever named, because two rays cannot say which is wrong.\n    A joint seen in only 2 views has \"cross_checked\": False: two rays nearly always meet, so a small error there\n    does not mean the marks are right.\n    \"\"\"\n    views = list(views)\n    cams, skipped = usable_views(joints, cameras, views)\n    names = sorted({n for v in cams for n in joints[v]})\n    points, detail, unplaced, flags = {}, {}, {}, []\n    for n in names:\n        vs = _seen(joints, cams, n)\n        if len(vs) < 2:\n            unplaced[n] = f\"seen in {len(vs)} usable view(s); need 2\"\n            continue\n        x, err, sg, px = _fit(cams, joints, n, vs)\n        z = _z(err, sg)\n        worst = max(z, key=z.get)\n        flagged = z[worst] > flag_sigmas\n        suspect, note = None, \"\"\n        if flagged and len(vs) == 2:\n            note = \"the 2 views disagree; with 2 views there is no way to say which is wrong\"\n        elif flagged:\n            cands = {}\n            for v in vs:\n                rest = [u for u in vs if u != v]\n                x2, e2, s2, _ = _fit(cams, joints, n, rest)\n                z2 = _z(e2, s2)\n                own = float(np.linalg.norm(cams[v].project(x2)[0] - np.array(_mark(joints, v, n)[0])) / sg[v])\n                if max(z2.values()) <= flag_sigmas and own > flag_sigmas:\n                    cands[v] = own\n            if len(cands) == 1:\n                suspect = next(iter(cands))\n                note = f\"without {suspect} the other views agree and {suspect}'s mark is {cands[suspect]:.1f} sigma off the result\"\n            elif cands:\n                note = \"more than one view could be the cause (\" + \", \".join(sorted(cands)) + \"); not naming one\"\n            else:\n                note = \"no single view explains it (leave-one-out leaves the rest still disagreeing)\"\n        points[n] = [float(c) for c in x]\n        detail[n] = {\"xyz\": points[n], \"views\": vs, \"reprojection_px\": {v: float(e) for v, e in err.items()},\n                     \"sigma_px\": {v: float(s) for v, s in sg.items()}, \"z\": z, \"flagged\": bool(flagged),\n                     \"suspect_view\": suspect, \"note\": note,\n                     \"cross_checked\": len(vs) >= 3}\n        if flagged:\n            flags.append({\"joint\": n, \"worst_view\": worst, \"worst_z\": z[worst], \"suspect_view\": suspect, \"note\": note})\n    rms = {}\n    for v in cams:\n        e = [d[\"reprojection_px\"][v] for d in detail.values() if v in d[\"reprojection_px\"]]\n        if e:\n            rms[v] = float(np.sqrt(np.mean(np.square(e))))\n    return {\"points\": points, \"detail\": detail, \"flags\": flags, \"views_used\": list(cams), \"skipped_views\": skipped,\n            \"unplaced\": unplaced, \"view_rms_px\": rms}\n\n\ndef _angle(a, b, c):\n    u, w = a - b, c - b\n    return float(np.degrees(np.arccos(np.clip(u @ w / np.linalg.norm(u) / np.linalg.norm(w), -1, 1))))\n\n\ndef leg_metrics(detail, joints, cameras, draws=200, seed=0, low=5.0, high=95.0):\n    \"\"\"Segment lengths, knee angles and ball height, each with a low-high percentile range from the marks' sigma.\n\n    The range comes from re-marking every joint in every view `draws` times with Gaussian noise of that mark's sigma\n    and re-triangulating. It says how much the pixel marks matter; it does NOT include camera error.\n    A knee angle is only ever reported together with its range.\n    \"\"\"\n    rng = np.random.default_rng(seed)\n    cams, _ = usable_views(joints, cameras, list(cameras or {}))\n    need = {j for a, b in SEGMENTS.values() for j in (a, b)} | {j for k in KNEES.values() for j in k} | {\"ball\"}\n    need = sorted(j for j in need if j in detail)\n    samples = {j: [] for j in need}\n    for _ in range(int(draws)):\n        for j in need:\n            vs = detail[j][\"views\"]\n            px = np.array([_mark(joints, v, j)[0] for v in vs]) + rng.normal(size=(len(vs), 2)) * np.array(\n                [[detail[j][\"sigma_px\"][v]] for v in vs])\n            samples[j].append(triangulate([cams[v] for v in vs], px, np.array([detail[j][\"sigma_px\"][v] for v in vs]))[0])\n    samples = {j: np.array(s) for j, s in samples.items()}\n    centre = {j: np.array(detail[j][\"xyz\"]) for j in need}\n\n    def band(values):\n        return [float(np.percentile(values, low)), float(np.percentile(values, high))]\n\n    lengths, warnings = {}, []\n    for s, (a, b) in SEGMENTS.items():\n        if a in centre and b in centre:\n            d = float(np.linalg.norm(centre[a] - centre[b]))\n            lengths[s] = {\"m\": d, \"range_m\": band(np.linalg.norm(samples[a] - samples[b], axis=1))}\n            lo, hi = PLAUSIBLE_M[s]\n            if not lo <= d <= hi:\n                warnings.append(f\"The {s.replace('_', ' ')} comes out {d:.2f} m long; an adult's is usually {lo:.2f} to {hi:.2f} m. \"\n                                \"A camera or a mark is probably off.\")\n        else:\n            warnings.append(f\"{s} not measured: {a if a not in centre else b} was not placed in 3D.\")\n    knees = {}\n    for leg, (h, k, a) in KNEES.items():\n        if all(j in centre for j in (h, k, a)):\n            angles = [_angle(samples[h][i], samples[k][i], samples[a][i]) for i in range(len(samples[h]))]\n            knees[leg] = {\"deg\": _angle(centre[h], centre[k], centre[a]), \"range_deg\": band(angles)}\n            if knees[leg][\"range_deg\"][1] - knees[leg][\"range_deg\"][0] > 40:\n                warnings.append(f\"{leg} knee angle is very uncertain: {knees[leg]['range_deg'][0]:.0f} to {knees[leg]['range_deg'][1]:.0f} degrees.\")\n        else:\n            miss = [j for j in (h, k, a) if j not in centre]\n            warnings.append(f\"{leg} knee angle not given: {', '.join(miss)} not placed in 3D.\")\n    ball = None\n    if \"ball\" in centre:\n        ball = {\"m\": float(centre[\"ball\"][2]), \"range_m\": band(samples[\"ball\"][:, 2])}\n        if ball[\"m\"] < -0.1 or ball[\"m\"] > 4.0:\n            warnings.append(f\"Ball height {ball['m']:.2f} m is not believable for a kick; check the cameras.\")\n    else:\n        warnings.append(\"Ball height not given: ball not placed in 3D.\")\n    return {\"lengths\": lengths, \"knee_angles\": knees, \"ball_height\": ball, \"warnings\": warnings,\n            \"range_note\": f\"{low:.0f}-{high:.0f}% from pixel marks only (sigma), {int(draws)} draws, seed {seed}; camera error not included\"}\n\n\ndef project_skeleton(points, joints, cameras, view):\n    \"\"\"The 3D joints and the original marks, in one view's pixels: {\"projected\": {joint: [x, y]}, \"marks\": {...}}.\n\n    A view with no camera has no projection ({}), but its marks are still returned.\n    \"\"\"\n    projected = {}\n    c = (cameras or {}).get(view)\n    if c:\n        cam = camera_from_json(c)\n        for n, p in (points or {}).items():\n            xy = cam.project(np.array(p, dtype=float)[None])[0]\n            if np.all(np.isfinite(xy)):\n                projected[n] = [float(xy[0]), float(xy[1])]\n    marks = {n: [float(m[\"xy\"][0]), float(m[\"xy\"][1])] for n, m in ((joints or {}).get(view) or {}).items() if m.get(\"xy\") is not None}\n    return {\"projected\": projected, \"marks\": marks}\n\n\ndef keypoint_arrays(pixels, size):\n    \"\"\"Fixed-slot arrays for the keypoint visualiser: (xy (K,2), confidence (K,), names (K,), ids (K,)).\n\n    A joint that is not placed gets (0, 0) and confidence 0, which the visualiser skips.\n    \"\"\"\n    xy = np.zeros((len(JOINT_ORDER), 2), dtype=np.float32)\n    conf = np.zeros(len(JOINT_ORDER), dtype=np.float32)\n    for i, n in enumerate(JOINT_ORDER):\n        p = (pixels or {}).get(n)\n        if p is not None and 0 <= p[0] < size[0] and 0 <= p[1] < size[1]:\n            xy[i], conf[i] = p, 1.0\n    return xy, conf, np.array(JOINT_ORDER, dtype=object), np.arange(len(JOINT_ORDER))\n\n\n\"\"\"The `run` functions of the custom blocks. Thin: they unpack engine objects and call kick3d.pose.\n\nPasted into each block's code after the source of kick3d.pose (see build_workflow.py), so names such as\n`triangulate_pose` and `np` / `sv` / `BlockResult` resolve there. Not imported by the tests directly except through\nthe generated code (tests/test_blocks.py) or with stand-in objects.\n\"\"\"\n\n\n\n\n\ndef run_triangulate_pose(self, view_names, joints, cameras, flag_sigmas=3.0):\n    result = triangulate_pose(joints, cameras, [str(v) for v in view_names], float(flag_sigmas))\n    return {k: result[k] for k in (\"points\", \"detail\", \"flags\", \"views_used\", \"skipped_views\", \"unplaced\", \"view_rms_px\")}\n\n\ndef run_leg_metrics(self, detail, joints, cameras, draws=200, seed=0):\n    return leg_metrics(detail, joints, cameras, int(draws), int(seed))\n\n\ndef _keypoint_detections(pixels, size):\n    xy, conf, names, ids = keypoint_arrays(pixels, size)\n    if not conf.any():\n        return sv.Detections.empty()\n    placed = xy[conf > 0]\n    box = np.array([[placed[:, 0].min(), placed[:, 1].min(), placed[:, 0].max(), placed[:, 1].max()]], dtype=float)\n    det = sv.Detections(xyxy=box, confidence=np.array([1.0]), class_id=np.array([0]),\n                        data={\"class_name\": np.array([\"kicker\"], dtype=object),\n                              \"detection_id\": np.array([str(uuid.uuid4())]),\n                              \"image_dimensions\": np.array([[size[1], size[0]]]),\n                              \"prediction_type\": np.array([\"keypoint-detection\"], dtype=object),\n                              \"keypoints_xy\": xy[None], \"keypoints_confidence\": conf[None],\n                              \"keypoints_class_name\": names[None], \"keypoints_class_id\": ids[None]})\n    return det\n\n\ndef run_project_skeleton(self, image, view_name, points, joints, cameras):\n    h, w = image.numpy_image.shape[:2]\n    shown = project_skeleton(points, joints, cameras, str(view_name))\n    return {\"skeleton_2d\": _keypoint_detections(shown[\"projected\"], (w, h)),\n            \"marks_2d\": _keypoint_detections(shown[\"marks\"], (w, h)),\n            \"reprojected_px\": shown[\"projected\"]}",
+    "run_function_name": "run_project_skeleton",
+    "imports": [
+     "import uuid",
+     "from dataclasses import dataclass",
+     "from scipy.optimize import least_squares"
+    ]
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": "TriangulatePose",
+   "name": "triangulate",
+   "view_names": "$inputs.view_name",
+   "joints": "$inputs.joints",
+   "cameras": "$inputs.cameras",
+   "flag_sigmas": "$inputs.flag_sigmas"
+  },
+  {
+   "type": "LegMetrics",
+   "name": "legs",
+   "detail": "$steps.triangulate.detail",
+   "joints": "$inputs.joints",
+   "cameras": "$inputs.cameras",
+   "draws": "$inputs.draws",
+   "seed": "$inputs.seed"
+  },
+  {
+   "type": "ProjectSkeleton",
+   "name": "project",
+   "image": "$inputs.image",
+   "view_name": "$inputs.view_name",
+   "points": "$steps.triangulate.points",
+   "joints": "$inputs.joints",
+   "cameras": "$inputs.cameras"
+  },
+  {
+   "type": "roboflow_core/keypoint_visualization@v1",
+   "name": "draw_bones",
+   "image": "$inputs.image",
+   "predictions": "$steps.project.skeleton_2d",
+   "annotator_type": "edge",
+   "edges": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     5,
+     8
+    ]
+   ],
+   "color": "#FF00AA",
+   "thickness": 4
+  },
+  {
+   "type": "roboflow_core/keypoint_visualization@v1",
+   "name": "draw_joints",
+   "image": "$steps.draw_bones.image",
+   "predictions": "$steps.project.skeleton_2d",
+   "annotator_type": "vertex",
+   "color": "#FF00AA",
+   "radius": 6
+  },
+  {
+   "type": "roboflow_core/keypoint_visualization@v1",
+   "name": "draw_marks",
+   "image": "$steps.draw_joints.image",
+   "predictions": "$steps.project.marks_2d",
+   "annotator_type": "vertex",
+   "color": "#00FF66",
+   "radius": 3
+  }
+ ],
+ "outputs": [
+  {
+   "type": "JsonField",
+   "name": "points",
+   "selector": "$steps.triangulate.points"
+  },
+  {
+   "type": "JsonField",
+   "name": "detail",
+   "selector": "$steps.triangulate.detail"
+  },
+  {
+   "type": "JsonField",
+   "name": "flags",
+   "selector": "$steps.triangulate.flags"
+  },
+  {
+   "type": "JsonField",
+   "name": "views_used",
+   "selector": "$steps.triangulate.views_used"
+  },
+  {
+   "type": "JsonField",
+   "name": "skipped_views",
+   "selector": "$steps.triangulate.skipped_views"
+  },
+  {
+   "type": "JsonField",
+   "name": "unplaced",
+   "selector": "$steps.triangulate.unplaced"
+  },
+  {
+   "type": "JsonField",
+   "name": "view_rms_px",
+   "selector": "$steps.triangulate.view_rms_px"
+  },
+  {
+   "type": "JsonField",
+   "name": "lengths",
+   "selector": "$steps.legs.lengths"
+  },
+  {
+   "type": "JsonField",
+   "name": "knee_angles",
+   "selector": "$steps.legs.knee_angles"
+  },
+  {
+   "type": "JsonField",
+   "name": "ball_height",
+   "selector": "$steps.legs.ball_height"
+  },
+  {
+   "type": "JsonField",
+   "name": "warnings",
+   "selector": "$steps.legs.warnings"
+  },
+  {
+   "type": "JsonField",
+   "name": "range_note",
+   "selector": "$steps.legs.range_note"
+  },
+  {
+   "type": "JsonField",
+   "name": "overlay",
+   "selector": "$steps.draw_marks.image"
+  },
+  {
+   "type": "JsonField",
+   "name": "reprojected_px",
+   "selector": "$steps.project.reprojected_px"
+  }
+ ]
+}

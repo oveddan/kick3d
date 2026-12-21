@@ -1,0 +1,7 @@
+# Fresh Fable review (saw only the brief)
+
+1. Option A, modified; reject B. Freeze clip-1 labels and mark hidden joints not visible; hand-mark 100 to 150 clip-2 crops as a test set before any training; project and upload via the Workflow; fine-tune from a pretrained pose checkpoint and score against the off-the-shelf model on that test set; then run the clip-2 loop with the new model, fit across time, correct, add, retrain.
+2. Worth it as a fine-tune, not a general model: about 213 poses from several angles. Split by contiguous time blocks with all views of an instant on one side. In-clip validation is a sanity check only; the honest number is clip 2, per-joint error normalised by player size, upside-down and occluded frames reported separately. Augment with full rotation, scale, motion blur, occlusion patches, colour shifts.
+3. Keep the fit outside Workflows, as a script between two Workflows. Verify whether Workflows can carry state across frames.
+4. Biggest risk: circular, biased labels. The model learns reprojections of a smoothed fit, so smoothing lag on fast feet becomes "truth"; model 1 then labels clip 2 and errors compound. The 3 to 6 cm figure was checked against marks from the same process.
+5. Cut: the full in-Workflow loop on clip 1, VLM keypoints inside the loop, automated cut detection and replay sync (by hand for clip 2), the triangulation block except as a demo.

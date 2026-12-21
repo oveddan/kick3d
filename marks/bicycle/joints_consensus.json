@@ -1,0 +1,884 @@
+{
+ "_meta": {
+  "method": "median of 5 models' two-variant means, frozen rule, >=3 models",
+  "rule": "consensus/README.md",
+  "frames": {
+   "live": 273,
+   "side": 3206,
+   "front": 2664,
+   "goal": 3912,
+   "low": 3654
+  }
+ },
+ "live": {
+  "head": {
+   "xy": [
+    465.8,
+    535.38
+   ],
+   "sigma": 2.4,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol"
+   ],
+   "dropped": [
+    "opus"
+   ],
+   "note": ""
+  },
+  "reach_sho": {
+   "xy": [
+    470.12,
+    557.28
+   ],
+   "sigma": 2.4,
+   "kept": [
+    "argon",
+    "astra",
+    "sol"
+   ],
+   "dropped": [
+    "neon",
+    "opus"
+   ],
+   "note": ""
+  },
+  "reach_elb": {
+   "xy": [
+    473.54,
+    579.72
+   ],
+   "sigma": 2.4,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol"
+   ],
+   "dropped": [
+    "opus"
+   ],
+   "note": ""
+  },
+  "reach_wri": {
+   "xy": [
+    476.96,
+    600.3
+   ],
+   "sigma": 2.4,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol"
+   ],
+   "dropped": [
+    "opus"
+   ],
+   "note": ""
+  },
+  "kick_hip": {
+   "xy": [
+    490.04,
+    553.5
+   ],
+   "sigma": 2.4,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol"
+   ],
+   "dropped": [
+    "opus"
+   ],
+   "note": ""
+  },
+  "kick_knee": {
+   "xy": [
+    499.34,
+    527.16
+   ],
+   "sigma": 2.4,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol"
+   ],
+   "dropped": [
+    "opus"
+   ],
+   "note": ""
+  },
+  "kick_ank": {
+   "xy": [
+    515.96,
+    504.24
+   ],
+   "sigma": 2.4,
+   "kept": [
+    "argon",
+    "neon",
+    "astra"
+   ],
+   "dropped": [
+    "sol",
+    "opus"
+   ],
+   "note": ""
+  },
+  "kick_toe": {
+   "xy": [
+    522.38,
+    493.86
+   ],
+   "sigma": 2.59,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol"
+   ],
+   "dropped": [
+    "opus"
+   ],
+   "note": ""
+  },
+  "trail_hip": {
+   "xy": [
+    496.64,
+    563.4
+   ],
+   "sigma": 2.4,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol"
+   ],
+   "dropped": [
+    "opus"
+   ],
+   "note": ""
+  },
+  "trail_knee": {
+   "xy": [
+    524.72,
+    568.92
+   ],
+   "sigma": 2.4,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol"
+   ],
+   "dropped": [
+    "opus"
+   ],
+   "note": ""
+  },
+  "trail_ank": {
+   "xy": [
+    522.56,
+    590.1
+   ],
+   "sigma": 2.4,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol"
+   ],
+   "dropped": [
+    "opus"
+   ],
+   "note": ""
+  },
+  "trail_toe": {
+   "xy": [
+    526.52,
+    597.72
+   ],
+   "sigma": 3.08,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol"
+   ],
+   "dropped": [
+    "opus"
+   ],
+   "note": ""
+  },
+  "ball": {
+   "xy": [
+    522.56,
+    492.84
+   ],
+   "sigma": 2.4,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol"
+   ],
+   "dropped": [
+    "opus"
+   ],
+   "note": ""
+  }
+ },
+ "side": {
+  "head": {
+   "xy": [
+    960.28,
+    469.14
+   ],
+   "sigma": 2.2,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol",
+    "opus"
+   ],
+   "dropped": [],
+   "note": ""
+  },
+  "reach_sho": {
+   "xy": [
+    965.34,
+    490.1
+   ],
+   "sigma": 2.2,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol"
+   ],
+   "dropped": [
+    "opus"
+   ],
+   "note": ""
+  },
+  "reach_elb": {
+   "xy": [
+    965.23,
+    510.72
+   ],
+   "sigma": 2.2,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol",
+    "opus"
+   ],
+   "dropped": [],
+   "note": ""
+  },
+  "reach_wri": {
+   "xy": [
+    967.65,
+    532.28
+   ],
+   "sigma": 2.2,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol",
+    "opus"
+   ],
+   "dropped": [],
+   "note": ""
+  },
+  "kick_hip": {
+   "xy": [
+    998.07,
+    483.44
+   ],
+   "sigma": 2.2,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol"
+   ],
+   "dropped": [
+    "opus"
+   ],
+   "note": ""
+  },
+  "kick_knee": {
+   "xy": [
+    1011.1,
+    456.93
+   ],
+   "sigma": 2.2,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol",
+    "opus"
+   ],
+   "dropped": [],
+   "note": ""
+  },
+  "kick_ank": {
+   "xy": [
+    1028.76,
+    434.88
+   ],
+   "sigma": 2.2,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol"
+   ],
+   "dropped": [
+    "opus"
+   ],
+   "note": ""
+  },
+  "kick_toe": {
+   "xy": [
+    1029.47,
+    419.2
+   ],
+   "sigma": 3.58,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol",
+    "opus"
+   ],
+   "dropped": [],
+   "note": ""
+  },
+  "trail_hip": {
+   "xy": [
+    1000.87,
+    494.99
+   ],
+   "sigma": 2.2,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol"
+   ],
+   "dropped": [
+    "opus"
+   ],
+   "note": ""
+  },
+  "trail_knee": {
+   "xy": [
+    1036.95,
+    499.28
+   ],
+   "sigma": 2.2,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol",
+    "opus"
+   ],
+   "dropped": [],
+   "note": ""
+  },
+  "trail_ank": {
+   "xy": [
+    1047.29,
+    520.24
+   ],
+   "sigma": 2.2,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol"
+   ],
+   "dropped": [
+    "opus"
+   ],
+   "note": ""
+  },
+  "trail_toe": {
+   "xy": [
+    1062.47,
+    527.99
+   ],
+   "sigma": 2.2,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol",
+    "opus"
+   ],
+   "dropped": [],
+   "note": ""
+  },
+  "ball": {
+   "xy": [
+    1035.24,
+    426.62
+   ],
+   "sigma": 2.2,
+   "kept": [
+    "argon",
+    "astra",
+    "sol",
+    "opus"
+   ],
+   "dropped": [
+    "neon"
+   ],
+   "note": ""
+  }
+ },
+ "front": {
+  "head": {
+   "xy": [
+    539.95,
+    626.92
+   ],
+   "sigma": 3.0,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol"
+   ],
+   "dropped": [
+    "opus"
+   ],
+   "note": ""
+  },
+  "reach_sho": {
+   "xy": [
+    550.3,
+    669.0
+   ],
+   "sigma": 3.0,
+   "kept": [
+    "argon",
+    "neon",
+    "sol"
+   ],
+   "dropped": [
+    "astra",
+    "opus"
+   ],
+   "note": ""
+  },
+  "reach_elb": {
+   "xy": [
+    554.73,
+    705.15
+   ],
+   "sigma": 3.0,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol"
+   ],
+   "dropped": [
+    "opus"
+   ],
+   "note": ""
+  },
+  "reach_wri": {
+   "xy": [
+    558.55,
+    744.75
+   ],
+   "sigma": 3.0,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol",
+    "opus"
+   ],
+   "dropped": [],
+   "note": ""
+  },
+  "kick_hip": {
+   "xy": [
+    507.18,
+    636.98
+   ],
+   "sigma": 3.0,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol"
+   ],
+   "dropped": [
+    "opus"
+   ],
+   "note": ""
+  },
+  "kick_knee": {
+   "xy": [
+    523.75,
+    604.88
+   ],
+   "sigma": 3.0,
+   "kept": [
+    "neon",
+    "astra",
+    "sol",
+    "opus"
+   ],
+   "dropped": [
+    "argon"
+   ],
+   "note": ""
+  },
+  "kick_ank": {
+   "xy": [
+    518.65,
+    572.4
+   ],
+   "sigma": 3.75,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol",
+    "opus"
+   ],
+   "dropped": [],
+   "note": ""
+  },
+  "kick_toe": {
+   "xy": [
+    527.95,
+    553.35
+   ],
+   "sigma": 5.09,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol",
+    "opus"
+   ],
+   "dropped": [],
+   "note": ""
+  },
+  "trail_hip": {
+   "xy": [
+    508.98,
+    659.17
+   ],
+   "sigma": 3.0,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol"
+   ],
+   "dropped": [
+    "opus"
+   ],
+   "note": ""
+  },
+  "trail_knee": {
+   "xy": [
+    526.0,
+    682.35
+   ],
+   "sigma": 3.0,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol"
+   ],
+   "dropped": [
+    "opus"
+   ],
+   "note": ""
+  },
+  "trail_ank": {
+   "xy": [
+    487.3,
+    715.05
+   ],
+   "sigma": 3.0,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol",
+    "opus"
+   ],
+   "dropped": [],
+   "note": ""
+  },
+  "trail_toe": {
+   "xy": [
+    465.4,
+    718.95
+   ],
+   "sigma": 3.0,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol",
+    "opus"
+   ],
+   "dropped": [],
+   "note": ""
+  },
+  "ball": {
+   "xy": [
+    542.05,
+    549.6
+   ],
+   "sigma": 3.0,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol",
+    "opus"
+   ],
+   "dropped": [],
+   "note": ""
+  }
+ },
+ "low": {
+  "head": {
+   "xy": [
+    878.35,
+    596.85
+   ],
+   "sigma": 6.0,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol"
+   ],
+   "dropped": [
+    "opus"
+   ],
+   "note": ""
+  },
+  "reach_sho": {
+   "xy": [
+    903.7,
+    684.9
+   ],
+   "sigma": 6.0,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol",
+    "opus"
+   ],
+   "dropped": [],
+   "note": ""
+  },
+  "reach_elb": {
+   "xy": [
+    911.2,
+    780.0
+   ],
+   "sigma": 6.0,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol",
+    "opus"
+   ],
+   "dropped": [],
+   "note": ""
+  },
+  "reach_wri": {
+   "xy": [
+    923.5,
+    875.4
+   ],
+   "sigma": 6.0,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol",
+    "opus"
+   ],
+   "dropped": [],
+   "note": ""
+  },
+  "kick_hip": {
+   "xy": [
+    1036.3,
+    653.4
+   ],
+   "sigma": 6.17,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol",
+    "opus"
+   ],
+   "dropped": [],
+   "note": ""
+  },
+  "kick_knee": {
+   "xy": [
+    1081.6,
+    520.2
+   ],
+   "sigma": 6.0,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol"
+   ],
+   "dropped": [
+    "opus"
+   ],
+   "note": ""
+  },
+  "kick_ank": {
+   "xy": [
+    1150.6,
+    417.15
+   ],
+   "sigma": 6.53,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol"
+   ],
+   "dropped": [
+    "opus"
+   ],
+   "note": ""
+  },
+  "kick_toe": {
+   "xy": [
+    1135.3,
+    372.0
+   ],
+   "sigma": 23.13,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol",
+    "opus"
+   ],
+   "dropped": [],
+   "note": ""
+  },
+  "trail_hip": {
+   "xy": [
+    1060.9,
+    682.8
+   ],
+   "sigma": 6.0,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol",
+    "opus"
+   ],
+   "dropped": [],
+   "note": ""
+  },
+  "trail_knee": {
+   "xy": [
+    1210.6,
+    694.05
+   ],
+   "sigma": 6.0,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol"
+   ],
+   "dropped": [
+    "opus"
+   ],
+   "note": ""
+  },
+  "trail_ank": {
+   "xy": [
+    1228.9,
+    774.9
+   ],
+   "sigma": 6.0,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol",
+    "opus"
+   ],
+   "dropped": [],
+   "note": ""
+  },
+  "trail_toe": {
+   "xy": [
+    1305.1,
+    829.8
+   ],
+   "sigma": 6.0,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol"
+   ],
+   "dropped": [
+    "opus"
+   ],
+   "note": ""
+  },
+  "ball": {
+   "xy": [
+    1137.4,
+    414.3
+   ],
+   "sigma": 9.63,
+   "kept": [
+    "argon",
+    "neon",
+    "astra",
+    "sol",
+    "opus"
+   ],
+   "dropped": [],
+   "note": ""
+  }
+ }
+}

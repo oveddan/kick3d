@@ -1,0 +1,25 @@
+{
+ "note": "Front view one frame either side of contact (2663, 2665), hand-marked on 5x crops for the +-1 frame timing test. Shoulder and elbow are copied from 2664 (the arm does not visibly move). Same naming as joints.json: kick_* is the leg that reaches the ball.",
+ "2663": {
+  "ball": {"xy": [557, 539], "sigma": 7, "source": "hand (top of ball blurred against the banner)"},
+  "kick_ank": {"xy": [509, 589], "sigma": 9, "source": "hand (boot motion-blurred)"},
+  "kick_knee": {"xy": [525, 606], "sigma": 7, "source": "hand"},
+  "head": {"xy": [546, 617], "sigma": 8, "source": "hand"},
+  "trail_knee": {"xy": [530, 678], "sigma": 7, "source": "hand"},
+  "trail_ank": {"xy": [495, 712], "sigma": 6, "source": "hand"},
+  "reach_sho": {"xy": [548.5, 670.3], "sigma": 10, "source": "copied from 2664"},
+  "reach_elb": {"xy": [556, 715], "sigma": 10, "source": "copied from 2664"},
+  "reach_wri": {"xy": [558, 739], "sigma": 6, "source": "hand"}
+ },
+ "2665": {
+  "ball": {"xy": [548, 548], "sigma": 8, "source": "hand (ball blurred)"},
+  "kick_ank": {"xy": [526, 557], "sigma": 7, "source": "hand"},
+  "kick_knee": {"xy": [516, 607], "sigma": 7, "source": "hand"},
+  "head": {"xy": [536, 627], "sigma": 8, "source": "hand"},
+  "trail_knee": {"xy": [515, 676], "sigma": 8, "source": "hand"},
+  "trail_ank": {"xy": [483, 712], "sigma": 7, "source": "hand"},
+  "reach_sho": {"xy": [548.5, 670.3], "sigma": 10, "source": "copied from 2664"},
+  "reach_elb": {"xy": [556, 715], "sigma": 10, "source": "copied from 2664"},
+  "reach_wri": {"xy": [553, 743], "sigma": 6, "source": "hand"}
+ }
+}

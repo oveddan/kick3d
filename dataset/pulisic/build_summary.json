@@ -1,0 +1,164 @@
+{
+ "kept_candidates": {
+  "live": [
+   38,
+   175
+  ],
+  "side": [
+   43,
+   185
+  ],
+  "front": [
+   77,
+   96
+  ],
+  "low": [
+   50,
+   87
+  ],
+  "goal": [
+   0,
+   0
+  ]
+ },
+ "blocks": [
+  [
+   -73,
+   -47
+  ],
+  [
+   29,
+   35
+  ]
+ ],
+ "gap": 3,
+ "counts": {
+  "live": {
+   "train": 30,
+   "valid": 7
+  },
+  "side": {
+   "train": 35,
+   "valid": 8
+  },
+  "front": {
+   "train": 54,
+   "valid": 14
+  },
+  "low": {
+   "train": 39,
+   "valid": 6
+  }
+ },
+ "filters": {
+  "live": {
+   "candidates": 175,
+   "thinned": 43,
+   "removed_kneeling": 5,
+   "removed_small": 0,
+   "removed_unsure": 0,
+   "kept": 38
+  },
+  "side": {
+   "candidates": 185,
+   "thinned": 47,
+   "removed_kneeling": 4,
+   "removed_small": 0,
+   "removed_unsure": 0,
+   "kept": 43
+  },
+  "front": {
+   "candidates": 96,
+   "thinned": 77,
+   "removed_kneeling": 0,
+   "removed_small": 0,
+   "removed_unsure": 0,
+   "kept": 77
+  },
+  "low": {
+   "candidates": 87,
+   "thinned": 50,
+   "removed_kneeling": 0,
+   "removed_small": 0,
+   "removed_unsure": 0,
+   "kept": 50
+  },
+  "goal": {
+   "candidates": 0,
+   "thinned": 0,
+   "removed_kneeling": 0,
+   "removed_small": 0,
+   "removed_unsure": 0,
+   "kept": 0
+  }
+ },
+ "unsure_joints_unlabelled": {
+  "live": 0,
+  "side": 0,
+  "front": 0,
+  "low": 0
+ },
+ "filter_settings": {
+  "sd_max_m": 9.9,
+  "sd_max_frac": 9.9,
+  "max_unsure": 3,
+  "min_height_px": 100,
+  "kneel_from": 75,
+  "arm_doubt": [
+   -39,
+   -34
+  ]
+ },
+ "names": [
+  "head",
+  "neck",
+  "left_shoulder",
+  "right_shoulder",
+  "left_elbow",
+  "right_elbow",
+  "left_wrist",
+  "right_wrist",
+  "left_hip",
+  "right_hip",
+  "left_knee",
+  "right_knee",
+  "left_ankle",
+  "right_ankle",
+  "left_toe",
+  "right_toe"
+ ],
+ "variants": [
+  "tight",
+  "window"
+ ],
+ "left_right_pairs": [
+  [
+   2,
+   3
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   10,
+   11
+  ],
+  [
+   12,
+   13
+  ],
+  [
+   14,
+   15
+  ]
+ ]
+}

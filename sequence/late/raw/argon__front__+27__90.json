@@ -1,0 +1,147 @@
+{
+ "points": {
+  "head": {
+   "status": "cannot_place",
+   "xy_grid": null
+  },
+  "neck": {
+   "status": "cannot_place",
+   "xy_grid": null
+  },
+  "reach_sho": {
+   "status": "occluded",
+   "xy_grid": [
+    165.0,
+    980.0
+   ],
+   "xy_frame": [
+    419.1,
+    767.2
+   ]
+  },
+  "reach_elb": {
+   "status": "visible",
+   "xy_grid": [
+    258.0,
+    982.0
+   ],
+   "xy_frame": [
+    450.72,
+    767.88
+   ]
+  },
+  "reach_wri": {
+   "status": "visible",
+   "xy_grid": [
+    291.0,
+    878.0
+   ],
+   "xy_frame": [
+    461.94,
+    732.52
+   ]
+  },
+  "other_sho": {
+   "status": "cannot_place",
+   "xy_grid": null
+  },
+  "other_elb": {
+   "status": "cannot_place",
+   "xy_grid": null
+  },
+  "other_wri": {
+   "status": "cannot_place",
+   "xy_grid": null
+  },
+  "kick_hip": {
+   "status": "occluded",
+   "xy_grid": [
+    25.0,
+    955.0
+   ],
+   "xy_frame": [
+    371.5,
+    758.7
+   ]
+  },
+  "kick_knee": {
+   "status": "visible",
+   "xy_grid": [
+    22.0,
+    805.0
+   ],
+   "xy_frame": [
+    370.48,
+    707.7
+   ]
+  },
+  "kick_ank": {
+   "status": "cannot_place",
+   "xy_grid": null
+  },
+  "kick_toe": {
+   "status": "cannot_place",
+   "xy_grid": null
+  },
+  "trail_hip": {
+   "status": "occluded",
+   "xy_grid": [
+    95.0,
+    965.0
+   ],
+   "xy_frame": [
+    395.3,
+    762.0999999999999
+   ]
+  },
+  "trail_knee": {
+   "status": "visible",
+   "xy_grid": [
+    190.0,
+    875.0
+   ],
+   "xy_frame": [
+    427.6,
+    731.5
+   ]
+  },
+  "trail_ank": {
+   "status": "visible",
+   "xy_grid": [
+    212.0,
+    725.0
+   ],
+   "xy_frame": [
+    435.08,
+    680.5
+   ]
+  },
+  "trail_toe": {
+   "status": "visible",
+   "xy_grid": [
+    256.0,
+    632.0
+   ],
+   "xy_frame": [
+    450.04,
+    648.88
+   ]
+  },
+  "ball": {
+   "status": "cannot_place",
+   "xy_grid": null
+  }
+ },
+ "tag": "argon__front__+27__90",
+ "attempts": 1,
+ "view": "front",
+ "offset": 27,
+ "frame": 2691,
+ "box": [
+  363,
+  434,
+  340
+ ],
+ "rot": 90,
+ "model_id": "google/gemini-4-argon"
+}

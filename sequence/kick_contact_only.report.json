@@ -1,0 +1,82 @@
+{
+ "rejected_by_fit": [
+  {
+   "view": "front",
+   "offset": 0,
+   "joint": "kick_hip",
+   "residual_sigma": 4.3,
+   "residual_px": 12.8
+  },
+  {
+   "view": "low",
+   "offset": 0,
+   "joint": "trail_toe",
+   "residual_sigma": 4.9,
+   "residual_px": 29.4
+  }
+ ],
+ "dropped_by_vote": [],
+ "views_dropped_by_line_check": [
+  [
+   "low",
+   -36
+  ],
+  [
+   "low",
+   -32
+  ],
+  [
+   "low",
+   -28
+  ],
+  [
+   "low",
+   -24
+  ],
+  [
+   "low",
+   -20
+  ],
+  [
+   "low",
+   -16
+  ]
+ ],
+ "bone_lengths": {
+  "head_neck": 0.201,
+  "neck_sho": 0.19,
+  "upper_arm": 0.305,
+  "forearm": 0.271,
+  "torso": 0.521,
+  "hip_w": 0.159,
+  "thigh": 0.435,
+  "shin": 0.392,
+  "foot": 0.195
+ },
+ "time_offsets_frames": {},
+ "contact_check": {
+  "n": 52,
+  "median_px": 4.1922138795910096,
+  "p90_px": 10.3208990860821,
+  "beyond_3_sigma": [
+   [
+    "front",
+    "kick_hip",
+    19.7
+   ],
+   [
+    "low",
+    "trail_toe",
+    48.4
+   ]
+  ]
+ },
+ "takeoff": null,
+ "takeoff_sd": null,
+ "gravity_check": null,
+ "key_frame_joint_status": {
+  "seen": 12,
+  "estimated": 0,
+  "null": 4
+ }
+}

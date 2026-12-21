@@ -1,0 +1,346 @@
+{
+ "A": {
+  "key_median_cm": 2.8100213365906885,
+  "key_p90_cm": 5.524690649650608,
+  "mid_median_cm": 2.889039989147922,
+  "mid_p90_cm": 5.840684138228201,
+  "n_key": 187,
+  "rejected": 0,
+  "time_offsets": {
+   "side": -0.06604171618977998,
+   "front": 0.010042201771051867,
+   "low": 0.0004067084853374569
+  },
+  "bone_err_cm": {
+   "head_neck": -0.7,
+   "neck_sho": -1.2,
+   "upper_arm": -1.1,
+   "forearm": 3.1,
+   "torso": 1.0,
+   "hip_w": 4.5,
+   "thigh": 0.9,
+   "shin": 0.6,
+   "foot": -1.6
+  },
+  "front_plus8_joint_err_cm": 3.9,
+  "null_joints_at_key_frames": 0
+ },
+ "B": {
+  "wrong_view_marks": 17,
+  "rejected_from_wrong_view": 17,
+  "rejected_elsewhere": 3,
+  "key_median_cm_with_wrong_view": 3.7253089416359506,
+  "key_median_cm_same_marks_without_it": 3.7560257496751634,
+  "key_p90_cm_with": 6.5726844970323866,
+  "key_p90_cm_without": 6.598316085030871
+ },
+ "C": {
+  "inflate": {
+   "fast": {
+    "speed": 1,
+    "accel": 1
+   },
+   "slow": {
+    "speed": 1,
+    "accel": 1
+   }
+  },
+  "no_accel": [],
+  "calibrated": true,
+  "foot_speed_near_contact": {
+   "n": 24,
+   "true_speed_median": 11.2,
+   "abs_err_median": 0.84,
+   "abs_err_p90": 2.54,
+   "note": "kicking ankle/toe speed at offsets -2, 0, +2, fitted minus true, synthetic motion with peak foot speed about 20 m/s"
+  },
+  "note": "from sequence/test_fit.py: factor on the refit sd so that |estimate - truth| < 2 sd in >= 90% of cases; accel omitted where even x6 does not reach that (accel) ; speed capped at x12",
+  "coverage": {
+   "fast_speed_at_x1": 0.97,
+   "fast_speed_median_abs_err": 0.27,
+   "fast_speed_median_true": 3.51,
+   "fast_accel_at_x1": 0.91,
+   "fast_accel_median_abs_err": 26.77,
+   "fast_accel_median_true": 17.07,
+   "slow_speed_at_x1": 0.99,
+   "slow_speed_median_abs_err": 0.14,
+   "slow_speed_median_true": 2.76,
+   "slow_accel_at_x1": 0.99,
+   "slow_accel_median_abs_err": 6.89,
+   "slow_accel_median_true": 19.88,
+   "accel_head_after_inflate": 1.0,
+   "accel_neck_after_inflate": 0.99,
+   "accel_reach_sho_after_inflate": 1.0,
+   "accel_reach_elb_after_inflate": 1.0,
+   "accel_reach_wri_after_inflate": 0.98,
+   "accel_other_sho_after_inflate": 0.98,
+   "accel_other_elb_after_inflate": 0.99,
+   "accel_other_wri_after_inflate": 1.0,
+   "accel_kick_hip_after_inflate": 1.0,
+   "accel_kick_knee_after_inflate": 0.92,
+   "accel_kick_ank_after_inflate": 0.91,
+   "accel_kick_toe_after_inflate": 0.92,
+   "accel_trail_hip_after_inflate": 1.0,
+   "accel_trail_knee_after_inflate": 0.98,
+   "accel_trail_ank_after_inflate": 0.99,
+   "accel_trail_toe_after_inflate": 1.0,
+   "accel_ball_after_inflate": 0.9
+  }
+ },
+ "D": {
+  "spacing4_kick_toe": {
+   "peak_true_speed": 19.6,
+   "peak_true_accel": 474.0,
+   "speed_err_noise_free_max": 7.56,
+   "accel_err_noise_free_max": 360.0,
+   "speed_err_rms_3cm_noise": 3.66,
+   "accel_err_rms_3cm_noise": 189.0
+  },
+  "spacing4_neck": {
+   "peak_true_speed": 5.5,
+   "peak_true_accel": 25.0,
+   "speed_err_noise_free_max": 0.01,
+   "accel_err_noise_free_max": 0.0,
+   "speed_err_rms_3cm_noise": 1.54,
+   "accel_err_rms_3cm_noise": 54.0
+  },
+  "spacing3_kick_toe": {
+   "peak_true_speed": 19.6,
+   "peak_true_accel": 474.0,
+   "speed_err_noise_free_max": 4.76,
+   "accel_err_noise_free_max": 302.0,
+   "speed_err_rms_3cm_noise": 2.61,
+   "accel_err_rms_3cm_noise": 152.0
+  },
+  "spacing3_neck": {
+   "peak_true_speed": 5.5,
+   "peak_true_accel": 25.0,
+   "speed_err_noise_free_max": 0.0,
+   "accel_err_noise_free_max": 0.0,
+   "speed_err_rms_3cm_noise": 2.05,
+   "accel_err_rms_3cm_noise": 97.0
+  },
+  "spacing2_kick_toe": {
+   "peak_true_speed": 19.6,
+   "peak_true_accel": 474.0,
+   "speed_err_noise_free_max": 1.86,
+   "accel_err_noise_free_max": 175.0,
+   "speed_err_rms_3cm_noise": 3.06,
+   "accel_err_rms_3cm_noise": 238.0
+  },
+  "spacing2_neck": {
+   "peak_true_speed": 5.5,
+   "peak_true_accel": 25.0,
+   "speed_err_noise_free_max": 0.0,
+   "accel_err_noise_free_max": 0.0,
+   "speed_err_rms_3cm_noise": 3.02,
+   "accel_err_rms_3cm_noise": 229.0
+  },
+  "spacing1_kick_toe": {
+   "peak_true_speed": 19.6,
+   "peak_true_accel": 474.0,
+   "speed_err_noise_free_max": 0.15,
+   "accel_err_noise_free_max": 53.0,
+   "speed_err_rms_3cm_noise": 5.44,
+   "accel_err_rms_3cm_noise": 1141.0
+  },
+  "spacing1_neck": {
+   "peak_true_speed": 5.5,
+   "peak_true_accel": 25.0,
+   "speed_err_noise_free_max": 0.0,
+   "accel_err_noise_free_max": 0.0,
+   "speed_err_rms_3cm_noise": 5.44,
+   "accel_err_rms_3cm_noise": 1141.0
+  }
+ },
+ "E": {
+  "truth": {
+   "offset": -26.0,
+   "up_speed": 3.7725337962964955,
+   "speed": 3.856476532302396,
+   "physical_t_off": -25.0,
+   "physical_vz0": 3.9
+  },
+  "runs": [
+   {
+    "found": true,
+    "offset": -26.75,
+    "up_speed": 3.530976331539247,
+    "speed": 3.5766689232279507,
+    "offset_sd": null,
+    "up_speed_sd": null,
+    "gravity": {
+     "g_effective": 9.84028852031809,
+     "g_ballistic": 9.81,
+     "rms_gap_cm_to_ballistic": 14.782706309456719,
+     "window_frames": [
+      -26.75,
+      0.0
+     ]
+    }
+   },
+   {
+    "found": true,
+    "offset": -26.0,
+    "up_speed": 3.6833299067718297,
+    "speed": 3.814741459229612,
+    "offset_sd": null,
+    "up_speed_sd": null,
+    "gravity": {
+     "g_effective": 9.478821221518583,
+     "g_ballistic": 9.81,
+     "rms_gap_cm_to_ballistic": 9.158965723039861,
+     "window_frames": [
+      -26.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "found": true,
+    "offset": -26.0,
+    "up_speed": 3.578692253392167,
+    "speed": 3.7035517940610525,
+    "offset_sd": null,
+    "up_speed_sd": null,
+    "gravity": {
+     "g_effective": 9.657717211051107,
+     "g_ballistic": 9.81,
+     "rms_gap_cm_to_ballistic": 12.451533032006086,
+     "window_frames": [
+      -26.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "found": true,
+    "offset": -26.0,
+    "up_speed": 3.810102185604698,
+    "speed": 3.9369760937212774,
+    "offset_sd": null,
+    "up_speed_sd": null,
+    "gravity": {
+     "g_effective": 9.81269180160779,
+     "g_ballistic": 9.81,
+     "rms_gap_cm_to_ballistic": 6.538560096837837,
+     "window_frames": [
+      -26.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "found": false,
+    "offset": null,
+    "up_speed": null,
+    "speed": null,
+    "offset_sd": null,
+    "up_speed_sd": null,
+    "gravity": null
+   }
+  ],
+  "found": 4,
+  "n": 5,
+  "offset_err_frames": [
+   -0.75,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "up_speed_err": [
+   -0.24,
+   -0.09,
+   -0.19,
+   0.04
+  ],
+  "offset_rms_frames": 0.38,
+  "up_speed_rms": 0.16,
+  "mean_sd_offset": NaN,
+  "mean_sd_up_speed": NaN
+ },
+ "F": {
+  "truth_commit": -28.5,
+  "truth_signs": {
+   "lift": -24.25,
+   "lean": -10.5,
+   "hip": -28.5,
+   "arm": null
+  },
+  "runs": [
+   {
+    "offset": -28.75,
+    "sd": 0.46118431480507033,
+    "signs": {
+     "lift": -24.25,
+     "lean": -11.0,
+     "hip": -28.75
+    },
+    "sensitivity_range": 2.75
+   },
+   {
+    "offset": -29.0,
+    "sd": 0.6188026071912324,
+    "signs": {
+     "lift": -24.25,
+     "lean": -10.5,
+     "hip": -29.0
+    },
+    "sensitivity_range": 2.5
+   },
+   {
+    "offset": -28.75,
+    "sd": 0.4709623716981597,
+    "signs": {
+     "lift": -24.25,
+     "lean": -10.25,
+     "hip": -28.75
+    },
+    "sensitivity_range": 2.75
+   },
+   {
+    "offset": -28.75,
+    "sd": 0.527359117574437,
+    "signs": {
+     "lift": -24.0,
+     "lean": -10.75,
+     "hip": -28.75
+    },
+    "sensitivity_range": 2.75
+   },
+   {
+    "offset": -28.75,
+    "sd": 0.5393379429139643,
+    "signs": {
+     "lift": -24.25,
+     "lean": -10.25,
+     "hip": -28.75
+    },
+    "sensitivity_range": 2.75
+   },
+   {
+    "offset": -28.75,
+    "sd": 0.5256444457362156,
+    "signs": {
+     "lift": -24.25,
+     "lean": -8.5,
+     "hip": -28.75
+    },
+    "sensitivity_range": 2.75
+   }
+  ],
+  "found": 6,
+  "n": 6,
+  "err_frames": [
+   -0.25,
+   -0.5,
+   -0.25,
+   -0.25,
+   -0.25,
+   -0.25
+  ],
+  "err_rms": 0.31,
+  "mean_sd": 0.52,
+  "mean_sensitivity_range": 2.71
+ }
+}

@@ -1,0 +1,196 @@
+{
+ "points": {
+  "head": {
+   "status": "visible",
+   "xy_grid": [
+    411.0,
+    418.0
+   ],
+   "xy_frame": [
+    961.08,
+    458.03999999999996
+   ]
+  },
+  "neck": {
+   "status": "visible",
+   "xy_grid": [
+    426.0,
+    451.0
+   ],
+   "xy_frame": [
+    965.28,
+    467.28
+   ]
+  },
+  "reach_sho": {
+   "status": "visible",
+   "xy_grid": [
+    411.0,
+    499.0
+   ],
+   "xy_frame": [
+    961.08,
+    480.72
+   ]
+  },
+  "reach_elb": {
+   "status": "visible",
+   "xy_grid": [
+    401.0,
+    567.0
+   ],
+   "xy_frame": [
+    958.28,
+    499.76
+   ]
+  },
+  "reach_wri": {
+   "status": "visible",
+   "xy_grid": [
+    409.0,
+    646.0
+   ],
+   "xy_frame": [
+    960.52,
+    521.88
+   ]
+  },
+  "other_sho": {
+   "status": "occluded",
+   "xy_grid": [
+    456.0,
+    451.0
+   ],
+   "xy_frame": [
+    973.6800000000001,
+    467.28
+   ]
+  },
+  "other_elb": {
+   "status": "occluded",
+   "xy_grid": [
+    493.0,
+    465.0
+   ],
+   "xy_frame": [
+    984.04,
+    471.20000000000005
+   ]
+  },
+  "other_wri": {
+   "status": "cannot_place",
+   "xy_grid": null
+  },
+  "kick_hip": {
+   "status": "occluded",
+   "xy_grid": [
+    584.0,
+    482.0
+   ],
+   "xy_frame": [
+    1009.52,
+    475.96000000000004
+   ]
+  },
+  "kick_knee": {
+   "status": "visible",
+   "xy_grid": [
+    643.0,
+    451.0
+   ],
+   "xy_frame": [
+    1026.04,
+    467.28
+   ]
+  },
+  "kick_ank": {
+   "status": "occluded",
+   "xy_grid": [
+    650.0,
+    511.0
+   ],
+   "xy_frame": [
+    1028.0,
+    484.08000000000004
+   ]
+  },
+  "kick_toe": {
+   "status": "occluded",
+   "xy_grid": [
+    636.0,
+    527.0
+   ],
+   "xy_frame": [
+    1024.08,
+    488.56
+   ]
+  },
+  "trail_hip": {
+   "status": "occluded",
+   "xy_grid": [
+    594.0,
+    541.0
+   ],
+   "xy_frame": [
+    1012.3199999999999,
+    492.48
+   ]
+  },
+  "trail_knee": {
+   "status": "visible",
+   "xy_grid": [
+    679.0,
+    552.0
+   ],
+   "xy_frame": [
+    1036.12,
+    495.56
+   ]
+  },
+  "trail_ank": {
+   "status": "visible",
+   "xy_grid": [
+    756.0,
+    601.0
+   ],
+   "xy_frame": [
+    1057.68,
+    509.28
+   ]
+  },
+  "trail_toe": {
+   "status": "visible",
+   "xy_grid": [
+    814.0,
+    591.0
+   ],
+   "xy_frame": [
+    1073.92,
+    506.48
+   ]
+  },
+  "ball": {
+   "status": "visible",
+   "xy_grid": [
+    632.0,
+    181.0
+   ],
+   "xy_frame": [
+    1022.96,
+    391.68
+   ]
+  }
+ },
+ "tag": "sol__side__-4__90",
+ "attempts": 1,
+ "view": "side",
+ "offset": -4,
+ "frame": 3202,
+ "box": [
+  846,
+  341,
+  280
+ ],
+ "rot": 90,
+ "model_id": "openai/gpt-6.2-sol"
+}

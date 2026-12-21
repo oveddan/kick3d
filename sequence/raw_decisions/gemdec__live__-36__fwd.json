@@ -1,0 +1,214 @@
+{
+ "response": {
+  "model": "google/gemini-decision-2-20261215",
+  "answers": {
+   "leg_kick_hip": {
+    "type": "choice",
+    "choice": "visible",
+    "probabilities": {
+     "out_of_frame": 0.0060895206451546,
+     "hidden": 0.1076868138623796,
+     "visible": 0.8862236654924657
+    },
+    "confidence": 0.8862236654924657
+   },
+   "leg_kick_knee": {
+    "type": "choice",
+    "choice": "visible",
+    "probabilities": {
+     "out_of_frame": 0.006037788712330659,
+     "hidden": 0.06182329805382208,
+     "visible": 0.9321389132338473
+    },
+    "confidence": 0.9321389132338473
+   },
+   "player_present": {
+    "type": "noul",
+    "noul": 0.950578803568865,
+    "confidence": 0.950578803568865
+   },
+   "leg_kick_toe": {
+    "type": "choice",
+    "choice": "visible",
+    "probabilities": {
+     "out_of_frame": 0.02452356250995318,
+     "visible": 0.7575709265828034,
+     "hidden": 0.21790551090724333
+    },
+    "confidence": 0.7575709265828034
+   },
+   "defender_covers_kick_leg": {
+    "type": "noul",
+    "noul": 0.04246451532561861,
+    "confidence": 0.9575354846743814
+   },
+   "usable": {
+    "type": "score",
+    "score": 2.8035903841103478,
+    "legend": {
+     "0": "Not usable: the player is missing or mostly hidden",
+     "1": "Poor: many body points cannot be located",
+     "2": "Fair: some body points are unclear",
+     "3": "Good: most body points can be located",
+     "4": "Very good: all body points can be located"
+    },
+    "probabilities": {
+     "0": 0.010453016964316232,
+     "1": 0.06098135968308874,
+     "2": 0.2510392266405132,
+     "3": 0.4695750157020943,
+     "4": 0.2079513810099875
+    },
+    "confidence": 0.6589759196566926
+   },
+   "leg_trail_hip": {
+    "type": "choice",
+    "choice": "visible",
+    "probabilities": {
+     "out_of_frame": 0.007267013505068997,
+     "hidden": 0.21825919377155725,
+     "visible": 0.7744737927233738
+    },
+    "confidence": 0.7744737927233738
+   },
+   "leg_trail_toe": {
+    "type": "choice",
+    "choice": "visible",
+    "probabilities": {
+     "hidden": 0.3477535147284051,
+     "out_of_frame": 0.01054524036189847,
+     "visible": 0.6417012449096964
+    },
+    "confidence": 0.6417012449096964
+   },
+   "leg_kick_ank": {
+    "type": "choice",
+    "choice": "visible",
+    "probabilities": {
+     "out_of_frame": 0.012166081795630664,
+     "hidden": 0.11350795848229706,
+     "visible": 0.8743259597220723
+    },
+    "confidence": 0.8743259597220723
+   },
+   "leg_trail_knee": {
+    "type": "choice",
+    "choice": "visible",
+    "probabilities": {
+     "visible": 0.8143727971969766,
+     "out_of_frame": 0.007017247679376765,
+     "hidden": 0.17860995512364652
+    },
+    "confidence": 0.8143727971969766
+   },
+   "leg_trail_ank": {
+    "type": "choice",
+    "choice": "visible",
+    "probabilities": {
+     "visible": 0.8147422701312402,
+     "hidden": 0.1778172038855139,
+     "out_of_frame": 0.0074405259832458276
+    },
+    "confidence": 0.8147422701312402
+   },
+   "heavy_blur_kick_foot": {
+    "type": "noul",
+    "noul": 0.0876730070996697,
+    "confidence": 0.9123269929003304
+   },
+   "defender_covers_hips": {
+    "type": "noul",
+    "noul": 0.04893929504936599,
+    "confidence": 0.951060704950634
+   },
+   "defender_covers_trail_leg": {
+    "type": "noul",
+    "noul": 0.030616535718675616,
+    "confidence": 0.9693834642813245
+   },
+   "whole_body_inside": {
+    "type": "noul",
+    "noul": 0.9888453152913972,
+    "confidence": 0.9888453152913972
+   }
+  },
+  "usage": {
+   "input_tokens": 2618,
+   "output_tokens": 0,
+   "cost": 0.0002618,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.0002618,
+    "upstream_inference_prompt_cost": 0.0002618,
+    "upstream_inference_completions_cost": 0
+   }
+  },
+  "id": "gen-dec-1797532037-G0qejjWI17GDKeUeKFay",
+  "provider": "Google"
+ },
+ "summary": {
+  "noul": {
+   "player_present": 0.950578803568865,
+   "defender_covers_kick_leg": 0.04246451532561861,
+   "heavy_blur_kick_foot": 0.0876730070996697,
+   "defender_covers_hips": 0.04893929504936599,
+   "defender_covers_trail_leg": 0.030616535718675616,
+   "whole_body_inside": 0.9888453152913972
+  },
+  "leg": {
+   "kick_hip": {
+    "out_of_frame": 0.0060895206451546,
+    "hidden": 0.1076868138623796,
+    "visible": 0.8862236654924657
+   },
+   "kick_knee": {
+    "out_of_frame": 0.006037788712330659,
+    "hidden": 0.06182329805382208,
+    "visible": 0.9321389132338473
+   },
+   "kick_toe": {
+    "out_of_frame": 0.02452356250995318,
+    "visible": 0.7575709265828034,
+    "hidden": 0.21790551090724333
+   },
+   "trail_hip": {
+    "out_of_frame": 0.007267013505068997,
+    "hidden": 0.21825919377155725,
+    "visible": 0.7744737927233738
+   },
+   "trail_toe": {
+    "hidden": 0.3477535147284051,
+    "out_of_frame": 0.01054524036189847,
+    "visible": 0.6417012449096964
+   },
+   "kick_ank": {
+    "out_of_frame": 0.012166081795630664,
+    "hidden": 0.11350795848229706,
+    "visible": 0.8743259597220723
+   },
+   "trail_knee": {
+    "visible": 0.8143727971969766,
+    "out_of_frame": 0.007017247679376765,
+    "hidden": 0.17860995512364652
+   },
+   "trail_ank": {
+    "visible": 0.8147422701312402,
+    "hidden": 0.1778172038855139,
+    "out_of_frame": 0.0074405259832458276
+   }
+  },
+  "usable": 2.803590384110348,
+  "usable_probs": {
+   "0": 0.010453016964316232,
+   "1": 0.06098135968308874,
+   "2": 0.2510392266405132,
+   "3": 0.4695750157020943,
+   "4": 0.2079513810099875
+  },
+  "box": null,
+  "unexpected": []
+ },
+ "tag": "decision__gemdec__live__-36__fwd",
+ "model_id": "google/gemini-decision-2",
+ "cost": 0.0002618
+}

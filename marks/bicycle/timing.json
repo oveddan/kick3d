@@ -1,0 +1,93 @@
+{
+ "view": "side",
+ "note": "marks in frame-f camera coordinates (frame f+k registered to f by SIFT homography); k>0 ball/ankle are low confidence (boot and ball overlap); live_ball: ball marks in live frames f+k (same registration), used for the ball-only live x side shift grid",
+ "marks": {
+  "-2": {
+   "ball": [
+    1025,
+    407,
+    4
+   ],
+   "kick_ank": [
+    1032,
+    457,
+    6
+   ]
+  },
+  "-1": {
+   "ball": [
+    1029,
+    418,
+    4
+   ],
+   "kick_ank": [
+    1035,
+    447,
+    6
+   ]
+  },
+  "0": {
+   "ball": [
+    1029.3,
+    423.5,
+    4
+   ],
+   "kick_ank": [
+    1027,
+    433,
+    6
+   ]
+  },
+  "1": {
+   "ball": [
+    1030,
+    424,
+    8
+   ],
+   "kick_ank": [
+    1026,
+    432,
+    8
+   ]
+  },
+  "2": {
+   "ball": [
+    1026,
+    423,
+    8
+   ],
+   "kick_ank": [
+    1022,
+    432,
+    8
+   ]
+  }
+ },
+ "live_ball": {
+  "-2": [
+   531,
+   475.7,
+   4
+  ],
+  "-1": [
+   526,
+   484.3,
+   4
+  ],
+  "0": [
+   523.5,
+   491,
+   4
+  ],
+  "1": [
+   524.7,
+   500,
+   6
+  ],
+  "2": [
+   522.7,
+   503.3,
+   6
+  ]
+ }
+}

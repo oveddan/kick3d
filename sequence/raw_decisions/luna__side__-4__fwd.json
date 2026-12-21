@@ -1,0 +1,208 @@
+{
+ "response": {
+  "model": "openai/gpt-6-luna-decisions-20261006",
+  "answers": {
+   "player_present": {
+    "type": "noul",
+    "noul": 1
+   },
+   "whole_body_inside": {
+    "type": "noul",
+    "noul": 0.65
+   },
+   "defender_covers_kick_leg": {
+    "type": "noul",
+    "noul": 0.06
+   },
+   "defender_covers_trail_leg": {
+    "type": "noul",
+    "noul": 0.28
+   },
+   "defender_covers_hips": {
+    "type": "noul",
+    "noul": 0.33
+   },
+   "heavy_blur_kick_foot": {
+    "type": "noul",
+    "noul": 0.21
+   },
+   "leg_kick_hip": {
+    "type": "choice",
+    "choice": "visible",
+    "probabilities": {
+     "visible": 0.59,
+     "hidden": 0.39,
+     "out_of_frame": 0.02
+    },
+    "confidence": 0.38
+   },
+   "leg_kick_knee": {
+    "type": "choice",
+    "choice": "visible",
+    "probabilities": {
+     "visible": 0.6,
+     "hidden": 0.32,
+     "out_of_frame": 0.08
+    },
+    "confidence": 0.4
+   },
+   "leg_kick_ank": {
+    "type": "choice",
+    "choice": "visible",
+    "probabilities": {
+     "visible": 0.82,
+     "hidden": 0.06,
+     "out_of_frame": 0.12
+    },
+    "confidence": 0.73
+   },
+   "leg_kick_toe": {
+    "type": "choice",
+    "choice": "visible",
+    "probabilities": {
+     "visible": 0.9,
+     "hidden": 0.02,
+     "out_of_frame": 0.08
+    },
+    "confidence": 0.85
+   },
+   "leg_trail_hip": {
+    "type": "choice",
+    "choice": "hidden",
+    "probabilities": {
+     "visible": 0.47,
+     "hidden": 0.47,
+     "out_of_frame": 0.06
+    },
+    "confidence": 0.2
+   },
+   "leg_trail_knee": {
+    "type": "choice",
+    "choice": "visible",
+    "probabilities": {
+     "visible": 0.91,
+     "hidden": 0.07,
+     "out_of_frame": 0.02
+    },
+    "confidence": 0.86
+   },
+   "leg_trail_ank": {
+    "type": "choice",
+    "choice": "visible",
+    "probabilities": {
+     "visible": 0.83,
+     "hidden": 0.08,
+     "out_of_frame": 0.09
+    },
+    "confidence": 0.74
+   },
+   "leg_trail_toe": {
+    "type": "choice",
+    "choice": "visible",
+    "probabilities": {
+     "visible": 0.98,
+     "hidden": 0,
+     "out_of_frame": 0.02
+    },
+    "confidence": 0.97
+   },
+   "usable": {
+    "type": "score",
+    "score": 2.54,
+    "legend": {
+     "0": "Not usable: the player is missing or mostly hidden",
+     "1": "Poor: many body points cannot be located",
+     "2": "Fair: some body points are unclear",
+     "3": "Good: most body points can be located",
+     "4": "Very good: all body points can be located"
+    },
+    "probabilities": {
+     "0": 0,
+     "1": 0.03,
+     "2": 0.42,
+     "3": 0.53,
+     "4": 0.02
+    },
+    "confidence": 0.58
+   }
+  },
+  "usage": {
+   "input_tokens": 3850,
+   "output_tokens": 0,
+   "cost": 0.000385,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.000385,
+    "upstream_inference_prompt_cost": 0.000385,
+    "upstream_inference_completions_cost": 0
+   }
+  },
+  "id": "gen-dec-1797532095-3N5IYMIZvixQBzqDFzj1",
+  "provider": "OpenAI"
+ },
+ "summary": {
+  "noul": {
+   "player_present": 1.0,
+   "whole_body_inside": 0.65,
+   "defender_covers_kick_leg": 0.06,
+   "defender_covers_trail_leg": 0.28,
+   "defender_covers_hips": 0.33,
+   "heavy_blur_kick_foot": 0.21
+  },
+  "leg": {
+   "kick_hip": {
+    "visible": 0.59,
+    "hidden": 0.39,
+    "out_of_frame": 0.02
+   },
+   "kick_knee": {
+    "visible": 0.6,
+    "hidden": 0.32,
+    "out_of_frame": 0.08
+   },
+   "kick_ank": {
+    "visible": 0.82,
+    "hidden": 0.06,
+    "out_of_frame": 0.12
+   },
+   "kick_toe": {
+    "visible": 0.9,
+    "hidden": 0.02,
+    "out_of_frame": 0.08
+   },
+   "trail_hip": {
+    "visible": 0.47,
+    "hidden": 0.47,
+    "out_of_frame": 0.06
+   },
+   "trail_knee": {
+    "visible": 0.91,
+    "hidden": 0.07,
+    "out_of_frame": 0.02
+   },
+   "trail_ank": {
+    "visible": 0.83,
+    "hidden": 0.08,
+    "out_of_frame": 0.09
+   },
+   "trail_toe": {
+    "visible": 0.98,
+    "hidden": 0.0,
+    "out_of_frame": 0.02
+   }
+  },
+  "usable": 2.54,
+  "usable_probs": {
+   "0": 0.0,
+   "1": 0.03,
+   "2": 0.42,
+   "3": 0.53,
+   "4": 0.02
+  },
+  "box": null,
+  "unexpected": []
+ },
+ "tag": "decision__luna__side__-4__fwd",
+ "model_id": "openai/gpt-6-luna-decisions",
+ "cost": 0.000385
+}

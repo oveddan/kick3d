@@ -1,0 +1,203 @@
+{
+ "points": {
+  "head": {
+   "status": "visible",
+   "xy_grid": [
+    319.0,
+    271.0
+   ],
+   "xy_frame": [
+    463.94,
+    525.46
+   ]
+  },
+  "neck": {
+   "status": "visible",
+   "xy_grid": [
+    336.0,
+    305.0
+   ],
+   "xy_frame": [
+    468.36,
+    534.3
+   ]
+  },
+  "reach_sho": {
+   "status": "visible",
+   "xy_grid": [
+    321.0,
+    350.0
+   ],
+   "xy_frame": [
+    464.46000000000004,
+    546.0
+   ]
+  },
+  "reach_elb": {
+   "status": "visible",
+   "xy_grid": [
+    322.0,
+    435.0
+   ],
+   "xy_frame": [
+    464.72,
+    568.1
+   ]
+  },
+  "reach_wri": {
+   "status": "visible",
+   "xy_grid": [
+    330.0,
+    522.0
+   ],
+   "xy_frame": [
+    466.8,
+    590.72
+   ]
+  },
+  "other_sho": {
+   "status": "visible",
+   "xy_grid": [
+    367.0,
+    306.0
+   ],
+   "xy_frame": [
+    476.42,
+    534.56
+   ]
+  },
+  "other_elb": {
+   "status": "occluded",
+   "xy_grid": [
+    444.0,
+    320.0
+   ],
+   "xy_frame": [
+    496.44,
+    538.2
+   ]
+  },
+  "other_wri": {
+   "status": "occluded",
+   "xy_grid": [
+    488.0,
+    312.0
+   ],
+   "xy_frame": [
+    507.88,
+    536.12
+   ]
+  },
+  "kick_hip": {
+   "status": "visible",
+   "xy_grid": [
+    435.0,
+    417.0
+   ],
+   "xy_frame": [
+    494.1,
+    563.42
+   ]
+  },
+  "kick_knee": {
+   "status": "visible",
+   "xy_grid": [
+    545.0,
+    424.0
+   ],
+   "xy_frame": [
+    522.7,
+    565.24
+   ]
+  },
+  "kick_ank": {
+   "status": "visible",
+   "xy_grid": [
+    595.0,
+    484.0
+   ],
+   "xy_frame": [
+    535.7,
+    580.84
+   ]
+  },
+  "kick_toe": {
+   "status": "visible",
+   "xy_grid": [
+    646.0,
+    474.0
+   ],
+   "xy_frame": [
+    548.96,
+    578.24
+   ]
+  },
+  "trail_hip": {
+   "status": "occluded",
+   "xy_grid": [
+    445.0,
+    368.0
+   ],
+   "xy_frame": [
+    496.7,
+    550.68
+   ]
+  },
+  "trail_knee": {
+   "status": "occluded",
+   "xy_grid": [
+    478.0,
+    335.0
+   ],
+   "xy_frame": [
+    505.28,
+    542.1
+   ]
+  },
+  "trail_ank": {
+   "status": "occluded",
+   "xy_grid": [
+    509.0,
+    344.0
+   ],
+   "xy_frame": [
+    513.34,
+    544.44
+   ]
+  },
+  "trail_toe": {
+   "status": "occluded",
+   "xy_grid": [
+    546.0,
+    327.0
+   ],
+   "xy_frame": [
+    522.96,
+    540.02
+   ]
+  },
+  "ball": {
+   "status": "visible",
+   "xy_grid": [
+    595.0,
+    17.0
+   ],
+   "xy_frame": [
+    535.7,
+    459.42
+   ]
+  }
+ },
+ "tag": "astra__live__-4__90",
+ "attempts": 1,
+ "view": "live",
+ "offset": -4,
+ "frame": 269,
+ "box": [
+  381,
+  455,
+  260
+ ],
+ "rot": 90,
+ "model_id": "openai/gpt-6.3-astra"
+}

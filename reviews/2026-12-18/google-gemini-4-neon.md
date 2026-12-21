@@ -1,0 +1,11 @@
+1. **Modified Option A.** Option B discards your best asset (3–6 cm labels) to exercise a weaker per-instant loop. Concrete order: (a) Subsample Clip 1 temporally, use the Workflow to project the finished 3D labels and upload to Roboflow, then spot-check in Annotate. (b) Train a baseline model (**verify** Roboflow Train supports custom 16-joint toe schemas and pre-trained pose weights). (c) Hand-mark a small sample of Clip 2 in Annotate as an honest blind benchmark. (d) For full Clip 2 labeling, run per-frame pitch/pose/VLM inference via Workflow, run sync, camera solving, and across-time 3D fitting *offline*, then reproject and upload via Workflow.
+
+2. **Not alone—only as a pipeline smoke test or mixed with broader pose data.** 600–800 crops at 60 fps of one player, kit, and pitch are near-duplicates and will overfit severely. Never random-split Clip 1 frames (extreme leakage). Evaluate on **Clip 2** (unseen player/stadium); at minimum, hold out unseen camera angles on Clip 1 for a sanity check. Use heavy color, blur, occlusion, and rotation augmentations. **Verify** whether Roboflow Train supports keypoint-aware horizontal flips (swapping L/R joints), full rotations, and mixing external pose datasets.
+
+3. **Outside Workflows**, as a batch job sitting between a "per-frame extract" Workflow and a "reproject + upload" Workflow. Yes, forcing it into Workflows is a mistake: shoehorning temporal smoothing, constant bone lengths, and replay sync into a stateless per-instant engine fights the tool and sacrifices the exact step that gave you 3–6 cm accuracy.
+
+4. **Catastrophic forgetting plus silent sync drift.** Fine-tuning on one upside-down player can degrade accuracy on normal players and kits while looking strong on Clip 1. Meanwhile, Clip 2's 25 fps slow-motion replays will silently corrupt multi-view triangulation if timestamps drift even slightly, generating plausible-looking bad labels. Also **verify** how Roboflow Annotate and Train encode occluded versus missing keypoints, since reprojection produces occluded joints.
+
+5. **Cut Option B, in-Workflow triangulation, and 60 fps redundancy.** Subsample Clip 1 to keep diverse/hard poses so Annotate review stays fast, and stop trying to build multi-frame video geometry inside a per-instant Workflow.
+
+cost: $0.0764
