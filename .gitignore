@@ -33,3 +33,43 @@ baseline/sam3d/**/*.jpg
 baseline/sam3d/**/*.png
 ronaldo/work/**/*.jpg
 ronaldo/work/**/*.png
+
+# cut test set: contact sheets are broadcast footage
+step1/testset/sheets/
+
+# step1/pick: pictures cut from the footage, rebuilt by scripts
+step1/pick/sheets/
+step1/pick/out/**/*.jpg
+
+# cut benchmark: raw per-frame model probabilities, rebuilt by step1/bench/run_detectors.py
+step1/bench/pred/transnetv2_probs/
+
+# outline check: the sheet is cut from broadcast footage
+checks/outline/*.jpg
+
+# player tracking: pictures cut from the footage, rebuilt by tracking/pitch/track_pitch.py
+tracking/pitch/failures.jpg
+tracking/pitch/identities.jpg
+
+# session key helper: call logs
+tools/keyhelper/log/
+
+# cut benchmark audit: strips are broadcast footage, rebuilt by step1/audit/make_strips.py
+step1/audit/*.jpg
+
+# optical-flow camera carry: footage pictures and tracked points stay local (drift.jpg is a plain chart)
+camera/flow/overlay.jpg
+camera/flow/sheets/
+camera/flow/cache/
+
+# the earlier local-only history (it holds journal pictures cut from footage)
+.git-local-history/
+
+# footage and other binaries never go to GitHub: pictures, video, meshes, archives
+*.jpg
+*.jpeg
+*.png
+*.mp4
+*.ply
+*.glb
+*.zip

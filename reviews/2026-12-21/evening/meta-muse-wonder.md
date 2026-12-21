@@ -1,0 +1,18 @@
+**1. Next step, camera, and what to stop**
+Automate calibration end-to-end: learned pitch-keypoints on sparse keyframes, propagated by optical-flow/line tracking, then per-shot bundle adjustment with temporally smooth pan/tilt/focal. Both learned detection *and* propagation—neither alone survives occlusions, zooms, and line-poor frames. This is your scaling bottleneck and gates dataset creation. The one-click player selection is trivial; leave it.
+
+Accuracy: 1 px at \(f\approx2000\) px is \(0.5\) mrad, i.e. 2 cm at 40 m before triangulation geometry amplifies it 2–5× with narrow broadcast baselines. Your 1–3 px line residuals therefore cannot support “few-cm foot” claims. You need sub-pixel, *bias-free* reprojection—validated on held-out lines, not fit residuals.
+
+Stop: your cut detector (TransNetV2 already wins), silhouette scoring (circular, as you found), and SAM 3D Body absolute depth. Use the hosted platform for detection, SAM 3 segmentation/tracking, 2D keypoint training/serving, and glue. It cannot credibly do bundle adjustment, cross-replay sync, continuous-time multi-view fitting, physics constraints, or heavy 3D-body inference—keep those in your own GPU stack.
+
+**2. The kicking foot**
+Higher-frame-rate source is the only true fix: at 20 m/s the foot moves 0.8 m/frame at 25 fps. Otherwise, treat blur correctly: the observation is the exposure-time *average* of the foot trajectory, so integrate your continuous-time fitted trajectory over the shutter and compare to the blurred centroid/extent, rather than fitting a point. Add: (a) a dedicated full-resolution foot/ball detector on crops—feet are what generic pose models are worst at; (b) per-view, per-joint confidence from blur length, flow magnitude, and leave-one-view-out residual, used as weighting—two views agreeing proves little when both share motion-blur bias; (c) a *soft* contact constraint: foot–ball surface distance ≈ 0 within ±1 frame of contact, with ball velocity changing thereafter. No ballistic prior on the foot itself; it is actuated. Ballistic centre-of-mass (your −9.9 m/s²) is a validation, not a foot prior.
+
+**3. Fine-tuning on your own labels**
+Sound only as filtered self-distillation; unfiltered, the student inherits exactly the teacher’s correlated errors—blurred feet first. Trustworthy labels require: ≥3 views, leave-one-view-out reprojection <~2 px, stable bone lengths, temporal consistency, and no unresolved occlusion. Exclude the pre-contact foot initially rather than teaching the known failure. Evaluate on held-out *clips* and, critically, held-out *cameras*: train on labels triangulated without camera \(k\), test 2D prediction in camera \(k\). Also report downstream 3D leave-one-shot-out error versus the SAM 3D Body baseline. Evaluating against your own reprojected labels on the same views is meaningless.
+
+**4. Convincing sceptics without ground truth**
+Your strongest existing evidence is leave-one-shot-out error plus −9.9 m/s². Add, in order of persuasiveness: (i) **disjoint-subset triangulation**—split 5 cameras into disjoint sets, triangulate independently, compare 3D trajectories directly; (ii) **synthetic end-to-end test**—render known 3D motion through fitted cameras with realistic blur/noise, run the full pipeline, report recovered error; (iii) **sensitivity analysis**—perturb cameras by 1 px, sync by 1 frame, report 3D displacement, so every claim carries an error budget; (iv) independent physical checks: bone-length variance, foot–ball contact distance, ball flight gravity. Publish the error budget per joint, not median-only headlines—ankles at 5–14% of height (~10–25 cm) is currently your honest headline, not 5 cm.
+
+cost: $0.0565
+tokens: 1014 in, 2623 out

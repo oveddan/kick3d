@@ -40,6 +40,20 @@
         "v1"
       ],
       "port": 8771
+    },
+    {
+      "name": "v2",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8772",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "v2"
+      ],
+      "port": 8772
     }
   ]
 }

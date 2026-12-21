@@ -168,6 +168,10 @@ The file-to-link matching was written down afterwards from the order the links w
 - `Nt8198a0acA/source.f616.mp4`: https://www.youtube.com/watch?v=Nt8198a0acA (Ronaldo's overhead kick v Juventus, UEFA "from all angles", 148 s, 1080p, 25 fps, video only). Shots by frame: live 0-506, high wide 947-1228, high behind far goal 1228-1514, tight follow 1514-1934, side close 2571-2859, low behind goal 2859-3099, pitch level 3099-3354. Surveyed 2026-12-18, nothing solved yet.
 - To try later (added 2026-12-21, not downloaded or looked at yet): https://www.youtube.com/watch?v=4ow3pfN9g88
 - To try later (added 2026-12-21, not downloaded or looked at yet): https://www.youtube.com/watch?v=nQh0yHggxbQ&t=22s (link starts at 22 s)
+- Added 2026-12-21, for the step 1 test set: https://www.youtube.com/watch?v=yfbTTmvIGG0
+- Added 2026-12-21, for the step 1 test set: https://www.youtube.com/watch?v=6VGnwUTpIVg
+- Added 2026-12-21, for the step 1 test set: https://www.youtube.com/watch?v=Y1YgnpYyQfc (shared from playlist PLKHdj0BT9oN6cZ23e8pfRqaYVBRjTo-pJ, item 6; the playlist may hold more candidates)
+- Added 2026-12-21, for the step 1 test set: https://www.youtube.com/watch?v=PfofPAS4M2I (same playlist, item 26)
 
 ## Target: drop in a video, get a 3D pose sequence (noted 2026-12-18)
 Dan's aim: one Workflow-style pipeline, using Roboflow wherever it fits, that takes a highlight video and outputs the 3D pose sequence.
