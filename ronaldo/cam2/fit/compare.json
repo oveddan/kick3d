@@ -1,0 +1,137 @@
+{
+ "judged": {
+  "stored": {
+   "pictures v2 allows": {
+    "n": 73,
+    "median": 5.33327051518826,
+    "p90": 9.92080986552056,
+    "shift": [
+     -1.5,
+     -3.5
+    ],
+    "best_clock_ms": 12.0
+   },
+   "pictures the stored verdicts allow": {
+    "n": 61,
+    "median": 5.2249274390964215,
+    "p90": 10.217322459979949,
+    "shift": [
+     -2.0,
+     -3.6
+    ],
+    "best_clock_ms": 16.0
+   }
+  },
+  "v2": {
+   "pictures v2 allows": {
+    "n": 73,
+    "median": 2.728174937934403,
+    "p90": 7.5324052066048734,
+    "shift": [
+     -0.5,
+     -0.0
+    ],
+    "best_clock_ms": 4.0
+   },
+   "pictures the stored verdicts allow": {
+    "n": 61,
+    "median": 2.726690821097608,
+    "p90": 8.017853506446372,
+    "shift": [
+     -0.7,
+     0.0
+    ],
+    "best_clock_ms": 4.0
+   }
+  },
+  "fixed": {
+   "pictures v2 allows": {
+    "n": 73,
+    "median": 2.717742179906187,
+    "p90": 7.63847120361703,
+    "shift": [
+     -0.5,
+     -0.2
+    ],
+    "best_clock_ms": 4.0
+   },
+   "pictures the stored verdicts allow": {
+    "n": 61,
+    "median": 2.717742179906187,
+    "p90": 8.149474628979458,
+    "shift": [
+     -0.6,
+     -0.1
+    ],
+    "best_clock_ms": 8.0
+   }
+  },
+  "lever": {
+   "pictures v2 allows": {
+    "n": 73,
+    "median": 2.728174937934403,
+    "p90": 7.5324052066048734,
+    "shift": [
+     -0.5,
+     -0.0
+    ],
+    "best_clock_ms": 4.0
+   },
+   "pictures the stored verdicts allow": {
+    "n": 61,
+    "median": 2.726690821097608,
+    "p90": 8.017853506446372,
+    "shift": [
+     -0.7,
+     0.0
+    ],
+    "best_clock_ms": 4.0
+   }
+  }
+ },
+ "body": {
+  "peak ankle, toe speed m/s": {
+   "stored": [
+    11.7,
+    15.17
+   ],
+   "v2": [
+    11.19,
+    14.85
+   ],
+   "fixed": [
+    11.19,
+    14.85
+   ],
+   "lever": [
+    11.19,
+    14.85
+   ]
+  },
+  "fixed against lever, cm": {
+   "all joints": [
+    0.16,
+    0.29,
+    1.43
+   ],
+   "kicking ankle and toe": [
+    0.18,
+    0.32,
+    1.19
+   ]
+  },
+  "stored against v2, cm": {
+   "all joints": [
+    1.96,
+    3.63,
+    11.99
+   ],
+   "kicking ankle and toe": [
+    2.94,
+    5.02,
+    9.76
+   ]
+  }
+ },
+ "columns": "median, 90th percentile, largest"
+}

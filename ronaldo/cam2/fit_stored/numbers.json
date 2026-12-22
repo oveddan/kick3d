@@ -1,0 +1,259 @@
+{
+ "cameras": "stored",
+ "shots": [
+  "live",
+  "high_wide",
+  "behind",
+  "side_slow",
+  "pitch_level"
+ ],
+ "asked": 210,
+ "answered": 210,
+ "used": 197,
+ "used_per_shot": {
+  "live": 25,
+  "high_wide": 25,
+  "behind": 24,
+  "side_slow": 62,
+  "pitch_level": 61
+ },
+ "in_fit": {
+  "live": [
+   2.27,
+   20.32
+  ],
+  "high_wide": [
+   2.5,
+   17.08
+  ],
+  "behind": [
+   2.61,
+   15.16
+  ],
+  "side_slow": [
+   1.5,
+   3.66
+  ],
+  "pitch_level": [
+   3.94,
+   6.83
+  ]
+ },
+ "rejected": {
+  "live": [
+   66,
+   400
+  ],
+  "high_wide": [
+   52,
+   400
+  ],
+  "behind": [
+   41,
+   384
+  ],
+  "side_slow": [
+   0,
+   992
+  ],
+  "pitch_level": [
+   8,
+   976
+  ]
+ },
+ "left_out": {
+  "live": {
+   "fixed": [
+    3.96,
+    24.28
+   ],
+   "best_of_both": [
+    3.82,
+    22.71
+   ],
+   "feet_fixed": [
+    12.28,
+    49.41
+   ],
+   "feet_best": [
+    10.58,
+    56.13
+   ],
+   "near_contact": 3.64,
+   "shift_ms": -4.0,
+   "picture_shift_pct": [
+    1.7,
+    0.1
+   ],
+   "others_free": 4.08,
+   "n": 25
+  },
+  "high_wide": {
+   "fixed": [
+    4.08,
+    28.43
+   ],
+   "best_of_both": [
+    3.58,
+    19.15
+   ],
+   "feet_fixed": [
+    20.09,
+    58.01
+   ],
+   "feet_best": [
+    8.72,
+    29.39
+   ],
+   "near_contact": 2.99,
+   "shift_ms": -4.0,
+   "picture_shift_pct": [
+    0.1,
+    2.0
+   ],
+   "others_free": 3.83,
+   "n": 25
+  },
+  "behind": {
+   "fixed": [
+    4.36,
+    17.44
+   ],
+   "best_of_both": [
+    4.32,
+    16.96
+   ],
+   "feet_fixed": [
+    9.55,
+    35.32
+   ],
+   "feet_best": [
+    8.93,
+    40.2
+   ],
+   "near_contact": 6.52,
+   "shift_ms": -8.0,
+   "picture_shift_pct": [
+    1.9,
+    0.9
+   ],
+   "others_free": 4.13,
+   "n": 24
+  },
+  "side_slow": {
+   "fixed": [
+    2.66,
+    11.37
+   ],
+   "best_of_both": [
+    2.62,
+    9.75
+   ],
+   "feet_fixed": [
+    7.07,
+    41.5
+   ],
+   "feet_best": [
+    6.72,
+    16.46
+   ],
+   "near_contact": 2.0,
+   "shift_ms": 0.0,
+   "picture_shift_pct": [
+    0.6,
+    -0.3
+   ],
+   "others_free": 2.76,
+   "n": 62
+  },
+  "pitch_level": {
+   "fixed": [
+    5.22,
+    10.22
+   ],
+   "best_of_both": [
+    5.15,
+    9.36
+   ],
+   "feet_fixed": [
+    6.92,
+    21.78
+   ],
+   "feet_best": [
+    6.32,
+    12.78
+   ],
+   "near_contact": 5.09,
+   "shift_ms": 16.0,
+   "picture_shift_pct": [
+    -2.0,
+    -3.6
+   ],
+   "others_free": 5.26,
+   "n": 61
+  }
+ },
+ "clocks_ms": {
+  "clocks free, +-1 frame": {
+   "live": 0.0,
+   "high_wide": -0.3,
+   "behind": -4.7,
+   "side_slow": 0.3,
+   "pitch_level": 13.3
+  },
+  "clocks free, +-60 ms": {
+   "live": 0.0,
+   "high_wide": -0.0,
+   "behind": -4.4,
+   "side_slow": 0.5,
+   "pitch_level": 15.5
+  }
+ },
+ "free_fall": {
+  "adopted": [
+   -0.25499999999999984,
+   0.29500000000000065,
+   -9.8899051384244
+  ],
+  "clocks free, +-1 frame": [
+   -0.25499999999999984,
+   0.30000000000000066,
+   -9.847998961321645
+  ],
+  "clocks free, +-60 ms": [
+   -0.25499999999999984,
+   0.30000000000000066,
+   -9.846538711881207
+  ],
+  "smooth x1/3 (stiffer)": [
+   -0.25499999999999984,
+   0.29500000000000065,
+   -10.064678713963188
+  ],
+  "smooth x3 (looser)": [
+   -0.25999999999999984,
+   0.30000000000000066,
+   -9.90226183511665
+  ],
+  "2D noise 5 %": [
+   -0.25999999999999984,
+   0.29500000000000065,
+   -10.12333670204146
+  ]
+ },
+ "ball_to_boot_cm": 8.99,
+ "ball_to_boot_without_cm": {
+  "live": 7.73,
+  "high_wide": 9.06,
+  "behind": 13.91,
+  "side_slow": 6.94,
+  "pitch_level": 8.6
+ },
+ "standing_toe_cm": 9.69,
+ "standing_ankle_cm": 13.75,
+ "wrist_height_cm_330_400ms": {
+  "left": 6.78,
+  "right": 49.86
+ },
+ "marks_median_pct": 8.71
+}
