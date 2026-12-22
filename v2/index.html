@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kick in 3D, v2</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css?v=5">
+<!-- raise every v= number after changing a file, so that browsers do not mix old and new ones -->
+<!-- three.js 0.187.0, MIT licence, in vendor/ -->
+<script type="importmap">{"imports": {"three": "./vendor/three.module.js", "three/addons/controls/OrbitControls.js": "./vendor/OrbitControls.js",
+  "./viewer.js": "./viewer.js?v=5", "./overlay.js": "./overlay.js?v=5", "./motion.js": "./motion.js?v=5"}}</script>
+<script type="module" src="app.js?v=5"></script>
+</head>
+<body>
+<header>
+  <h1>Kick in 3D, v2</h1>
+  <nav><a href="#pulisic">Pulisic: two bodies</a><a href="#how">How it works</a><a href="#ronaldo">Ronaldo (rough)</a></nav>
+</header>
+<main>
+
+<section id="pulisic">
+  <h2>Pulisic’s bicycle kick: two bodies</h2>
+  <p>The same kick, rebuilt twice from the TV replays. The gap between the two shows how well they agree, not how accurate either one is.</p>
+  <div class="legend">
+    <label><input type="checkbox" id="show-hand" checked><i style="background:#2a5bd7"></i><b>Hand-marked body</b> (v1). Pale joints are estimated.</label>
+    <label><input type="checkbox" id="show-auto" checked><i style="background:#d9650b"></i><b>Automatic body</b> (new)</label>
+    <span>Thick leg = kicking leg (right)</span>
+    <label><input type="checkbox" id="label-pulisic" checked>Label left/right</label>
+  </div>
+  <div class="pair"><div class="stage"><p id="note" class="note" role="status" hidden></p></div><div class="video" aria-label="Video with the skeleton drawn over it" role="group"></div></div>
+  <p class="small">The video panel draws the same 3D bodies back onto the TV pictures. The bodies were fitted to these pictures, so a good match is expected and does not prove they are right. The automatic body never used the low and in-goal cameras. L and R are his own left and right. Point at a joint for its name and the gap between the bodies.</p>
+  <div class="bar views" role="group" aria-label="View"></div>
+  <div class="bar"><div class="controls"></div><output class="time"></output>
+    <span class="group end">Show <button type="button" id="range-kick" aria-pressed="true">Kick, −30 to +30</button><button type="button" id="range-whole" aria-pressed="false">Whole move</button></span></div>
+  <div class="timeline">
+    <div id="marks"></div>
+    <input type="range" aria-label="Time, in frames from contact">
+    <div class="bands"><i id="band-auto"></i><i id="band-wrong"></i></div>
+    <p class="key"><span><i style="background:#d9650b"></i>Automatic body exists</span><span><i style="background:#c4122f"></i>Its kicking foot is wrong (between −6 and 0)</span></p>
+    <h3>Distance between the two bodies: <output id="distance"></output></h3>
+    <p class="small">Mean over the 16 joints, in cm, by frame from contact. Click the chart to jump.</p>
+    <div class="plot"><svg id="chart" role="img" aria-label="Distance between the two bodies for each frame from −30 to +30. The numbers are in the table below."></svg><span id="tip" hidden></span></div>
+    <details><summary>Numbers</summary><div class="scroll"><table id="numbers"></table></div></details>
+  </div>
+  <p class="small">The automatic body has 31 moments: every 2nd frame from −30 to +30. Between them the page blends in a straight line. Outside that range it is not shown. 60 frames = 1 second.</p>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <p class="key chips"><span class="chip rf">Roboflow model</span><span class="chip out">Outside model</span><span class="chip code">Our code</span><span class="chip person">A person</span></p>
+  <table class="steps">
+    <thead><tr><th>Step</th><th>What it does</th><th>What does it</th><th>Run on</th><th>How we know it’s right</th></tr></thead>
+    <tbody>
+    <tr><th>1. Split into shots</th><td>Finds where the video cuts from one camera to another.</td>
+      <td><span class="chip code">Our code</span> Cut detector, tested as a custom Workflow block on our own machine.</td><td>Pulisic, Ronaldo</td>
+      <td>Benchmarked on eight hand-labelled videos (122 transitions): ours finds 93% with 10 false cuts, from ad boards and fast pans. <b>TransNetV2, an open model not on Roboflow, finds 96% with 1 false cut</b>, so it should replace ours.</td></tr>
+    <tr><th>2. Pick the shots</th><td>Chooses the shots that show the action.</td>
+      <td><span class="chip out">Outside model</span> A vision model (Gemini, through OpenRouter) looking at contact sheets.</td><td>Eight videos, including Pulisic and Ronaldo</td>
+      <td>First design got 1 of 5 on Pulisic, because one early guess steered every call. Redesigned: 14 of 14 action shots end to end on Pulisic and Ronaldo, and 67 of 67 on six more videos when given hand-labelled cuts. No false candidates. Easy question only: play against celebration, crowd and graphics.</td></tr>
+    <tr><th>3. Solve each camera</th><td>Works out where each camera stood and how far it zoomed, from the pitch lines.</td>
+      <td><span class="chip person">A person</span> <span class="chip out">Outside model</span> mark the lines.<br><span class="chip code">Our code</span> solves the camera.<br>Planned: <span class="chip rf">Roboflow model</span> field keypoints, to replace marking by hand. Not run yet.</td>
+      <td>Pulisic (5 cameras), Ronaldo (5 of 7 shots)</td>
+      <td>Redrawn lines land 1–3 px from the paint, including lines the solver never saw. <b>Ronaldo fails the player check</b>: 9–15% of his height off, limit 4%. Cause not found yet.</td></tr>
+    <tr><th>4. Sync the replays</th><td>Lines the replays up on one clock.</td>
+      <td><span class="chip code">Our code</span> Pulisic: the frame where boot meets ball. Ronaldo: one ball flight fitted through all shots.</td><td>Pulisic, Ronaldo</td>
+      <td>Ronaldo is uncertain to about half a frame.</td></tr>
+    <tr><th>5. Outline the player</th><td>Draws the player’s outline in every picture.</td>
+      <td><span class="chip rf">Roboflow model</span> SAM 3 on Roboflow.<br><span class="chip person">A person</span> or our earlier answer gives one starting point per shot, to say which player.</td>
+      <td>Pulisic’s kick (93 pictures), Ronaldo (210 pictures)</td><td>Checked by eye on tracking sheets.</td></tr>
+    <tr><th>6. Find the joints</th><td>Finds the body joints in each picture.</td>
+      <td>New: <span class="chip out">Outside model</span> Meta SAM 3D Body on fal.ai, not on Roboflow.<br>v1: <span class="chip out">Outside model</span> AI models marked by eye, <span class="chip person">A person</span> checked.</td>
+      <td>Pulisic (93 pictures). Ronaldo (210 pictures; 209 used in the fit).</td>
+      <td>Within about 4% of player height of the v1 marks. Better arms in at least one frame. <b>Loses the blurred kicking foot</b> just before contact.</td></tr>
+    <tr><th>7. Triangulate</th><td>Combines the cameras to place each joint in 3D.</td><td><span class="chip code">Our code</span></td><td>Pulisic. Ronaldo, across five replays at different speeds.</td>
+      <td>Triangulated: 5.4 cm (median) from the hand-marked body over the kick. Both bodies are ours, so this is agreement, <b>not independent accuracy</b>.</td></tr>
+    <tr><th>8. Fit one body over time</th><td>Keeps bone lengths constant and motion smooth, and drops outliers.</td><td><span class="chip code">Our code</span></td><td>Pulisic, Ronaldo</td>
+      <td>On Pulisic, about 5 cm (median) from the hand-marked body over the kick: fitted 5.1 cm, triangulated 5.4 cm. Both bodies are ours, so this is agreement, <b>not independent accuracy</b>. From tonight’s review of the method: <b>the honest figure for feet is 10 to 25 cm, not 5</b>. Fixes the bone wobble and one of three blurred-foot frames. Peak foot speed from the automatic body is <b>not a measurement</b>.</td></tr>
+    <tr><th>9. Show it</th><td>Draws the bodies, ball and pitch in 3D.</td><td><span class="chip code">Our code</span> This viewer.</td><td>Pulisic, Ronaldo (rough)</td><td>Not checked yet.</td></tr>
+    </tbody>
+  </table>
+  <div class="boxes">
+    <div><h3>Still done by hand</h3><ul><li>Marking the pitch lines</li><li>Choosing the player</li></ul></div>
+    <div><h3>Not on Roboflow today</h3><ul><li>SAM 3D Body</li><li>A video data type</li><li>Syncing and triangulating several cameras</li><li>Memory between frames in the cloud is not guaranteed</li></ul></div>
+  </div>
+</section>
+
+<section id="ronaldo">
+  <h2>Ronaldo overhead kick (rough)</h2>
+  <p id="ronaldo-missing">Not ready yet.</p>
+  <div id="ronaldo-ready" hidden>
+    <p>Automatic body only; there is no hand-marked one to compare with. The cameras fail the player check (step 3), so do not measure from this. <span id="ronaldo-source"></span></p>
+    <div class="legend"><span><i style="background:#d9650b"></i><b>Automatic body</b></span><span><i style="background:#f0c39f"></i>Pale: seen in fewer than two shots, so filled in</span><span>Thick leg = kicking leg (right)</span><label><input type="checkbox" id="label-ronaldo" checked>Label left/right</label></div>
+    <div class="pair"><div class="stage"></div><div class="video" aria-label="Video with the skeleton drawn over it" role="group"></div></div>
+    <p class="small">The video panel draws the same 3D body back onto the TV pictures. All five shots were used to fit it, so a good match is expected and does not prove it is right. L and R are his own left and right. Point at a joint for its name, how many shots it was used from, and its typical miss in the pictures the fit kept.</p>
+    <div class="bar views" role="group" aria-label="View"></div>
+    <div class="bar"><div class="controls"></div><output class="time"></output></div>
+    <div class="timeline"><input type="range" aria-label="Time, in seconds from contact"></div>
+  </div>
+</section>
+</main>
+</body>
+</html>
