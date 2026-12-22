@@ -1,0 +1,202 @@
+{
+ "pulisic-bicycle-kick": {
+  "video": "video/pulisic-bicycle-kick.mp4",
+  "fps": 60.0,
+  "frames": 5310,
+  "runs": {
+   "ours": {
+    "seconds": 7.79
+   },
+   "pyscenedetect_adaptive": {
+    "seconds": 3.18,
+    "score_is": "adaptive_ratio (w=2)"
+   },
+   "pyscenedetect_content": {
+    "seconds": 3.65,
+    "score_is": "content_val"
+   },
+   "transnetv2": {
+    "seconds": 38.87,
+    "device": "cpu",
+    "load_seconds": 3.0,
+    "inference_seconds": 21.55,
+    "frames": 5310
+   }
+  }
+ },
+ "4ow3pfN9g88": {
+  "video": "video/4ow3pfN9g88/source.mp4",
+  "fps": 50.0,
+  "frames": 7519,
+  "runs": {
+   "ours": {
+    "seconds": 11.62
+   },
+   "pyscenedetect_adaptive": {
+    "seconds": 5.97,
+    "score_is": "adaptive_ratio (w=2)"
+   },
+   "pyscenedetect_content": {
+    "seconds": 6.18,
+    "score_is": "content_val"
+   },
+   "transnetv2": {
+    "seconds": 66.47,
+    "device": "cpu",
+    "load_seconds": 0.03,
+    "inference_seconds": 50.4,
+    "frames": 7519
+   }
+  }
+ },
+ "6VGnwUTpIVg": {
+  "video": "video/6VGnwUTpIVg/source.mp4",
+  "fps": 25.0,
+  "frames": 4269,
+  "runs": {
+   "ours": {
+    "seconds": 2.21
+   },
+   "pyscenedetect_adaptive": {
+    "seconds": 3.18,
+    "score_is": "adaptive_ratio (w=2)"
+   },
+   "pyscenedetect_content": {
+    "seconds": 3.2,
+    "score_is": "content_val"
+   },
+   "transnetv2": {
+    "seconds": 44.99,
+    "device": "cpu",
+    "load_seconds": 0.02,
+    "inference_seconds": 28.37,
+    "frames": 4269
+   }
+  }
+ },
+ "Nt8198a0acA": {
+  "video": "video/Nt8198a0acA/source.f616.mp4",
+  "fps": 25.0,
+  "frames": 3699,
+  "runs": {
+   "ours": {
+    "seconds": 7.55
+   },
+   "pyscenedetect_adaptive": {
+    "seconds": 2.97,
+    "score_is": "adaptive_ratio (w=2)"
+   },
+   "pyscenedetect_content": {
+    "seconds": 3.02,
+    "score_is": "content_val"
+   },
+   "transnetv2": {
+    "seconds": 30.15,
+    "device": "cpu",
+    "load_seconds": 0.02,
+    "inference_seconds": 22.7,
+    "frames": 3699
+   }
+  }
+ },
+ "nQh0yHggxbQ": {
+  "video": "video/nQh0yHggxbQ/source.mp4",
+  "fps": 50.0,
+  "frames": 7754,
+  "runs": {
+   "ours": {
+    "seconds": 12.5
+   },
+   "pyscenedetect_adaptive": {
+    "seconds": 6.7,
+    "score_is": "adaptive_ratio (w=2)"
+   },
+   "pyscenedetect_content": {
+    "seconds": 6.74,
+    "score_is": "content_val"
+   },
+   "transnetv2": {
+    "seconds": 49.24,
+    "device": "cpu",
+    "load_seconds": 0.02,
+    "inference_seconds": 33.78,
+    "frames": 7754
+   }
+  }
+ },
+ "yfbTTmvIGG0": {
+  "video": "video/yfbTTmvIGG0/source.mp4",
+  "fps": 59.94005994005994,
+  "frames": 4743,
+  "runs": {
+   "ours": {
+    "seconds": 6.88
+   },
+   "pyscenedetect_adaptive": {
+    "seconds": 2.87,
+    "score_is": "adaptive_ratio (w=2)"
+   },
+   "pyscenedetect_content": {
+    "seconds": 2.77,
+    "score_is": "content_val"
+   },
+   "transnetv2": {
+    "seconds": 29.5,
+    "device": "cpu",
+    "load_seconds": 0.02,
+    "inference_seconds": 20.58,
+    "frames": 4743
+   }
+  }
+ },
+ "PfofPAS4M2I": {
+  "video": "video/PfofPAS4M2I/source.mp4",
+  "fps": 59.94005994005994,
+  "frames": 3687,
+  "runs": {
+   "ours": {
+    "seconds": 7.05
+   },
+   "pyscenedetect_adaptive": {
+    "seconds": 4.4,
+    "score_is": "adaptive_ratio (w=2)"
+   },
+   "pyscenedetect_content": {
+    "seconds": 4.27,
+    "score_is": "content_val"
+   },
+   "transnetv2": {
+    "seconds": 25.71,
+    "device": "cpu",
+    "load_seconds": 1.97,
+    "inference_seconds": 14.84,
+    "frames": 3687
+   }
+  }
+ },
+ "Y1YgnpYyQfc": {
+  "video": "video/Y1YgnpYyQfc/source.mp4",
+  "fps": 29.97002997002997,
+  "frames": 3565,
+  "runs": {
+   "ours": {
+    "seconds": 1.08
+   },
+   "pyscenedetect_adaptive": {
+    "seconds": 1.6,
+    "score_is": "adaptive_ratio (w=2)"
+   },
+   "pyscenedetect_content": {
+    "seconds": 1.6,
+    "score_is": "content_val"
+   },
+   "transnetv2": {
+    "seconds": 29.62,
+    "device": "cpu",
+    "load_seconds": 0.02,
+    "inference_seconds": 15.92,
+    "frames": 3565
+   }
+  }
+ }
+}
