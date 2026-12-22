@@ -1,0 +1,912 @@
+{
+ "video_id": "yfbTTmvIGG0",
+ "shot_source": "testset",
+ "based_on": "model answers and measures (13 of 13 shots described, 13 judged)",
+ "main_action": {
+  "google/gemini-4-argon": {
+   "main_action": "Long throw-in flicked on by #6 in white to #10 in white, who scores an overhead kick past the red goalkeeper and blue defenders.",
+   "main_shots": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "clusters": [
+    {
+     "id": 1,
+     "shots": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "action": "Long throw-in flicked on by #6 in white to #10 in white, who scores an overhead kick past the red goalkeeper and blue defenders."
+    }
+   ]
+  }
+ },
+ "shortlist": [
+  1,
+  2,
+  4,
+  3,
+  5,
+  10,
+  6,
+  7,
+  9,
+  11,
+  8
+ ],
+ "ranked": [
+  {
+   "n": 1,
+   "start": 163,
+   "end": 769,
+   "seconds": 10.13,
+   "motion": 0.0036,
+   "green": 0.583,
+   "line_count": 7.0,
+   "line_length": 1.88,
+   "measure_score": 1.0,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "live_play",
+      "kick_visible": true,
+      "framing": "wide",
+      "pitch_lines_visible": "many",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": 5,
+      "slow_motion": false,
+      "confidence": 0.95,
+      "description": "From a long throw-in into the penalty area, a player in white flicks the ball on and another player in white (#10) scores with an overhead kick near the penalty spot into the left side of the goal.",
+      "shot": 1,
+      "input": "efbd8a121b99",
+      "sheet": "d46fb501305c"
+     },
+     "verdict": {
+      "kind": "live",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "Live broadcast angle of the throw-in, header flick-on, and #10 overhead kick goal.",
+      "number": 1,
+      "main_shots": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "live",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "From a long throw-in into the penalty area, a player in white flicks the ball on and another player in white (#10) scores with an overhead kick near the penalty spot into the left side of the goal.",
+   "contact_frame": 618,
+   "note": null,
+   "score": 1.0,
+   "in_shortlist": true
+  },
+  {
+   "n": 2,
+   "start": 770,
+   "end": 1047,
+   "seconds": 4.64,
+   "motion": 0.0053,
+   "green": 0.72,
+   "line_count": 9.0,
+   "line_length": 2.11,
+   "measure_score": 1.0,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "wide",
+      "pitch_lines_visible": "many",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": 4,
+      "slow_motion": true,
+      "confidence": 0.95,
+      "description": "From a long throw-in on the right, the ball is flicked on inside the penalty area and a player in white (#10) scores with an overhead kick into the goal past the red goalkeeper.",
+      "shot": 2,
+      "input": "4e7a7cc5e360",
+      "sheet": "eddfd73768c8"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "High corner replay of the throw-in and #10's overhead kick goal.",
+      "number": 2,
+      "main_shots": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "From a long throw-in on the right, the ball is flicked on inside the penalty area and a player in white (#10) scores with an overhead kick into the goal past the red goalkeeper.",
+   "contact_frame": 932,
+   "note": null,
+   "score": 1.0,
+   "in_shortlist": true
+  },
+  {
+   "n": 4,
+   "start": 1311,
+   "end": 1700,
+   "seconds": 6.51,
+   "motion": 0.0087,
+   "green": 0.828,
+   "line_count": 5.0,
+   "line_length": 1.52,
+   "measure_score": 1.0,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "wide",
+      "pitch_lines_visible": "many",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": 2,
+      "slow_motion": true,
+      "confidence": 0.95,
+      "description": "High overhead angle showing a player in a white kit performing an overhead kick inside the penalty area, sending the ball into the net past the red goalkeeper and blue defenders, before running away to celebrate.",
+      "shot": 4,
+      "input": "2b5984907fa4",
+      "sheet": "1b78f3de6b9e"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "Spidercam overhead angle of #10 scoring the bicycle kick.",
+      "number": 4,
+      "main_shots": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "High overhead angle showing a player in a white kit performing an overhead kick inside the penalty area, sending the ball into the net past the red goalkeeper and blue defenders, before running away to celebrate.",
+   "contact_frame": 1408,
+   "note": null,
+   "score": 1.0,
+   "in_shortlist": true
+  },
+  {
+   "n": 3,
+   "start": 1048,
+   "end": 1310,
+   "seconds": 4.39,
+   "motion": 0.0053,
+   "green": 0.567,
+   "line_count": 4.0,
+   "line_length": 0.87,
+   "measure_score": 0.968,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "wide",
+      "pitch_lines_visible": "many",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": 4,
+      "slow_motion": true,
+      "confidence": 0.95,
+      "description": "A long throw-in from the right side enters the penalty area, is flicked on, and a player in a white kit near the penalty spot executes an overhead kick, sending the ball into the right side of the goal.",
+      "shot": 3,
+      "input": "8c60c4feac2b",
+      "sheet": "5d8e02920bc8"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "Wide angle from behind the penalty box showing the overhead kick goal.",
+      "number": 3,
+      "main_shots": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "A long throw-in from the right side enters the penalty area, is flicked on, and a player in a white kit near the penalty spot executes an overhead kick, sending the ball into the right side of the goal.",
+   "contact_frame": 1201,
+   "note": null,
+   "score": 0.995,
+   "in_shortlist": true
+  },
+  {
+   "n": 5,
+   "start": 1701,
+   "end": 2029,
+   "seconds": 5.49,
+   "motion": 0.0173,
+   "green": 0.627,
+   "line_count": 9.0,
+   "line_length": 1.98,
+   "measure_score": 1.0,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "wide",
+      "pitch_lines_visible": "many",
+      "main_player_visible_fraction": 0.67,
+      "contact_tile": 4,
+      "slow_motion": true,
+      "confidence": 0.9,
+      "description": "A long throw-in from the left touchline enters the penalty area, gets flicked on by a player in white, and another player in white executes an overhead kick in the middle of the box, scoring into the bottom corner.",
+      "shot": 5,
+      "input": "b043348de834",
+      "sheet": "e4f78d1a95d0"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "High angle behind the goal showing the flick-on and overhead kick into the corner.",
+      "number": 5,
+      "main_shots": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "A long throw-in from the left touchline enters the penalty area, gets flicked on by a player in white, and another player in white executes an overhead kick in the middle of the box, scoring into the bottom corner.",
+   "contact_frame": 1892,
+   "note": null,
+   "score": 0.944,
+   "in_shortlist": true
+  },
+  {
+   "n": 10,
+   "start": 3171,
+   "end": 3520,
+   "seconds": 5.84,
+   "motion": 0.051,
+   "green": 0.398,
+   "line_count": 4.0,
+   "line_length": 0.76,
+   "measure_score": 0.828,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "medium",
+      "pitch_lines_visible": "many",
+      "main_player_visible_fraction": 0.67,
+      "contact_tile": 4,
+      "slow_motion": true,
+      "confidence": 0.95,
+      "description": "A player in white (#2 Walker) takes a long throw-in from the touchline into the penalty area, where another player in white performs an overhead kick, sending the ball into the right side of the goal for a goal.",
+      "shot": 10,
+      "input": "b43f7d5bd9d5",
+      "sheet": "641d3b75aee7"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "Replay from the opposite side showing #2's throw-in and #10's overhead kick.",
+      "number": 10,
+      "main_shots": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "A player in white (#2 Walker) takes a long throw-in from the touchline into the penalty area, where another player in white performs an overhead kick, sending the ball into the right side of the goal for a goal.",
+   "contact_frame": 3375,
+   "note": null,
+   "score": 0.918,
+   "in_shortlist": true
+  },
+  {
+   "n": 6,
+   "start": 2030,
+   "end": 2227,
+   "seconds": 3.3,
+   "motion": 0.0334,
+   "green": 0.594,
+   "line_count": 2.0,
+   "line_length": 0.66,
+   "measure_score": 0.915,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "medium",
+      "pitch_lines_visible": "few",
+      "main_player_visible_fraction": 0.5,
+      "contact_tile": 3,
+      "slow_motion": true,
+      "confidence": 0.9,
+      "description": "Inside the penalty area, a player in white heads the ball on, and a teammate in white performs an overhead kick, sending the ball past the goalkeeper in red (#1) into the goal for a goal.",
+      "shot": 6,
+      "input": "4bc9a71c7b29",
+      "sheet": "08c4c7eb6a42"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "Medium replay from the side showing the header and overhead kick past the keeper.",
+      "number": 6,
+      "main_shots": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "Inside the penalty area, a player in white heads the ball on, and a teammate in white performs an overhead kick, sending the ball past the goalkeeper in red (#1) into the goal for a goal.",
+   "contact_frame": 2112,
+   "note": null,
+   "score": 0.902,
+   "in_shortlist": true
+  },
+  {
+   "n": 7,
+   "start": 2228,
+   "end": 2382,
+   "seconds": 2.59,
+   "motion": 0.0186,
+   "green": 0.284,
+   "line_count": 3.0,
+   "line_length": 0.69,
+   "measure_score": 0.658,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "medium",
+      "pitch_lines_visible": "few",
+      "main_player_visible_fraction": 0.67,
+      "contact_tile": 3,
+      "slow_motion": true,
+      "confidence": 0.95,
+      "description": "A player in a white kit (number 10) performs an overhead kick inside the penalty area among blue-shirted defenders, sending the ball into the net on the left for a goal.",
+      "shot": 7,
+      "input": "74fbfd2350c1",
+      "sheet": "3921ee8dfe8c"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "Low side-angle replay of #10 executing the overhead kick into the net.",
+      "number": 7,
+      "main_shots": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "A player in a white kit (number 10) performs an overhead kick inside the penalty area among blue-shirted defenders, sending the ball into the net on the left for a goal.",
+   "contact_frame": 2292,
+   "note": null,
+   "score": 0.893,
+   "in_shortlist": true
+  },
+  {
+   "n": 9,
+   "start": 2763,
+   "end": 3170,
+   "seconds": 6.81,
+   "motion": 0.0197,
+   "green": 0.283,
+   "line_count": 2.0,
+   "line_length": 0.53,
+   "measure_score": 0.644,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "medium",
+      "pitch_lines_visible": "few",
+      "main_player_visible_fraction": 0.67,
+      "contact_tile": 2,
+      "slow_motion": true,
+      "confidence": 0.95,
+      "description": "A player in a white kit (number 10) executes an overhead kick inside the penalty area, sending the ball past the goalkeeper in red and into the net for a goal.",
+      "shot": 9,
+      "input": "fcb8c0e52dd5",
+      "sheet": "baf39f58ddb2"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "Front-on medium replay of the overhead kick going past the red goalkeeper.",
+      "number": 9,
+      "main_shots": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "A player in a white kit (number 10) executes an overhead kick inside the penalty area, sending the ball past the goalkeeper in red and into the net for a goal.",
+   "contact_frame": 2865,
+   "note": null,
+   "score": 0.89,
+   "in_shortlist": true
+  },
+  {
+   "n": 11,
+   "start": 3521,
+   "end": 4142,
+   "seconds": 10.38,
+   "motion": 0.0512,
+   "green": 0.124,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.336,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "medium",
+      "pitch_lines_visible": "few",
+      "main_player_visible_fraction": 0.83,
+      "contact_tile": 2,
+      "slow_motion": true,
+      "confidence": 0.95,
+      "description": "A player in a white kit (number 6) heads the ball, then number 10 in white executes an overhead kick inside the box, sending the ball left out of frame before standing up to celebrate with number 9.",
+      "shot": 11,
+      "input": "048a49dc5454",
+      "sheet": "eb9aeffc108c"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "Close-up replay on #6 heading and #10 executing the overhead kick and getting up.",
+      "number": 11,
+      "main_shots": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "A player in a white kit (number 6) heads the ball, then number 10 in white executes an overhead kick inside the box, sending the ball left out of frame before standing up to celebrate with number 9.",
+   "contact_frame": 3676,
+   "note": null,
+   "score": 0.872,
+   "in_shortlist": true
+  },
+  {
+   "n": 8,
+   "start": 2383,
+   "end": 2762,
+   "seconds": 6.34,
+   "motion": 0.0625,
+   "green": 0.077,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.285,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "medium",
+      "pitch_lines_visible": "few",
+      "main_player_visible_fraction": 0.83,
+      "contact_tile": 3,
+      "slow_motion": true,
+      "confidence": 0.9,
+      "description": "Inside the penalty box in front of goal, a player in a white kit (#10) performs an overhead kick, sending the ball past the red goalkeeper into the net for a goal, then runs off to celebrate with teammates (#7).",
+      "shot": 8,
+      "input": "775b9dc6eb0e",
+      "sheet": "1dfd2295cbdf"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "Close angle facing the goal showing #10's overhead kick and start of celebration.",
+      "number": 8,
+      "main_shots": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "Inside the penalty box in front of goal, a player in a white kit (#10) performs an overhead kick, sending the ball past the red goalkeeper into the net for a goal, then runs off to celebrate with teammates (#7).",
+   "contact_frame": 2541,
+   "note": null,
+   "score": 0.864,
+   "in_shortlist": true
+  },
+  {
+   "n": 12,
+   "start": 4143,
+   "end": 4742,
+   "seconds": 10.01,
+   "motion": 0.0004,
+   "green": 0.0,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.2,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "graphic",
+      "kick_visible": false,
+      "framing": "wide",
+      "pitch_lines_visible": "none",
+      "main_player_visible_fraction": 0,
+      "contact_tile": null,
+      "slow_motion": false,
+      "confidence": 1.0,
+      "description": "A graphic end screen displaying the Fox Soccer logo in the center with 'WATCH MORE VIDEOS' and 'SUBSCRIBE' text on a light background.",
+      "shot": 12,
+      "input": "f5e93d7b8458",
+      "sheet": "571d08a56f58"
+     },
+     "verdict": {
+      "kind": "graphic",
+      "shows_main_action": false,
+      "confidence": 1.0,
+      "reason": "Fox Soccer end screen graphic.",
+      "number": 12,
+      "main_shots": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "graphic",
+   "shows_main_action": false,
+   "kick_visible": false,
+   "description": "A graphic end screen displaying the Fox Soccer logo in the center with 'WATCH MORE VIDEOS' and 'SUBSCRIBE' text on a light background.",
+   "contact_frame": null,
+   "note": null,
+   "score": 0.03,
+   "in_shortlist": false
+  },
+  {
+   "n": 0,
+   "start": 0,
+   "end": 162,
+   "seconds": 2.72,
+   "motion": 0.0016,
+   "green": 0.0,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.181,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "graphic",
+      "kick_visible": false,
+      "framing": "medium",
+      "pitch_lines_visible": "none",
+      "main_player_visible_fraction": 0,
+      "contact_tile": null,
+      "slow_motion": false,
+      "confidence": 1.0,
+      "description": "A graphic screen showing the silver FOX SPORTS logo with a blue lens flare against a dark blue curved background.",
+      "shot": 0,
+      "input": "53220bf27a95",
+      "sheet": "eb8f8234ed18"
+     },
+     "verdict": {
+      "kind": "graphic",
+      "shows_main_action": false,
+      "confidence": 1.0,
+      "reason": "Fox Sports intro logo graphic.",
+      "number": 0,
+      "main_shots": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "graphic",
+   "shows_main_action": false,
+   "kick_visible": false,
+   "description": "A graphic screen showing the silver FOX SPORTS logo with a blue lens flare against a dark blue curved background.",
+   "contact_frame": null,
+   "note": null,
+   "score": 0.027,
+   "in_shortlist": false
+  }
+ ],
+ "evaluation": {
+  "true_shots": 11,
+  "found": 11,
+  "recall": 1.0,
+  "missed_contacts": [],
+  "true_in_top_n": 11,
+  "shortlisted": 11,
+  "false_candidates": 0,
+  "false_shots": [],
+  "contact_errors": [
+   {
+    "shot": 1,
+    "true": 661,
+    "guess": 618,
+    "error": -43
+   },
+   {
+    "shot": 2,
+    "true": 944,
+    "guess": 932,
+    "error": -12
+   },
+   {
+    "shot": 4,
+    "true": 1400,
+    "guess": 1408,
+    "error": 8
+   },
+   {
+    "shot": 5,
+    "true": 1895,
+    "guess": 1892,
+    "error": -3
+   },
+   {
+    "shot": 6,
+    "true": 2100,
+    "guess": 2112,
+    "error": 12
+   },
+   {
+    "shot": 7,
+    "true": 2312,
+    "guess": 2292,
+    "error": -20
+   },
+   {
+    "shot": 8,
+    "true": 2562,
+    "guess": 2541,
+    "error": -21
+   },
+   {
+    "shot": 9,
+    "true": 2896,
+    "guess": 2865,
+    "error": -31
+   },
+   {
+    "shot": 10,
+    "true": 3385,
+    "guess": 3375,
+    "error": -10
+   },
+   {
+    "shot": 11,
+    "true": 3683,
+    "guess": 3676,
+    "error": -7
+   }
+  ],
+  "contact": {
+   "found_with_true_contact": 10,
+   "with_guess": 10,
+   "found_without_guess": 0,
+   "missed": 0
+  },
+  "median_abs_contact_error_frames": 12.0,
+  "truth": "step1/testset"
+ },
+ "picture_baseline": {
+  "true_shots": 11,
+  "found": 10,
+  "recall": 0.909,
+  "missed_contacts": [
+   2562
+  ],
+  "true_in_top_n": 10,
+  "shortlisted": 10,
+  "false_candidates": 0,
+  "false_shots": [],
+  "contact_errors": [],
+  "contact": {
+   "found_with_true_contact": 9,
+   "with_guess": 0,
+   "found_without_guess": 9,
+   "missed": 1
+  },
+  "median_abs_contact_error_frames": null
+ },
+ "model_vs_picture_baseline": "better"
+}

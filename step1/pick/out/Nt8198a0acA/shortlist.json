@@ -1,0 +1,903 @@
+{
+ "video_id": "Nt8198a0acA",
+ "shot_source": "cuts",
+ "based_on": "model answers and measures (14 of 14 shots described, 14 judged)",
+ "main_action": {
+  "google/gemini-4-argon": {
+   "main_action": "Cristiano Ronaldo (#7) in blue Real Madrid kit scores an overhead bicycle kick into the bottom-right corner following a cross from the right wing.",
+   "main_shots": [
+    0,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "clusters": [
+    {
+     "id": 1,
+     "shots": [
+      0,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "action": "Cristiano Ronaldo (#7) in blue Real Madrid kit scores an overhead bicycle kick into the bottom-right corner following a cross from the right wing."
+    }
+   ]
+  }
+ },
+ "shortlist": [
+  3,
+  0,
+  4,
+  8,
+  7,
+  9,
+  5,
+  6
+ ],
+ "ranked": [
+  {
+   "n": 3,
+   "start": 947,
+   "end": 1227,
+   "seconds": 11.24,
+   "motion": 0.008,
+   "green": 0.71,
+   "line_count": 5.0,
+   "line_length": 1.16,
+   "measure_score": 1.0,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "wide",
+      "pitch_lines_visible": "many",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": 5,
+      "slow_motion": false,
+      "confidence": 0.9,
+      "description": "In tile 1, a blue-kit player crosses near the goal line. The ball is cleared to the right wing in tile 3, crossed back in tile 4, and a blue-kit #7 attempts an overhead kick in the penalty box in tile 5, missing the goal.",
+      "shot": 3,
+      "input": "be5e8c707068",
+      "sheet": "43f9ee59b8b2"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "Wide replay of the build-up, cross, and overhead kick.",
+      "number": 3,
+      "main_shots": [
+       0,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "In tile 1, a blue-kit player crosses near the goal line. The ball is cleared to the right wing in tile 3, crossed back in tile 4, and a blue-kit #7 attempts an overhead kick in the penalty box in tile 5, missing the goal.",
+   "contact_frame": 1157,
+   "note": null,
+   "score": 1.0,
+   "in_shortlist": true
+  },
+  {
+   "n": 0,
+   "start": 0,
+   "end": 505,
+   "seconds": 20.24,
+   "motion": 0.0088,
+   "green": 0.798,
+   "line_count": 7.0,
+   "line_length": 1.52,
+   "measure_score": 1.0,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "live_play",
+      "kick_visible": true,
+      "framing": "wide",
+      "pitch_lines_visible": "many",
+      "main_player_visible_fraction": 0.67,
+      "contact_tile": 3,
+      "slow_motion": false,
+      "confidence": 0.85,
+      "description": "A long pass from midfield reaches the left penalty area, where the goalkeeper in dark kit comes off his line to clear the ball under pressure from a blue-shirted attacker, before play continues on the right wing.",
+      "shot": 0,
+      "input": "537cf8c9c90f",
+      "sheet": "a802e33eb1b3"
+     },
+     "verdict": {
+      "kind": "live",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "Live broadcast showing build-up, cross from right, and Ronaldo's overhead kick in the box.",
+      "number": 0,
+      "main_shots": [
+       0,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "live",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "A long pass from midfield reaches the left penalty area, where the goalkeeper in dark kit comes off his line to clear the ball under pressure from a blue-shirted attacker, before play continues on the right wing.",
+   "contact_frame": 210,
+   "note": null,
+   "score": 0.944,
+   "in_shortlist": true
+  },
+  {
+   "n": 4,
+   "start": 1228,
+   "end": 1513,
+   "seconds": 11.44,
+   "motion": 0.0114,
+   "green": 0.91,
+   "line_count": 15.0,
+   "line_length": 3.34,
+   "measure_score": 1.0,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "wide",
+      "pitch_lines_visible": "many",
+      "main_player_visible_fraction": 0.5,
+      "contact_tile": 1,
+      "slow_motion": false,
+      "confidence": 0.8,
+      "description": "Near the touchline, a player in blue (#7) chases the ball as a black-and-white defender clears it. A player in blue dribbles near the left of the penalty area, and the ball is played into the box where a blue player jumps and falls.",
+      "shot": 4,
+      "input": "16965e2137ec",
+      "sheet": "6685b4835f79"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "High behind-goal angle replay of the build-up and overhead kick.",
+      "number": 4,
+      "main_shots": [
+       0,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "Near the touchline, a player in blue (#7) chases the ball as a black-and-white defender clears it. A player in blue dribbles near the left of the penalty area, and the ball is played into the box where a blue player jumps and falls.",
+   "contact_frame": 1251,
+   "note": null,
+   "score": 0.915,
+   "in_shortlist": true
+  },
+  {
+   "n": 8,
+   "start": 2859,
+   "end": 3098,
+   "seconds": 9.6,
+   "motion": 0.0279,
+   "green": 0.421,
+   "line_count": 2.0,
+   "line_length": 0.44,
+   "measure_score": 0.773,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "medium",
+      "pitch_lines_visible": "few",
+      "main_player_visible_fraction": 0.67,
+      "contact_tile": 2,
+      "slow_motion": true,
+      "confidence": 0.95,
+      "description": "A player in a blue kit executes an overhead kick inside the penalty area, sending the ball into the right side of the goal net past the stationary goalkeeper in black, while teammate #17 in blue celebrates.",
+      "shot": 8,
+      "input": "8b9f6ce13901",
+      "sheet": "774b3ff5a581"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "Pitch-level replay of the overhead kick and goal.",
+      "number": 8,
+      "main_shots": [
+       0,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "A player in a blue kit executes an overhead kick inside the penalty area, sending the ball into the right side of the goal net past the stationary goalkeeper in black, while teammate #17 in blue celebrates.",
+   "contact_frame": 2919,
+   "note": null,
+   "score": 0.91,
+   "in_shortlist": true
+  },
+  {
+   "n": 7,
+   "start": 2571,
+   "end": 2858,
+   "seconds": 11.52,
+   "motion": 0.0226,
+   "green": 0.678,
+   "line_count": 4.0,
+   "line_length": 1.13,
+   "measure_score": 1.0,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "medium",
+      "pitch_lines_visible": "many",
+      "main_player_visible_fraction": 0.33,
+      "contact_tile": 3,
+      "slow_motion": true,
+      "confidence": 0.95,
+      "description": "A player in blue #2 crosses the ball into the penalty box, where another player in blue performs an overhead kick, scoring a goal into the bottom-right corner of the net past the goalkeeper in black.",
+      "shot": 7,
+      "input": "f8a2044777a4",
+      "sheet": "e4c301793332"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "Elevated replay showing the cross and overhead kick going into the net.",
+      "number": 7,
+      "main_shots": [
+       0,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "A player in blue #2 crosses the ball into the penalty box, where another player in blue performs an overhead kick, scoring a goal into the bottom-right corner of the net past the goalkeeper in black.",
+   "contact_frame": 2691,
+   "note": null,
+   "score": 0.886,
+   "in_shortlist": true
+  },
+  {
+   "n": 9,
+   "start": 3099,
+   "end": 3353,
+   "seconds": 10.2,
+   "motion": 0.0177,
+   "green": 0.327,
+   "line_count": 4.0,
+   "line_length": 0.99,
+   "measure_score": 0.807,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "wide",
+      "pitch_lines_visible": "many",
+      "main_player_visible_fraction": 0.5,
+      "contact_tile": 2,
+      "slow_motion": true,
+      "confidence": 0.95,
+      "description": "A player in a blue kit performs an overhead kick inside the penalty area, sending the ball past the goalkeeper in black into the net for a goal.",
+      "shot": 9,
+      "input": "2ac78acdb3f7",
+      "sheet": "fca1c231df5e"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "Low angle behind-goal replay of the overhead kick going into the net.",
+      "number": 9,
+      "main_shots": [
+       0,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "A player in a blue kit performs an overhead kick inside the penalty area, sending the ball past the goalkeeper in black into the net for a goal.",
+   "contact_frame": 3162,
+   "note": null,
+   "score": 0.886,
+   "in_shortlist": true
+  },
+  {
+   "n": 5,
+   "start": 1514,
+   "end": 1933,
+   "seconds": 16.8,
+   "motion": 0.0292,
+   "green": 0.869,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.75,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": false,
+      "framing": "medium",
+      "pitch_lines_visible": "few",
+      "main_player_visible_fraction": 0.5,
+      "contact_tile": null,
+      "slow_motion": false,
+      "confidence": 0.8,
+      "description": "A sequence of cuts shows a rolling ball, a kneeling goalkeeper in black #1 by the goal, a blue #2 player dribbling past striped defenders #12 and #30 near the box, a blue player on the ground, and blue players celebrating.",
+      "shot": 5,
+      "input": "9381603c3b10",
+      "sheet": "eb3f53b5e01a"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 0.9,
+      "reason": "Multi-cut replay sequence showing dribbling build-up and Ronaldo landing after the overhead kick.",
+      "number": 5,
+      "main_shots": [
+       0,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": false,
+   "description": "A sequence of cuts shows a rolling ball, a kneeling goalkeeper in black #1 by the goal, a blue #2 player dribbling past striped defenders #12 and #30 near the box, a blue player on the ground, and blue players celebrating.",
+   "contact_frame": null,
+   "note": null,
+   "score": 0.844,
+   "in_shortlist": true
+  },
+  {
+   "n": 6,
+   "start": 1934,
+   "end": 2570,
+   "seconds": 25.48,
+   "motion": 0.0423,
+   "green": 0.212,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.433,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "medium",
+      "pitch_lines_visible": "few",
+      "main_player_visible_fraction": 0.67,
+      "contact_tile": 2,
+      "slow_motion": true,
+      "confidence": 0.85,
+      "description": "A player in a teal kit (Ronaldo, #7) kicks the ball inside the penalty box past a black-and-white defender and the goalkeeper into the net for a goal, then celebrates near the corner flag with teammates.",
+      "shot": 6,
+      "input": "fef5a4d91fc3",
+      "sheet": "ef33ea0ffed9"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 0.95,
+      "reason": "Slow-motion replay from behind the goal showing the ball going in after the kick, followed by celebration.",
+      "number": 6,
+      "main_shots": [
+       0,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "A player in a teal kit (Ronaldo, #7) kicks the ball inside the penalty box past a black-and-white defender and the goalkeeper into the net for a goal, then celebrates near the corner flag with teammates.",
+   "contact_frame": 2093,
+   "note": null,
+   "score": 0.84,
+   "in_shortlist": true
+  },
+  {
+   "n": 1,
+   "start": 506,
+   "end": 577,
+   "seconds": 2.88,
+   "motion": 0.0328,
+   "green": 0.782,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.742,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "celebration",
+      "kick_visible": false,
+      "framing": "medium",
+      "pitch_lines_visible": "few",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": null,
+      "slow_motion": false,
+      "confidence": 0.95,
+      "description": "A player in a blue Real Madrid kit runs across the pitch near a white line, spreading his arms out in celebration while a teammate runs behind him initially. The ball is not visible.",
+      "shot": 1,
+      "input": "f720b4e1df69",
+      "sheet": "f9070581030b"
+     },
+     "verdict": {
+      "kind": "celebration",
+      "shows_main_action": false,
+      "confidence": 1.0,
+      "reason": "Ronaldo running in celebration right after scoring.",
+      "number": 1,
+      "main_shots": [
+       0,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "celebration",
+   "shows_main_action": false,
+   "kick_visible": false,
+   "description": "A player in a blue Real Madrid kit runs across the pitch near a white line, spreading his arms out in celebration while a teammate runs behind him initially. The ball is not visible.",
+   "contact_frame": null,
+   "note": null,
+   "score": 0.32,
+   "in_shortlist": false
+  },
+  {
+   "n": 2,
+   "start": 578,
+   "end": 946,
+   "seconds": 14.76,
+   "motion": 0.0325,
+   "green": 0.166,
+   "line_count": 1.0,
+   "line_length": 0.14,
+   "measure_score": 0.418,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "celebration",
+      "kick_visible": false,
+      "framing": "medium",
+      "pitch_lines_visible": "few",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": null,
+      "slow_motion": false,
+      "confidence": 0.95,
+      "description": "A player in a blue kit runs towards the corner flag to celebrate, where he is joined and hugged by his teammates, including number 12 (Marcelo) and number 4 (Sergio Ramos).",
+      "shot": 2,
+      "input": "56349fc57453",
+      "sheet": "c8b49383accd"
+     },
+     "verdict": {
+      "kind": "celebration",
+      "shows_main_action": false,
+      "confidence": 1.0,
+      "reason": "Ronaldo celebrating at the corner flag with teammates.",
+      "number": 2,
+      "main_shots": [
+       0,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "celebration",
+   "shows_main_action": false,
+   "kick_visible": false,
+   "description": "A player in a blue kit runs towards the corner flag to celebrate, where he is joined and hugged by his teammates, including number 12 (Marcelo) and number 4 (Sergio Ramos).",
+   "contact_frame": null,
+   "note": null,
+   "score": 0.271,
+   "in_shortlist": false
+  },
+  {
+   "n": 13,
+   "start": 3515,
+   "end": 3698,
+   "seconds": 7.36,
+   "motion": 0.0017,
+   "green": 0.151,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.366,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "celebration",
+      "kick_visible": false,
+      "framing": "tight",
+      "pitch_lines_visible": "none",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": null,
+      "slow_motion": true,
+      "confidence": 0.95,
+      "description": "A close-up shot shows a player in a teal Real Madrid kit raising his left fist in celebration in slow motion.",
+      "shot": 13,
+      "input": "819b49398ea6",
+      "sheet": "597a9de40208"
+     },
+     "verdict": {
+      "kind": "celebration",
+      "shows_main_action": false,
+      "confidence": 1.0,
+      "reason": "Close-up slow-motion shot of Ronaldo celebrating.",
+      "number": 13,
+      "main_shots": [
+       0,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "celebration",
+   "shows_main_action": false,
+   "kick_visible": false,
+   "description": "A close-up shot shows a player in a teal Real Madrid kit raising his left fist in celebration in slow motion.",
+   "contact_frame": null,
+   "note": null,
+   "score": 0.263,
+   "in_shortlist": false
+  },
+  {
+   "n": 12,
+   "start": 3436,
+   "end": 3514,
+   "seconds": 3.16,
+   "motion": 0.0031,
+   "green": 0.001,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.201,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "crowd_bench",
+      "kick_visible": false,
+      "framing": "medium",
+      "pitch_lines_visible": "none",
+      "main_player_visible_fraction": 0,
+      "contact_tile": null,
+      "slow_motion": false,
+      "confidence": 0.95,
+      "description": "A group of spectators and possibly non-playing squad members in winter jackets in the stands applauding.",
+      "shot": 12,
+      "input": "f983136fceaf",
+      "sheet": "30879c6912d2"
+     },
+     "verdict": {
+      "kind": "crowd_bench",
+      "shows_main_action": false,
+      "confidence": 1.0,
+      "reason": "Spectators/bench members applauding in the stands.",
+      "number": 12,
+      "main_shots": [
+       0,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "crowd_bench",
+   "shows_main_action": false,
+   "kick_visible": false,
+   "description": "A group of spectators and possibly non-playing squad members in winter jackets in the stands applauding.",
+   "contact_frame": null,
+   "note": null,
+   "score": 0.049,
+   "in_shortlist": false
+  },
+  {
+   "n": 11,
+   "start": 3390,
+   "end": 3435,
+   "seconds": 1.84,
+   "motion": 0.0058,
+   "green": 0.016,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.14,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "crowd_bench",
+      "kick_visible": false,
+      "framing": "tight",
+      "pitch_lines_visible": "none",
+      "main_player_visible_fraction": 0.0,
+      "contact_tile": null,
+      "slow_motion": true,
+      "confidence": 0.95,
+      "description": "Close-up of spectators in the stands clapping their hands, with a blurred crowd in the background.",
+      "shot": 11,
+      "input": "72baca974f8e",
+      "sheet": "efa4ebf3c891"
+     },
+     "verdict": {
+      "kind": "crowd_bench",
+      "shows_main_action": false,
+      "confidence": 1.0,
+      "reason": "Close-up of crowd clapping.",
+      "number": 11,
+      "main_shots": [
+       0,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "crowd_bench",
+   "shows_main_action": false,
+   "kick_visible": false,
+   "description": "Close-up of spectators in the stands clapping their hands, with a blurred crowd in the background.",
+   "contact_frame": null,
+   "note": null,
+   "score": 0.04,
+   "in_shortlist": false
+  },
+  {
+   "n": 10,
+   "start": 3354,
+   "end": 3389,
+   "seconds": 1.44,
+   "motion": 0.0044,
+   "green": 0.004,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.1,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "crowd_bench",
+      "kick_visible": false,
+      "framing": "medium",
+      "pitch_lines_visible": "none",
+      "main_player_visible_fraction": 0,
+      "contact_tile": null,
+      "slow_motion": false,
+      "confidence": 0.95,
+      "description": "A crowd of spectators in the stands, wearing dark coats and black-and-white scarves, stands and applauds.",
+      "shot": 10,
+      "input": "dedd8394d86b",
+      "sheet": "1f012f7509b0"
+     },
+     "verdict": {
+      "kind": "crowd_bench",
+      "shows_main_action": false,
+      "confidence": 1.0,
+      "reason": "Spectators in the stands applauding the goal.",
+      "number": 10,
+      "main_shots": [
+       0,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "crowd_bench",
+   "shows_main_action": false,
+   "kick_visible": false,
+   "description": "A crowd of spectators in the stands, wearing dark coats and black-and-white scarves, stands and applauds.",
+   "contact_frame": null,
+   "note": null,
+   "score": 0.034,
+   "in_shortlist": false
+  }
+ ],
+ "evaluation": {
+  "true_shots": 8,
+  "found": 8,
+  "recall": 1.0,
+  "missed_contacts": [],
+  "true_in_top_n": 8,
+  "shortlisted": 8,
+  "false_candidates": 0,
+  "false_shots": [],
+  "contact_errors": [
+   {
+    "shot": 0,
+    "true": 431,
+    "guess": 210,
+    "error": -221
+   },
+   {
+    "shot": 3,
+    "true": 1178,
+    "guess": 1157,
+    "error": -21
+   },
+   {
+    "shot": 4,
+    "true": 1463,
+    "guess": 1251,
+    "error": -212
+   },
+   {
+    "shot": 6,
+    "true": 2152,
+    "guess": 2093,
+    "error": -59
+   },
+   {
+    "shot": 7,
+    "true": 2704,
+    "guess": 2691,
+    "error": -13
+   },
+   {
+    "shot": 8,
+    "true": 2911,
+    "guess": 2919,
+    "error": 8
+   },
+   {
+    "shot": 9,
+    "true": 3157,
+    "guess": 3162,
+    "error": 5
+   }
+  ],
+  "contact": {
+   "found_with_true_contact": 8,
+   "with_guess": 7,
+   "found_without_guess": 1,
+   "missed": 0
+  },
+  "median_abs_contact_error_frames": 21.0,
+  "truth": "step1/testset"
+ },
+ "picture_baseline": {
+  "true_shots": 8,
+  "found": 8,
+  "recall": 1.0,
+  "missed_contacts": [],
+  "true_in_top_n": 7,
+  "shortlisted": 11,
+  "false_candidates": 3,
+  "false_shots": [
+   1,
+   2,
+   13
+  ],
+  "contact_errors": [],
+  "contact": {
+   "found_with_true_contact": 8,
+   "with_guess": 0,
+   "found_without_guess": 8,
+   "missed": 0
+  },
+  "median_abs_contact_error_frames": null
+ },
+ "model_vs_picture_baseline": "better"
+}

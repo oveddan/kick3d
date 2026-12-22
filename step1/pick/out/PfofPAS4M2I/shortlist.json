@@ -1,0 +1,731 @@
+{
+ "video_id": "PfofPAS4M2I",
+ "shot_source": "testset",
+ "based_on": "model answers and measures (12 of 12 shots described, 12 judged)",
+ "main_action": {
+  "google/gemini-4-argon": {
+   "main_action": "Yellow player (#7) dribbles on the left wing and crosses into the box for a teammate to tap into the goal.",
+   "main_shots": [
+    0,
+    3,
+    8,
+    9
+   ],
+   "clusters": [
+    {
+     "id": 1,
+     "shots": [
+      0,
+      3,
+      8,
+      9
+     ],
+     "action": "Yellow player (#7) dribbles on the left wing and crosses into the box for a teammate to tap into the goal."
+    },
+    {
+     "id": 2,
+     "shots": [
+      1,
+      4,
+      5,
+      7
+     ],
+     "action": "Yellow player receives the ball on the left wing, dribbles into the penalty box, and scores with a right-footed shot."
+    },
+    {
+     "id": 3,
+     "shots": [
+      2,
+      6
+     ],
+     "action": "Yellow player (#8) dribbles centrally outside the box past the referee and scores with a long-range left-footed strike."
+    }
+   ]
+  }
+ },
+ "shortlist": [
+  0,
+  3,
+  8,
+  9,
+  1,
+  2,
+  4,
+  5,
+  7,
+  6
+ ],
+ "ranked": [
+  {
+   "n": 0,
+   "start": 0,
+   "end": 669,
+   "seconds": 11.18,
+   "motion": 0.0038,
+   "green": 0.643,
+   "line_count": 8.0,
+   "line_length": 1.84,
+   "measure_score": 1.0,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "live_play",
+      "kick_visible": true,
+      "framing": "wide",
+      "pitch_lines_visible": "many",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": 3,
+      "slow_motion": false,
+      "confidence": 0.9,
+      "description": "A player in yellow and blue crosses the ball from the left wing into the penalty area, where another yellow-shirted player shoots the ball into the goal to score, then runs toward the sideline to celebrate.",
+      "shot": 0,
+      "input": "9df26f65aa79",
+      "sheet": "b3e455c0218d"
+     },
+     "verdict": {
+      "kind": "live",
+      "shows_main_action": true,
+      "confidence": 0.95,
+      "reason": "Live broadcast of the cross from the left wing and tap-in goal.",
+      "number": 0,
+      "main_shots": [
+       0,
+       3,
+       8,
+       9
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "live",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "A player in yellow and blue crosses the ball from the left wing into the penalty area, where another yellow-shirted player shoots the ball into the goal to score, then runs toward the sideline to celebrate.",
+   "contact_frame": 279,
+   "note": null,
+   "score": 0.979,
+   "in_shortlist": true
+  },
+  {
+   "n": 3,
+   "start": 1432,
+   "end": 1629,
+   "seconds": 3.3,
+   "motion": 0.0043,
+   "green": 0.742,
+   "line_count": 5.0,
+   "line_length": 2.25,
+   "measure_score": 1.0,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "wide",
+      "pitch_lines_visible": "many",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": 5,
+      "slow_motion": true,
+      "confidence": 0.9,
+      "description": "High-angle replay of the penalty area where a cross from the left wing reaches the six-yard box, the goalkeeper in light blue dives, and a player in a yellow shirt taps the ball into the goal.",
+      "shot": 3,
+      "input": "06d1bbce19c4",
+      "sheet": "921f388c5284"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 0.95,
+      "reason": "High-angle replay of the main action cross from the left wing and tap-in.",
+      "number": 3,
+      "main_shots": [
+       0,
+       3,
+       8,
+       9
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "High-angle replay of the penalty area where a cross from the left wing reaches the six-yard box, the goalkeeper in light blue dives, and a player in a yellow shirt taps the ball into the goal.",
+   "contact_frame": 1580,
+   "note": null,
+   "score": 0.979,
+   "in_shortlist": true
+  },
+  {
+   "n": 8,
+   "start": 2704,
+   "end": 3032,
+   "seconds": 5.49,
+   "motion": 0.029,
+   "green": 0.169,
+   "line_count": 1.0,
+   "line_length": 0.11,
+   "measure_score": 0.413,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "medium",
+      "pitch_lines_visible": "few",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": 3,
+      "slow_motion": true,
+      "confidence": 0.9,
+      "description": "A player in a yellow shirt and blue shorts (#7) dribbles the ball along the touchline past a defender in a red shirt and green shorts (#24), keeping the ball in play.",
+      "shot": 8,
+      "input": "c4c968f23d58",
+      "sheet": "4fec8f29726d"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 0.9,
+      "reason": "Close-up replay of #7 dribbling on the left wing in the build-up to the main goal.",
+      "number": 8,
+      "main_shots": [
+       0,
+       3,
+       8,
+       9
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "A player in a yellow shirt and blue shorts (#7) dribbles the ball along the touchline past a defender in a red shirt and green shorts (#24), keeping the ball in play.",
+   "contact_frame": 2841,
+   "note": null,
+   "score": 0.87,
+   "in_shortlist": true
+  },
+  {
+   "n": 9,
+   "start": 3033,
+   "end": 3278,
+   "seconds": 4.1,
+   "motion": 0.053,
+   "green": 0.179,
+   "line_count": 1.0,
+   "line_length": 0.13,
+   "measure_score": 0.429,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "medium",
+      "pitch_lines_visible": "few",
+      "main_player_visible_fraction": 0.33,
+      "contact_tile": 2,
+      "slow_motion": true,
+      "confidence": 0.85,
+      "description": "A player in a yellow shirt and blue shorts kicks the ball from the left side of the penalty area across the goalmouth. In tiles 5 and 6, the ball is seen going into the net for a goal.",
+      "shot": 9,
+      "input": "f81425ed23e6",
+      "sheet": "1edb1bd67a8d"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 0.95,
+      "reason": "Close-up replay of #7 crossing from the left side of the box for the tap-in goal.",
+      "number": 9,
+      "main_shots": [
+       0,
+       3,
+       8,
+       9
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "A player in a yellow shirt and blue shorts kicks the ball from the left side of the penalty area across the goalmouth. In tiles 5 and 6, the ball is seen going into the net for a goal.",
+   "contact_frame": 3094,
+   "note": null,
+   "score": 0.785,
+   "in_shortlist": true
+  },
+  {
+   "n": 1,
+   "start": 670,
+   "end": 1074,
+   "seconds": 6.76,
+   "motion": 0.0011,
+   "green": 0.831,
+   "line_count": 7.0,
+   "line_length": 2.09,
+   "measure_score": 1.0,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "wide",
+      "pitch_lines_visible": "many",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": 5,
+      "slow_motion": false,
+      "confidence": 0.85,
+      "description": "From a high wide angle, players in yellow shirts and blue shorts attack the penalty area on the right against defenders in red, culminating in a close-range shot from inside the box that goes into the goal.",
+      "shot": 1,
+      "input": "484b6703b50a",
+      "sheet": "551c84336e86"
+     },
+     "verdict": {
+      "kind": "other_action",
+      "shows_main_action": false,
+      "confidence": 0.85,
+      "reason": "High-angle replay of a different goal where the left winger dribbles in and shoots.",
+      "number": 1,
+      "main_shots": [
+       0,
+       3,
+       8,
+       9
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "other_action",
+   "shows_main_action": false,
+   "kick_visible": true,
+   "description": "From a high wide angle, players in yellow shirts and blue shorts attack the penalty area on the right against defenders in red, culminating in a close-range shot from inside the box that goes into the goal.",
+   "contact_frame": 973,
+   "note": "kept although rejected: the shot itself shows play or a kick",
+   "score": 0.456,
+   "in_shortlist": true
+  },
+  {
+   "n": 2,
+   "start": 1075,
+   "end": 1431,
+   "seconds": 5.96,
+   "motion": 0.0019,
+   "green": 0.681,
+   "line_count": 7.0,
+   "line_length": 1.8,
+   "measure_score": 1.0,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "wide",
+      "pitch_lines_visible": "many",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": 5,
+      "slow_motion": true,
+      "confidence": 0.85,
+      "description": "High-angle wide view of the penalty area where a player in a red kit passes from the right side of the box to a teammate in red centrally, who kicks the ball past the light-blue goalkeeper into the goal.",
+      "shot": 2,
+      "input": "7dd9d374b303",
+      "sheet": "ac2452bf2e65"
+     },
+     "verdict": {
+      "kind": "other_action",
+      "shows_main_action": false,
+      "confidence": 0.9,
+      "reason": "High-angle replay of a different goal scored from outside the box centrally.",
+      "number": 2,
+      "main_shots": [
+       0,
+       3,
+       8,
+       9
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "other_action",
+   "shows_main_action": false,
+   "kick_visible": true,
+   "description": "High-angle wide view of the penalty area where a player in a red kit passes from the right side of the box to a teammate in red centrally, who kicks the ball past the light-blue goalkeeper into the goal.",
+   "contact_frame": 1342,
+   "note": "kept although rejected: the shot itself shows play or a kick",
+   "score": 0.449,
+   "in_shortlist": true
+  },
+  {
+   "n": 4,
+   "start": 1630,
+   "end": 1874,
+   "seconds": 4.09,
+   "motion": 0.0167,
+   "green": 0.844,
+   "line_count": 4.0,
+   "line_length": 1.24,
+   "measure_score": 1.0,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "medium",
+      "pitch_lines_visible": "few",
+      "main_player_visible_fraction": 0.67,
+      "contact_tile": 1,
+      "slow_motion": true,
+      "confidence": 0.9,
+      "description": "A player in yellow and blue passes the ball near the corner of the penalty area to a teammate in yellow on the wing, who controls it along the penalty box line before being challenged by a defender in red.",
+      "shot": 4,
+      "input": "9de388c79460",
+      "sheet": "afa4f7790ce0"
+     },
+     "verdict": {
+      "kind": "other_action",
+      "shows_main_action": false,
+      "confidence": 0.9,
+      "reason": "Build-up replay of the solo dribble goal from the left wing (leads into S5).",
+      "number": 4,
+      "main_shots": [
+       0,
+       3,
+       8,
+       9
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "other_action",
+   "shows_main_action": false,
+   "kick_visible": true,
+   "description": "A player in yellow and blue passes the ball near the corner of the penalty area to a teammate in yellow on the wing, who controls it along the penalty box line before being challenged by a defender in red.",
+   "contact_frame": 1650,
+   "note": "kept although rejected: the shot itself shows play or a kick",
+   "score": 0.448,
+   "in_shortlist": true
+  },
+  {
+   "n": 5,
+   "start": 1875,
+   "end": 2069,
+   "seconds": 3.25,
+   "motion": 0.0356,
+   "green": 0.274,
+   "line_count": 2.0,
+   "line_length": 0.4,
+   "measure_score": 0.601,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "medium",
+      "pitch_lines_visible": "few",
+      "main_player_visible_fraction": 0.67,
+      "contact_tile": 3,
+      "slow_motion": false,
+      "confidence": 0.9,
+      "description": "A player in a yellow shirt dribbles past red-and-green defenders near the edge of the six-yard box and shoots low past the diving light-blue goalkeeper into the goal.",
+      "shot": 5,
+      "input": "8ec19af3f50b",
+      "sheet": "93ebe42a6dbb"
+     },
+     "verdict": {
+      "kind": "other_action",
+      "shows_main_action": false,
+      "confidence": 0.9,
+      "reason": "Continuation of S4 showing the solo dribble into the box and shot.",
+      "number": 5,
+      "main_shots": [
+       0,
+       3,
+       8,
+       9
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "other_action",
+   "shows_main_action": false,
+   "kick_visible": true,
+   "description": "A player in a yellow shirt dribbles past red-and-green defenders near the edge of the six-yard box and shoots low past the diving light-blue goalkeeper into the goal.",
+   "contact_frame": 1956,
+   "note": "kept although rejected: the shot itself shows play or a kick",
+   "score": 0.388,
+   "in_shortlist": true
+  },
+  {
+   "n": 7,
+   "start": 2514,
+   "end": 2703,
+   "seconds": 3.17,
+   "motion": 0.0312,
+   "green": 0.253,
+   "line_count": 2.0,
+   "line_length": 0.37,
+   "measure_score": 0.571,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "medium",
+      "pitch_lines_visible": "few",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": 3,
+      "slow_motion": true,
+      "confidence": 0.95,
+      "description": "Viewed from behind the net, a player in a yellow shirt and blue shorts shoots with his right foot inside the penalty area, sending the ball into the top of the goal past the diving goalkeeper in light blue.",
+      "shot": 7,
+      "input": "f7eaf41d25a2",
+      "sheet": "961208e25431"
+     },
+     "verdict": {
+      "kind": "other_action",
+      "shows_main_action": false,
+      "confidence": 0.9,
+      "reason": "Behind-the-goal replay of the solo dribble and right-footed shot (matches S4 and S5).",
+      "number": 7,
+      "main_shots": [
+       0,
+       3,
+       8,
+       9
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "other_action",
+   "shows_main_action": false,
+   "kick_visible": true,
+   "description": "Viewed from behind the net, a player in a yellow shirt and blue shorts shoots with his right foot inside the penalty area, sending the ball into the top of the goal past the diving goalkeeper in light blue.",
+   "contact_frame": 2593,
+   "note": "kept although rejected: the shot itself shows play or a kick",
+   "score": 0.384,
+   "in_shortlist": true
+  },
+  {
+   "n": 6,
+   "start": 2070,
+   "end": 2502,
+   "seconds": 7.22,
+   "motion": 0.036,
+   "green": 0.151,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.366,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "medium",
+      "pitch_lines_visible": "none",
+      "main_player_visible_fraction": 0.83,
+      "contact_tile": 5,
+      "slow_motion": true,
+      "confidence": 0.9,
+      "description": "A player in a yellow shirt and blue shorts dribbles the ball across the pitch past teammates (#8, #3) and the referee, then shoots with his left foot; the ball flies into the goal for a goal.",
+      "shot": 6,
+      "input": "8ba4f989d1b8",
+      "sheet": "e87b96d1fafa"
+     },
+     "verdict": {
+      "kind": "other_action",
+      "shows_main_action": false,
+      "confidence": 0.95,
+      "reason": "Field-level replay of #8's long-range left-footed goal from outside the box (matches S2).",
+      "number": 6,
+      "main_shots": [
+       0,
+       3,
+       8,
+       9
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "other_action",
+   "shows_main_action": false,
+   "kick_visible": true,
+   "description": "A player in a yellow shirt and blue shorts dribbles the ball across the pitch past teammates (#8, #3) and the referee, then shoots with his left foot; the ball flies into the goal for a goal.",
+   "contact_frame": 2394,
+   "note": "kept although rejected: the shot itself shows play or a kick",
+   "score": 0.352,
+   "in_shortlist": true
+  },
+  {
+   "n": 10,
+   "start": 3279,
+   "end": 3438,
+   "seconds": 2.67,
+   "motion": 0.0208,
+   "green": 0.708,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.728,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "celebration",
+      "kick_visible": false,
+      "framing": "medium",
+      "pitch_lines_visible": "few",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": null,
+      "slow_motion": true,
+      "confidence": 0.95,
+      "description": "A player in a yellow shirt with number 7 (Vini Jr) and blue shorts runs across the pitch with his arms outstretched in celebration, followed briefly by a teammate in yellow. The ball is not visible.",
+      "shot": 10,
+      "input": "bcfd97b69bab",
+      "sheet": "e1fb29c51590"
+     },
+     "verdict": {
+      "kind": "celebration",
+      "shows_main_action": false,
+      "confidence": 0.95,
+      "reason": "Medium slow-motion shot of #7 celebrating with arms outstretched.",
+      "number": 10,
+      "main_shots": [
+       0,
+       3,
+       8,
+       9
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "celebration",
+   "shows_main_action": false,
+   "kick_visible": false,
+   "description": "A player in a yellow shirt with number 7 (Vini Jr) and blue shorts runs across the pitch with his arms outstretched in celebration, followed briefly by a teammate in yellow. The ball is not visible.",
+   "contact_frame": null,
+   "note": null,
+   "score": 0.328,
+   "in_shortlist": false
+  },
+  {
+   "n": 11,
+   "start": 3439,
+   "end": 3686,
+   "seconds": 4.14,
+   "motion": 0.0217,
+   "green": 0.063,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.269,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "celebration",
+      "kick_visible": false,
+      "framing": "tight",
+      "pitch_lines_visible": "none",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": null,
+      "slow_motion": true,
+      "confidence": 0.95,
+      "description": "A player in a yellow shirt with green trim, number 7 (Vini Jr.), walks with his arms outstretched in celebration, momentarily obscured by a figure in black.",
+      "shot": 11,
+      "input": "149622ef4166",
+      "sheet": "86cdd64e3d15"
+     },
+     "verdict": {
+      "kind": "celebration",
+      "shows_main_action": false,
+      "confidence": 0.95,
+      "reason": "Tight slow-motion shot of #7 celebrating.",
+      "number": 11,
+      "main_shots": [
+       0,
+       3,
+       8,
+       9
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "celebration",
+   "shows_main_action": false,
+   "kick_visible": false,
+   "description": "A player in a yellow shirt with green trim, number 7 (Vini Jr.), walks with his arms outstretched in celebration, momentarily obscured by a figure in black.",
+   "contact_frame": null,
+   "note": null,
+   "score": 0.259,
+   "in_shortlist": false
+  }
+ ],
+ "evaluation": {
+  "true_shots": 10,
+  "found": 10,
+  "recall": 1.0,
+  "missed_contacts": [],
+  "true_in_top_n": 10,
+  "shortlisted": 10,
+  "false_candidates": 0,
+  "false_shots": [],
+  "contact_errors": [
+   {
+    "shot": 5,
+    "true": 1972,
+    "guess": 1956,
+    "error": -16
+   },
+   {
+    "shot": 7,
+    "true": 2630,
+    "guess": 2593,
+    "error": -37
+   },
+   {
+    "shot": 9,
+    "true": 3092,
+    "guess": 3094,
+    "error": 2
+   }
+  ],
+  "contact": {
+   "found_with_true_contact": 3,
+   "with_guess": 3,
+   "found_without_guess": 0,
+   "missed": 0
+  },
+  "median_abs_contact_error_frames": 16.0,
+  "truth": "step1/testset"
+ },
+ "picture_baseline": {
+  "true_shots": 10,
+  "found": 10,
+  "recall": 1.0,
+  "missed_contacts": [],
+  "true_in_top_n": 9,
+  "shortlisted": 11,
+  "false_candidates": 1,
+  "false_shots": [
+   10
+  ],
+  "contact_errors": [],
+  "contact": {
+   "found_with_true_contact": 3,
+   "with_guess": 0,
+   "found_without_guess": 3,
+   "missed": 0
+  },
+  "median_abs_contact_error_frames": null
+ },
+ "model_vs_picture_baseline": "better"
+}

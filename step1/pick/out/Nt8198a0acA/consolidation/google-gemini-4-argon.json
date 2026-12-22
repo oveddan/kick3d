@@ -1,0 +1,134 @@
+{
+ "clusters": [
+  {
+   "id": 1,
+   "shots": [
+    0,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "action": "Cristiano Ronaldo (#7) in blue Real Madrid kit scores an overhead bicycle kick into the bottom-right corner following a cross from the right wing."
+  }
+ ],
+ "main_cluster": 1,
+ "main_action": "Cristiano Ronaldo (#7) in blue Real Madrid kit scores an overhead bicycle kick into the bottom-right corner following a cross from the right wing.",
+ "main_shots": [
+  0,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "shots": {
+  "0": {
+   "kind": "live",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Live broadcast showing build-up, cross from right, and Ronaldo's overhead kick in the box."
+  },
+  "1": {
+   "kind": "celebration",
+   "shows_main_action": false,
+   "confidence": 1.0,
+   "reason": "Ronaldo running in celebration right after scoring."
+  },
+  "2": {
+   "kind": "celebration",
+   "shows_main_action": false,
+   "confidence": 1.0,
+   "reason": "Ronaldo celebrating at the corner flag with teammates."
+  },
+  "3": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Wide replay of the build-up, cross, and overhead kick."
+  },
+  "4": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "High behind-goal angle replay of the build-up and overhead kick."
+  },
+  "5": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 0.9,
+   "reason": "Multi-cut replay sequence showing dribbling build-up and Ronaldo landing after the overhead kick."
+  },
+  "6": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 0.95,
+   "reason": "Slow-motion replay from behind the goal showing the ball going in after the kick, followed by celebration."
+  },
+  "7": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Elevated replay showing the cross and overhead kick going into the net."
+  },
+  "8": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Pitch-level replay of the overhead kick and goal."
+  },
+  "9": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Low angle behind-goal replay of the overhead kick going into the net."
+  },
+  "10": {
+   "kind": "crowd_bench",
+   "shows_main_action": false,
+   "confidence": 1.0,
+   "reason": "Spectators in the stands applauding the goal."
+  },
+  "11": {
+   "kind": "crowd_bench",
+   "shows_main_action": false,
+   "confidence": 1.0,
+   "reason": "Close-up of crowd clapping."
+  },
+  "12": {
+   "kind": "crowd_bench",
+   "shows_main_action": false,
+   "confidence": 1.0,
+   "reason": "Spectators/bench members applauding in the stands."
+  },
+  "13": {
+   "kind": "celebration",
+   "shows_main_action": false,
+   "confidence": 1.0,
+   "reason": "Close-up slow-motion shot of Ronaldo celebrating."
+  }
+ },
+ "model": "google/gemini-4-argon",
+ "input": "cb7671bc20a6",
+ "ranges": {
+  "0": "0-505",
+  "1": "506-577",
+  "2": "578-946",
+  "3": "947-1227",
+  "4": "1228-1513",
+  "5": "1514-1933",
+  "6": "1934-2570",
+  "7": "2571-2858",
+  "8": "2859-3098",
+  "9": "3099-3353",
+  "10": "3354-3389",
+  "11": "3390-3435",
+  "12": "3436-3514",
+  "13": "3515-3698"
+ }
+}

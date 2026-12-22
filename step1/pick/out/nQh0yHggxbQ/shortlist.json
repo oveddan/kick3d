@@ -1,0 +1,920 @@
+{
+ "video_id": "nQh0yHggxbQ",
+ "shot_source": "testset",
+ "based_on": "model answers and measures (14 of 14 shots described, 14 judged)",
+ "main_action": {
+  "google/gemini-4-argon": {
+   "main_action": "Build-up from midfield into the left box where #11 Pulisic scores from close range on the follow-up past the blue-shirted goalkeeper.",
+   "main_shots": [
+    0,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "clusters": [
+    {
+     "id": 1,
+     "shots": [
+      0,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "action": "Build-up from midfield into the left box where #11 Pulisic scores from close range on the follow-up past the blue-shirted goalkeeper."
+    }
+   ]
+  }
+ },
+ "shortlist": [
+  0,
+  5,
+  9,
+  6,
+  10,
+  11,
+  8,
+  12,
+  7
+ ],
+ "ranked": [
+  {
+   "n": 0,
+   "start": 0,
+   "end": 544,
+   "seconds": 10.9,
+   "motion": 0.0041,
+   "green": 0.735,
+   "line_count": 8.0,
+   "line_length": 1.47,
+   "measure_score": 1.0,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "live_play",
+      "kick_visible": true,
+      "framing": "wide",
+      "pitch_lines_visible": "many",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": 5,
+      "slow_motion": false,
+      "confidence": 0.9,
+      "description": "Following play around the centre circle, the ball is played forward into the penalty area where an attacker in red and white controls it and shoots past the diving blue-shirted goalkeeper into the net to score a goal.",
+      "shot": 0,
+      "input": "4fe9a0071a36",
+      "sheet": "c5594bcad597"
+     },
+     "verdict": {
+      "kind": "live",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "Live broadcast angle of the midfield build-up, box entry, and goal into the left net.",
+      "number": 0,
+      "main_shots": [
+       0,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "live",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "Following play around the centre circle, the ball is played forward into the penalty area where an attacker in red and white controls it and shoots past the diving blue-shirted goalkeeper into the net to score a goal.",
+   "contact_frame": 408,
+   "note": null,
+   "score": 1.0,
+   "in_shortlist": true
+  },
+  {
+   "n": 5,
+   "start": 1782,
+   "end": 2059,
+   "seconds": 5.56,
+   "motion": 0.0046,
+   "green": 0.819,
+   "line_count": 7.0,
+   "line_length": 1.43,
+   "measure_score": 1.0,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "live_play",
+      "kick_visible": true,
+      "framing": "wide",
+      "pitch_lines_visible": "many",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": 5,
+      "slow_motion": false,
+      "confidence": 0.9,
+      "description": "A player in red and black stripes and white shorts runs onto a long ball, dribbles into the left penalty area, and shoots; the goalkeeper in light blue saves the ball, sending it high to the right.",
+      "shot": 5,
+      "input": "4b245372acb5",
+      "sheet": "9185ea896381"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 0.95,
+      "reason": "Wide replay showing the initial through-ball and shot in the penalty area before the rebound.",
+      "number": 5,
+      "main_shots": [
+       0,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "A player in red and black stripes and white shorts runs onto a long ball, dribbles into the left penalty area, and shoots; the goalkeeper in light blue saves the ball, sending it high to the right.",
+   "contact_frame": 1990,
+   "note": null,
+   "score": 0.979,
+   "in_shortlist": true
+  },
+  {
+   "n": 9,
+   "start": 4025,
+   "end": 4698,
+   "seconds": 13.48,
+   "motion": 0.0027,
+   "green": 0.782,
+   "line_count": 7.0,
+   "line_length": 2.47,
+   "measure_score": 1.0,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "wide",
+      "pitch_lines_visible": "many",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": 3,
+      "slow_motion": false,
+      "confidence": 0.8,
+      "description": "An extreme overhead wide tactical view of the entire pitch shows players in white and dark kits moving from the halfway line toward the left penalty area, where a shot is taken into the left goal.",
+      "shot": 9,
+      "input": "678b2bcdef79",
+      "sheet": "238a551150c1"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 0.95,
+      "reason": "Extreme wide tactical overhead replay of the entire goal sequence into the left net.",
+      "number": 9,
+      "main_shots": [
+       0,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "An extreme overhead wide tactical view of the entire pitch shows players in white and dark kits moving from the halfway line toward the left penalty area, where a shot is taken into the left goal.",
+   "contact_frame": 4305,
+   "note": null,
+   "score": 0.979,
+   "in_shortlist": true
+  },
+  {
+   "n": 6,
+   "start": 2074,
+   "end": 2413,
+   "seconds": 6.8,
+   "motion": 0.014,
+   "green": 0.25,
+   "line_count": 1.0,
+   "line_length": 0.21,
+   "measure_score": 0.528,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "medium",
+      "pitch_lines_visible": "few",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": 4,
+      "slow_motion": true,
+      "confidence": 0.9,
+      "description": "In slow motion, player #11 in red-and-black stripes controls the ball near the right goalpost and shoots right-footed from close range past the light-blue goalkeeper into the net, while #9 in red-and-black and defenders in black-and-white stripes watch.",
+      "shot": 6,
+      "input": "938a372190cb",
+      "sheet": "9446cc76f533"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "Slow-motion pitch-level replay from behind showing #11 Pulisic slotting the rebound past the keeper.",
+      "number": 6,
+      "main_shots": [
+       0,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "In slow motion, player #11 in red-and-black stripes controls the ball near the right goalpost and shoots right-footed from close range past the light-blue goalkeeper into the net, while #9 in red-and-black and defenders in black-and-white stripes watch.",
+   "contact_frame": 2272,
+   "note": null,
+   "score": 0.929,
+   "in_shortlist": true
+  },
+  {
+   "n": 10,
+   "start": 4699,
+   "end": 5311,
+   "seconds": 12.26,
+   "motion": 0.0083,
+   "green": 0.704,
+   "line_count": 6.0,
+   "line_length": 1.74,
+   "measure_score": 1.0,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "wide",
+      "pitch_lines_visible": "many",
+      "main_player_visible_fraction": 0.67,
+      "contact_tile": 3,
+      "slow_motion": false,
+      "confidence": 0.9,
+      "description": "A player in a red-and-black striped shirt takes a free kick from near the halfway line, kicking the ball over the goalkeeper in light blue and into the goal.",
+      "shot": 10,
+      "input": "c522824e2209",
+      "sheet": "27079c63722e"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 0.95,
+      "reason": "High wide replay from the midfield pass to the goal and celebration.",
+      "number": 10,
+      "main_shots": [
+       0,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "A player in a red-and-black striped shirt takes a free kick from near the halfway line, kicking the ball over the goalkeeper in light blue and into the goal.",
+   "contact_frame": 4954,
+   "note": null,
+   "score": 0.925,
+   "in_shortlist": true
+  },
+  {
+   "n": 11,
+   "start": 5312,
+   "end": 5944,
+   "seconds": 12.66,
+   "motion": 0.0035,
+   "green": 0.833,
+   "line_count": 4.0,
+   "line_length": 1.0,
+   "measure_score": 1.0,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "live_play",
+      "kick_visible": true,
+      "framing": "wide",
+      "pitch_lines_visible": "many",
+      "main_player_visible_fraction": 0.5,
+      "contact_tile": 5,
+      "slow_motion": false,
+      "confidence": 0.85,
+      "description": "Players in red-and-black striped shirts and white shorts build up play from midfield into the left penalty area, where an attacker dribbles one-on-one towards the goalkeeper before defenders and the keeper converge inside the box.",
+      "shot": 11,
+      "input": "a4d2396aab3e",
+      "sheet": "1ff3a1f50f49"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 0.95,
+      "reason": "High wide replay of the build-up and penalty box scramble leading to the goal.",
+      "number": 11,
+      "main_shots": [
+       0,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "Players in red-and-black striped shirts and white shorts build up play from midfield into the left penalty area, where an attacker dribbles one-on-one towards the goalkeeper before defenders and the keeper converge inside the box.",
+   "contact_frame": 5786,
+   "note": null,
+   "score": 0.898,
+   "in_shortlist": true
+  },
+  {
+   "n": 8,
+   "start": 3218,
+   "end": 4024,
+   "seconds": 16.14,
+   "motion": 0.0104,
+   "green": 0.431,
+   "line_count": 2.0,
+   "line_length": 0.41,
+   "measure_score": 0.777,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "live_play",
+      "kick_visible": true,
+      "framing": "medium",
+      "pitch_lines_visible": "many",
+      "main_player_visible_fraction": 0.67,
+      "contact_tile": 5,
+      "slow_motion": false,
+      "confidence": 0.9,
+      "description": "Following a goal kick, a player in a red-and-black striped shirt and white shorts (#11) controls the ball on his thigh near the touchline and passes it with his right foot.",
+      "shot": 8,
+      "input": "372424775072",
+      "sheet": "d0860a6631b3"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 0.9,
+      "reason": "Iso-cam replay tracking #11 Pulisic from the touchline pass through to the finish in the box.",
+      "number": 8,
+      "main_shots": [
+       0,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "Following a goal kick, a player in a red-and-black striped shirt and white shorts (#11) controls the ball on his thigh near the touchline and passes it with his right foot.",
+   "contact_frame": 3823,
+   "note": null,
+   "score": 0.874,
+   "in_shortlist": true
+  },
+  {
+   "n": 12,
+   "start": 5945,
+   "end": 7155,
+   "seconds": 24.22,
+   "motion": 0.012,
+   "green": 0.698,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.75,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "celebration",
+      "kick_visible": true,
+      "framing": "medium",
+      "pitch_lines_visible": "few",
+      "main_player_visible_fraction": 0.67,
+      "contact_tile": 3,
+      "slow_motion": false,
+      "confidence": 0.9,
+      "description": "A player in a red-and-black striped shirt (#11, Pulisic) kicks a bouncing ball on the pitch and then celebrates with teammates (#9, G. Ramos, and others) in red-and-black striped shirts.",
+      "shot": 12,
+      "input": "eaeb28886228",
+      "sheet": "cb11cd0c7090"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 0.9,
+      "reason": "Iso-cam replay starting on midfield pass, cutting to #11 Pulisic finishing and celebrating.",
+      "number": 12,
+      "main_shots": [
+       0,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "A player in a red-and-black striped shirt (#11, Pulisic) kicks a bouncing ball on the pitch and then celebrates with teammates (#9, G. Ramos, and others) in red-and-black striped shirts.",
+   "contact_frame": 6449,
+   "note": null,
+   "score": 0.87,
+   "in_shortlist": true
+  },
+  {
+   "n": 7,
+   "start": 2414,
+   "end": 3216,
+   "seconds": 16.06,
+   "motion": 0.0337,
+   "green": 0.104,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.314,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "celebration",
+      "kick_visible": true,
+      "framing": "medium",
+      "pitch_lines_visible": "none",
+      "main_player_visible_fraction": 0.83,
+      "contact_tile": 2,
+      "slow_motion": false,
+      "confidence": 0.9,
+      "description": "A player in red and black stripes (#11) kicks the ball near the goal line while guarded by #16 in white and black stripes, then runs away celebrating with teammates including #23 near the advertising boards.",
+      "shot": 7,
+      "input": "fca382f5499d",
+      "sheet": "feabd8fe96ac"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 0.95,
+      "reason": "Tight replay of #11 striking the ball near #16 and immediately celebrating with #23 Tomori.",
+      "number": 7,
+      "main_shots": [
+       0,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "A player in red and black stripes (#11) kicks the ball near the goal line while guarded by #16 in white and black stripes, then runs away celebrating with teammates including #23 near the advertising boards.",
+   "contact_frame": 2614,
+   "note": null,
+   "score": 0.848,
+   "in_shortlist": true
+  },
+  {
+   "n": 2,
+   "start": 637,
+   "end": 860,
+   "seconds": 4.48,
+   "motion": 0.0315,
+   "green": 0.033,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.236,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "celebration",
+      "kick_visible": false,
+      "framing": "medium",
+      "pitch_lines_visible": "none",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": null,
+      "slow_motion": false,
+      "confidence": 0.95,
+      "description": "Three players in red-and-black striped shirts and white shorts (including Tomori #23 and #9) hug and celebrate together near the pitch-side advertising boards in front of the crowd.",
+      "shot": 2,
+      "input": "1c05aff3e9f6",
+      "sheet": "0923fd639b95"
+     },
+     "verdict": {
+      "kind": "celebration",
+      "shows_main_action": false,
+      "confidence": 1.0,
+      "reason": "Players including #23 Tomori and #11 Pulisic hugging near the advertising boards.",
+      "number": 2,
+      "main_shots": [
+       0,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "celebration",
+   "shows_main_action": false,
+   "kick_visible": false,
+   "description": "Three players in red-and-black striped shirts and white shorts (including Tomori #23 and #9) hug and celebrate together near the pitch-side advertising boards in front of the crowd.",
+   "contact_frame": null,
+   "note": null,
+   "score": 0.244,
+   "in_shortlist": false
+  },
+  {
+   "n": 1,
+   "start": 545,
+   "end": 636,
+   "seconds": 1.84,
+   "motion": 0.0559,
+   "green": 0.004,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.127,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "celebration",
+      "kick_visible": false,
+      "framing": "tight",
+      "pitch_lines_visible": "none",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": null,
+      "slow_motion": false,
+      "confidence": 0.95,
+      "description": "Close-up of player number 11 (Pulisic) in a red and black striped kit running and celebrating with a smiling teammate in front of the stadium crowd.",
+      "shot": 1,
+      "input": "2a7ca773a08a",
+      "sheet": "d6db90cc0d2f"
+     },
+     "verdict": {
+      "kind": "celebration",
+      "shows_main_action": false,
+      "confidence": 1.0,
+      "reason": "Close-up of scorer #11 Pulisic celebrating with a teammate.",
+      "number": 1,
+      "main_shots": [
+       0,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "celebration",
+   "shows_main_action": false,
+   "kick_visible": false,
+   "description": "Close-up of player number 11 (Pulisic) in a red and black striped kit running and celebrating with a smiling teammate in front of the stadium crowd.",
+   "contact_frame": null,
+   "note": null,
+   "score": 0.227,
+   "in_shortlist": false
+  },
+  {
+   "n": 4,
+   "start": 1082,
+   "end": 1781,
+   "seconds": 14.0,
+   "motion": 0.0263,
+   "green": 0.009,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.21,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "celebration",
+      "kick_visible": false,
+      "framing": "tight",
+      "pitch_lines_visible": "none",
+      "main_player_visible_fraction": 0.83,
+      "contact_tile": null,
+      "slow_motion": false,
+      "confidence": 0.95,
+      "description": "Players in red-and-black striped shirts (including numbers 31 Pavlovi\u0107, 33 Bartesaghi, and 14 Modri\u0107) gather in a group, hugging and patting each other in celebration, then disperse.",
+      "shot": 4,
+      "input": "941fdd753778",
+      "sheet": "5e857c4fa189"
+     },
+     "verdict": {
+      "kind": "celebration",
+      "shows_main_action": false,
+      "confidence": 1.0,
+      "reason": "Group celebration huddle with #31 Pavlovi\u0107, #14 Modri\u0107, and #11 Pulisic.",
+      "number": 4,
+      "main_shots": [
+       0,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "celebration",
+   "shows_main_action": false,
+   "kick_visible": false,
+   "description": "Players in red-and-black striped shirts (including numbers 31 Pavlovi\u0107, 33 Bartesaghi, and 14 Modri\u0107) gather in a group, hugging and patting each other in celebration, then disperse.",
+   "contact_frame": null,
+   "note": null,
+   "score": 0.211,
+   "in_shortlist": false
+  },
+  {
+   "n": 3,
+   "start": 861,
+   "end": 1081,
+   "seconds": 4.42,
+   "motion": 0.0071,
+   "green": 0.266,
+   "line_count": 3.0,
+   "line_length": 1.07,
+   "measure_score": 0.743,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "crowd_bench",
+      "kick_visible": false,
+      "framing": "wide",
+      "pitch_lines_visible": "many",
+      "main_player_visible_fraction": 0,
+      "contact_tile": null,
+      "slow_motion": false,
+      "confidence": 0.9,
+      "description": "View from the stadium stands showing spectators in the foreground, some filming with phones, while players move in the distance near the far penalty area on the pitch.",
+      "shot": 3,
+      "input": "96a6b7d0ff2c",
+      "sheet": "4fb1a56343f9"
+     },
+     "verdict": {
+      "kind": "crowd_bench",
+      "shows_main_action": false,
+      "confidence": 0.85,
+      "reason": "Fan-stand angle showing spectators filming as players celebrate in the distance.",
+      "number": 3,
+      "main_shots": [
+       0,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "crowd_bench",
+   "shows_main_action": false,
+   "kick_visible": false,
+   "description": "View from the stadium stands showing spectators in the foreground, some filming with phones, while players move in the distance near the far penalty area on the pitch.",
+   "contact_frame": null,
+   "note": null,
+   "score": 0.191,
+   "in_shortlist": false
+  },
+  {
+   "n": 13,
+   "start": 7183,
+   "end": 7753,
+   "seconds": 11.42,
+   "motion": 0.0032,
+   "green": 0.004,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.204,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "graphic",
+      "kick_visible": false,
+      "framing": "wide",
+      "pitch_lines_visible": "none",
+      "main_player_visible_fraction": 0,
+      "contact_tile": null,
+      "slow_motion": false,
+      "confidence": 1.0,
+      "description": "An animated graphic screen with glowing blue V-shaped chevron patterns and the word SUBSCRIBE on the right side.",
+      "shot": 13,
+      "input": "f10cd87ed4ef",
+      "sheet": "d917292a6bdc"
+     },
+     "verdict": {
+      "kind": "graphic",
+      "shows_main_action": false,
+      "confidence": 1.0,
+      "reason": "End-screen subscribe graphic.",
+      "number": 13,
+      "main_shots": [
+       0,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "graphic",
+   "shows_main_action": false,
+   "kick_visible": false,
+   "description": "An animated graphic screen with glowing blue V-shaped chevron patterns and the word SUBSCRIBE on the right side.",
+   "contact_frame": null,
+   "note": null,
+   "score": 0.031,
+   "in_shortlist": false
+  }
+ ],
+ "evaluation": {
+  "true_shots": 9,
+  "found": 9,
+  "recall": 1.0,
+  "missed_contacts": [],
+  "true_in_top_n": 9,
+  "shortlisted": 9,
+  "false_candidates": 0,
+  "false_shots": [],
+  "contact_errors": [
+   {
+    "shot": 0,
+    "true": 388,
+    "guess": 408,
+    "error": 20
+   },
+   {
+    "shot": 5,
+    "true": 1977,
+    "guess": 1990,
+    "error": 13
+   },
+   {
+    "shot": 6,
+    "true": 2302,
+    "guess": 2272,
+    "error": -30
+   },
+   {
+    "shot": 7,
+    "true": 2613,
+    "guess": 2614,
+    "error": 1
+   },
+   {
+    "shot": 8,
+    "true": 3836,
+    "guess": 3823,
+    "error": -13
+   },
+   {
+    "shot": 10,
+    "true": 5112,
+    "guess": 4954,
+    "error": -158
+   },
+   {
+    "shot": 12,
+    "true": 6480,
+    "guess": 6449,
+    "error": -31
+   }
+  ],
+  "contact": {
+   "found_with_true_contact": 7,
+   "with_guess": 7,
+   "found_without_guess": 0,
+   "missed": 0
+  },
+  "median_abs_contact_error_frames": 20.0,
+  "truth": "step1/testset"
+ },
+ "picture_baseline": {
+  "true_shots": 9,
+  "found": 8,
+  "recall": 0.889,
+  "missed_contacts": [
+   2613
+  ],
+  "true_in_top_n": 8,
+  "shortlisted": 9,
+  "false_candidates": 1,
+  "false_shots": [
+   3
+  ],
+  "contact_errors": [],
+  "contact": {
+   "found_with_true_contact": 6,
+   "with_guess": 0,
+   "found_without_guess": 6,
+   "missed": 1
+  },
+  "median_abs_contact_error_frames": null
+ },
+ "model_vs_picture_baseline": "better"
+}
