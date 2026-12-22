@@ -1,0 +1,455 @@
+{
+ "model": "google/gemini-4-argon",
+ "prompt_version": "v2",
+ "temperature": 0,
+ "prompts": {
+  "coarse": "This is a contact sheet of %d frames evenly spaced through one shot of a football (soccer) video, in time order, tiles numbered 1..%d, left to right then top to bottom. In this shot a player performs an overhead (bicycle) kick.\nWhich tile is nearest the moment the kicker's boot strikes the ball?\nAlso give a box, inside that tile, around the kicker and the ball.\nReply with strict JSON only: {\"contact_tile\": 1..%d, \"box\": [ymin, xmin, ymax, xmax] in 0..1000 of that one tile, \"confidence\": number 0..1}",
+  "fine": "This is a contact sheet of %d consecutive video frames, in time order, tiles numbered 1..%d, left to right then top to bottom, cropped around a player performing an overhead (bicycle) kick.\nWhich tile is the moment the kicker's boot strikes the ball? Look at where the ball is relative to the boot, and at where the ball's direction of travel changes: once the ball is moving away from the boot, contact was earlier.\nReply with strict JSON only: {\"contact_tile\": 1..%d, or null if the boot never meets the ball in these frames, \"confidence\": number 0..1}",
+  "box_v2": "This is one frame of a football (soccer) video, around the moment a player performs an overhead (bicycle) kick.\nGive a box around that player and the ball.\nReply with strict JSON only: {\"box\": [ymin, xmin, ymax, xmax] in 0..1000 of this picture, or null if you cannot tell which player}",
+  "split_note_v2": "\nThe tiles are spread over several pictures, in order; the numbers run on from one picture to the next."
+ },
+ "shots": {
+  "P live": [
+   {
+    "run": 1,
+    "coarse_frame": 283,
+    "crop": [
+     126,
+     363,
+     768,
+     432
+    ],
+    "frame": null,
+    "confidence": 0.9,
+    "cost": 0.03954
+   },
+   {
+    "run": 2,
+    "coarse_frame": 283,
+    "crop": [
+     125,
+     363,
+     768,
+     432
+    ],
+    "frame": null,
+    "confidence": 0.9,
+    "cost": 0.03613
+   },
+   {
+    "run": 3,
+    "coarse_frame": 283,
+    "crop": [
+     126,
+     363,
+     768,
+     432
+    ],
+    "frame": 276,
+    "confidence": 0.85,
+    "cost": 0.03198
+   }
+  ],
+  "P front": [
+   {
+    "run": 1,
+    "coarse_frame": 2687,
+    "crop": [
+     38,
+     42,
+     1846,
+     1038
+    ],
+    "frame": null,
+    "confidence": 0.95,
+    "cost": 0.03586
+   },
+   {
+    "run": 2,
+    "coarse_frame": 2661,
+    "crop": [
+     154,
+     410,
+     768,
+     432
+    ],
+    "frame": 2664,
+    "confidence": 0.98,
+    "cost": 0.04181
+   },
+   {
+    "run": 3,
+    "coarse_frame": 2687,
+    "crop": [
+     38,
+     42,
+     1846,
+     1038
+    ],
+    "frame": null,
+    "confidence": 0.95,
+    "cost": 0.03356
+   }
+  ],
+  "P side": [
+   {
+    "run": 1,
+    "coarse_frame": 3210,
+    "crop": [
+     614,
+     272,
+     768,
+     432
+    ],
+    "frame": 3206,
+    "confidence": 0.9,
+    "cost": 0.03406
+   },
+   {
+    "run": 2,
+    "coarse_frame": 3210,
+    "crop": [
+     477,
+     192,
+     783,
+     440
+    ],
+    "frame": null,
+    "confidence": 0.95,
+    "cost": 0.03809
+   },
+   {
+    "run": 3,
+    "coarse_frame": 3210,
+    "crop": [
+     614,
+     271,
+     768,
+     432
+    ],
+    "frame": 3206,
+    "confidence": 0.9,
+    "cost": 0.04095
+   }
+  ],
+  "P low": [
+   {
+    "run": 1,
+    "coarse_frame": 3652,
+    "crop": [
+     252,
+     142,
+     1668,
+     938
+    ],
+    "frame": 3654,
+    "confidence": 0.95,
+    "cost": 0.04768
+   },
+   {
+    "run": 2,
+    "coarse_frame": 3652,
+    "crop": [
+     252,
+     142,
+     1668,
+     938
+    ],
+    "frame": null,
+    "confidence": 0.95,
+    "cost": 0.03484
+   },
+   {
+    "run": 3,
+    "coarse_frame": 3652,
+    "crop": [
+     252,
+     142,
+     1668,
+     938
+    ],
+    "frame": null,
+    "confidence": 0.95,
+    "cost": 0.0398
+   }
+  ],
+  "P in-goal": [
+   {
+    "run": 1,
+    "coarse_frame": 3918,
+    "crop": [
+     869,
+     90,
+     768,
+     432
+    ],
+    "frame": null,
+    "confidence": 0.95,
+    "cost": 0.04324
+   },
+   {
+    "run": 2,
+    "coarse_frame": 3918,
+    "crop": [
+     870,
+     91,
+     768,
+     432
+    ],
+    "frame": null,
+    "confidence": 0.9,
+    "cost": 0.03561
+   },
+   {
+    "run": 3,
+    "coarse_frame": 3918,
+    "crop": [
+     868,
+     89,
+     768,
+     432
+    ],
+    "frame": null,
+    "confidence": 0.95,
+    "cost": 0.03927
+   }
+  ],
+  "P close-up": [
+   {
+    "run": 1,
+    "coarse_frame": 4362,
+    "crop": [
+     0,
+     0,
+     1920,
+     1080
+    ],
+    "frame": 4362,
+    "confidence": 0.98,
+    "cost": 0.04034
+   },
+   {
+    "run": 2,
+    "coarse_frame": 4362,
+    "crop": [
+     0,
+     0,
+     1920,
+     1080
+    ],
+    "frame": 4362,
+    "confidence": 0.95,
+    "cost": 0.03454
+   },
+   {
+    "run": 3,
+    "coarse_frame": 4362,
+    "crop": [
+     0,
+     0,
+     1920,
+     1080
+    ],
+    "frame": 4362,
+    "confidence": 0.95,
+    "cost": 0.03328
+   }
+  ],
+  "R live": [
+   {
+    "run": 1,
+    "coarse_frame": 428,
+    "crop": [
+     581,
+     254,
+     768,
+     432
+    ],
+    "frame": 431,
+    "confidence": 0.98,
+    "cost": 0.04668
+   },
+   {
+    "run": 2,
+    "coarse_frame": 428,
+    "crop": [
+     582,
+     254,
+     768,
+     432
+    ],
+    "frame": 431,
+    "confidence": 0.98,
+    "cost": 0.03839
+   },
+   {
+    "run": 3,
+    "coarse_frame": 428,
+    "crop": [
+     583,
+     254,
+     768,
+     432
+    ],
+    "frame": 431,
+    "confidence": 0.98,
+    "cost": 0.03661
+   }
+  ],
+  "R high_wide": [
+   {
+    "run": 1,
+    "coarse_frame": 1177,
+    "crop": [
+     852,
+     242,
+     768,
+     432
+    ],
+    "frame": 1176,
+    "confidence": 0.95,
+    "cost": 0.04902
+   },
+   {
+    "run": 2,
+    "coarse_frame": 1177,
+    "crop": [
+     851,
+     243,
+     768,
+     432
+    ],
+    "frame": 1176,
+    "confidence": 0.98,
+    "cost": 0.03961
+   },
+   {
+    "run": 3,
+    "coarse_frame": 1177,
+    "crop": [
+     852,
+     240,
+     768,
+     432
+    ],
+    "frame": 1176,
+    "confidence": 0.95,
+    "cost": 0.03523
+   }
+  ],
+  "R behind": [
+   {
+    "run": 1,
+    "coarse_frame": 1462,
+    "crop": [
+     360,
+     215,
+     768,
+     432
+    ],
+    "frame": 1458,
+    "confidence": 0.98,
+    "cost": 0.03934
+   },
+   {
+    "run": 2,
+    "coarse_frame": 1462,
+    "crop": [
+     359,
+     215,
+     768,
+     432
+    ],
+    "frame": 1458,
+    "confidence": 0.99,
+    "cost": 0.03523
+   },
+   {
+    "run": 3,
+    "coarse_frame": 1462,
+    "crop": [
+     358,
+     214,
+     768,
+     432
+    ],
+    "frame": 1458,
+    "confidence": 0.95,
+    "cost": 0.03453
+   }
+  ],
+  "R side_slow": [
+   {
+    "run": 1,
+    "coarse_frame": 2703,
+    "crop": [
+     797,
+     309,
+     826,
+     465
+    ],
+    "frame": 2703,
+    "confidence": 0.9,
+    "cost": 0.0444
+   },
+   {
+    "run": 2,
+    "coarse_frame": 2703,
+    "crop": [
+     801,
+     311,
+     817,
+     460
+    ],
+    "frame": 2703,
+    "confidence": 0.9,
+    "cost": 0.04271
+   },
+   {
+    "run": 3,
+    "coarse_frame": 2703,
+    "crop": [
+     0,
+     0,
+     1920,
+     1080
+    ],
+    "frame": null,
+    "confidence": null,
+    "cost": 0.01337
+   }
+  ],
+  "R pitch_level": [
+   {
+    "run": 1,
+    "coarse_frame": 3159,
+    "crop": [
+     662,
+     298,
+     768,
+     432
+    ],
+    "frame": 3160,
+    "confidence": 0.98,
+    "cost": 0.04094
+   },
+   {
+    "run": 2,
+    "coarse_frame": 3159,
+    "crop": [
+     662,
+     298,
+     768,
+     432
+    ],
+    "frame": 3160,
+    "confidence": 0.95,
+    "cost": 0.03022
+   },
+   {
+    "run": 3,
+    "frame": null
+   }
+  ]
+ }
+}
