@@ -1,0 +1,1656 @@
+{
+ "note": "same = frames where the outline chosen equals the seed-based tracker's (ronaldo/auto/index.json)",
+ "ball_at_strike": [
+  11.785,
+  -2.159,
+  2.323
+ ],
+ "runs": {
+  "ground_only": {
+   "per_shot": {
+    "live": {
+     "outlines": 162,
+     "hypotheses": 155,
+     "edges": 876,
+     "tracks": 5,
+     "cap": 11,
+     "cap_reached": false,
+     "optimal": true
+    },
+    "high_wide": {
+     "outlines": 241,
+     "hypotheses": 241,
+     "edges": 1350,
+     "tracks": 11,
+     "cap": 14,
+     "cap_reached": false,
+     "optimal": true
+    },
+    "behind": {
+     "outlines": 144,
+     "hypotheses": 144,
+     "edges": 1018,
+     "tracks": 5,
+     "cap": 14,
+     "cap_reached": false,
+     "optimal": true
+    },
+    "side_slow": {
+     "outlines": 231,
+     "hypotheses": 230,
+     "edges": 1129,
+     "tracks": 6,
+     "cap": 8,
+     "cap_reached": false,
+     "optimal": true
+    },
+    "pitch_level": {
+     "outlines": 476,
+     "hypotheses": 412,
+     "edges": 2143,
+     "tracks": 10,
+     "cap": 12,
+     "cap_reached": false,
+     "optimal": true
+    }
+   },
+   "identities": 20,
+   "identities_in_2_or_more_shots": 7,
+   "kicker_candidates": [
+    {
+     "identity": 1,
+     "shots": 4,
+     "kit": "other",
+     "outline_to_ball_m": 0.88,
+     "place_to_ball_m": 1.39,
+     "top_height_m": 0.0
+    },
+    {
+     "identity": 5,
+     "shots": 2,
+     "kit": "other",
+     "outline_to_ball_m": 1.03,
+     "place_to_ball_m": 6.0,
+     "top_height_m": 0.0
+    },
+    {
+     "identity": 0,
+     "shots": 5,
+     "kit": "teal",
+     "outline_to_ball_m": 1.61,
+     "place_to_ball_m": 2.28,
+     "top_height_m": 0.0
+    },
+    {
+     "identity": 2,
+     "shots": 3,
+     "kit": "other",
+     "outline_to_ball_m": 3.1,
+     "place_to_ball_m": 4.47,
+     "top_height_m": 0.0
+    }
+   ],
+   "tracks_at_strike": {
+    "live": {
+     "0": {
+      "identity": 0,
+      "outline_to_ball_m": 1.61,
+      "place_to_ball_m": 2.28,
+      "top_height_m": 0.0
+     },
+     "1": {
+      "identity": 2,
+      "outline_to_ball_m": 3.1,
+      "place_to_ball_m": 4.47,
+      "top_height_m": 0.0
+     },
+     "2": {
+      "identity": 9,
+      "outline_to_ball_m": 1.31,
+      "place_to_ball_m": 23.62,
+      "top_height_m": 0.0
+     },
+     "3": {
+      "identity": 5,
+      "outline_to_ball_m": 0.21,
+      "place_to_ball_m": 5.91,
+      "top_height_m": 0.0
+     },
+     "4": {
+      "identity": 1,
+      "outline_to_ball_m": 0.82,
+      "place_to_ball_m": 0.69,
+      "top_height_m": 0.0
+     }
+    },
+    "high_wide": {
+     "0": {
+      "identity": 0,
+      "outline_to_ball_m": 1.07,
+      "place_to_ball_m": 2.09,
+      "top_height_m": 0.0
+     },
+     "1": {
+      "identity": 6,
+      "outline_to_ball_m": 0.98,
+      "place_to_ball_m": 8.08,
+      "top_height_m": 0.0
+     },
+     "2": {
+      "identity": 10,
+      "outline_to_ball_m": 2.46,
+      "place_to_ball_m": 18.13,
+      "top_height_m": 0.0
+     },
+     "3": {
+      "identity": 5,
+      "outline_to_ball_m": 1.86,
+      "place_to_ball_m": 6.09,
+      "top_height_m": 0.0
+     },
+     "4": {
+      "identity": 11,
+      "outline_to_ball_m": 1.96,
+      "place_to_ball_m": 37.77,
+      "top_height_m": 0.0
+     },
+     "6": {
+      "identity": 13,
+      "outline_to_ball_m": 3.36,
+      "place_to_ball_m": 24.27,
+      "top_height_m": 0.0
+     },
+     "10": {
+      "identity": 19,
+      "outline_to_ball_m": 0.03,
+      "place_to_ball_m": 7.08,
+      "top_height_m": 0.0
+     }
+    },
+    "behind": {
+     "0": {
+      "identity": 2,
+      "outline_to_ball_m": 2.01,
+      "place_to_ball_m": 4.6,
+      "top_height_m": 0.0
+     },
+     "1": {
+      "identity": 12,
+      "outline_to_ball_m": 1.44,
+      "place_to_ball_m": 11.65,
+      "top_height_m": 0.0
+     },
+     "2": {
+      "identity": 3,
+      "outline_to_ball_m": 0.02,
+      "place_to_ball_m": 1.92,
+      "top_height_m": 0.0
+     },
+     "3": {
+      "identity": 1,
+      "outline_to_ball_m": 0.96,
+      "place_to_ball_m": 1.48,
+      "top_height_m": 0.0
+     },
+     "4": {
+      "identity": 0,
+      "outline_to_ball_m": 2.34,
+      "place_to_ball_m": 2.32,
+      "top_height_m": 0.0
+     }
+    },
+    "side_slow": {
+     "0": {
+      "identity": 0,
+      "outline_to_ball_m": 1.0,
+      "place_to_ball_m": 2.07,
+      "top_height_m": 0.0
+     },
+     "1": {
+      "identity": 1,
+      "outline_to_ball_m": 0.47,
+      "place_to_ball_m": 2.04,
+      "top_height_m": 0.0
+     },
+     "3": {
+      "identity": 8,
+      "outline_to_ball_m": 0.0,
+      "place_to_ball_m": 5.81,
+      "top_height_m": 0.0
+     }
+    },
+    "pitch_level": {
+     "0": {
+      "identity": 0,
+      "outline_to_ball_m": 1.96,
+      "place_to_ball_m": 2.55,
+      "top_height_m": 0.0
+     },
+     "1": {
+      "identity": 7,
+      "outline_to_ball_m": 0.94,
+      "place_to_ball_m": 11.65,
+      "top_height_m": 0.0
+     },
+     "2": {
+      "identity": 4,
+      "outline_to_ball_m": 1.13,
+      "place_to_ball_m": 7.56,
+      "top_height_m": 0.0
+     },
+     "3": {
+      "identity": 1,
+      "outline_to_ball_m": 0.94,
+      "place_to_ball_m": 1.31,
+      "top_height_m": 0.0
+     },
+     "4": {
+      "identity": 2,
+      "outline_to_ball_m": 3.29,
+      "place_to_ball_m": 4.11,
+      "top_height_m": 0.0
+     }
+    }
+   },
+   "kicker_identity": 1,
+   "kicker_across_shots": {
+    "live": {
+     "frames": 25,
+     "same": 0,
+     "none": [
+      429,
+      438
+     ],
+     "other": [
+      419,
+      420,
+      421,
+      422,
+      423,
+      424,
+      425,
+      426,
+      427,
+      428,
+      430,
+      431,
+      432,
+      433,
+      434,
+      435,
+      436,
+      437,
+      439,
+      440,
+      441,
+      442,
+      443
+     ]
+    },
+    "high_wide": {
+     "frames": 25,
+     "same": 0,
+     "none": [
+      1175,
+      1176
+     ],
+     "other": [
+      1164,
+      1165,
+      1166,
+      1167,
+      1168,
+      1169,
+      1170,
+      1171,
+      1172,
+      1173,
+      1174,
+      1177,
+      1178,
+      1179,
+      1180,
+      1181,
+      1182,
+      1183,
+      1184,
+      1185,
+      1186,
+      1187,
+      1188
+     ]
+    },
+    "behind": {
+     "frames": 25,
+     "same": 0,
+     "none": [],
+     "other": [
+      1446,
+      1447,
+      1448,
+      1449,
+      1450,
+      1451,
+      1452,
+      1453,
+      1454,
+      1455,
+      1456,
+      1457,
+      1458,
+      1459,
+      1460,
+      1461,
+      1462,
+      1463,
+      1464,
+      1465,
+      1466,
+      1467,
+      1468,
+      1469,
+      1470
+     ]
+    },
+    "side_slow": {
+     "frames": 62,
+     "same": 0,
+     "none": [
+      2718,
+      2724,
+      2725,
+      2726,
+      2727
+     ],
+     "other": [
+      2666,
+      2667,
+      2668,
+      2669,
+      2670,
+      2671,
+      2672,
+      2673,
+      2674,
+      2675,
+      2676,
+      2677,
+      2678,
+      2679,
+      2680,
+      2681,
+      2682,
+      2683,
+      2684,
+      2685,
+      2686,
+      2687,
+      2688,
+      2689,
+      2690,
+      2691,
+      2692,
+      2693,
+      2694,
+      2695,
+      2696,
+      2697,
+      2698,
+      2699,
+      2700,
+      2701,
+      2702,
+      2703,
+      2704,
+      2705,
+      2706,
+      2707,
+      2708,
+      2709,
+      2710,
+      2711,
+      2712,
+      2713,
+      2714,
+      2715,
+      2716,
+      2717,
+      2719,
+      2720,
+      2721,
+      2722,
+      2723
+     ]
+    },
+    "pitch_level": {
+     "frames": 73,
+     "same": 0,
+     "none": [
+      3124,
+      3158,
+      3159,
+      3160,
+      3161,
+      3162,
+      3163,
+      3164,
+      3165,
+      3166,
+      3167,
+      3168,
+      3169,
+      3170,
+      3171,
+      3172,
+      3173,
+      3174,
+      3175,
+      3176,
+      3177,
+      3178,
+      3179,
+      3180,
+      3181,
+      3182,
+      3183,
+      3184,
+      3185,
+      3186,
+      3187,
+      3188,
+      3189,
+      3190,
+      3191,
+      3192,
+      3193,
+      3194,
+      3195
+     ],
+     "other": [
+      3123,
+      3125,
+      3126,
+      3127,
+      3128,
+      3129,
+      3130,
+      3131,
+      3132,
+      3133,
+      3134,
+      3135,
+      3136,
+      3137,
+      3138,
+      3139,
+      3140,
+      3141,
+      3142,
+      3143,
+      3144,
+      3145,
+      3146,
+      3147,
+      3148,
+      3149,
+      3150,
+      3151,
+      3152,
+      3153,
+      3154,
+      3155,
+      3156,
+      3157
+     ]
+    },
+    "all": {
+     "frames": 210,
+     "same": 0
+    }
+   },
+   "kicker_each_shot_alone": {
+    "live": {
+     "frames": 25,
+     "same": 0,
+     "none": [],
+     "other": [
+      419,
+      420,
+      421,
+      422,
+      423,
+      424,
+      425,
+      426,
+      427,
+      428,
+      429,
+      430,
+      431,
+      432,
+      433,
+      434,
+      435,
+      436,
+      437,
+      438,
+      439,
+      440,
+      441,
+      442,
+      443
+     ]
+    },
+    "high_wide": {
+     "frames": 25,
+     "same": 10,
+     "none": [
+      1164,
+      1165,
+      1166,
+      1167,
+      1168,
+      1169,
+      1174,
+      1178,
+      1182,
+      1183,
+      1184,
+      1185,
+      1186,
+      1187,
+      1188
+     ],
+     "other": []
+    },
+    "behind": {
+     "frames": 25,
+     "same": 24,
+     "none": [],
+     "other": [
+      1452
+     ]
+    },
+    "side_slow": {
+     "frames": 62,
+     "same": 31,
+     "none": [
+      2666,
+      2667,
+      2668,
+      2669,
+      2670,
+      2671,
+      2672,
+      2673,
+      2674,
+      2675,
+      2676,
+      2677,
+      2678,
+      2679,
+      2680,
+      2681,
+      2682,
+      2683,
+      2684,
+      2685,
+      2686,
+      2687,
+      2688,
+      2689,
+      2690,
+      2691,
+      2692,
+      2693,
+      2694,
+      2695,
+      2696
+     ],
+     "other": []
+    },
+    "pitch_level": {
+     "frames": 73,
+     "same": 0,
+     "none": [
+      3123,
+      3124,
+      3125,
+      3126,
+      3127,
+      3128,
+      3129,
+      3130,
+      3131,
+      3132,
+      3133,
+      3134,
+      3191,
+      3195
+     ],
+     "other": [
+      3135,
+      3136,
+      3137,
+      3138,
+      3139,
+      3140,
+      3141,
+      3142,
+      3143,
+      3144,
+      3145,
+      3146,
+      3147,
+      3148,
+      3149,
+      3150,
+      3151,
+      3152,
+      3153,
+      3154,
+      3155,
+      3156,
+      3157,
+      3158,
+      3159,
+      3160,
+      3161,
+      3162,
+      3163,
+      3164,
+      3165,
+      3166,
+      3167,
+      3168,
+      3169,
+      3170,
+      3171,
+      3172,
+      3173,
+      3174,
+      3175,
+      3176,
+      3177,
+      3178,
+      3179,
+      3180,
+      3181,
+      3182,
+      3183,
+      3184,
+      3185,
+      3186,
+      3187,
+      3188,
+      3189,
+      3190,
+      3192,
+      3193,
+      3194
+     ]
+    },
+    "all": {
+     "frames": 210,
+     "same": 65
+    }
+   },
+   "best_single_track": {
+    "live": "0/25",
+    "high_wide": "10/25",
+    "behind": "24/25",
+    "side_slow": "31/62",
+    "pitch_level": "17/73"
+   },
+   "pairs": {
+    "live-high_wide": {
+     "matched": 4,
+     "median_m": 0.32,
+     "each_m": {
+      "0:0-0": 0.17,
+      "1:4-5": 1.12,
+      "2:1-8": 0.47,
+      "5:3-3": 0.14
+     },
+     "kicker_m": 1.12,
+     "nearest_other_player_m": 3.17
+    },
+    "live-behind": {
+     "matched": 3,
+     "median_m": 0.29,
+     "each_m": {
+      "0:0-4": 0.29,
+      "1:4-3": 1.73,
+      "2:1-0": 0.16
+     },
+     "kicker_m": 1.73,
+     "nearest_other_player_m": 5.05
+    },
+    "live-side_slow": {
+     "matched": 2,
+     "median_m": 0.57,
+     "each_m": {
+      "0:0-0": 0.28,
+      "1:4-1": 0.85
+     },
+     "kicker_m": 0.85,
+     "nearest_other_player_m": 3.55
+    },
+    "live-pitch_level": {
+     "matched": 3,
+     "median_m": 0.43,
+     "each_m": {
+      "0:0-0": 0.43,
+      "1:4-3": 0.51,
+      "2:1-4": 0.38
+     },
+     "kicker_m": 0.51,
+     "nearest_other_player_m": 3.33
+    },
+    "high_wide-behind": {
+     "matched": 3,
+     "median_m": 0.39,
+     "each_m": {
+      "0:0-4": 0.26,
+      "1:5-3": 2.14,
+      "2:8-0": 0.39
+     },
+     "kicker_m": 2.14,
+     "nearest_other_player_m": 8.3
+    },
+    "high_wide-side_slow": {
+     "matched": 3,
+     "median_m": 1.46,
+     "each_m": {
+      "0:0-0": 0.17,
+      "1:5-1": 1.46,
+      "6:1-4": 1.93
+     },
+     "kicker_m": 1.46,
+     "nearest_other_player_m": 8.25
+    },
+    "high_wide-pitch_level": {
+     "matched": 3,
+     "median_m": 0.58,
+     "each_m": {
+      "0:0-0": 0.58,
+      "1:5-3": 0.47,
+      "2:8-4": 0.78
+     },
+     "kicker_m": 0.47,
+     "nearest_other_player_m": 7.18
+    },
+    "behind-side_slow": {
+     "matched": 3,
+     "median_m": 0.48,
+     "each_m": {
+      "0:4-0": 0.31,
+      "1:3-1": 0.48,
+      "3:2-2": 1.48
+     },
+     "kicker_m": 0.48,
+     "nearest_other_player_m": 2.36
+    },
+    "behind-pitch_level": {
+     "matched": 4,
+     "median_m": 0.39,
+     "each_m": {
+      "0:4-0": 0.35,
+      "1:3-3": 0.2,
+      "2:0-4": 0.39,
+      "3:2-6": 0.39,
+      "3:2-8": 0.49
+     },
+     "kicker_m": 0.2,
+     "nearest_other_player_m": 2.02
+    },
+    "side_slow-pitch_level": {
+     "matched": 4,
+     "median_m": 0.55,
+     "each_m": {
+      "0:0-0": 0.66,
+      "1:1-3": 0.36,
+      "3:2-6": 0.84,
+      "4:5-2": 0.43
+     },
+     "kicker_m": 0.36,
+     "nearest_other_player_m": 2.24
+    }
+   }
+  },
+  "height_aware": {
+   "per_shot": {
+    "live": {
+     "outlines": 162,
+     "hypotheses": 2067,
+     "edges": 82778,
+     "tracks": 6,
+     "cap": 11,
+     "cap_reached": false,
+     "optimal": true
+    },
+    "high_wide": {
+     "outlines": 241,
+     "hypotheses": 3943,
+     "edges": 161456,
+     "tracks": 10,
+     "cap": 14,
+     "cap_reached": false,
+     "optimal": true
+    },
+    "behind": {
+     "outlines": 144,
+     "hypotheses": 1050,
+     "edges": 37476,
+     "tracks": 5,
+     "cap": 14,
+     "cap_reached": false,
+     "optimal": true
+    },
+    "side_slow": {
+     "outlines": 231,
+     "hypotheses": 2733,
+     "edges": 49261,
+     "tracks": 5,
+     "cap": 8,
+     "cap_reached": false,
+     "optimal": true
+    },
+    "pitch_level": {
+     "outlines": 476,
+     "hypotheses": 21662,
+     "edges": 858391,
+     "tracks": 8,
+     "cap": 12,
+     "cap_reached": false,
+     "optimal": true
+    }
+   },
+   "identities": 16,
+   "identities_in_2_or_more_shots": 7,
+   "kicker_candidates": [
+    {
+     "identity": 2,
+     "shots": 5,
+     "kit": "teal",
+     "outline_to_ball_m": 0.02,
+     "place_to_ball_m": 1.0,
+     "top_height_m": 1.02
+    },
+    {
+     "identity": 0,
+     "shots": 5,
+     "kit": "other",
+     "outline_to_ball_m": 0.82,
+     "place_to_ball_m": 1.29,
+     "top_height_m": 0.43
+    },
+    {
+     "identity": 5,
+     "shots": 2,
+     "kit": "other",
+     "outline_to_ball_m": 1.03,
+     "place_to_ball_m": 5.94,
+     "top_height_m": 0.03
+    },
+    {
+     "identity": 1,
+     "shots": 5,
+     "kit": "teal",
+     "outline_to_ball_m": 1.61,
+     "place_to_ball_m": 2.48,
+     "top_height_m": 0.08
+    },
+    {
+     "identity": 3,
+     "shots": 3,
+     "kit": "other",
+     "outline_to_ball_m": 3.1,
+     "place_to_ball_m": 4.33,
+     "top_height_m": 0.09
+    }
+   ],
+   "tracks_at_strike": {
+    "live": {
+     "0": {
+      "identity": 1,
+      "outline_to_ball_m": 1.61,
+      "place_to_ball_m": 2.53,
+      "top_height_m": 0.07
+     },
+     "1": {
+      "identity": 3,
+      "outline_to_ball_m": 3.1,
+      "place_to_ball_m": 4.33,
+      "top_height_m": 0.09
+     },
+     "2": {
+      "identity": 8,
+      "outline_to_ball_m": 1.31,
+      "place_to_ball_m": 23.42,
+      "top_height_m": 0.06
+     },
+     "3": {
+      "identity": 5,
+      "outline_to_ball_m": 0.21,
+      "place_to_ball_m": 5.85,
+      "top_height_m": 0.04
+     },
+     "4": {
+      "identity": 0,
+      "outline_to_ball_m": 0.82,
+      "place_to_ball_m": 1.04,
+      "top_height_m": 0.43
+     },
+     "5": {
+      "identity": 2,
+      "outline_to_ball_m": 0.09,
+      "place_to_ball_m": 1.18,
+      "top_height_m": 0.82
+     }
+    },
+    "high_wide": {
+     "0": {
+      "identity": 1,
+      "outline_to_ball_m": 1.07,
+      "place_to_ball_m": 2.48,
+      "top_height_m": 0.08
+     },
+     "1": {
+      "identity": 6,
+      "outline_to_ball_m": 0.98,
+      "place_to_ball_m": 7.87,
+      "top_height_m": 0.07
+     },
+     "2": {
+      "identity": 0,
+      "outline_to_ball_m": 0.53,
+      "place_to_ball_m": 0.99,
+      "top_height_m": 0.45
+     },
+     "3": {
+      "identity": 9,
+      "outline_to_ball_m": 2.46,
+      "place_to_ball_m": 18.02,
+      "top_height_m": 0.08
+     },
+     "4": {
+      "identity": 5,
+      "outline_to_ball_m": 1.86,
+      "place_to_ball_m": 6.02,
+      "top_height_m": 0.02
+     },
+     "5": {
+      "identity": 10,
+      "outline_to_ball_m": 1.81,
+      "place_to_ball_m": 14.46,
+      "top_height_m": 0.47
+     },
+     "6": {
+      "identity": 11,
+      "outline_to_ball_m": 1.96,
+      "place_to_ball_m": 37.66,
+      "top_height_m": 0.03
+     },
+     "7": {
+      "identity": 2,
+      "outline_to_ball_m": 0.03,
+      "place_to_ball_m": 1.76,
+      "top_height_m": 0.93
+     },
+     "8": {
+      "identity": 13,
+      "outline_to_ball_m": 3.36,
+      "place_to_ball_m": 24.14,
+      "top_height_m": 0.11
+     }
+    },
+    "behind": {
+     "0": {
+      "identity": 3,
+      "outline_to_ball_m": 2.01,
+      "place_to_ball_m": 4.79,
+      "top_height_m": 0.12
+     },
+     "1": {
+      "identity": 12,
+      "outline_to_ball_m": 1.44,
+      "place_to_ball_m": 11.44,
+      "top_height_m": 0.14
+     },
+     "2": {
+      "identity": 2,
+      "outline_to_ball_m": 0.02,
+      "place_to_ball_m": 0.55,
+      "top_height_m": 1.08
+     },
+     "3": {
+      "identity": 0,
+      "outline_to_ball_m": 0.96,
+      "place_to_ball_m": 1.29,
+      "top_height_m": 0.29
+     },
+     "4": {
+      "identity": 1,
+      "outline_to_ball_m": 2.34,
+      "place_to_ball_m": 2.31,
+      "top_height_m": 0.27
+     }
+    },
+    "side_slow": {
+     "0": {
+      "identity": 1,
+      "outline_to_ball_m": 1.0,
+      "place_to_ball_m": 1.89,
+      "top_height_m": 0.18
+     },
+     "1": {
+      "identity": 2,
+      "outline_to_ball_m": 0.0,
+      "place_to_ball_m": 0.7,
+      "top_height_m": 1.02
+     },
+     "2": {
+      "identity": 0,
+      "outline_to_ball_m": 0.47,
+      "place_to_ball_m": 1.47,
+      "top_height_m": 0.36
+     }
+    },
+    "pitch_level": {
+     "0": {
+      "identity": 0,
+      "outline_to_ball_m": 0.92,
+      "place_to_ball_m": 1.94,
+      "top_height_m": 0.51
+     },
+     "1": {
+      "identity": 7,
+      "outline_to_ball_m": 0.94,
+      "place_to_ball_m": 10.47,
+      "top_height_m": 0.08
+     },
+     "2": {
+      "identity": 2,
+      "outline_to_ball_m": 0.0,
+      "place_to_ball_m": 1.0,
+      "top_height_m": 1.1
+     },
+     "3": {
+      "identity": 1,
+      "outline_to_ball_m": 1.96,
+      "place_to_ball_m": 3.11,
+      "top_height_m": 0.07
+     },
+     "4": {
+      "identity": 4,
+      "outline_to_ball_m": 1.13,
+      "place_to_ball_m": 6.98,
+      "top_height_m": 0.07
+     },
+     "5": {
+      "identity": 3,
+      "outline_to_ball_m": 3.29,
+      "place_to_ball_m": 4.24,
+      "top_height_m": 0.05
+     }
+    }
+   },
+   "kicker_identity": 2,
+   "kicker_across_shots": {
+    "live": {
+     "frames": 25,
+     "same": 25,
+     "none": [],
+     "other": []
+    },
+    "high_wide": {
+     "frames": 25,
+     "same": 22,
+     "none": [
+      1164,
+      1168,
+      1169
+     ],
+     "other": []
+    },
+    "behind": {
+     "frames": 25,
+     "same": 24,
+     "none": [],
+     "other": [
+      1452
+     ]
+    },
+    "side_slow": {
+     "frames": 62,
+     "same": 62,
+     "none": [],
+     "other": []
+    },
+    "pitch_level": {
+     "frames": 73,
+     "same": 70,
+     "none": [
+      3150,
+      3173
+     ],
+     "other": [
+      3193
+     ]
+    },
+    "all": {
+     "frames": 210,
+     "same": 203
+    }
+   },
+   "kicker_each_shot_alone": {
+    "live": {
+     "frames": 25,
+     "same": 25,
+     "none": [],
+     "other": []
+    },
+    "high_wide": {
+     "frames": 25,
+     "same": 22,
+     "none": [
+      1164,
+      1168,
+      1169
+     ],
+     "other": []
+    },
+    "behind": {
+     "frames": 25,
+     "same": 24,
+     "none": [],
+     "other": [
+      1452
+     ]
+    },
+    "side_slow": {
+     "frames": 62,
+     "same": 62,
+     "none": [],
+     "other": []
+    },
+    "pitch_level": {
+     "frames": 73,
+     "same": 70,
+     "none": [
+      3150,
+      3173
+     ],
+     "other": [
+      3193
+     ]
+    },
+    "all": {
+     "frames": 210,
+     "same": 203
+    }
+   },
+   "best_single_track": {
+    "live": "25/25",
+    "high_wide": "22/25",
+    "behind": "24/25",
+    "side_slow": "62/62",
+    "pitch_level": "70/73"
+   },
+   "pairs": {
+    "live-high_wide": {
+     "matched": 5,
+     "median_m": 0.25,
+     "each_m": {
+      "0:4-2": 0.25,
+      "1:0-0": 0.13,
+      "2:5-7": 0.88,
+      "3:1-9": 0.34,
+      "5:3-4": 0.17
+     },
+     "kicker_m": 0.88,
+     "nearest_other_player_m": 2.81
+    },
+    "live-behind": {
+     "matched": 4,
+     "median_m": 0.65,
+     "each_m": {
+      "0:4-3": 0.83,
+      "1:0-4": 0.47,
+      "2:5-2": 0.85,
+      "3:1-0": 0.41
+     },
+     "kicker_m": 0.85,
+     "nearest_other_player_m": 3.08
+    },
+    "live-side_slow": {
+     "matched": 3,
+     "median_m": 0.94,
+     "each_m": {
+      "0:4-2": 0.94,
+      "1:0-0": 0.66,
+      "2:5-1": 1.03
+     },
+     "kicker_m": 1.03,
+     "nearest_other_player_m": 3.18
+    },
+    "live-pitch_level": {
+     "matched": 4,
+     "median_m": 1.0,
+     "each_m": {
+      "0:4-0": 0.95,
+      "1:0-3": 1.19,
+      "2:5-2": 1.05,
+      "3:1-5": 0.69
+     },
+     "kicker_m": 1.05,
+     "nearest_other_player_m": 3.02
+    },
+    "high_wide-behind": {
+     "matched": 4,
+     "median_m": 0.54,
+     "each_m": {
+      "0:2-3": 0.73,
+      "1:0-4": 0.35,
+      "2:7-2": 1.58,
+      "3:9-0": 0.36
+     },
+     "kicker_m": 1.58,
+     "nearest_other_player_m": 6.58
+    },
+    "high_wide-side_slow": {
+     "matched": 4,
+     "median_m": 0.89,
+     "each_m": {
+      "0:2-2": 1.11,
+      "1:0-0": 0.67,
+      "2:7-1": 1.97,
+      "6:1-3": 0.32
+     },
+     "kicker_m": 1.97,
+     "nearest_other_player_m": 5.57
+    },
+    "high_wide-pitch_level": {
+     "matched": 4,
+     "median_m": 1.08,
+     "each_m": {
+      "0:2-0": 1.05,
+      "1:0-3": 1.1,
+      "2:7-2": 1.92,
+      "3:9-5": 0.91
+     },
+     "kicker_m": 1.92,
+     "nearest_other_player_m": 5.47
+    },
+    "behind-side_slow": {
+     "matched": 3,
+     "median_m": 0.74,
+     "each_m": {
+      "0:3-2": 1.02,
+      "1:4-0": 0.74,
+      "2:2-1": 0.2
+     },
+     "kicker_m": 0.2,
+     "nearest_other_player_m": 1.53
+    },
+    "behind-pitch_level": {
+     "matched": 4,
+     "median_m": 0.78,
+     "each_m": {
+      "0:3-0": 1.04,
+      "1:4-3": 0.93,
+      "2:2-2": 0.51,
+      "3:0-5": 0.64
+     },
+     "kicker_m": 0.51,
+     "nearest_other_player_m": 1.9
+    },
+    "side_slow-pitch_level": {
+     "matched": 4,
+     "median_m": 1.05,
+     "each_m": {
+      "0:2-0": 0.98,
+      "1:0-3": 1.7,
+      "2:1-2": 0.31,
+      "4:4-4": 1.12
+     },
+     "kicker_m": 0.31,
+     "nearest_other_player_m": 1.94
+    }
+   }
+  }
+ },
+ "robustness_of_kicker_choice": {
+  "ball_off_0.25_m": "20/20",
+  "ball_off_0.5_m": "20/20",
+  "ball_off_1.0_m": "19/20",
+  "strike_-0.20_s": true,
+  "strike_-0.12_s": true,
+  "strike_-0.08_s": true,
+  "strike_-0.04_s": true,
+  "strike_+0.04_s": true,
+  "strike_+0.08_s": true,
+  "strike_+0.12_s": true,
+  "strike_+0.20_s": false
+ },
+ "extra": {
+  "kicker_to_marked_hip_at_strike_m": {
+   "live": 0.87,
+   "high_wide": 1.68,
+   "behind": 0.03,
+   "side_slow": 0.21,
+   "pitch_level": 0.53
+  },
+  "pitch_level_to_other_shots_m": {
+   "fail": {
+    "median": 0.89,
+    "p90": 1.47,
+    "n": 42
+   },
+   "weak": {
+    "median": 0.81,
+    "p90": 1.2,
+    "n": 100
+   },
+   "good": {
+    "median": 1.0,
+    "p90": 1.22,
+    "n": 123
+   }
+  },
+  "kicker_ground_point_off_near_strike": {
+   "live": {
+    "median_m": 4.4,
+    "never_meets_grass_within_200_m": "0/6"
+   },
+   "high_wide": {
+    "median_m": 5.8,
+    "never_meets_grass_within_200_m": "0/6"
+   },
+   "behind": {
+    "median_m": 3.0,
+    "never_meets_grass_within_200_m": "0/6"
+   },
+   "side_slow": {
+    "median_m": 4.9,
+    "never_meets_grass_within_200_m": "0/18"
+   },
+   "pitch_level": {
+    "median_m": 54.2,
+    "never_meets_grass_within_200_m": "9/18"
+   }
+  },
+  "highest_track_at_strike_is_kicker": {
+   "live": true,
+   "high_wide": true,
+   "behind": true,
+   "side_slow": true,
+   "pitch_level": true
+  },
+  "place_nearest_ball_is_kicker": {
+   "live": false,
+   "high_wide": false,
+   "behind": true,
+   "side_slow": true,
+   "pitch_level": true
+  },
+  "outlines_in_tracks": {
+   "live": "150/162",
+   "high_wide": "229/241",
+   "behind": "125/144",
+   "side_slow": "229/231",
+   "pitch_level": "412/476"
+  },
+  "outlines_touching_region_edge": {
+   "live": "28/162",
+   "high_wide": "48/241",
+   "behind": "5/144",
+   "side_slow": "53/231",
+   "pitch_level": "29/476"
+  }
+ },
+ "ray_miss_of_seeded_player_m": {
+  "live-high_wide": 0.07,
+  "live-behind": 0.05,
+  "live-side_slow": 0.05,
+  "live-pitch_level": 0.06,
+  "high_wide-behind": 0.12,
+  "high_wide-side_slow": 0.13,
+  "high_wide-pitch_level": 0.15,
+  "behind-side_slow": 0.02,
+  "behind-pitch_level": 0.04,
+  "side_slow-pitch_level": 0.03
+ },
+ "ablations_frames_same_of_210": {
+  "as_is": {
+   "all": 203,
+   "live": 25,
+   "high_wide": 22,
+   "behind": 24,
+   "side_slow": 62,
+   "pitch_level": 70,
+   "each_shot_alone": {
+    "live": 25,
+    "high_wide": 22,
+    "behind": 24,
+    "side_slow": 62,
+    "pitch_level": 70,
+    "all": 203
+   },
+   "kicker_kit": "teal",
+   "tracks": 34,
+   "identities": 16,
+   "not_solved_to_optimality": [],
+   "head_cap_reached": []
+  },
+  "no_colour_in_shot": {
+   "all": 197,
+   "live": 25,
+   "high_wide": 16,
+   "behind": 24,
+   "side_slow": 62,
+   "pitch_level": 70,
+   "each_shot_alone": {
+    "live": 25,
+    "high_wide": 16,
+    "behind": 24,
+    "side_slow": 62,
+    "pitch_level": 70,
+    "all": 197
+   },
+   "kicker_kit": "teal",
+   "tracks": 33,
+   "identities": 15,
+   "not_solved_to_optimality": [],
+   "head_cap_reached": []
+  },
+  "no_body_size": {
+   "all": 133,
+   "live": 25,
+   "high_wide": 22,
+   "behind": 24,
+   "side_slow": 62,
+   "pitch_level": 0,
+   "each_shot_alone": {
+    "live": 25,
+    "high_wide": 22,
+    "behind": 24,
+    "side_slow": 62,
+    "pitch_level": 65,
+    "all": 198
+   },
+   "kicker_kit": "teal",
+   "tracks": 34,
+   "identities": 20,
+   "not_solved_to_optimality": [],
+   "head_cap_reached": []
+  },
+  "height_price_half": {
+   "all": 133,
+   "live": 25,
+   "high_wide": 22,
+   "behind": 24,
+   "side_slow": 62,
+   "pitch_level": 0,
+   "each_shot_alone": {
+    "live": 25,
+    "high_wide": 22,
+    "behind": 24,
+    "side_slow": 62,
+    "pitch_level": 0,
+    "all": 133
+   },
+   "kicker_kit": "teal",
+   "tracks": 26,
+   "identities": 13,
+   "not_solved_to_optimality": [
+    "pitch_level"
+   ],
+   "head_cap_reached": []
+  },
+  "height_price_double": {
+   "all": 202,
+   "live": 25,
+   "high_wide": 21,
+   "behind": 24,
+   "side_slow": 62,
+   "pitch_level": 70,
+   "each_shot_alone": {
+    "live": 25,
+    "high_wide": 21,
+    "behind": 24,
+    "side_slow": 62,
+    "pitch_level": 70,
+    "all": 202
+   },
+   "kicker_kit": "teal",
+   "tracks": 34,
+   "identities": 16,
+   "not_solved_to_optimality": [],
+   "head_cap_reached": []
+  },
+  "walk_half": {
+   "all": 203,
+   "live": 25,
+   "high_wide": 22,
+   "behind": 24,
+   "side_slow": 62,
+   "pitch_level": 70,
+   "each_shot_alone": {
+    "live": 25,
+    "high_wide": 22,
+    "behind": 24,
+    "side_slow": 62,
+    "pitch_level": 70,
+    "all": 203
+   },
+   "kicker_kit": "teal",
+   "tracks": 34,
+   "identities": 16,
+   "not_solved_to_optimality": [],
+   "head_cap_reached": []
+  },
+  "walk_double": {
+   "all": 203,
+   "live": 25,
+   "high_wide": 22,
+   "behind": 24,
+   "side_slow": 62,
+   "pitch_level": 70,
+   "each_shot_alone": {
+    "live": 25,
+    "high_wide": 22,
+    "behind": 24,
+    "side_slow": 62,
+    "pitch_level": 70,
+    "all": 203
+   },
+   "kicker_kit": "teal",
+   "tracks": 34,
+   "identities": 16,
+   "not_solved_to_optimality": [],
+   "head_cap_reached": []
+  },
+  "start_price_half": {
+   "all": 203,
+   "live": 25,
+   "high_wide": 22,
+   "behind": 24,
+   "side_slow": 62,
+   "pitch_level": 70,
+   "each_shot_alone": {
+    "live": 25,
+    "high_wide": 22,
+    "behind": 24,
+    "side_slow": 62,
+    "pitch_level": 70,
+    "all": 203
+   },
+   "kicker_kit": "teal",
+   "tracks": 35,
+   "identities": 17,
+   "not_solved_to_optimality": [],
+   "head_cap_reached": []
+  },
+  "start_price_double": {
+   "all": 203,
+   "live": 25,
+   "high_wide": 22,
+   "behind": 24,
+   "side_slow": 62,
+   "pitch_level": 70,
+   "each_shot_alone": {
+    "live": 25,
+    "high_wide": 22,
+    "behind": 24,
+    "side_slow": 62,
+    "pitch_level": 70,
+    "all": 203
+   },
+   "kicker_kit": "teal",
+   "tracks": 33,
+   "identities": 15,
+   "not_solved_to_optimality": [],
+   "head_cap_reached": []
+  }
+ },
+ "ablation_settings": {
+  "COLOUR": 1.0,
+  "SIZE": 1.0,
+  "LIFT": 6.0,
+  "Q": 5.0,
+  "START": 3.0,
+  "ZMAX": 1.3,
+  "VMAX": 10.0,
+  "GAP": 6,
+  "DET": 1.5,
+  "changes": {
+   "as_is": {},
+   "no_colour_in_shot": {
+    "COLOUR": 0.0
+   },
+   "no_body_size": {
+    "SIZE": 0.0
+   },
+   "height_price_half": {
+    "LIFT": 3.0
+   },
+   "height_price_double": {
+    "LIFT": 12.0
+   },
+   "walk_half": {
+    "Q": 2.5
+   },
+   "walk_double": {
+    "Q": 10.0
+   },
+   "start_price_half": {
+    "START": 1.5
+   },
+   "start_price_double": {
+    "START": 6.0
+   }
+  }
+ }
+}
