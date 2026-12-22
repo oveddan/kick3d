@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import base64
 import json
+import os
 import re
 import subprocess
 import sys
@@ -66,6 +67,17 @@ def read_key() -> str:
         raise SystemExit(f"1Password item '{OP_ITEM}' has an empty '{OP_FIELD}' field")
     _KEY = key
     return key
+
+
+def helper():
+    """tools/keyhelper/client.py when KICK3D_KEYHELPER is set and a helper there holds the fal key, else None (then the key comes from `op`, as before)."""
+    if not os.environ.get("KICK3D_KEYHELPER"):
+        return None
+    d = str(Path(__file__).resolve().parents[2] / "tools" / "keyhelper")
+    if d not in sys.path:
+        sys.path.append(d)
+    import client
+    return client if client.available("fal") else None
 
 
 def scrub(text):
@@ -208,10 +220,20 @@ class Fal:
         self.base, self.send, self.poll = base.rstrip("/"), send, poll
 
     def _req(self, method, url, body=None, timeout=120):
-        h = {"Authorization": f"Key {read_key()}", "Accept": "application/json"}
+        K = helper()
+        h = {"Accept": "application/json"} if K else {"Authorization": f"Key {read_key()}", "Accept": "application/json"}
         data = None
         if body is not None:
             data = json.dumps(body).encode(); h["Content-Type"] = "application/json"
+        if K:                          # the helper adds the key; it does not follow redirects
+            try: st, _, raw = K.request(method, url, h, data, timeout)
+            except K.KeyHelperError as ex:   # as a status, so that a job already accepted still gets its cost.log line
+                return 599, {"error_text": scrub(ex)[:2000]}
+            if st < 300:
+                return st, json.loads(raw or b"{}")
+            txt = scrub(raw.decode("utf8", "replace"))
+            try: return st, json.loads(txt)
+            except ValueError: return st, {"error_text": txt[:2000]}
         rq = urllib.request.Request(url, data=data, headers=h, method=method)
         try:
             with urllib.request.urlopen(rq, timeout=timeout) as r:
@@ -317,7 +339,8 @@ def run(args, log=say):
             log(f"cap ${args.cap:.2f} reached (${spent(out):.2f} logged): stopping before {e['id']}")
             capped = True
             break
-        read_key()
+        if not helper():
+            read_key()
         inputs = {"image_url": fal.file_ref(out / "crops" / f"{e['id']}.jpg", "image/jpeg"),
                   "export_meshes": True, "include_3d_keypoints": True, "include_mhr_params": args.mhr}
         if e["full"] or (out / "crops" / f"{e['id']}_mask.png").exists():   # crop mode: a mask placed beside the crop (see body_mask.py) is sent too
