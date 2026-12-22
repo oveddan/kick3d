@@ -1,0 +1,1730 @@
+{
+ "counts": {
+  "CONFIRMED BUG": 60,
+  "NOT A PROBLEM": 24,
+  "CONFIRMED OVERCLAIM": 20,
+  "JUDGEMENT CALL": 20,
+  "CANNOT TELL": 1
+ },
+ "claims": [
+  {
+   "id": "19.1",
+   "pr": 19,
+   "claim": "`strip` with a range holding no decoded frames: `grid([])` raises IndexError",
+   "raised_by": [
+    "Astra",
+    "Muse"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case",
+   "changes_reported_number": "no",
+   "smallest_fix": "`make_sheets.py` `main()`: skip and name empty ranges before `grid()`"
+  },
+  {
+   "id": "19.2",
+   "pr": 19,
+   "claim": "`timeline` on an unreadable video crashes at `np.hstack([])`",
+   "raised_by": [
+    "Muse"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case",
+   "changes_reported_number": "no",
+   "smallest_fix": "`frames()`: raise a clear error if nothing decodes"
+  },
+  {
+   "id": "19.3",
+   "pr": 19,
+   "claim": "A failed read counts as end of file; `imwrite` result ignored; `info` divides by zero fps",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case",
+   "changes_reported_number": "no: all 8 videos decode to the labelled frame count",
+   "smallest_fix": "`frames()`: compare decoded with reported count; `save()`: assert `imwrite`; guard fps"
+  },
+  {
+   "id": "19.4",
+   "pr": 19,
+   "claim": "The labels, totals and exact frame coverage cannot be checked from the diff",
+   "raised_by": [
+    "Astra",
+    "Muse"
+   ],
+   "class": "NOT A PROBLEM",
+   "severity": "-",
+   "changes_reported_number": "no: I checked all 8 files. 40,546 frames, 128 shots, 122 transitions, 6 unsure, every frame covered once, as the README says",
+   "smallest_fix": "optional: add the validator to the repo"
+  },
+  {
+   "id": "19.5",
+   "pr": 19,
+   "claim": "\"An audit of every detector disagreement found no wrong label\" (PR text) does not show the labels are right",
+   "raised_by": [
+    "Astra",
+    "Muse"
+   ],
+   "class": "CONFIRMED OVERCLAIM",
+   "severity": "cosmetic",
+   "changes_reported_number": "no",
+   "smallest_fix": "PR text: add \"33 of 122 labels were looked at; misses shared by labeller and detectors would not show\""
+  },
+  {
+   "id": "19.6",
+   "pr": 19,
+   "claim": "Labelling is called blind, but one contact frame was changed after comparison",
+   "raised_by": [
+    "Astra",
+    "Muse"
+   ],
+   "class": "NOT A PROBLEM",
+   "severity": "-",
+   "changes_reported_number": "no",
+   "smallest_fix": "none; the README discloses it"
+  },
+  {
+   "id": "19.7",
+   "pr": 19,
+   "claim": "Contact frames \"±6\" is optimistic (differences up to 6, one first 7 off)",
+   "raised_by": [
+    "Muse"
+   ],
+   "class": "JUDGEMENT CALL",
+   "severity": "-",
+   "changes_reported_number": "no",
+   "smallest_fix": "view: fine as a working tolerance; the README already warns about unsure ones"
+  },
+  {
+   "id": "19.8",
+   "pr": 19,
+   "claim": "\"No flashes or non-logo wipes seen\" is stronger than the sheets allow; short shots can be missed between samples",
+   "raised_by": [
+    "Astra",
+    "Muse"
+   ],
+   "class": "JUDGEMENT CALL",
+   "severity": "-",
+   "changes_reported_number": "no",
+   "smallest_fix": "view: say \"none seen on the sheets\"; the timeline does cover every frame"
+  },
+  {
+   "id": "19.9",
+   "pr": 19,
+   "claim": "One labeller, 6 unsure transitions, 20 of 29 dissolves from one video",
+   "raised_by": [
+    "Astra",
+    "Muse"
+   ],
+   "class": "JUDGEMENT CALL",
+   "severity": "-",
+   "changes_reported_number": "no",
+   "smallest_fix": "view: disclosed; a second labeller on the dissolves would help most"
+  },
+  {
+   "id": "20.1",
+   "pr": 20,
+   "claim": "\"No label is wrong about whether a transition exists\"",
+   "raised_by": [
+    "Astra",
+    "Muse"
+   ],
+   "class": "CONFIRMED OVERCLAIM",
+   "severity": "cosmetic",
+   "changes_reported_number": "no",
+   "smallest_fix": "`step1/audit/audit.md` line 7: \"None of the 33 labels examined (of 122) is wrong ...\""
+  },
+  {
+   "id": "20.2",
+   "pr": 20,
+   "claim": "\"The ranking holds\" although the F1-gap interval is -0.005 to +0.105",
+   "raised_by": [
+    "Astra",
+    "Muse"
+   ],
+   "class": "CONFIRMED OVERCLAIM",
+   "severity": "cosmetic",
+   "changes_reported_number": "no",
+   "smallest_fix": "`audit.md` line 9: \"TransNetV2 is ahead on these eight videos; the 95% range just includes zero\""
+  },
+  {
+   "id": "20.3",
+   "pr": 20,
+   "claim": "\"All detectors run with their default settings\", but TransNetV2 gets a custom rule for transitions of 2 frames or fewer",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "CONFIRMED OVERCLAIM",
+   "severity": "cosmetic",
+   "changes_reported_number": "no",
+   "smallest_fix": "`run_detectors.py` docstring and `results.md`: name the rule"
+  },
+  {
+   "id": "20.4",
+   "pr": 20,
+   "claim": "The sting convention forgives every false alarm starting in the sting, and leaves per-video precision and F1 stale",
+   "raised_by": [
+    "Astra",
+    "Muse"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case",
+   "changes_reported_number": "no: only one false alarm there; pooled totals are recomputed",
+   "smallest_fix": "`step1/audit/rescore.py` `rows()`: subtract at most 1 and recompute that video's scores"
+  },
+  {
+   "id": "20.5",
+   "pr": 20,
+   "claim": "Required labels are matched before optional ones, which can create a false alarm",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case",
+   "changes_reported_number": "no: reproduced on the reviewer's example, but no labels are that close",
+   "smallest_fix": "`step1/bench/score.py` `score_video()`: match both sets together, required first in weight"
+  },
+  {
+   "id": "20.6",
+   "pr": 20,
+   "claim": "`make_strips.py` silently skips frames it did not get",
+   "raised_by": [
+    "Muse"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case",
+   "changes_reported_number": "no",
+   "smallest_fix": "`make_strips.py`: raise, or draw a blank tile"
+  },
+  {
+   "id": "20.7",
+   "pr": 20,
+   "claim": "`run_detectors.py` treats a failed read as end of file",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case",
+   "changes_reported_number": "no: counts verified equal for all 8",
+   "smallest_fix": "`read_frames()`: compare with the label file's frame count"
+  },
+  {
+   "id": "20.8",
+   "pr": 20,
+   "claim": "`--skip-done` can reuse old predictions",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "JUDGEMENT CALL",
+   "severity": "-",
+   "changes_reported_number": "no",
+   "smallest_fix": "view: documented as keeping existing files, and predictions are newer than the code. A fingerprint would be better"
+  },
+  {
+   "id": "20.9",
+   "pr": 20,
+   "claim": "`rescore.py` passes \"optional\" for the original and audited variants too",
+   "raised_by": [
+    "Muse"
+   ],
+   "class": "NOT A PROBLEM",
+   "severity": "-",
+   "changes_reported_number": "no",
+   "smallest_fix": "none; those files have no optional labels"
+  },
+  {
+   "id": "20.10",
+   "pr": 20,
+   "claim": "A prediction at either edge of a long dissolve or sting counts as exact",
+   "raised_by": [
+    "Muse"
+   ],
+   "class": "JUDGEMENT CALL",
+   "severity": "-",
+   "changes_reported_number": "no",
+   "smallest_fix": "view: reasonable for shot lists; say \"overlap\" where found/missed is defined"
+  },
+  {
+   "id": "20.11",
+   "pr": 20,
+   "claim": "The audit cannot find transitions missed by everyone; the 15 agreed samples hold no dissolves; threshold sweep fitted on the test set",
+   "raised_by": [
+    "Muse"
+   ],
+   "class": "NOT A PROBLEM",
+   "severity": "-",
+   "changes_reported_number": "no",
+   "smallest_fix": "none; each is stated in `audit.md`"
+  },
+  {
+   "id": "20.12",
+   "pr": 20,
+   "claim": "\"Every disagreement\" covers two of the four detectors",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "NOT A PROBLEM",
+   "severity": "-",
+   "changes_reported_number": "no",
+   "smallest_fix": "none; the audit names the two"
+  },
+  {
+   "id": "20.13",
+   "pr": 20,
+   "claim": "\"Cut error 0.00\" covers only matched hard cuts",
+   "raised_by": [
+    "Muse"
+   ],
+   "class": "NOT A PROBLEM",
+   "severity": "-",
+   "changes_reported_number": "no",
+   "smallest_fix": "none; labelled as cuts"
+  },
+  {
+   "id": "21.1",
+   "pr": 21,
+   "claim": "\"81 of 81, 0 false, on eight videos\" does not state the shot source, and is not held out",
+   "raised_by": [
+    "Astra",
+    "Muse"
+   ],
+   "class": "CONFIRMED OVERCLAIM",
+   "severity": "affects a reported number",
+   "changes_reported_number": "yes: 6 of 8 videos were given hand-labelled cuts (67 shots). End to end it is 14 of 14 on 2 videos",
+   "smallest_fix": "`journal/2026-12-21.md` line 67 and PR text: \"67/67 given true cuts, 14/14 end to end; no held-out videos\""
+  },
+  {
+   "id": "21.2",
+   "pr": 21,
+   "claim": "`evaluate()`/`matches()` allow one candidate to hit several shots and fragments to escape the false count",
+   "raised_by": [
+    "Astra",
+    "Muse"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case",
+   "changes_reported_number": "no: strict one-to-one matching at IoU > 0.5 still gives 81/81, 0 false",
+   "smallest_fix": "`step1/pick/rank.py` `evaluate()`: one-to-one matching"
+  },
+  {
+   "id": "21.3",
+   "pr": 21,
+   "claim": "Contact errors only cover shots with a guess, and duplicates count twice",
+   "raised_by": [
+    "Muse"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case",
+   "changes_reported_number": "no in current data",
+   "smallest_fix": "`rank.py` `evaluate()`: print found, with guess, and missing"
+  },
+  {
+   "id": "21.4",
+   "pr": 21,
+   "claim": "`inclusive_ranges()` guesses the format from one touching pair, then shifts every shot",
+   "raised_by": [
+    "Muse"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case",
+   "changes_reported_number": "no",
+   "smallest_fix": "`step1/pick/common.py`: explicit flag per source"
+  },
+  {
+   "id": "21.5",
+   "pr": 21,
+   "claim": "A video with no main-action shots is never scored",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case",
+   "changes_reported_number": "no: none in the set",
+   "smallest_fix": "`rank.py` `truth_for()`: return an empty list, not None"
+  },
+  {
+   "id": "21.6",
+   "pr": 21,
+   "claim": "`check_consolidation()` accepts repeated or contradictory clusters; refining uses a narrower rule than ranking",
+   "raised_by": [
+    "Astra",
+    "Muse"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case",
+   "changes_reported_number": "no: no contradictions in the stored answers",
+   "smallest_fix": "`label_shots.py`: reject both; share one `is_main()`"
+  },
+  {
+   "id": "21.7",
+   "pr": 21,
+   "claim": "Old labels are used after a failed relabel; ranking does not check image or prompt",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case",
+   "changes_reported_number": "no",
+   "smallest_fix": "`rank.py` `for_shot()`: compare the stored fingerprint"
+  },
+  {
+   "id": "21.8",
+   "pr": 21,
+   "claim": "The spending cap uses estimates, so it is not hard",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case",
+   "changes_reported_number": "no",
+   "smallest_fix": "`Client.chat()`: reserve the max-token cost, or call the cap approximate"
+  },
+  {
+   "id": "21.9",
+   "pr": 21,
+   "claim": "Contact frame is only the nearest of the spread tiles; no error rate is shown",
+   "raised_by": [
+    "Muse"
+   ],
+   "class": "NOT A PROBLEM",
+   "severity": "-",
+   "changes_reported_number": "no",
+   "smallest_fix": "none; the journal gives 11 to 27 frames and says so"
+  },
+  {
+   "id": "21.10",
+   "pr": 21,
+   "claim": "The grouping assumes one main action per video",
+   "raised_by": [
+    "Muse"
+   ],
+   "class": "JUDGEMENT CALL",
+   "severity": "-",
+   "changes_reported_number": "no",
+   "smallest_fix": "view: known limit; the journal says grouping by goal is unscored"
+  },
+  {
+   "id": "21.11",
+   "pr": 21,
+   "claim": "Rehearsal 23/23 uses canned answers",
+   "raised_by": [
+    "Astra",
+    "Muse"
+   ],
+   "class": "JUDGEMENT CALL",
+   "severity": "-",
+   "changes_reported_number": "no",
+   "smallest_fix": "view: fine as a plumbing test; call it that"
+  },
+  {
+   "id": "22.1",
+   "pr": 22,
+   "claim": "The rehearsal deletes whatever folder is given as `--work`",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case (data loss)",
+   "changes_reported_number": "no",
+   "smallest_fix": "`tools/keyhelper/rehearse.py` line 240: refuse a folder that exists, or make a fresh temp folder inside it"
+  },
+  {
+   "id": "22.2",
+   "pr": 22,
+   "claim": "A cut-off upstream answer is passed on as a success",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case",
+   "changes_reported_number": "no; reproduced: 11 of 1000 bytes came back as status 200",
+   "smallest_fix": "`keyhelper.py` `forward()` line 247: if Content-Length is set and differs, answer 502"
+  },
+  {
+   "id": "22.3",
+   "pr": 22,
+   "claim": "\"It cannot read the keys\" is stronger than shown",
+   "raised_by": [
+    "Astra",
+    "Muse"
+   ],
+   "class": "CONFIRMED OVERCLAIM",
+   "severity": "security",
+   "changes_reported_number": "no; in my copy a key echoed as hex, reversed, shifted base64, JSON escapes or an HTML entity was not scrubbed. Needs an allowed service to echo the key",
+   "smallest_fix": "`tools/keyhelper/README.md` line 8: \"The helper never hands out the keys, and removes them from answers in the usual encodings\""
+  },
+  {
+   "id": "22.4",
+   "pr": 22,
+   "claim": "\"47 of 47\" is against fake services only",
+   "raised_by": [
+    "Astra",
+    "Muse"
+   ],
+   "class": "CONFIRMED OVERCLAIM",
+   "severity": "affects a reported number",
+   "changes_reported_number": "yes: it is 44 of 47 today, because of 22.5; the README does say the services are fake",
+   "smallest_fix": "PR text: \"rehearsed against fake services\", and rerun after the WIRING fix"
+  },
+  {
+   "id": "22.5",
+   "pr": 22,
+   "claim": "`WIRING.md` is stale: the patch is already in `label_shots.py`. Re-applying it removes the wiring, and the rehearsal's \"patch applies\" check still passes",
+   "raised_by": [
+    "this triage"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "affects a reported number",
+   "changes_reported_number": "yes: 47/47 becomes 44/47",
+   "smallest_fix": "Delete `WIRING.md`, fix README line 42, and rehearse `label_shots.py` as it is (`rehearse.py` lines 468-491)"
+  },
+  {
+   "id": "22.6",
+   "pr": 22,
+   "claim": "The client gives up at timeout + 30 s while the upstream is still sending",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case",
+   "changes_reported_number": "no; reproduced. A paid answer can be lost",
+   "smallest_fix": "`keyhelper.py` `forward()`: overall deadline equal to the timeout"
+  },
+  {
+   "id": "22.7",
+   "pr": 22,
+   "claim": "`available()` is not per service, so a missing key fails instead of falling back to `op`",
+   "raised_by": [
+    "Muse"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case",
+   "changes_reported_number": "no",
+   "smallest_fix": "`client.py` `available(service)`: read `status()[\"services\"]`"
+  },
+  {
+   "id": "22.8",
+   "pr": 22,
+   "claim": "`KeyHelperError` escapes `Fal._req`; callers expect `(status, dict)`",
+   "raised_by": [
+    "Muse"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case",
+   "changes_reported_number": "no; after an accepted submit the cost entry would be lost",
+   "smallest_fix": "`run_sam3d.py` `_req()` line 222: catch it and return 599, as `seg_mask.py` does"
+  },
+  {
+   "id": "22.9",
+   "pr": 22,
+   "claim": "`a/b-c` and `a-b/c` write the same output file",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case",
+   "changes_reported_number": "no",
+   "smallest_fix": "`ask_openrouter.py` line 92: stop on duplicate names before sending"
+  },
+  {
+   "id": "22.10",
+   "pr": 22,
+   "claim": "The rehearsal needs a script outside the repo",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case",
+   "changes_reported_number": "no",
+   "smallest_fix": "skip that check with a message if the file is missing"
+  },
+  {
+   "id": "22.11",
+   "pr": 22,
+   "claim": "\"One line per forwarded call\" is not tested; it only checks for more than 15 lines",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "cosmetic",
+   "changes_reported_number": "no",
+   "smallest_fix": "`rehearse.py`: compare log lines with the fake upstream's request count"
+  },
+  {
+   "id": "22.12",
+   "pr": 22,
+   "claim": "Failed calls use up the cap",
+   "raised_by": [
+    "Muse"
+   ],
+   "class": "JUDGEMENT CALL",
+   "severity": "-",
+   "changes_reported_number": "no",
+   "smallest_fix": "view: keep; it is the safe side and is documented"
+  },
+  {
+   "id": "22.13",
+   "pr": 22,
+   "claim": "Wiring for `run_body.py` and `seg_all.py` is missing",
+   "raised_by": [
+    "Muse"
+   ],
+   "class": "NOT A PROBLEM",
+   "severity": "-",
+   "changes_reported_number": "no",
+   "smallest_fix": "none; both go through `run_sam3d.py` and `seg_mask.py`, and the rehearsal passes both"
+  },
+  {
+   "id": "23.1",
+   "pr": 23,
+   "claim": "\"210 pictures\": only 197 were used in the fit",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "CONFIRMED OVERCLAIM",
+   "severity": "affects a reported number",
+   "changes_reported_number": "yes: 210 becomes 197 used of 210 answered",
+   "smallest_fix": "`fit/summary.md` line 5 and `v2/import_ronaldo.py`: read the used count"
+  },
+  {
+   "id": "23.2",
+   "pr": 23,
+   "claim": "Leave-one-out picks left/right after seeing the answer; the gain is not given",
+   "raised_by": [
+    "Astra",
+    "Muse"
+   ],
+   "class": "CONFIRMED OVERCLAIM",
+   "severity": "affects a reported number",
+   "changes_reported_number": "yes, if fixed labels are reported. Medians: live 3.8 to 4.0, high_wide 3.6 to 4.1, behind 4.3 to 4.4, side_slow 2.6 to 2.7, pitch_level 5.1 to 5.2. Ankles and toes: high_wide 8.7 to 20.1, live 10.6 to 12.3, others under 1 point",
+   "smallest_fix": "`tri_fit.py` `errors()`: also return the unswapped error, print both; \"flatters the number a little\" is not true for high_wide feet"
+  },
+  {
+   "id": "23.3",
+   "pr": 23,
+   "claim": "The verdict says the timing idea is \"not supported for live\", but live is the fixed reference",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "CONFIRMED OVERCLAIM",
+   "severity": "cosmetic",
+   "changes_reported_number": "no",
+   "smallest_fix": "`tri_fit.py` `VERDICT`: drop live from that list"
+  },
+  {
+   "id": "23.4",
+   "pr": 23,
+   "claim": "\"No hand-marked joints\": one hip point per shot chooses the player",
+   "raised_by": [
+    "Muse"
+   ],
+   "class": "CONFIRMED OVERCLAIM",
+   "severity": "cosmetic",
+   "changes_reported_number": "no; the summary itself discloses it",
+   "smallest_fix": "PR title and journal: \"no hand-marked joints in the fit; one hip point per shot picks the player\""
+  },
+  {
+   "id": "23.5",
+   "pr": 23,
+   "claim": "`table()` counts kept joints but takes errors over all, relabelled",
+   "raised_by": [
+    "Muse"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "affects a reported number",
+   "changes_reported_number": "slightly: `body.json` error cells, median 2.6 to 2.5; 4% of cells move by more than 1 point",
+   "smallest_fix": "`table()`: use the fit's own labels and kept set (`own()`)"
+  },
+  {
+   "id": "23.6",
+   "pr": 23,
+   "claim": "Free-clock fits leave the clock terms out of the rejection covariance",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "affects a reported number",
+   "changes_reported_number": "possibly, only the freed-clock tables; not measured. The main fit has fixed clocks",
+   "smallest_fix": "`Fit.innovations()`: include the clock columns, then rerun section 3"
+  },
+  {
+   "id": "23.7",
+   "pr": 23,
+   "claim": "Clipped times keep a non-zero clock derivative",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case",
+   "changes_reported_number": "not measured; only at the ends in free-clock runs",
+   "smallest_fix": "`Fit.system()`: zero it where `basis()` clips"
+  },
+  {
+   "id": "23.8",
+   "pr": 23,
+   "claim": "\"Best picture shift\" is a median, not the optimum",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "cosmetic",
+   "changes_reported_number": "no: optimising changes it by at most 0.01 point",
+   "smallest_fix": "`held_out()`: call it \"median picture shift\""
+  },
+  {
+   "id": "23.9",
+   "pr": 23,
+   "claim": "Missing or unreadable answer files are skipped before counting",
+   "raised_by": [
+    "Muse"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case",
+   "changes_reported_number": "no: 210 entries, 210 answered",
+   "smallest_fix": "`load()`: count and print them"
+  },
+  {
+   "id": "23.10",
+   "pr": 23,
+   "claim": "The verdict text is fixed and would survive a changed rerun",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case",
+   "changes_reported_number": "no",
+   "smallest_fix": "`report()`: print the verdict only if the key numbers match"
+  },
+  {
+   "id": "23.11",
+   "pr": 23,
+   "claim": "The freed-clock column ignores the fitted clocks (`G2.dt`)",
+   "raised_by": [
+    "Muse"
+   ],
+   "class": "NOT A PROBLEM",
+   "severity": "-",
+   "changes_reported_number": "no",
+   "smallest_fix": "none; the left-out shot has no fitted clock, so nominal time is right"
+  },
+  {
+   "id": "23.12",
+   "pr": 23,
+   "claim": "After round 6 a rejected joint can never return",
+   "raised_by": [
+    "Muse"
+   ],
+   "class": "NOT A PROBLEM",
+   "severity": "-",
+   "changes_reported_number": "no: refitted without the rule, the body differs by 0.0 cm",
+   "smallest_fix": "none"
+  },
+  {
+   "id": "23.13",
+   "pr": 23,
+   "claim": "Leave-one-out error is not 3D accuracy; free fall and distances are consistency checks",
+   "raised_by": [
+    "Astra",
+    "Muse"
+   ],
+   "class": "NOT A PROBLEM",
+   "severity": "-",
+   "changes_reported_number": "no",
+   "smallest_fix": "none; the summary says so. Keep that wording in the journal"
+  },
+  {
+   "id": "23.14",
+   "pr": 23,
+   "claim": "Hip width 12.7 cm and short shanks weaken absolute distances",
+   "raised_by": [
+    "Muse"
+   ],
+   "class": "JUDGEMENT CALL",
+   "severity": "-",
+   "changes_reported_number": "no",
+   "smallest_fix": "view: right to flag; the summary lists both. Do not quote metres as measurements"
+  },
+  {
+   "id": "23.15",
+   "pr": 23,
+   "claim": "pitch_level still wants a shift of about 16 ms",
+   "raised_by": [
+    "Muse"
+   ],
+   "class": "JUDGEMENT CALL",
+   "severity": "-",
+   "changes_reported_number": "no",
+   "smallest_fix": "view: disclosed; more likely that shot's camera (see 26)"
+  },
+  {
+   "id": "24.1",
+   "pr": 24,
+   "claim": "The red band, chart and note say -5 to -1, but the foot turns red over all of (-6, 0)",
+   "raised_by": [
+    "Astra",
+    "Muse"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "cosmetic",
+   "changes_reported_number": "no",
+   "smallest_fix": "`v2/app.js` `layout()` and `draw()`: use the limits of `footWrong`"
+  },
+  {
+   "id": "24.2",
+   "pr": 24,
+   "claim": "Step 8 says only Pulisic was fitted; Ronaldo was too",
+   "raised_by": [
+    "Muse"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "cosmetic",
+   "changes_reported_number": "no",
+   "smallest_fix": "`v2/index.html` step 8: \"Pulisic, Ronaldo\""
+  },
+  {
+   "id": "24.3",
+   "pr": 24,
+   "claim": "The 5 cm under Triangulate comes from the fitted body",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "cosmetic",
+   "changes_reported_number": "barely: fitted 5.1 cm, triangulated 5.4 cm, both \"about 5\"",
+   "smallest_fix": "`v2/index.html`: move the sentence to step 8"
+  },
+  {
+   "id": "24.4",
+   "pr": 24,
+   "claim": "Step 2 still says \"1 of 5 on Pulisic. Being fixed.\"",
+   "raised_by": [
+    "this triage"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "affects a reported number",
+   "changes_reported_number": "yes: the journal now has the redesign's result",
+   "smallest_fix": "`v2/index.html` line 56: update, using the wording of 21.1"
+  },
+  {
+   "id": "24.5",
+   "pr": 24,
+   "claim": "`flagsAt()` uses only the nearest moment's flags",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "cosmetic",
+   "changes_reported_number": "no",
+   "smallest_fix": "`v2/motion.js` `flagsAt()`: flag if either end is estimated"
+  },
+  {
+   "id": "24.6",
+   "pr": 24,
+   "claim": "\"Whole clip\" leaves out ball-only frames +94 and +95",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "cosmetic",
+   "changes_reported_number": "no",
+   "smallest_fix": "`v2/app.js` `pulisic()`: include the ball's times"
+  },
+  {
+   "id": "24.7",
+   "pr": 24,
+   "claim": "The ball path is checked only for length; `n_shots` shape is not checked",
+   "raised_by": [
+    "Astra",
+    "Muse"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case",
+   "changes_reported_number": "no: current files agree",
+   "smallest_fix": "`v2/import_ronaldo.py`: check finite 3-vectors, time range and shape"
+  },
+  {
+   "id": "24.8",
+   "pr": 24,
+   "claim": "\"seconds\" in the time field does not prove that zero is contact",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "JUDGEMENT CALL",
+   "severity": "-",
+   "changes_reported_number": "no",
+   "smallest_fix": "view: true but low risk; both files come from the same scripts"
+  },
+  {
+   "id": "24.9",
+   "pr": 24,
+   "claim": "The test fixes the pitch at 105 x 68",
+   "raised_by": [
+    "Muse"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case",
+   "changes_reported_number": "no",
+   "smallest_fix": "`v2/test.mjs`: compare with `pitch.json`"
+  },
+  {
+   "id": "24.10",
+   "pr": 24,
+   "claim": "Interpolation does not keep bone lengths; chart points between moments are blended",
+   "raised_by": [
+    "Astra",
+    "Muse"
+   ],
+   "class": "NOT A PROBLEM",
+   "severity": "-",
+   "changes_reported_number": "no",
+   "smallest_fix": "none; the page says it blends, and its table shows only real moments"
+  },
+  {
+   "id": "24.11",
+   "pr": 24,
+   "claim": "The left/right check is global and rounds first",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "JUDGEMENT CALL",
+   "severity": "-",
+   "changes_reported_number": "no",
+   "smallest_fix": "view: enough to catch a full swap; compare unrounded values"
+  },
+  {
+   "id": "24.12",
+   "pr": 24,
+   "claim": "The page's benchmark numbers have no source in this diff",
+   "raised_by": [
+    "Astra",
+    "Muse"
+   ],
+   "class": "JUDGEMENT CALL",
+   "severity": "-",
+   "changes_reported_number": "no",
+   "smallest_fix": "view: add a link per number"
+  },
+  {
+   "id": "25.1",
+   "pr": 25,
+   "claim": "\"Within 0.011 px in the worst picture\" is the largest median, not the largest error",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "CONFIRMED OVERCLAIM",
+   "severity": "affects a reported number",
+   "changes_reported_number": "yes: the worst single joint is 0.022 px; harmless",
+   "smallest_fix": "`outline_check.py` `score_picture()`: use `max`, or say \"median joint\""
+  },
+  {
+   "id": "25.2",
+   "pr": 25,
+   "claim": "Ground interval is one block, upright two, yet both are printed as 95%",
+   "raised_by": [
+    "Astra",
+    "Muse"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "affects a reported number",
+   "changes_reported_number": "yes: intervals such as [+0.071, +0.071] should not be shown",
+   "smallest_fix": "`block_boot()`: return None under 5 blocks and print \"too few\""
+  },
+  {
+   "id": "25.3",
+   "pr": 25,
+   "claim": "\"cm outside the outline\" is measured from the outline grown by 2 px",
+   "raised_by": [
+    "Astra",
+    "Muse"
+   ],
+   "class": "CONFIRMED OVERCLAIM",
+   "severity": "affects a reported number",
+   "changes_reported_number": "yes: 2 px is about 2.5 cm (1.4 to 2.7), larger than most of the bracketed values; paired signs unaffected by the wording",
+   "smallest_fix": "`write_md()`: \"cm outside the outline grown by 2 px (about 2.5 cm)\""
+  },
+  {
+   "id": "25.4",
+   "pr": 25,
+   "claim": "`coverage` allows another 3 px, not disclosed",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "CONFIRMED OVERCLAIM",
+   "severity": "cosmetic",
+   "changes_reported_number": "no",
+   "smallest_fix": "`write_md()`: say so"
+  },
+  {
+   "id": "25.5",
+   "pr": 25,
+   "claim": "Forearm overlap is called a lower bound on self-occlusion, but depth order is unknown",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "CONFIRMED OVERCLAIM",
+   "severity": "cosmetic",
+   "changes_reported_number": "no",
+   "smallest_fix": "`write_md()`: \"overlap in the picture\"; drop \"lower bound\""
+  },
+  {
+   "id": "25.6",
+   "pr": 25,
+   "claim": "Distance for joints outside the crop is an upper bound",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case",
+   "changes_reported_number": "no: no joint of any 3D body lies outside its crop",
+   "smallest_fix": "pad the mask before the distance transform"
+  },
+  {
+   "id": "25.7",
+   "pr": 25,
+   "claim": "The foot verdict is fixed text and could contradict a rerun",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case",
+   "changes_reported_number": "no",
+   "smallest_fix": "`main()`: assert the quoted values"
+  },
+  {
+   "id": "25.8",
+   "pr": 25,
+   "claim": "The text says the hip chose the player, the code uses the joint centroid",
+   "raised_by": [
+    "Muse"
+   ],
+   "class": "NOT A PROBLEM",
+   "severity": "-",
+   "changes_reported_number": "no",
+   "smallest_fix": "none; the hip chose the outline (`seg_mask.py`), the centroid only picks the model's person"
+  },
+  {
+   "id": "25.9",
+   "pr": 25,
+   "claim": "One pixels-per-metre scale for every joint",
+   "raised_by": [
+    "Muse"
+   ],
+   "class": "NOT A PROBLEM",
+   "severity": "-",
+   "changes_reported_number": "no: joint depth differs from hip depth by at most 1.3%",
+   "smallest_fix": "none"
+  },
+  {
+   "id": "25.10",
+   "pr": 25,
+   "claim": "The 0.25 px mesh check is weak for limbs",
+   "raised_by": [
+    "Muse"
+   ],
+   "class": "JUDGEMENT CALL",
+   "severity": "-",
+   "changes_reported_number": "no",
+   "smallest_fix": "view: a projection check only; the 3D-to-2D check is the strong one"
+  },
+  {
+   "id": "25.11",
+   "pr": 25,
+   "claim": "The arm gain is biased by the mask and mostly from upright frames",
+   "raised_by": [
+    "Astra",
+    "Muse"
+   ],
+   "class": "JUDGEMENT CALL",
+   "severity": "-",
+   "changes_reported_number": "no",
+   "smallest_fix": "view: agree; lead with \"inconclusive\". Clean-mask and airborne rows are already printed"
+  },
+  {
+   "id": "26.1",
+   "pr": 26,
+   "claim": "\"With grass only (painted lines masked out)\": tracking windows and the fallback still see paint",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "CONFIRMED OVERCLAIM",
+   "severity": "affects a reported number",
+   "changes_reported_number": "no real change: I blanked everything but grass and reran. Blended 50-frame medians: Pulisic 0.10 to 0.11, Ronaldo live 0.31 to 0.28, high wide 0.41 to 0.41 px",
+   "smallest_fix": "`flow_camera.py` `Links._pic()`: fill non-grass pixels before tracking, or reword"
+  },
+  {
+   "id": "26.2",
+   "pr": 26,
+   "claim": "The link cache ignores the lens value used to filter points",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case",
+   "changes_reported_number": "possibly in the lever and clean tests; not measured",
+   "smallest_fix": "`Links.get()`: put `kd` in the key"
+  },
+  {
+   "id": "26.3",
+   "pr": 26,
+   "claim": "`reanchor()` gets the forward-only covariance for a blended camera, and can raise KeyError",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "affects a reported number",
+   "changes_reported_number": "possibly the row \"blended + visible lines\"; not measured. No frames were lost, so no KeyError",
+   "smallest_fix": "`test_pitch_level.py` `pitch_level()`: combine both covariances"
+  },
+  {
+   "id": "26.4",
+   "pr": 26,
+   "claim": "`carry_lever()` can divide by zero when no ground points survive",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case",
+   "changes_reported_number": "no",
+   "smallest_fix": "check `len(X)` after the filter"
+  },
+  {
+   "id": "26.5",
+   "pr": 26,
+   "claim": "Lost frames are missing from the table; an all-lost method crashes",
+   "raised_by": [
+    "Astra",
+    "Muse"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case",
+   "changes_reported_number": "no: 0 frames lost in every row",
+   "smallest_fix": "`summary.md`: add \"no frames lost\"; guard empty lists"
+  },
+  {
+   "id": "26.6",
+   "pr": 26,
+   "claim": "`Links.H()` does not check for a failed homography",
+   "raised_by": [
+    "Muse"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case",
+   "changes_reported_number": "no",
+   "smallest_fix": "`H()`: return None"
+  },
+  {
+   "id": "26.7",
+   "pr": 26,
+   "claim": "Pitch-level cameras are \"uncertain by about 5-20 px\"",
+   "raised_by": [
+    "Astra",
+    "Muse"
+   ],
+   "class": "CONFIRMED OVERCLAIM",
+   "severity": "cosmetic",
+   "changes_reported_number": "no; it is the difference between two solves",
+   "smallest_fix": "`summary.md`: \"the two solves differ by 5 px (median) and up to 20 px\""
+  },
+  {
+   "id": "26.8",
+   "pr": 26,
+   "claim": "Background points are taken above the median grass row",
+   "raised_by": [
+    "Muse"
+   ],
+   "class": "NOT A PROBLEM",
+   "severity": "-",
+   "changes_reported_number": "no",
+   "smallest_fix": "none; `np.percentile(y, 0.5)` is the 0.5th percentile, i.e. the top of the grass"
+  },
+  {
+   "id": "26.9",
+   "pr": 26,
+   "claim": "\"Longest links first\" is not what `carry()` does",
+   "raised_by": [
+    "Muse"
+   ],
+   "class": "NOT A PROBLEM",
+   "severity": "-",
+   "changes_reported_number": "no",
+   "smallest_fix": "none; for gaps 1 to 100 it uses as many links as `path()`. `path()` is unused and can go"
+  },
+  {
+   "id": "26.10",
+   "pr": 26,
+   "claim": "`spread_corners()` crashes on an empty frame",
+   "raised_by": [
+    "Muse"
+   ],
+   "class": "NOT A PROBLEM",
+   "severity": "-",
+   "changes_reported_number": "no",
+   "smallest_fix": "none; it returns an empty array"
+  },
+  {
+   "id": "26.11",
+   "pr": 26,
+   "claim": "0.1-0.4 px is agreement with other solves, and gap positions overlap",
+   "raised_by": [
+    "Astra",
+    "Muse"
+   ],
+   "class": "NOT A PROBLEM",
+   "severity": "-",
+   "changes_reported_number": "no",
+   "smallest_fix": "none; both are stated. Say \"agreement\" in the headline"
+  },
+  {
+   "id": "26.12",
+   "pr": 26,
+   "claim": "The 0.7 m lever is an inference",
+   "raised_by": [
+    "Astra",
+    "Muse"
+   ],
+   "class": "NOT A PROBLEM",
+   "severity": "-",
+   "changes_reported_number": "no",
+   "smallest_fix": "none; the summary says so"
+  },
+  {
+   "id": "26.13",
+   "pr": 26,
+   "claim": "Test 3 anchors nothing: no lines were marked",
+   "raised_by": [
+    "Muse"
+   ],
+   "class": "JUDGEMENT CALL",
+   "severity": "-",
+   "changes_reported_number": "no",
+   "smallest_fix": "view: \"probably\" is fair; the text says no lines were marked"
+  },
+  {
+   "id": "27.1",
+   "pr": 27,
+   "claim": "\"Highest at the strike: 5 of 5\" uses height over the whole track",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "affects a reported number",
+   "changes_reported_number": "no: with height at the strike itself it is still 5 of 5",
+   "smallest_fix": "`track_pitch.py` `extra()`: interpolate height at t = 0"
+  },
+  {
+   "id": "27.2",
+   "pr": 27,
+   "claim": "`ball_gap(...) or 99` treats 0.0 as missing",
+   "raised_by": [
+    "Astra",
+    "Muse"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case",
+   "changes_reported_number": "no: no exact zero",
+   "smallest_fix": "`extra()`: test for None"
+  },
+  {
+   "id": "27.3",
+   "pr": 27,
+   "claim": "Two tracks sharing one end frame can get the same identity",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case",
+   "changes_reported_number": "no: none do",
+   "smallest_fix": "`match()`: `>= 0`"
+  },
+  {
+   "id": "27.4",
+   "pr": 27,
+   "claim": "Frames are read in order without checking the plan has no gaps",
+   "raised_by": [
+    "Astra",
+    "Muse"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case",
+   "changes_reported_number": "no: all five shots are consecutive",
+   "smallest_fix": "`read_shot()`: assert it"
+  },
+  {
+   "id": "27.5",
+   "pr": 27,
+   "claim": "A ball outside the picture is clipped to the border",
+   "raised_by": [
+    "Muse"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case",
+   "changes_reported_number": "no: the ball is well inside in all shots",
+   "smallest_fix": "`ball_gap()`: return None"
+  },
+  {
+   "id": "27.6",
+   "pr": 27,
+   "claim": "`choose()` rounds distances, `robustness()` does not",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case",
+   "changes_reported_number": "no: the gap is 0.8 m",
+   "smallest_fix": "rank on unrounded values"
+  },
+  {
+   "id": "27.7",
+   "pr": 27,
+   "claim": "`each_m` keeps one value per identity",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "cosmetic",
+   "changes_reported_number": "no: medians use all pairs",
+   "smallest_fix": "key by track pair"
+  },
+  {
+   "id": "27.8",
+   "pr": 27,
+   "claim": "Old ablations are carried over on a rerun",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case",
+   "changes_reported_number": "no",
+   "smallest_fix": "store the settings with them, drop on mismatch"
+  },
+  {
+   "id": "27.9",
+   "pr": 27,
+   "claim": "A timed-out or capped solve is recorded but not refused",
+   "raised_by": [
+    "Muse"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case",
+   "changes_reported_number": "no: all runs optimal, no cap reached",
+   "smallest_fix": "`track_shot()`: assert, and say it in the summary"
+  },
+  {
+   "id": "27.10",
+   "pr": 27,
+   "claim": "\"The cameras and clocks are much better than this\"",
+   "raised_by": [
+    "Astra",
+    "Muse"
+   ],
+   "class": "CONFIRMED OVERCLAIM",
+   "severity": "cosmetic",
+   "changes_reported_number": "no; ray miss cannot see depth or some clock errors",
+   "smallest_fix": "`summary.md` line 50: \"agree to 0.02-0.15 m across the rays\""
+  },
+  {
+   "id": "27.11",
+   "pr": 27,
+   "claim": "203/210 is agreement with a tracker, and its uncertain frames are not separated",
+   "raised_by": [
+    "Astra",
+    "Muse"
+   ],
+   "class": "JUDGEMENT CALL",
+   "severity": "-",
+   "changes_reported_number": "would add: 170 of 173 on certain frames; 4 of the 7 misses are on uncertain ones",
+   "smallest_fix": "view: the text says agreement; add the 170/173"
+  },
+  {
+   "id": "27.12",
+   "pr": 27,
+   "claim": "The ray does not go through the lowest row at the middle column",
+   "raised_by": [
+    "Muse"
+   ],
+   "class": "NOT A PROBLEM",
+   "severity": "-",
+   "changes_reported_number": "no",
+   "smallest_fix": "none; the code uses the median column and lowest row, as the header says"
+  },
+  {
+   "id": "27.13",
+   "pr": 27,
+   "claim": "Outlines at the region edge are not down-weighted",
+   "raised_by": [
+    "Muse"
+   ],
+   "class": "JUDGEMENT CALL",
+   "severity": "-",
+   "changes_reported_number": "no",
+   "smallest_fix": "view: disclosed; an ablation would settle it"
+  },
+  {
+   "id": "27.14",
+   "pr": 27,
+   "claim": "Cross-shot distances are measured on joins chosen by distance; \"wrong player\" means another identity",
+   "raised_by": [
+    "Astra",
+    "Muse"
+   ],
+   "class": "JUDGEMENT CALL",
+   "severity": "-",
+   "changes_reported_number": "no",
+   "smallest_fix": "view: fair; one sentence in the summary"
+  },
+  {
+   "id": "27.15",
+   "pr": 27,
+   "claim": "Settings were fixed before the first scoring",
+   "raised_by": [
+    "Muse"
+   ],
+   "class": "CANNOT TELL",
+   "severity": "-",
+   "changes_reported_number": "no",
+   "smallest_fix": "nothing on disk shows the order"
+  },
+  {
+   "id": "27.16",
+   "pr": 27,
+   "claim": "Hand-placed inputs remain (regions, ball, strike time)",
+   "raised_by": [
+    "Muse"
+   ],
+   "class": "NOT A PROBLEM",
+   "severity": "-",
+   "changes_reported_number": "no",
+   "smallest_fix": "none; listed in the summary"
+  },
+  {
+   "id": "28.1",
+   "pr": 28,
+   "claim": "F's medians include four live pictures where Pulisic was not returned",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "affects a reported number",
+   "changes_reported_number": "yes: without them, bad frames 36 to 15 px (A on the same pictures 14) and controls 15 to 10 (A 10)",
+   "smallest_fix": "`baseline/sam3d/foot/analyse.py` `main()`: leave out wrong-person pictures and report them as a count"
+  },
+  {
+   "id": "28.2",
+   "pr": 28,
+   "claim": "The \"live, side, front\" table shifts when a view is missing",
+   "raised_by": [
+    "Astra",
+    "Muse"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "affects a reported number",
+   "changes_reported_number": "the numbers are right but in the wrong column: F at -4, -2, 0 and +2",
+   "smallest_fix": "`analyse.py` `main()`: loop over VIEWS and print \"-\""
+  },
+  {
+   "id": "28.3",
+   "pr": 28,
+   "claim": "\"The model fails on the blurred leg itself\"",
+   "raised_by": [
+    "Astra",
+    "Muse"
+   ],
+   "class": "CONFIRMED OVERCLAIM",
+   "severity": "cosmetic",
+   "changes_reported_number": "no; also in the journal",
+   "smallest_fix": "`foot/summary.md` verdict: \"Adding the boot to the mask did not bring the foot onto it, one run per picture; the cause is not isolated\""
+  },
+  {
+   "id": "28.4",
+   "pr": 28,
+   "claim": "D's pooled median includes boots A already covered",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "CONFIRMED OVERCLAIM",
+   "severity": "affects a reported number",
+   "changes_reported_number": "no change to the conclusion: on the 4 omitted boots A is 40 px, D 40, C 34, E 28, B 53",
+   "smallest_fix": "`summary.md`: give the omitted-boot row, not only 29 against 30"
+  },
+  {
+   "id": "28.5",
+   "pr": 28,
+   "claim": "F's crop is described as box + 25% each side but is a square of 1.5 x the longer side",
+   "raised_by": [
+    "Muse"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "cosmetic",
+   "changes_reported_number": "no",
+   "smallest_fix": "`summary.md`: correct the description"
+  },
+  {
+   "id": "28.6",
+   "pr": 28,
+   "claim": "F's crop record is wrong at picture edges",
+   "raised_by": [
+    "Astra",
+    "Muse"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case",
+   "changes_reported_number": "no: all 18 crops match their record",
+   "smallest_fix": "`prep.py` `main()`: clamp all four sides"
+  },
+  {
+   "id": "28.7",
+   "pr": 28,
+   "claim": "A missing or old mask silently changes the variant",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case",
+   "changes_reported_number": "no sign of it",
+   "smallest_fix": "`send.py` `one()`: require a mask for B-E, forbid it for F"
+  },
+  {
+   "id": "28.8",
+   "pr": 28,
+   "claim": "The spending cap is only held in memory",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "CONFIRMED BUG",
+   "severity": "correctness in an edge case",
+   "changes_reported_number": "no",
+   "smallest_fix": "`send.py` `one()`: write the reservation before sending"
+  },
+  {
+   "id": "28.9",
+   "pr": 28,
+   "claim": "F picks people by overlap and stores too little to back the claim",
+   "raised_by": [
+    "Muse"
+   ],
+   "class": "NOT A PROBLEM",
+   "severity": "-",
+   "changes_reported_number": "no",
+   "smallest_fix": "none; `results.json` stores every person's share, and the four live pictures are at most 0.19"
+  },
+  {
+   "id": "28.10",
+   "pr": 28,
+   "claim": "E's scale comes from the hand-marked body",
+   "raised_by": [
+    "Muse"
+   ],
+   "class": "NOT A PROBLEM",
+   "severity": "-",
+   "changes_reported_number": "no",
+   "smallest_fix": "none; the summary says his height comes from our body"
+  },
+  {
+   "id": "28.11",
+   "pr": 28,
+   "claim": "E was tuned on the pictures it is judged on; 3D is compared with a body fitted to the same marks",
+   "raised_by": [
+    "Astra",
+    "Muse"
+   ],
+   "class": "NOT A PROBLEM",
+   "severity": "-",
+   "changes_reported_number": "no",
+   "smallest_fix": "none; both are in the caveats"
+  },
+  {
+   "id": "28.12",
+   "pr": 28,
+   "claim": "F changes crop and mask together",
+   "raised_by": [
+    "Astra"
+   ],
+   "class": "JUDGEMENT CALL",
+   "severity": "-",
+   "changes_reported_number": "no",
+   "smallest_fix": "view: true; F says little about the mask alone"
+  }
+ ],
+ "fix_before_merging": [
+  {
+   "rank": 1,
+   "id": "22.1",
+   "pr": 22,
+   "action": "Stop `rehearse.py` deleting an existing `--work` folder."
+  },
+  {
+   "rank": 2,
+   "id": "22.2",
+   "pr": 22,
+   "action": "Reject cut-off upstream answers."
+  },
+  {
+   "rank": 3,
+   "id": "22.3",
+   "pr": 22,
+   "action": "Weaken \"It cannot read the keys\"."
+  },
+  {
+   "rank": 4,
+   "id": "22.5",
+   "pr": 22,
+   "action": "Remove the stale `WIRING.md` and rehearse again; now 44 of 47."
+  },
+  {
+   "rank": 5,
+   "id": "21.1",
+   "pr": 21,
+   "action": "Restate 81/81 as 67/67 given true cuts and 14/14 end to end."
+  },
+  {
+   "rank": 6,
+   "id": "28.1",
+   "pr": 28,
+   "action": "Take wrong-person pictures out of F's medians."
+  },
+  {
+   "rank": 7,
+   "id": "28.2",
+   "pr": 28,
+   "action": "Label the views in the reprojection table."
+  },
+  {
+   "rank": 8,
+   "id": "28.3",
+   "pr": 28,
+   "action": "Drop the causal claim about the blurred leg, here and in the journal."
+  },
+  {
+   "rank": 9,
+   "id": "23.2",
+   "pr": 23,
+   "action": "Report leave-one-out error with fixed left/right; high_wide feet go from 8.7 to 20.1%."
+  },
+  {
+   "rank": 10,
+   "id": "23.1",
+   "pr": 23,
+   "action": "Say 197 pictures used, not 210."
+  },
+  {
+   "rank": 11,
+   "id": "23.6",
+   "pr": 23,
+   "action": "Fix the free-clock covariance and rerun section 3."
+  },
+  {
+   "rank": 12,
+   "id": "25.2",
+   "pr": 25,
+   "action": "Remove intervals built on one or two blocks."
+  },
+  {
+   "rank": 13,
+   "id": "25.3",
+   "pr": 25,
+   "action": "Say that distances start 2 px outside the outline."
+  },
+  {
+   "rank": 14,
+   "id": "26.3",
+   "pr": 26,
+   "action": "Use a proper covariance for the blended camera and rerun that row."
+  },
+  {
+   "rank": 15,
+   "id": "26.2",
+   "pr": 26,
+   "action": "Put the lens value in the link cache key and rerun the lever and clean tests."
+  },
+  {
+   "rank": 16,
+   "id": "26.1",
+   "pr": 26,
+   "action": "Reword \"grass only\", or fill non-grass pixels; the numbers hold."
+  },
+  {
+   "rank": 17,
+   "id": "26.7",
+   "pr": 26,
+   "action": "Call 5-20 px a difference between solves."
+  },
+  {
+   "rank": 18,
+   "id": "20.1",
+   "pr": 20,
+   "action": "Limit \"No label is wrong\" to the 33 examined."
+  },
+  {
+   "rank": 19,
+   "id": "20.2",
+   "pr": 20,
+   "action": "Qualify \"The ranking holds\"."
+  },
+  {
+   "rank": 20,
+   "id": "22.8",
+   "pr": 22,
+   "action": "Catch `KeyHelperError` in `Fal._req`."
+  },
+  {
+   "rank": 21,
+   "id": "22.6",
+   "pr": 22,
+   "action": "Give the helper an overall deadline."
+  },
+  {
+   "rank": 22,
+   "id": "22.7",
+   "pr": 22,
+   "action": "Check availability per service."
+  },
+  {
+   "rank": 23,
+   "id": "24.4",
+   "pr": 24,
+   "action": "Update the stale \"1 of 5\" text."
+  },
+  {
+   "rank": 24,
+   "id": "24.2",
+   "pr": 24,
+   "action": "Correct step 8 of the pipeline table."
+  },
+  {
+   "rank": 25,
+   "id": "23.5",
+   "pr": 23,
+   "action": "Take `body.json` errors from the kept joints."
+  },
+  {
+   "rank": 26,
+   "id": "23.3",
+   "pr": 23,
+   "action": "Drop live from the timing verdict."
+  }
+ ],
+ "reviewer_quality": {
+  "Astra": {
+   "claims": 82,
+   "confirmed": 63,
+   "not_a_problem": 8,
+   "judgement": 11,
+   "cannot_tell": 0,
+   "alone_confirmed": 40,
+   "alone_not_a_problem": 1
+  },
+  "Muse": {
+   "claims": 78,
+   "confirmed": 38,
+   "not_a_problem": 23,
+   "judgement": 16,
+   "cannot_tell": 1,
+   "alone_confirmed": 15,
+   "alone_not_a_problem": 16
+  },
+  "Neon": {
+   "claims": 0,
+   "note": "all ten answers are empty: cut off at the token limit"
+  }
+ }
+}
