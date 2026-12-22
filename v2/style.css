@@ -66,3 +66,22 @@ details { font-size: 14px; } summary { cursor: pointer; color: var(--ink-2); } .
 .boxes ul { margin: 8px 0 0; padding-left: 20px; }
 @media (max-width: 900px) { .pair { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 760px) { main { padding: 0 16px 40px; } header { flex-wrap: wrap; gap: 4px 20px; padding: 10px 16px; } .boxes { grid-template-columns: 1fr; } #how { overflow-x: auto; } .steps { min-width: 860px; } }
+
+/* the automatic camera, step by step. --u: picture pixels in one screen pixel, so that lines and letters keep their size */
+#autocam { margin-top: 32px; scroll-margin-top: 64px; } #autocam h3 { font-size: 20px; margin-bottom: 6px; }
+.walk-nav { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-bottom: 12px; } .walk-nav .group { margin: 0; } .walk-nav .group span { flex-basis: 100%; }
+.walk-nav [aria-current] { background: var(--ink); border-color: var(--ink); color: #fff; } button:disabled { opacity: .45; cursor: default; }
+.walk-body { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; align-items: start; margin-bottom: 12px; }
+#autocam .screen img, #autocam .screen > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; } #autocam .screen img { opacity: 0; } #autocam .screen img.on { opacity: 1; }
+#autocam .screen path { fill: none; stroke-width: calc(var(--w) * var(--u, 2) * 1px); stroke-linecap: round; stroke-linejoin: round; } #autocam .casing { opacity: .55; }
+#autocam .screen > svg > circle { r: calc(var(--r) * var(--u, 2) * 1px); } #autocam .px { transform: scale(var(--u, 2)); }
+#autocam .tag .n { font-size: 12px; font-weight: 700; fill: #0b1326; } #autocam .tag .name { font-size: 13px; font-weight: 600; fill: #fff; stroke: #0b1326; stroke-width: 3px; paint-order: stroke; }
+#autocam .narrow .name, #autocam:not(.narrow) .names { display: none; } #autocam .spot { fill: none; stroke: #fff; stroke-width: calc(1.5px * var(--u, 2)); }
+#autocam .draw { stroke-dasharray: 1; animation: draw .7s ease-out; } @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { #autocam .draw { animation: none; } }
+.walk-verdict { font-weight: 600; background: #d3ecd6; color: #17552a; } .walk-verdict.no { background: var(--wrong); color: #fff; }
+.walk-text p { margin: 6px 0 12px; } .map { display: block; width: 100%; background: #35592f; border-radius: 6px; margin-bottom: 8px; } .map path { fill: none; } .map text { font-size: 2.7px; font-weight: 700; text-anchor: middle; fill: #0b1326; }
+.zoom { display: block; width: 100%; border-radius: 6px; margin-bottom: 6px; }
+.facts { margin: 0 0 12px; font-size: 14px; } .facts div { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid var(--rule); } .facts dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.checks { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.35; margin-bottom: 12px; font-variant-numeric: tabular-nums; } .checks th, .checks td { text-align: left; vertical-align: top; padding: 6px 8px 6px 0; border-bottom: 1px solid var(--rule); } .checks tbody th { font-weight: 400; } .checks td { white-space: nowrap; } .checks .bad * , .checks .bad { color: var(--wrong); font-weight: 600; }
+@media (max-width: 900px) { .walk-body { grid-template-columns: minmax(0, 1fr); } }
