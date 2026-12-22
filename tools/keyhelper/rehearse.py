@@ -1,0 +1,676 @@
+#!/usr/bin/env python3
+"""Rehearsal of the key helper with a fake `op`, fake keys and a fake upstream on 127.0.0.1. No 1Password, no real network, no money.
+
+    uv run -q --with numpy --with opencv-python-headless python -B tools/keyhelper/rehearse.py [--work NEW_DIR] [--helper-python /usr/bin/python3]
+    (the wired scripts need numpy and cv2)
+
+Every child process may connect to 127.0.0.1 only, and is stopped from running any `op` but the fake one. The helper's connections to the real
+host names are pointed at the fake upstream. Writes only in the work folder, which must not exist yet. step1/pick is copied, never written.
+"""
+import argparse
+import base64
+import collections
+import http.client
+import http.server
+import json
+import os
+import shutil
+import socket
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+import urllib.parse
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(HERE))
+sys.dont_write_bytecode = True
+import client  # noqa: E402
+
+KEYS = {"openrouter": "sk-or-FAKE+rehearsal/key=0123456789abcdef",
+        "roboflow": "rf-FAKE/rehearsal+key=fedcba9876543210",
+        "fal": "fal-FAKE-id+00/11:secret=2233445566778899"}
+
+GUARD = r'''
+import os, socket, subprocess, sys
+sys.dont_write_bytecode = True
+FAKE_OP, BLOCKED = %(op)r, %(blocked)r
+def note(what):
+    with open(BLOCKED, "a") as f: f.write(what + "\n")
+    raise RuntimeError("REHEARSAL blocked: " + what)
+_connect = socket.socket.connect
+def connect(self, addr):
+    if isinstance(addr, tuple) and addr[0] != "127.0.0.1": note("connect " + str(addr[0]))
+    return _connect(self, addr)
+socket.socket.connect = connect
+_init = subprocess.Popen.__init__
+def init(self, args, *a, **k):
+    first = args if isinstance(args, str) else str(args[0])
+    if (os.path.basename(first.split()[0]) == "op" and first != FAKE_OP) or "/opt/homebrew/bin/op" in str(args): note("run " + first)
+    _init(self, args, *a, **k)
+subprocess.Popen.__init__ = init
+'''
+
+HELPER_DRIVER = r'''
+import sys
+sys.path[:0] = [%(secret)r, %(here)r]
+import guard
+import http.client
+from pathlib import Path
+import keyhelper as K
+K.OP = guard.FAKE_OP
+if sys.argv[1] == "--as-real":     # pretend the fake is the real CLI, to see the test-upstream flag refused without going near the real one
+    K.REAL_OP = guard.FAKE_OP
+K.LOG_DIR = Path(%(log)r)
+_real = K.connect
+def connect(scheme, host, port, timeout):
+    if scheme == "https":
+        return http.client.HTTPConnection("127.0.0.1", %(port)d, timeout=timeout)
+    return _real(scheme, host, port, timeout)
+K.connect = connect
+sys.exit(K.main([a for a in sys.argv[1:] if a != "--as-real"]))
+'''
+
+SCRIPT_DRIVER = r'''
+import importlib.util, sys
+sys.path.insert(0, %(secret)r)
+import guard
+from pathlib import Path
+path = Path(sys.argv[1])
+sys.path.insert(0, str(path.parent))
+spec = importlib.util.spec_from_file_location(path.stem, str(path))
+mod = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(mod)
+for m in (mod, getattr(mod, "S", None), getattr(mod, "R", None)):
+    if m is not None and hasattr(m, "OP"): m.OP = guard.FAKE_OP
+sys.argv = [str(path)] + sys.argv[2:]
+sys.exit(mod.main(sys.argv[1:]))
+'''
+
+OP_STUB = '''#!/bin/sh
+echo "${OP_ACCOUNT:-}|$*" >> '%(log)s'
+fail=$(cat '%(fail)s' 2>/dev/null)
+case "$*" in
+  "read op://"*) [ "$fail" = openrouter ] && { echo "[ERROR] authorization dismissed" >&2; exit 1; }; echo '%(openrouter)s';;
+  *"roboflow api key"*) [ "$fail" = roboflow ] && { echo "[ERROR] authorization dismissed" >&2; exit 1; }
+     echo '{"fields":[{"type":"STRING","value":"not-this"},{"type":"CONCEALED","value":"%(roboflow)s"}]}';;
+  *"fal api key"*) [ "$fail" = fal ] && { echo "[ERROR] authorization dismissed" >&2; exit 1; }; echo '%(fal)s';;
+  *) exit 1;;
+esac
+'''
+
+
+def key_forms(key):
+    raw = key.encode()
+    forms = [key, urllib.parse.quote(key), urllib.parse.quote(key, safe=""), urllib.parse.quote_plus(key), key.replace("/", "\\/")]
+    forms += [f.replace("%2B", "%2b").replace("%2F", "%2f").replace("%3D", "%3d").replace("%3A", "%3a") for f in forms]
+    for b in (base64.b64encode(raw), base64.urlsafe_b64encode(raw)):
+        forms.append(b.decode().rstrip("="))
+    return [f.encode() for f in forms]
+
+
+NEEDLES = [f for k in KEYS.values() for f in key_forms(k)]
+
+
+def leaked(data):
+    return any(n in data for n in NEEDLES)
+
+
+class Upstream:
+    def __init__(self):
+        self.seen, self.polls, self.jobs, self.lock = [], {}, 0, threading.Lock()
+        self.meet = threading.Barrier(2)
+        self.met = 0
+        self.cut_status = False     # True: fal's job status answers stop halfway
+        up = self
+
+        class H(http.server.BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+
+            def send(self, code, obj, headers=()):
+                data = obj if isinstance(obj, bytes) else json.dumps(obj).encode()
+                self.send_response(code)
+                for k, v in headers:
+                    self.send_header(k, v)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+
+            def handle_any(self):
+                body = self.rfile.read(int(self.headers.get("Content-Length") or 0))
+                path = self.path.partition("?")[0]
+                auth = self.headers.get("Authorization")
+                with up.lock:
+                    up.seen.append({"method": self.command, "host": self.headers.get("Host"), "path": path, "target": self.path,
+                                    "auth": auth, "headers": {k.lower(): v for k, v in self.headers.items()}})
+                if path.startswith("/cdn/"):
+                    return self.send(200, b"ply fake mesh")
+                service = "openrouter" if path.startswith("/api/") else "roboflow" if path.startswith("/sam3/") else "fal"
+                if auth != "%s %s" % ("Key" if service == "fal" else "Bearer", KEYS[service]):
+                    return self.send(401, {"error": "bad key"})
+                if path == "/api/v1/chat/completions":
+                    return self.chat(json.loads(body), auth)
+                if path == "/api/v1/models":
+                    return self.send(200, {"data": []})
+                if path == "/api/v1/generation" and "how=" in self.path:
+                    return self.badly(self.path.rpartition("how=")[2])
+                if path == "/api/v1/generation":
+                    time.sleep(3)
+                    return self.send(200, {})
+                if path == "/sam3/concept_segment":
+                    square = [[0, 0], [4000, 0], [4000, 4000], [0, 4000]]
+                    return self.send(200, {"prompt_results": [{"prompt_index": 0, "predictions": [{"masks": [square], "confidence": 0.9}]}]})
+                if path == "/storage/upload/initiate":
+                    return self.send(200, {"upload_url": up.base + "/cdn/upload", "file_url": up.base + "/cdn/file"})
+                if self.command == "POST":
+                    with up.lock:
+                        up.jobs += 1
+                        n = up.jobs
+                    r = "https://queue.fal.run/fal-ai/sam-3/requests/%d" % n
+                    return self.send(200, {"request_id": str(n), "status_url": r + "/status", "response_url": r})
+                if path.endswith("/status"):
+                    if up.cut_status:
+                        return self.badly("cut")
+                    up.polls[path] = up.polls.get(path, 0) + 1
+                    return self.send(200, {"status": "COMPLETED" if up.polls[path] > 1 else "IN_PROGRESS"})
+                return self.send(200, {"metadata": {"num_people": 0, "people": []}, "meshes": [{"url": up.base + "/cdn/mesh.ply"}]})
+
+            def badly(self, how):
+                """cut: 11 bytes of a promised 1000. cut-chunked: a chunk that stops halfway. drip-body, drip-head: a byte every 0.2 s for 8 s."""
+                self.close_connection = True
+                head = {"cut": b"HTTP/1.1 200 OK\r\nContent-Length: 1000\r\n\r\n", "drip-body": b"HTTP/1.1 200 OK\r\nContent-Length: 40\r\n\r\n",
+                        "cut-chunked": b"HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n64\r\n", "drip-head": b"HTTP/1.1 200 OK\r\nX-Slow: "}[how]
+                self.wfile.write(head)
+                if how.startswith("cut"):
+                    return self.wfile.write(b'{"data": [1')
+                try:
+                    for _ in range(40):
+                        self.wfile.write(b"x")
+                        time.sleep(0.2)
+                except OSError:      # the helper hung up
+                    with up.lock:
+                        up.hung_up += 1
+
+            def chat(self, ask, auth):
+                model, content = ask["model"], ask["messages"][0]["content"]
+                text = content if isinstance(content, str) else content[0]["text"]
+                key = KEYS["openrouter"]
+                if model == "echo/error":
+                    echo = " ".join([auth, key, urllib.parse.quote(key, safe=""), urllib.parse.quote_plus(key),
+                                     base64.b64encode(key.encode()).decode(), KEYS["fal"], KEYS["roboflow"]])
+                    return self.send(401, {"error": {"message": "you sent " + echo}},
+                                     [("X-Request-Id", key), ("Location", "https://x.invalid/?k=" + urllib.parse.quote(key, safe="")), ("X-Secret", key)])
+                if model == "echo/redirect":
+                    return self.send(302, {}, [("Location", up.elsewhere + "/steal")])
+                if "CONCURRENT" in text:
+                    try:
+                        up.meet.wait(timeout=10)
+                        with up.lock:
+                            up.met += 1
+                    except threading.BrokenBarrierError:
+                        pass
+                answer = "fine from " + model
+                if "contact sheet of ONE shot" in text:
+                    answer = json.dumps({"description": "a player kicks", "kind": "live_play", "kick_visible": True, "framing": "wide",
+                                         "pitch_lines_visible": "few", "main_player_visible_fraction": 1, "contact_tile": 3,
+                                         "slow_motion": False, "confidence": 0.9})
+                elif "whole football" in text:
+                    answer = json.dumps({"clusters": [{"id": 1, "shots": [1, 2], "action": "a kick"}], "main_cluster": 1,
+                                         "shots": [{"shot": n, "kind": "live", "shows_main_action": True, "confidence": 1, "reason": "x"} for n in (1, 2)]})
+                self.send(200, {"choices": [{"message": {"content": answer}}], "usage": {"cost": 0.001, "prompt_tokens": 1, "completion_tokens": 1}})
+
+            do_GET = do_POST = do_PUT = handle_any
+
+        class E(http.server.BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+
+            def do_GET(self):
+                up.stolen.append(self.headers.get("Authorization"))
+                self.send_response(200)
+                self.end_headers()
+
+            do_POST = do_GET
+
+        self.stolen, self.hung_up = [], 0
+        self.base, self.elsewhere = (serve(H), serve(E))
+
+
+def serve(handler):
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    server.handle_error = lambda *a: None
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    return "http://127.0.0.1:%d" % server.server_address[1]
+
+
+def free_port():
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
+
+
+def make_work(given):
+    """A new, empty folder. One that exists is refused, never emptied."""
+    if not given:
+        return Path(tempfile.mkdtemp(prefix="keyhelper-rehearsal-")).resolve()
+    work = Path(given).resolve()
+    try:
+        work.mkdir(parents=True)
+    except FileExistsError:
+        raise SystemExit("--work %s already exists: name a new folder (nothing was touched)" % work)
+    return work
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--work", help="a folder that does not exist yet (default: a new temporary one)")
+    ap.add_argument("--helper-python", default=shutil.which("python3") or sys.executable)
+    args = ap.parse_args()
+    work = make_work(args.work)
+    secret = work / "secret"      # the only places allowed to hold the fake keys: the stub op and its driver
+    (secret / "bin").mkdir(parents=True)
+    oplog, opfail, blocked = work / "op.log", work / "op.fail", work / "blocked.log"
+    op = secret / "bin" / "op"
+    op.write_text(OP_STUB % dict(KEYS, log=oplog, fail=opfail))
+    op.chmod(0o755)
+    up = Upstream()
+    (secret / "guard.py").write_text(GUARD % {"op": str(op), "blocked": str(blocked)})
+    log_dir = work / "log"
+    helper_drv, script_drv = secret / "helper_driver.py", secret / "script_driver.py"
+    helper_drv.write_text(HELPER_DRIVER % {"secret": str(secret), "here": str(HERE), "log": str(log_dir), "port": int(up.base.rsplit(":", 1)[1])})
+    script_drv.write_text(SCRIPT_DRIVER % {"secret": str(secret)})
+
+    results, outputs = [], []   # outputs: every byte any process printed and the helper answered
+
+    def check(name, ok, detail=""):
+        results.append(bool(ok))
+        print(("PASS " if ok else "FAIL ") + name + ("  [%s]" % detail if detail and not ok else ""), flush=True)
+
+    env = dict(os.environ, PATH=str(secret / "bin") + os.pathsep + os.environ.get("PATH", ""), PYTHONDONTWRITEBYTECODE="1")
+    env.pop(client.ENV, None)
+    os.environ.pop(client.ENV, None)     # a real helper may be running: never talk to it
+
+    mine = work / "mine"
+    mine.mkdir()
+    (mine / "keep.txt").write_text("keep")
+    again = subprocess.run([sys.executable, "-B", str(Path(__file__).resolve()), "--work", str(mine)], capture_output=True, text=True, env=env, timeout=60)
+    check("--work: a folder that exists is refused and left as it was",
+          again.returncode == 1 and "already exists" in again.stderr and [p.name for p in mine.iterdir()] == ["keep.txt"], again.stdout[-300:] + again.stderr[-300:])
+
+    def op_calls():
+        return oplog.read_text().splitlines() if oplog.exists() else []
+
+    class Helper:
+        def __init__(self, *extra, port=None, wait=True, fail=""):
+            opfail.write_text(fail)
+            self.port = port or free_port()
+            self.url = "http://127.0.0.1:%d" % self.port
+            self.out = work / ("helper-out-%d-%d.txt" % (self.port, len(outputs) + time.monotonic_ns() % 100000))
+            with open(self.out, "wb") as f:
+                self.proc = subprocess.Popen([args.helper_python, "-B", str(helper_drv), *extra, "--port", str(self.port)],
+                                             stdout=f, stderr=subprocess.STDOUT, env=env)
+            if wait:
+                for _ in range(200):
+                    if self.proc.poll() is not None or b"log: " in self.out.read_bytes() and b"export " in self.out.read_bytes():
+                        break
+                    time.sleep(0.05)
+
+        def raw(self, method, path, headers=None, body=b"", host=None):
+            """A request made by hand -> (status, headers, body). Without headers, the right ones."""
+            h = {"X-Keyhelper": "1", "Content-Type": "application/json"} if headers is None else headers
+            c = http.client.HTTPConnection("127.0.0.1", self.port, timeout=30)
+            c.putrequest(method, path, skip_host=True, skip_accept_encoding=True)
+            c.putheader("Host", host or "127.0.0.1:%d" % self.port)
+            for k, v in h.items():
+                c.putheader(k, v)
+            c.putheader("Content-Length", str(len(body)))
+            c.endheaders()
+            c.send(body)
+            r = c.getresponse()
+            data = r.read()
+            c.close()
+            outputs.append(data + str(r.getheaders()).encode())
+            return r.status, {k.lower(): v for k, v in r.getheaders()}, data
+
+        def forward(self, url, method="POST", headers=None, body=b"{}", **more):
+            """-> (helper status, service status, service headers, service body)"""
+            ask = dict({"method": method, "url": url, "headers": headers or {}, "body_b64": base64.b64encode(body).decode()}, **more)
+            code, _, data = self.raw("POST", "/forward", body=json.dumps(ask).encode())
+            d = json.loads(data)
+            if code != 200:
+                return code, None, {}, data
+            inner = base64.b64decode(d["body_b64"])
+            outputs.append(inner + json.dumps(d["headers"]).encode())
+            return code, d["status"], d["headers"], inner
+
+        def stop(self):
+            if self.proc.poll() is None:
+                self.raw("POST", "/stop")
+                self.proc.wait(10)
+
+        def text(self):
+            return self.out.read_bytes().decode(errors="replace")
+
+    chat_url = "https://openrouter.ai/api/v1/chat/completions"
+    chat_body = json.dumps({"model": "m/x", "messages": [{"role": "user", "content": "hi"}]}).encode()
+    watched = [ROOT / "baseline/sam3d", ROOT / "ronaldo/auto"]
+    before = {p: p.stat().st_mtime_ns for d in watched for p in d.rglob("*") if p.is_file()}
+    helpers = []
+
+    def start(*a, **k):
+        h = Helper(*a, **k)
+        helpers.append(h)
+        return h
+
+    try:
+        # ------------------------------------------------------ start and keys
+        h = start("--allow-test-upstream", up.base + "=roboflow")
+        calls = op_calls()
+        check("start: each key read exactly once, with the same op commands the scripts use",
+              sorted(calls) == sorted([
+                  "my.1password.com|read op://kb-sync/OpenRouter API Key - Roboflow Key/credential",
+                  "|item get roboflow api key --account roboflow.1password.com --format json",
+                  "|item get fal api key --account my.1password.com --fields credential --reveal"]), str(calls) + h.text())
+        check("start: prints the port, the ready services and the stop time",
+              all(x in h.text() for x in (str(h.port), "ready: openrouter", "stops at ")), h.text())
+        code, _, data = h.raw("GET", "/status")
+        st = json.loads(data)
+        check("/status: three services available, counts, limits, seconds left",
+              code == 200 and all(st["services"][s]["available"] and st["services"][s]["calls"] == 0 for s in KEYS)
+              and [st["services"][s]["limit"] for s in ("openrouter", "roboflow", "fal")] == [300, 3000, 1500] and 28000 < st["seconds_left"] <= 28800, str(st))
+
+        # ------------------------------------------------------ injection and stripping
+        code, s, _, _ = h.forward(chat_url + "?api_key=caller&API%5FKEY=caller&keep=1", body=chat_body,
+                                  headers={"Authorization": "Bearer caller", "authorization": "x", "X-Api-Key": "caller", "Cookie": "c",
+                                           "Host": "evil.example", "Content-Type": "application/json"})
+        got = up.seen[-1]
+        check("caller's Authorization, key-like headers and api_key parameters are dropped; the helper's header is used",
+              s == 200 and got["auth"] == "Bearer " + KEYS["openrouter"] and got["target"] == "/api/v1/chat/completions?keep=1"
+              and got["host"] == "openrouter.ai" and not any(k in got["headers"] for k in ("x-api-key", "cookie")), str(got["target"]))
+        ok = []
+        for url, want, method in (("https://serverless.roboflow.com/sam3/concept_segment", "Bearer " + KEYS["roboflow"], "POST"),
+                                  ("https://queue.fal.run/fal-ai/sam-3/3d-body", "Key " + KEYS["fal"], "POST"),
+                                  ("https://rest.alpha.fal.ai/storage/upload/initiate?storage_type=fal-cdn-v3", "Key " + KEYS["fal"], "POST")):
+            code, s, _, _ = h.forward(url, method)
+            ok.append(s == 200 and up.seen[-1]["auth"] == want and up.seen[-1]["host"] == urllib.parse.urlsplit(url).netloc)
+        check("each host gets its own service's key in the right form (Bearer or Key)", all(ok), str(ok))
+
+        # ------------------------------------------------------ refusals
+        n = len(up.seen)
+
+        def refused(urls):
+            got = [h.forward(u)[0] for u in urls]
+            return all(c == 403 for c in got) and len(up.seen) == n, str(got)
+
+        check("a host not in the allowlist gets 403, look-alikes too",
+              *refused(["https://example.com/api/v1/models", "https://openrouter.ai.evil.com/api/v1/models", "https://evil.com@openrouter.ai/api/v1/models",
+                        "https://openrouter.ai@evil.com/api/v1/models", "https://openrouter.ai:8443/api/v1/models", "https://api.openrouter.ai/api/v1/models"]))
+        check("an http (not https) url that is not the test upstream gets 403",
+              *refused(["http://openrouter.ai/api/v1/models", "http://127.0.0.1:%d/status" % h.port, up.elsewhere + "/sam3/x", "file:///etc/passwd"]))
+        check("paths outside the project's calls get 403 (account and token endpoints, traversal)",
+              *refused(["https://openrouter.ai/api/v1/keys", "https://openrouter.ai/api/v1/auth/keys", "https://rest.alpha.fal.ai/tokens/",
+                        "https://queue.fal.run/fal-ai/../keys", "https://queue.fal.run/fal-ai/%2e%2e/keys", "https://openrouter.ai/api/v1/modelsx"]))
+        good = {"X-Keyhelper": "1", "Content-Type": "application/json"}
+        payload = json.dumps({"method": "POST", "url": chat_url}).encode()
+        cases = {
+            "no X-Keyhelper header": dict(headers={"Content-Type": "application/json"}),
+            "Origin present": dict(headers=dict(good, Origin="http://127.0.0.1:%d" % h.port)),
+            "Origin null": dict(headers=dict(good, Origin="null")),
+            "Referer present": dict(headers=dict(good, Referer="https://example.com/")),
+            "wrong Host (DNS rebinding)": dict(host="evil.example:%d" % h.port),
+            "wrong Host port": dict(host="127.0.0.1:1"),
+            "a form's Content-Type": dict(headers=dict(good, **{"Content-Type": "text/plain"}))}
+        for name, how in cases.items():
+            got = [h.raw("POST", "/forward", body=payload, **how), h.raw("GET", "/status", **how)]
+            check("refused: " + name, all(c == 403 for c, _, _ in got) and len(up.seen) == n, str([c for c, _, _ in got]))
+        c1, hd1, _ = h.raw("OPTIONS", "/forward", headers={"Origin": "https://example.com", "Access-Control-Request-Method": "POST"})
+        c2, hd2, _ = h.raw("OPTIONS", "/forward")
+        c3, hd3, _ = h.raw("GET", "/status")
+        check("OPTIONS refused and no CORS header is ever sent", c1 >= 400 and c2 >= 400 and len(up.seen) == n
+              and not any(k.startswith("access-control") for d in (hd1, hd2, hd3) for k in d), "%s %s" % (c1, c2))
+        check("Host localhost:<port> is accepted", h.raw("GET", "/status", host="localhost:%d" % h.port)[0] == 200)
+
+        # ------------------------------------------------------ redirect, echo, timeout
+        code, s, hd, _ = h.forward(chat_url, body=json.dumps({"model": "echo/redirect", "messages": [{"role": "user", "content": "x"}]}).encode())
+        check("a redirect to another host is returned, not followed", s == 302 and up.elsewhere in hd.get("location", "") and up.stolen == [], str((s, up.stolen)))
+        code, s, hd, body = h.forward(chat_url, body=json.dumps({"model": "echo/error", "messages": [{"role": "user", "content": "x"}]}).encode())
+        check("an upstream error that echoes the keys (raw, url-encoded, base64, in headers) comes back scrubbed",
+              s == 401 and b"***" in body and not leaked(body) and not leaked(json.dumps(hd).encode()) and hd.get("x-request-id") == "***"
+              and "x-secret" not in hd, str((s, hd, body[:200])))
+        code, _, _, body = h.forward("https://openrouter.ai/api/v1/generation", "GET", timeout=1)
+        check("the per-request timeout applies (1 s against a 3 s upstream: 504)", code == 504, str((code, body)))
+
+        slow_url = "https://openrouter.ai/api/v1/generation?how="
+        got = [h.forward(slow_url + how, "GET") for how in ("cut", "cut-chunked")]
+        check("an upstream answer that stops early is a 502, not a success", [g[0] for g in got] == [502, 502] and b"11 bytes" not in got[0][3]
+              and b"cut off, 989 bytes missing" in got[0][3], str(got))
+        for how in ("drip-body", "drip-head"):
+            hung, t0 = up.hung_up, time.monotonic()
+            code, _, _, body = h.forward(slow_url + how, "GET", timeout=1)
+            took = time.monotonic() - t0
+            for _ in range(40):
+                if up.hung_up > hung:
+                    break
+                time.sleep(0.05)
+            check("the timeout bounds the whole call (%s: a byte every 0.2 s for 8 s, timeout 1 s): 504, and the helper hangs up" % how,
+                  code == 504 and 0.9 < took < 2 and up.hung_up == hung + 1, str((code, took, up.hung_up - hung, body)))
+
+        # ------------------------------------------------------ the client and the wired scripts
+        senv = dict(env, KICK3D_KEYHELPER=h.url)
+
+        def script(path, *a, environment=None, home=None):
+            e = dict(environment or senv)
+            if home:
+                e["HOME"] = str(home)
+            p = subprocess.run([sys.executable, "-B", str(script_drv), str(path), *map(str, a)], capture_output=True, env=e, cwd=str(work), timeout=300)
+            outputs.append(p.stdout + p.stderr)
+            return p.returncode, (p.stdout + p.stderr).decode(errors="replace")
+
+        os.environ[client.ENV] = h.url
+        try:
+            client.request("GET", slow_url + "cut")
+            error = None
+        except client.KeyHelperError as ex:
+            error = ex
+        check("client.py: a cut-off answer raises KeyHelperError, not marked as unsent", error is not None and not error.refused, str(error))
+        s, hd, body = client.request("GET", "https://openrouter.ai/api/v1/models")
+        check("client.py: available() and request() -> (status, headers, body)", client.available() and s == 200 and json.loads(body) == {"data": []})
+        outputs.append(body + json.dumps(hd).encode())
+        del os.environ[client.ENV]
+        check("client.py: not available when unset, or pointing anywhere but this machine",
+              not client.available() and subprocess.run([sys.executable, "-B", "-c", "import sys; sys.path.insert(0, %r); import client; "
+                                                        "sys.exit(client.available())" % str(HERE)], capture_output=True,
+                                                        env=dict(env, KICK3D_KEYHELPER="http://example.com:8799")).returncode == 0)
+        run_sam, seg_mask = ROOT / "baseline/sam3d/run_sam3d.py", ROOT / "baseline/sam3d/seg_mask.py"
+        sam_out = work / "sam"
+        pick = ["--view", "live", "--offsets=-5,0", "--out", str(sam_out)]
+        rc, t = script(run_sam, *pick, "--dry-run", environment=env)
+        check("run_sam3d dry run (to make two crops)", rc == 0 and len(list((sam_out / "crops").glob("*.jpg"))) == 2, t[-600:])
+        if (sam_out / "crops").exists():
+            shutil.copytree(sam_out, work / "sam_storage")
+
+        def wired(name, run, service, good_result):
+            start_ops, start_seen = len(op_calls()), len(up.seen)
+            rc, t = run()
+            mine = [x for x in up.seen[start_seen:] if not x["path"].startswith("/cdn/")]
+            want = "%s %s" % ("Key" if service == "fal" else "Bearer", KEYS[service])
+            check("%s through the helper: works, and never runs op" % name,
+                  good_result(rc) and len(op_calls()) == start_ops and mine and all(x["auth"] == want for x in mine) and not blocked.exists(),
+                  "rc %s, op +%d, requests %d: %s" % (rc, len(op_calls()) - start_ops, len(mine), t[-700:]))
+
+        wired("seg_mask.py", lambda: script(seg_mask, sam_out), "roboflow", lambda rc: rc == 0 and len(list((sam_out / "crops").glob("*_mask.png"))) == 2)
+        wired("run_sam3d.py (submit, poll the returned urls, result, mesh)", lambda: script(run_sam, *pick, "--poll", "0.01"), "fal",
+              lambda rc: rc == 0 and len(list((sam_out / "raw").glob("*.json"))) == 2 and len(list((sam_out / "mesh").glob("*.ply"))) == 2)
+        wired("run_sam3d.py --send storage (upload through rest.alpha.fal.ai)",
+              lambda: script(run_sam, "--view", "live", "--offsets=-5,0", "--out", work / "sam_storage", "--poll", "0.01", "--send", "storage"), "fal",
+              lambda rc: rc == 0)
+        # a helper error must come back from Fal._req as a status, or an accepted (billed) job never reaches cost.log
+        probe = work / "probe.py"
+        probe.write_text("import sys\nsys.path.insert(0, %r)\nimport run_sam3d as R\n"
+                         "print(R.Fal(R.BASE, 'data-uri', 0)._req('GET', 'https://queue.fal.run/not-allowed'))\ndef main(argv): return 0\n" % str(run_sam.parent))
+        rc, t = script(probe)
+        check("Fal._req: a KeyHelperError becomes (599, {...})", rc == 0 and "(599, {'error_text': 'key helper: path not in the allowlist" in t, t[-500:])
+        if (sam_out / "crops").exists():
+            shutil.copytree(work / "sam_storage" / "crops", work / "sam_cut" / "crops")
+        up.cut_status = True
+        rc, t = script(run_sam, "--view", "live", "--offsets=-5", "--out", work / "sam_cut", "--poll", "0.01")
+        up.cut_status = False
+        costs, raws = work / "sam_cut/cost.log", list((work / "sam_cut/raw").glob("*.json"))
+        check("run_sam3d.py: a job accepted and then lost to a helper error is still in cost.log, and the run ends cleanly",
+              rc == 1 and "Traceback" not in t and "FAILED http 599" in t and costs.exists() and len(costs.read_text().splitlines()) == 2
+              and len(raws) == 1 and json.loads(raws[0].read_text())["ok"] is False, "rc %s: %s" % (rc, t[-600:]))
+        check("public file downloads and uploads stay direct and carry no key",
+              [x for x in up.seen if x["path"].startswith("/cdn/")] != [] and all(x["auth"] is None for x in up.seen if x["path"].startswith("/cdn/")))
+
+        body_root = work / "body"
+        (body_root / "crops").mkdir(parents=True)
+        (body_root / "crops" / "live_0001.jpg").write_bytes(b"jpg")
+        (body_root / "crops" / "live_0001_mask.png").write_bytes(b"png")
+        (body_root / "index.json").write_text(json.dumps({"entries": [{"id": "live_0001", "shot": "live", "uncertain": False, "full": False, "view": "live"}]}))
+        wired("ronaldo/auto/run_body.py", lambda: script(ROOT / "ronaldo/auto/run_body.py", "--root", body_root, "--poll", "0.01"), "fal",
+              lambda rc: rc == 0 and (body_root / "raw" / "live_0001.json").exists())
+
+        seg_root = work / "seg_all"
+        seg_root.mkdir()
+        shutil.copy(ROOT / "ronaldo/auto/plan.json", seg_root)
+        seg_all = ROOT / "ronaldo/auto/seg_all.py"
+        wired("ronaldo/auto/seg_all.py (against the --allow-test-upstream address)",
+              lambda: script(seg_all, "--root", seg_root, "--limit", "2", "--host", up.base), "roboflow",
+              lambda rc: rc == 2 and len(list((seg_root / "seg").glob("*_*.json"))) == 2)
+
+        # label_shots.py as it is, run from a copy so that nothing in step1/pick can be written
+        real_ask = Path.home() / ".claude/skills/openrouter/scripts/ask.py"     # it takes the address and its key reader from here
+        if real_ask.exists():
+            proj, home = work / "proj", work / "home"
+            for f in ("step1/pick/label_shots.py", "step1/pick/common.py", "tools/keyhelper/client.py"):
+                (proj / f).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy(ROOT / f, proj / f)
+            ask_dir = home / ".claude/skills/openrouter/scripts"
+            ask_dir.mkdir(parents=True)
+            shutil.copy(real_ask, ask_dir / "ask.py")
+            (work / "pick_sheets/vid1").mkdir(parents=True)
+            (work / "pick_out/vid1").mkdir(parents=True)
+            for name in ("video.jpg", "shot_1.jpg", "shot_2.jpg"):
+                (work / "pick_sheets/vid1" / name).write_bytes(name.encode())
+            (work / "pick_out/vid1/shots.json").write_text(json.dumps({"fps": 25, "shots": [
+                {"n": 1, "start": 0, "end": 24, "seconds": 1.0}, {"n": 2, "start": 25, "end": 49, "seconds": 1.0}]}))
+            lab = [proj / "step1/pick/label_shots.py", "vid1", "--out-dir", work / "pick_out", "--sheets-dir", work / "pick_sheets"]
+            wired("label_shots.py", lambda: script(*lab, home=home), "openrouter",
+                  lambda rc: rc == 0 and len(list((work / "pick_out/vid1/consolidation").glob("*.json"))) == 1)
+        else:
+            print("SKIP label_shots.py through the helper: it needs %s, which is not on this machine" % real_ask, flush=True)
+
+        prompt = work / "brief.md"
+        prompt.write_text("CONCURRENT review this")
+        image = work / "a.png"
+        image.write_bytes(b"png")
+        wired("ask_openrouter.py (two models)", lambda: script(HERE / "ask_openrouter.py", "--model", "m/one", "--model", "m/two", "--prompt", prompt,
+                                                               "--image", image, "--out", work / "answers", "--max-tokens", "100"), "openrouter",
+              lambda rc: rc == 0 and "cost: $0.0010" in (work / "answers/m-one.md").read_text() and "m/two" in (work / "answers/m-two.md").read_text())
+        check("ask_openrouter.py asked both models at the same time", up.met == 2, str(up.met))
+
+        n = len(up.seen)
+        rc, t = script(HERE / "ask_openrouter.py", "--model", "a/b-c", "--model", "A-b/c", "--prompt", prompt, "--out", work / "clash")
+        check("ask_openrouter.py: two models that would write the same file are refused before anything is sent",
+              rc == 2 and "same answer file" in t and len(up.seen) == n and not (work / "clash").exists(), t[-400:])
+
+        def wanted_calls():     # (method, host and path) of every request that reached the upstream through the helper
+            return collections.Counter((x["method"], x["host"] + x["path"]) for x in up.seen if not x["path"].startswith("/cdn/"))
+
+        forwarded = wanted_calls()      # before the next script, which goes direct
+        start_ops = len(op_calls())
+        shutil.rmtree(seg_root / "seg")
+        rc, t = script(seg_all, "--root", seg_root, "--limit", "1", "--host", up.base, environment=env)
+        check("without KICK3D_KEYHELPER a script reads its key with op as before (the fake one here)", rc == 2 and len(op_calls()) == start_ops + 1, t[-500:])
+
+        # ------------------------------------------------------ log and stop
+        h.stop()
+        check("/stop: the helper exits", h.proc.poll() == 0, h.text())
+        logs = sorted(log_dir.glob("helper-*.log"))
+        lines = logs[0].read_text().splitlines() if logs else []
+        check("log: one line per forwarded call, with no query string, private file mode",
+              len(lines) > 15 and collections.Counter((x.split()[2], x.split()[3]) for x in lines) == forwarded and all(" sent=" in x and " received=" in x and "?" not in x for x in lines)
+              and any("openrouter POST openrouter.ai/api/v1/chat/completions 200" in x for x in lines) and logs[0].stat().st_mode & 0o077 == 0,
+              "%d lines, %d requests: %s" % (len(lines), sum(forwarded.values()), lines[:3]))
+
+        # ------------------------------------------------------ limits
+        start_ops = len(op_calls())
+        h = start("--only", "fal", "--cap-fal", "2")
+        n = len(up.seen)
+        got = [h.forward("https://queue.fal.run/fal-ai/sam-3/3d-body") for _ in range(3)]
+        check("--only: only that key is read, and the others are unavailable (503)",
+              len(op_calls()) == start_ops + 1 and h.forward(chat_url, body=chat_body)[0] == 503)
+        os.environ[client.ENV] = h.url
+        s, hd, _ = client.request("GET", "https://queue.fal.run/fal-ai/sam-3/requests/1")
+        del os.environ[client.ENV]
+        check("per-service cap: the call over it gets 429 from the helper and is not sent",
+              [g[0] for g in got] == [200, 200, 429] and s == 429 and hd.get("x-keyhelper-error") == "1" and len(up.seen) == n + 2, str([g[0] for g in got]))
+        h.stop()
+
+        h = start(fail="roboflow")
+        code, _, data = h.raw("GET", "/status")
+        services = json.loads(data)["services"]
+        check("a key that cannot be read is named; the other services still work",
+              "roboflow: could NOT read the key" in h.text() and "UNAVAILABLE: roboflow" in h.text() and not services["roboflow"]["available"]
+              and h.forward(chat_url, body=chat_body)[1] == 200, h.text())
+        os.environ[client.ENV] = h.url
+        check("client.py: available(service) is per service", client.available() and client.available("fal") and client.available("openrouter")
+              and not client.available("roboflow"))
+        del os.environ[client.ENV]
+        opfail.write_text("")
+        (sam_out / "segmask_report.json").unlink(missing_ok=True)
+        start_ops = len(op_calls())
+        rc, t = script(seg_mask, sam_out, "--force", "--host", up.base, environment=dict(env, KICK3D_KEYHELPER=h.url))
+        check("seg_mask.py with a helper that lacks the Roboflow key: reads it with op (the fake one here) and works",
+              rc == 0 and len(op_calls()) == start_ops + 1 and "does not hold the roboflow key" in t, t[-600:])
+        ops = len(op_calls())
+        second = start(port=h.port, wait=False)
+        second.proc.wait(15)
+        check("a taken port stops the start before any 1Password prompt", second.proc.returncode == 1 and len(op_calls()) == ops, second.text())
+        h.stop()
+
+        h = start("--ttl-hours", "0.0007")     # 2.5 seconds
+        alive = h.proc.poll() is None
+        try:
+            h.proc.wait(10)
+        except subprocess.TimeoutExpired:
+            pass
+        check("the time limit ends the process", alive and h.proc.poll() == 0 and "time limit reached" in h.text(), h.text())
+
+        ops = len(op_calls())
+        bad = start("--as-real", "--allow-test-upstream", up.base + "=fal", wait=False)
+        bad.proc.wait(15)
+        away = start("--allow-test-upstream", "http://example.com:80=fal", wait=False)
+        away.proc.wait(15)
+        check("--allow-test-upstream is refused with the real op, and for any address but 127.0.0.1",
+              bad.proc.returncode == 2 and away.proc.returncode == 2 and len(op_calls()) == ops, bad.text() + away.text())
+        tls = subprocess.run([args.helper_python, "-I", "-B", "-c", "import sys; sys.path.insert(0, %r); import keyhelper as k; c = k.tls_context(); "
+                              "print(len(c.get_ca_certs()), c.check_hostname, int(c.verify_mode))" % str(HERE)], capture_output=True, text=True)
+        check("the real TLS context has certificates and checks the host name", tls.stdout.split()[1:] == ["True", "2"] and int(tls.stdout.split()[0]) > 0,
+              tls.stdout + tls.stderr)
+    finally:
+        for x in helpers:
+            if x.proc.poll() is None:
+                x.proc.kill()
+
+    # ---------------------------------------------------------- nothing leaked, nothing touched
+    files = [p for p in work.rglob("*") if p.is_file() and secret not in p.parents]
+    hits = [str(p.relative_to(work)) for p in files if leaked(p.read_bytes())]
+    hits += [str(p) for p in HERE.rglob("*") if p.is_file() and leaked(p.read_bytes()) and p.name != "rehearse.py"]
+    check("no key in any file written (logs, answers, helper output), raw, url-encoded or base64", not hits, ", ".join(hits))
+    check("no key in any stdout/stderr or helper answer (%d captured)" % len(outputs), len(outputs) > 40 and not any(leaked(o) for o in outputs))
+    check("no real op was run and nothing but 127.0.0.1 was contacted", not blocked.exists(), blocked.read_text() if blocked.exists() else "")
+    after = {p: p.stat().st_mtime_ns for d in watched for p in d.rglob("*") if p.is_file()}
+    changed = [str(p.relative_to(ROOT)) for p in sorted(set(before) | set(after)) if before.get(p) != after.get(p)]
+    check("nothing under baseline/sam3d or ronaldo/auto was written (another program working there also trips this)", not changed, ", ".join(changed[:8]))
+    print("\n%d/%d checks passed; everything it made is in %s" % (sum(results), len(results), work))
+    return 0 if all(results) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -36,6 +36,7 @@ from __future__ import annotations
 import argparse
 import base64
 import json
+import os
 import re
 import subprocess
 import sys
@@ -79,6 +80,17 @@ def read_key() -> str:
     return key
 
 
+def helper():
+    """tools/keyhelper/client.py when KICK3D_KEYHELPER is set and a helper there holds the roboflow key, else None (then the key comes from `op`, as before)."""
+    if not os.environ.get("KICK3D_KEYHELPER"):
+        return None
+    d = str(Path(__file__).resolve().parents[2] / "tools" / "keyhelper")
+    if d not in sys.path:
+        sys.path.append(d)
+    import client
+    return client if client.available("roboflow") else None
+
+
 def scrub(text):
     text = str(text)
     if _KEY:
@@ -101,11 +113,20 @@ def say(*a):
 # ---------------------------------------------------------------- Roboflow
 def post(host, path, body, timeout=120):
     """-> (http status, parsed json). Key in the query string and as a Bearer header, as the library's hosted route does."""
-    key = read_key()
+    K = helper()
     url = f"{host.rstrip('/')}{path}"
-    rq = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
-                                headers={"Content-Type": "application/json", "Accept": "application/json", "Authorization": f"Bearer {key}"})
+    headers = {"Content-Type": "application/json", "Accept": "application/json"}
+    if not K:
+        headers["Authorization"] = f"Bearer {read_key()}"
+    rq = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST", headers=headers)
     try:
+        if K:                          # the helper adds the key
+            st, _, raw = K.request("POST", url, headers, rq.data, timeout)
+            if st < 300:
+                return st, json.loads(raw or b"{}")
+            txt = scrub(raw.decode("utf8", "replace"))
+            try: return st, json.loads(txt)
+            except ValueError: return st, {"error_text": txt[:1000]}
         with urllib.request.urlopen(rq, timeout=timeout) as r:
             return r.status, json.loads(r.read() or b"{}")
     except urllib.error.HTTPError as ex:

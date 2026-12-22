@@ -1,0 +1,458 @@
+#!/usr/bin/env python3
+"""Session key helper: read the keys from 1Password once, then forward calls to three services and add the keys itself.
+
+    python3 -I -B tools/keyhelper/keyhelper.py                     # all three services, port 8799, stops after 8 hours
+    python3 -I -B tools/keyhelper/keyhelper.py --only fal,roboflow --ttl-hours 3
+
+Keys are held in this process's memory only: never written, logged, or put in the environment or a command line. They are removed from
+answers in their raw, URL-encoded and base64 forms.
+Standard library only. See README.md.
+"""
+import argparse
+import base64
+import http.client
+import http.server
+import json
+import math
+import os
+import signal
+import socket
+import ssl
+import subprocess
+import sys
+import threading
+import time
+import urllib.parse
+from pathlib import Path
+
+REAL_OP = "/opt/homebrew/bin/op"
+OP = REAL_OP                       # rehearse.py replaces this with a fake
+LOG_DIR = Path(__file__).resolve().parent / "log"
+OP_WAIT = 300                      # seconds to wait for a 1Password prompt to be answered
+
+# The same references the scripts use today.
+OPENROUTER_REFERENCE = "op://kb-sync/OpenRouter API Key - Roboflow Key/credential"   # ~/.claude/skills/openrouter/scripts/ask.py
+OPENROUTER_ACCOUNT = "my.1password.com"
+
+SERVICES = ("openrouter", "roboflow", "fal")
+AUTH = {"openrouter": "Bearer", "roboflow": "Bearer", "fal": "Key"}
+HOSTS = {"openrouter.ai": "openrouter", "serverless.roboflow.com": "roboflow", "queue.fal.run": "fal", "rest.alpha.fal.ai": "fal"}
+# Only the calls the project makes. A whole host would let a caller reach account endpoints (for example ones that mint new keys).
+PATHS = {
+    "openrouter.ai": ("/api/v1/chat/completions", "/api/v1/decisions", "/api/v1/models", "/api/v1/generation"),
+    "serverless.roboflow.com": ("/sam3/",),
+    "queue.fal.run": ("/fal-ai/",),
+    "rest.alpha.fal.ai": ("/storage/upload/initiate",),
+}
+CAPS = {"openrouter": 300, "roboflow": 3000, "fal": 1500}
+
+PASS_HEADERS = ("content-type", "accept", "user-agent", "x-title")          # everything else the caller sends is dropped
+BACK_HEADERS = ("content-type", "location", "retry-after", "x-request-id", "x-fal-request-id")
+SECRET_PARAMS = ("api_key", "apikey", "api-key", "key", "token", "access_token", "authorization", "auth")
+MAX_REQUEST = 150 * 1024 * 1024
+MAX_ANSWER = 200 * 1024 * 1024
+
+
+class Refused(Exception):
+    def __init__(self, status, message):
+        Exception.__init__(self, message)
+        self.status = status
+
+
+# ---------------------------------------------------------------- scrubbing
+_NEEDLES = []   # bytes forms of every key held, longest first
+
+
+def remember(key):
+    raw = key.encode()
+    forms = {key, urllib.parse.quote(key), urllib.parse.quote(key, safe=""), urllib.parse.quote_plus(key), json.dumps(key)[1:-1],
+             key.replace("/", "\\/")}
+    forms |= {f.replace(e, e.lower()) for f in list(forms) for e in ("%2B", "%2F", "%3D", "%3A")}
+    for encoded in (base64.b64encode(raw), base64.urlsafe_b64encode(raw)):
+        forms |= {encoded.decode(), encoded.decode().rstrip("=")}
+    _NEEDLES.extend(f.encode() for f in forms)
+    _NEEDLES.sort(key=len, reverse=True)
+
+
+def scrub_bytes(data):
+    for needle in _NEEDLES:
+        data = data.replace(needle, b"***")
+    return data
+
+
+def scrub(text):
+    return scrub_bytes(str(text).encode("utf-8", "replace")).decode("utf-8", "replace")
+
+
+def say(text):
+    print(scrub(text), flush=True)
+
+
+# ---------------------------------------------------------------- reading the keys
+def _op(args, extra_env=None):
+    env = dict(os.environ, **(extra_env or {}))
+    done = subprocess.run([OP] + args, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                          universal_newlines=True, timeout=OP_WAIT)
+    if done.returncode:
+        first = (done.stderr.strip().splitlines() or [""])[0][:200]
+        raise ValueError("op exited %d: %s" % (done.returncode, first))
+    return done.stdout
+
+
+def read_openrouter():
+    return _op(["read", OPENROUTER_REFERENCE], {"OP_ACCOUNT": OPENROUTER_ACCOUNT}).strip()
+
+
+def read_roboflow():   # as baseline/sam3d/seg_mask.py
+    out = _op(["item", "get", "roboflow api key", "--account", "roboflow.1password.com", "--format", "json"])
+    for field in json.loads(out).get("fields", []):
+        if str(field.get("type", "")).upper() == "CONCEALED" and field.get("value"):
+            return str(field["value"]).strip()
+    raise ValueError("the item has no CONCEALED field with a value")
+
+
+def read_fal():        # as baseline/sam3d/run_sam3d.py
+    return _op(["item", "get", "fal api key", "--account", "my.1password.com", "--fields", "credential", "--reveal"]).strip()
+
+
+READERS = {"openrouter": read_openrouter, "roboflow": read_roboflow, "fal": read_fal}
+
+
+def read_keys(wanted):
+    keys = {}
+    for service in wanted:
+        try:
+            key = READERS[service]()
+            if len(key) < 8 or not all(33 <= ord(c) <= 126 for c in key):
+                raise ValueError("what came back does not look like a key")
+        except ValueError as error:
+            # a JSON error text never quotes the document; our own messages never quote the value
+            say("%s: could NOT read the key (%s); this service is unavailable" % (service, error))
+            continue
+        except Exception as error:  # noqa: BLE001  (type only: the text could quote op's output)
+            say("%s: could NOT read the key (%s); this service is unavailable" % (service, type(error).__name__))
+            continue
+        remember(key)
+        keys[service] = key
+    return keys
+
+
+# ---------------------------------------------------------------- forwarding
+def tls_context():
+    context = ssl.create_default_context()
+    if not context.get_ca_certs() and os.path.exists("/etc/ssl/cert.pem"):   # python.org builds start with no certificates
+        context.load_verify_locations("/etc/ssl/cert.pem")
+    return context
+
+
+def connect(scheme, host, port, timeout):
+    """A connection that never follows redirects and never goes through a proxy. rehearse.py replaces this."""
+    if scheme == "https":
+        return http.client.HTTPSConnection(host, port, timeout=timeout, context=tls_context())
+    return http.client.HTTPConnection(host, port, timeout=timeout)
+
+
+def exchange(connection, method, target, body, headers, timeout):
+    """One request -> (status, header pairs, body). `timeout` bounds all of it, from the name lookup to the last byte: a socket timeout bounds
+    only each wait, so a slow answer could outlast the caller. Raises on an answer that ends early."""
+    got, expired = {}, threading.Event()
+
+    def work():
+        try:
+            connection.connect()
+            got["socket"] = connection.sock      # http.client forgets it once the headers are in
+            if expired.is_set():                 # the caller has been told it failed: do not send it now
+                return
+            connection.request(method, target, body=body, headers=headers)
+            answer = connection.getresponse()
+            data = answer.read(MAX_ANSWER + 1)
+            if len(data) > MAX_ANSWER:
+                raise ValueError("the answer is too large")
+            if answer.length:                    # what Content-Length promised and did not come; read(n) does not complain itself
+                raise ValueError("the answer was cut off, %d bytes missing" % answer.length)
+            got["answer"] = answer.status, answer.getheaders(), data
+        except Exception as error:  # noqa: BLE001
+            got["error"] = error
+        finally:
+            connection.close()
+
+    worker = threading.Thread(target=work, daemon=True)
+    worker.start()
+    worker.join(timeout)
+    if worker.is_alive():
+        expired.set()
+        if got.get("socket") is not None:
+            try:
+                socket.socket.shutdown(got["socket"], socket.SHUT_RDWR)   # frees the worker
+            except OSError:
+                pass
+        raise TimeoutError("timed out: no complete answer in %g s" % timeout)
+    if "error" in got:
+        raise got["error"]
+    return got["answer"]
+
+
+def check_url(url, test_upstreams):
+    """-> (service, scheme, host, port, netloc, path, query). Raises Refused. The request is rebuilt from these parts only."""
+    if not isinstance(url, str) or not url or any(not 33 <= ord(c) <= 126 for c in url) or "\\" in url:
+        raise Refused(400, "the url must be plain printable ASCII without spaces or backslashes")
+    try:
+        parts = urllib.parse.urlsplit(url)
+    except ValueError:
+        raise Refused(400, "the url could not be parsed")
+    netloc = parts.netloc.lower()
+    if parts.scheme == "http" and netloc in test_upstreams:
+        service, scheme, host, port = test_upstreams[netloc], "http", "127.0.0.1", int(netloc.rsplit(":", 1)[1])
+        prefixes = tuple(p for h, s in HOSTS.items() if s == service for p in PATHS[h])
+    else:
+        if parts.scheme != "https":
+            raise Refused(403, "only https is forwarded")
+        host = netloc[:-4] if netloc.endswith(":443") else netloc
+        if host not in HOSTS:
+            raise Refused(403, "host not in the allowlist")
+        service, scheme, port, netloc, prefixes = HOSTS[host], "https", 443, host, PATHS[host]
+    path = parts.path
+    decoded = urllib.parse.unquote(path)
+    if ".." in decoded or "//" in decoded or "\\" in decoded or "%" in decoded:
+        raise Refused(403, "path not allowed")
+    if not any(path == p.rstrip("/") or path.startswith(p if p.endswith("/") else p + "/") for p in prefixes):
+        raise Refused(403, "path not in the allowlist for this host")
+    query = "&".join(q for q in parts.query.split("&")
+                     if q and urllib.parse.unquote_plus(q.split("=", 1)[0]).strip().lower() not in SECRET_PARAMS)
+    return service, scheme, host, port, netloc, path, query
+
+
+class State:
+    def __init__(self, keys, caps, ttl, test_upstreams, log_file):
+        self.keys, self.caps, self.test_upstreams = keys, caps, test_upstreams
+        self.calls = {s: 0 for s in SERVICES}
+        self.lock = threading.Lock()
+        self.stop = threading.Event()
+        self.end_wall, self.end_clock = time.time() + ttl, time.monotonic() + ttl
+        self.log_file = log_file
+
+    def left(self):   # wall clock too: the monotonic clock stands still while a Mac sleeps
+        return max(0.0, min(self.end_wall - time.time(), self.end_clock - time.monotonic()))
+
+    def log(self, service, method, where, status, sent, got):
+        line = "%s %s %s %s %s sent=%d received=%d\n" % (time.strftime("%Y-%m-%dT%H:%M:%S%z"), service, method, where, status, sent, got)
+        with self.lock:
+            self.log_file.write(scrub(line))
+            self.log_file.flush()
+
+    def status(self):
+        with self.lock:
+            services = {s: {"available": s in self.keys, "calls": self.calls[s], "limit": self.caps[s]} for s in SERVICES}
+        return {"keyhelper": 1, "services": services, "seconds_left": int(self.left())}
+
+    def forward(self, ask):
+        """The /forward body (a dict) -> the answer dict. Raises Refused."""
+        if not isinstance(ask, dict):
+            raise Refused(400, "the body must be a JSON object")
+        method = ask.get("method")
+        if method not in ("GET", "POST", "PUT"):
+            raise Refused(400, "method must be GET, POST or PUT")
+        service, scheme, host, port, netloc, path, query = check_url(ask.get("url"), self.test_upstreams)
+        given = ask.get("headers") or {}
+        if not isinstance(given, dict):
+            raise Refused(400, "headers must be an object")
+        headers = {}
+        for name, value in given.items():
+            if str(name).lower() in PASS_HEADERS:
+                value = str(value)
+                if any(not 32 <= ord(c) <= 126 for c in value):
+                    raise Refused(400, "a header value is not plain ASCII")
+                headers[str(name).title()] = value
+        try:
+            body = base64.b64decode(ask["body_b64"], validate=True) if ask.get("body_b64") else None
+            timeout = float(ask.get("timeout") or 120)
+        except (ValueError, TypeError):
+            raise Refused(400, "bad body_b64 or timeout")
+        if not math.isfinite(timeout):
+            raise Refused(400, "bad timeout")
+        timeout = min(600.0, max(1.0, timeout))
+        key = self.keys.get(service)
+        if key is None:
+            raise Refused(503, "%s is unavailable: its key was not read at start" % service)
+        with self.lock:
+            if self.calls[service] >= self.caps[service]:
+                raise Refused(429, "the %s limit of %d calls for this session is used up" % (service, self.caps[service]))
+            self.calls[service] += 1
+        headers["Host"] = netloc
+        headers["Accept-Encoding"] = "identity"    # a compressed answer could not be scrubbed
+        headers["Authorization"] = "%s %s" % (AUTH[service], key)
+        where, sent = netloc + path, len(body or b"")
+        try:
+            status, pairs, data = exchange(connect(scheme, host, port, timeout), method, path + ("?" + query if query else ""), body, headers, timeout)
+            if any(k.lower() == "content-encoding" and v.strip().lower() not in ("", "identity") for k, v in pairs):
+                raise ValueError("the answer is compressed, so it cannot be scrubbed")
+            back = {k.lower(): scrub(v) for k, v in pairs if k.lower() in BACK_HEADERS}
+        except Exception as error:  # noqa: BLE001  (never let a library's text, which may quote headers, out unscrubbed)
+            slow = "timed out" in str(error).lower() or type(error).__name__ in ("timeout", "TimeoutError")
+            self.log(service, method, where, "timeout" if slow else "failed", sent, 0)
+            raise Refused(504 if slow else 502, scrub("upstream %s: %s" % (type(error).__name__, error))[:300])
+        data = scrub_bytes(data)
+        self.log(service, method, where, status, sent, len(data))
+        return {"status": status, "headers": back, "body_b64": base64.b64encode(data).decode()}
+
+
+# ---------------------------------------------------------------- the local server
+class Handler(http.server.BaseHTTPRequestHandler):
+    timeout = 60
+    server_version, sys_version = "keyhelper", ""
+
+    def log_message(self, *args):
+        pass
+
+    def reply(self, code, obj):
+        data = scrub_bytes(json.dumps(obj).encode())
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(data)
+
+    def guard(self):
+        """Browser protection. A web page cannot send the custom header cross-origin without a preflight, which is refused."""
+        port = self.server.server_address[1]
+        hosts = self.headers.get_all("Host") or []
+        if len(hosts) != 1 or hosts[0].lower() not in ("127.0.0.1:%d" % port, "localhost:%d" % port):
+            raise Refused(403, "wrong Host header")
+        if self.headers.get("Origin") is not None or self.headers.get("Referer") is not None:
+            raise Refused(403, "requests from web pages are refused")
+        if self.headers.get("X-Keyhelper") != "1":
+            raise Refused(403, "the X-Keyhelper: 1 header is required")
+        if (self.headers.get("Content-Type") or "").split(";")[0].strip().lower() != "application/json":
+            raise Refused(403, "Content-Type: application/json is required")
+
+    def handle_one(self):
+        state = self.server.state
+        try:
+            # take the body off the socket first, so that a refusal reaches the caller instead of a reset
+            if self.headers.get("Transfer-Encoding"):
+                raise Refused(400, "chunked requests are not accepted")
+            try:
+                length = int(self.headers.get("Content-Length") or 0)
+            except ValueError:
+                length = -1
+            if not 0 <= length <= MAX_REQUEST:
+                raise Refused(413, "the request is too large or has a bad length")
+            body = self.rfile.read(length)
+            self.guard()
+            if state.left() <= 0:
+                raise Refused(503, "the session has ended")
+            if self.command == "GET" and self.path == "/status":
+                return self.reply(200, state.status())
+            if self.command == "POST" and self.path == "/stop":
+                self.reply(200, {"stopping": True})
+                return state.stop.set()
+            if self.command == "POST" and self.path == "/forward":
+                try:
+                    ask = json.loads(body)
+                except (ValueError, RecursionError):
+                    raise Refused(400, "the body is not JSON")
+                return self.reply(200, state.forward(ask))
+            raise Refused(404 if self.command in ("GET", "POST") else 405, "no such endpoint")
+        except Refused as error:
+            self.reply(error.status, {"error": scrub(error), "keyhelper": True})
+
+    do_GET = do_POST = do_PUT = do_DELETE = do_HEAD = do_OPTIONS = do_PATCH = handle_one
+
+
+class Server(http.server.ThreadingHTTPServer):
+    daemon_threads = True
+
+    def handle_error(self, request, client_address):   # no traceback: its text could quote a header
+        say("a request failed: %s" % sys.exc_info()[0].__name__)
+
+
+def harden():
+    os.environ.pop("SSLKEYLOGFILE", None)              # would record the TLS secrets of every call
+    try:
+        import resource
+        resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+    except (ImportError, OSError, ValueError):
+        pass
+    if sys.platform == "darwin":
+        try:
+            import ctypes
+            ctypes.CDLL(None).ptrace(31, 0, None, 0)   # PT_DENY_ATTACH: no debugger may attach and read memory
+        except Exception:  # noqa: BLE001
+            pass
+
+
+def parse_upstreams(values, parser):
+    upstreams = {}
+    for value in values:
+        url, _, service = value.partition("=")
+        parts = urllib.parse.urlsplit(url)
+        try:
+            port = parts.port
+        except ValueError:
+            port = None
+        if parts.scheme != "http" or parts.netloc != "127.0.0.1:%s" % port or parts.path not in ("", "/") or service not in SERVICES:
+            parser.error("--allow-test-upstream wants http://127.0.0.1:PORT=service")
+        upstreams[parts.netloc] = service
+    return upstreams
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--port", type=int, default=8799)
+    parser.add_argument("--only", default=",".join(SERVICES), help="comma list of " + ",".join(SERVICES))
+    parser.add_argument("--ttl-hours", type=float, default=8.0)
+    for service in SERVICES:
+        parser.add_argument("--cap-" + service, type=int, default=CAPS[service], help="most calls this session (default %d)" % CAPS[service])
+    parser.add_argument("--allow-test-upstream", action="append", default=[], help=argparse.SUPPRESS)
+    args = parser.parse_args(argv)
+    wanted = list(dict.fromkeys(s.strip() for s in args.only.split(",") if s.strip()))
+    if not wanted or any(s not in SERVICES for s in wanted):
+        parser.error("--only takes a comma list of " + ",".join(SERVICES))
+    if not 0 < args.ttl_hours <= 24:
+        parser.error("--ttl-hours must be above 0 and at most 24")
+    if args.allow_test_upstream and OP == REAL_OP:
+        parser.error("--allow-test-upstream is for rehearse.py only: it is refused when the real 1Password CLI is in use")
+    upstreams = parse_upstreams(args.allow_test_upstream, parser)
+    harden()
+
+    # take the port before asking 1Password, so that a taken port does not cost a prompt
+    server = Server(("127.0.0.1", args.port), Handler, bind_and_activate=False)
+    try:
+        server.server_bind()
+    except OSError as error:
+        say("cannot use port %d (%s): is a helper already running?" % (args.port, error.strerror))
+        server.server_close()
+        return 1
+    say("reading keys from 1Password (approve the prompts): %s" % ", ".join(wanted))
+    keys = read_keys(wanted)
+    if not keys:
+        say("no key could be read; not starting")
+        server.server_close()
+        return 1
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
+    log_path = LOG_DIR / ("helper-%s.log" % time.strftime("%Y%m%d-%H%M%S"))
+    with os.fdopen(os.open(str(log_path), os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600), "a") as log_file:
+        caps = {s: getattr(args, "cap_" + s) for s in SERVICES}
+        server.state = state = State(keys, caps, args.ttl_hours * 3600, upstreams, log_file)
+        server.server_activate()
+        for number in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
+            signal.signal(number, lambda *_: state.stop.set())
+        threading.Thread(target=server.serve_forever, kwargs={"poll_interval": 0.1}, daemon=True).start()
+        say("listening on http://127.0.0.1:%d" % server.server_address[1])
+        say("ready: %s%s" % (", ".join("%s (up to %d calls)" % (s, caps[s]) for s in keys),
+                             "" if len(keys) == len(wanted) else "; UNAVAILABLE: " + ", ".join(s for s in wanted if s not in keys)))
+        say("stops at %s" % time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(state.end_wall)))
+        say("log: %s" % log_path)
+        say("in the shell that runs the scripts: export KICK3D_KEYHELPER=http://127.0.0.1:%d" % server.server_address[1])
+        while state.left() > 0 and not state.stop.wait(min(0.2, state.left())):
+            pass
+        say("stopped: %s" % ("asked to" if state.stop.is_set() else "time limit reached"))
+        time.sleep(0.2)     # let the answer to /stop get out
+        server.shutdown()
+        server.server_close()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
