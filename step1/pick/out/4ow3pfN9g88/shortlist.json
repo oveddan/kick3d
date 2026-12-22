@@ -1,0 +1,1134 @@
+{
+ "video_id": "4ow3pfN9g88",
+ "shot_source": "testset",
+ "based_on": "model answers and measures (16 of 16 shots described, 16 judged)",
+ "main_action": {
+  "google/gemini-4-argon": {
+   "main_action": "Long pass from midfield to #11 Pulisic in red-and-black stripes, who controls ahead of white defender #5 and shoots past the orange goalkeeper to score.",
+   "main_shots": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "clusters": [
+    {
+     "id": 1,
+     "shots": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "action": "Long pass from midfield to #11 Pulisic in red-and-black stripes, who controls ahead of white defender #5 and shoots past the orange goalkeeper to score."
+    }
+   ]
+  }
+ },
+ "shortlist": [
+  3,
+  6,
+  8,
+  9,
+  2,
+  4,
+  10,
+  0,
+  12,
+  11,
+  13,
+  7,
+  5
+ ],
+ "ranked": [
+  {
+   "n": 3,
+   "start": 1613,
+   "end": 1896,
+   "seconds": 5.68,
+   "motion": 0.0027,
+   "green": 0.98,
+   "line_count": 11.0,
+   "line_length": 4.11,
+   "measure_score": 1.0,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "wide",
+      "pitch_lines_visible": "many",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": 5,
+      "slow_motion": false,
+      "confidence": 0.95,
+      "description": "High overhead view: a long ball from the centre circle reaches a player in dark red/black inside the penalty area, who shoots past the diving orange-kit goalkeeper into the bottom right corner of the net for a goal.",
+      "shot": 3,
+      "input": "0d2656cec3c2",
+      "sheet": "ddee013638a7"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "High behind-the-goal tactical replay of the same goal.",
+      "number": 3,
+      "main_shots": [
+       0,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "High overhead view: a long ball from the centre circle reaches a player in dark red/black inside the penalty area, who shoots past the diving orange-kit goalkeeper into the bottom right corner of the net for a goal.",
+   "contact_frame": 1826,
+   "note": null,
+   "score": 1.0,
+   "in_shortlist": true
+  },
+  {
+   "n": 6,
+   "start": 2521,
+   "end": 3030,
+   "seconds": 10.2,
+   "motion": 0.002,
+   "green": 0.982,
+   "line_count": 13.0,
+   "line_length": 3.61,
+   "measure_score": 1.0,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "wide",
+      "pitch_lines_visible": "many",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": 4,
+      "slow_motion": false,
+      "confidence": 0.95,
+      "description": "A long pass from midfield reaches a player in a red-and-black kit entering the penalty area. The player shoots past the onrushing goalkeeper in orange, scoring a goal into the bottom right corner of the net.",
+      "shot": 6,
+      "input": "c01778856f36",
+      "sheet": "d4388de2271b"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "Another tactical overhead replay of the same long pass and goal.",
+      "number": 6,
+      "main_shots": [
+       0,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "A long pass from midfield reaches a player in a red-and-black kit entering the penalty area. The player shoots past the onrushing goalkeeper in orange, scoring a goal into the bottom right corner of the net.",
+   "contact_frame": 2818,
+   "note": null,
+   "score": 1.0,
+   "in_shortlist": true
+  },
+  {
+   "n": 8,
+   "start": 3274,
+   "end": 4037,
+   "seconds": 15.28,
+   "motion": 0.0039,
+   "green": 0.78,
+   "line_count": 7.0,
+   "line_length": 2.44,
+   "measure_score": 1.0,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "live_play",
+      "kick_visible": true,
+      "framing": "wide",
+      "pitch_lines_visible": "many",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": 3,
+      "slow_motion": false,
+      "confidence": 0.9,
+      "description": "A long pass from midfield reaches an attacker in red and black Stripes inside the penalty box, who kicks the ball past the goalkeeper in orange into the left side of the net for a goal.",
+      "shot": 8,
+      "input": "39bf02600b9f",
+      "sheet": "34ed11abb0d4"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "Wide broadcast-angle replay of the same goal.",
+      "number": 8,
+      "main_shots": [
+       0,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "A long pass from midfield reaches an attacker in red and black Stripes inside the penalty box, who kicks the ball past the goalkeeper in orange into the left side of the net for a goal.",
+   "contact_frame": 3592,
+   "note": null,
+   "score": 1.0,
+   "in_shortlist": true
+  },
+  {
+   "n": 9,
+   "start": 4038,
+   "end": 4423,
+   "seconds": 7.72,
+   "motion": 0.003,
+   "green": 0.703,
+   "line_count": 6.0,
+   "line_length": 1.54,
+   "measure_score": 1.0,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "wide",
+      "pitch_lines_visible": "many",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": 2,
+      "slow_motion": true,
+      "confidence": 0.9,
+      "description": "A player in a red and black striped kit kicks a long ball from inside the center circle towards the left goal, where it bounces over the goalkeeper in orange and enters the net for a goal.",
+      "shot": 9,
+      "input": "6240ef97a0e1",
+      "sheet": "f2a576d80978"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "Wide replay focusing on the long pass from the center circle leading to the goal.",
+      "number": 9,
+      "main_shots": [
+       0,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "A player in a red and black striped kit kicks a long ball from inside the center circle towards the left goal, where it bounces over the goalkeeper in orange and enters the net for a goal.",
+   "contact_frame": 4134,
+   "note": null,
+   "score": 1.0,
+   "in_shortlist": true
+  },
+  {
+   "n": 2,
+   "start": 1256,
+   "end": 1612,
+   "seconds": 7.14,
+   "motion": 0.0071,
+   "green": 0.827,
+   "line_count": 6.0,
+   "line_length": 1.66,
+   "measure_score": 1.0,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "live_play",
+      "kick_visible": true,
+      "framing": "wide",
+      "pitch_lines_visible": "many",
+      "main_player_visible_fraction": 0.83,
+      "contact_tile": 5,
+      "slow_motion": false,
+      "confidence": 0.9,
+      "description": "From midfield, a long pass reaches an attacker in red and black stripes entering the left penalty area. Under pressure from a white-shirted defender, the attacker shoots past the rushing orange-kit goalkeeper, sending the ball into the net for a goal.",
+      "shot": 2,
+      "input": "981a066e5ed0",
+      "sheet": "e92b0fc006fb"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "Wide replay of the same long pass and goal.",
+      "number": 2,
+      "main_shots": [
+       0,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "From midfield, a long pass reaches an attacker in red and black stripes entering the left penalty area. Under pressure from a white-shirted defender, the attacker shoots past the rushing orange-kit goalkeeper, sending the ball into the net for a goal.",
+   "contact_frame": 1523,
+   "note": null,
+   "score": 0.971,
+   "in_shortlist": true
+  },
+  {
+   "n": 4,
+   "start": 1897,
+   "end": 2165,
+   "seconds": 5.38,
+   "motion": 0.0388,
+   "green": 0.492,
+   "line_count": 2.0,
+   "line_length": 0.7,
+   "measure_score": 0.916,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "medium",
+      "pitch_lines_visible": "few",
+      "main_player_visible_fraction": 0.83,
+      "contact_tile": 3,
+      "slow_motion": true,
+      "confidence": 0.9,
+      "description": "A player in red-and-black stripes (number 11) controls the ball inside the penalty box against a defender in white (number 5) and shoots past the goalkeeper in orange (number 30), with the ball flying high near the goal.",
+      "shot": 4,
+      "input": "1cd5c063d9c1",
+      "sheet": "1b0dd8fca9c4"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "Medium replay showing #11 Pulisic against #5 and the orange goalkeeper.",
+      "number": 4,
+      "main_shots": [
+       0,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "A player in red-and-black stripes (number 11) controls the ball inside the penalty box against a defender in white (number 5) and shoots past the goalkeeper in orange (number 30), with the ball flying high near the goal.",
+   "contact_frame": 2009,
+   "note": null,
+   "score": 0.959,
+   "in_shortlist": true
+  },
+  {
+   "n": 10,
+   "start": 4424,
+   "end": 4666,
+   "seconds": 4.86,
+   "motion": 0.0226,
+   "green": 0.752,
+   "line_count": 3.0,
+   "line_length": 0.57,
+   "measure_score": 0.893,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "medium",
+      "pitch_lines_visible": "many",
+      "main_player_visible_fraction": 0.83,
+      "contact_tile": 3,
+      "slow_motion": true,
+      "confidence": 0.9,
+      "description": "An attacker in a red-and-black striped shirt (#11) runs into the penalty area while pressured by a defender in white (#5), shoots past the goalkeeper in orange, and the ball goes into the net for a goal.",
+      "shot": 10,
+      "input": "3dbca52933b5",
+      "sheet": "92c1d7ab57cb"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "High side angle replay of #11 pressured by #5 shooting past the orange keeper.",
+      "number": 10,
+      "main_shots": [
+       0,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "An attacker in a red-and-black striped shirt (#11) runs into the penalty area while pressured by a defender in white (#5), shoots past the goalkeeper in orange, and the ball goes into the net for a goal.",
+   "contact_frame": 4525,
+   "note": null,
+   "score": 0.955,
+   "in_shortlist": true
+  },
+  {
+   "n": 0,
+   "start": 0,
+   "end": 535,
+   "seconds": 10.72,
+   "motion": 0.0054,
+   "green": 0.678,
+   "line_count": 8.0,
+   "line_length": 2.43,
+   "measure_score": 1.0,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "live_play",
+      "kick_visible": true,
+      "framing": "wide",
+      "pitch_lines_visible": "many",
+      "main_player_visible_fraction": 0.67,
+      "contact_tile": 4,
+      "slow_motion": false,
+      "confidence": 0.95,
+      "description": "A player in red and black stripes plays a long pass from near the centre circle towards the left penalty area, where an attacking player in red and black shoots past the orange goalkeeper into the net for a goal.",
+      "shot": 0,
+      "input": "d06a58ffd32b",
+      "sheet": "d2898f4aebd8"
+     },
+     "verdict": {
+      "kind": "live",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "Original live broadcast of the long pass and Pulisic's goal.",
+      "number": 0,
+      "main_shots": [
+       0,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "live",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "A player in red and black stripes plays a long pass from near the centre circle towards the left penalty area, where an attacking player in red and black shoots past the orange goalkeeper into the net for a goal.",
+   "contact_frame": 312,
+   "note": null,
+   "score": 0.944,
+   "in_shortlist": true
+  },
+  {
+   "n": 12,
+   "start": 5438,
+   "end": 5680,
+   "seconds": 4.86,
+   "motion": 0.0204,
+   "green": 0.705,
+   "line_count": 2.0,
+   "line_length": 1.0,
+   "measure_score": 1.0,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "medium",
+      "pitch_lines_visible": "few",
+      "main_player_visible_fraction": 0.67,
+      "contact_tile": 4,
+      "slow_motion": false,
+      "confidence": 0.9,
+      "description": "A player in a red-and-black striped shirt and white shorts controls a high ball ahead of a white-shirted defender (no. 5) into the penalty area, shoots past the orange goalkeeper, and scores into the net.",
+      "shot": 12,
+      "input": "ddab19b5208f",
+      "sheet": "20576ec8eff2"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "Medium angle replay of #11 controlling ahead of #5 and scoring.",
+      "number": 12,
+      "main_shots": [
+       0,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "A player in a red-and-black striped shirt and white shorts controls a high ball ahead of a white-shirted defender (no. 5) into the penalty area, shoots past the orange goalkeeper, and scores into the net.",
+   "contact_frame": 5579,
+   "note": null,
+   "score": 0.944,
+   "in_shortlist": true
+  },
+  {
+   "n": 11,
+   "start": 4667,
+   "end": 5437,
+   "seconds": 15.42,
+   "motion": 0.0107,
+   "green": 0.341,
+   "line_count": 2.0,
+   "line_length": 0.59,
+   "measure_score": 0.723,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "medium",
+      "pitch_lines_visible": "many",
+      "main_player_visible_fraction": 0.83,
+      "contact_tile": 2,
+      "slow_motion": false,
+      "confidence": 0.9,
+      "description": "A player in red and black stripes controls a long pass inside the penalty area past the goalkeeper in orange and shoots into the net for a goal, before celebrating near the corner while a white-shirted defender retrieves the ball.",
+      "shot": 11,
+      "input": "1ac45f4ddc38",
+      "sheet": "3a6464a4597e"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "Pitch-level side replay of the goal and immediate aftermath.",
+      "number": 11,
+      "main_shots": [
+       0,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "A player in red and black stripes controls a long pass inside the penalty area past the goalkeeper in orange and shoots into the net for a goal, before celebrating near the corner while a white-shirted defender retrieves the ball.",
+   "contact_frame": 4859,
+   "note": null,
+   "score": 0.929,
+   "in_shortlist": true
+  },
+  {
+   "n": 13,
+   "start": 5681,
+   "end": 6295,
+   "seconds": 12.3,
+   "motion": 0.0137,
+   "green": 0.362,
+   "line_count": 3.0,
+   "line_length": 0.87,
+   "measure_score": 0.816,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "medium",
+      "pitch_lines_visible": "few",
+      "main_player_visible_fraction": 0.5,
+      "contact_tile": 3,
+      "slow_motion": true,
+      "confidence": 0.95,
+      "description": "A player in a red-and-black striped shirt and white shorts controls a dropping ball near the penalty area, shoots past the goalkeeper in orange, and the ball travels into the back of the net for a goal.",
+      "shot": 13,
+      "input": "3fcd47ed53cb",
+      "sheet": "8b1770c66f5d"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "Behind-the-goal pitch-level replay of #11 controlling the dropping ball and scoring.",
+      "number": 13,
+      "main_shots": [
+       0,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "A player in a red-and-black striped shirt and white shorts controls a dropping ball near the penalty area, shoots past the goalkeeper in orange, and the ball travels into the back of the net for a goal.",
+   "contact_frame": 5937,
+   "note": null,
+   "score": 0.887,
+   "in_shortlist": true
+  },
+  {
+   "n": 7,
+   "start": 3031,
+   "end": 3273,
+   "seconds": 4.86,
+   "motion": 0.0502,
+   "green": 0.216,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.438,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "medium",
+      "pitch_lines_visible": "none",
+      "main_player_visible_fraction": 0.5,
+      "contact_tile": 4,
+      "slow_motion": false,
+      "confidence": 0.85,
+      "description": "A player in a red-and-black striped shirt dribbles past white-shirted defenders #4 and #5, shoots past a diving orange goalkeeper, and scores as the ball enters the goal net.",
+      "shot": 7,
+      "input": "c9568ae016df",
+      "sheet": "d775ffa1aa72"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "Close replay of the shot past the diving orange keeper into the net.",
+      "number": 7,
+      "main_shots": [
+       0,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "A player in a red-and-black striped shirt dribbles past white-shirted defenders #4 and #5, shoots past a diving orange goalkeeper, and scores as the ball enters the goal net.",
+   "contact_frame": 3172,
+   "note": null,
+   "score": 0.831,
+   "in_shortlist": true
+  },
+  {
+   "n": 5,
+   "start": 2166,
+   "end": 2520,
+   "seconds": 7.1,
+   "motion": 0.0293,
+   "green": 0.195,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.415,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "medium",
+      "pitch_lines_visible": "none",
+      "main_player_visible_fraction": 0.5,
+      "contact_tile": 3,
+      "slow_motion": true,
+      "confidence": 0.9,
+      "description": "A player in red-and-black stripes (#11 Pulisic) controls the ball past a defender in white (#5) near the goal, then kicks a low left-footed shot past the goalkeeper in orange, which rebounds into the goal net.",
+      "shot": 5,
+      "input": "fadb5791e73c",
+      "sheet": "207e0c5e6dc1"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "Behind-the-play replay of #11 shooting past the orange keeper under pressure from #5.",
+      "number": 5,
+      "main_shots": [
+       0,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "A player in red-and-black stripes (#11 Pulisic) controls the ball past a defender in white (#5) near the goal, then kicks a low left-footed shot past the goalkeeper in orange, which rebounds into the goal net.",
+   "contact_frame": 2313,
+   "note": null,
+   "score": 0.827,
+   "in_shortlist": true
+  },
+  {
+   "n": 14,
+   "start": 6296,
+   "end": 6770,
+   "seconds": 9.5,
+   "motion": 0.0135,
+   "green": 0.026,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.229,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "celebration",
+      "kick_visible": false,
+      "framing": "tight",
+      "pitch_lines_visible": "none",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": null,
+      "slow_motion": true,
+      "confidence": 0.95,
+      "description": "Players in red and black striped kits, including number 11 (Pulisic) and number 21 (Chukwueze), celebrate together by shouting, pointing, and embracing.",
+      "shot": 14,
+      "input": "adaea124324c",
+      "sheet": "e176af03a66e"
+     },
+     "verdict": {
+      "kind": "celebration",
+      "shows_main_action": false,
+      "confidence": 1.0,
+      "reason": "Slow-motion replay of #11 Pulisic and teammates celebrating.",
+      "number": 14,
+      "main_shots": [
+       0,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "celebration",
+   "shows_main_action": false,
+   "kick_visible": false,
+   "description": "Players in red and black striped kits, including number 11 (Pulisic) and number 21 (Chukwueze), celebrate together by shouting, pointing, and embracing.",
+   "contact_frame": null,
+   "note": null,
+   "score": 0.243,
+   "in_shortlist": false
+  },
+  {
+   "n": 1,
+   "start": 536,
+   "end": 1255,
+   "seconds": 14.4,
+   "motion": 0.0389,
+   "green": 0.034,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.237,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "celebration",
+      "kick_visible": false,
+      "framing": "tight",
+      "pitch_lines_visible": "none",
+      "main_player_visible_fraction": 0.83,
+      "contact_tile": null,
+      "slow_motion": false,
+      "confidence": 0.95,
+      "description": "A player in a red and black striped shirt (number 11, Pulisic) and white shorts celebrates near the corner flag, joined and hugged by teammates including number 21 (Chukwueze).",
+      "shot": 1,
+      "input": "cc787832c7db",
+      "sheet": "1c1f73014040"
+     },
+     "verdict": {
+      "kind": "celebration",
+      "shows_main_action": false,
+      "confidence": 1.0,
+      "reason": "Pulisic (#11) and Chukwueze (#21) celebrating after the goal.",
+      "number": 1,
+      "main_shots": [
+       0,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "celebration",
+   "shows_main_action": false,
+   "kick_visible": false,
+   "description": "A player in a red and black striped shirt (number 11, Pulisic) and white shorts celebrates near the corner flag, joined and hugged by teammates including number 21 (Chukwueze).",
+   "contact_frame": null,
+   "note": null,
+   "score": 0.215,
+   "in_shortlist": false
+  },
+  {
+   "n": 15,
+   "start": 6795,
+   "end": 7518,
+   "seconds": 14.48,
+   "motion": 0.003,
+   "green": 0.003,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.203,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "graphic",
+      "kick_visible": false,
+      "framing": "wide",
+      "pitch_lines_visible": "none",
+      "main_player_visible_fraction": 0,
+      "contact_tile": null,
+      "slow_motion": false,
+      "confidence": 1.0,
+      "description": "An animated blue chevron graphic background displaying the word 'SUBSCRIBE' on the right side, with no players or football pitch visible.",
+      "shot": 15,
+      "input": "f64e9ce17072",
+      "sheet": "6634ae30031c"
+     },
+     "verdict": {
+      "kind": "graphic",
+      "shows_main_action": false,
+      "confidence": 1.0,
+      "reason": "End screen subscribe graphic.",
+      "number": 15,
+      "main_shots": [
+       0,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "graphic",
+   "shows_main_action": false,
+   "kick_visible": false,
+   "description": "An animated blue chevron graphic background displaying the word 'SUBSCRIBE' on the right side, with no players or football pitch visible.",
+   "contact_frame": null,
+   "note": null,
+   "score": 0.03,
+   "in_shortlist": false
+  }
+ ],
+ "evaluation": {
+  "true_shots": 13,
+  "found": 13,
+  "recall": 1.0,
+  "missed_contacts": [],
+  "true_in_top_n": 13,
+  "shortlisted": 13,
+  "false_candidates": 0,
+  "false_shots": [],
+  "contact_errors": [
+   {
+    "shot": 0,
+    "true": 292,
+    "guess": 312,
+    "error": 20
+   },
+   {
+    "shot": 2,
+    "true": 1508,
+    "guess": 1523,
+    "error": 15
+   },
+   {
+    "shot": 3,
+    "true": 1808,
+    "guess": 1826,
+    "error": 18
+   },
+   {
+    "shot": 4,
+    "true": 2048,
+    "guess": 2009,
+    "error": -39
+   },
+   {
+    "shot": 5,
+    "true": 2316,
+    "guess": 2313,
+    "error": -3
+   },
+   {
+    "shot": 6,
+    "true": 2807,
+    "guess": 2818,
+    "error": 11
+   },
+   {
+    "shot": 7,
+    "true": 3166,
+    "guess": 3172,
+    "error": 6
+   },
+   {
+    "shot": 8,
+    "true": 3615,
+    "guess": 3592,
+    "error": -23
+   },
+   {
+    "shot": 10,
+    "true": 4584,
+    "guess": 4525,
+    "error": -59
+   },
+   {
+    "shot": 11,
+    "true": 4898,
+    "guess": 4859,
+    "error": -39
+   },
+   {
+    "shot": 12,
+    "true": 5572,
+    "guess": 5579,
+    "error": 7
+   },
+   {
+    "shot": 13,
+    "true": 5992,
+    "guess": 5937,
+    "error": -55
+   }
+  ],
+  "contact": {
+   "found_with_true_contact": 12,
+   "with_guess": 12,
+   "found_without_guess": 0,
+   "missed": 0
+  },
+  "median_abs_contact_error_frames": 19.0,
+  "truth": "step1/testset"
+ },
+ "picture_baseline": {
+  "true_shots": 13,
+  "found": 13,
+  "recall": 1.0,
+  "missed_contacts": [],
+  "true_in_top_n": 13,
+  "shortlisted": 13,
+  "false_candidates": 0,
+  "false_shots": [],
+  "contact_errors": [],
+  "contact": {
+   "found_with_true_contact": 12,
+   "with_guess": 0,
+   "found_without_guess": 12,
+   "missed": 0
+  },
+  "median_abs_contact_error_frames": null
+ },
+ "model_vs_picture_baseline": "same"
+}

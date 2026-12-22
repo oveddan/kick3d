@@ -1,0 +1,133 @@
+{
+ "clusters": [
+  {
+   "id": 1,
+   "shots": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "action": "Long throw-in flicked on by #6 in white to #10 in white, who scores an overhead kick past the red goalkeeper and blue defenders."
+  }
+ ],
+ "main_cluster": 1,
+ "main_action": "Long throw-in flicked on by #6 in white to #10 in white, who scores an overhead kick past the red goalkeeper and blue defenders.",
+ "main_shots": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11
+ ],
+ "shots": {
+  "0": {
+   "kind": "graphic",
+   "shows_main_action": false,
+   "confidence": 1.0,
+   "reason": "Fox Sports intro logo graphic."
+  },
+  "1": {
+   "kind": "live",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Live broadcast angle of the throw-in, header flick-on, and #10 overhead kick goal."
+  },
+  "2": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "High corner replay of the throw-in and #10's overhead kick goal."
+  },
+  "3": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Wide angle from behind the penalty box showing the overhead kick goal."
+  },
+  "4": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Spidercam overhead angle of #10 scoring the bicycle kick."
+  },
+  "5": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "High angle behind the goal showing the flick-on and overhead kick into the corner."
+  },
+  "6": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Medium replay from the side showing the header and overhead kick past the keeper."
+  },
+  "7": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Low side-angle replay of #10 executing the overhead kick into the net."
+  },
+  "8": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Close angle facing the goal showing #10's overhead kick and start of celebration."
+  },
+  "9": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Front-on medium replay of the overhead kick going past the red goalkeeper."
+  },
+  "10": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Replay from the opposite side showing #2's throw-in and #10's overhead kick."
+  },
+  "11": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Close-up replay on #6 heading and #10 executing the overhead kick and getting up."
+  },
+  "12": {
+   "kind": "graphic",
+   "shows_main_action": false,
+   "confidence": 1.0,
+   "reason": "Fox Soccer end screen graphic."
+  }
+ },
+ "model": "google/gemini-4-argon",
+ "input": "c30ed2f58173",
+ "ranges": {
+  "0": "0-162",
+  "1": "163-769",
+  "2": "770-1047",
+  "3": "1048-1310",
+  "4": "1311-1700",
+  "5": "1701-2029",
+  "6": "2030-2227",
+  "7": "2228-2382",
+  "8": "2383-2762",
+  "9": "2763-3170",
+  "10": "3171-3520",
+  "11": "3521-4142",
+  "12": "4143-4742"
+ }
+}

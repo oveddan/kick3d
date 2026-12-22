@@ -1,0 +1,191 @@
+{
+ "clusters": [
+  {
+   "id": 1,
+   "shots": [
+    2,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "action": "Messi (#10) dribbles from the right wing past several Athletic Bilbao defenders into the penalty area and scores low at the near post."
+  }
+ ],
+ "main_cluster": 1,
+ "main_action": "Messi (#10) dribbles from the right wing past several Athletic Bilbao defenders into the penalty area and scores low at the near post.",
+ "main_shots": [
+  2,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15
+ ],
+ "shots": {
+  "0": {
+   "kind": "other",
+   "shows_main_action": false,
+   "confidence": 1.0,
+   "reason": "Pre-match walkout onto the pitch."
+  },
+  "1": {
+   "kind": "other",
+   "shows_main_action": false,
+   "confidence": 1.0,
+   "reason": "Pre-match close-up of Messi in tracksuit jacket."
+  },
+  "2": {
+   "kind": "live",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Live broadcast of Messi's solo run and goal."
+  },
+  "3": {
+   "kind": "celebration",
+   "shows_main_action": false,
+   "confidence": 1.0,
+   "reason": "Players celebrating the goal at the corner flag."
+  },
+  "4": {
+   "kind": "celebration",
+   "shows_main_action": false,
+   "confidence": 1.0,
+   "reason": "Tight shot of group hug celebration."
+  },
+  "5": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "High reverse-angle replay of the dribble and goal."
+  },
+  "6": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Low angle replay from behind the play."
+  },
+  "7": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Close low-angle replay of the dribble along the touchline and goal."
+  },
+  "8": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Close-up replay of the dribble along the touchline."
+  },
+  "9": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 0.95,
+   "reason": "Start of wide tactical replay showing the beginning of the run."
+  },
+  "10": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Continuation of the wide replay showing the solo run and goal."
+  },
+  "11": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Medium replay of Messi cutting inside and scoring."
+  },
+  "12": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Low-angle replay from behind showing the dribble and shot."
+  },
+  "13": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Extended low-angle replay of the dribble and goal."
+  },
+  "14": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Replay of the final dribble and shot into the net."
+  },
+  "15": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Behind-the-goal angle replay of the shot and goal."
+  },
+  "16": {
+   "kind": "celebration",
+   "shows_main_action": false,
+   "confidence": 1.0,
+   "reason": "Slow-motion celebration embrace between Messi and Alves."
+  },
+  "17": {
+   "kind": "celebration",
+   "shows_main_action": false,
+   "confidence": 1.0,
+   "reason": "Slow-motion celebration of Messi with Neymar."
+  },
+  "18": {
+   "kind": "celebration",
+   "shows_main_action": false,
+   "confidence": 0.9,
+   "reason": "Close-up of Messi walking after celebrating."
+  },
+  "19": {
+   "kind": "celebration",
+   "shows_main_action": false,
+   "confidence": 0.9,
+   "reason": "Messi walking back after the goal celebration."
+  },
+  "20": {
+   "kind": "celebration",
+   "shows_main_action": false,
+   "confidence": 0.9,
+   "reason": "Messi walking back to restart play after celebrating."
+  }
+ },
+ "model": "google/gemini-4-argon",
+ "input": "b143a3b3fae3",
+ "ranges": {
+  "0": "34-193",
+  "1": "199-259",
+  "2": "262-786",
+  "3": "791-988",
+  "4": "993-1068",
+  "5": "1073-1270",
+  "6": "1274-1614",
+  "7": "1617-2030",
+  "8": "2034-2231",
+  "9": "2235-2286",
+  "10": "2302-2566",
+  "11": "2570-2779",
+  "12": "2783-2987",
+  "13": "2991-3457",
+  "14": "3460-3636",
+  "15": "3641-3870",
+  "16": "3874-3943",
+  "17": "3948-3995",
+  "18": "4000-4029",
+  "19": "4034-4120",
+  "20": "4123-4228"
+ }
+}

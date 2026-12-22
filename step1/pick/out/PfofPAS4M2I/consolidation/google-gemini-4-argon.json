@@ -1,0 +1,130 @@
+{
+ "clusters": [
+  {
+   "id": 1,
+   "shots": [
+    0,
+    3,
+    8,
+    9
+   ],
+   "action": "Yellow player (#7) dribbles on the left wing and crosses into the box for a teammate to tap into the goal."
+  },
+  {
+   "id": 2,
+   "shots": [
+    1,
+    4,
+    5,
+    7
+   ],
+   "action": "Yellow player receives the ball on the left wing, dribbles into the penalty box, and scores with a right-footed shot."
+  },
+  {
+   "id": 3,
+   "shots": [
+    2,
+    6
+   ],
+   "action": "Yellow player (#8) dribbles centrally outside the box past the referee and scores with a long-range left-footed strike."
+  }
+ ],
+ "main_cluster": 1,
+ "main_action": "Yellow player (#7) dribbles on the left wing and crosses into the box for a teammate to tap into the goal.",
+ "main_shots": [
+  0,
+  3,
+  8,
+  9
+ ],
+ "shots": {
+  "0": {
+   "kind": "live",
+   "shows_main_action": true,
+   "confidence": 0.95,
+   "reason": "Live broadcast of the cross from the left wing and tap-in goal."
+  },
+  "1": {
+   "kind": "other_action",
+   "shows_main_action": false,
+   "confidence": 0.85,
+   "reason": "High-angle replay of a different goal where the left winger dribbles in and shoots."
+  },
+  "2": {
+   "kind": "other_action",
+   "shows_main_action": false,
+   "confidence": 0.9,
+   "reason": "High-angle replay of a different goal scored from outside the box centrally."
+  },
+  "3": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 0.95,
+   "reason": "High-angle replay of the main action cross from the left wing and tap-in."
+  },
+  "4": {
+   "kind": "other_action",
+   "shows_main_action": false,
+   "confidence": 0.9,
+   "reason": "Build-up replay of the solo dribble goal from the left wing (leads into S5)."
+  },
+  "5": {
+   "kind": "other_action",
+   "shows_main_action": false,
+   "confidence": 0.9,
+   "reason": "Continuation of S4 showing the solo dribble into the box and shot."
+  },
+  "6": {
+   "kind": "other_action",
+   "shows_main_action": false,
+   "confidence": 0.95,
+   "reason": "Field-level replay of #8's long-range left-footed goal from outside the box (matches S2)."
+  },
+  "7": {
+   "kind": "other_action",
+   "shows_main_action": false,
+   "confidence": 0.9,
+   "reason": "Behind-the-goal replay of the solo dribble and right-footed shot (matches S4 and S5)."
+  },
+  "8": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 0.9,
+   "reason": "Close-up replay of #7 dribbling on the left wing in the build-up to the main goal."
+  },
+  "9": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 0.95,
+   "reason": "Close-up replay of #7 crossing from the left side of the box for the tap-in goal."
+  },
+  "10": {
+   "kind": "celebration",
+   "shows_main_action": false,
+   "confidence": 0.95,
+   "reason": "Medium slow-motion shot of #7 celebrating with arms outstretched."
+  },
+  "11": {
+   "kind": "celebration",
+   "shows_main_action": false,
+   "confidence": 0.95,
+   "reason": "Tight slow-motion shot of #7 celebrating."
+  }
+ },
+ "model": "google/gemini-4-argon",
+ "input": "31a005aab98c",
+ "ranges": {
+  "0": "0-669",
+  "1": "670-1074",
+  "2": "1075-1431",
+  "3": "1432-1629",
+  "4": "1630-1874",
+  "5": "1875-2069",
+  "6": "2070-2502",
+  "7": "2514-2703",
+  "8": "2704-3032",
+  "9": "3033-3278",
+  "10": "3279-3438",
+  "11": "3439-3686"
+ }
+}
