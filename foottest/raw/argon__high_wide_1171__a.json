@@ -1,0 +1,27 @@
+{
+ "id": "high_wide_1171",
+ "model": "google/gemini-4-argon",
+ "pass_": "a",
+ "box": [
+  1082.375,
+  355.77500000000003,
+  271.65
+ ],
+ "xy": {
+  "left_ankle": null,
+  "right_ankle": [
+   1297.25015,
+   499.47785
+  ],
+  "left_toe": [
+   1221.18815,
+   590.4806
+  ],
+  "right_toe": [
+   1313.2775,
+   483.17885
+  ]
+ },
+ "answer": "{\"points\": {\"left_ankle\": {\"xy\": null, \"status\": \"not_visible\"}, \"right_ankle\": {\"xy\": [791, 529], \"status\": \"visible\"}, \"left_toe\": {\"xy\": [511, 864], \"status\": \"visible\"}, \"right_toe\": {\"xy\": [850, 469], \"status\": \"visible\"}}}",
+ "cost": 0.019112
+}
