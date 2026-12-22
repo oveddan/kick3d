@@ -10,6 +10,7 @@ ROOT = HERE.parents[1]
 VIDEO = ROOT / "video/Nt8198a0acA/source.f616.mp4"
 SHOTS = ["live", "high_wide", "behind", "side_slow", "pitch_level"]
 W, H = 1920, 1080
+CAMS = ROOT / "ronaldo/cameras.json"      # phase A was planned and tracked with these; tri_fit.py sets another file
 
 
 def load(p):
@@ -24,7 +25,7 @@ def marks():
 
 def cameras():
     """{shot: {frame: entry with camera, verdict}}"""
-    v = load(ROOT / "ronaldo/cameras.json")["views"]
+    v = load(CAMS)["views"]
     return {s: {int(e["frame"]): e for e in v[s]["frames"].values()} for s in SHOTS}
 
 
