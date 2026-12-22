@@ -1,0 +1,4355 @@
+{
+ "note": "Marks are by two vision models, not ground truth. All pixels are index coordinates (a whole number is a pixel centre), as the cameras.",
+ "spend_usd": 2.748,
+ "answers_missing": [],
+ "marks": {
+  "live": {
+   "ankle": {
+    "not visible to at least 2 of 4": 5,
+    "kept": 15
+   },
+   "toe": {
+    "not visible to at least 2 of 4": 6,
+    "kept": 12,
+    "markers disagree": 2
+   }
+  },
+  "high_wide": {
+   "ankle": {
+    "not visible to at least 2 of 4": 7,
+    "kept": 13
+   },
+   "toe": {
+    "not visible to at least 2 of 4": 7,
+    "kept": 13
+   }
+  },
+  "behind": {
+   "ankle": {
+    "kept": 11,
+    "markers disagree": 3,
+    "not visible to at least 2 of 4": 6
+   },
+   "toe": {
+    "not visible to at least 2 of 4": 7,
+    "kept": 9,
+    "markers disagree": 4
+   }
+  }
+ },
+ "dropped": {
+  "asked": 120,
+  "kept": 73
+ },
+ "marking_noise_px": {
+  "same model, two passes": {
+   "argon ankle": {
+    "n": 44,
+    "median": 1.59,
+    "p90": 7.25
+   },
+   "argon toe": {
+    "n": 45,
+    "median": 1.52,
+    "p90": 14.96
+   },
+   "astra ankle": {
+    "n": 36,
+    "median": 1.05,
+    "p90": 43.25
+   },
+   "astra toe": {
+    "n": 38,
+    "median": 0.88,
+    "p90": 36.67
+   }
+  },
+  "argon against astra": {
+   "both ankle": {
+    "n": 44,
+    "median": 1.48,
+    "p90": 35.53
+   },
+   "both toe": {
+    "n": 41,
+    "median": 1.97,
+    "p90": 45.94
+   }
+  }
+ },
+ "cm_per_px": {
+  "live": 1.07,
+  "high_wide": 1.03,
+  "behind": 1.22
+ },
+ "px": {
+  "all": {
+   "n_marks": 73,
+   "n_groups": 26,
+   "default": {
+    "median": 6.7,
+    "ci90": [
+     5.6,
+     8.7
+    ],
+    "mean": 10.6,
+    "p90": 16.2
+   },
+   "recipe32": {
+    "median": 5.8,
+    "ci90": [
+     4.8,
+     6.8
+    ],
+    "mean": 9.2,
+    "p90": 13.7,
+    "paired_median": -0.3,
+    "paired_median_ci90": [
+     -1.97,
+     0.53
+    ],
+    "paired_median_unrounded": [
+     -0.29998526625930033,
+     -1.974763782944184,
+     0.5336444535961515
+    ],
+    "paired_mean": -1.39,
+    "paired_mean_ci90": [
+     -2.7,
+     -0.2
+    ],
+    "better_marks": "40 of 73"
+   },
+   "conf33": {
+    "median": 5.5,
+    "ci90": [
+     4.4,
+     7.1
+    ],
+    "mean": 9.1,
+    "p90": 14.1,
+    "paired_median": -0.91,
+    "paired_median_ci90": [
+     -2.02,
+     0.15
+    ],
+    "paired_median_unrounded": [
+     -0.9124907875313335,
+     -2.015233275140425,
+     0.15101819113763204
+    ],
+    "paired_mean": -1.49,
+    "paired_mean_ci90": [
+     -2.4,
+     -0.7
+    ],
+    "better_marks": "45 of 73"
+   }
+  },
+  "ankle": {
+   "n_marks": 39,
+   "n_groups": 26,
+   "default": {
+    "median": 4.9,
+    "ci90": [
+     4.1,
+     8.7
+    ],
+    "mean": 9.1,
+    "p90": 15.2
+   },
+   "recipe32": {
+    "median": 4.8,
+    "ci90": [
+     3.8,
+     5.9
+    ],
+    "mean": 7.7,
+    "p90": 11.5,
+    "paired_median": -1.06,
+    "paired_median_ci90": [
+     -2.49,
+     0.3
+    ],
+    "paired_median_unrounded": [
+     -1.0560605316334697,
+     -2.4882796381524153,
+     0.29554072483702765
+    ],
+    "paired_mean": -1.35,
+    "paired_mean_ci90": [
+     -2.5,
+     -0.2
+    ],
+    "better_marks": "22 of 39"
+   },
+   "conf33": {
+    "median": 4.3,
+    "ci90": [
+     3.8,
+     5.3
+    ],
+    "mean": 7.5,
+    "p90": 11.2,
+    "paired_median": -1.58,
+    "paired_median_ci90": [
+     -2.03,
+     -0.15
+    ],
+    "paired_median_unrounded": [
+     -1.5753664858007816,
+     -2.0344725470571507,
+     -0.1533460977794521
+    ],
+    "paired_mean": -1.62,
+    "paired_mean_ci90": [
+     -2.4,
+     -0.9
+    ],
+    "better_marks": "25 of 39"
+   }
+  },
+  "toe": {
+   "n_marks": 34,
+   "n_groups": 25,
+   "default": {
+    "median": 7.0,
+    "ci90": [
+     6.4,
+     10.1
+    ],
+    "mean": 12.2,
+    "p90": 16.2
+   },
+   "recipe32": {
+    "median": 7.1,
+    "ci90": [
+     5.8,
+     8.1
+    ],
+    "mean": 10.8,
+    "p90": 15.3,
+    "paired_median": -0.16,
+    "paired_median_ci90": [
+     -2.3,
+     0.69
+    ],
+    "paired_median_unrounded": [
+     -0.16212164584115563,
+     -2.2997896225669345,
+     0.687426799354161
+    ],
+    "paired_mean": -1.44,
+    "paired_mean_ci90": [
+     -3.1,
+     0.1
+    ],
+    "better_marks": "18 of 34"
+   },
+   "conf33": {
+    "median": 7.3,
+    "ci90": [
+     6.2,
+     7.8
+    ],
+    "mean": 10.9,
+    "p90": 14.8,
+    "paired_median": -0.69,
+    "paired_median_ci90": [
+     -2.06,
+     0.41
+    ],
+    "paired_median_unrounded": [
+     -0.686371695417545,
+     -2.062618664302068,
+     0.40631105628808406
+    ],
+    "paired_mean": -1.35,
+    "paired_mean_ci90": [
+     -2.5,
+     -0.3
+    ],
+    "better_marks": "20 of 34"
+   }
+  },
+  "live": {
+   "n_marks": 27,
+   "n_groups": 9,
+   "default": {
+    "median": 4.4,
+    "ci90": [
+     3.5,
+     7.9
+    ],
+    "mean": 7.0,
+    "p90": 14.0
+   },
+   "recipe32": {
+    "median": 5.9,
+    "ci90": [
+     3.9,
+     7.2
+    ],
+    "mean": 5.9,
+    "p90": 10.6,
+    "paired_median": -0.22,
+    "paired_median_ci90": [
+     -1.25,
+     1.28
+    ],
+    "paired_median_unrounded": [
+     -0.21713742274725467,
+     -1.2460022352945324,
+     1.282502118121636
+    ],
+    "paired_mean": -1.12,
+    "paired_mean_ci90": [
+     -3.1,
+     1.0
+    ],
+    "better_marks": "15 of 27"
+   },
+   "conf33": {
+    "median": 4.5,
+    "ci90": [
+     3.5,
+     6.7
+    ],
+    "mean": 5.7,
+    "p90": 8.8,
+    "paired_median": -0.9,
+    "paired_median_ci90": [
+     -2.65,
+     0.52
+    ],
+    "paired_median_unrounded": [
+     -0.9038143727229562,
+     -2.6485851646504557,
+     0.5192270566056312
+    ],
+    "paired_mean": -1.33,
+    "paired_mean_ci90": [
+     -2.5,
+     -0.1
+    ],
+    "better_marks": "17 of 27"
+   }
+  },
+  "high_wide": {
+   "n_marks": 26,
+   "n_groups": 9,
+   "default": {
+    "median": 6.5,
+    "ci90": [
+     5.2,
+     10.3
+    ],
+    "mean": 7.4,
+    "p90": 13.1
+   },
+   "recipe32": {
+    "median": 5.2,
+    "ci90": [
+     4.6,
+     6.0
+    ],
+    "mean": 6.5,
+    "p90": 12.3,
+    "paired_median": -0.36,
+    "paired_median_ci90": [
+     -2.52,
+     0.4
+    ],
+    "paired_median_unrounded": [
+     -0.3628308846372912,
+     -2.523865249622289,
+     0.40100871645448466
+    ],
+    "paired_mean": -0.92,
+    "paired_mean_ci90": [
+     -2.0,
+     0.3
+    ],
+    "better_marks": "14 of 26"
+   },
+   "conf33": {
+    "median": 5.4,
+    "ci90": [
+     4.2,
+     6.6
+    ],
+    "mean": 5.9,
+    "p90": 8.9,
+    "paired_median": -1.81,
+    "paired_median_ci90": [
+     -2.9,
+     0.09
+    ],
+    "paired_median_unrounded": [
+     -1.806812972094611,
+     -2.899432349256302,
+     0.0905697140411359
+    ],
+    "paired_mean": -1.48,
+    "paired_mean_ci90": [
+     -2.9,
+     -0.1
+    ],
+    "better_marks": "18 of 26"
+   }
+  },
+  "behind": {
+   "n_marks": 20,
+   "n_groups": 8,
+   "default": {
+    "median": 10.0,
+    "ci90": [
+     6.6,
+     14.5
+    ],
+    "mean": 19.4,
+    "p90": 54.4
+   },
+   "recipe32": {
+    "median": 7.8,
+    "ci90": [
+     4.2,
+     11.0
+    ],
+    "mean": 17.0,
+    "p90": 56.0,
+    "paired_median": -1.69,
+    "paired_median_ci90": [
+     -2.83,
+     1.15
+    ],
+    "paired_median_unrounded": [
+     -1.6902125953244458,
+     -2.8310788697580933,
+     1.1459506718640897
+    ],
+    "paired_mean": -2.37,
+    "paired_mean_ci90": [
+     -6.2,
+     0.2
+    ],
+    "better_marks": "11 of 20"
+   },
+   "conf33": {
+    "median": 7.5,
+    "ci90": [
+     4.4,
+     11.6
+    ],
+    "mean": 17.6,
+    "p90": 56.8,
+    "paired_median": -0.49,
+    "paired_median_ci90": [
+     -2.87,
+     0.55
+    ],
+    "paired_median_unrounded": [
+     -0.4870268711126071,
+     -2.867186695497013,
+     0.5486270353806688
+    ],
+    "paired_mean": -1.73,
+    "paired_mean_ci90": [
+     -3.9,
+     -0.0
+    ],
+    "better_marks": "10 of 20"
+   }
+  },
+  "live ankle": {
+   "n_marks": 15,
+   "n_groups": 9,
+   "default": {
+    "median": 4.0,
+    "ci90": [
+     3.1,
+     8.8
+    ],
+    "mean": 7.0,
+    "p90": 12.2
+   },
+   "recipe32": {
+    "median": 4.7,
+    "ci90": [
+     3.3,
+     8.0
+    ],
+    "mean": 5.6,
+    "p90": 11.0,
+    "paired_median": -0.3,
+    "paired_median_ci90": [
+     -2.49,
+     0.7
+    ],
+    "paired_median_unrounded": [
+     -0.29998526625930033,
+     -2.4882796381524153,
+     0.6956087903182882
+    ],
+    "paired_mean": -1.33,
+    "paired_mean_ci90": [
+     -3.6,
+     0.9
+    ],
+    "better_marks": "9 of 15"
+   },
+   "conf33": {
+    "median": 4.1,
+    "ci90": [
+     3.1,
+     5.3
+    ],
+    "mean": 5.4,
+    "p90": 7.4,
+    "paired_median": -1.29,
+    "paired_median_ci90": [
+     -3.26,
+     0.44
+    ],
+    "paired_median_unrounded": [
+     -1.2943317675951622,
+     -3.2626977822437606,
+     0.44106264146771235
+    ],
+    "paired_mean": -1.55,
+    "paired_mean_ci90": [
+     -2.8,
+     -0.2
+    ],
+    "better_marks": "10 of 15"
+   }
+  },
+  "live toe": {
+   "n_marks": 12,
+   "n_groups": 9,
+   "default": {
+    "median": 6.2,
+    "ci90": [
+     4.1,
+     7.1
+    ],
+    "mean": 7.1,
+    "p90": 15.6
+   },
+   "recipe32": {
+    "median": 6.7,
+    "ci90": [
+     4.4,
+     8.8
+    ],
+    "mean": 6.3,
+    "p90": 9.8,
+    "paired_median": 0.03,
+    "paired_median_ci90": [
+     -2.52,
+     1.28
+    ],
+    "paired_median_unrounded": [
+     0.029662102565713777,
+     -2.5209351940541316,
+     1.282502118121636
+    ],
+    "paired_mean": -0.86,
+    "paired_mean_ci90": [
+     -3.4,
+     1.9
+    ],
+    "better_marks": "6 of 12"
+   },
+   "conf33": {
+    "median": 7.0,
+    "ci90": [
+     3.3,
+     8.4
+    ],
+    "mean": 6.1,
+    "p90": 8.9,
+    "paired_median": -0.46,
+    "paired_median_ci90": [
+     -2.06,
+     1.12
+    ],
+    "paired_median_unrounded": [
+     -0.4563509822437086,
+     -2.062618664302068,
+     1.1207950188108677
+    ],
+    "paired_mean": -1.05,
+    "paired_mean_ci90": [
+     -2.5,
+     0.4
+    ],
+    "better_marks": "7 of 12"
+   }
+  },
+  "high_wide ankle": {
+   "n_marks": 13,
+   "n_groups": 9,
+   "default": {
+    "median": 4.9,
+    "ci90": [
+     4.5,
+     8.9
+    ],
+    "mean": 6.2,
+    "p90": 10.7
+   },
+   "recipe32": {
+    "median": 5.1,
+    "ci90": [
+     4.8,
+     5.9
+    ],
+    "mean": 5.6,
+    "p90": 9.7,
+    "paired_median": -1.8,
+    "paired_median_ci90": [
+     -2.58,
+     0.41
+    ],
+    "paired_median_unrounded": [
+     -1.8004986846945499,
+     -2.5804501086122165,
+     0.4145925892165896
+    ],
+    "paired_mean": -0.66,
+    "paired_mean_ci90": [
+     -1.8,
+     0.6
+    ],
+    "better_marks": "7 of 13"
+   },
+   "conf33": {
+    "median": 4.7,
+    "ci90": [
+     4.0,
+     5.5
+    ],
+    "mean": 5.0,
+    "p90": 8.1,
+    "paired_median": -1.84,
+    "paired_median_ci90": [
+     -2.33,
+     0.21
+    ],
+    "paired_median_unrounded": [
+     -1.8363435854606784,
+     -2.3288330324745514,
+     0.21146666823412819
+    ],
+    "paired_mean": -1.29,
+    "paired_mean_ci90": [
+     -2.6,
+     -0.0
+    ],
+    "better_marks": "9 of 13"
+   }
+  },
+  "high_wide toe": {
+   "n_marks": 13,
+   "n_groups": 9,
+   "default": {
+    "median": 6.9,
+    "ci90": [
+     6.0,
+     11.2
+    ],
+    "mean": 8.6,
+    "p90": 14.8
+   },
+   "recipe32": {
+    "median": 5.8,
+    "ci90": [
+     4.1,
+     7.5
+    ],
+    "mean": 7.4,
+    "p90": 15.2,
+    "paired_median": -0.24,
+    "paired_median_ci90": [
+     -2.71,
+     0.69
+    ],
+    "paired_median_unrounded": [
+     -0.24428692947554964,
+     -2.7097524215289663,
+     0.687426799354161
+    ],
+    "paired_mean": -1.18,
+    "paired_mean_ci90": [
+     -2.7,
+     0.3
+    ],
+    "better_marks": "7 of 13"
+   },
+   "conf33": {
+    "median": 6.4,
+    "ci90": [
+     5.5,
+     7.8
+    ],
+    "mean": 6.9,
+    "p90": 13.2,
+    "paired_median": -1.78,
+    "paired_median_ci90": [
+     -3.56,
+     0.09
+    ],
+    "paired_median_unrounded": [
+     -1.7772823587285433,
+     -3.560407665993245,
+     0.0905697140411359
+    ],
+    "paired_mean": -1.67,
+    "paired_mean_ci90": [
+     -3.2,
+     -0.1
+    ],
+    "better_marks": "9 of 13"
+   }
+  },
+  "behind ankle": {
+   "n_marks": 11,
+   "n_groups": 8,
+   "default": {
+    "median": 8.7,
+    "ci90": [
+     4.3,
+     14.5
+    ],
+    "mean": 15.3,
+    "p90": 33.8
+   },
+   "recipe32": {
+    "median": 3.8,
+    "ci90": [
+     2.6,
+     8.8
+    ],
+    "mean": 13.1,
+    "p90": 34.6,
+    "paired_median": -1.97,
+    "paired_median_ci90": [
+     -3.43,
+     0.98
+    ],
+    "paired_median_unrounded": [
+     -1.974763782944184,
+     -3.42569637375391,
+     0.976656235990533
+    ],
+    "paired_mean": -2.18,
+    "paired_mean_ci90": [
+     -4.9,
+     -0.2
+    ],
+    "better_marks": "6 of 11"
+   },
+   "conf33": {
+    "median": 3.2,
+    "ci90": [
+     2.7,
+     10.0
+    ],
+    "mean": 13.2,
+    "p90": 34.9,
+    "paired_median": -1.83,
+    "paired_median_ci90": [
+     -4.78,
+     0.43
+    ],
+    "paired_median_unrounded": [
+     -1.8254594384101845,
+     -4.784144176297291,
+     0.4343144355590518
+    ],
+    "paired_mean": -2.1,
+    "paired_mean_ci90": [
+     -3.6,
+     -0.8
+    ],
+    "better_marks": "6 of 11"
+   }
+  },
+  "behind toe": {
+   "n_marks": 9,
+   "n_groups": 7,
+   "default": {
+    "median": 10.1,
+    "ci90": [
+     6.6,
+     21.6
+    ],
+    "mean": 24.4,
+    "p90": 59.5
+   },
+   "recipe32": {
+    "median": 8.2,
+    "ci90": [
+     6.0,
+     14.7
+    ],
+    "mean": 21.8,
+    "p90": 61.1,
+    "paired_median": -1.41,
+    "paired_median_ci90": [
+     -2.51,
+     1.57
+    ],
+    "paired_median_unrounded": [
+     -1.4056614077047076,
+     -2.5107591393546134,
+     1.5661248330850768
+    ],
+    "paired_mean": -2.6,
+    "paired_mean_ci90": [
+     -8.2,
+     1.1
+    ],
+    "better_marks": "5 of 9"
+   },
+   "conf33": {
+    "median": 7.6,
+    "ci90": [
+     7.2,
+     16.4
+    ],
+    "mean": 23.1,
+    "p90": 61.9,
+    "paired_median": 0.37,
+    "paired_median_ci90": [
+     -2.84,
+     2.59
+    ],
+    "paired_median_unrounded": [
+     0.36868870156310596,
+     -2.8407190491719367,
+     2.59381639885747
+    ],
+    "paired_mean": -1.29,
+    "paired_mean_ci90": [
+     -4.7,
+     1.1
+    ],
+    "better_marks": "4 of 9"
+   }
+  }
+ },
+ "all_cm": {
+  "n_marks": 73,
+  "n_groups": 26,
+  "default": {
+   "median": 7.0,
+   "ci90": [
+    5.8,
+    9.9
+   ],
+   "mean": 12.1,
+   "p90": 17.9
+  },
+  "recipe32": {
+   "median": 6.0,
+   "ci90": [
+    5.0,
+    7.5
+   ],
+   "mean": 10.5,
+   "p90": 15.6,
+   "paired_median": -0.32,
+   "paired_median_ci90": [
+    -2.11,
+    0.55
+   ],
+   "paired_median_unrounded": [
+    -0.321802102427899,
+    -2.1147869909502743,
+    0.5452912795516465
+   ],
+   "paired_mean": -1.57,
+   "paired_mean_ci90": [
+    -3.1,
+    -0.2
+   ],
+   "better_marks": "40 of 73"
+  },
+  "conf33": {
+   "median": 5.7,
+   "ci90": [
+    4.8,
+    7.3
+   ],
+   "mean": 10.4,
+   "p90": 15.3,
+   "paired_median": -1.01,
+   "paired_median_ci90": [
+    -2.19,
+    0.16
+   ],
+   "paired_median_unrounded": [
+    -1.0054990457915625,
+    -2.1911744390068932,
+    0.15526526180203026
+   ],
+   "paired_mean": -1.65,
+   "paired_mean_ci90": [
+    -2.6,
+    -0.8
+   ],
+   "better_marks": "45 of 73"
+  }
+ },
+ "secondary": {
+  "resampling 80 ms moments instead of frames": {
+   "n_marks": 73,
+   "n_groups": 9,
+   "default": {
+    "median": 6.7,
+    "ci90": [
+     5.6,
+     10.0
+    ],
+    "mean": 10.6,
+    "p90": 16.2
+   },
+   "recipe32": {
+    "median": 5.8,
+    "ci90": [
+     4.6,
+     6.9
+    ],
+    "mean": 9.2,
+    "p90": 13.7,
+    "paired_median": -0.3,
+    "paired_median_ci90": [
+     -2.32,
+     0.64
+    ],
+    "paired_median_unrounded": [
+     -0.29998526625930033,
+     -2.3197138464115907,
+     0.644236930919178
+    ],
+    "paired_mean": -1.39,
+    "paired_mean_ci90": [
+     -3.2,
+     0.1
+    ],
+    "better_marks": "40 of 73"
+   },
+   "conf33": {
+    "median": 5.5,
+    "ci90": [
+     4.5,
+     7.1
+    ],
+    "mean": 9.1,
+    "p90": 14.1,
+    "paired_median": -0.91,
+    "paired_median_ci90": [
+     -2.44,
+     0.02
+    ],
+    "paired_median_unrounded": [
+     -0.9124907875313335,
+     -2.438155027803219,
+     0.019486008417902045
+    ],
+    "paired_mean": -1.49,
+    "paired_mean_ci90": [
+     -2.7,
+     -0.5
+    ],
+    "better_marks": "45 of 73"
+   }
+  },
+  "legs named neutrally": {
+   "n_marks": 73,
+   "n_groups": 26,
+   "default": {
+    "median": 6.7,
+    "ci90": [
+     5.6,
+     8.7
+    ],
+    "mean": 10.6,
+    "p90": 16.2
+   },
+   "recipe32": {
+    "median": 5.8,
+    "ci90": [
+     4.8,
+     6.7
+    ],
+    "mean": 9.2,
+    "p90": 13.7,
+    "paired_median": -0.3,
+    "paired_median_ci90": [
+     -1.97,
+     0.41
+    ],
+    "paired_median_unrounded": [
+     -0.29998526625930033,
+     -1.974763782944184,
+     0.4145925892165896
+    ],
+    "paired_mean": -1.39,
+    "paired_mean_ci90": [
+     -2.7,
+     -0.2
+    ],
+    "better_marks": "40 of 73"
+   },
+   "conf33": {
+    "median": 5.5,
+    "ci90": [
+     4.4,
+     7.1
+    ],
+    "mean": 9.1,
+    "p90": 14.1,
+    "paired_median": -0.91,
+    "paired_median_ci90": [
+     -2.01,
+     0.09
+    ],
+    "paired_median_unrounded": [
+     -0.9124907875313335,
+     -2.0145651679739593,
+     0.0905697140411359
+    ],
+    "paired_mean": -1.49,
+    "paired_mean_ci90": [
+     -2.4,
+     -0.7
+    ],
+    "better_marks": "45 of 73"
+   }
+  },
+  "legs named neutrally, by moment": {
+   "n_marks": 73,
+   "n_groups": 9,
+   "default": {
+    "median": 6.7,
+    "ci90": [
+     5.6,
+     10.0
+    ],
+    "mean": 10.6,
+    "p90": 16.2
+   },
+   "recipe32": {
+    "median": 5.8,
+    "ci90": [
+     4.6,
+     6.9
+    ],
+    "mean": 9.2,
+    "p90": 13.7,
+    "paired_median": -0.3,
+    "paired_median_ci90": [
+     -2.32,
+     0.64
+    ],
+    "paired_median_unrounded": [
+     -0.29998526625930033,
+     -2.3197138464115907,
+     0.644236930919178
+    ],
+    "paired_mean": -1.39,
+    "paired_mean_ci90": [
+     -3.2,
+     0.1
+    ],
+    "better_marks": "40 of 73"
+   },
+   "conf33": {
+    "median": 5.5,
+    "ci90": [
+     4.5,
+     7.1
+    ],
+    "mean": 9.1,
+    "p90": 14.1,
+    "paired_median": -0.91,
+    "paired_median_ci90": [
+     -2.44,
+     0.02
+    ],
+    "paired_median_unrounded": [
+     -0.9124907875313335,
+     -2.438155027803219,
+     0.019486008417902045
+    ],
+    "paired_mean": -1.49,
+    "paired_mean_ci90": [
+     -2.7,
+     -0.5
+    ],
+    "better_marks": "45 of 73"
+   }
+  },
+  "toe pushed out 15 %": {
+   "n_marks": 73,
+   "n_groups": 26,
+   "default": {
+    "median": 6.3,
+    "ci90": [
+     4.4,
+     8.8
+    ],
+    "mean": 10.4,
+    "p90": 17.5
+   },
+   "recipe32": {
+    "median": 5.9,
+    "ci90": [
+     4.8,
+     7.1
+    ],
+    "mean": 9.4,
+    "p90": 13.1,
+    "paired_median": 0.18,
+    "paired_median_ci90": [
+     -1.25,
+     0.79
+    ],
+    "paired_median_unrounded": [
+     0.17606211816660577,
+     -1.2460022352945324,
+     0.7908923054905372
+    ],
+    "paired_mean": -0.98,
+    "paired_mean_ci90": [
+     -2.4,
+     0.3
+    ],
+    "better_marks": "36 of 73"
+   },
+   "conf33": {
+    "median": 5.3,
+    "ci90": [
+     4.5,
+     6.7
+    ],
+    "mean": 9.2,
+    "p90": 14.9,
+    "paired_median": -0.47,
+    "paired_median_ci90": [
+     -1.84,
+     0.44
+    ],
+    "paired_median_unrounded": [
+     -0.4720361888176625,
+     -1.8363435854606784,
+     0.4376885385133821
+    ],
+    "paired_mean": -1.1,
+    "paired_mean_ci90": [
+     -2.0,
+     -0.2
+    ],
+    "better_marks": "40 of 73"
+   }
+  },
+  "toe pushed out 15 %, toes only": {
+   "n_marks": 34,
+   "n_groups": 25,
+   "default": {
+    "median": 7.0,
+    "ci90": [
+     5.6,
+     9.5
+    ],
+    "mean": 11.8,
+    "p90": 17.3
+   },
+   "recipe32": {
+    "median": 7.2,
+    "ci90": [
+     6.2,
+     8.3
+    ],
+    "mean": 11.3,
+    "p90": 16.2,
+    "paired_median": 0.91,
+    "paired_median_ci90": [
+     -0.59,
+     1.51
+    ],
+    "paired_median_unrounded": [
+     0.9130141992753007,
+     -0.588580591049193,
+     1.5098913650526504
+    ],
+    "paired_mean": -0.55,
+    "paired_mean_ci90": [
+     -2.5,
+     1.2
+    ],
+    "better_marks": "14 of 34"
+   },
+   "conf33": {
+    "median": 7.2,
+    "ci90": [
+     6.5,
+     7.9
+    ],
+    "mean": 11.3,
+    "p90": 16.7,
+    "paired_median": 0.6,
+    "paired_median_ci90": [
+     -0.58,
+     1.18
+    ],
+    "paired_median_unrounded": [
+     0.6023713239561588,
+     -0.5833484332875913,
+     1.1767262026293246
+    ],
+    "paired_mean": -0.51,
+    "paired_mean_ci90": [
+     -1.7,
+     0.6
+    ],
+    "better_marks": "15 of 34"
+   }
+  },
+  "kick only, -200 to +100 ms": {
+   "n_marks": 27,
+   "n_groups": 11,
+   "default": {
+    "median": 5.6,
+    "ci90": [
+     4.0,
+     8.1
+    ],
+    "mean": 8.2,
+    "p90": 15.9
+   },
+   "recipe32": {
+    "median": 5.8,
+    "ci90": [
+     4.6,
+     8.8
+    ],
+    "mean": 6.8,
+    "p90": 10.9,
+    "paired_median": 0.14,
+    "paired_median_ci90": [
+     -2.52,
+     0.7
+    ],
+    "paired_median_unrounded": [
+     0.13928056733818917,
+     -2.5209351940541316,
+     0.6956087903182882
+    ],
+    "paired_mean": -1.32,
+    "paired_mean_ci90": [
+     -4.6,
+     1.1
+    ],
+    "better_marks": "13 of 27"
+   },
+   "conf33": {
+    "median": 4.7,
+    "ci90": [
+     4.3,
+     6.0
+    ],
+    "mean": 6.7,
+    "p90": 12.7,
+    "paired_median": -0.05,
+    "paired_median_ci90": [
+     -2.88,
+     0.52
+    ],
+    "paired_median_unrounded": [
+     -0.051597697205331805,
+     -2.88419266357389,
+     0.5192270566056312
+    ],
+    "paired_mean": -1.42,
+    "paired_mean_ci90": [
+     -3.5,
+     0.1
+    ],
+    "better_marks": "15 of 27"
+   }
+  },
+  "without -200 to +100 ms": {
+   "n_marks": 46,
+   "n_groups": 15,
+   "default": {
+    "median": 7.1,
+    "ci90": [
+     6.3,
+     10.3
+    ],
+    "mean": 12.0,
+    "p90": 16.2
+   },
+   "recipe32": {
+    "median": 5.5,
+    "ci90": [
+     4.1,
+     6.4
+    ],
+    "mean": 10.5,
+    "p90": 15.1,
+    "paired_median": -0.48,
+    "paired_median_ci90": [
+     -2.3,
+     0.53
+    ],
+    "paired_median_unrounded": [
+     -0.477309491556942,
+     -2.2997896225669345,
+     0.5336444535961515
+    ],
+    "paired_mean": -1.43,
+    "paired_mean_ci90": [
+     -2.4,
+     -0.3
+    ],
+    "better_marks": "27 of 46"
+   },
+   "conf33": {
+    "median": 6.3,
+    "ci90": [
+     4.0,
+     7.3
+    ],
+    "mean": 10.4,
+    "p90": 13.9,
+    "paired_median": -1.43,
+    "paired_median_ci90": [
+     -2.24,
+     0.09
+    ],
+    "paired_median_unrounded": [
+     -1.434849126697972,
+     -2.236313787430185,
+     0.0905697140411359
+    ],
+    "paired_mean": -1.54,
+    "paired_mean_ci90": [
+     -2.4,
+     -0.7
+    ],
+    "better_marks": "30 of 46"
+   }
+  },
+  "POST HOC: without 4 marks that sit on his arm": {
+   "n_marks": 69,
+   "n_groups": 26,
+   "default": {
+    "median": 6.6,
+    "ci90": [
+     5.1,
+     7.5
+    ],
+    "mean": 7.8,
+    "p90": 14.6
+   },
+   "recipe32": {
+    "median": 5.2,
+    "ci90": [
+     4.4,
+     6.2
+    ],
+    "mean": 6.2,
+    "p90": 11.1,
+    "paired_median": -0.48,
+    "paired_median_ci90": [
+     -2.32,
+     0.18
+    ],
+    "paired_median_unrounded": [
+     -0.4813748397990327,
+     -2.3197138464115907,
+     0.17606211816660577
+    ],
+    "paired_mean": -1.54,
+    "paired_mean_ci90": [
+     -2.9,
+     -0.3
+    ],
+    "better_marks": "40 of 69"
+   },
+   "conf33": {
+    "median": 5.3,
+    "ci90": [
+     4.3,
+     6.4
+    ],
+    "mean": 6.1,
+    "p90": 9.6,
+    "paired_median": -1.29,
+    "paired_median_ci90": [
+     -2.11,
+     -0.14
+    ],
+    "paired_median_unrounded": [
+     -1.2943317675951622,
+     -2.1070844130183257,
+     -0.13651932445967097
+    ],
+    "paired_mean": -1.66,
+    "paired_mean_ci90": [
+     -2.5,
+     -0.8
+    ],
+    "better_marks": "45 of 69"
+   }
+  },
+  "POST HOC: the same, by moment": {
+   "n_marks": 69,
+   "n_groups": 9,
+   "default": {
+    "median": 6.6,
+    "ci90": [
+     5.0,
+     8.8
+    ],
+    "mean": 7.8,
+    "p90": 14.6
+   },
+   "recipe32": {
+    "median": 5.2,
+    "ci90": [
+     4.4,
+     6.2
+    ],
+    "mean": 6.2,
+    "p90": 11.1,
+    "paired_median": -0.48,
+    "paired_median_ci90": [
+     -2.46,
+     0.22
+    ],
+    "paired_median_unrounded": [
+     -0.4813748397990327,
+     -2.455964367634703,
+     0.22221754873971178
+    ],
+    "paired_mean": -1.54,
+    "paired_mean_ci90": [
+     -3.3,
+     -0.0
+    ],
+    "better_marks": "40 of 69"
+   },
+   "conf33": {
+    "median": 5.3,
+    "ci90": [
+     4.3,
+     6.6
+    ],
+    "mean": 6.1,
+    "p90": 9.6,
+    "paired_median": -1.29,
+    "paired_median_ci90": [
+     -2.81,
+     -0.36
+    ],
+    "paired_median_unrounded": [
+     -1.2943317675951622,
+     -2.8142514028468604,
+     -0.3636083629604778
+    ],
+    "paired_mean": -1.66,
+    "paired_mean_ci90": [
+     -2.8,
+     -0.7
+    ],
+    "better_marks": "45 of 69"
+   }
+  },
+  "AS FIRST REPORTED: marks half a pixel off": {
+   "n_marks": 73,
+   "n_groups": 26,
+   "default": {
+    "median": 6.6,
+    "ci90": [
+     5.3,
+     8.1
+    ],
+    "mean": 10.5,
+    "p90": 16.3
+   },
+   "recipe32": {
+    "median": 5.1,
+    "ci90": [
+     4.6,
+     6.5
+    ],
+    "mean": 9.1,
+    "p90": 14.3,
+    "paired_median": -0.53,
+    "paired_median_ci90": [
+     -1.91,
+     0.21
+    ],
+    "paired_median_unrounded": [
+     -0.5344985628631891,
+     -1.9100352033261174,
+     0.2085705561811313
+    ],
+    "paired_mean": -1.41,
+    "paired_mean_ci90": [
+     -2.7,
+     -0.3
+    ],
+    "better_marks": "40 of 73"
+   },
+   "conf33": {
+    "median": 5.1,
+    "ci90": [
+     4.2,
+     6.6
+    ],
+    "mean": 8.9,
+    "p90": 14.2,
+    "paired_median": -0.98,
+    "paired_median_ci90": [
+     -2.13,
+     -0.21
+    ],
+    "paired_median_unrounded": [
+     -0.983773131757526,
+     -2.125942927753153,
+     -0.2092068371831466
+    ],
+    "paired_mean": -1.59,
+    "paired_mean_ci90": [
+     -2.5,
+     -0.8
+    ],
+    "better_marks": "47 of 73"
+   }
+  }
+ },
+ "frames_whose_legs_the_neutral_rule_renames": [],
+ "paired_median_ci95": {
+  "recipe32": [
+   -2.3,
+   0.69
+  ],
+  "conf33": [
+   -2.06,
+   0.28
+  ]
+ },
+ "frames_needed": {
+  "recipe32, usable frames": {
+   "now": 26,
+   "effect_px": -0.3,
+   "half_width_px": 1.25,
+   "so_that_the_interval_just_excludes_0": 455,
+   "for_80_percent_power": 1039
+  },
+  "conf33, usable frames": {
+   "now": 26,
+   "effect_px": -0.91,
+   "half_width_px": 1.08,
+   "so_that_the_interval_just_excludes_0": 37,
+   "for_80_percent_power": 84
+  },
+  "recipe32, usable moments": {
+   "now": 9,
+   "effect_px": -0.3,
+   "half_width_px": 1.48,
+   "so_that_the_interval_just_excludes_0": 220,
+   "for_80_percent_power": 503
+  },
+  "conf33, usable moments": {
+   "now": 9,
+   "effect_px": -0.91,
+   "half_width_px": 1.23,
+   "so_that_the_interval_just_excludes_0": 17,
+   "for_80_percent_power": 38
+  }
+ },
+ "rows": [
+  {
+   "id": "live_422",
+   "shot": "live",
+   "t": -0.3421,
+   "joint": "left_ankle",
+   "part": "ankle",
+   "ref": [
+    939.9,
+    599.63
+   ],
+   "H": 170.4,
+   "cm_px": 1.1019278874166551,
+   "err": {
+    "default": 2.480462026026283,
+    "recipe32": 1.4244014943928134,
+    "conf33": 1.6082170120289236
+   },
+   "other": {
+    "default": 67.2420337683439,
+    "recipe32": 59.98424007068113,
+    "conf33": 58.95688252747457
+   },
+   "ext": {
+    "default": 2.480462026026283,
+    "recipe32": 1.4244014943928134,
+    "conf33": 1.6082170120289236
+   },
+   "edge": {
+    "default": 2.938706191399444,
+    "recipe32": 1.7502438803341358,
+    "conf33": 1.8743129406908983
+   },
+   "neutral_legs": {
+    "default": 2.480462026026283,
+    "recipe32": 1.4244014943928134,
+    "conf33": 1.6082170120289236
+   }
+  },
+  {
+   "id": "live_422",
+   "shot": "live",
+   "t": -0.3421,
+   "joint": "left_toe",
+   "part": "toe",
+   "ref": [
+    955.43,
+    598.82
+   ],
+   "H": 170.4,
+   "cm_px": 1.1019278874166551,
+   "err": {
+    "default": 4.4361782463991455,
+    "recipe32": 3.962934103084294,
+    "conf33": 3.523687458867812
+   },
+   "other": {
+    "default": 72.76273858322516,
+    "recipe32": 64.29699424221619,
+    "conf33": 63.5442526161363
+   },
+   "ext": {
+    "default": 3.4103792827211086,
+    "recipe32": 4.749971619373043,
+    "conf33": 3.6165463323761116
+   },
+   "edge": {
+    "default": 5.132174034573821,
+    "recipe32": 4.597675471710632,
+    "conf33": 4.220438988944103
+   },
+   "neutral_legs": {
+    "default": 4.4361782463991455,
+    "recipe32": 3.962934103084294,
+    "conf33": 3.523687458867812
+   }
+  },
+  {
+   "id": "live_424",
+   "shot": "live",
+   "t": -0.2621,
+   "joint": "left_ankle",
+   "part": "ankle",
+   "ref": [
+    959.76,
+    561.55
+   ],
+   "H": 171.5,
+   "cm_px": 1.0925056121538,
+   "err": {
+    "default": 2.1686983182992825,
+    "recipe32": 8.025957610651604,
+    "conf33": 0.593331832498501
+   },
+   "other": {
+    "default": 81.12464322899162,
+    "recipe32": 78.35508555689813,
+    "conf33": 79.25345065617519
+   },
+   "ext": {
+    "default": 2.1686983182992825,
+    "recipe32": 8.025957610651604,
+    "conf33": 0.593331832498501
+   },
+   "edge": {
+    "default": 2.1200140930143716,
+    "recipe32": 7.746445179949652,
+    "conf33": 0.3501647435179198
+   },
+   "neutral_legs": {
+    "default": 2.1686983182992825,
+    "recipe32": 8.025957610651604,
+    "conf33": 0.593331832498501
+   }
+  },
+  {
+   "id": "live_424",
+   "shot": "live",
+   "t": -0.2621,
+   "joint": "left_toe",
+   "part": "toe",
+   "ref": [
+    973.9,
+    552.15
+   ],
+   "H": 171.5,
+   "cm_px": 1.0925056121538,
+   "err": {
+    "default": 0.6157653066533934,
+    "recipe32": 5.928690829059694,
+    "conf33": 2.6837555771935757
+   },
+   "other": {
+    "default": 93.54597051513491,
+    "recipe32": 93.57797734156472,
+    "conf33": 94.60874448132205
+   },
+   "ext": {
+    "default": 2.4996181881741926,
+    "recipe32": 8.068526266910476,
+    "conf33": 1.2173045498282031
+   },
+   "edge": {
+    "default": 0.10171733262031397,
+    "recipe32": 5.614689435111199,
+    "conf33": 3.11761990782874
+   },
+   "neutral_legs": {
+    "default": 0.6157653066533934,
+    "recipe32": 5.928690829059694,
+    "conf33": 2.6837555771935757
+   }
+  },
+  {
+   "id": "live_426",
+   "shot": "live",
+   "t": -0.1821,
+   "joint": "left_ankle",
+   "part": "ankle",
+   "ref": [
+    976.13,
+    528.57
+   ],
+   "H": 172.6,
+   "cm_px": 1.0830830728795655,
+   "err": {
+    "default": 3.521963514958608,
+    "recipe32": 11.163722355569087,
+    "conf33": 4.465079322332324
+   },
+   "other": {
+    "default": 78.85337593792032,
+    "recipe32": 81.53258832462795,
+    "conf33": 79.14115437311736
+   },
+   "ext": {
+    "default": 3.521963514958608,
+    "recipe32": 11.163722355569087,
+    "conf33": 4.465079322332324
+   },
+   "edge": {
+    "default": 3.2285122109894866,
+    "recipe32": 10.825902661296597,
+    "conf33": 3.977701043150862
+   },
+   "neutral_legs": {
+    "default": 3.521963514958608,
+    "recipe32": 11.163722355569087,
+    "conf33": 4.465079322332324
+   }
+  },
+  {
+   "id": "live_426",
+   "shot": "live",
+   "t": -0.1821,
+   "joint": "right_ankle",
+   "part": "ankle",
+   "ref": [
+    921.09,
+    589.69
+   ],
+   "H": 172.6,
+   "cm_px": 1.0830830728795655,
+   "err": {
+    "default": 3.512239263293155,
+    "recipe32": 0.7375153642000396,
+    "conf33": 3.148630900332677
+   },
+   "other": {
+    "default": 85.23239792553203,
+    "recipe32": 91.80364767166434,
+    "conf33": 85.19445479577234
+   },
+   "ext": {
+    "default": 3.512239263293155,
+    "recipe32": 0.7375153642000396,
+    "conf33": 3.148630900332677
+   },
+   "edge": {
+    "default": 3.782612346027708,
+    "recipe32": 0.935012718986954,
+    "conf33": 3.1587877453897586
+   },
+   "neutral_legs": {
+    "default": 3.512239263293155,
+    "recipe32": 0.7375153642000396,
+    "conf33": 3.148630900332677
+   }
+  },
+  {
+   "id": "live_426",
+   "shot": "live",
+   "t": -0.1821,
+   "joint": "left_toe",
+   "part": "toe",
+   "ref": [
+    990.9,
+    515.15
+   ],
+   "H": 172.6,
+   "cm_px": 1.0830830728795655,
+   "err": {
+    "default": 1.44702972396297,
+    "recipe32": 9.965906640662643,
+    "conf33": 3.09493776438671
+   },
+   "other": {
+    "default": 103.61977719382888,
+    "recipe32": 106.71180875878127,
+    "conf33": 105.33324114835281
+   },
+   "ext": {
+    "default": 2.2150123746689134,
+    "recipe32": 12.317833711938224,
+    "conf33": 4.531236241703003
+   },
+   "edge": {
+    "default": 0.8855831311819291,
+    "recipe32": 9.538686659694513,
+    "conf33": 2.407686990020163
+   },
+   "neutral_legs": {
+    "default": 1.44702972396297,
+    "recipe32": 9.965906640662643,
+    "conf33": 3.09493776438671
+   }
+  },
+  {
+   "id": "live_428",
+   "shot": "live",
+   "t": -0.1021,
+   "joint": "left_ankle",
+   "part": "ankle",
+   "ref": [
+    1004.65,
+    518.37
+   ],
+   "H": 173.7,
+   "cm_px": 1.0727263589997176,
+   "err": {
+    "default": 8.756169788783465,
+    "recipe32": 8.456184522524165,
+    "conf33": 4.091658787235834
+   },
+   "other": {
+    "default": 35.33702940509685,
+    "recipe32": 50.23036416756938,
+    "conf33": 38.6429121602155
+   },
+   "ext": {
+    "default": 8.756169788783465,
+    "recipe32": 8.456184522524165,
+    "conf33": 4.091658787235834
+   },
+   "edge": {
+    "default": 8.617515029237978,
+    "recipe32": 8.50860858223417,
+    "conf33": 3.4060295897821806
+   },
+   "neutral_legs": {
+    "default": 8.756169788783465,
+    "recipe32": 8.456184522524165,
+    "conf33": 4.091658787235834
+   }
+  },
+  {
+   "id": "live_428",
+   "shot": "live",
+   "t": -0.1021,
+   "joint": "right_ankle",
+   "part": "ankle",
+   "ref": [
+    955.72,
+    553.37
+   ],
+   "H": 173.7,
+   "cm_px": 1.0727263589997176,
+   "err": {
+    "default": 27.57588486175549,
+    "recipe32": 10.877918349346702,
+    "conf33": 23.810653291159195
+   },
+   "other": {
+    "default": 52.203856374220834,
+    "recipe32": 51.780304672167716,
+    "conf33": 60.04260948717836
+   },
+   "ext": {
+    "default": 27.57588486175549,
+    "recipe32": 10.877918349346702,
+    "conf33": 23.810653291159195
+   },
+   "edge": {
+    "default": 27.242489188255412,
+    "recipe32": 10.526642101475217,
+    "conf33": 23.471438920767355
+   },
+   "neutral_legs": {
+    "default": 27.57588486175549,
+    "recipe32": 10.877918349346702,
+    "conf33": 23.810653291159195
+   }
+  },
+  {
+   "id": "live_428",
+   "shot": "live",
+   "t": -0.1021,
+   "joint": "left_toe",
+   "part": "toe",
+   "ref": [
+    1019.83,
+    514.69
+   ],
+   "H": 173.7,
+   "cm_px": 1.0727263589997176,
+   "err": {
+    "default": 4.267788110136556,
+    "recipe32": 4.407068677474745,
+    "conf33": 4.258900518372095
+   },
+   "other": {
+    "default": 36.856686166243136,
+    "recipe32": 58.26194393876961,
+    "conf33": 47.41487652691719
+   },
+   "ext": {
+    "default": 2.0969253727627186,
+    "recipe32": 1.6947850826477258,
+    "conf33": 7.088961304414545
+   },
+   "edge": {
+    "default": 4.719155221546587,
+    "recipe32": 4.799415476335521,
+    "conf33": 3.970818999567761
+   },
+   "neutral_legs": {
+    "default": 4.267788110136556,
+    "recipe32": 4.407068677474745,
+    "conf33": 4.258900518372095
+   }
+  },
+  {
+   "id": "live_430",
+   "shot": "live",
+   "t": -0.0221,
+   "joint": "left_ankle",
+   "part": "ankle",
+   "ref": [
+    1021.18,
+    539.06
+   ],
+   "H": 174.8,
+   "cm_px": 1.0623264866791677,
+   "err": {
+    "default": 3.145632151609157,
+    "recipe32": 3.321694269775763,
+    "conf33": 3.5866947930768696
+   },
+   "other": {
+    "default": 64.03384904890419,
+    "recipe32": 63.773515769546016,
+    "conf33": 64.1623974261157
+   },
+   "ext": {
+    "default": 3.145632151609157,
+    "recipe32": 3.321694269775763,
+    "conf33": 3.5866947930768696
+   },
+   "edge": {
+    "default": 3.5349586829846618,
+    "recipe32": 2.897449318574321,
+    "conf33": 3.233187412232806
+   },
+   "neutral_legs": {
+    "default": 3.145632151609157,
+    "recipe32": 3.321694269775763,
+    "conf33": 3.5866947930768696
+   }
+  },
+  {
+   "id": "live_430",
+   "shot": "live",
+   "t": -0.0221,
+   "joint": "left_toe",
+   "part": "toe",
+   "ref": [
+    1039.13,
+    540.72
+   ],
+   "H": 174.8,
+   "cm_px": 1.0623264866791677,
+   "err": {
+    "default": 3.8685941115148617,
+    "recipe32": 1.34765891746073,
+    "conf33": 1.8059754472127938
+   },
+   "other": {
+    "default": 80.66157868733379,
+    "recipe32": 79.87408162604912,
+    "conf33": 80.67885477798278
+   },
+   "ext": {
+    "default": 2.010296302869511,
+    "recipe32": 3.6904866963228775,
+    "conf33": 3.4519159286236354
+   },
+   "edge": {
+    "default": 4.541826909741664,
+    "recipe32": 0.6794964252350465,
+    "conf33": 1.3475997331394438
+   },
+   "neutral_legs": {
+    "default": 3.8685941115148617,
+    "recipe32": 1.34765891746073,
+    "conf33": 1.8059754472127938
+   }
+  },
+  {
+   "id": "live_432",
+   "shot": "live",
+   "t": 0.0579,
+   "joint": "left_ankle",
+   "part": "ankle",
+   "ref": [
+    1019.01,
+    565.15
+   ],
+   "H": 175.9,
+   "cm_px": 1.0567888122929867,
+   "err": {
+    "default": 4.032294862836387,
+    "recipe32": 4.727903653154675,
+    "conf33": 4.551521919442018
+   },
+   "other": {
+    "default": 127.30219535146404,
+    "recipe32": 127.12299490405755,
+    "conf33": 127.18486225870272
+   },
+   "ext": {
+    "default": 4.032294862836387,
+    "recipe32": 4.727903653154675,
+    "conf33": 4.551521919442018
+   },
+   "edge": {
+    "default": 4.165990516831797,
+    "recipe32": 4.374561073012928,
+    "conf33": 4.23024666689844
+   },
+   "neutral_legs": {
+    "default": 4.032294862836387,
+    "recipe32": 4.727903653154675,
+    "conf33": 4.551521919442018
+   }
+  },
+  {
+   "id": "live_432",
+   "shot": "live",
+   "t": 0.0579,
+   "joint": "right_ankle",
+   "part": "ankle",
+   "ref": [
+    992.57,
+    438.39
+   ],
+   "H": 175.9,
+   "cm_px": 1.0567888122929867,
+   "err": {
+    "default": 2.418913270541792,
+    "recipe32": 4.762835987665019,
+    "conf33": 3.415269457950915
+   },
+   "other": {
+    "default": 126.97980676748651,
+    "recipe32": 129.62240372844755,
+    "conf33": 129.39978249053112
+   },
+   "ext": {
+    "default": 2.418913270541792,
+    "recipe32": 4.762835987665019,
+    "conf33": 3.415269457950915
+   },
+   "edge": {
+    "default": 2.1326183335158917,
+    "recipe32": 4.13924395263361,
+    "conf33": 2.7336111547077917
+   },
+   "neutral_legs": {
+    "default": 2.418913270541792,
+    "recipe32": 4.762835987665019,
+    "conf33": 3.415269457950915
+   }
+  },
+  {
+   "id": "live_432",
+   "shot": "live",
+   "t": 0.0579,
+   "joint": "left_toe",
+   "part": "toe",
+   "ref": [
+    1031.86,
+    574.44
+   ],
+   "H": 175.9,
+   "cm_px": 1.0567888122929867,
+   "err": {
+    "default": 5.725622607509114,
+    "recipe32": 10.483010858861402,
+    "conf33": 8.796982984710887
+   },
+   "other": {
+    "default": 157.55840370675472,
+    "recipe32": 158.86996941009951,
+    "conf33": 158.79676938978335
+   },
+   "ext": {
+    "default": 6.673440235655726,
+    "recipe32": 12.671957144934165,
+    "conf33": 10.923922327374227
+   },
+   "edge": {
+    "default": 5.8075056699637,
+    "recipe32": 10.26170079621424,
+    "conf33": 8.527564345502638
+   },
+   "neutral_legs": {
+    "default": 5.725622607509114,
+    "recipe32": 10.483010858861402,
+    "conf33": 8.796982984710887
+   }
+  },
+  {
+   "id": "live_432",
+   "shot": "live",
+   "t": 0.0579,
+   "joint": "right_toe",
+   "part": "toe",
+   "ref": [
+    985.28,
+    420.21
+   ],
+   "H": 175.9,
+   "cm_px": 1.0567888122929867,
+   "err": {
+    "default": 7.514387235288584,
+    "recipe32": 8.79688935341022,
+    "conf33": 8.369320803367746
+   },
+   "other": {
+    "default": 158.203899785948,
+    "recipe32": 159.96452613870042,
+    "conf33": 160.78594806307896
+   },
+   "ext": {
+    "default": 7.5207943376581,
+    "recipe32": 8.888899628446515,
+    "conf33": 8.59075372148623
+   },
+   "edge": {
+    "default": 6.928077774032109,
+    "recipe32": 8.31715178010956,
+    "conf33": 7.8792253444530544
+   },
+   "neutral_legs": {
+    "default": 7.514387235288584,
+    "recipe32": 8.79688935341022,
+    "conf33": 8.369320803367746
+   }
+  },
+  {
+   "id": "live_434",
+   "shot": "live",
+   "t": 0.1379,
+   "joint": "left_ankle",
+   "part": "ankle",
+   "ref": [
+    1040.18,
+    572.69
+   ],
+   "H": 177.2,
+   "cm_px": 1.0493766336851742,
+   "err": {
+    "default": 12.685353141075746,
+    "recipe32": 3.8636243661939966,
+    "conf33": 6.2509528007424455
+   },
+   "other": {
+    "default": 139.2163278778492,
+    "recipe32": 141.1976921423688,
+    "conf33": 140.78641944852876
+   },
+   "ext": {
+    "default": 12.685353141075746,
+    "recipe32": 3.8636243661939966,
+    "conf33": 6.2509528007424455
+   },
+   "edge": {
+    "default": 12.514527994591935,
+    "recipe32": 3.2146495058897955,
+    "conf33": 5.708834981546971
+   },
+   "neutral_legs": {
+    "default": 12.685353141075746,
+    "recipe32": 3.8636243661939966,
+    "conf33": 6.2509528007424455
+   }
+  },
+  {
+   "id": "live_434",
+   "shot": "live",
+   "t": 0.1379,
+   "joint": "right_ankle",
+   "part": "ankle",
+   "ref": [
+    972.66,
+    445.74
+   ],
+   "H": 177.2,
+   "cm_px": 1.0493766336851742,
+   "err": {
+    "default": 5.1387621334868605,
+    "recipe32": 2.6504824953344452,
+    "conf33": 3.1042895864297098
+   },
+   "other": {
+    "default": 144.03075969689652,
+    "recipe32": 146.84951919018584,
+    "conf33": 147.48517674341088
+   },
+   "ext": {
+    "default": 5.1387621334868605,
+    "recipe32": 2.6504824953344452,
+    "conf33": 3.1042895864297098
+   },
+   "edge": {
+    "default": 4.651785616015661,
+    "recipe32": 2.0566572472668514,
+    "conf33": 2.525842688262508
+   },
+   "neutral_legs": {
+    "default": 5.1387621334868605,
+    "recipe32": 2.6504824953344452,
+    "conf33": 3.1042895864297098
+   }
+  },
+  {
+   "id": "live_434",
+   "shot": "live",
+   "t": 0.1379,
+   "joint": "left_toe",
+   "part": "toe",
+   "ref": [
+    1056.54,
+    581.51
+   ],
+   "H": 177.2,
+   "cm_px": 1.0493766336851742,
+   "err": {
+    "default": 16.239046896710597,
+    "recipe32": 7.1697510424712405,
+    "conf33": 8.910698250755296
+   },
+   "other": {
+    "default": 172.410165366953,
+    "recipe32": 174.62915905665147,
+    "conf33": 174.0992103842155
+   },
+   "ext": {
+    "default": 17.85523835667741,
+    "recipe32": 9.214255639494045,
+    "conf33": 11.100927787761309
+   },
+   "edge": {
+    "default": 16.22922332730733,
+    "recipe32": 7.158055869217644,
+    "conf33": 8.759145104799522
+   },
+   "neutral_legs": {
+    "default": 16.239046896710597,
+    "recipe32": 7.1697510424712405,
+    "conf33": 8.910698250755296
+   }
+  },
+  {
+   "id": "live_434",
+   "shot": "live",
+   "t": 0.1379,
+   "joint": "right_toe",
+   "part": "toe",
+   "ref": [
+    960.73,
+    435.08
+   ],
+   "H": 177.2,
+   "cm_px": 1.0493766336851742,
+   "err": {
+    "default": 6.62690455416257,
+    "recipe32": 7.227951616646765,
+    "conf33": 7.7476995729734375
+   },
+   "other": {
+    "default": 172.9820810284234,
+    "recipe32": 174.13602508228277,
+    "conf33": 175.6540958873907
+   },
+   "ext": {
+    "default": 6.749774384458196,
+    "recipe32": 8.063616749481845,
+    "conf33": 8.497436223760293
+   },
+   "edge": {
+    "default": 6.240363672797295,
+    "recipe32": 7.067471617165598,
+    "conf33": 7.539000782394083
+   },
+   "neutral_legs": {
+    "default": 6.62690455416257,
+    "recipe32": 7.227951616646765,
+    "conf33": 7.7476995729734375
+   }
+  },
+  {
+   "id": "live_436",
+   "shot": "live",
+   "t": 0.2179,
+   "joint": "left_ankle",
+   "part": "ankle",
+   "ref": [
+    1067.2,
+    564.52
+   ],
+   "H": 178.3,
+   "cm_px": 1.0400867451193503,
+   "err": {
+    "default": 2.736134344705381,
+    "recipe32": 1.4901321094108486,
+    "conf33": 5.275441958942986
+   },
+   "other": {
+    "default": 128.21224267690047,
+    "recipe32": 132.00095526337577,
+    "conf33": 130.93744891880976
+   },
+   "ext": {
+    "default": 2.736134344705381,
+    "recipe32": 1.4901321094108486,
+    "conf33": 5.275441958942986
+   },
+   "edge": {
+    "default": 3.229567551742058,
+    "recipe32": 2.122829447514357,
+    "conf33": 5.124320399431411
+   },
+   "neutral_legs": {
+    "default": 2.736134344705381,
+    "recipe32": 1.4901321094108486,
+    "conf33": 5.275441958942986
+   }
+  },
+  {
+   "id": "live_436",
+   "shot": "live",
+   "t": 0.2179,
+   "joint": "right_ankle",
+   "part": "ankle",
+   "ref": [
+    974.17,
+    470.63
+   ],
+   "H": 178.3,
+   "cm_px": 1.0400867451193503,
+   "err": {
+    "default": 4.034681632969617,
+    "recipe32": 3.8175442102223625,
+    "conf33": 2.740349865374455
+   },
+   "other": {
+    "default": 130.45695695329917,
+    "recipe32": 130.91341831711688,
+    "conf33": 133.71537291659772
+   },
+   "ext": {
+    "default": 4.034681632969617,
+    "recipe32": 3.8175442102223625,
+    "conf33": 2.740349865374455
+   },
+   "edge": {
+    "default": 3.3425696389515203,
+    "recipe32": 3.8432993748364566,
+    "conf33": 2.497937777572559
+   },
+   "neutral_legs": {
+    "default": 4.034681632969617,
+    "recipe32": 3.8175442102223625,
+    "conf33": 2.740349865374455
+   }
+  },
+  {
+   "id": "live_436",
+   "shot": "live",
+   "t": 0.2179,
+   "joint": "left_toe",
+   "part": "toe",
+   "ref": [
+    1086.32,
+    562.8
+   ],
+   "H": 178.3,
+   "cm_px": 1.0400867451193503,
+   "err": {
+    "default": 7.1118503605478445,
+    "recipe32": 7.031893998341083,
+    "conf33": 6.208035987824888
+   },
+   "other": {
+    "default": 155.95171694151531,
+    "recipe32": 161.79868186631668,
+    "conf33": 158.49489870434235
+   },
+   "ext": {
+    "default": 6.333519422775551,
+    "recipe32": 6.6330094562654125,
+    "conf33": 7.337559011739718
+   },
+   "edge": {
+    "default": 7.818912652161147,
+    "recipe32": 7.736673453414852,
+    "conf33": 6.7281660980069935
+   },
+   "neutral_legs": {
+    "default": 7.1118503605478445,
+    "recipe32": 7.031893998341083,
+    "conf33": 6.208035987824888
+   }
+  },
+  {
+   "id": "live_436",
+   "shot": "live",
+   "t": 0.2179,
+   "joint": "right_toe",
+   "part": "toe",
+   "ref": [
+    961.12,
+    458.31
+   ],
+   "H": 178.3,
+   "cm_px": 1.0400867451193503,
+   "err": {
+    "default": 11.408394919907709,
+    "recipe32": 2.428617489269096,
+    "conf33": 8.125255494979568
+   },
+   "other": {
+    "default": 155.9856949997811,
+    "recipe32": 156.15523609814477,
+    "conf33": 159.15238015184516
+   },
+   "ext": {
+    "default": 11.581944800272382,
+    "recipe32": 3.3216407739543685,
+    "conf33": 8.552404825792218
+   },
+   "edge": {
+    "default": 11.017356197153633,
+    "recipe32": 2.2008444262280675,
+    "conf33": 7.791962810400443
+   },
+   "neutral_legs": {
+    "default": 11.408394919907709,
+    "recipe32": 2.428617489269096,
+    "conf33": 8.125255494979568
+   }
+  },
+  {
+   "id": "live_438",
+   "shot": "live",
+   "t": 0.2979,
+   "joint": "left_ankle",
+   "part": "ankle",
+   "ref": [
+    1078.67,
+    555.0
+   ],
+   "H": 179.5,
+   "cm_px": 1.0308239419653418,
+   "err": {
+    "default": 10.823312201486505,
+    "recipe32": 13.127310479317599,
+    "conf33": 7.560614419242745
+   },
+   "other": {
+    "default": 86.43845235919557,
+    "recipe32": 95.35364712308434,
+    "conf33": 91.25300605648192
+   },
+   "ext": {
+    "default": 10.823312201486505,
+    "recipe32": 13.127310479317599,
+    "conf33": 7.560614419242745
+   },
+   "edge": {
+    "default": 11.328654436563903,
+    "recipe32": 13.684669439966726,
+    "conf33": 7.790139146148515
+   },
+   "neutral_legs": {
+    "default": 10.823312201486505,
+    "recipe32": 13.127310479317599,
+    "conf33": 7.560614419242745
+   }
+  },
+  {
+   "id": "live_438",
+   "shot": "live",
+   "t": 0.2979,
+   "joint": "right_ankle",
+   "part": "ankle",
+   "ref": [
+    997.97,
+    500.4
+   ],
+   "H": 179.5,
+   "cm_px": 1.0308239419653418,
+   "err": {
+    "default": 11.53551228947741,
+    "recipe32": 6.215845195440897,
+    "conf33": 7.063911180148305
+   },
+   "other": {
+    "default": 88.75011823742724,
+    "recipe32": 86.05756250759264,
+    "conf33": 94.19409759711
+   },
+   "ext": {
+    "default": 11.53551228947741,
+    "recipe32": 6.215845195440897,
+    "conf33": 7.063911180148305
+   },
+   "edge": {
+    "default": 10.832176414256676,
+    "recipe32": 5.870357356528125,
+    "conf33": 6.391564573711541
+   },
+   "neutral_legs": {
+    "default": 11.53551228947741,
+    "recipe32": 6.215845195440897,
+    "conf33": 7.063911180148305
+   }
+  },
+  {
+   "id": "live_438",
+   "shot": "live",
+   "t": 0.2979,
+   "joint": "right_toe",
+   "part": "toe",
+   "ref": [
+    987.16,
+    482.22
+   ],
+   "H": 179.5,
+   "cm_px": 1.0308239419653418,
+   "err": {
+    "default": 16.074133357989155,
+    "recipe32": 6.323807695652917,
+    "conf33": 9.253756069894688
+   },
+   "other": {
+    "default": 108.98825628347852,
+    "recipe32": 105.02833155365109,
+    "conf33": 115.09994989909836
+   },
+   "ext": {
+    "default": 14.273870589963998,
+    "recipe32": 4.640501080426722,
+    "conf33": 7.2986930479137255
+   },
+   "edge": {
+    "default": 15.392952137771546,
+    "recipe32": 5.985694697357949,
+    "conf33": 8.57332904588371
+   },
+   "neutral_legs": {
+    "default": 16.074133357989155,
+    "recipe32": 6.323807695652917,
+    "conf33": 9.253756069894688
+   }
+  },
+  {
+   "id": "high_wide_1167",
+   "shot": "high_wide",
+   "t": -0.3445,
+   "joint": "left_ankle",
+   "part": "ankle",
+   "ref": [
+    1269.82,
+    572.39
+   ],
+   "H": 181.1,
+   "cm_px": 1.0379227179007005,
+   "err": {
+    "default": 4.866664719492181,
+    "recipe32": 5.135037698804998,
+    "conf33": 5.275066888431249
+   },
+   "other": {
+    "default": 77.32542137684872,
+    "recipe32": 70.51607559672212,
+    "conf33": 69.62838324777539
+   },
+   "ext": {
+    "default": 4.866664719492181,
+    "recipe32": 5.135037698804998,
+    "conf33": 5.275066888431249
+   },
+   "edge": {
+    "default": 4.481694289769663,
+    "recipe32": 4.5811009125347315,
+    "conf33": 4.731493472072377
+   },
+   "neutral_legs": {
+    "default": 4.866664719492181,
+    "recipe32": 5.135037698804998,
+    "conf33": 5.275066888431249
+   }
+  },
+  {
+   "id": "high_wide_1167",
+   "shot": "high_wide",
+   "t": -0.3445,
+   "joint": "left_toe",
+   "part": "toe",
+   "ref": [
+    1286.54,
+    570.51
+   ],
+   "H": 181.1,
+   "cm_px": 1.0379227179007005,
+   "err": {
+    "default": 1.9637010396017445,
+    "recipe32": 3.7305140686216904,
+    "conf33": 3.6534876136596264
+   },
+   "other": {
+    "default": 81.07179084865503,
+    "recipe32": 73.9835687180917,
+    "conf33": 73.32310584590405
+   },
+   "ext": {
+    "default": 4.27192002982616,
+    "recipe32": 6.776261006459187,
+    "conf33": 6.49658156074211
+   },
+   "edge": {
+    "default": 1.2567042746777295,
+    "recipe32": 3.2867115472815898,
+    "conf33": 3.0772443844259794
+   },
+   "neutral_legs": {
+    "default": 1.9637010396017445,
+    "recipe32": 3.7305140686216904,
+    "conf33": 3.6534876136596264
+   }
+  },
+  {
+   "id": "high_wide_1169",
+   "shot": "high_wide",
+   "t": -0.2645,
+   "joint": "left_ankle",
+   "part": "ankle",
+   "ref": [
+    1290.55,
+    533.59
+   ],
+   "H": 181.1,
+   "cm_px": 1.0362465450369618,
+   "err": {
+    "default": 4.313978341288079,
+    "recipe32": 1.7901130916657901,
+    "conf33": 3.8419421524704167
+   },
+   "other": {
+    "default": 101.43766597434045,
+    "recipe32": 98.99103495257755,
+    "conf33": 99.87743812251797
+   },
+   "ext": {
+    "default": 4.313978341288079,
+    "recipe32": 1.7901130916657901,
+    "conf33": 3.8419421524704167
+   },
+   "edge": {
+    "default": 4.667670107758401,
+    "recipe32": 1.7348160706842628,
+    "conf33": 3.830109171717471
+   },
+   "neutral_legs": {
+    "default": 4.313978341288079,
+    "recipe32": 1.7901130916657901,
+    "conf33": 3.8419421524704167
+   }
+  },
+  {
+   "id": "high_wide_1169",
+   "shot": "high_wide",
+   "t": -0.2645,
+   "joint": "right_ankle",
+   "part": "ankle",
+   "ref": [
+    1222.89,
+    611.91
+   ],
+   "H": 181.1,
+   "cm_px": 1.0362465450369618,
+   "err": {
+    "default": 7.440516699322856,
+    "recipe32": 4.803481731720712,
+    "conf33": 4.294223441589619
+   },
+   "other": {
+    "default": 99.79721774603843,
+    "recipe32": 105.18473739153772,
+    "conf33": 99.66261548861429
+   },
+   "ext": {
+    "default": 7.440516699322856,
+    "recipe32": 4.803481731720712,
+    "conf33": 4.294223441589619
+   },
+   "edge": {
+    "default": 8.128644624404838,
+    "recipe32": 5.129968665288126,
+    "conf33": 4.744155798989743
+   },
+   "neutral_legs": {
+    "default": 7.440516699322856,
+    "recipe32": 4.803481731720712,
+    "conf33": 4.294223441589619
+   }
+  },
+  {
+   "id": "high_wide_1169",
+   "shot": "high_wide",
+   "t": -0.2645,
+   "joint": "left_toe",
+   "part": "toe",
+   "ref": [
+    1305.27,
+    522.43
+   ],
+   "H": 181.1,
+   "cm_px": 1.0362465450369618,
+   "err": {
+    "default": 3.374366993385784,
+    "recipe32": 4.122683364490175,
+    "conf33": 2.9054379752736503
+   },
+   "other": {
+    "default": 113.74372815283174,
+    "recipe32": 113.83866864127245,
+    "conf33": 115.00504326258306
+   },
+   "ext": {
+    "default": 1.4032971736114763,
+    "recipe32": 6.883999423070495,
+    "conf33": 1.9669891606477148
+   },
+   "edge": {
+    "default": 3.3297548581604053,
+    "recipe32": 3.653842344742055,
+    "conf33": 2.637958035530348
+   },
+   "neutral_legs": {
+    "default": 3.374366993385784,
+    "recipe32": 4.122683364490175,
+    "conf33": 2.9054379752736503
+   }
+  },
+  {
+   "id": "high_wide_1169",
+   "shot": "high_wide",
+   "t": -0.2645,
+   "joint": "right_toe",
+   "part": "toe",
+   "ref": [
+    1230.88,
+    627.91
+   ],
+   "H": 181.1,
+   "cm_px": 1.0362465450369618,
+   "err": {
+    "default": 15.971856244535243,
+    "recipe32": 15.49048140473621,
+    "conf33": 14.1945738858067
+   },
+   "other": {
+    "default": 125.70105707970322,
+    "recipe32": 131.4758865441882,
+    "conf33": 126.33257369603257
+   },
+   "ext": {
+    "default": 16.067088763966876,
+    "recipe32": 16.54726463666539,
+    "conf33": 15.092483053811506
+   },
+   "edge": {
+    "default": 16.283947792126618,
+    "recipe32": 15.507363219250639,
+    "conf33": 14.244779257424039
+   },
+   "neutral_legs": {
+    "default": 15.971856244535243,
+    "recipe32": 15.49048140473621,
+    "conf33": 14.1945738858067
+   }
+  },
+  {
+   "id": "high_wide_1171",
+   "shot": "high_wide",
+   "t": -0.1845,
+   "joint": "left_ankle",
+   "part": "ankle",
+   "ref": [
+    1296.05,
+    500.35
+   ],
+   "H": 181.1,
+   "cm_px": 1.0333900699361454,
+   "err": {
+    "default": 1.5005118663307495,
+    "recipe32": 5.090232198618227,
+    "conf33": 2.7525249891017842
+   },
+   "other": {
+    "default": 97.83536537143705,
+    "recipe32": 100.938112569819,
+    "conf33": 98.59530960435566
+   },
+   "ext": {
+    "default": 1.5005118663307495,
+    "recipe32": 5.090232198618227,
+    "conf33": 2.7525249891017842
+   },
+   "edge": {
+    "default": 1.337528747763457,
+    "recipe32": 4.734545782762721,
+    "conf33": 2.0646107440755173
+   },
+   "neutral_legs": {
+    "default": 1.5005118663307495,
+    "recipe32": 5.090232198618227,
+    "conf33": 2.7525249891017842
+   }
+  },
+  {
+   "id": "high_wide_1171",
+   "shot": "high_wide",
+   "t": -0.1845,
+   "joint": "left_toe",
+   "part": "toe",
+   "ref": [
+    1312.0,
+    483.56
+   ],
+   "H": 181.1,
+   "cm_px": 1.0333900699361454,
+   "err": {
+    "default": 5.600840107090034,
+    "recipe32": 5.769100839098599,
+    "conf33": 5.549242409884703
+   },
+   "other": {
+    "default": 126.24192279930661,
+    "recipe32": 129.9864708403368,
+    "conf33": 128.7236544402883
+   },
+   "ext": {
+    "default": 3.600880871534161,
+    "recipe32": 7.7174850633102245,
+    "conf33": 4.933468846892203
+   },
+   "edge": {
+    "default": 5.278177813296731,
+    "recipe32": 5.1158343876541,
+    "conf33": 4.962418323048403
+   },
+   "neutral_legs": {
+    "default": 5.600840107090034,
+    "recipe32": 5.769100839098599,
+    "conf33": 5.549242409884703
+   }
+  },
+  {
+   "id": "high_wide_1173",
+   "shot": "high_wide",
+   "t": -0.1045,
+   "joint": "left_ankle",
+   "part": "ankle",
+   "ref": [
+    1311.68,
+    490.72
+   ],
+   "H": 181.1,
+   "cm_px": 1.0317482988155264,
+   "err": {
+    "default": 12.838257088153759,
+    "recipe32": 9.789197728855306,
+    "conf33": 5.49261208557285
+   },
+   "other": {
+    "default": 42.983536943457956,
+    "recipe32": 59.203431254339456,
+    "conf33": 49.86585624580972
+   },
+   "ext": {
+    "default": 12.838257088153759,
+    "recipe32": 9.789197728855306,
+    "conf33": 5.49261208557285
+   },
+   "edge": {
+    "default": 12.75914124086778,
+    "recipe32": 9.680236965296315,
+    "conf33": 5.1108809459930225
+   },
+   "neutral_legs": {
+    "default": 12.838257088153759,
+    "recipe32": 9.789197728855306,
+    "conf33": 5.49261208557285
+   }
+  },
+  {
+   "id": "high_wide_1173",
+   "shot": "high_wide",
+   "t": -0.1045,
+   "joint": "left_toe",
+   "part": "toe",
+   "ref": [
+    1328.96,
+    479.55
+   ],
+   "H": 181.1,
+   "cm_px": 1.0317482988155264,
+   "err": {
+    "default": 13.442017939206252,
+    "recipe32": 9.80565829410385,
+    "conf33": 5.982318721411153
+   },
+   "other": {
+    "default": 51.712723630353736,
+    "recipe32": 73.85944133683115,
+    "conf33": 64.27227724635145
+   },
+   "ext": {
+    "default": 10.520376771968882,
+    "recipe32": 7.296548146669597,
+    "conf33": 5.025259348290042
+   },
+   "edge": {
+    "default": 13.504730705629367,
+    "recipe32": 9.626630703842414,
+    "conf33": 5.52674413216722
+   },
+   "neutral_legs": {
+    "default": 13.442017939206252,
+    "recipe32": 9.80565829410385,
+    "conf33": 5.982318721411153
+   }
+  },
+  {
+   "id": "high_wide_1175",
+   "shot": "high_wide",
+   "t": -0.0245,
+   "joint": "left_ankle",
+   "part": "ankle",
+   "ref": [
+    1323.04,
+    515.2
+   ],
+   "H": 181.1,
+   "cm_px": 1.0277405172513723,
+   "err": {
+    "default": 6.737650716765276,
+    "recipe32": 4.417936870353685,
+    "conf33": 4.801740487182308
+   },
+   "other": {
+    "default": 62.32654110032278,
+    "recipe32": 62.664926422606406,
+    "conf33": 62.99357127196197
+   },
+   "ext": {
+    "default": 6.737650716765276,
+    "recipe32": 4.417936870353685,
+    "conf33": 4.801740487182308
+   },
+   "edge": {
+    "default": 7.187079595849149,
+    "recipe32": 4.468171711577524,
+    "conf33": 4.857544084667604
+   },
+   "neutral_legs": {
+    "default": 6.737650716765276,
+    "recipe32": 4.417936870353685,
+    "conf33": 4.801740487182308
+   }
+  },
+  {
+   "id": "high_wide_1175",
+   "shot": "high_wide",
+   "t": -0.0245,
+   "joint": "right_ankle",
+   "part": "ankle",
+   "ref": [
+    1299.54,
+    456.93
+   ],
+   "H": 181.1,
+   "cm_px": 1.0277405172513723,
+   "err": {
+    "default": 3.3638420058790235,
+    "recipe32": 9.517371557318135,
+    "conf33": 8.795850099341873
+   },
+   "other": {
+    "default": 61.53447405833989,
+    "recipe32": 64.7233154908935,
+    "conf33": 64.8378846069964
+   },
+   "ext": {
+    "default": 3.3638420058790235,
+    "recipe32": 9.517371557318135,
+    "conf33": 8.795850099341873
+   },
+   "edge": {
+    "default": 3.034760881454156,
+    "recipe32": 9.202162500402398,
+    "conf33": 8.509628702351451
+   },
+   "neutral_legs": {
+    "default": 3.3638420058790235,
+    "recipe32": 9.517371557318135,
+    "conf33": 8.795850099341873
+   }
+  },
+  {
+   "id": "high_wide_1175",
+   "shot": "high_wide",
+   "t": -0.0245,
+   "joint": "left_toe",
+   "part": "toe",
+   "ref": [
+    1341.66,
+    514.95
+   ],
+   "H": 181.1,
+   "cm_px": 1.0277405172513723,
+   "err": {
+    "default": 5.64079432114102,
+    "recipe32": 1.1379709446189887,
+    "conf33": 1.938157390282179
+   },
+   "other": {
+    "default": 78.21895036083198,
+    "recipe32": 77.76545095201445,
+    "conf33": 78.64973095396239
+   },
+   "ext": {
+    "default": 3.1713048881674117,
+    "recipe32": 2.5827242971182187,
+    "conf33": 2.409830010901156
+   },
+   "edge": {
+    "default": 6.273191982042863,
+    "recipe32": 1.2236326550336132,
+    "conf33": 1.940619389735914
+   },
+   "neutral_legs": {
+    "default": 5.64079432114102,
+    "recipe32": 1.1379709446189887,
+    "conf33": 1.938157390282179
+   }
+  },
+  {
+   "id": "high_wide_1175",
+   "shot": "high_wide",
+   "t": -0.0245,
+   "joint": "right_toe",
+   "part": "toe",
+   "ref": [
+    1307.25,
+    439.33
+   ],
+   "H": 181.1,
+   "cm_px": 1.0277405172513723,
+   "err": {
+    "default": 8.635793698927536,
+    "recipe32": 16.6667448579943,
+    "conf33": 15.00403642171888
+   },
+   "other": {
+    "default": 79.4753590155351,
+    "recipe32": 83.68225053463634,
+    "conf33": 84.09729836171097
+   },
+   "ext": {
+    "default": 10.371676264388132,
+    "recipe32": 19.09728270681381,
+    "conf33": 17.391073702457252
+   },
+   "edge": {
+    "default": 8.049492830781908,
+    "recipe32": 16.17717225045452,
+    "conf33": 14.533292536262014
+   },
+   "neutral_legs": {
+    "default": 8.635793698927536,
+    "recipe32": 16.6667448579943,
+    "conf33": 15.00403642171888
+   }
+  },
+  {
+   "id": "high_wide_1177",
+   "shot": "high_wide",
+   "t": 0.0555,
+   "joint": "right_ankle",
+   "part": "ankle",
+   "ref": [
+    1275.64,
+    413.89
+   ],
+   "H": 181.1,
+   "cm_px": 1.0282940269824279,
+   "err": {
+    "default": 4.464473932368843,
+    "recipe32": 5.342047052166969,
+    "conf33": 4.675940600602972
+   },
+   "other": {
+    "default": 131.27191002600986,
+    "recipe32": 133.8068567569979,
+    "conf33": 133.62504267254346
+   },
+   "ext": {
+    "default": 4.464473932368843,
+    "recipe32": 5.342047052166969,
+    "conf33": 4.675940600602972
+   },
+   "edge": {
+    "default": 4.075076009771776,
+    "recipe32": 4.6411534907806375,
+    "conf33": 3.9724218256538113
+   },
+   "neutral_legs": {
+    "default": 4.464473932368843,
+    "recipe32": 5.342047052166969,
+    "conf33": 4.675940600602972
+   }
+  },
+  {
+   "id": "high_wide_1177",
+   "shot": "high_wide",
+   "t": 0.0555,
+   "joint": "right_toe",
+   "part": "toe",
+   "ref": [
+    1266.01,
+    395.91
+   ],
+   "H": 181.1,
+   "cm_px": 1.0282940269824279,
+   "err": {
+    "default": 6.861563493295547,
+    "recipe32": 7.548990292649708,
+    "conf33": 7.305496904308609
+   },
+   "other": {
+    "default": 164.0585645549532,
+    "recipe32": 165.21214926751276,
+    "conf33": 166.3513368868733
+   },
+   "ext": {
+    "default": 5.6820784981906325,
+    "recipe32": 6.722733707362843,
+    "conf33": 6.535106097399486
+   },
+   "edge": {
+    "default": 6.193092610780642,
+    "recipe32": 6.98590896056747,
+    "conf33": 6.727882053300813
+   },
+   "neutral_legs": {
+    "default": 6.861563493295547,
+    "recipe32": 7.548990292649708,
+    "conf33": 7.305496904308609
+   }
+  },
+  {
+   "id": "high_wide_1179",
+   "shot": "high_wide",
+   "t": 0.1355,
+   "joint": "right_ankle",
+   "part": "ankle",
+   "ref": [
+    1248.47,
+    424.02
+   ],
+   "H": 181.1,
+   "cm_px": 1.0277233702069044,
+   "err": {
+    "default": 6.323843218414508,
+    "recipe32": 3.3075236164398643,
+    "conf33": 3.885688190611289
+   },
+   "other": {
+    "default": 147.75576655931258,
+    "recipe32": 151.56543326870377,
+    "conf33": 151.75674438307743
+   },
+   "ext": {
+    "default": 6.323843218414508,
+    "recipe32": 3.3075236164398643,
+    "conf33": 3.885688190611289
+   },
+   "edge": {
+    "default": 6.000147425968161,
+    "recipe32": 2.920402797741535,
+    "conf33": 3.5191358316829198
+   },
+   "neutral_legs": {
+    "default": 6.323843218414508,
+    "recipe32": 3.3075236164398643,
+    "conf33": 3.885688190611289
+   }
+  },
+  {
+   "id": "high_wide_1179",
+   "shot": "high_wide",
+   "t": 0.1355,
+   "joint": "right_toe",
+   "part": "toe",
+   "ref": [
+    1230.38,
+    413.0
+   ],
+   "H": 181.1,
+   "cm_px": 1.0277233702069044,
+   "err": {
+    "default": 6.2834348937984545,
+    "recipe32": 6.039147964322905,
+    "conf33": 6.37400460783959
+   },
+   "other": {
+    "default": 182.79727572537598,
+    "recipe32": 185.1381808115575,
+    "conf33": 186.12519674461905
+   },
+   "ext": {
+    "default": 5.072382422572311,
+    "recipe32": 5.857755611950702,
+    "conf33": 6.093246852472918
+   },
+   "edge": {
+    "default": 5.753926871792711,
+    "recipe32": 5.7577644842651114,
+    "conf33": 6.05481180727274
+   },
+   "neutral_legs": {
+    "default": 6.2834348937984545,
+    "recipe32": 6.039147964322905,
+    "conf33": 6.37400460783959
+   }
+  },
+  {
+   "id": "high_wide_1181",
+   "shot": "high_wide",
+   "t": 0.2155,
+   "joint": "left_ankle",
+   "part": "ankle",
+   "ref": [
+    1355.59,
+    535.68
+   ],
+   "H": 181.0,
+   "cm_px": 1.0249994011117067,
+   "err": {
+    "default": 3.6891263575976576,
+    "recipe32": 1.8886276729031077,
+    "conf33": 1.4696153204517737
+   },
+   "other": {
+    "default": 135.45663827561006,
+    "recipe32": 138.04529448763373,
+    "conf33": 137.31984200250676
+   },
+   "ext": {
+    "default": 3.6891263575976576,
+    "recipe32": 1.8886276729031077,
+    "conf33": 1.4696153204517737
+   },
+   "edge": {
+    "default": 4.234794750235294,
+    "recipe32": 2.1512920277986676,
+    "conf33": 1.355275025154104
+   },
+   "neutral_legs": {
+    "default": 3.6891263575976576,
+    "recipe32": 1.8886276729031077,
+    "conf33": 1.4696153204517737
+   }
+  },
+  {
+   "id": "high_wide_1181",
+   "shot": "high_wide",
+   "t": 0.2155,
+   "joint": "right_ankle",
+   "part": "ankle",
+   "ref": [
+    1247.08,
+    449.09
+   ],
+   "H": 181.0,
+   "cm_px": 1.0249994011117067,
+   "err": {
+    "default": 4.569060620216994,
+    "recipe32": 4.864601345054021,
+    "conf33": 4.048474247214745
+   },
+   "other": {
+    "default": 135.87429934856146,
+    "recipe32": 138.2348894489045,
+    "conf33": 139.55841713938148
+   },
+   "ext": {
+    "default": 4.569060620216994,
+    "recipe32": 4.864601345054021,
+    "conf33": 4.048474247214745
+   },
+   "edge": {
+    "default": 4.014298432921266,
+    "recipe32": 4.71148505853547,
+    "conf33": 3.7570227527474938
+   },
+   "neutral_legs": {
+    "default": 4.569060620216994,
+    "recipe32": 4.864601345054021,
+    "conf33": 4.048474247214745
+   }
+  },
+  {
+   "id": "high_wide_1181",
+   "shot": "high_wide",
+   "t": 0.2155,
+   "joint": "left_toe",
+   "part": "toe",
+   "ref": [
+    1377.42,
+    530.93
+   ],
+   "H": 181.0,
+   "cm_px": 1.0249994011117067,
+   "err": {
+    "default": 6.853330702498023,
+    "recipe32": 4.143578280969057,
+    "conf33": 2.964946204607724
+   },
+   "other": {
+    "default": 167.71069633256386,
+    "recipe32": 173.29088429112355,
+    "conf33": 170.57874144798657
+   },
+   "ext": {
+    "default": 4.3379217234596235,
+    "recipe32": 2.7590829517821174,
+    "conf33": 4.198697918146122
+   },
+   "edge": {
+    "default": 7.426130666052377,
+    "recipe32": 4.799563138072842,
+    "conf33": 3.6260545731094167
+   },
+   "neutral_legs": {
+    "default": 6.853330702498023,
+    "recipe32": 4.143578280969057,
+    "conf33": 2.964946204607724
+   }
+  },
+  {
+   "id": "high_wide_1181",
+   "shot": "high_wide",
+   "t": 0.2155,
+   "joint": "right_toe",
+   "part": "toe",
+   "ref": [
+    1227.95,
+    437.96
+   ],
+   "H": 181.0,
+   "cm_px": 1.0249994011117067,
+   "err": {
+    "default": 11.011686794981296,
+    "recipe32": 3.0076603386657417,
+    "conf33": 7.451279128988051
+   },
+   "other": {
+    "default": 169.8126484698108,
+    "recipe32": 171.954601439924,
+    "conf33": 173.64267844918857
+   },
+   "ext": {
+    "default": 10.395144926080835,
+    "recipe32": 2.0666057458295968,
+    "conf33": 6.865572447869691
+   },
+   "edge": {
+    "default": 10.600079493396589,
+    "recipe32": 2.4840706161365618,
+    "conf33": 7.0727556319283575
+   },
+   "neutral_legs": {
+    "default": 11.011686794981296,
+    "recipe32": 3.0076603386657417,
+    "conf33": 7.451279128988051
+   }
+  },
+  {
+   "id": "high_wide_1183",
+   "shot": "high_wide",
+   "t": 0.2955,
+   "joint": "left_ankle",
+   "part": "ankle",
+   "ref": [
+    1364.08,
+    526.29
+   ],
+   "H": 181.1,
+   "cm_px": 1.0218250670029618,
+   "err": {
+    "default": 10.26283529712072,
+    "recipe32": 10.796479750716871,
+    "conf33": 8.426491711660042
+   },
+   "other": {
+    "default": 92.39594651447459,
+    "recipe32": 100.30419641116053,
+    "conf33": 96.84342662743116
+   },
+   "ext": {
+    "default": 10.26283529712072,
+    "recipe32": 10.796479750716871,
+    "conf33": 8.426491711660042
+   },
+   "edge": {
+    "default": 10.63578413497478,
+    "recipe32": 11.2316347576688,
+    "conf33": 8.523817067759273
+   },
+   "neutral_legs": {
+    "default": 10.26283529712072,
+    "recipe32": 10.796479750716871,
+    "conf33": 8.426491711660042
+   }
+  },
+  {
+   "id": "high_wide_1183",
+   "shot": "high_wide",
+   "t": 0.2955,
+   "joint": "right_ankle",
+   "part": "ankle",
+   "ref": [
+    1273.38,
+    478.71
+   ],
+   "H": 181.1,
+   "cm_px": 1.0218250670029618,
+   "err": {
+    "default": 10.812098257529044,
+    "recipe32": 5.8951071430974125,
+    "conf33": 6.614340263860023
+   },
+   "other": {
+    "default": 95.11118408272254,
+    "recipe32": 93.92322284927461,
+    "conf33": 99.45391388856555
+   },
+   "ext": {
+    "default": 10.812098257529044,
+    "recipe32": 5.8951071430974125,
+    "conf33": 6.614340263860023
+   },
+   "edge": {
+    "default": 10.106394056846263,
+    "recipe32": 5.468206176906184,
+    "conf33": 5.931229310117659
+   },
+   "neutral_legs": {
+    "default": 10.812098257529044,
+    "recipe32": 5.8951071430974125,
+    "conf33": 6.614340263860023
+   }
+  },
+  {
+   "id": "high_wide_1183",
+   "shot": "high_wide",
+   "t": 0.2955,
+   "joint": "left_toe",
+   "part": "toe",
+   "ref": [
+    1379.13,
+    513.27
+   ],
+   "H": 181.1,
+   "cm_px": 1.0218250670029618,
+   "err": {
+    "default": 11.184720629075361,
+    "recipe32": 13.856406274073128,
+    "conf33": 7.824010958365975
+   },
+   "other": {
+    "default": 114.86676123180446,
+    "recipe32": 126.78142237120706,
+    "conf33": 120.92490436341457
+   },
+   "ext": {
+    "default": 8.972016472642606,
+    "recipe32": 12.978564483749182,
+    "conf33": 5.10569097860808
+   },
+   "edge": {
+    "default": 11.616037760947147,
+    "recipe32": 14.456897477124274,
+    "conf33": 8.11539556680642
+   },
+   "neutral_legs": {
+    "default": 11.184720629075361,
+    "recipe32": 13.856406274073128,
+    "conf33": 7.824010958365975
+   }
+  },
+  {
+   "id": "high_wide_1183",
+   "shot": "high_wide",
+   "t": 0.2955,
+   "joint": "right_toe",
+   "part": "toe",
+   "ref": [
+    1259.63,
+    462.19
+   ],
+   "H": 181.1,
+   "cm_px": 1.0218250670029618,
+   "err": {
+    "default": 15.092038400287377,
+    "recipe32": 5.197180352746017,
+    "conf33": 9.069015780146875
+   },
+   "other": {
+    "default": 120.61601937119185,
+    "recipe32": 116.3749401909727,
+    "conf33": 124.66506665635133
+   },
+   "ext": {
+    "default": 13.227014262574297,
+    "recipe32": 2.43389034219231,
+    "conf33": 7.335704286016198
+   },
+   "edge": {
+    "default": 14.440978752634624,
+    "recipe32": 4.59533986166285,
+    "conf33": 8.443772115631777
+   },
+   "neutral_legs": {
+    "default": 15.092038400287377,
+    "recipe32": 5.197180352746017,
+    "conf33": 9.069015780146875
+   }
+  },
+  {
+   "id": "behind_1449",
+   "shot": "behind",
+   "t": -0.3678,
+   "joint": "left_ankle",
+   "part": "ankle",
+   "ref": [
+    1100.09,
+    494.05
+   ],
+   "H": 150.0,
+   "cm_px": 1.2489654879433523,
+   "err": {
+    "default": 11.284519851611476,
+    "recipe32": 12.736903573536683,
+    "conf33": 11.567885773132394
+   },
+   "other": {
+    "default": 50.735168598196516,
+    "recipe32": 45.743069918941494,
+    "conf33": 46.09079001644972
+   },
+   "ext": {
+    "default": 11.284519851611476,
+    "recipe32": 12.736903573536683,
+    "conf33": 11.567885773132394
+   },
+   "edge": {
+    "default": 10.579166253529356,
+    "recipe32": 12.031810900419138,
+    "conf33": 10.865052735361946
+   },
+   "neutral_legs": {
+    "default": 11.284519851611476,
+    "recipe32": 12.736903573536683,
+    "conf33": 11.567885773132394
+   }
+  },
+  {
+   "id": "behind_1449",
+   "shot": "behind",
+   "t": -0.3678,
+   "joint": "right_ankle",
+   "part": "ankle",
+   "ref": [
+    1116.56,
+    534.1
+   ],
+   "H": 150.0,
+   "cm_px": 1.2489654879433523,
+   "err": {
+    "default": 8.712917536505804,
+    "recipe32": 2.4437323536324214,
+    "conf33": 2.8928153738024553
+   },
+   "other": {
+    "default": 32.81997480935962,
+    "recipe32": 31.481638595826134,
+    "conf33": 32.38405655610867
+   },
+   "ext": {
+    "default": 8.712917536505804,
+    "recipe32": 2.4437323536324214,
+    "conf33": 2.8928153738024553
+   },
+   "edge": {
+    "default": 8.021886069204374,
+    "recipe32": 1.7871681482267743,
+    "conf33": 2.1916598134136973
+   },
+   "neutral_legs": {
+    "default": 8.712917536505804,
+    "recipe32": 2.4437323536324214,
+    "conf33": 2.8928153738024553
+   }
+  },
+  {
+   "id": "behind_1449",
+   "shot": "behind",
+   "t": -0.3678,
+   "joint": "right_toe",
+   "part": "toe",
+   "ref": [
+    1115.48,
+    542.15
+   ],
+   "H": 150.0,
+   "cm_px": 1.2489654879433523,
+   "err": {
+    "default": 10.448808947417211,
+    "recipe32": 7.883255036342687,
+    "conf33": 7.581622251920198
+   },
+   "other": {
+    "default": 47.2173581278449,
+    "recipe32": 47.74216860102571,
+    "conf33": 47.73541082717831
+   },
+   "ext": {
+    "default": 10.729225467860177,
+    "recipe32": 8.269919669222821,
+    "conf33": 7.902737261189604
+   },
+   "edge": {
+    "default": 10.382427467458532,
+    "recipe32": 8.472392264132415,
+    "conf33": 8.132025299361022
+   },
+   "neutral_legs": {
+    "default": 10.448808947417211,
+    "recipe32": 7.883255036342687,
+    "conf33": 7.581622251920198
+   }
+  },
+  {
+   "id": "behind_1451",
+   "shot": "behind",
+   "t": -0.2878,
+   "joint": "left_ankle",
+   "part": "ankle",
+   "ref": [
+    1025.8,
+    488.45
+   ],
+   "H": 149.9,
+   "cm_px": 1.2518639662766808,
+   "err": {
+    "default": 33.79764173354746,
+    "recipe32": 34.588534039037995,
+    "conf33": 34.86779382829591
+   },
+   "other": {
+    "default": 44.22471854667488,
+    "recipe32": 43.40346064239966,
+    "conf33": 43.89082151865074
+   },
+   "ext": {
+    "default": 33.79764173354746,
+    "recipe32": 34.588534039037995,
+    "conf33": 34.86779382829591
+   },
+   "edge": {
+    "default": 34.06427159829057,
+    "recipe32": 34.95395405701645,
+    "conf33": 35.09059243048509
+   },
+   "neutral_legs": {
+    "default": 33.79764173354746,
+    "recipe32": 34.588534039037995,
+    "conf33": 34.86779382829591
+   }
+  },
+  {
+   "id": "behind_1451",
+   "shot": "behind",
+   "t": -0.2878,
+   "joint": "right_ankle",
+   "part": "ankle",
+   "ref": [
+    1043.86,
+    527.91
+   ],
+   "H": 149.9,
+   "cm_px": 1.2518639662766808,
+   "err": {
+    "default": 1.6331786404067914,
+    "recipe32": 2.79559880689732,
+    "conf33": 2.067493075965843
+   },
+   "other": {
+    "default": 70.62985771375651,
+    "recipe32": 73.57605129545006,
+    "conf33": 70.50840702526861
+   },
+   "ext": {
+    "default": 1.6331786404067914,
+    "recipe32": 2.79559880689732,
+    "conf33": 2.067493075965843
+   },
+   "edge": {
+    "default": 1.1829076258485858,
+    "recipe32": 3.131066999601462,
+    "conf33": 2.2751548001921287
+   },
+   "neutral_legs": {
+    "default": 1.6331786404067914,
+    "recipe32": 2.79559880689732,
+    "conf33": 2.067493075965843
+   }
+  },
+  {
+   "id": "behind_1451",
+   "shot": "behind",
+   "t": -0.2878,
+   "joint": "left_toe",
+   "part": "toe",
+   "ref": [
+    1016.15,
+    492.78
+   ],
+   "H": 149.9,
+   "cm_px": 1.2518639662766808,
+   "err": {
+    "default": 53.57150510351567,
+    "recipe32": 55.137629936600746,
+    "conf33": 56.16532150237314
+   },
+   "other": {
+    "default": 45.56203477604307,
+    "recipe32": 43.71136159858577,
+    "conf33": 44.41456216502078
+   },
+   "ext": {
+    "default": 55.32284694303634,
+    "recipe32": 57.12300836661632,
+    "conf33": 58.09647519661236
+   },
+   "edge": {
+    "default": 53.799217551548765,
+    "recipe32": 55.41634167343158,
+    "conf33": 56.362182316054046
+   },
+   "neutral_legs": {
+    "default": 53.57150510351567,
+    "recipe32": 55.137629936600746,
+    "conf33": 56.16532150237314
+   }
+  },
+  {
+   "id": "behind_1451",
+   "shot": "behind",
+   "t": -0.2878,
+   "joint": "right_toe",
+   "part": "toe",
+   "ref": [
+    1048.39,
+    537.75
+   ],
+   "H": 149.9,
+   "cm_px": 1.2518639662766808,
+   "err": {
+    "default": 9.941085526808868,
+    "recipe32": 14.699205105613757,
+    "conf33": 13.514728586841336
+   },
+   "other": {
+    "default": 93.25637025800863,
+    "recipe32": 96.73636571088298,
+    "conf33": 94.13741722659607
+   },
+   "ext": {
+    "default": 10.122350634931735,
+    "recipe32": 15.451816886293617,
+    "conf33": 14.214198119121129
+   },
+   "edge": {
+    "default": 10.648191499230547,
+    "recipe32": 15.350633720807359,
+    "conf33": 14.171245407529968
+   },
+   "neutral_legs": {
+    "default": 9.941085526808868,
+    "recipe32": 14.699205105613757,
+    "conf33": 13.514728586841336
+   }
+  },
+  {
+   "id": "behind_1453",
+   "shot": "behind",
+   "t": -0.2078,
+   "joint": "left_ankle",
+   "part": "ankle",
+   "ref": [
+    955.88,
+    486.71
+   ],
+   "H": 149.8,
+   "cm_px": 1.2506867011676812,
+   "err": {
+    "default": 62.225659366857656,
+    "recipe32": 63.355140544095306,
+    "conf33": 62.774286402238324
+   },
+   "other": {
+    "default": 36.320030235824674,
+    "recipe32": 34.37449148496106,
+    "conf33": 33.72214685806994
+   },
+   "ext": {
+    "default": 62.225659366857656,
+    "recipe32": 63.355140544095306,
+    "conf33": 62.774286402238324
+   },
+   "edge": {
+    "default": 62.511368857424394,
+    "recipe32": 63.65461192365597,
+    "conf33": 63.047195537663384
+   },
+   "neutral_legs": {
+    "default": 62.225659366857656,
+    "recipe32": 63.355140544095306,
+    "conf33": 62.774286402238324
+   }
+  },
+  {
+   "id": "behind_1453",
+   "shot": "behind",
+   "t": -0.2078,
+   "joint": "right_ankle",
+   "part": "ankle",
+   "ref": [
+    981.57,
+    509.59
+   ],
+   "H": 149.8,
+   "cm_px": 1.2506867011676812,
+   "err": {
+    "default": 7.1520163043928555,
+    "recipe32": 3.3300599803623863,
+    "conf33": 3.1516375579795577
+   },
+   "other": {
+    "default": 80.84663526319287,
+    "recipe32": 82.41702157316271,
+    "conf33": 80.85585300930755
+   },
+   "ext": {
+    "default": 7.1520163043928555,
+    "recipe32": 3.3300599803623863,
+    "conf33": 3.1516375579795577
+   },
+   "edge": {
+    "default": 7.105877512290707,
+    "recipe32": 3.482576558263331,
+    "conf33": 3.4404553095491295
+   },
+   "neutral_legs": {
+    "default": 7.1520163043928555,
+    "recipe32": 3.3300599803623863,
+    "conf33": 3.1516375579795577
+   }
+  },
+  {
+   "id": "behind_1453",
+   "shot": "behind",
+   "t": -0.2078,
+   "joint": "left_toe",
+   "part": "toe",
+   "ref": [
+    943.03,
+    490.7
+   ],
+   "H": 149.8,
+   "cm_px": 1.2506867011676812,
+   "err": {
+    "default": 83.45192843165343,
+    "recipe32": 84.82759134385498,
+    "conf33": 84.93240355067194
+   },
+   "other": {
+    "default": 41.97286246356009,
+    "recipe32": 40.08925969511583,
+    "conf33": 40.2576820182392
+   },
+   "ext": {
+    "default": 85.2891745845045,
+    "recipe32": 86.73957937960834,
+    "conf33": 86.88936040148337
+   },
+   "edge": {
+    "default": 83.68791829380321,
+    "recipe32": 85.08145299446885,
+    "conf33": 85.16178859272742
+   },
+   "neutral_legs": {
+    "default": 83.45192843165343,
+    "recipe32": 84.82759134385498,
+    "conf33": 84.93240355067194
+   }
+  },
+  {
+   "id": "behind_1453",
+   "shot": "behind",
+   "t": -0.2078,
+   "joint": "right_toe",
+   "part": "toe",
+   "ref": [
+    976.93,
+    522.81
+   ],
+   "H": 149.8,
+   "cm_px": 1.2506867011676812,
+   "err": {
+    "default": 10.092276441249856,
+    "recipe32": 7.636312073615153,
+    "conf33": 7.278025038402996
+   },
+   "other": {
+    "default": 107.31589088785499,
+    "recipe32": 109.50116427975466,
+    "conf33": 108.3218960005728
+   },
+   "ext": {
+    "default": 8.795254386244254,
+    "recipe32": 7.074413096260469,
+    "conf33": 6.669650908609795
+   },
+   "edge": {
+    "default": 10.514679755976141,
+    "recipe32": 8.277204008565507,
+    "conf33": 7.928910229915944
+   },
+   "neutral_legs": {
+    "default": 10.092276441249856,
+    "recipe32": 7.636312073615153,
+    "conf33": 7.278025038402996
+   }
+  },
+  {
+   "id": "behind_1455",
+   "shot": "behind",
+   "t": -0.1278,
+   "joint": "right_ankle",
+   "part": "ankle",
+   "ref": [
+    934.93,
+    469.54
+   ],
+   "H": 149.9,
+   "cm_px": 1.2548124442164514,
+   "err": {
+    "default": 18.03757575035723,
+    "recipe32": 3.8320494742590108,
+    "conf33": 11.090947149708272
+   },
+   "other": {
+    "default": 55.460527230575956,
+    "recipe32": 57.85315236608795,
+    "conf33": 59.12386613282142
+   },
+   "ext": {
+    "default": 18.03757575035723,
+    "recipe32": 3.8320494742590108,
+    "conf33": 11.090947149708272
+   },
+   "edge": {
+    "default": 18.739504645684438,
+    "recipe32": 4.538585433958063,
+    "conf33": 11.780206007633524
+   },
+   "neutral_legs": {
+    "default": 18.03757575035723,
+    "recipe32": 3.8320494742590108,
+    "conf33": 11.090947149708272
+   }
+  },
+  {
+   "id": "behind_1455",
+   "shot": "behind",
+   "t": -0.1278,
+   "joint": "right_toe",
+   "part": "toe",
+   "ref": [
+    935.51,
+    482.1
+   ],
+   "H": 149.9,
+   "cm_px": 1.2548124442164514,
+   "err": {
+    "default": 32.79093975711953,
+    "recipe32": 8.781219179672544,
+    "conf33": 19.326458703143206
+   },
+   "other": {
+    "default": 82.92809085958372,
+    "recipe32": 85.45531384846058,
+    "conf33": 86.40883392248202
+   },
+   "ext": {
+    "default": 33.70030556691738,
+    "recipe32": 8.517538103796118,
+    "conf33": 19.523479798037485
+   },
+   "edge": {
+    "default": 33.49722352203683,
+    "recipe32": 9.479652471387912,
+    "conf33": 20.018371237360462
+   },
+   "neutral_legs": {
+    "default": 32.79093975711953,
+    "recipe32": 8.781219179672544,
+    "conf33": 19.326458703143206
+   }
+  },
+  {
+   "id": "behind_1457",
+   "shot": "behind",
+   "t": -0.0478,
+   "joint": "right_ankle",
+   "part": "ankle",
+   "ref": [
+    876.1,
+    401.9
+   ],
+   "H": 150.8,
+   "cm_px": 1.250962108510651,
+   "err": {
+    "default": 14.46705449662539,
+    "recipe32": 11.04135812287148,
+    "conf33": 8.899144890444106
+   },
+   "other": {
+    "default": 21.833778024982735,
+    "recipe32": 22.565295600118173,
+    "conf33": 22.676944257378544
+   },
+   "ext": {
+    "default": 14.46705449662539,
+    "recipe32": 11.04135812287148,
+    "conf33": 8.899144890444106
+   },
+   "edge": {
+    "default": 13.95617703477207,
+    "recipe32": 10.57748752494604,
+    "conf33": 8.491975040317005
+   },
+   "neutral_legs": {
+    "default": 14.46705449662539,
+    "recipe32": 11.04135812287148,
+    "conf33": 8.899144890444106
+   }
+  },
+  {
+   "id": "behind_1459",
+   "shot": "behind",
+   "t": 0.0322,
+   "joint": "right_ankle",
+   "part": "ankle",
+   "ref": [
+    836.97,
+    357.17
+   ],
+   "H": 152.4,
+   "cm_px": 1.233352106799626,
+   "err": {
+    "default": 4.332631518793367,
+    "recipe32": 2.3578677358491826,
+    "conf33": 2.507172080383182
+   },
+   "other": {
+    "default": 84.79736017674661,
+    "recipe32": 84.61136880021249,
+    "conf33": 86.17091277992992
+   },
+   "ext": {
+    "default": 4.332631518793367,
+    "recipe32": 2.3578677358491826,
+    "conf33": 2.507172080383182
+   },
+   "edge": {
+    "default": 3.690539294772338,
+    "recipe32": 2.0466092029520904,
+    "conf33": 2.0977408626532026
+   },
+   "neutral_legs": {
+    "default": 4.332631518793367,
+    "recipe32": 2.3578677358491826,
+    "conf33": 2.507172080383182
+   }
+  },
+  {
+   "id": "behind_1459",
+   "shot": "behind",
+   "t": 0.0322,
+   "joint": "right_toe",
+   "part": "toe",
+   "ref": [
+    834.85,
+    341.46
+   ],
+   "H": 152.4,
+   "cm_px": 1.233352106799626,
+   "err": {
+    "default": 5.6179247735219695,
+    "recipe32": 4.212263365817262,
+    "conf33": 4.360505109775837
+   },
+   "other": {
+    "default": 97.77362623061055,
+    "recipe32": 95.73270223817606,
+    "conf33": 99.03742930418979
+   },
+   "ext": {
+    "default": 4.208637805679569,
+    "recipe32": 3.5949053177031765,
+    "conf33": 3.803415816370642
+   },
+   "edge": {
+    "default": 5.368668065805488,
+    "recipe32": 4.231937120130915,
+    "conf33": 4.384894934047962
+   },
+   "neutral_legs": {
+    "default": 5.6179247735219695,
+    "recipe32": 4.212263365817262,
+    "conf33": 4.360505109775837
+   }
+  },
+  {
+   "id": "behind_1461",
+   "shot": "behind",
+   "t": 0.1122,
+   "joint": "right_ankle",
+   "part": "ankle",
+   "ref": [
+    814.01,
+    366.18
+   ],
+   "H": 154.4,
+   "cm_px": 1.21524435657683,
+   "err": {
+    "default": 4.177033542939644,
+    "recipe32": 1.0804297144979815,
+    "conf33": 2.182375754048876
+   },
+   "other": {
+    "default": 81.59520956460283,
+    "recipe32": 85.70883170295713,
+    "conf33": 85.49800431398077
+   },
+   "ext": {
+    "default": 4.177033542939644,
+    "recipe32": 1.0804297144979815,
+    "conf33": 2.182375754048876
+   },
+   "edge": {
+    "default": 3.55202448855263,
+    "recipe32": 0.6847815172766119,
+    "conf33": 1.4902711555561226
+   },
+   "neutral_legs": {
+    "default": 4.177033542939644,
+    "recipe32": 1.0804297144979815,
+    "conf33": 2.182375754048876
+   }
+  },
+  {
+   "id": "behind_1461",
+   "shot": "behind",
+   "t": 0.1122,
+   "joint": "right_toe",
+   "part": "toe",
+   "ref": [
+    814.14,
+    354.36
+   ],
+   "H": 154.4,
+   "cm_px": 1.21524435657683,
+   "err": {
+    "default": 6.578175870624901,
+    "recipe32": 8.249653265951174,
+    "conf33": 7.384893808212592
+   },
+   "other": {
+    "default": 91.02566951908422,
+    "recipe32": 94.46615192445212,
+    "conf33": 94.44964633488786
+   },
+   "ext": {
+    "default": 6.095578852577821,
+    "recipe32": 8.97523907947937,
+    "conf33": 7.9686927430858425
+   },
+   "edge": {
+    "default": 6.55079502140895,
+    "recipe32": 8.561283550207229,
+    "conf33": 7.64029878148949
+   },
+   "neutral_legs": {
+    "default": 6.578175870624901,
+    "recipe32": 8.249653265951174,
+    "conf33": 7.384893808212592
+   }
+  },
+  {
+   "id": "behind_1463",
+   "shot": "behind",
+   "t": 0.1922,
+   "joint": "right_ankle",
+   "part": "ankle",
+   "ref": [
+    801.34,
+    388.14
+   ],
+   "H": 157.2,
+   "cm_px": 1.1963043200801342,
+   "err": {
+    "default": 2.2527637870740866,
+    "recipe32": 6.489307283356473,
+    "conf33": 3.016601930063868
+   },
+   "other": {
+    "default": 48.31727144842375,
+    "recipe32": 48.25149808583003,
+    "conf33": 47.31321719162091
+   },
+   "ext": {
+    "default": 2.2527637870740866,
+    "recipe32": 6.489307283356473,
+    "conf33": 3.016601930063868
+   },
+   "edge": {
+    "default": 1.7166942134676264,
+    "recipe32": 5.986036461632325,
+    "conf33": 2.645656891656242
+   },
+   "neutral_legs": {
+    "default": 2.2527637870740866,
+    "recipe32": 6.489307283356473,
+    "conf33": 3.016601930063868
+   }
+  },
+  {
+   "id": "behind_1463",
+   "shot": "behind",
+   "t": 0.1922,
+   "joint": "right_toe",
+   "part": "toe",
+   "ref": [
+    804.09,
+    376.69
+   ],
+   "H": 157.2,
+   "cm_px": 1.1963043200801342,
+   "err": {
+    "default": 6.685886597787551,
+    "recipe32": 4.3860969752206165,
+    "conf33": 7.054575299350657
+   },
+   "other": {
+    "default": 51.48174430440943,
+    "recipe32": 50.17835801433602,
+    "conf33": 49.67976763620331
+   },
+   "ext": {
+    "default": 7.166898740709445,
+    "recipe32": 3.4788697002020057,
+    "conf33": 7.807949401585524
+   },
+   "edge": {
+    "default": 7.003806793770323,
+    "recipe32": 4.004669067943137,
+    "conf33": 7.405635008257352
+   },
+   "neutral_legs": {
+    "default": 6.685886597787551,
+    "recipe32": 4.3860969752206165,
+    "conf33": 7.054575299350657
+   }
+  }
+ ]
+}

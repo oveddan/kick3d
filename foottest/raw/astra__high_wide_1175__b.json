@@ -1,0 +1,27 @@
+{
+ "id": "high_wide_1175",
+ "model": "openai/gpt-6.3-astra",
+ "pass_": "b",
+ "box": [
+  1101.2946,
+  305.9354,
+  307.87
+ ],
+ "xy": {
+  "left_ankle": null,
+  "right_ankle": [
+   1298.3314,
+   457.09957
+  ],
+  "left_toe": [
+   1342.6646799999999,
+   516.2106100000001
+  ],
+  "right_toe": [
+   1305.41241,
+   440.78246
+  ]
+ },
+ "answer": "{\"points\":{\"left_ankle\":{\"xy\":null,\"status\":\"not_visible\"},\"right_ankle\":{\"xy\":[640,491],\"status\":\"visible\"},\"left_toe\":{\"xy\":[784,683],\"status\":\"visible\"},\"right_toe\":{\"xy\":[663,438],\"status\":\"visible\"}}}",
+ "cost": 0.025734
+}
