@@ -1,0 +1,11513 @@
+{
+ "recipe": "h: slow shots' feet, 2D noise 1 %",
+ "model_2d": {
+  "tuning toe": [
+   11.3,
+   17.6,
+   2.8,
+   11.7,
+   24
+  ],
+  "tuning ankle": [
+   3.2,
+   6.8,
+   1.0,
+   4.5,
+   26
+  ],
+  "tuning right_toe": [
+   13.9,
+   19.9,
+   3.6,
+   14.1,
+   13
+  ],
+  "tuning left_toe": [
+   8.1,
+   11.4,
+   2.4,
+   8.9,
+   11
+  ],
+  "tuning right_ankle": [
+   3.3,
+   6.0,
+   1.1,
+   3.9,
+   13
+  ],
+  "tuning left_ankle": [
+   3.0,
+   7.1,
+   0.9,
+   5.0,
+   13
+  ],
+  "tuning toe 2692-2697": 17.7,
+  "held_out toe": [
+   11.1,
+   18.2,
+   2.9,
+   11.4,
+   24
+  ],
+  "held_out ankle": [
+   4.8,
+   8.6,
+   1.2,
+   4.6,
+   26
+  ],
+  "held_out right_toe": [
+   12.1,
+   23.6,
+   3.4,
+   14.4,
+   13
+  ],
+  "held_out left_toe": [
+   8.1,
+   11.7,
+   1.7,
+   8.0,
+   11
+  ],
+  "held_out right_ankle": [
+   5.1,
+   7.7,
+   1.1,
+   4.6,
+   13
+  ],
+  "held_out left_ankle": [
+   4.6,
+   8.7,
+   1.2,
+   4.6,
+   13
+  ],
+  "held_out toe 2692-2697": 16.9,
+  "second_view toe": [
+   10.1,
+   27.6,
+   5.1,
+   13.9,
+   13
+  ],
+  "second_view ankle": [
+   4.8,
+   26.0,
+   2.4,
+   11.1,
+   20
+  ],
+  "second_view right_toe": [
+   7.0,
+   17.3,
+   3.4,
+   9.3,
+   7
+  ],
+  "second_view left_toe": [
+   16.9,
+   31.8,
+   7.5,
+   19.3,
+   6
+  ],
+  "second_view right_ankle": [
+   4.4,
+   5.6,
+   2.0,
+   3.8,
+   10
+  ],
+  "second_view left_ankle": [
+   7.4,
+   37.2,
+   3.7,
+   18.5,
+   10
+  ]
+ },
+ "variants": {
+  "baseline": {
+   "name": "baseline",
+   "score": {
+    "tuning toe": [
+     19.3,
+     28.5,
+     5.3,
+     20.2,
+     24
+    ],
+    "tuning ankle": [
+     8.0,
+     17.5,
+     2.0,
+     8.9,
+     26
+    ],
+    "tuning right_toe": [
+     20.9,
+     32.1,
+     5.8,
+     23.2,
+     13
+    ],
+    "tuning left_toe": [
+     13.0,
+     23.9,
+     4.2,
+     16.6,
+     11
+    ],
+    "tuning right_ankle": [
+     5.0,
+     12.3,
+     1.5,
+     7.3,
+     13
+    ],
+    "tuning left_ankle": [
+     8.1,
+     18.8,
+     2.6,
+     10.5,
+     13
+    ],
+    "tuning toe 2692-2697": 37.7,
+    "held_out toe": [
+     21.1,
+     36.9,
+     5.5,
+     21.5,
+     24
+    ],
+    "held_out ankle": [
+     10.3,
+     17.5,
+     2.9,
+     10.3,
+     26
+    ],
+    "held_out right_toe": [
+     23.6,
+     40.3,
+     8.0,
+     26.0,
+     13
+    ],
+    "held_out left_toe": [
+     17.2,
+     23.5,
+     4.9,
+     16.3,
+     11
+    ],
+    "held_out right_ankle": [
+     10.5,
+     13.1,
+     3.0,
+     10.1,
+     13
+    ],
+    "held_out left_ankle": [
+     9.9,
+     17.6,
+     2.7,
+     10.4,
+     13
+    ],
+    "held_out toe 2692-2697": 30.2,
+    "second_view toe": [
+     11.2,
+     15.9,
+     5.7,
+     10.8,
+     13
+    ],
+    "second_view ankle": [
+     7.1,
+     11.3,
+     3.5,
+     7.3,
+     20
+    ],
+    "second_view right_toe": [
+     8.6,
+     12.9,
+     4.3,
+     8.3,
+     7
+    ],
+    "second_view left_toe": [
+     13.8,
+     16.3,
+     6.7,
+     13.8,
+     6
+    ],
+    "second_view right_ankle": [
+     6.3,
+     11.1,
+     3.0,
+     6.4,
+     10
+    ],
+    "second_view left_ankle": [
+     8.7,
+     12.2,
+     4.3,
+     8.2,
+     10
+    ]
+   },
+   "physics": {
+    "standing_toe_cm": 8.9,
+    "ball_boot_cm": 6.1,
+    "peak_ankle": 11.2,
+    "peak_toe": 14.8,
+    "bones_cm": {
+     "left_knee-left_ankle": 40.6,
+     "right_knee-right_ankle": 40.1,
+     "left_ankle-left_toe": 20.5,
+     "right_ankle-right_toe": 20.5
+    },
+    "bone_range_cm": {
+     "left_knee-left_ankle": [
+      40.6,
+      40.8
+     ],
+     "right_knee-right_ankle": [
+      40.0,
+      40.2
+     ],
+     "left_ankle-left_toe": [
+      20.4,
+      20.5
+     ],
+     "right_ankle-right_toe": [
+      20.5,
+      20.6
+     ]
+    },
+    "sd_toe_cm": 6.2,
+    "sd_ankle_cm": 5.4,
+    "kept_feet": {
+     "live": [
+      72,
+      100
+     ],
+     "high_wide": [
+      69,
+      100
+     ],
+     "behind": [
+      76,
+      96
+     ],
+     "side_slow": [
+      248,
+      248
+     ],
+     "pitch_level": [
+      282,
+      292
+     ]
+    }
+   },
+   "pull": {
+    "toe": 2.87,
+    "ankle": 2.29
+   },
+   "loso": {
+    "all": [
+     2.86,
+     13.85
+    ],
+    "rest": [
+     2.41,
+     7.21
+    ],
+    "feet": [
+     6.27,
+     40.26
+    ],
+    "mean_capped_all": 5.49,
+    "mean_capped_feet": 10.39,
+    "folds": 5,
+    "real_time_folds": {
+     "all": [
+      3.76,
+      24.41
+     ],
+     "rest": [
+      3.07,
+      14.35
+     ],
+     "feet": [
+      12.86,
+      52.95
+     ]
+    },
+    "per_shot": {
+     "live": {
+      "all": [
+       4.11,
+       24.15
+      ],
+      "feet": [
+       12.21,
+       50.26
+      ]
+     },
+     "high_wide": {
+      "all": [
+       3.42,
+       28.48
+      ],
+      "feet": [
+       19.85,
+       58.4
+      ]
+     },
+     "behind": {
+      "all": [
+       3.86,
+       19.46
+      ],
+      "feet": [
+       9.98,
+       35.74
+      ]
+     },
+     "side_slow": {
+      "all": [
+       2.28,
+       7.88
+      ],
+      "feet": [
+       5.51,
+       34.63
+      ]
+     },
+     "pitch_level": {
+      "all": [
+       2.73,
+       7.53
+      ],
+      "feet": [
+       4.37,
+       14.53
+      ]
+     }
+    }
+   }
+  },
+  "a: smoothness x0.3, feet": {
+   "name": "a: smoothness x0.3, feet",
+   "score": {
+    "tuning toe": [
+     17.2,
+     28.4,
+     5.6,
+     20.2,
+     24
+    ],
+    "tuning ankle": [
+     8.2,
+     17.7,
+     2.3,
+     9.0,
+     26
+    ],
+    "tuning right_toe": [
+     19.4,
+     32.4,
+     5.6,
+     22.3,
+     13
+    ],
+    "tuning left_toe": [
+     14.4,
+     27.6,
+     5.3,
+     17.7,
+     11
+    ],
+    "tuning right_ankle": [
+     5.1,
+     11.0,
+     1.8,
+     7.3,
+     13
+    ],
+    "tuning left_ankle": [
+     9.6,
+     19.0,
+     2.6,
+     10.6,
+     13
+    ],
+    "tuning toe 2692-2697": 36.5,
+    "held_out toe": [
+     19.8,
+     35.6,
+     5.5,
+     21.7,
+     24
+    ],
+    "held_out ankle": [
+     10.1,
+     17.7,
+     2.7,
+     10.2,
+     26
+    ],
+    "held_out right_toe": [
+     25.8,
+     39.7,
+     8.6,
+     26.7,
+     13
+    ],
+    "held_out left_toe": [
+     15.2,
+     27.4,
+     4.1,
+     15.7,
+     11
+    ],
+    "held_out right_ankle": [
+     10.7,
+     16.9,
+     3.4,
+     10.5,
+     13
+    ],
+    "held_out left_ankle": [
+     9.5,
+     17.8,
+     2.4,
+     9.9,
+     13
+    ],
+    "held_out toe 2692-2697": 33.0,
+    "second_view toe": [
+     11.1,
+     17.3,
+     5.6,
+     11.3,
+     13
+    ],
+    "second_view ankle": [
+     7.6,
+     11.3,
+     3.8,
+     7.5,
+     20
+    ],
+    "second_view right_toe": [
+     9.9,
+     13.2,
+     5.0,
+     8.5,
+     7
+    ],
+    "second_view left_toe": [
+     15.0,
+     17.6,
+     6.9,
+     14.6,
+     6
+    ],
+    "second_view right_ankle": [
+     6.3,
+     10.1,
+     2.9,
+     6.3,
+     10
+    ],
+    "second_view left_ankle": [
+     9.1,
+     11.7,
+     4.5,
+     8.7,
+     10
+    ]
+   },
+   "physics": {
+    "standing_toe_cm": 8.6,
+    "ball_boot_cm": 2.8,
+    "peak_ankle": 13.2,
+    "peak_toe": 18.0,
+    "bones_cm": {
+     "left_knee-left_ankle": 40.8,
+     "right_knee-right_ankle": 40.3,
+     "left_ankle-left_toe": 20.7,
+     "right_ankle-right_toe": 20.7
+    },
+    "bone_range_cm": {
+     "left_knee-left_ankle": [
+      40.7,
+      40.9
+     ],
+     "right_knee-right_ankle": [
+      40.2,
+      40.4
+     ],
+     "left_ankle-left_toe": [
+      20.7,
+      20.8
+     ],
+     "right_ankle-right_toe": [
+      20.7,
+      20.8
+     ]
+    },
+    "sd_toe_cm": 8.3,
+    "sd_ankle_cm": 7.1,
+    "kept_feet": {
+     "live": [
+      72,
+      100
+     ],
+     "high_wide": [
+      70,
+      100
+     ],
+     "behind": [
+      78,
+      96
+     ],
+     "side_slow": [
+      248,
+      248
+     ],
+     "pitch_level": [
+      282,
+      292
+     ]
+    }
+   },
+   "pull": {
+    "toe": 2.88,
+    "ankle": 2.32
+   },
+   "loso": {
+    "all": [
+     2.86,
+     14.62
+    ],
+    "rest": [
+     2.41,
+     7.14
+    ],
+    "feet": [
+     6.39,
+     43.87
+    ],
+    "mean_capped_all": 5.57,
+    "mean_capped_feet": 10.65,
+    "folds": 5,
+    "real_time_folds": {
+     "all": [
+      3.78,
+      24.74
+     ],
+     "rest": [
+      3.06,
+      14.4
+     ],
+     "feet": [
+      13.31,
+      52.86
+     ]
+    },
+    "per_shot": {
+     "live": {
+      "all": [
+       4.4,
+       24.17
+      ],
+      "feet": [
+       13.31,
+       50.26
+      ]
+     },
+     "high_wide": {
+      "all": [
+       3.43,
+       28.74
+      ],
+      "feet": [
+       19.75,
+       58.01
+      ]
+     },
+     "behind": {
+      "all": [
+       3.84,
+       19.95
+      ],
+      "feet": [
+       8.84,
+       35.75
+      ]
+     },
+     "side_slow": {
+      "all": [
+       2.27,
+       9.1
+      ],
+      "feet": [
+       5.81,
+       45.75
+      ]
+     },
+     "pitch_level": {
+      "all": [
+       2.71,
+       7.78
+      ],
+      "feet": [
+       4.22,
+       15.49
+      ]
+     }
+    }
+   }
+  },
+  "a: smoothness x0.1, feet": {
+   "name": "a: smoothness x0.1, feet",
+   "score": {
+    "tuning toe": [
+     19.6,
+     29.0,
+     5.7,
+     19.8,
+     24
+    ],
+    "tuning ankle": [
+     9.3,
+     15.7,
+     2.6,
+     9.3,
+     26
+    ],
+    "tuning right_toe": [
+     21.1,
+     32.4,
+     5.8,
+     21.6,
+     13
+    ],
+    "tuning left_toe": [
+     16.9,
+     26.6,
+     5.1,
+     17.6,
+     11
+    ],
+    "tuning right_ankle": [
+     4.8,
+     13.4,
+     1.6,
+     7.6,
+     13
+    ],
+    "tuning left_ankle": [
+     10.6,
+     17.8,
+     2.7,
+     11.0,
+     13
+    ],
+    "tuning toe 2692-2697": 29.1,
+    "held_out toe": [
+     20.3,
+     37.9,
+     5.6,
+     22.9,
+     24
+    ],
+    "held_out ankle": [
+     9.6,
+     21.4,
+     2.7,
+     10.7,
+     26
+    ],
+    "held_out right_toe": [
+     28.8,
+     40.8,
+     9.3,
+     28.4,
+     13
+    ],
+    "held_out left_toe": [
+     15.3,
+     28.6,
+     3.9,
+     16.3,
+     11
+    ],
+    "held_out right_ankle": [
+     10.2,
+     24.0,
+     3.3,
+     11.6,
+     13
+    ],
+    "held_out left_ankle": [
+     8.2,
+     16.7,
+     2.2,
+     9.9,
+     13
+    ],
+    "held_out toe 2692-2697": 35.7,
+    "second_view toe": [
+     12.8,
+     16.1,
+     5.9,
+     11.7,
+     13
+    ],
+    "second_view ankle": [
+     7.4,
+     11.6,
+     3.5,
+     7.5,
+     20
+    ],
+    "second_view right_toe": [
+     11.0,
+     13.6,
+     5.6,
+     9.1,
+     7
+    ],
+    "second_view left_toe": [
+     15.4,
+     16.3,
+     7.5,
+     14.7,
+     6
+    ],
+    "second_view right_ankle": [
+     6.6,
+     9.1,
+     2.9,
+     6.4,
+     10
+    ],
+    "second_view left_ankle": [
+     8.8,
+     11.8,
+     4.4,
+     8.5,
+     10
+    ]
+   },
+   "physics": {
+    "standing_toe_cm": 8.3,
+    "ball_boot_cm": 1.5,
+    "peak_ankle": 16.7,
+    "peak_toe": 28.8,
+    "bones_cm": {
+     "left_knee-left_ankle": 41.3,
+     "right_knee-right_ankle": 40.8,
+     "left_ankle-left_toe": 21.0,
+     "right_ankle-right_toe": 21.0
+    },
+    "bone_range_cm": {
+     "left_knee-left_ankle": [
+      41.2,
+      41.4
+     ],
+     "right_knee-right_ankle": [
+      40.7,
+      40.9
+     ],
+     "left_ankle-left_toe": [
+      21.0,
+      21.0
+     ],
+     "right_ankle-right_toe": [
+      20.9,
+      21.0
+     ]
+    },
+    "sd_toe_cm": 10.1,
+    "sd_ankle_cm": 8.7,
+    "kept_feet": {
+     "live": [
+      76,
+      100
+     ],
+     "high_wide": [
+      70,
+      100
+     ],
+     "behind": [
+      82,
+      96
+     ],
+     "side_slow": [
+      248,
+      248
+     ],
+     "pitch_level": [
+      282,
+      292
+     ]
+    }
+   },
+   "pull": {
+    "toe": 2.57,
+    "ankle": 2.25
+   },
+   "loso": {
+    "all": [
+     2.87,
+     14.74
+    ],
+    "rest": [
+     2.41,
+     7.12
+    ],
+    "feet": [
+     6.4,
+     41.0
+    ],
+    "mean_capped_all": 5.56,
+    "mean_capped_feet": 10.66,
+    "folds": 5,
+    "real_time_folds": {
+     "all": [
+      3.78,
+      25.23
+     ],
+     "rest": [
+      3.08,
+      14.44
+     ],
+     "feet": [
+      14.26,
+      52.88
+     ]
+    },
+    "per_shot": {
+     "live": {
+      "all": [
+       4.13,
+       25.44
+      ],
+      "feet": [
+       15.54,
+       51.24
+      ]
+     },
+     "high_wide": {
+      "all": [
+       3.39,
+       28.53
+      ],
+      "feet": [
+       18.32,
+       57.26
+      ]
+     },
+     "behind": {
+      "all": [
+       3.92,
+       20.15
+      ],
+      "feet": [
+       9.62,
+       37.5
+      ]
+     },
+     "side_slow": {
+      "all": [
+       2.26,
+       9.28
+      ],
+      "feet": [
+       5.66,
+       37.57
+      ]
+     },
+     "pitch_level": {
+      "all": [
+       2.75,
+       7.75
+      ],
+      "feet": [
+       4.52,
+       14.85
+      ]
+     }
+    }
+   }
+  },
+  "a: smoothness x0.3, all": {
+   "name": "a: smoothness x0.3, all",
+   "score": {
+    "tuning toe": [
+     17.2,
+     28.5,
+     5.4,
+     20.0,
+     24
+    ],
+    "tuning ankle": [
+     7.9,
+     16.4,
+     2.4,
+     9.0,
+     26
+    ],
+    "tuning right_toe": [
+     19.4,
+     32.4,
+     5.5,
+     22.3,
+     13
+    ],
+    "tuning left_toe": [
+     14.5,
+     27.5,
+     5.3,
+     17.3,
+     11
+    ],
+    "tuning right_ankle": [
+     5.1,
+     11.0,
+     1.0,
+     6.9,
+     13
+    ],
+    "tuning left_ankle": [
+     11.0,
+     19.4,
+     2.5,
+     11.0,
+     13
+    ],
+    "tuning toe 2692-2697": 33.7,
+    "held_out toe": [
+     19.7,
+     36.0,
+     5.5,
+     21.5,
+     24
+    ],
+    "held_out ankle": [
+     9.5,
+     17.5,
+     2.4,
+     9.8,
+     26
+    ],
+    "held_out right_toe": [
+     25.8,
+     39.9,
+     8.6,
+     26.9,
+     13
+    ],
+    "held_out left_toe": [
+     15.5,
+     22.0,
+     4.2,
+     15.2,
+     11
+    ],
+    "held_out right_ankle": [
+     11.5,
+     17.0,
+     3.3,
+     10.7,
+     13
+    ],
+    "held_out left_ankle": [
+     9.0,
+     16.4,
+     1.9,
+     8.8,
+     13
+    ],
+    "held_out toe 2692-2697": 31.6,
+    "second_view toe": [
+     11.4,
+     16.2,
+     5.8,
+     11.1,
+     13
+    ],
+    "second_view ankle": [
+     7.7,
+     11.3,
+     3.9,
+     7.3,
+     20
+    ],
+    "second_view right_toe": [
+     9.9,
+     13.3,
+     5.0,
+     8.6,
+     7
+    ],
+    "second_view left_toe": [
+     14.0,
+     16.9,
+     7.0,
+     14.0,
+     6
+    ],
+    "second_view right_ankle": [
+     6.7,
+     9.9,
+     3.0,
+     6.4,
+     10
+    ],
+    "second_view left_ankle": [
+     8.9,
+     11.4,
+     4.4,
+     8.3,
+     10
+    ]
+   },
+   "physics": {
+    "standing_toe_cm": 8.6,
+    "ball_boot_cm": 2.5,
+    "peak_ankle": 13.2,
+    "peak_toe": 17.9,
+    "bones_cm": {
+     "left_knee-left_ankle": 40.9,
+     "right_knee-right_ankle": 40.4,
+     "left_ankle-left_toe": 20.6,
+     "right_ankle-right_toe": 20.6
+    },
+    "bone_range_cm": {
+     "left_knee-left_ankle": [
+      40.8,
+      40.9
+     ],
+     "right_knee-right_ankle": [
+      40.3,
+      40.4
+     ],
+     "left_ankle-left_toe": [
+      20.5,
+      20.6
+     ],
+     "right_ankle-right_toe": [
+      20.6,
+      20.7
+     ]
+    },
+    "sd_toe_cm": 8.3,
+    "sd_ankle_cm": 7.2,
+    "kept_feet": {
+     "live": [
+      72,
+      100
+     ],
+     "high_wide": [
+      70,
+      100
+     ],
+     "behind": [
+      77,
+      96
+     ],
+     "side_slow": [
+      248,
+      248
+     ],
+     "pitch_level": [
+      282,
+      292
+     ]
+    }
+   },
+   "pull": {
+    "toe": 2.92,
+    "ankle": 2.32
+   },
+   "loso": {
+    "all": [
+     2.98,
+     14.69
+    ],
+    "rest": [
+     2.52,
+     7.53
+    ],
+    "feet": [
+     6.43,
+     44.0
+    ],
+    "mean_capped_all": 5.68,
+    "mean_capped_feet": 10.66,
+    "folds": 5,
+    "real_time_folds": {
+     "all": [
+      4.01,
+      24.85
+     ],
+     "rest": [
+      3.27,
+      14.68
+     ],
+     "feet": [
+      13.39,
+      52.9
+     ]
+    },
+    "per_shot": {
+     "live": {
+      "all": [
+       4.33,
+       24.31
+      ],
+      "feet": [
+       13.21,
+       50.19
+      ]
+     },
+     "high_wide": {
+      "all": [
+       3.53,
+       28.61
+      ],
+      "feet": [
+       19.78,
+       58.01
+      ]
+     },
+     "behind": {
+      "all": [
+       4.22,
+       19.98
+      ],
+      "feet": [
+       10.38,
+       35.77
+      ]
+     },
+     "side_slow": {
+      "all": [
+       2.36,
+       8.92
+      ],
+      "feet": [
+       5.81,
+       45.71
+      ]
+     },
+     "pitch_level": {
+      "all": [
+       2.79,
+       7.86
+      ],
+      "feet": [
+       4.18,
+       14.82
+      ]
+     }
+    }
+   }
+  },
+  "a: smoothness x0.1, all": {
+   "name": "a: smoothness x0.1, all",
+   "score": {
+    "tuning toe": [
+     20.1,
+     29.1,
+     5.4,
+     19.6,
+     24
+    ],
+    "tuning ankle": [
+     8.8,
+     15.3,
+     2.5,
+     9.7,
+     26
+    ],
+    "tuning right_toe": [
+     21.2,
+     32.4,
+     5.6,
+     21.5,
+     13
+    ],
+    "tuning left_toe": [
+     16.9,
+     26.5,
+     5.0,
+     17.5,
+     11
+    ],
+    "tuning right_ankle": [
+     8.1,
+     13.4,
+     2.4,
+     7.6,
+     13
+    ],
+    "tuning left_ankle": [
+     9.4,
+     20.3,
+     2.7,
+     11.8,
+     13
+    ],
+    "tuning toe 2692-2697": 28.1,
+    "held_out toe": [
+     23.2,
+     37.5,
+     5.6,
+     23.4,
+     24
+    ],
+    "held_out ankle": [
+     10.5,
+     21.7,
+     2.8,
+     11.5,
+     26
+    ],
+    "held_out right_toe": [
+     28.7,
+     41.0,
+     9.3,
+     29.0,
+     13
+    ],
+    "held_out left_toe": [
+     15.4,
+     28.8,
+     3.9,
+     16.6,
+     11
+    ],
+    "held_out right_ankle": [
+     12.0,
+     24.3,
+     3.6,
+     13.1,
+     13
+    ],
+    "held_out left_ankle": [
+     8.7,
+     16.4,
+     2.3,
+     9.9,
+     13
+    ],
+    "held_out toe 2692-2697": 35.9,
+    "second_view toe": [
+     13.1,
+     16.4,
+     5.8,
+     11.8,
+     13
+    ],
+    "second_view ankle": [
+     7.8,
+     12.2,
+     3.9,
+     7.7,
+     20
+    ],
+    "second_view right_toe": [
+     11.4,
+     13.4,
+     5.5,
+     9.2,
+     7
+    ],
+    "second_view left_toe": [
+     15.5,
+     16.6,
+     7.5,
+     14.8,
+     6
+    ],
+    "second_view right_ankle": [
+     7.4,
+     9.7,
+     3.7,
+     6.8,
+     10
+    ],
+    "second_view left_ankle": [
+     8.5,
+     12.4,
+     4.2,
+     8.6,
+     10
+    ]
+   },
+   "physics": {
+    "standing_toe_cm": 8.3,
+    "ball_boot_cm": 2.3,
+    "peak_ankle": 18.2,
+    "peak_toe": 29.6,
+    "bones_cm": {
+     "left_knee-left_ankle": 41.4,
+     "right_knee-right_ankle": 40.8,
+     "left_ankle-left_toe": 20.9,
+     "right_ankle-right_toe": 20.9
+    },
+    "bone_range_cm": {
+     "left_knee-left_ankle": [
+      41.3,
+      41.5
+     ],
+     "right_knee-right_ankle": [
+      40.7,
+      40.9
+     ],
+     "left_ankle-left_toe": [
+      20.8,
+      20.9
+     ],
+     "right_ankle-right_toe": [
+      20.8,
+      20.9
+     ]
+    },
+    "sd_toe_cm": 10.2,
+    "sd_ankle_cm": 9.0,
+    "kept_feet": {
+     "live": [
+      77,
+      100
+     ],
+     "high_wide": [
+      70,
+      100
+     ],
+     "behind": [
+      82,
+      96
+     ],
+     "side_slow": [
+      248,
+      248
+     ],
+     "pitch_level": [
+      282,
+      292
+     ]
+    }
+   },
+   "pull": {
+    "toe": 2.59,
+    "ankle": 2.21
+   },
+   "loso": {
+    "all": [
+     3.07,
+     15.27
+    ],
+    "rest": [
+     2.64,
+     8.36
+    ],
+    "feet": [
+     6.4,
+     41.75
+    ],
+    "mean_capped_all": 5.84,
+    "mean_capped_feet": 10.82,
+    "folds": 5,
+    "real_time_folds": {
+     "all": [
+      4.07,
+      25.53
+     ],
+     "rest": [
+      3.35,
+      14.45
+     ],
+     "feet": [
+      14.22,
+      52.86
+     ]
+    },
+    "per_shot": {
+     "live": {
+      "all": [
+       4.63,
+       25.65
+      ],
+      "feet": [
+       14.77,
+       51.48
+      ]
+     },
+     "high_wide": {
+      "all": [
+       3.62,
+       28.45
+      ],
+      "feet": [
+       18.4,
+       57.29
+      ]
+     },
+     "behind": {
+      "all": [
+       4.28,
+       20.81
+      ],
+      "feet": [
+       9.53,
+       37.67
+      ]
+     },
+     "side_slow": {
+      "all": [
+       2.51,
+       9.24
+      ],
+      "feet": [
+       5.49,
+       38.92
+      ]
+     },
+     "pitch_level": {
+      "all": [
+       2.93,
+       8.35
+      ],
+      "feet": [
+       4.83,
+       15.28
+      ]
+     }
+    }
+   }
+  },
+  "b: shank+foot bones soft (2 cm)": {
+   "name": "b: shank+foot bones soft (2 cm)",
+   "score": {
+    "tuning toe": [
+     19.3,
+     28.6,
+     5.3,
+     20.1,
+     24
+    ],
+    "tuning ankle": [
+     8.0,
+     17.3,
+     2.1,
+     8.8,
+     26
+    ],
+    "tuning right_toe": [
+     20.9,
+     32.1,
+     5.9,
+     23.1,
+     13
+    ],
+    "tuning left_toe": [
+     12.4,
+     24.2,
+     4.3,
+     16.6,
+     11
+    ],
+    "tuning right_ankle": [
+     4.8,
+     12.4,
+     1.4,
+     7.2,
+     13
+    ],
+    "tuning left_ankle": [
+     8.3,
+     18.4,
+     2.6,
+     10.5,
+     13
+    ],
+    "tuning toe 2692-2697": 37.6,
+    "held_out toe": [
+     20.9,
+     37.0,
+     5.5,
+     21.5,
+     24
+    ],
+    "held_out ankle": [
+     10.2,
+     17.3,
+     2.8,
+     10.2,
+     26
+    ],
+    "held_out right_toe": [
+     23.9,
+     40.3,
+     8.1,
+     26.0,
+     13
+    ],
+    "held_out left_toe": [
+     17.2,
+     23.2,
+     4.9,
+     16.2,
+     11
+    ],
+    "held_out right_ankle": [
+     10.6,
+     13.1,
+     3.1,
+     10.1,
+     13
+    ],
+    "held_out left_ankle": [
+     9.9,
+     17.7,
+     2.6,
+     10.2,
+     13
+    ],
+    "held_out toe 2692-2697": 30.2,
+    "second_view toe": [
+     11.2,
+     16.0,
+     5.7,
+     10.8,
+     13
+    ],
+    "second_view ankle": [
+     7.1,
+     11.5,
+     3.5,
+     7.2,
+     20
+    ],
+    "second_view right_toe": [
+     8.6,
+     12.8,
+     4.4,
+     8.2,
+     7
+    ],
+    "second_view left_toe": [
+     13.8,
+     16.3,
+     6.7,
+     13.8,
+     6
+    ],
+    "second_view right_ankle": [
+     6.2,
+     11.1,
+     2.9,
+     6.3,
+     10
+    ],
+    "second_view left_ankle": [
+     8.5,
+     12.2,
+     4.2,
+     8.1,
+     10
+    ]
+   },
+   "physics": {
+    "standing_toe_cm": 8.9,
+    "ball_boot_cm": 6.0,
+    "peak_ankle": 11.3,
+    "peak_toe": 14.8,
+    "bones_cm": {
+     "left_knee-left_ankle": 40.6,
+     "right_knee-right_ankle": 40.1,
+     "left_ankle-left_toe": 20.4,
+     "right_ankle-right_toe": 20.4
+    },
+    "bone_range_cm": {
+     "left_knee-left_ankle": [
+      39.9,
+      41.7
+     ],
+     "right_knee-right_ankle": [
+      38.9,
+      41.0
+     ],
+     "left_ankle-left_toe": [
+      19.9,
+      21.0
+     ],
+     "right_ankle-right_toe": [
+      19.9,
+      21.0
+     ]
+    },
+    "sd_toe_cm": 6.4,
+    "sd_ankle_cm": 5.6,
+    "kept_feet": {
+     "live": [
+      72,
+      100
+     ],
+     "high_wide": [
+      69,
+      100
+     ],
+     "behind": [
+      76,
+      96
+     ],
+     "side_slow": [
+      248,
+      248
+     ],
+     "pitch_level": [
+      282,
+      292
+     ]
+    }
+   },
+   "pull": {
+    "toe": 2.88,
+    "ankle": 2.32
+   },
+   "loso": {
+    "all": [
+     2.86,
+     13.84
+    ],
+    "rest": [
+     2.4,
+     7.19
+    ],
+    "feet": [
+     6.26,
+     40.53
+    ],
+    "mean_capped_all": 5.48,
+    "mean_capped_feet": 10.38,
+    "folds": 5,
+    "real_time_folds": {
+     "all": [
+      3.77,
+      24.45
+     ],
+     "rest": [
+      3.06,
+      14.31
+     ],
+     "feet": [
+      12.76,
+      52.99
+     ]
+    },
+    "per_shot": {
+     "live": {
+      "all": [
+       4.11,
+       24.1
+      ],
+      "feet": [
+       12.2,
+       50.37
+      ]
+     },
+     "high_wide": {
+      "all": [
+       3.41,
+       28.46
+      ],
+      "feet": [
+       19.83,
+       58.45
+      ]
+     },
+     "behind": {
+      "all": [
+       3.83,
+       19.47
+      ],
+      "feet": [
+       10.04,
+       35.75
+      ]
+     },
+     "side_slow": {
+      "all": [
+       2.27,
+       7.89
+      ],
+      "feet": [
+       5.49,
+       34.79
+      ]
+     },
+     "pitch_level": {
+      "all": [
+       2.73,
+       7.45
+      ],
+      "feet": [
+       4.35,
+       14.6
+      ]
+     }
+    }
+   }
+  },
+  "b: shank+foot bones free": {
+   "name": "b: shank+foot bones free",
+   "score": {
+    "tuning toe": [
+     19.4,
+     29.0,
+     5.4,
+     19.9,
+     24
+    ],
+    "tuning ankle": [
+     8.2,
+     15.2,
+     2.1,
+     8.3,
+     26
+    ],
+    "tuning right_toe": [
+     21.1,
+     31.9,
+     5.6,
+     22.5,
+     13
+    ],
+    "tuning left_toe": [
+     12.4,
+     25.2,
+     4.5,
+     16.9,
+     11
+    ],
+    "tuning right_ankle": [
+     4.7,
+     13.8,
+     1.2,
+     7.0,
+     13
+    ],
+    "tuning left_ankle": [
+     9.1,
+     15.6,
+     2.4,
+     9.5,
+     13
+    ],
+    "tuning toe 2692-2697": 38.0,
+    "held_out toe": [
+     21.3,
+     37.2,
+     5.7,
+     21.4,
+     24
+    ],
+    "held_out ankle": [
+     8.8,
+     16.3,
+     2.3,
+     9.8,
+     26
+    ],
+    "held_out right_toe": [
+     25.0,
+     39.9,
+     8.3,
+     25.9,
+     13
+    ],
+    "held_out left_toe": [
+     16.9,
+     23.3,
+     4.6,
+     16.2,
+     11
+    ],
+    "held_out right_ankle": [
+     11.9,
+     14.4,
+     3.4,
+     10.4,
+     13
+    ],
+    "held_out left_ankle": [
+     8.2,
+     17.1,
+     2.1,
+     9.3,
+     13
+    ],
+    "held_out toe 2692-2697": 30.2,
+    "second_view toe": [
+     11.2,
+     16.7,
+     5.6,
+     10.7,
+     13
+    ],
+    "second_view ankle": [
+     6.6,
+     11.6,
+     3.2,
+     6.9,
+     20
+    ],
+    "second_view right_toe": [
+     8.9,
+     13.3,
+     4.5,
+     8.1,
+     7
+    ],
+    "second_view left_toe": [
+     13.8,
+     16.2,
+     6.6,
+     13.8,
+     6
+    ],
+    "second_view right_ankle": [
+     6.1,
+     11.0,
+     3.0,
+     6.2,
+     10
+    ],
+    "second_view left_ankle": [
+     6.8,
+     12.1,
+     3.4,
+     7.5,
+     10
+    ]
+   },
+   "physics": {
+    "standing_toe_cm": 9.2,
+    "ball_boot_cm": 5.8,
+    "peak_ankle": 11.5,
+    "peak_toe": 14.8,
+    "bones_cm": {
+     "left_knee-left_ankle": 40.1,
+     "right_knee-right_ankle": 40.1,
+     "left_ankle-left_toe": 20.2,
+     "right_ankle-right_toe": 20.2
+    },
+    "bone_range_cm": {
+     "left_knee-left_ankle": [
+      36.9,
+      47.2
+     ],
+     "right_knee-right_ankle": [
+      34.3,
+      44.7
+     ],
+     "left_ankle-left_toe": [
+      18.3,
+      27.1
+     ],
+     "right_ankle-right_toe": [
+      16.2,
+      23.0
+     ]
+    },
+    "sd_toe_cm": 7.0,
+    "sd_ankle_cm": 6.5,
+    "kept_feet": {
+     "live": [
+      72,
+      100
+     ],
+     "high_wide": [
+      69,
+      100
+     ],
+     "behind": [
+      76,
+      96
+     ],
+     "side_slow": [
+      248,
+      248
+     ],
+     "pitch_level": [
+      282,
+      292
+     ]
+    }
+   },
+   "pull": {
+    "toe": 2.99,
+    "ankle": 2.13
+   },
+   "loso": {
+    "all": [
+     2.87,
+     14.53
+    ],
+    "rest": [
+     2.41,
+     7.18
+    ],
+    "feet": [
+     6.47,
+     43.82
+    ],
+    "mean_capped_all": 5.56,
+    "mean_capped_feet": 10.73,
+    "folds": 5,
+    "real_time_folds": {
+     "all": [
+      3.75,
+      24.64
+     ],
+     "rest": [
+      3.05,
+      14.32
+     ],
+     "feet": [
+      12.98,
+      53.05
+     ]
+    },
+    "per_shot": {
+     "live": {
+      "all": [
+       4.19,
+       24.02
+      ],
+      "feet": [
+       11.8,
+       50.99
+      ]
+     },
+     "high_wide": {
+      "all": [
+       3.42,
+       28.58
+      ],
+      "feet": [
+       19.6,
+       58.77
+      ]
+     },
+     "behind": {
+      "all": [
+       3.84,
+       19.38
+      ],
+      "feet": [
+       10.11,
+       35.95
+      ]
+     },
+     "side_slow": {
+      "all": [
+       2.24,
+       8.77
+      ],
+      "feet": [
+       5.81,
+       45.52
+      ]
+     },
+     "pitch_level": {
+      "all": [
+       2.74,
+       7.69
+      ],
+      "feet": [
+       4.55,
+       16.19
+      ]
+     }
+    }
+   }
+  },
+  "c: feet from slow shots only": {
+   "name": "c: feet from slow shots only",
+   "score": {
+    "tuning toe": [
+     13.7,
+     24.5,
+     3.3,
+     14.8,
+     24
+    ],
+    "tuning ankle": [
+     4.2,
+     12.3,
+     1.3,
+     5.7,
+     26
+    ],
+    "tuning right_toe": [
+     15.5,
+     29.1,
+     3.9,
+     17.4,
+     13
+    ],
+    "tuning left_toe": [
+     10.6,
+     18.7,
+     3.2,
+     11.9,
+     11
+    ],
+    "tuning right_ankle": [
+     4.0,
+     6.3,
+     1.2,
+     4.2,
+     13
+    ],
+    "tuning left_ankle": [
+     4.8,
+     15.4,
+     1.5,
+     7.2,
+     13
+    ],
+    "tuning toe 2692-2697": 29.1,
+    "held_out toe": [
+     14.0,
+     25.3,
+     3.6,
+     15.3,
+     24
+    ],
+    "held_out ankle": [
+     5.5,
+     12.7,
+     1.5,
+     6.0,
+     26
+    ],
+    "held_out right_toe": [
+     14.4,
+     30.8,
+     3.3,
+     18.2,
+     13
+    ],
+    "held_out left_toe": [
+     13.4,
+     17.4,
+     3.8,
+     11.8,
+     11
+    ],
+    "held_out right_ankle": [
+     5.0,
+     8.4,
+     1.3,
+     5.1,
+     13
+    ],
+    "held_out left_ankle": [
+     6.1,
+     14.1,
+     1.8,
+     7.0,
+     13
+    ],
+    "held_out toe 2692-2697": 24.6,
+    "second_view toe": [
+     9.2,
+     15.0,
+     4.6,
+     10.0,
+     13
+    ],
+    "second_view ankle": [
+     5.8,
+     11.6,
+     2.9,
+     6.8,
+     20
+    ],
+    "second_view right_toe": [
+     7.4,
+     12.0,
+     3.7,
+     7.3,
+     7
+    ],
+    "second_view left_toe": [
+     14.5,
+     15.0,
+     6.8,
+     13.2,
+     6
+    ],
+    "second_view right_ankle": [
+     5.4,
+     9.2,
+     2.5,
+     5.6,
+     10
+    ],
+    "second_view left_ankle": [
+     7.7,
+     12.8,
+     3.5,
+     8.0,
+     10
+    ]
+   },
+   "physics": {
+    "standing_toe_cm": 6.7,
+    "ball_boot_cm": 7.3,
+    "peak_ankle": 12.5,
+    "peak_toe": 14.6,
+    "bones_cm": {
+     "left_knee-left_ankle": 44.2,
+     "right_knee-right_ankle": 43.7,
+     "left_ankle-left_toe": 24.8,
+     "right_ankle-right_toe": 24.6
+    },
+    "bone_range_cm": {
+     "left_knee-left_ankle": [
+      44.2,
+      44.3
+     ],
+     "right_knee-right_ankle": [
+      43.6,
+      43.7
+     ],
+     "left_ankle-left_toe": [
+      24.7,
+      24.8
+     ],
+     "right_ankle-right_toe": [
+      24.6,
+      24.6
+     ]
+    },
+    "sd_toe_cm": 9.9,
+    "sd_ankle_cm": 8.8,
+    "kept_feet": {
+     "live": [
+      0,
+      100
+     ],
+     "high_wide": [
+      0,
+      100
+     ],
+     "behind": [
+      0,
+      96
+     ],
+     "side_slow": [
+      248,
+      248
+     ],
+     "pitch_level": [
+      282,
+      292
+     ]
+    }
+   },
+   "pull": {
+    "toe": 1.09,
+    "ankle": 1.18
+   },
+   "loso": {
+    "all": [
+     2.97,
+     16.63
+    ],
+    "rest": [
+     2.43,
+     7.09
+    ],
+    "feet": [
+     10.98,
+     40.85
+    ],
+    "mean_capped_all": 6.11,
+    "mean_capped_feet": 12.93,
+    "folds": 5,
+    "real_time_folds": {
+     "all": [
+      3.96,
+      26.09
+     ],
+     "rest": [
+      3.06,
+      14.29
+     ],
+     "feet": [
+      14.02,
+      54.0
+     ]
+    },
+    "per_shot": {
+     "live": {
+      "all": [
+       4.4,
+       25.5
+      ],
+      "feet": [
+       15.58,
+       50.5
+      ]
+     },
+     "high_wide": {
+      "all": [
+       3.75,
+       31.29
+      ],
+      "feet": [
+       23.57,
+       60.08
+      ]
+     },
+     "behind": {
+      "all": [
+       3.91,
+       18.64
+      ],
+      "feet": [
+       10.28,
+       43.48
+      ]
+     },
+     "side_slow": {
+      "all": [
+       2.46,
+       16.71
+      ],
+      "feet": [
+       13.77,
+       35.33
+      ]
+     },
+     "pitch_level": {
+      "all": [
+       2.68,
+       7.81
+      ],
+      "feet": [
+       3.83,
+       14.71
+      ]
+     }
+    }
+   }
+  },
+  "d: no feet from live": {
+   "name": "d: no feet from live",
+   "score": {
+    "tuning toe": [
+     16.6,
+     27.0,
+     4.7,
+     17.5,
+     24
+    ],
+    "tuning ankle": [
+     6.2,
+     13.2,
+     2.0,
+     7.2,
+     26
+    ],
+    "tuning right_toe": [
+     19.7,
+     28.3,
+     4.9,
+     19.5,
+     13
+    ],
+    "tuning left_toe": [
+     11.6,
+     24.5,
+     3.7,
+     15.3,
+     11
+    ],
+    "tuning right_ankle": [
+     4.6,
+     6.8,
+     1.2,
+     4.7,
+     13
+    ],
+    "tuning left_ankle": [
+     11.0,
+     15.0,
+     2.7,
+     9.6,
+     13
+    ],
+    "tuning toe 2692-2697": 27.2,
+    "held_out toe": [
+     17.7,
+     28.4,
+     5.1,
+     18.9,
+     24
+    ],
+    "held_out ankle": [
+     7.5,
+     14.7,
+     2.2,
+     8.2,
+     26
+    ],
+    "held_out right_toe": [
+     19.7,
+     28.8,
+     6.2,
+     21.5,
+     13
+    ],
+    "held_out left_toe": [
+     17.1,
+     23.4,
+     4.4,
+     15.7,
+     11
+    ],
+    "held_out right_ankle": [
+     5.6,
+     9.0,
+     1.9,
+     6.8,
+     13
+    ],
+    "held_out left_ankle": [
+     10.0,
+     14.8,
+     2.6,
+     9.7,
+     13
+    ],
+    "held_out toe 2692-2697": 23.0,
+    "second_view toe": [
+     11.5,
+     15.6,
+     5.8,
+     11.1,
+     13
+    ],
+    "second_view ankle": [
+     6.7,
+     11.2,
+     3.3,
+     7.2,
+     20
+    ],
+    "second_view right_toe": [
+     8.5,
+     12.3,
+     4.3,
+     7.6,
+     7
+    ],
+    "second_view left_toe": [
+     14.6,
+     18.4,
+     7.2,
+     15.3,
+     6
+    ],
+    "second_view right_ankle": [
+     6.0,
+     9.6,
+     2.7,
+     5.9,
+     10
+    ],
+    "second_view left_ankle": [
+     8.4,
+     12.8,
+     3.9,
+     8.5,
+     10
+    ]
+   },
+   "physics": {
+    "standing_toe_cm": 6.5,
+    "ball_boot_cm": 4.0,
+    "peak_ankle": 12.3,
+    "peak_toe": 15.3,
+    "bones_cm": {
+     "left_knee-left_ankle": 42.3,
+     "right_knee-right_ankle": 41.7,
+     "left_ankle-left_toe": 21.2,
+     "right_ankle-right_toe": 21.1
+    },
+    "bone_range_cm": {
+     "left_knee-left_ankle": [
+      42.3,
+      42.4
+     ],
+     "right_knee-right_ankle": [
+      41.7,
+      41.8
+     ],
+     "left_ankle-left_toe": [
+      21.2,
+      21.2
+     ],
+     "right_ankle-right_toe": [
+      21.0,
+      21.1
+     ]
+    },
+    "sd_toe_cm": 7.0,
+    "sd_ankle_cm": 6.0,
+    "kept_feet": {
+     "live": [
+      0,
+      100
+     ],
+     "high_wide": [
+      67,
+      100
+     ],
+     "behind": [
+      78,
+      96
+     ],
+     "side_slow": [
+      248,
+      248
+     ],
+     "pitch_level": [
+      282,
+      292
+     ]
+    }
+   },
+   "pull": {
+    "toe": 2.24,
+    "ankle": 1.94
+   },
+   "loso": {
+    "all": [
+     2.85,
+     14.37
+    ],
+    "rest": [
+     2.42,
+     7.23
+    ],
+    "feet": [
+     6.2,
+     42.18
+    ],
+    "mean_capped_all": 5.53,
+    "mean_capped_feet": 10.5,
+    "folds": 5,
+    "real_time_folds": {
+     "all": [
+      3.83,
+      25.04
+     ],
+     "rest": [
+      3.08,
+      14.33
+     ],
+     "feet": [
+      13.18,
+      53.24
+     ]
+    },
+    "per_shot": {
+     "live": {
+      "all": [
+       4.11,
+       24.15
+      ],
+      "feet": [
+       12.21,
+       50.26
+      ]
+     },
+     "high_wide": {
+      "all": [
+       3.6,
+       29.14
+      ],
+      "feet": [
+       18.76,
+       59.51
+      ]
+     },
+     "behind": {
+      "all": [
+       3.93,
+       19.86
+      ],
+      "feet": [
+       9.57,
+       42.04
+      ]
+     },
+     "side_slow": {
+      "all": [
+       2.24,
+       7.7
+      ],
+      "feet": [
+       5.32,
+       40.21
+      ]
+     },
+     "pitch_level": {
+      "all": [
+       2.67,
+       7.49
+      ],
+      "feet": [
+       4.02,
+       14.07
+      ]
+     }
+    }
+   }
+  },
+  "d: no feet from high_wide": {
+   "name": "d: no feet from high_wide",
+   "score": {
+    "tuning toe": [
+     18.8,
+     28.5,
+     5.1,
+     19.8,
+     24
+    ],
+    "tuning ankle": [
+     8.0,
+     16.1,
+     2.2,
+     8.8,
+     26
+    ],
+    "tuning right_toe": [
+     20.0,
+     29.2,
+     5.8,
+     23.3,
+     13
+    ],
+    "tuning left_toe": [
+     12.0,
+     23.4,
+     4.3,
+     15.7,
+     11
+    ],
+    "tuning right_ankle": [
+     4.8,
+     13.4,
+     1.6,
+     7.1,
+     13
+    ],
+    "tuning left_ankle": [
+     8.7,
+     19.1,
+     2.3,
+     10.4,
+     13
+    ],
+    "tuning toe 2692-2697": 35.3,
+    "held_out toe": [
+     20.0,
+     32.6,
+     4.9,
+     20.4,
+     24
+    ],
+    "held_out ankle": [
+     8.6,
+     17.2,
+     2.6,
+     9.6,
+     26
+    ],
+    "held_out right_toe": [
+     21.6,
+     36.7,
+     7.0,
+     24.9,
+     13
+    ],
+    "held_out left_toe": [
+     13.9,
+     21.3,
+     4.8,
+     15.0,
+     11
+    ],
+    "held_out right_ankle": [
+     8.5,
+     13.7,
+     3.1,
+     9.0,
+     13
+    ],
+    "held_out left_ankle": [
+     8.6,
+     17.4,
+     2.4,
+     10.3,
+     13
+    ],
+    "held_out toe 2692-2697": 29.1,
+    "second_view toe": [
+     11.3,
+     14.8,
+     5.6,
+     10.3,
+     13
+    ],
+    "second_view ankle": [
+     6.5,
+     11.3,
+     3.3,
+     6.9,
+     20
+    ],
+    "second_view right_toe": [
+     8.5,
+     11.6,
+     4.3,
+     7.6,
+     7
+    ],
+    "second_view left_toe": [
+     13.7,
+     15.0,
+     6.3,
+     13.4,
+     6
+    ],
+    "second_view right_ankle": [
+     5.2,
+     10.3,
+     2.6,
+     5.6,
+     10
+    ],
+    "second_view left_ankle": [
+     8.7,
+     12.4,
+     4.3,
+     8.2,
+     10
+    ]
+   },
+   "physics": {
+    "standing_toe_cm": 8.0,
+    "ball_boot_cm": 5.5,
+    "peak_ankle": 11.6,
+    "peak_toe": 14.2,
+    "bones_cm": {
+     "left_knee-left_ankle": 40.9,
+     "right_knee-right_ankle": 40.6,
+     "left_ankle-left_toe": 21.0,
+     "right_ankle-right_toe": 21.0
+    },
+    "bone_range_cm": {
+     "left_knee-left_ankle": [
+      40.8,
+      41.0
+     ],
+     "right_knee-right_ankle": [
+      40.5,
+      40.7
+     ],
+     "left_ankle-left_toe": [
+      21.0,
+      21.1
+     ],
+     "right_ankle-right_toe": [
+      21.0,
+      21.1
+     ]
+    },
+    "sd_toe_cm": 6.6,
+    "sd_ankle_cm": 5.7,
+    "kept_feet": {
+     "live": [
+      72,
+      100
+     ],
+     "high_wide": [
+      0,
+      100
+     ],
+     "behind": [
+      75,
+      96
+     ],
+     "side_slow": [
+      248,
+      248
+     ],
+     "pitch_level": [
+      282,
+      292
+     ]
+    }
+   },
+   "pull": {
+    "toe": 2.61,
+    "ankle": 2.28
+   },
+   "loso": {
+    "all": [
+     2.88,
+     13.17
+    ],
+    "rest": [
+     2.4,
+     7.21
+    ],
+    "feet": [
+     6.5,
+     37.67
+    ],
+    "mean_capped_all": 5.42,
+    "mean_capped_feet": 10.24,
+    "folds": 5,
+    "real_time_folds": {
+     "all": [
+      3.93,
+      24.36
+     ],
+     "rest": [
+      3.09,
+      14.29
+     ],
+     "feet": [
+      12.89,
+      53.12
+     ]
+    },
+    "per_shot": {
+     "live": {
+      "all": [
+       4.62,
+       24.3
+      ],
+      "feet": [
+       12.57,
+       51.73
+      ]
+     },
+     "high_wide": {
+      "all": [
+       3.42,
+       28.48
+      ],
+      "feet": [
+       19.85,
+       58.4
+      ]
+     },
+     "behind": {
+      "all": [
+       4.08,
+       19.86
+      ],
+      "feet": [
+       10.56,
+       35.7
+      ]
+     },
+     "side_slow": {
+      "all": [
+       2.27,
+       8.11
+      ],
+      "feet": [
+       5.61,
+       17.88
+      ]
+     },
+     "pitch_level": {
+      "all": [
+       2.69,
+       7.72
+      ],
+      "feet": [
+       4.36,
+       14.28
+      ]
+     }
+    }
+   }
+  },
+  "d: no feet from behind": {
+   "name": "d: no feet from behind",
+   "score": {
+    "tuning toe": [
+     18.0,
+     26.7,
+     5.2,
+     19.3,
+     24
+    ],
+    "tuning ankle": [
+     7.2,
+     14.3,
+     2.2,
+     8.3,
+     26
+    ],
+    "tuning right_toe": [
+     20.5,
+     30.6,
+     5.4,
+     22.0,
+     13
+    ],
+    "tuning left_toe": [
+     12.8,
+     23.8,
+     4.2,
+     16.1,
+     11
+    ],
+    "tuning right_ankle": [
+     5.1,
+     11.5,
+     1.4,
+     6.6,
+     13
+    ],
+    "tuning left_ankle": [
+     7.8,
+     17.2,
+     2.6,
+     10.1,
+     13
+    ],
+    "tuning toe 2692-2697": 33.9,
+    "held_out toe": [
+     19.5,
+     31.2,
+     5.2,
+     20.6,
+     24
+    ],
+    "held_out ankle": [
+     8.8,
+     16.4,
+     2.6,
+     9.5,
+     26
+    ],
+    "held_out right_toe": [
+     23.8,
+     39.2,
+     7.9,
+     24.8,
+     13
+    ],
+    "held_out left_toe": [
+     16.7,
+     23.3,
+     4.6,
+     15.7,
+     11
+    ],
+    "held_out right_ankle": [
+     8.1,
+     12.7,
+     2.5,
+     9.2,
+     13
+    ],
+    "held_out left_ankle": [
+     9.2,
+     17.2,
+     2.7,
+     9.8,
+     13
+    ],
+    "held_out toe 2692-2697": 27.4,
+    "second_view toe": [
+     11.4,
+     12.8,
+     5.6,
+     9.8,
+     13
+    ],
+    "second_view ankle": [
+     7.1,
+     11.9,
+     3.5,
+     7.0,
+     20
+    ],
+    "second_view right_toe": [
+     6.1,
+     11.5,
+     3.0,
+     7.8,
+     7
+    ],
+    "second_view left_toe": [
+     12.4,
+     14.4,
+     6.3,
+     12.0,
+     6
+    ],
+    "second_view right_ankle": [
+     7.0,
+     11.6,
+     3.5,
+     6.5,
+     10
+    ],
+    "second_view left_ankle": [
+     7.2,
+     11.9,
+     3.5,
+     7.5,
+     10
+    ]
+   },
+   "physics": {
+    "standing_toe_cm": 9.1,
+    "ball_boot_cm": 9.1,
+    "peak_ankle": 11.5,
+    "peak_toe": 15.0,
+    "bones_cm": {
+     "left_knee-left_ankle": 40.7,
+     "right_knee-right_ankle": 40.1,
+     "left_ankle-left_toe": 20.4,
+     "right_ankle-right_toe": 20.3
+    },
+    "bone_range_cm": {
+     "left_knee-left_ankle": [
+      40.7,
+      40.8
+     ],
+     "right_knee-right_ankle": [
+      40.0,
+      40.2
+     ],
+     "left_ankle-left_toe": [
+      20.4,
+      20.5
+     ],
+     "right_ankle-right_toe": [
+      20.3,
+      20.4
+     ]
+    },
+    "sd_toe_cm": 6.7,
+    "sd_ankle_cm": 5.7,
+    "kept_feet": {
+     "live": [
+      76,
+      100
+     ],
+     "high_wide": [
+      66,
+      100
+     ],
+     "behind": [
+      0,
+      96
+     ],
+     "side_slow": [
+      248,
+      248
+     ],
+     "pitch_level": [
+      282,
+      292
+     ]
+    }
+   },
+   "pull": {
+    "toe": 2.74,
+    "ankle": 2.11
+   },
+   "loso": {
+    "all": [
+     2.8,
+     14.25
+    ],
+    "rest": [
+     2.43,
+     7.02
+    ],
+    "feet": [
+     6.29,
+     38.67
+    ],
+    "mean_capped_all": 5.46,
+    "mean_capped_feet": 10.41,
+    "folds": 5,
+    "real_time_folds": {
+     "all": [
+      3.79,
+      24.77
+     ],
+     "rest": [
+      3.07,
+      14.32
+     ],
+     "feet": [
+      13.93,
+      52.92
+     ]
+    },
+    "per_shot": {
+     "live": {
+      "all": [
+       4.09,
+       24.86
+      ],
+      "feet": [
+       13.23,
+       50.37
+      ]
+     },
+     "high_wide": {
+      "all": [
+       3.42,
+       28.54
+      ],
+      "feet": [
+       19.09,
+       59.28
+      ]
+     },
+     "behind": {
+      "all": [
+       3.86,
+       19.46
+      ],
+      "feet": [
+       9.98,
+       35.74
+      ]
+     },
+     "side_slow": {
+      "all": [
+       2.25,
+       7.96
+      ],
+      "feet": [
+       5.12,
+       27.38
+      ]
+     },
+     "pitch_level": {
+      "all": [
+       2.71,
+       8.04
+      ],
+      "feet": [
+       4.38,
+       17.18
+      ]
+     }
+    }
+   }
+  },
+  "e: robust scale of feet x0.5": {
+   "name": "e: robust scale of feet x0.5",
+   "score": {
+    "tuning toe": [
+     17.2,
+     25.2,
+     4.8,
+     18.0,
+     24
+    ],
+    "tuning ankle": [
+     6.0,
+     12.6,
+     1.7,
+     7.4,
+     26
+    ],
+    "tuning right_toe": [
+     20.5,
+     29.0,
+     5.7,
+     21.1,
+     13
+    ],
+    "tuning left_toe": [
+     11.7,
+     19.9,
+     3.9,
+     14.3,
+     11
+    ],
+    "tuning right_ankle": [
+     4.9,
+     9.2,
+     1.7,
+     5.9,
+     13
+    ],
+    "tuning left_ankle": [
+     7.4,
+     16.8,
+     1.8,
+     8.8,
+     13
+    ],
+    "tuning toe 2692-2697": 31.1,
+    "held_out toe": [
+     17.4,
+     31.5,
+     4.7,
+     18.9,
+     24
+    ],
+    "held_out ankle": [
+     7.7,
+     15.2,
+     2.3,
+     8.2,
+     26
+    ],
+    "held_out right_toe": [
+     19.9,
+     35.1,
+     6.8,
+     23.1,
+     13
+    ],
+    "held_out left_toe": [
+     15.4,
+     21.1,
+     4.3,
+     14.0,
+     11
+    ],
+    "held_out right_ankle": [
+     7.6,
+     9.8,
+     2.2,
+     7.9,
+     13
+    ],
+    "held_out left_ankle": [
+     7.9,
+     16.0,
+     2.3,
+     8.5,
+     13
+    ],
+    "held_out toe 2692-2697": 25.4,
+    "second_view toe": [
+     10.6,
+     13.9,
+     5.4,
+     9.5,
+     13
+    ],
+    "second_view ankle": [
+     7.2,
+     11.5,
+     3.7,
+     6.9,
+     20
+    ],
+    "second_view right_toe": [
+     6.7,
+     11.9,
+     3.4,
+     7.3,
+     7
+    ],
+    "second_view left_toe": [
+     11.6,
+     14.0,
+     5.9,
+     12.1,
+     6
+    ],
+    "second_view right_ankle": [
+     5.7,
+     11.3,
+     2.9,
+     6.1,
+     10
+    ],
+    "second_view left_ankle": [
+     8.2,
+     11.5,
+     4.1,
+     7.8,
+     10
+    ]
+   },
+   "physics": {
+    "standing_toe_cm": 7.2,
+    "ball_boot_cm": 6.2,
+    "peak_ankle": 11.2,
+    "peak_toe": 14.6,
+    "bones_cm": {
+     "left_knee-left_ankle": 41.4,
+     "right_knee-right_ankle": 40.9,
+     "left_ankle-left_toe": 20.8,
+     "right_ankle-right_toe": 20.9
+    },
+    "bone_range_cm": {
+     "left_knee-left_ankle": [
+      41.3,
+      41.5
+     ],
+     "right_knee-right_ankle": [
+      40.8,
+      40.9
+     ],
+     "left_ankle-left_toe": [
+      20.8,
+      20.9
+     ],
+     "right_ankle-right_toe": [
+      20.9,
+      21.0
+     ]
+    },
+    "sd_toe_cm": 6.7,
+    "sd_ankle_cm": 5.7,
+    "kept_feet": {
+     "live": [
+      70,
+      100
+     ],
+     "high_wide": [
+      65,
+      100
+     ],
+     "behind": [
+      77,
+      96
+     ],
+     "side_slow": [
+      248,
+      248
+     ],
+     "pitch_level": [
+      282,
+      292
+     ]
+    }
+   },
+   "pull": {
+    "toe": 2.21,
+    "ankle": 1.87
+   },
+   "loso": {
+    "all": [
+     2.77,
+     13.71
+    ],
+    "rest": [
+     2.37,
+     7.05
+    ],
+    "feet": [
+     5.79,
+     39.02
+    ],
+    "mean_capped_all": 5.38,
+    "mean_capped_feet": 10.06,
+    "folds": 5,
+    "real_time_folds": {
+     "all": [
+      3.79,
+      24.74
+     ],
+     "rest": [
+      3.05,
+      14.25
+     ],
+     "feet": [
+      12.79,
+      52.99
+     ]
+    },
+    "per_shot": {
+     "live": {
+      "all": [
+       4.13,
+       24.03
+      ],
+      "feet": [
+       12.0,
+       52.02
+      ]
+     },
+     "high_wide": {
+      "all": [
+       3.41,
+       29.0
+      ],
+      "feet": [
+       19.44,
+       58.18
+      ]
+     },
+     "behind": {
+      "all": [
+       3.84,
+       18.58
+      ],
+      "feet": [
+       9.69,
+       38.05
+      ]
+     },
+     "side_slow": {
+      "all": [
+       2.24,
+       7.59
+      ],
+      "feet": [
+       4.91,
+       25.87
+      ]
+     },
+     "pitch_level": {
+      "all": [
+       2.63,
+       7.26
+      ],
+      "feet": [
+       3.76,
+       13.8
+      ]
+     }
+    }
+   }
+  },
+  "e: robust scale x0.33, reject at 2.5": {
+   "name": "e: robust scale x0.33, reject at 2.5",
+   "score": {
+    "tuning toe": [
+     15.9,
+     23.5,
+     4.1,
+     16.0,
+     24
+    ],
+    "tuning ankle": [
+     4.9,
+     10.8,
+     1.3,
+     6.0,
+     26
+    ],
+    "tuning right_toe": [
+     19.3,
+     25.5,
+     5.1,
+     18.4,
+     13
+    ],
+    "tuning left_toe": [
+     10.9,
+     19.2,
+     3.6,
+     13.2,
+     11
+    ],
+    "tuning right_ankle": [
+     3.3,
+     6.7,
+     1.2,
+     4.3,
+     13
+    ],
+    "tuning left_ankle": [
+     6.1,
+     17.2,
+     1.5,
+     7.8,
+     13
+    ],
+    "tuning toe 2692-2697": 25.3,
+    "held_out toe": [
+     15.1,
+     27.6,
+     4.1,
+     16.6,
+     24
+    ],
+    "held_out ankle": [
+     5.9,
+     12.9,
+     1.6,
+     6.5,
+     26
+    ],
+    "held_out right_toe": [
+     19.3,
+     28.6,
+     4.4,
+     19.6,
+     13
+    ],
+    "held_out left_toe": [
+     14.7,
+     20.8,
+     3.8,
+     13.0,
+     11
+    ],
+    "held_out right_ankle": [
+     4.3,
+     9.1,
+     1.3,
+     5.4,
+     13
+    ],
+    "held_out left_ankle": [
+     6.5,
+     15.4,
+     1.9,
+     7.6,
+     13
+    ],
+    "held_out toe 2692-2697": 21.0,
+    "second_view toe": [
+     9.9,
+     14.2,
+     5.0,
+     8.8,
+     13
+    ],
+    "second_view ankle": [
+     7.3,
+     11.3,
+     3.5,
+     6.9,
+     20
+    ],
+    "second_view right_toe": [
+     5.4,
+     11.8,
+     2.7,
+     6.8,
+     7
+    ],
+    "second_view left_toe": [
+     11.0,
+     13.4,
+     5.5,
+     11.1,
+     6
+    ],
+    "second_view right_ankle": [
+     5.7,
+     11.7,
+     2.6,
+     6.2,
+     10
+    ],
+    "second_view left_ankle": [
+     7.6,
+     10.5,
+     3.8,
+     7.6,
+     10
+    ]
+   },
+   "physics": {
+    "standing_toe_cm": 5.9,
+    "ball_boot_cm": 6.2,
+    "peak_ankle": 11.9,
+    "peak_toe": 14.9,
+    "bones_cm": {
+     "left_knee-left_ankle": 42.1,
+     "right_knee-right_ankle": 41.9,
+     "left_ankle-left_toe": 20.9,
+     "right_ankle-right_toe": 21.0
+    },
+    "bone_range_cm": {
+     "left_knee-left_ankle": [
+      42.1,
+      42.2
+     ],
+     "right_knee-right_ankle": [
+      41.8,
+      41.9
+     ],
+     "left_ankle-left_toe": [
+      20.9,
+      20.9
+     ],
+     "right_ankle-right_toe": [
+      21.0,
+      21.0
+     ]
+    },
+    "sd_toe_cm": 7.2,
+    "sd_ankle_cm": 6.1,
+    "kept_feet": {
+     "live": [
+      52,
+      100
+     ],
+     "high_wide": [
+      56,
+      100
+     ],
+     "behind": [
+      69,
+      96
+     ],
+     "side_slow": [
+      248,
+      248
+     ],
+     "pitch_level": [
+      282,
+      292
+     ]
+    }
+   },
+   "pull": {
+    "toe": 1.61,
+    "ankle": 1.33
+   },
+   "loso": {
+    "all": [
+     2.74,
+     13.76
+    ],
+    "rest": [
+     2.37,
+     7.11
+    ],
+    "feet": [
+     5.54,
+     40.14
+    ],
+    "mean_capped_all": 5.33,
+    "mean_capped_feet": 9.89,
+    "folds": 5,
+    "real_time_folds": {
+     "all": [
+      3.79,
+      25.3
+     ],
+     "rest": [
+      3.07,
+      14.3
+     ],
+     "feet": [
+      13.42,
+      53.24
+     ]
+    },
+    "per_shot": {
+     "live": {
+      "all": [
+       4.07,
+       24.02
+      ],
+      "feet": [
+       12.15,
+       52.06
+      ]
+     },
+     "high_wide": {
+      "all": [
+       3.39,
+       29.47
+      ],
+      "feet": [
+       19.19,
+       57.32
+      ]
+     },
+     "behind": {
+      "all": [
+       3.93,
+       19.04
+      ],
+      "feet": [
+       9.46,
+       43.3
+      ]
+     },
+     "side_slow": {
+      "all": [
+       2.17,
+       7.45
+      ],
+      "feet": [
+       4.34,
+       18.75
+      ]
+     },
+     "pitch_level": {
+      "all": [
+       2.59,
+       7.16
+      ],
+      "feet": [
+       3.4,
+       13.38
+      ]
+     }
+    }
+   }
+  },
+  "f: legs' left/right from slow-shot body": {
+   "name": "f: legs' left/right from slow-shot body",
+   "score": {
+    "tuning toe": [
+     19.3,
+     28.5,
+     5.3,
+     20.0,
+     24
+    ],
+    "tuning ankle": [
+     7.9,
+     15.8,
+     2.0,
+     8.7,
+     26
+    ],
+    "tuning right_toe": [
+     20.9,
+     32.1,
+     5.8,
+     23.2,
+     13
+    ],
+    "tuning left_toe": [
+     12.8,
+     23.7,
+     4.2,
+     16.2,
+     11
+    ],
+    "tuning right_ankle": [
+     4.9,
+     12.2,
+     1.5,
+     7.3,
+     13
+    ],
+    "tuning left_ankle": [
+     8.1,
+     18.0,
+     2.6,
+     10.1,
+     13
+    ],
+    "tuning toe 2692-2697": 35.2,
+    "held_out toe": [
+     20.1,
+     36.9,
+     5.1,
+     21.4,
+     24
+    ],
+    "held_out ankle": [
+     10.3,
+     16.3,
+     2.8,
+     10.1,
+     26
+    ],
+    "held_out right_toe": [
+     23.6,
+     40.4,
+     8.0,
+     26.0,
+     13
+    ],
+    "held_out left_toe": [
+     17.2,
+     23.5,
+     4.9,
+     15.9,
+     11
+    ],
+    "held_out right_ankle": [
+     10.5,
+     13.1,
+     3.0,
+     10.1,
+     13
+    ],
+    "held_out left_ankle": [
+     9.4,
+     16.9,
+     2.7,
+     10.2,
+     13
+    ],
+    "held_out toe 2692-2697": 29.1,
+    "second_view toe": [
+     11.2,
+     15.9,
+     5.6,
+     10.7,
+     13
+    ],
+    "second_view ankle": [
+     7.2,
+     11.3,
+     3.6,
+     7.2,
+     20
+    ],
+    "second_view right_toe": [
+     8.6,
+     12.9,
+     4.3,
+     8.3,
+     7
+    ],
+    "second_view left_toe": [
+     12.7,
+     16.3,
+     6.4,
+     13.5,
+     6
+    ],
+    "second_view right_ankle": [
+     6.3,
+     11.1,
+     3.0,
+     6.4,
+     10
+    ],
+    "second_view left_ankle": [
+     8.6,
+     11.9,
+     4.3,
+     8.0,
+     10
+    ]
+   },
+   "physics": {
+    "standing_toe_cm": 8.9,
+    "ball_boot_cm": 6.0,
+    "peak_ankle": 11.2,
+    "peak_toe": 14.8,
+    "bones_cm": {
+     "left_knee-left_ankle": 40.7,
+     "right_knee-right_ankle": 40.2,
+     "left_ankle-left_toe": 20.5,
+     "right_ankle-right_toe": 20.5
+    },
+    "bone_range_cm": {
+     "left_knee-left_ankle": [
+      40.6,
+      40.8
+     ],
+     "right_knee-right_ankle": [
+      40.0,
+      40.3
+     ],
+     "left_ankle-left_toe": [
+      20.4,
+      20.5
+     ],
+     "right_ankle-right_toe": [
+      20.4,
+      20.5
+     ]
+    },
+    "sd_toe_cm": 6.2,
+    "sd_ankle_cm": 5.4,
+    "kept_feet": {
+     "live": [
+      72,
+      100
+     ],
+     "high_wide": [
+      69,
+      100
+     ],
+     "behind": [
+      76,
+      96
+     ],
+     "side_slow": [
+      248,
+      248
+     ],
+     "pitch_level": [
+      282,
+      292
+     ]
+    }
+   },
+   "pull": {
+    "toe": 2.88,
+    "ankle": 2.25
+   },
+   "loso": {
+    "all": [
+     3.67,
+     24.26
+    ],
+    "rest": [
+     3.04,
+     14.34
+    ],
+    "feet": [
+     11.07,
+     53.1
+    ],
+    "mean_capped_all": 7.7,
+    "mean_capped_feet": 14.21,
+    "folds": 3,
+    "real_time_folds": {
+     "all": [
+      3.67,
+      24.26
+     ],
+     "rest": [
+      3.04,
+      14.34
+     ],
+     "feet": [
+      11.07,
+      53.1
+     ]
+    },
+    "per_shot": {
+     "live": {
+      "all": [
+       3.98,
+       24.1
+      ],
+      "feet": [
+       11.5,
+       52.04
+      ]
+     },
+     "high_wide": {
+      "all": [
+       3.42,
+       28.44
+      ],
+      "feet": [
+       19.24,
+       58.41
+      ]
+     },
+     "behind": {
+      "all": [
+       3.69,
+       16.7
+      ],
+      "feet": [
+       5.68,
+       36.36
+      ]
+     }
+    }
+   }
+  },
+  "g: foot weights from left-out errors": {
+   "name": "g: foot weights from left-out errors",
+   "score": {
+    "tuning toe": [
+     20.6,
+     33.3,
+     5.3,
+     21.8,
+     24
+    ],
+    "tuning ankle": [
+     9.6,
+     20.4,
+     2.9,
+     11.0,
+     26
+    ],
+    "tuning right_toe": [
+     22.2,
+     40.1,
+     6.5,
+     26.1,
+     13
+    ],
+    "tuning left_toe": [
+     13.8,
+     21.8,
+     5.1,
+     16.6,
+     11
+    ],
+    "tuning right_ankle": [
+     7.3,
+     15.5,
+     2.4,
+     9.2,
+     13
+    ],
+    "tuning left_ankle": [
+     10.3,
+     25.5,
+     3.1,
+     12.8,
+     13
+    ],
+    "tuning toe 2692-2697": 37.9,
+    "held_out toe": [
+     19.3,
+     43.1,
+     5.5,
+     23.1,
+     24
+    ],
+    "held_out ankle": [
+     9.3,
+     22.3,
+     3.0,
+     11.9,
+     26
+    ],
+    "held_out right_toe": [
+     28.1,
+     46.7,
+     7.2,
+     28.3,
+     13
+    ],
+    "held_out left_toe": [
+     15.2,
+     23.2,
+     5.3,
+     17.0,
+     11
+    ],
+    "held_out right_ankle": [
+     9.1,
+     18.7,
+     3.0,
+     11.0,
+     13
+    ],
+    "held_out left_ankle": [
+     9.4,
+     23.6,
+     3.3,
+     12.8,
+     13
+    ],
+    "held_out toe 2692-2697": 33.4,
+    "second_view toe": [
+     13.1,
+     15.2,
+     5.8,
+     11.5,
+     13
+    ],
+    "second_view ankle": [
+     7.3,
+     12.5,
+     3.5,
+     6.9,
+     20
+    ],
+    "second_view right_toe": [
+     9.7,
+     14.9,
+     4.9,
+     9.4,
+     7
+    ],
+    "second_view left_toe": [
+     14.1,
+     15.2,
+     6.9,
+     13.9,
+     6
+    ],
+    "second_view right_ankle": [
+     4.9,
+     8.7,
+     2.1,
+     5.1,
+     10
+    ],
+    "second_view left_ankle": [
+     8.5,
+     12.8,
+     4.3,
+     8.7,
+     10
+    ]
+   },
+   "physics": {
+    "standing_toe_cm": 7.7,
+    "ball_boot_cm": 4.0,
+    "peak_ankle": 11.4,
+    "peak_toe": 14.0,
+    "bones_cm": {
+     "left_knee-left_ankle": 40.2,
+     "right_knee-right_ankle": 40.1,
+     "left_ankle-left_toe": 21.4,
+     "right_ankle-right_toe": 21.4
+    },
+    "bone_range_cm": {
+     "left_knee-left_ankle": [
+      40.2,
+      40.3
+     ],
+     "right_knee-right_ankle": [
+      40.0,
+      40.1
+     ],
+     "left_ankle-left_toe": [
+      21.4,
+      21.4
+     ],
+     "right_ankle-right_toe": [
+      21.4,
+      21.5
+     ]
+    },
+    "sd_toe_cm": 8.9,
+    "sd_ankle_cm": 8.0,
+    "kept_feet": {
+     "live": [
+      86,
+      100
+     ],
+     "high_wide": [
+      96,
+      100
+     ],
+     "behind": [
+      88,
+      96
+     ],
+     "side_slow": [
+      248,
+      248
+     ],
+     "pitch_level": [
+      284,
+      292
+     ]
+    }
+   },
+   "pull": {
+    "toe": 2.96,
+    "ankle": 2.74
+   },
+   "loso": {
+    "all": [
+     3.0,
+     13.75
+    ],
+    "rest": [
+     2.4,
+     7.17
+    ],
+    "feet": [
+     6.65,
+     39.63
+    ],
+    "mean_capped_all": 5.58,
+    "mean_capped_feet": 10.81,
+    "folds": 5,
+    "real_time_folds": {
+     "all": [
+      3.9,
+      24.23
+     ],
+     "rest": [
+      3.08,
+      14.36
+     ],
+     "feet": [
+      12.9,
+      52.82
+     ]
+    },
+    "per_shot": {
+     "live": {
+      "all": [
+       4.65,
+       23.75
+      ],
+      "feet": [
+       11.54,
+       49.67
+      ]
+     },
+     "high_wide": {
+      "all": [
+       3.45,
+       29.03
+      ],
+      "feet": [
+       18.17,
+       57.87
+      ]
+     },
+     "behind": {
+      "all": [
+       3.98,
+       18.33
+      ],
+      "feet": [
+       10.84,
+       36.21
+      ]
+     },
+     "side_slow": {
+      "all": [
+       2.35,
+       9.92
+      ],
+      "feet": [
+       7.02,
+       35.43
+      ]
+     },
+     "pitch_level": {
+      "all": [
+       2.83,
+       6.78
+      ],
+      "feet": [
+       4.78,
+       11.54
+      ]
+     }
+    }
+   }
+  },
+  "g: all weights from left-out errors": {
+   "name": "g: all weights from left-out errors",
+   "score": {
+    "tuning toe": [
+     20.7,
+     33.5,
+     5.3,
+     21.8,
+     24
+    ],
+    "tuning ankle": [
+     9.8,
+     20.2,
+     2.9,
+     10.9,
+     26
+    ],
+    "tuning right_toe": [
+     22.2,
+     40.1,
+     6.5,
+     26.2,
+     13
+    ],
+    "tuning left_toe": [
+     13.8,
+     21.8,
+     5.1,
+     16.6,
+     11
+    ],
+    "tuning right_ankle": [
+     7.9,
+     15.9,
+     2.4,
+     9.2,
+     13
+    ],
+    "tuning left_ankle": [
+     10.2,
+     25.2,
+     3.1,
+     12.6,
+     13
+    ],
+    "tuning toe 2692-2697": 37.8,
+    "held_out toe": [
+     19.3,
+     43.3,
+     5.5,
+     23.2,
+     24
+    ],
+    "held_out ankle": [
+     9.4,
+     22.1,
+     3.1,
+     11.8,
+     26
+    ],
+    "held_out right_toe": [
+     28.1,
+     46.7,
+     7.3,
+     28.4,
+     13
+    ],
+    "held_out left_toe": [
+     15.1,
+     23.3,
+     5.3,
+     17.0,
+     11
+    ],
+    "held_out right_ankle": [
+     9.3,
+     18.5,
+     3.0,
+     11.0,
+     13
+    ],
+    "held_out left_ankle": [
+     9.4,
+     23.4,
+     3.2,
+     12.6,
+     13
+    ],
+    "held_out toe 2692-2697": 33.4,
+    "second_view toe": [
+     13.1,
+     15.2,
+     5.8,
+     11.4,
+     13
+    ],
+    "second_view ankle": [
+     7.1,
+     12.5,
+     3.5,
+     6.8,
+     20
+    ],
+    "second_view right_toe": [
+     9.7,
+     14.9,
+     4.9,
+     9.4,
+     7
+    ],
+    "second_view left_toe": [
+     14.1,
+     15.1,
+     6.9,
+     13.9,
+     6
+    ],
+    "second_view right_ankle": [
+     4.9,
+     8.7,
+     2.1,
+     5.0,
+     10
+    ],
+    "second_view left_ankle": [
+     8.1,
+     12.8,
+     4.1,
+     8.6,
+     10
+    ]
+   },
+   "physics": {
+    "standing_toe_cm": 7.7,
+    "ball_boot_cm": 4.0,
+    "peak_ankle": 11.4,
+    "peak_toe": 14.0,
+    "bones_cm": {
+     "left_knee-left_ankle": 40.0,
+     "right_knee-right_ankle": 39.9,
+     "left_ankle-left_toe": 21.4,
+     "right_ankle-right_toe": 21.4
+    },
+    "bone_range_cm": {
+     "left_knee-left_ankle": [
+      40.0,
+      40.0
+     ],
+     "right_knee-right_ankle": [
+      39.8,
+      39.9
+     ],
+     "left_ankle-left_toe": [
+      21.4,
+      21.4
+     ],
+     "right_ankle-right_toe": [
+      21.4,
+      21.5
+     ]
+    },
+    "sd_toe_cm": 8.9,
+    "sd_ankle_cm": 8.0,
+    "kept_feet": {
+     "live": [
+      86,
+      100
+     ],
+     "high_wide": [
+      96,
+      100
+     ],
+     "behind": [
+      88,
+      96
+     ],
+     "side_slow": [
+      248,
+      248
+     ],
+     "pitch_level": [
+      284,
+      292
+     ]
+    }
+   },
+   "pull": {
+    "toe": 2.95,
+    "ankle": 2.76
+   },
+   "loso": {
+    "all": [
+     3.07,
+     13.59
+    ],
+    "rest": [
+     2.43,
+     7.3
+    ],
+    "feet": [
+     7.05,
+     37.1
+    ],
+    "mean_capped_all": 5.63,
+    "mean_capped_feet": 10.87,
+    "folds": 5,
+    "real_time_folds": {
+     "all": [
+      3.95,
+      24.4
+     ],
+     "rest": [
+      3.09,
+      14.46
+     ],
+     "feet": [
+      12.78,
+      52.85
+     ]
+    },
+    "per_shot": {
+     "live": {
+      "all": [
+       4.57,
+       23.77
+      ],
+      "feet": [
+       11.58,
+       49.69
+      ]
+     },
+     "high_wide": {
+      "all": [
+       3.62,
+       28.68
+      ],
+      "feet": [
+       18.14,
+       57.97
+      ]
+     },
+     "behind": {
+      "all": [
+       3.94,
+       18.38
+      ],
+      "feet": [
+       11.19,
+       36.17
+      ]
+     },
+     "side_slow": {
+      "all": [
+       2.38,
+       9.5
+      ],
+      "feet": [
+       6.89,
+       29.4
+      ]
+     },
+     "pitch_level": {
+      "all": [
+       2.99,
+       7.68
+      ],
+      "feet": [
+       5.17,
+       13.48
+      ]
+     }
+    }
+   }
+  },
+  "h: slow shots' feet at full weight (no sqrt3)": {
+   "name": "h: slow shots' feet at full weight (no sqrt3)",
+   "score": {
+    "tuning toe": [
+     15.9,
+     22.9,
+     4.4,
+     17.3,
+     24
+    ],
+    "tuning ankle": [
+     5.5,
+     13.1,
+     1.8,
+     6.5,
+     26
+    ],
+    "tuning right_toe": [
+     17.9,
+     29.0,
+     5.1,
+     20.0,
+     13
+    ],
+    "tuning left_toe": [
+     11.5,
+     20.8,
+     3.8,
+     14.1,
+     11
+    ],
+    "tuning right_ankle": [
+     4.6,
+     7.5,
+     1.3,
+     5.0,
+     13
+    ],
+    "tuning left_ankle": [
+     6.3,
+     14.1,
+     2.0,
+     8.0,
+     13
+    ],
+    "tuning toe 2692-2697": 32.0,
+    "held_out toe": [
+     16.0,
+     31.6,
+     4.5,
+     18.0,
+     24
+    ],
+    "held_out ankle": [
+     7.1,
+     12.6,
+     2.1,
+     7.1,
+     26
+    ],
+    "held_out right_toe": [
+     17.8,
+     35.5,
+     6.2,
+     21.9,
+     13
+    ],
+    "held_out left_toe": [
+     14.2,
+     19.5,
+     4.3,
+     13.5,
+     11
+    ],
+    "held_out right_ankle": [
+     7.1,
+     9.4,
+     2.2,
+     7.0,
+     13
+    ],
+    "held_out left_ankle": [
+     7.0,
+     12.8,
+     1.8,
+     7.3,
+     13
+    ],
+    "held_out toe 2692-2697": 26.8,
+    "second_view toe": [
+     10.8,
+     13.3,
+     5.0,
+     9.4,
+     13
+    ],
+    "second_view ankle": [
+     6.1,
+     10.6,
+     3.1,
+     6.5,
+     20
+    ],
+    "second_view right_toe": [
+     5.9,
+     11.0,
+     3.0,
+     6.7,
+     7
+    ],
+    "second_view left_toe": [
+     12.4,
+     14.2,
+     6.0,
+     12.5,
+     6
+    ],
+    "second_view right_ankle": [
+     5.7,
+     10.1,
+     2.9,
+     5.6,
+     10
+    ],
+    "second_view left_ankle": [
+     6.7,
+     11.9,
+     3.4,
+     7.5,
+     10
+    ]
+   },
+   "physics": {
+    "standing_toe_cm": 6.5,
+    "ball_boot_cm": 4.8,
+    "peak_ankle": 11.6,
+    "peak_toe": 15.1,
+    "bones_cm": {
+     "left_knee-left_ankle": 41.6,
+     "right_knee-right_ankle": 41.0,
+     "left_ankle-left_toe": 20.9,
+     "right_ankle-right_toe": 21.1
+    },
+    "bone_range_cm": {
+     "left_knee-left_ankle": [
+      41.5,
+      41.7
+     ],
+     "right_knee-right_ankle": [
+      40.9,
+      41.1
+     ],
+     "left_ankle-left_toe": [
+      20.8,
+      20.9
+     ],
+     "right_ankle-right_toe": [
+      21.0,
+      21.2
+     ]
+    },
+    "sd_toe_cm": 5.1,
+    "sd_ankle_cm": 4.5,
+    "kept_feet": {
+     "live": [
+      68,
+      100
+     ],
+     "high_wide": [
+      65,
+      100
+     ],
+     "behind": [
+      76,
+      96
+     ],
+     "side_slow": [
+      248,
+      248
+     ],
+     "pitch_level": [
+      282,
+      292
+     ]
+    }
+   },
+   "pull": {
+    "toe": 1.78,
+    "ankle": 1.56
+   },
+   "loso": {
+    "all": [
+     2.8,
+     13.44
+    ],
+    "rest": [
+     2.42,
+     7.04
+    ],
+    "feet": [
+     5.56,
+     40.61
+    ],
+    "mean_capped_all": 5.38,
+    "mean_capped_feet": 10.06,
+    "folds": 5,
+    "real_time_folds": {
+     "all": [
+      3.86,
+      25.36
+     ],
+     "rest": [
+      3.07,
+      14.27
+     ],
+     "feet": [
+      12.64,
+      53.0
+     ]
+    },
+    "per_shot": {
+     "live": {
+      "all": [
+       4.14,
+       24.25
+      ],
+      "feet": [
+       12.22,
+       51.36
+      ]
+     },
+     "high_wide": {
+      "all": [
+       3.49,
+       28.78
+      ],
+      "feet": [
+       19.79,
+       58.41
+      ]
+     },
+     "behind": {
+      "all": [
+       3.97,
+       18.53
+      ],
+      "feet": [
+       9.11,
+       38.38
+      ]
+     },
+     "side_slow": {
+      "all": [
+       2.24,
+       7.06
+      ],
+      "feet": [
+       4.63,
+       35.27
+      ]
+     },
+     "pitch_level": {
+      "all": [
+       2.64,
+       7.49
+      ],
+      "feet": [
+       3.86,
+       14.06
+      ]
+     }
+    }
+   }
+  },
+  "h: slow shots' feet, 2D noise 1.5 %": {
+   "name": "h: slow shots' feet, 2D noise 1.5 %",
+   "score": {
+    "tuning toe": [
+     14.5,
+     20.2,
+     3.8,
+     14.5,
+     24
+    ],
+    "tuning ankle": [
+     4.2,
+     8.5,
+     1.1,
+     4.8,
+     26
+    ],
+    "tuning right_toe": [
+     16.2,
+     20.3,
+     4.1,
+     16.6,
+     13
+    ],
+    "tuning left_toe": [
+     10.2,
+     18.6,
+     3.4,
+     12.1,
+     11
+    ],
+    "tuning right_ankle": [
+     3.5,
+     5.5,
+     1.1,
+     3.7,
+     13
+    ],
+    "tuning left_ankle": [
+     4.9,
+     10.4,
+     1.4,
+     5.8,
+     13
+    ],
+    "tuning toe 2692-2697": 22.5,
+    "held_out toe": [
+     13.2,
+     21.7,
+     4.0,
+     14.5,
+     24
+    ],
+    "held_out ankle": [
+     3.7,
+     8.9,
+     1.1,
+     4.9,
+     26
+    ],
+    "held_out right_toe": [
+     14.5,
+     24.6,
+     4.4,
+     17.1,
+     13
+    ],
+    "held_out left_toe": [
+     12.6,
+     17.8,
+     3.0,
+     11.4,
+     11
+    ],
+    "held_out right_ankle": [
+     3.4,
+     7.4,
+     1.0,
+     4.5,
+     13
+    ],
+    "held_out left_ankle": [
+     4.0,
+     9.1,
+     1.1,
+     5.3,
+     13
+    ],
+    "held_out toe 2692-2697": 18.2,
+    "second_view toe": [
+     9.3,
+     12.6,
+     4.7,
+     8.2,
+     13
+    ],
+    "second_view ankle": [
+     5.7,
+     10.5,
+     2.7,
+     6.2,
+     20
+    ],
+    "second_view right_toe": [
+     4.3,
+     10.4,
+     2.2,
+     5.7,
+     7
+    ],
+    "second_view left_toe": [
+     11.1,
+     13.4,
+     5.5,
+     11.2,
+     6
+    ],
+    "second_view right_ankle": [
+     4.7,
+     9.1,
+     2.4,
+     5.4,
+     10
+    ],
+    "second_view left_ankle": [
+     6.3,
+     11.6,
+     3.2,
+     6.9,
+     10
+    ]
+   },
+   "physics": {
+    "standing_toe_cm": 5.9,
+    "ball_boot_cm": 2.8,
+    "peak_ankle": 13.6,
+    "peak_toe": 16.0,
+    "bones_cm": {
+     "left_knee-left_ankle": 43.1,
+     "right_knee-right_ankle": 42.6,
+     "left_ankle-left_toe": 21.2,
+     "right_ankle-right_toe": 21.6
+    },
+    "bone_range_cm": {
+     "left_knee-left_ankle": [
+      43.0,
+      43.3
+     ],
+     "right_knee-right_ankle": [
+      42.4,
+      42.7
+     ],
+     "left_ankle-left_toe": [
+      21.2,
+      21.3
+     ],
+     "right_ankle-right_toe": [
+      21.5,
+      21.6
+     ]
+    },
+    "sd_toe_cm": 3.8,
+    "sd_ankle_cm": 3.5,
+    "kept_feet": {
+     "live": [
+      59,
+      100
+     ],
+     "high_wide": [
+      61,
+      100
+     ],
+     "behind": [
+      74,
+      96
+     ],
+     "side_slow": [
+      248,
+      248
+     ],
+     "pitch_level": [
+      267,
+      292
+     ]
+    }
+   },
+   "pull": {
+    "toe": 0.92,
+    "ankle": 0.92
+   },
+   "loso": {
+    "all": [
+     2.79,
+     13.67
+    ],
+    "rest": [
+     2.42,
+     6.97
+    ],
+    "feet": [
+     5.57,
+     42.15
+    ],
+    "mean_capped_all": 5.39,
+    "mean_capped_feet": 10.09,
+    "folds": 5,
+    "real_time_folds": {
+     "all": [
+      3.87,
+      25.57
+     ],
+     "rest": [
+      3.15,
+      14.18
+     ],
+     "feet": [
+      13.29,
+      53.36
+     ]
+    },
+    "per_shot": {
+     "live": {
+      "all": [
+       4.36,
+       24.02
+      ],
+      "feet": [
+       13.07,
+       51.2
+      ]
+     },
+     "high_wide": {
+      "all": [
+       3.62,
+       29.21
+      ],
+      "feet": [
+       20.85,
+       59.76
+      ]
+     },
+     "behind": {
+      "all": [
+       3.88,
+       19.89
+      ],
+      "feet": [
+       9.25,
+       44.93
+      ]
+     },
+     "side_slow": {
+      "all": [
+       2.24,
+       6.62
+      ],
+      "feet": [
+       4.26,
+       37.05
+      ]
+     },
+     "pitch_level": {
+      "all": [
+       2.62,
+       7.33
+      ],
+      "feet": [
+       3.82,
+       13.93
+      ]
+     }
+    }
+   }
+  },
+  "h: slow shots' feet, 2D noise 1 %": {
+   "name": "h: slow shots' feet, 2D noise 1 %",
+   "score": {
+    "tuning toe": [
+     14.1,
+     19.2,
+     3.4,
+     13.3,
+     24
+    ],
+    "tuning ankle": [
+     3.4,
+     6.9,
+     0.9,
+     4.0,
+     26
+    ],
+    "tuning right_toe": [
+     16.2,
+     19.5,
+     4.1,
+     15.5,
+     13
+    ],
+    "tuning left_toe": [
+     8.6,
+     18.5,
+     3.0,
+     10.8,
+     11
+    ],
+    "tuning right_ankle": [
+     3.4,
+     5.0,
+     0.9,
+     3.4,
+     13
+    ],
+    "tuning left_ankle": [
+     4.5,
+     7.7,
+     1.0,
+     4.6,
+     13
+    ],
+    "tuning toe 2692-2697": 17.7,
+    "held_out toe": [
+     12.2,
+     21.0,
+     3.4,
+     12.9,
+     24
+    ],
+    "held_out ankle": [
+     3.9,
+     7.7,
+     1.0,
+     4.9,
+     26
+    ],
+    "held_out right_toe": [
+     14.7,
+     23.3,
+     3.7,
+     15.9,
+     13
+    ],
+    "held_out left_toe": [
+     10.1,
+     17.1,
+     2.6,
+     9.5,
+     11
+    ],
+    "held_out right_ankle": [
+     4.6,
+     6.2,
+     1.3,
+     4.3,
+     13
+    ],
+    "held_out left_ankle": [
+     2.6,
+     7.8,
+     0.9,
+     5.4,
+     13
+    ],
+    "held_out toe 2692-2697": 16.1,
+    "second_view toe": [
+     8.8,
+     13.7,
+     4.5,
+     8.0,
+     13
+    ],
+    "second_view ankle": [
+     5.7,
+     10.2,
+     2.9,
+     6.4,
+     20
+    ],
+    "second_view right_toe": [
+     3.7,
+     11.0,
+     1.9,
+     5.8,
+     7
+    ],
+    "second_view left_toe": [
+     10.1,
+     13.4,
+     5.0,
+     10.6,
+     6
+    ],
+    "second_view right_ankle": [
+     5.4,
+     12.0,
+     2.7,
+     6.6,
+     10
+    ],
+    "second_view left_ankle": [
+     6.2,
+     8.6,
+     3.1,
+     6.3,
+     10
+    ]
+   },
+   "physics": {
+    "standing_toe_cm": 6.0,
+    "ball_boot_cm": 3.3,
+    "peak_ankle": 12.5,
+    "peak_toe": 16.0,
+    "bones_cm": {
+     "left_knee-left_ankle": 43.3,
+     "right_knee-right_ankle": 43.0,
+     "left_ankle-left_toe": 21.6,
+     "right_ankle-right_toe": 21.7
+    },
+    "bone_range_cm": {
+     "left_knee-left_ankle": [
+      43.2,
+      43.5
+     ],
+     "right_knee-right_ankle": [
+      42.8,
+      43.2
+     ],
+     "left_ankle-left_toe": [
+      21.5,
+      21.7
+     ],
+     "right_ankle-right_toe": [
+      21.6,
+      21.8
+     ]
+    },
+    "sd_toe_cm": 3.2,
+    "sd_ankle_cm": 3.0,
+    "kept_feet": {
+     "live": [
+      57,
+      100
+     ],
+     "high_wide": [
+      63,
+      100
+     ],
+     "behind": [
+      78,
+      96
+     ],
+     "side_slow": [
+      244,
+      248
+     ],
+     "pitch_level": [
+      228,
+      292
+     ]
+    }
+   },
+   "pull": {
+    "toe": 0.6,
+    "ankle": 0.7
+   },
+   "loso": {
+    "all": [
+     2.78,
+     13.67
+    ],
+    "rest": [
+     2.43,
+     7.04
+    ],
+    "feet": [
+     5.68,
+     41.58
+    ],
+    "mean_capped_all": 5.41,
+    "mean_capped_feet": 10.14,
+    "folds": 5,
+    "real_time_folds": {
+     "all": [
+      3.89,
+      25.68
+     ],
+     "rest": [
+      3.12,
+      14.27
+     ],
+     "feet": [
+      13.52,
+      53.3
+     ]
+    },
+    "per_shot": {
+     "live": {
+      "all": [
+       4.35,
+       24.26
+      ],
+      "feet": [
+       13.31,
+       51.32
+      ]
+     },
+     "high_wide": {
+      "all": [
+       3.59,
+       29.45
+      ],
+      "feet": [
+       21.14,
+       60.01
+      ]
+     },
+     "behind": {
+      "all": [
+       3.9,
+       19.51
+      ],
+      "feet": [
+       8.96,
+       41.59
+      ]
+     },
+     "side_slow": {
+      "all": [
+       2.25,
+       6.66
+      ],
+      "feet": [
+       4.15,
+       39.87
+      ]
+     },
+     "pitch_level": {
+      "all": [
+       2.62,
+       7.34
+      ],
+      "feet": [
+       3.94,
+       13.84
+      ]
+     }
+    }
+   }
+  },
+  "h: 2D noise 1.5 %, feet in all shots": {
+   "name": "h: 2D noise 1.5 %, feet in all shots",
+   "score": {
+    "tuning toe": [
+     14.3,
+     22.5,
+     3.8,
+     14.9,
+     24
+    ],
+    "tuning ankle": [
+     4.9,
+     8.8,
+     1.2,
+     4.9,
+     26
+    ],
+    "tuning right_toe": [
+     16.9,
+     22.9,
+     4.6,
+     16.7,
+     13
+    ],
+    "tuning left_toe": [
+     11.2,
+     21.1,
+     3.7,
+     12.8,
+     11
+    ],
+    "tuning right_ankle": [
+     3.6,
+     5.6,
+     1.0,
+     3.8,
+     13
+    ],
+    "tuning left_ankle": [
+     5.8,
+     10.1,
+     1.4,
+     6.1,
+     13
+    ],
+    "tuning toe 2692-2697": 22.1,
+    "held_out toe": [
+     14.1,
+     23.1,
+     3.7,
+     14.9,
+     24
+    ],
+    "held_out ankle": [
+     3.9,
+     9.7,
+     1.1,
+     5.7,
+     26
+    ],
+    "held_out right_toe": [
+     15.7,
+     24.4,
+     3.7,
+     17.3,
+     13
+    ],
+    "held_out left_toe": [
+     13.1,
+     19.5,
+     3.1,
+     12.1,
+     11
+    ],
+    "held_out right_ankle": [
+     3.3,
+     7.7,
+     1.0,
+     4.5,
+     13
+    ],
+    "held_out left_ankle": [
+     4.0,
+     13.0,
+     1.3,
+     6.9,
+     13
+    ],
+    "held_out toe 2692-2697": 18.2,
+    "second_view toe": [
+     9.7,
+     13.2,
+     4.9,
+     8.4,
+     13
+    ],
+    "second_view ankle": [
+     5.8,
+     10.9,
+     2.8,
+     6.3,
+     20
+    ],
+    "second_view right_toe": [
+     5.8,
+     11.8,
+     2.9,
+     6.3,
+     7
+    ],
+    "second_view left_toe": [
+     10.9,
+     12.7,
+     5.4,
+     10.8,
+     6
+    ],
+    "second_view right_ankle": [
+     5.6,
+     9.6,
+     2.5,
+     5.9,
+     10
+    ],
+    "second_view left_ankle": [
+     6.7,
+     11.1,
+     3.1,
+     6.8,
+     10
+    ]
+   },
+   "physics": {
+    "standing_toe_cm": 6.0,
+    "ball_boot_cm": 3.2,
+    "peak_ankle": 13.2,
+    "peak_toe": 16.0,
+    "bones_cm": {
+     "left_knee-left_ankle": 42.3,
+     "right_knee-right_ankle": 42.3,
+     "left_ankle-left_toe": 20.8,
+     "right_ankle-right_toe": 21.2
+    },
+    "bone_range_cm": {
+     "left_knee-left_ankle": [
+      42.2,
+      42.5
+     ],
+     "right_knee-right_ankle": [
+      42.2,
+      42.5
+     ],
+     "left_ankle-left_toe": [
+      20.7,
+      20.8
+     ],
+     "right_ankle-right_toe": [
+      21.0,
+      21.3
+     ]
+    },
+    "sd_toe_cm": 3.4,
+    "sd_ankle_cm": 3.0,
+    "kept_feet": {
+     "live": [
+      44,
+      100
+     ],
+     "high_wide": [
+      50,
+      100
+     ],
+     "behind": [
+      56,
+      96
+     ],
+     "side_slow": [
+      246,
+      248
+     ],
+     "pitch_level": [
+      263,
+      292
+     ]
+    }
+   },
+   "pull": {
+    "toe": 1.16,
+    "ankle": 0.98
+   },
+   "loso": {
+    "all": [
+     2.75,
+     13.87
+    ],
+    "rest": [
+     2.41,
+     7.03
+    ],
+    "feet": [
+     5.62,
+     42.32
+    ],
+    "mean_capped_all": 5.42,
+    "mean_capped_feet": 10.15,
+    "folds": 5,
+    "real_time_folds": {
+     "all": [
+      3.93,
+      25.56
+     ],
+     "rest": [
+      3.1,
+      14.21
+     ],
+     "feet": [
+      13.49,
+      53.59
+     ]
+    },
+    "per_shot": {
+     "live": {
+      "all": [
+       4.35,
+       24.26
+      ],
+      "feet": [
+       12.46,
+       51.77
+      ]
+     },
+     "high_wide": {
+      "all": [
+       3.5,
+       29.49
+      ],
+      "feet": [
+       20.86,
+       58.38
+      ]
+     },
+     "behind": {
+      "all": [
+       3.99,
+       20.15
+      ],
+      "feet": [
+       8.65,
+       45.73
+      ]
+     },
+     "side_slow": {
+      "all": [
+       2.22,
+       7.06
+      ],
+      "feet": [
+       4.2,
+       39.31
+      ]
+     },
+     "pitch_level": {
+      "all": [
+       2.61,
+       7.47
+      ],
+      "feet": [
+       4.04,
+       14.43
+      ]
+     }
+    }
+   }
+  },
+  "g+h: left-out weights, slow feet no sqrt3": {
+   "name": "g+h: left-out weights, slow feet no sqrt3",
+   "score": {
+    "tuning toe": [
+     17.2,
+     28.7,
+     4.4,
+     18.6,
+     24
+    ],
+    "tuning ankle": [
+     7.1,
+     17.1,
+     2.0,
+     7.9,
+     26
+    ],
+    "tuning right_toe": [
+     18.6,
+     37.5,
+     5.6,
+     22.5,
+     13
+    ],
+    "tuning left_toe": [
+     12.0,
+     20.0,
+     3.9,
+     14.0,
+     11
+    ],
+    "tuning right_ankle": [
+     5.6,
+     9.3,
+     1.7,
+     6.8,
+     13
+    ],
+    "tuning left_ankle": [
+     7.6,
+     17.8,
+     2.2,
+     9.0,
+     13
+    ],
+    "tuning toe 2692-2697": 34.9,
+    "held_out toe": [
+     17.2,
+     37.7,
+     4.8,
+     19.6,
+     24
+    ],
+    "held_out ankle": [
+     7.3,
+     17.3,
+     2.1,
+     8.7,
+     26
+    ],
+    "held_out right_toe": [
+     21.1,
+     41.6,
+     5.3,
+     24.2,
+     13
+    ],
+    "held_out left_toe": [
+     13.6,
+     19.8,
+     4.3,
+     14.1,
+     11
+    ],
+    "held_out right_ankle": [
+     6.6,
+     15.6,
+     2.1,
+     8.3,
+     13
+    ],
+    "held_out left_ankle": [
+     8.5,
+     17.7,
+     2.2,
+     9.2,
+     13
+    ],
+    "held_out toe 2692-2697": 30.6,
+    "second_view toe": [
+     11.5,
+     14.2,
+     5.5,
+     10.3,
+     13
+    ],
+    "second_view ankle": [
+     5.7,
+     11.5,
+     2.8,
+     6.3,
+     20
+    ],
+    "second_view right_toe": [
+     7.7,
+     14.0,
+     3.9,
+     8.0,
+     7
+    ],
+    "second_view left_toe": [
+     13.8,
+     14.2,
+     6.4,
+     13.0,
+     6
+    ],
+    "second_view right_ankle": [
+     4.2,
+     8.4,
+     1.9,
+     4.6,
+     10
+    ],
+    "second_view left_ankle": [
+     7.2,
+     12.4,
+     3.5,
+     7.9,
+     10
+    ]
+   },
+   "physics": {
+    "standing_toe_cm": 6.4,
+    "ball_boot_cm": 3.1,
+    "peak_ankle": 11.5,
+    "peak_toe": 14.7,
+    "bones_cm": {
+     "left_knee-left_ankle": 41.6,
+     "right_knee-right_ankle": 41.1,
+     "left_ankle-left_toe": 21.8,
+     "right_ankle-right_toe": 21.8
+    },
+    "bone_range_cm": {
+     "left_knee-left_ankle": [
+      41.6,
+      41.7
+     ],
+     "right_knee-right_ankle": [
+      41.0,
+      41.2
+     ],
+     "left_ankle-left_toe": [
+      21.8,
+      21.8
+     ],
+     "right_ankle-right_toe": [
+      21.8,
+      21.8
+     ]
+    },
+    "sd_toe_cm": 7.0,
+    "sd_ankle_cm": 6.3,
+    "kept_feet": {
+     "live": [
+      86,
+      100
+     ],
+     "high_wide": [
+      95,
+      100
+     ],
+     "behind": [
+      88,
+      96
+     ],
+     "side_slow": [
+      248,
+      248
+     ],
+     "pitch_level": [
+      282,
+      292
+     ]
+    }
+   },
+   "pull": {
+    "toe": 1.96,
+    "ankle": 1.9
+   },
+   "loso": {
+    "all": [
+     2.87,
+     13.14
+    ],
+    "rest": [
+     2.39,
+     7.12
+    ],
+    "feet": [
+     5.99,
+     38.55
+    ],
+    "mean_capped_all": 5.38,
+    "mean_capped_feet": 10.05,
+    "folds": 5,
+    "real_time_folds": {
+     "all": [
+      3.88,
+      24.78
+     ],
+     "rest": [
+      3.08,
+      14.24
+     ],
+     "feet": [
+      12.39,
+      52.98
+     ]
+    },
+    "per_shot": {
+     "live": {
+      "all": [
+       4.33,
+       24.01
+      ],
+      "feet": [
+       11.14,
+       50.28
+      ]
+     },
+     "high_wide": {
+      "all": [
+       3.53,
+       28.99
+      ],
+      "feet": [
+       18.64,
+       58.15
+      ]
+     },
+     "behind": {
+      "all": [
+       3.96,
+       18.66
+      ],
+      "feet": [
+       8.69,
+       38.13
+      ]
+     },
+     "side_slow": {
+      "all": [
+       2.27,
+       7.62
+      ],
+      "feet": [
+       5.43,
+       28.5
+      ]
+     },
+     "pitch_level": {
+      "all": [
+       2.7,
+       6.77
+      ],
+      "feet": [
+       3.92,
+       10.32
+      ]
+     }
+    }
+   }
+  },
+  "g+h: left-out weights, slow feet 1.5 %": {
+   "name": "g+h: left-out weights, slow feet 1.5 %",
+   "score": {
+    "tuning toe": [
+     15.5,
+     23.8,
+     3.9,
+     16.5,
+     24
+    ],
+    "tuning ankle": [
+     4.9,
+     10.4,
+     1.5,
+     5.9,
+     26
+    ],
+    "tuning right_toe": [
+     16.9,
+     36.8,
+     4.2,
+     20.2,
+     13
+    ],
+    "tuning left_toe": [
+     10.6,
+     17.8,
+     3.5,
+     12.2,
+     11
+    ],
+    "tuning right_ankle": [
+     4.9,
+     9.1,
+     1.5,
+     5.6,
+     13
+    ],
+    "tuning left_ankle": [
+     5.0,
+     10.8,
+     1.4,
+     6.1,
+     13
+    ],
+    "tuning toe 2692-2697": 29.7,
+    "held_out toe": [
+     14.2,
+     32.5,
+     4.0,
+     16.7,
+     24
+    ],
+    "held_out ankle": [
+     4.9,
+     13.1,
+     1.2,
+     6.4,
+     26
+    ],
+    "held_out right_toe": [
+     16.4,
+     33.7,
+     4.1,
+     21.0,
+     13
+    ],
+    "held_out left_toe": [
+     12.9,
+     17.2,
+     3.7,
+     11.7,
+     11
+    ],
+    "held_out right_ankle": [
+     5.1,
+     13.3,
+     1.2,
+     6.9,
+     13
+    ],
+    "held_out left_ankle": [
+     4.8,
+     12.5,
+     1.2,
+     5.9,
+     13
+    ],
+    "held_out toe 2692-2697": 25.4,
+    "second_view toe": [
+     11.3,
+     14.3,
+     5.6,
+     9.9,
+     13
+    ],
+    "second_view ankle": [
+     5.0,
+     10.8,
+     2.4,
+     5.8,
+     20
+    ],
+    "second_view right_toe": [
+     6.2,
+     14.5,
+     3.1,
+     7.8,
+     7
+    ],
+    "second_view left_toe": [
+     13.1,
+     13.9,
+     6.1,
+     12.3,
+     6
+    ],
+    "second_view right_ankle": [
+     4.2,
+     7.7,
+     1.9,
+     4.4,
+     10
+    ],
+    "second_view left_ankle": [
+     6.7,
+     12.1,
+     3.2,
+     7.3,
+     10
+    ]
+   },
+   "physics": {
+    "standing_toe_cm": 5.9,
+    "ball_boot_cm": 3.5,
+    "peak_ankle": 12.2,
+    "peak_toe": 15.1,
+    "bones_cm": {
+     "left_knee-left_ankle": 43.2,
+     "right_knee-right_ankle": 42.3,
+     "left_ankle-left_toe": 22.2,
+     "right_ankle-right_toe": 21.9
+    },
+    "bone_range_cm": {
+     "left_knee-left_ankle": [
+      43.1,
+      43.4
+     ],
+     "right_knee-right_ankle": [
+      42.2,
+      42.5
+     ],
+     "left_ankle-left_toe": [
+      22.2,
+      22.3
+     ],
+     "right_ankle-right_toe": [
+      21.8,
+      21.9
+     ]
+    },
+    "sd_toe_cm": 4.8,
+    "sd_ankle_cm": 4.4,
+    "kept_feet": {
+     "live": [
+      86,
+      100
+     ],
+     "high_wide": [
+      91,
+      100
+     ],
+     "behind": [
+      88,
+      96
+     ],
+     "side_slow": [
+      248,
+      248
+     ],
+     "pitch_level": [
+      277,
+      292
+     ]
+    }
+   },
+   "pull": {
+    "toe": 1.32,
+    "ankle": 1.15
+   },
+   "loso": {
+    "all": [
+     2.84,
+     13.67
+    ],
+    "rest": [
+     2.41,
+     7.17
+    ],
+    "feet": [
+     5.61,
+     40.46
+    ],
+    "mean_capped_all": 5.38,
+    "mean_capped_feet": 10.04,
+    "folds": 5,
+    "real_time_folds": {
+     "all": [
+      4.01,
+      25.09
+     ],
+     "rest": [
+      3.15,
+      14.34
+     ],
+     "feet": [
+      13.38,
+      53.63
+     ]
+    },
+    "per_shot": {
+     "live": {
+      "all": [
+       4.46,
+       24.13
+      ],
+      "feet": [
+       13.26,
+       50.8
+      ]
+     },
+     "high_wide": {
+      "all": [
+       3.71,
+       29.42
+      ],
+      "feet": [
+       20.05,
+       60.46
+      ]
+     },
+     "behind": {
+      "all": [
+       4.0,
+       19.2
+      ],
+      "feet": [
+       8.83,
+       42.39
+      ]
+     },
+     "side_slow": {
+      "all": [
+       2.23,
+       6.79
+      ],
+      "feet": [
+       4.42,
+       34.31
+      ]
+     },
+     "pitch_level": {
+      "all": [
+       2.67,
+       7.0
+      ],
+      "feet": [
+       3.79,
+       10.65
+      ]
+     }
+    }
+   }
+  },
+  "g+h: left-out weights, slow feet 1 %": {
+   "name": "g+h: left-out weights, slow feet 1 %",
+   "score": {
+    "tuning toe": [
+     14.8,
+     21.8,
+     3.6,
+     15.9,
+     24
+    ],
+    "tuning ankle": [
+     3.9,
+     10.3,
+     1.2,
+     5.2,
+     26
+    ],
+    "tuning right_toe": [
+     17.1,
+     36.0,
+     4.3,
+     19.6,
+     13
+    ],
+    "tuning left_toe": [
+     9.7,
+     17.9,
+     3.2,
+     11.6,
+     11
+    ],
+    "tuning right_ankle": [
+     4.0,
+     9.9,
+     1.3,
+     5.1,
+     13
+    ],
+    "tuning left_ankle": [
+     3.9,
+     9.6,
+     1.2,
+     5.3,
+     13
+    ],
+    "tuning toe 2692-2697": 27.5,
+    "held_out toe": [
+     13.8,
+     28.3,
+     3.7,
+     15.6,
+     24
+    ],
+    "held_out ankle": [
+     4.3,
+     11.6,
+     1.0,
+     5.3,
+     26
+    ],
+    "held_out right_toe": [
+     15.8,
+     32.5,
+     3.8,
+     19.6,
+     13
+    ],
+    "held_out left_toe": [
+     11.9,
+     16.7,
+     3.0,
+     10.9,
+     11
+    ],
+    "held_out right_ankle": [
+     4.5,
+     12.0,
+     1.1,
+     5.7,
+     13
+    ],
+    "held_out left_ankle": [
+     4.0,
+     10.3,
+     1.0,
+     5.0,
+     13
+    ],
+    "held_out toe 2692-2697": 22.2,
+    "second_view toe": [
+     11.0,
+     14.6,
+     5.6,
+     9.9,
+     13
+    ],
+    "second_view ankle": [
+     5.5,
+     9.1,
+     2.5,
+     5.8,
+     20
+    ],
+    "second_view right_toe": [
+     6.4,
+     15.4,
+     3.2,
+     8.1,
+     7
+    ],
+    "second_view left_toe": [
+     12.4,
+     13.9,
+     5.8,
+     12.0,
+     6
+    ],
+    "second_view right_ankle": [
+     4.8,
+     7.5,
+     2.2,
+     4.6,
+     10
+    ],
+    "second_view left_ankle": [
+     6.5,
+     12.2,
+     3.2,
+     7.0,
+     10
+    ]
+   },
+   "physics": {
+    "standing_toe_cm": 5.9,
+    "ball_boot_cm": 5.0,
+    "peak_ankle": 14.2,
+    "peak_toe": 16.4,
+    "bones_cm": {
+     "left_knee-left_ankle": 44.3,
+     "right_knee-right_ankle": 43.2,
+     "left_ankle-left_toe": 22.4,
+     "right_ankle-right_toe": 21.9
+    },
+    "bone_range_cm": {
+     "left_knee-left_ankle": [
+      44.1,
+      44.4
+     ],
+     "right_knee-right_ankle": [
+      43.1,
+      43.4
+     ],
+     "left_ankle-left_toe": [
+      22.4,
+      22.5
+     ],
+     "right_ankle-right_toe": [
+      21.8,
+      22.0
+     ]
+    },
+    "sd_toe_cm": 3.9,
+    "sd_ankle_cm": 3.5,
+    "kept_feet": {
+     "live": [
+      86,
+      100
+     ],
+     "high_wide": [
+      90,
+      100
+     ],
+     "behind": [
+      86,
+      96
+     ],
+     "side_slow": [
+      246,
+      248
+     ],
+     "pitch_level": [
+      271,
+      292
+     ]
+    }
+   },
+   "pull": {
+    "toe": 1.02,
+    "ankle": 0.96
+   },
+   "loso": {
+    "all": [
+     2.82,
+     13.65
+    ],
+    "rest": [
+     2.42,
+     7.1
+    ],
+    "feet": [
+     5.6,
+     41.24
+    ],
+    "mean_capped_all": 5.4,
+    "mean_capped_feet": 10.14,
+    "folds": 5,
+    "real_time_folds": {
+     "all": [
+      4.02,
+      25.42
+     ],
+     "rest": [
+      3.18,
+      14.41
+     ],
+     "feet": [
+      13.65,
+      53.68
+     ]
+    },
+    "per_shot": {
+     "live": {
+      "all": [
+       4.55,
+       24.27
+      ],
+      "feet": [
+       13.68,
+       50.62
+      ]
+     },
+     "high_wide": {
+      "all": [
+       3.78,
+       29.73
+      ],
+      "feet": [
+       20.95,
+       61.39
+      ]
+     },
+     "behind": {
+      "all": [
+       3.88,
+       19.7
+      ],
+      "feet": [
+       9.73,
+       43.96
+      ]
+     },
+     "side_slow": {
+      "all": [
+       2.22,
+       6.52
+      ],
+      "feet": [
+       4.19,
+       35.42
+      ]
+     },
+     "pitch_level": {
+      "all": [
+       2.67,
+       7.07
+      ],
+      "feet": [
+       3.84,
+       11.69
+      ]
+     }
+    }
+   }
+  },
+  "c+h: slow shots only, 1.5 %": {
+   "name": "c+h: slow shots only, 1.5 %",
+   "score": {
+    "tuning toe": [
+     14.8,
+     19.2,
+     3.5,
+     13.7,
+     24
+    ],
+    "tuning ankle": [
+     3.6,
+     7.3,
+     1.0,
+     4.4,
+     26
+    ],
+    "tuning right_toe": [
+     15.5,
+     19.6,
+     3.7,
+     15.8,
+     13
+    ],
+    "tuning left_toe": [
+     9.4,
+     17.1,
+     3.1,
+     11.2,
+     11
+    ],
+    "tuning right_ankle": [
+     3.6,
+     6.7,
+     0.9,
+     3.8,
+     13
+    ],
+    "tuning left_ankle": [
+     3.7,
+     9.0,
+     1.1,
+     5.0,
+     13
+    ],
+    "tuning toe 2692-2697": 23.4,
+    "held_out toe": [
+     12.8,
+     20.7,
+     3.4,
+     13.3,
+     24
+    ],
+    "held_out ankle": [
+     3.5,
+     8.5,
+     0.9,
+     4.3,
+     26
+    ],
+    "held_out right_toe": [
+     15.9,
+     21.5,
+     3.6,
+     15.7,
+     13
+    ],
+    "held_out left_toe": [
+     11.6,
+     16.4,
+     2.9,
+     10.5,
+     11
+    ],
+    "held_out right_ankle": [
+     3.3,
+     6.9,
+     0.8,
+     3.9,
+     13
+    ],
+    "held_out left_ankle": [
+     3.7,
+     9.5,
+     0.9,
+     4.6,
+     13
+    ],
+    "held_out toe 2692-2697": 18.1,
+    "second_view toe": [
+     8.1,
+     14.5,
+     4.1,
+     9.0,
+     13
+    ],
+    "second_view ankle": [
+     6.0,
+     10.6,
+     2.7,
+     6.4,
+     20
+    ],
+    "second_view right_toe": [
+     3.3,
+     11.2,
+     1.7,
+     6.1,
+     7
+    ],
+    "second_view left_toe": [
+     12.9,
+     14.3,
+     6.0,
+     12.3,
+     6
+    ],
+    "second_view right_ankle": [
+     5.4,
+     8.8,
+     2.5,
+     5.7,
+     10
+    ],
+    "second_view left_ankle": [
+     6.7,
+     12.5,
+     3.2,
+     7.2,
+     10
+    ]
+   },
+   "physics": {
+    "standing_toe_cm": 6.4,
+    "ball_boot_cm": 6.6,
+    "peak_ankle": 14.3,
+    "peak_toe": 16.0,
+    "bones_cm": {
+     "left_knee-left_ankle": 45.7,
+     "right_knee-right_ankle": 44.5,
+     "left_ankle-left_toe": 23.6,
+     "right_ankle-right_toe": 22.9
+    },
+    "bone_range_cm": {
+     "left_knee-left_ankle": [
+      45.5,
+      45.9
+     ],
+     "right_knee-right_ankle": [
+      44.3,
+      44.7
+     ],
+     "left_ankle-left_toe": [
+      23.6,
+      23.7
+     ],
+     "right_ankle-right_toe": [
+      22.8,
+      23.0
+     ]
+    },
+    "sd_toe_cm": 4.2,
+    "sd_ankle_cm": 3.9,
+    "kept_feet": {
+     "live": [
+      0,
+      100
+     ],
+     "high_wide": [
+      0,
+      100
+     ],
+     "behind": [
+      0,
+      96
+     ],
+     "side_slow": [
+      248,
+      248
+     ],
+     "pitch_level": [
+      268,
+      292
+     ]
+    }
+   },
+   "pull": {
+    "toe": 0.73,
+    "ankle": 0.77
+   },
+   "loso": {
+    "all": [
+     2.88,
+     14.53
+    ],
+    "rest": [
+     2.44,
+     7.15
+    ],
+    "feet": [
+     6.91,
+     42.6
+    ],
+    "mean_capped_all": 5.64,
+    "mean_capped_feet": 11.04,
+    "folds": 5,
+    "real_time_folds": {
+     "all": [
+      4.01,
+      26.66
+     ],
+     "rest": [
+      3.18,
+      14.32
+     ],
+     "feet": [
+      14.63,
+      54.06
+     ]
+    },
+    "per_shot": {
+     "live": {
+      "all": [
+       4.53,
+       25.76
+      ],
+      "feet": [
+       15.91,
+       51.28
+      ]
+     },
+     "high_wide": {
+      "all": [
+       3.82,
+       32.44
+      ],
+      "feet": [
+       21.85,
+       60.74
+      ]
+     },
+     "behind": {
+      "all": [
+       3.91,
+       20.75
+      ],
+      "feet": [
+       9.78,
+       46.6
+      ]
+     },
+     "side_slow": {
+      "all": [
+       2.18,
+       9.59
+      ],
+      "feet": [
+       4.68,
+       37.26
+      ]
+     },
+     "pitch_level": {
+      "all": [
+       2.74,
+       7.79
+      ],
+      "feet": [
+       4.82,
+       18.33
+      ]
+     }
+    }
+   }
+  },
+  "a+h: smoothness x0.3 feet, slow feet 1.5 %": {
+   "name": "a+h: smoothness x0.3 feet, slow feet 1.5 %",
+   "score": {
+    "tuning toe": [
+     14.7,
+     19.5,
+     3.7,
+     14.6,
+     24
+    ],
+    "tuning ankle": [
+     4.1,
+     8.8,
+     1.2,
+     4.8,
+     26
+    ],
+    "tuning right_toe": [
+     16.6,
+     19.4,
+     4.3,
+     16.5,
+     13
+    ],
+    "tuning left_toe": [
+     9.8,
+     19.6,
+     3.3,
+     12.3,
+     11
+    ],
+    "tuning right_ankle": [
+     4.0,
+     5.4,
+     1.1,
+     3.9,
+     13
+    ],
+    "tuning left_ankle": [
+     5.9,
+     10.1,
+     1.5,
+     5.7,
+     13
+    ],
+    "tuning toe 2692-2697": 24.1,
+    "held_out toe": [
+     13.6,
+     22.6,
+     4.1,
+     15.5,
+     24
+    ],
+    "held_out ankle": [
+     4.7,
+     10.1,
+     1.4,
+     5.7,
+     26
+    ],
+    "held_out right_toe": [
+     14.7,
+     24.2,
+     4.4,
+     18.5,
+     13
+    ],
+    "held_out left_toe": [
+     12.0,
+     17.5,
+     3.1,
+     12.0,
+     11
+    ],
+    "held_out right_ankle": [
+     4.4,
+     8.8,
+     1.5,
+     5.4,
+     13
+    ],
+    "held_out left_ankle": [
+     5.0,
+     10.7,
+     1.3,
+     6.0,
+     13
+    ],
+    "held_out toe 2692-2697": 22.8,
+    "second_view toe": [
+     9.6,
+     12.4,
+     4.6,
+     8.2,
+     13
+    ],
+    "second_view ankle": [
+     5.7,
+     10.8,
+     2.8,
+     5.9,
+     20
+    ],
+    "second_view right_toe": [
+     4.5,
+     10.0,
+     2.3,
+     5.6,
+     7
+    ],
+    "second_view left_toe": [
+     10.5,
+     13.3,
+     5.3,
+     11.2,
+     6
+    ],
+    "second_view right_ankle": [
+     4.9,
+     8.4,
+     2.5,
+     5.1,
+     10
+    ],
+    "second_view left_ankle": [
+     6.3,
+     10.8,
+     3.2,
+     6.7,
+     10
+    ]
+   },
+   "physics": {
+    "standing_toe_cm": 5.8,
+    "ball_boot_cm": 2.3,
+    "peak_ankle": 14.3,
+    "peak_toe": 20.6,
+    "bones_cm": {
+     "left_knee-left_ankle": 43.0,
+     "right_knee-right_ankle": 42.4,
+     "left_ankle-left_toe": 21.5,
+     "right_ankle-right_toe": 21.7
+    },
+    "bone_range_cm": {
+     "left_knee-left_ankle": [
+      42.8,
+      43.1
+     ],
+     "right_knee-right_ankle": [
+      42.2,
+      42.5
+     ],
+     "left_ankle-left_toe": [
+      21.4,
+      21.6
+     ],
+     "right_ankle-right_toe": [
+      21.7,
+      21.8
+     ]
+    },
+    "sd_toe_cm": 4.7,
+    "sd_ankle_cm": 4.3,
+    "kept_feet": {
+     "live": [
+      64,
+      100
+     ],
+     "high_wide": [
+      68,
+      100
+     ],
+     "behind": [
+      78,
+      96
+     ],
+     "side_slow": [
+      248,
+      248
+     ],
+     "pitch_level": [
+      273,
+      292
+     ]
+    }
+   },
+   "pull": {
+    "toe": 1.0,
+    "ankle": 1.0
+   },
+   "loso": {
+    "all": [
+     2.77,
+     13.82
+    ],
+    "rest": [
+     2.4,
+     7.09
+    ],
+    "feet": [
+     5.72,
+     42.86
+    ],
+    "mean_capped_all": 5.42,
+    "mean_capped_feet": 10.17,
+    "folds": 5,
+    "real_time_folds": {
+     "all": [
+      3.9,
+      25.65
+     ],
+     "rest": [
+      3.14,
+      14.54
+     ],
+     "feet": [
+      13.59,
+      53.24
+     ]
+    },
+    "per_shot": {
+     "live": {
+      "all": [
+       4.36,
+       24.27
+      ],
+      "feet": [
+       12.72,
+       50.82
+      ]
+     },
+     "high_wide": {
+      "all": [
+       3.59,
+       29.2
+      ],
+      "feet": [
+       20.42,
+       59.93
+      ]
+     },
+     "behind": {
+      "all": [
+       3.93,
+       20.57
+      ],
+      "feet": [
+       9.04,
+       45.31
+      ]
+     },
+     "side_slow": {
+      "all": [
+       2.24,
+       6.63
+      ],
+      "feet": [
+       4.29,
+       40.88
+      ]
+     },
+     "pitch_level": {
+      "all": [
+       2.6,
+       7.71
+      ],
+      "feet": [
+       3.98,
+       15.51
+      ]
+     }
+    }
+   }
+  },
+  "a+g+h: smoothness x0.3 feet, left-out weights, slow feet 1.5 %": {
+   "name": "a+g+h: smoothness x0.3 feet, left-out weights, slow feet 1.5 %",
+   "score": {
+    "tuning toe": [
+     15.8,
+     20.9,
+     3.9,
+     16.5,
+     24
+    ],
+    "tuning ankle": [
+     4.8,
+     10.5,
+     1.5,
+     5.8,
+     26
+    ],
+    "tuning right_toe": [
+     17.8,
+     37.1,
+     4.6,
+     19.8,
+     13
+    ],
+    "tuning left_toe": [
+     11.2,
+     18.9,
+     3.3,
+     12.5,
+     11
+    ],
+    "tuning right_ankle": [
+     4.4,
+     9.1,
+     1.1,
+     5.3,
+     13
+    ],
+    "tuning left_ankle": [
+     6.1,
+     10.9,
+     1.6,
+     6.3,
+     13
+    ],
+    "tuning toe 2692-2697": 29.6,
+    "held_out toe": [
+     14.3,
+     30.7,
+     4.1,
+     17.3,
+     24
+    ],
+    "held_out ankle": [
+     5.6,
+     13.7,
+     1.3,
+     6.8,
+     26
+    ],
+    "held_out right_toe": [
+     15.8,
+     36.3,
+     4.4,
+     22.0,
+     13
+    ],
+    "held_out left_toe": [
+     13.2,
+     17.3,
+     3.2,
+     11.8,
+     11
+    ],
+    "held_out right_ankle": [
+     5.9,
+     14.6,
+     1.5,
+     7.6,
+     13
+    ],
+    "held_out left_ankle": [
+     4.6,
+     12.5,
+     1.3,
+     6.1,
+     13
+    ],
+    "held_out toe 2692-2697": 29.2,
+    "second_view toe": [
+     10.5,
+     14.1,
+     5.3,
+     9.9,
+     13
+    ],
+    "second_view ankle": [
+     5.2,
+     11.1,
+     2.5,
+     5.9,
+     20
+    ],
+    "second_view right_toe": [
+     6.5,
+     14.5,
+     3.2,
+     7.9,
+     7
+    ],
+    "second_view left_toe": [
+     12.8,
+     14.0,
+     5.8,
+     12.2,
+     6
+    ],
+    "second_view right_ankle": [
+     4.3,
+     7.5,
+     1.9,
+     4.6,
+     10
+    ],
+    "second_view left_ankle": [
+     6.5,
+     11.4,
+     3.0,
+     7.1,
+     10
+    ]
+   },
+   "physics": {
+    "standing_toe_cm": 5.9,
+    "ball_boot_cm": 3.8,
+    "peak_ankle": 15.2,
+    "peak_toe": 20.3,
+    "bones_cm": {
+     "left_knee-left_ankle": 43.3,
+     "right_knee-right_ankle": 42.4,
+     "left_ankle-left_toe": 22.5,
+     "right_ankle-right_toe": 22.2
+    },
+    "bone_range_cm": {
+     "left_knee-left_ankle": [
+      43.2,
+      43.4
+     ],
+     "right_knee-right_ankle": [
+      42.2,
+      42.5
+     ],
+     "left_ankle-left_toe": [
+      22.5,
+      22.6
+     ],
+     "right_ankle-right_toe": [
+      22.2,
+      22.3
+     ]
+    },
+    "sd_toe_cm": 5.9,
+    "sd_ankle_cm": 5.5,
+    "kept_feet": {
+     "live": [
+      86,
+      100
+     ],
+     "high_wide": [
+      91,
+      100
+     ],
+     "behind": [
+      88,
+      96
+     ],
+     "side_slow": [
+      248,
+      248
+     ],
+     "pitch_level": [
+      278,
+      292
+     ]
+    }
+   },
+   "pull": {
+    "toe": 1.38,
+    "ankle": 1.19
+   },
+   "loso": {
+    "all": [
+     2.85,
+     13.62
+    ],
+    "rest": [
+     2.43,
+     7.18
+    ],
+    "feet": [
+     5.98,
+     41.53
+    ],
+    "mean_capped_all": 5.45,
+    "mean_capped_feet": 10.19,
+    "folds": 5,
+    "real_time_folds": {
+     "all": [
+      4.0,
+      25.58
+     ],
+     "rest": [
+      3.13,
+      14.51
+     ],
+     "feet": [
+      13.01,
+      53.71
+     ]
+    },
+    "per_shot": {
+     "live": {
+      "all": [
+       4.49,
+       24.22
+      ],
+      "feet": [
+       12.19,
+       50.69
+      ]
+     },
+     "high_wide": {
+      "all": [
+       3.75,
+       29.61
+      ],
+      "feet": [
+       19.48,
+       60.87
+      ]
+     },
+     "behind": {
+      "all": [
+       3.9,
+       19.91
+      ],
+      "feet": [
+       10.08,
+       42.67
+      ]
+     },
+     "side_slow": {
+      "all": [
+       2.28,
+       7.26
+      ],
+      "feet": [
+       4.48,
+       36.92
+      ]
+     },
+     "pitch_level": {
+      "all": [
+       2.7,
+       7.65
+      ],
+      "feet": [
+       4.03,
+       13.62
+      ]
+     }
+    }
+   }
+  },
+  "b+h: soft bones, slow feet 1.5 %": {
+   "name": "b+h: soft bones, slow feet 1.5 %",
+   "score": {
+    "tuning toe": [
+     14.4,
+     20.2,
+     3.8,
+     14.5,
+     24
+    ],
+    "tuning ankle": [
+     4.2,
+     8.4,
+     1.2,
+     4.8,
+     26
+    ],
+    "tuning right_toe": [
+     16.3,
+     20.3,
+     4.1,
+     16.5,
+     13
+    ],
+    "tuning left_toe": [
+     10.1,
+     18.8,
+     3.3,
+     12.1,
+     11
+    ],
+    "tuning right_ankle": [
+     3.6,
+     5.5,
+     1.1,
+     3.8,
+     13
+    ],
+    "tuning left_ankle": [
+     5.2,
+     10.4,
+     1.4,
+     5.9,
+     13
+    ],
+    "tuning toe 2692-2697": 22.6,
+    "held_out toe": [
+     13.2,
+     21.7,
+     4.0,
+     14.4,
+     24
+    ],
+    "held_out ankle": [
+     3.6,
+     8.5,
+     1.0,
+     4.9,
+     26
+    ],
+    "held_out right_toe": [
+     14.4,
+     24.7,
+     4.4,
+     17.0,
+     13
+    ],
+    "held_out left_toe": [
+     12.6,
+     17.7,
+     3.0,
+     11.3,
+     11
+    ],
+    "held_out right_ankle": [
+     3.3,
+     7.1,
+     1.0,
+     4.5,
+     13
+    ],
+    "held_out left_ankle": [
+     3.9,
+     8.6,
+     1.0,
+     5.2,
+     13
+    ],
+    "held_out toe 2692-2697": 18.2,
+    "second_view toe": [
+     9.2,
+     12.7,
+     4.6,
+     8.3,
+     13
+    ],
+    "second_view ankle": [
+     5.7,
+     10.5,
+     2.7,
+     6.1,
+     20
+    ],
+    "second_view right_toe": [
+     4.3,
+     10.3,
+     2.2,
+     5.7,
+     7
+    ],
+    "second_view left_toe": [
+     11.0,
+     13.4,
+     5.5,
+     11.3,
+     6
+    ],
+    "second_view right_ankle": [
+     4.7,
+     9.1,
+     2.4,
+     5.4,
+     10
+    ],
+    "second_view left_ankle": [
+     6.3,
+     11.6,
+     3.2,
+     6.9,
+     10
+    ]
+   },
+   "physics": {
+    "standing_toe_cm": 5.8,
+    "ball_boot_cm": 2.8,
+    "peak_ankle": 13.6,
+    "peak_toe": 16.1,
+    "bones_cm": {
+     "left_knee-left_ankle": 43.0,
+     "right_knee-right_ankle": 42.5,
+     "left_ankle-left_toe": 21.3,
+     "right_ankle-right_toe": 21.5
+    },
+    "bone_range_cm": {
+     "left_knee-left_ankle": [
+      41.9,
+      44.4
+     ],
+     "right_knee-right_ankle": [
+      41.3,
+      43.9
+     ],
+     "left_ankle-left_toe": [
+      20.8,
+      22.1
+     ],
+     "right_ankle-right_toe": [
+      21.0,
+      22.0
+     ]
+    },
+    "sd_toe_cm": 4.1,
+    "sd_ankle_cm": 3.7,
+    "kept_feet": {
+     "live": [
+      59,
+      100
+     ],
+     "high_wide": [
+      61,
+      100
+     ],
+     "behind": [
+      75,
+      96
+     ],
+     "side_slow": [
+      248,
+      248
+     ],
+     "pitch_level": [
+      267,
+      292
+     ]
+    }
+   },
+   "pull": {
+    "toe": 0.93,
+    "ankle": 0.91
+   },
+   "loso": {
+    "all": [
+     2.78,
+     13.7
+    ],
+    "rest": [
+     2.4,
+     6.98
+    ],
+    "feet": [
+     5.58,
+     42.46
+    ],
+    "mean_capped_all": 5.38,
+    "mean_capped_feet": 10.06,
+    "folds": 5,
+    "real_time_folds": {
+     "all": [
+      3.84,
+      25.69
+     ],
+     "rest": [
+      3.1,
+      14.39
+     ],
+     "feet": [
+      13.25,
+      53.41
+     ]
+    },
+    "per_shot": {
+     "live": {
+      "all": [
+       4.42,
+       24.02
+      ],
+      "feet": [
+       13.05,
+       51.27
+      ]
+     },
+     "high_wide": {
+      "all": [
+       3.67,
+       29.19
+      ],
+      "feet": [
+       20.7,
+       59.95
+      ]
+     },
+     "behind": {
+      "all": [
+       3.85,
+       19.43
+      ],
+      "feet": [
+       9.33,
+       45.07
+      ]
+     },
+     "side_slow": {
+      "all": [
+       2.21,
+       6.63
+      ],
+      "feet": [
+       4.3,
+       37.65
+      ]
+     },
+     "pitch_level": {
+      "all": [
+       2.63,
+       7.34
+      ],
+      "feet": [
+       3.87,
+       14.13
+      ]
+     }
+    }
+   }
+  },
+  "e+h: robust x0.33, reject 2.5, slow feet 1.5 %": {
+   "name": "e+h: robust x0.33, reject 2.5, slow feet 1.5 %",
+   "score": {
+    "tuning toe": [
+     14.3,
+     22.0,
+     3.4,
+     13.5,
+     24
+    ],
+    "tuning ankle": [
+     3.5,
+     6.6,
+     0.9,
+     4.0,
+     26
+    ],
+    "tuning right_toe": [
+     16.2,
+     23.3,
+     4.8,
+     16.1,
+     13
+    ],
+    "tuning left_toe": [
+     8.2,
+     17.2,
+     2.8,
+     10.3,
+     11
+    ],
+    "tuning right_ankle": [
+     3.4,
+     5.0,
+     1.0,
+     3.4,
+     13
+    ],
+    "tuning left_ankle": [
+     3.6,
+     8.1,
+     0.9,
+     4.6,
+     13
+    ],
+    "tuning toe 2692-2697": 17.9,
+    "held_out toe": [
+     12.5,
+     22.8,
+     3.2,
+     13.3,
+     24
+    ],
+    "held_out ankle": [
+     4.1,
+     8.1,
+     1.1,
+     4.2,
+     26
+    ],
+    "held_out right_toe": [
+     14.9,
+     24.0,
+     3.4,
+     16.7,
+     13
+    ],
+    "held_out left_toe": [
+     10.2,
+     15.0,
+     2.6,
+     9.2,
+     11
+    ],
+    "held_out right_ankle": [
+     4.2,
+     7.7,
+     1.2,
+     4.1,
+     13
+    ],
+    "held_out left_ankle": [
+     3.6,
+     9.0,
+     1.0,
+     4.3,
+     13
+    ],
+    "held_out toe 2692-2697": 16.0,
+    "second_view toe": [
+     7.9,
+     13.3,
+     4.0,
+     7.6,
+     13
+    ],
+    "second_view ankle": [
+     5.8,
+     10.4,
+     2.8,
+     6.6,
+     20
+    ],
+    "second_view right_toe": [
+     3.2,
+     11.3,
+     1.6,
+     5.7,
+     7
+    ],
+    "second_view left_toe": [
+     9.5,
+     12.6,
+     4.8,
+     9.8,
+     6
+    ],
+    "second_view right_ankle": [
+     5.7,
+     12.3,
+     2.8,
+     6.9,
+     10
+    ],
+    "second_view left_ankle": [
+     6.2,
+     8.5,
+     3.1,
+     6.4,
+     10
+    ]
+   },
+   "physics": {
+    "standing_toe_cm": 6.0,
+    "ball_boot_cm": 1.6,
+    "peak_ankle": 12.1,
+    "peak_toe": 15.3,
+    "bones_cm": {
+     "left_knee-left_ankle": 43.4,
+     "right_knee-right_ankle": 43.3,
+     "left_ankle-left_toe": 21.6,
+     "right_ankle-right_toe": 21.8
+    },
+    "bone_range_cm": {
+     "left_knee-left_ankle": [
+      43.3,
+      43.5
+     ],
+     "right_knee-right_ankle": [
+      43.2,
+      43.4
+     ],
+     "left_ankle-left_toe": [
+      21.5,
+      21.6
+     ],
+     "right_ankle-right_toe": [
+      21.8,
+      21.8
+     ]
+    },
+    "sd_toe_cm": 4.7,
+    "sd_ankle_cm": 4.1,
+    "kept_feet": {
+     "live": [
+      46,
+      100
+     ],
+     "high_wide": [
+      56,
+      100
+     ],
+     "behind": [
+      63,
+      96
+     ],
+     "side_slow": [
+      246,
+      248
+     ],
+     "pitch_level": [
+      218,
+      292
+     ]
+    }
+   },
+   "pull": {
+    "toe": 0.5,
+    "ankle": 0.55
+   },
+   "loso": {
+    "all": [
+     2.71,
+     13.78
+    ],
+    "rest": [
+     2.38,
+     7.02
+    ],
+    "feet": [
+     5.5,
+     39.74
+    ],
+    "mean_capped_all": 5.34,
+    "mean_capped_feet": 9.99,
+    "folds": 5,
+    "real_time_folds": {
+     "all": [
+      3.81,
+      24.74
+     ],
+     "rest": [
+      3.1,
+      14.26
+     ],
+     "feet": [
+      13.58,
+      52.8
+     ]
+    },
+    "per_shot": {
+     "live": {
+      "all": [
+       3.82,
+       23.58
+      ],
+      "feet": [
+       13.67,
+       51.03
+      ]
+     },
+     "high_wide": {
+      "all": [
+       3.59,
+       30.24
+      ],
+      "feet": [
+       21.5,
+       58.6
+      ]
+     },
+     "behind": {
+      "all": [
+       3.99,
+       18.03
+      ],
+      "feet": [
+       9.07,
+       45.98
+      ]
+     },
+     "side_slow": {
+      "all": [
+       2.19,
+       6.84
+      ],
+      "feet": [
+       3.94,
+       32.89
+      ]
+     },
+     "pitch_level": {
+      "all": [
+       2.55,
+       7.28
+      ],
+      "feet": [
+       3.55,
+       13.08
+      ]
+     }
+    }
+   }
+  },
+  "f+h: legs' left/right from slow-shot body, slow feet 1 %": {
+   "name": "f+h: legs' left/right from slow-shot body, slow feet 1 %",
+   "score": {
+    "tuning toe": [
+     14.1,
+     19.3,
+     3.4,
+     13.4,
+     24
+    ],
+    "tuning ankle": [
+     3.2,
+     6.9,
+     0.9,
+     4.0,
+     26
+    ],
+    "tuning right_toe": [
+     16.2,
+     19.5,
+     4.1,
+     15.6,
+     13
+    ],
+    "tuning left_toe": [
+     8.6,
+     18.5,
+     3.0,
+     10.8,
+     11
+    ],
+    "tuning right_ankle": [
+     2.9,
+     5.1,
+     0.9,
+     3.3,
+     13
+    ],
+    "tuning left_ankle": [
+     4.5,
+     7.7,
+     1.0,
+     4.7,
+     13
+    ],
+    "tuning toe 2692-2697": 18.5,
+    "held_out toe": [
+     12.3,
+     21.0,
+     3.4,
+     13.0,
+     24
+    ],
+    "held_out ankle": [
+     3.5,
+     8.0,
+     0.9,
+     4.1,
+     26
+    ],
+    "held_out right_toe": [
+     14.8,
+     23.3,
+     3.7,
+     15.9,
+     13
+    ],
+    "held_out left_toe": [
+     10.0,
+     17.1,
+     2.6,
+     9.5,
+     11
+    ],
+    "held_out right_ankle": [
+     4.0,
+     6.3,
+     1.0,
+     4.2,
+     13
+    ],
+    "held_out left_ankle": [
+     2.6,
+     8.1,
+     0.9,
+     4.0,
+     13
+    ],
+    "held_out toe 2692-2697": 16.5,
+    "second_view toe": [
+     8.1,
+     13.7,
+     4.1,
+     8.0,
+     13
+    ],
+    "second_view ankle": [
+     5.7,
+     10.1,
+     2.9,
+     6.3,
+     20
+    ],
+    "second_view right_toe": [
+     3.7,
+     11.1,
+     1.9,
+     5.8,
+     7
+    ],
+    "second_view left_toe": [
+     10.1,
+     13.4,
+     5.0,
+     10.5,
+     6
+    ],
+    "second_view right_ankle": [
+     5.5,
+     10.7,
+     2.7,
+     6.3,
+     10
+    ],
+    "second_view left_ankle": [
+     6.3,
+     8.3,
+     3.2,
+     6.3,
+     10
+    ]
+   },
+   "physics": {
+    "standing_toe_cm": 6.0,
+    "ball_boot_cm": 3.4,
+    "peak_ankle": 13.2,
+    "peak_toe": 15.6,
+    "bones_cm": {
+     "left_knee-left_ankle": 43.6,
+     "right_knee-right_ankle": 43.3,
+     "left_ankle-left_toe": 21.5,
+     "right_ankle-right_toe": 21.7
+    },
+    "bone_range_cm": {
+     "left_knee-left_ankle": [
+      43.4,
+      43.8
+     ],
+     "right_knee-right_ankle": [
+      43.1,
+      43.5
+     ],
+     "left_ankle-left_toe": [
+      21.5,
+      21.6
+     ],
+     "right_ankle-right_toe": [
+      21.6,
+      21.8
+     ]
+    },
+    "sd_toe_cm": 3.2,
+    "sd_ankle_cm": 2.9,
+    "kept_feet": {
+     "live": [
+      55,
+      100
+     ],
+     "high_wide": [
+      61,
+      100
+     ],
+     "behind": [
+      74,
+      96
+     ],
+     "side_slow": [
+      248,
+      248
+     ],
+     "pitch_level": [
+      238,
+      292
+     ]
+    }
+   },
+   "pull": {
+    "toe": 0.6,
+    "ankle": 0.72
+   },
+   "loso": {
+    "all": [
+     3.83,
+     25.49
+    ],
+    "rest": [
+     3.13,
+     14.4
+    ],
+    "feet": [
+     12.22,
+     53.35
+    ],
+    "mean_capped_all": 7.88,
+    "mean_capped_feet": 14.87,
+    "folds": 3,
+    "real_time_folds": {
+     "all": [
+      3.83,
+      25.49
+     ],
+     "rest": [
+      3.13,
+      14.4
+     ],
+     "feet": [
+      12.22,
+      53.35
+     ]
+    },
+    "per_shot": {
+     "live": {
+      "all": [
+       4.37,
+       24.26
+      ],
+      "feet": [
+       13.36,
+       51.32
+      ]
+     },
+     "high_wide": {
+      "all": [
+       3.63,
+       29.59
+      ],
+      "feet": [
+       21.41,
+       60.02
+      ]
+     },
+     "behind": {
+      "all": [
+       3.81,
+       16.49
+      ],
+      "feet": [
+       6.24,
+       41.47
+      ]
+     }
+    }
+   }
+  },
+  "c+h: slow shots only, 1 %": {
+   "name": "c+h: slow shots only, 1 %",
+   "score": {
+    "tuning toe": [
+     14.0,
+     18.8,
+     3.5,
+     13.3,
+     24
+    ],
+    "tuning ankle": [
+     3.3,
+     7.3,
+     0.9,
+     4.1,
+     26
+    ],
+    "tuning right_toe": [
+     16.3,
+     19.1,
+     4.1,
+     15.5,
+     13
+    ],
+    "tuning left_toe": [
+     7.4,
+     17.4,
+     2.6,
+     10.6,
+     11
+    ],
+    "tuning right_ankle": [
+     3.0,
+     5.7,
+     0.9,
+     3.4,
+     13
+    ],
+    "tuning left_ankle": [
+     4.1,
+     8.2,
+     0.9,
+     4.8,
+     13
+    ],
+    "tuning toe 2692-2697": 20.2,
+    "held_out toe": [
+     12.5,
+     20.3,
+     3.2,
+     12.6,
+     24
+    ],
+    "held_out ankle": [
+     3.7,
+     7.7,
+     0.9,
+     4.0,
+     26
+    ],
+    "held_out right_toe": [
+     14.9,
+     20.8,
+     3.5,
+     15.3,
+     13
+    ],
+    "held_out left_toe": [
+     10.1,
+     16.1,
+     2.6,
+     9.3,
+     11
+    ],
+    "held_out right_ankle": [
+     4.2,
+     6.3,
+     1.2,
+     3.9,
+     13
+    ],
+    "held_out left_ankle": [
+     3.0,
+     8.9,
+     0.8,
+     4.1,
+     13
+    ],
+    "held_out toe 2692-2697": 17.1,
+    "second_view toe": [
+     8.4,
+     14.3,
+     4.3,
+     8.5,
+     13
+    ],
+    "second_view ankle": [
+     6.0,
+     11.3,
+     2.9,
+     6.8,
+     20
+    ],
+    "second_view right_toe": [
+     3.2,
+     11.3,
+     1.6,
+     5.9,
+     7
+    ],
+    "second_view left_toe": [
+     12.3,
+     13.9,
+     5.9,
+     11.7,
+     6
+    ],
+    "second_view right_ankle": [
+     6.0,
+     11.3,
+     2.8,
+     6.6,
+     10
+    ],
+    "second_view left_ankle": [
+     6.4,
+     10.8,
+     3.2,
+     6.9,
+     10
+    ]
+   },
+   "physics": {
+    "standing_toe_cm": 6.3,
+    "ball_boot_cm": 7.3,
+    "peak_ankle": 14.0,
+    "peak_toe": 15.8,
+    "bones_cm": {
+     "left_knee-left_ankle": 45.7,
+     "right_knee-right_ankle": 44.6,
+     "left_ankle-left_toe": 23.3,
+     "right_ankle-right_toe": 22.4
+    },
+    "bone_range_cm": {
+     "left_knee-left_ankle": [
+      45.5,
+      45.9
+     ],
+     "right_knee-right_ankle": [
+      44.4,
+      44.8
+     ],
+     "left_ankle-left_toe": [
+      23.2,
+      23.4
+     ],
+     "right_ankle-right_toe": [
+      22.3,
+      22.6
+     ]
+    },
+    "sd_toe_cm": 3.4,
+    "sd_ankle_cm": 3.1,
+    "kept_feet": {
+     "live": [
+      0,
+      100
+     ],
+     "high_wide": [
+      0,
+      100
+     ],
+     "behind": [
+      0,
+      96
+     ],
+     "side_slow": [
+      248,
+      248
+     ],
+     "pitch_level": [
+      245,
+      292
+     ]
+    }
+   },
+   "pull": {
+    "toe": 0.58,
+    "ankle": 0.66
+   },
+   "loso": {
+    "all": [
+     2.88,
+     14.73
+    ],
+    "rest": [
+     2.43,
+     7.16
+    ],
+    "feet": [
+     6.96,
+     41.75
+    ],
+    "mean_capped_all": 5.68,
+    "mean_capped_feet": 11.17,
+    "folds": 5,
+    "real_time_folds": {
+     "all": [
+      4.07,
+      26.59
+     ],
+     "rest": [
+      3.17,
+      14.47
+     ],
+     "feet": [
+      15.04,
+      53.71
+     ]
+    },
+    "per_shot": {
+     "live": {
+      "all": [
+       4.65,
+       25.76
+      ],
+      "feet": [
+       15.67,
+       50.11
+      ]
+     },
+     "high_wide": {
+      "all": [
+       3.85,
+       32.14
+      ],
+      "feet": [
+       22.57,
+       60.73
+      ]
+     },
+     "behind": {
+      "all": [
+       3.9,
+       21.32
+      ],
+      "feet": [
+       10.12,
+       43.88
+      ]
+     },
+     "side_slow": {
+      "all": [
+       2.21,
+       9.37
+      ],
+      "feet": [
+       5.22,
+       38.35
+      ]
+     },
+     "pitch_level": {
+      "all": [
+       2.7,
+       7.98
+      ],
+      "feet": [
+       4.76,
+       19.21
+      ]
+     }
+    }
+   }
+  },
+  "d+h: no feet from live, slow feet 1 %": {
+   "name": "d+h: no feet from live, slow feet 1 %",
+   "score": {
+    "tuning toe": [
+     13.9,
+     19.2,
+     3.4,
+     13.3,
+     24
+    ],
+    "tuning ankle": [
+     2.9,
+     7.2,
+     0.9,
+     3.9,
+     26
+    ],
+    "tuning right_toe": [
+     16.1,
+     19.5,
+     4.2,
+     15.7,
+     13
+    ],
+    "tuning left_toe": [
+     8.4,
+     17.3,
+     2.9,
+     10.6,
+     11
+    ],
+    "tuning right_ankle": [
+     2.9,
+     5.1,
+     0.8,
+     3.1,
+     13
+    ],
+    "tuning left_ankle": [
+     4.0,
+     8.6,
+     0.9,
+     4.7,
+     13
+    ],
+    "tuning toe 2692-2697": 18.9,
+    "held_out toe": [
+     12.7,
+     21.0,
+     3.3,
+     12.9,
+     24
+    ],
+    "held_out ankle": [
+     3.5,
+     7.9,
+     0.9,
+     4.1,
+     26
+    ],
+    "held_out right_toe": [
+     14.6,
+     22.5,
+     3.6,
+     15.8,
+     13
+    ],
+    "held_out left_toe": [
+     9.8,
+     16.1,
+     2.5,
+     9.5,
+     11
+    ],
+    "held_out right_ankle": [
+     3.7,
+     6.5,
+     0.9,
+     3.9,
+     13
+    ],
+    "held_out left_ankle": [
+     2.8,
+     8.6,
+     0.9,
+     4.2,
+     13
+    ],
+    "held_out toe 2692-2697": 16.9,
+    "second_view toe": [
+     8.9,
+     13.7,
+     4.5,
+     8.2,
+     13
+    ],
+    "second_view ankle": [
+     5.8,
+     10.7,
+     2.9,
+     6.5,
+     20
+    ],
+    "second_view right_toe": [
+     3.5,
+     11.0,
+     1.8,
+     5.7,
+     7
+    ],
+    "second_view left_toe": [
+     10.8,
+     13.7,
+     5.2,
+     11.0,
+     6
+    ],
+    "second_view right_ankle": [
+     5.5,
+     10.7,
+     2.7,
+     6.2,
+     10
+    ],
+    "second_view left_ankle": [
+     6.3,
+     10.5,
+     3.2,
+     6.9,
+     10
+    ]
+   },
+   "physics": {
+    "standing_toe_cm": 6.2,
+    "ball_boot_cm": 5.6,
+    "peak_ankle": 14.1,
+    "peak_toe": 16.0,
+    "bones_cm": {
+     "left_knee-left_ankle": 44.4,
+     "right_knee-right_ankle": 43.7,
+     "left_ankle-left_toe": 21.9,
+     "right_ankle-right_toe": 21.9
+    },
+    "bone_range_cm": {
+     "left_knee-left_ankle": [
+      44.2,
+      44.6
+     ],
+     "right_knee-right_ankle": [
+      43.5,
+      43.9
+     ],
+     "left_ankle-left_toe": [
+      21.8,
+      22.0
+     ],
+     "right_ankle-right_toe": [
+      21.8,
+      22.0
+     ]
+    },
+    "sd_toe_cm": 3.3,
+    "sd_ankle_cm": 3.0,
+    "kept_feet": {
+     "live": [
+      0,
+      100
+     ],
+     "high_wide": [
+      63,
+      100
+     ],
+     "behind": [
+      75,
+      96
+     ],
+     "side_slow": [
+      248,
+      248
+     ],
+     "pitch_level": [
+      244,
+      292
+     ]
+    }
+   },
+   "pull": {
+    "toe": 0.61,
+    "ankle": 0.74
+   },
+   "loso": {
+    "all": [
+     2.78,
+     13.91
+    ],
+    "rest": [
+     2.44,
+     7.12
+    ],
+    "feet": [
+     5.8,
+     42.38
+    ],
+    "mean_capped_all": 5.48,
+    "mean_capped_feet": 10.3,
+    "folds": 5,
+    "real_time_folds": {
+     "all": [
+      3.99,
+      25.47
+     ],
+     "rest": [
+      3.12,
+      14.45
+     ],
+     "feet": [
+      13.62,
+      53.61
+     ]
+    },
+    "per_shot": {
+     "live": {
+      "all": [
+       4.35,
+       24.26
+      ],
+      "feet": [
+       13.31,
+       51.32
+      ]
+     },
+     "high_wide": {
+      "all": [
+       3.82,
+       29.55
+      ],
+      "feet": [
+       20.62,
+       61.25
+      ]
+     },
+     "behind": {
+      "all": [
+       3.87,
+       21.27
+      ],
+      "feet": [
+       9.61,
+       42.87
+      ]
+     },
+     "side_slow": {
+      "all": [
+       2.24,
+       7.02
+      ],
+      "feet": [
+       4.05,
+       39.27
+      ]
+     },
+     "pitch_level": {
+      "all": [
+       2.63,
+       7.41
+      ],
+      "feet": [
+       3.95,
+       14.3
+      ]
+     }
+    }
+   }
+  }
+ },
+ "paired_gain_recipe_over_baseline": {
+  "tuning toe": {
+   "mean_gain_px": 6.8,
+   "ci95_blocks_of_120ms_resampled": [
+    4.0,
+    9.1
+   ],
+   "better": 24,
+   "n": 24,
+   "pictures": 13,
+   "blocks": 8
+  },
+  "tuning ankle": {
+   "mean_gain_px": 4.9,
+   "ci95_blocks_of_120ms_resampled": [
+    3.2,
+    6.3
+   ],
+   "better": 23,
+   "n": 26,
+   "pictures": 13,
+   "blocks": 8
+  },
+  "held_out toe": {
+   "mean_gain_px": 8.6,
+   "ci95_blocks_of_120ms_resampled": [
+    6.2,
+    11.0
+   ],
+   "better": 24,
+   "n": 24,
+   "pictures": 13,
+   "blocks": 7
+  },
+  "held_out ankle": {
+   "mean_gain_px": 5.4,
+   "ci95_blocks_of_120ms_resampled": [
+    4.3,
+    6.2
+   ],
+   "better": 22,
+   "n": 26,
+   "pictures": 13,
+   "blocks": 7
+  },
+  "second_view toe": {
+   "mean_gain_px": 2.8,
+   "ci95_blocks_of_120ms_resampled": [
+    1.4,
+    3.9
+   ],
+   "better": 11,
+   "n": 13,
+   "pictures": 8,
+   "blocks": 6
+  },
+  "second_view ankle": {
+   "mean_gain_px": 0.9,
+   "ci95_blocks_of_120ms_resampled": [
+    -0.1,
+    2.4
+   ],
+   "better": 13,
+   "n": 20,
+   "pictures": 10,
+   "blocks": 6
+  }
+ },
+ "slots_with_0_or_1_kept_shots_of_total": {
+  "baseline": {
+   "right_toe": [
+    0,
+    0,
+    39
+   ],
+   "right_ankle": [
+    0,
+    0,
+    39
+   ],
+   "left_toe": [
+    0,
+    0,
+    39
+   ],
+   "left_ankle": [
+    0,
+    0,
+    39
+   ]
+  },
+  "recipe": {
+   "right_toe": [
+    0,
+    0,
+    39
+   ],
+   "right_ankle": [
+    0,
+    0,
+    39
+   ],
+   "left_toe": [
+    0,
+    0,
+    39
+   ],
+   "left_ankle": [
+    0,
+    0,
+    39
+   ]
+  }
+ },
+ "left_out_error_ratio_to_assumed_noise": {
+  "live": {
+   "head+neck": 0.7,
+   "shoulders": 0.83,
+   "elbows+wrists": 0.98,
+   "hips": 0.64,
+   "knees": 1.48,
+   "left ankle+toe": 2.81,
+   "right ankle+toe": 3.09
+  },
+  "high_wide": {
+   "head+neck": 0.54,
+   "shoulders": 0.62,
+   "elbows+wrists": 0.98,
+   "hips": 0.75,
+   "knees": 1.24,
+   "left ankle+toe": 2.23,
+   "right ankle+toe": 2.94
+  },
+  "behind": {
+   "head+neck": 0.74,
+   "shoulders": 0.7,
+   "elbows+wrists": 0.93,
+   "hips": 1.19,
+   "knees": 1.21,
+   "left ankle+toe": 4.5,
+   "right ankle+toe": 1.33
+  },
+  "side_slow": {
+   "head+neck": 0.42,
+   "shoulders": 0.51,
+   "elbows+wrists": 0.57,
+   "hips": 0.58,
+   "knees": 0.86,
+   "left ankle+toe": 1.43,
+   "right ankle+toe": 1.8
+  },
+  "pitch_level": {
+   "head+neck": 0.46,
+   "shoulders": 0.6,
+   "elbows+wrists": 0.83,
+   "hips": 0.64,
+   "knees": 0.96,
+   "left ankle+toe": 1.43,
+   "right ankle+toe": 0.92
+  }
+ },
+ "costs": {
+  "shift_cm": {
+   "toes": {
+    "all": [
+     7.4,
+     17.0
+    ],
+    "along_side_view": [
+     5.6,
+     14.8
+    ],
+    "across_side_view": [
+     4.7,
+     8.2
+    ],
+    "t_160_80ms_before": [
+     14.4,
+     31.9
+    ]
+   },
+   "ankles": {
+    "all": [
+     6.1,
+     12.6
+    ],
+    "along_side_view": [
+     4.9,
+     11.1
+    ],
+    "across_side_view": [
+     3.5,
+     6.7
+    ],
+    "t_160_80ms_before": [
+     10.0,
+     22.0
+    ]
+   },
+   "knees": {
+    "all": [
+     1.5,
+     3.0
+    ],
+    "along_side_view": [
+     0.5,
+     1.6
+    ],
+    "across_side_view": [
+     1.2,
+     2.9
+    ],
+    "t_160_80ms_before": [
+     3.1,
+     4.7
+    ]
+   },
+   "trunk_head": {
+    "all": [
+     0.1,
+     0.7
+    ],
+    "along_side_view": [
+     0.0,
+     0.4
+    ],
+    "across_side_view": [
+     0.1,
+     0.5
+    ],
+    "t_160_80ms_before": [
+     0.1,
+     1.8
+    ]
+   }
+  },
+  "baseline": {
+   "formal_sd_cm": {
+    "toes": [
+     6.2,
+     6.9
+    ],
+    "ankles": [
+     5.4,
+     5.9
+    ]
+   },
+   "physics": {
+    "standing_toe_cm": 8.9,
+    "ball_boot_cm": 6.1,
+    "peak_ankle": 11.2,
+    "peak_toe": 14.8,
+    "bones_cm": {
+     "left_knee-left_ankle": 40.6,
+     "right_knee-right_ankle": 40.1,
+     "left_ankle-left_toe": 20.5,
+     "right_ankle-right_toe": 20.5
+    },
+    "bone_range_cm": {
+     "left_knee-left_ankle": [
+      40.6,
+      40.8
+     ],
+     "right_knee-right_ankle": [
+      40.0,
+      40.2
+     ],
+     "left_ankle-left_toe": [
+      20.4,
+      20.5
+     ],
+     "right_ankle-right_toe": [
+      20.5,
+      20.6
+     ]
+    },
+    "sd_toe_cm": 6.2,
+    "sd_ankle_cm": 5.4,
+    "kept_feet": {
+     "live": [
+      72,
+      100
+     ],
+     "high_wide": [
+      69,
+      100
+     ],
+     "behind": [
+      76,
+      96
+     ],
+     "side_slow": [
+      248,
+      248
+     ],
+     "pitch_level": [
+      282,
+      292
+     ]
+    }
+   },
+   "feet of side_slow ignored: toes / ankles move cm": [
+    [
+     4.9,
+     9.2
+    ],
+    [
+     3.1,
+     6.9
+    ]
+   ],
+   "fitted without side_slow: px to its marks, median (mean), toe / ankle": [
+    [
+     29.9,
+     39.4
+    ],
+    [
+     16.0,
+     38.8
+    ]
+   ],
+   "feet of pitch_level ignored: toes / ankles move cm": [
+    [
+     2.7,
+     10.3
+    ],
+    [
+     1.7,
+     6.5
+    ]
+   ],
+   "fitted without pitch_level: px to its marks, median (mean), toe / ankle": [
+    [
+     9.5,
+     11.8
+    ],
+    [
+     8.3,
+     9.7
+    ]
+   ],
+   "2 against 2 disjoint shots, cm": {
+    "with side_slow": {
+     "n_splits": 12,
+     "toes": [
+      30.1,
+      102.5
+     ],
+     "ankles": [
+      25.3,
+      83.9
+     ],
+     "trunk_head": [
+      6.4,
+      14.0
+     ]
+    },
+    "without side_slow": {
+     "n_splits": 3,
+     "toes": [
+      45.0,
+      108.3
+     ],
+     "ankles": [
+      38.0,
+      91.2
+     ],
+     "trunk_head": [
+      7.1,
+      16.5
+     ]
+    },
+    "a slow shot on each side": {
+     "n_splits": 6,
+     "toes": [
+      20.1,
+      69.6
+     ],
+     "ankles": [
+      17.2,
+      57.0
+     ],
+     "trunk_head": [
+      5.9,
+      12.8
+     ]
+    }
+   }
+  },
+  "recipe": {
+   "formal_sd_cm": {
+    "toes": [
+     3.2,
+     3.8
+    ],
+    "ankles": [
+     3.0,
+     3.7
+    ]
+   },
+   "physics": {
+    "standing_toe_cm": 6.0,
+    "ball_boot_cm": 3.3,
+    "peak_ankle": 12.5,
+    "peak_toe": 16.0,
+    "bones_cm": {
+     "left_knee-left_ankle": 43.3,
+     "right_knee-right_ankle": 43.0,
+     "left_ankle-left_toe": 21.6,
+     "right_ankle-right_toe": 21.7
+    },
+    "bone_range_cm": {
+     "left_knee-left_ankle": [
+      43.2,
+      43.5
+     ],
+     "right_knee-right_ankle": [
+      42.8,
+      43.2
+     ],
+     "left_ankle-left_toe": [
+      21.5,
+      21.7
+     ],
+     "right_ankle-right_toe": [
+      21.6,
+      21.8
+     ]
+    },
+    "sd_toe_cm": 3.2,
+    "sd_ankle_cm": 3.0,
+    "kept_feet": {
+     "live": [
+      57,
+      100
+     ],
+     "high_wide": [
+      63,
+      100
+     ],
+     "behind": [
+      78,
+      96
+     ],
+     "side_slow": [
+      244,
+      248
+     ],
+     "pitch_level": [
+      228,
+      292
+     ]
+    }
+   },
+   "feet of side_slow ignored: toes / ankles move cm": [
+    [
+     10.3,
+     31.6
+    ],
+    [
+     7.9,
+     22.2
+    ]
+   ],
+   "fitted without side_slow: px to its marks, median (mean), toe / ankle": [
+    [
+     23.1,
+     34.2
+    ],
+    [
+     11.1,
+     36.7
+    ]
+   ],
+   "feet of pitch_level ignored: toes / ankles move cm": [
+    [
+     6.1,
+     15.3
+    ],
+    [
+     4.2,
+     13.9
+    ]
+   ],
+   "fitted without pitch_level: px to its marks, median (mean), toe / ankle": [
+    [
+     8.9,
+     8.7
+    ],
+    [
+     7.5,
+     8.9
+    ]
+   ],
+   "2 against 2 disjoint shots, cm": {
+    "with side_slow": {
+     "n_splits": 12,
+     "toes": [
+      29.0,
+      103.9
+     ],
+     "ankles": [
+      25.0,
+      83.1
+     ],
+     "trunk_head": [
+      6.4,
+      14.2
+     ]
+    },
+    "without side_slow": {
+     "n_splits": 3,
+     "toes": [
+      45.4,
+      110.8
+     ],
+     "ankles": [
+      40.0,
+      94.7
+     ],
+     "trunk_head": [
+      7.2,
+      16.6
+     ]
+    },
+    "a slow shot on each side": {
+     "n_splits": 6,
+     "toes": [
+      18.5,
+      69.9
+     ],
+     "ankles": [
+      18.1,
+      56.4
+     ],
+     "trunk_head": [
+      5.8,
+      12.9
+     ]
+    }
+   }
+  }
+ },
+ "marks_3d": {
+  "summary_median_mean_max_cm": {
+   "toe, all": {
+    "baseline": [
+     12.8,
+     13.9,
+     30.9
+    ],
+    "recipe": [
+     8.6,
+     9.2,
+     18.4
+    ],
+    "c: feet from slow shots only": [
+     12.1,
+     13.4,
+     22.7
+    ],
+    "c+h: slow shots only, 1 %": [
+     10.9,
+     12.2,
+     21.4
+    ],
+    "n": 13,
+    "pictures": 8
+   },
+   "toe, without soft marks": {
+    "baseline": [
+     13.2,
+     14.1,
+     30.9
+    ],
+    "recipe": [
+     9.2,
+     9.4,
+     18.4
+    ],
+    "c: feet from slow shots only": [
+     13.6,
+     13.7,
+     22.7
+    ],
+    "c+h: slow shots only, 1 %": [
+     12.7,
+     12.6,
+     21.4
+    ],
+    "n": 12,
+    "pictures": 8
+   },
+   "ankle, all": {
+    "baseline": [
+     7.9,
+     9.6,
+     23.9
+    ],
+    "recipe": [
+     5.7,
+     5.9,
+     13.2
+    ],
+    "c: feet from slow shots only": [
+     5.8,
+     7.3,
+     14.7
+    ],
+    "c+h: slow shots only, 1 %": [
+     5.8,
+     7.3,
+     18.3
+    ],
+    "n": 20,
+    "pictures": 10
+   },
+   "ankle, without soft marks": {
+    "baseline": [
+     7.6,
+     9.6,
+     23.9
+    ],
+    "recipe": [
+     5.4,
+     5.5,
+     11.0
+    ],
+    "c: feet from slow shots only": [
+     5.7,
+     7.0,
+     14.7
+    ],
+    "c+h: slow shots only, 1 %": [
+     5.7,
+     6.8,
+     17.8
+    ],
+    "n": 19,
+    "pictures": 10
+   },
+   "window -200..-20 ms, toe+ankle": {
+    "baseline": [
+     13.4,
+     14.7,
+     30.9
+    ],
+    "recipe": [
+     10.4,
+     9.4,
+     13.2
+    ],
+    "c: feet from slow shots only": [
+     13.2,
+     12.0,
+     22.1
+    ],
+    "c+h: slow shots only, 1 %": [
+     15.5,
+     14.2,
+     19.8
+    ],
+    "n": 9,
+    "pictures": 3
+   },
+   "rays apart, cm (median, p90)": [
+    4.2,
+    8.8
+   ]
+  },
+  "kept_of_pictures_190_to_70_ms_before": {
+   "baseline": {
+    "live": {
+     "right_toe": [
+      3,
+      3
+     ],
+     "right_ankle": [
+      3,
+      3
+     ],
+     "left_toe": [
+      3,
+      3
+     ],
+     "left_ankle": [
+      3,
+      3
+     ]
+    },
+    "high_wide": {
+     "right_toe": [
+      0,
+      3
+     ],
+     "right_ankle": [
+      0,
+      3
+     ],
+     "left_toe": [
+      3,
+      3
+     ],
+     "left_ankle": [
+      3,
+      3
+     ]
+    },
+    "behind": {
+     "right_toe": [
+      2,
+      3
+     ],
+     "right_ankle": [
+      2,
+      3
+     ],
+     "left_toe": [
+      0,
+      3
+     ],
+     "left_ankle": [
+      0,
+      3
+     ]
+    },
+    "side_slow": {
+     "right_toe": [
+      9,
+      9
+     ],
+     "right_ankle": [
+      9,
+      9
+     ],
+     "left_toe": [
+      9,
+      9
+     ],
+     "left_ankle": [
+      9,
+      9
+     ]
+    },
+    "pitch_level": {
+     "right_toe": [
+      9,
+      9
+     ],
+     "right_ankle": [
+      9,
+      9
+     ],
+     "left_toe": [
+      9,
+      9
+     ],
+     "left_ankle": [
+      9,
+      9
+     ]
+    }
+   },
+   "recipe": {
+    "live": {
+     "right_toe": [
+      1,
+      3
+     ],
+     "right_ankle": [
+      1,
+      3
+     ],
+     "left_toe": [
+      3,
+      3
+     ],
+     "left_ankle": [
+      3,
+      3
+     ]
+    },
+    "high_wide": {
+     "right_toe": [
+      0,
+      3
+     ],
+     "right_ankle": [
+      0,
+      3
+     ],
+     "left_toe": [
+      3,
+      3
+     ],
+     "left_ankle": [
+      3,
+      3
+     ]
+    },
+    "behind": {
+     "right_toe": [
+      3,
+      3
+     ],
+     "right_ankle": [
+      3,
+      3
+     ],
+     "left_toe": [
+      1,
+      3
+     ],
+     "left_ankle": [
+      1,
+      3
+     ]
+    },
+    "side_slow": {
+     "right_toe": [
+      9,
+      9
+     ],
+     "right_ankle": [
+      9,
+      9
+     ],
+     "left_toe": [
+      9,
+      9
+     ],
+     "left_ankle": [
+      9,
+      9
+     ]
+    },
+    "pitch_level": {
+     "right_toe": [
+      0,
+      9
+     ],
+     "right_ankle": [
+      0,
+      9
+     ],
+     "left_toe": [
+      3,
+      9
+     ],
+     "left_ankle": [
+      3,
+      9
+     ]
+    }
+   }
+  },
+  "rows": [
+   {
+    "frame": 3124,
+    "t": -0.476,
+    "joint": "right_toe",
+    "soft": false,
+    "rays_apart_cm": 0.4,
+    "angle_deg": 25.0,
+    "dist_cm": {
+     "baseline": 15.5,
+     "recipe": 11.6,
+     "c: feet from slow shots only": 15.2,
+     "c+h: slow shots only, 1 %": 14.4
+    },
+    "along_side_view_cm": {
+     "baseline": 4.3,
+     "recipe": -9.2,
+     "c: feet from slow shots only": -13.7,
+     "c+h: slow shots only, 1 %": -12.8
+    }
+   },
+   {
+    "frame": 3124,
+    "t": -0.476,
+    "joint": "right_ankle",
+    "soft": false,
+    "rays_apart_cm": 0.0,
+    "angle_deg": 24.0,
+    "dist_cm": {
+     "baseline": 8.6,
+     "recipe": 7.6,
+     "c: feet from slow shots only": 8.0,
+     "c+h: slow shots only, 1 %": 10.2
+    },
+    "along_side_view_cm": {
+     "baseline": 4.5,
+     "recipe": -7.5,
+     "c: feet from slow shots only": -8.0,
+     "c+h: slow shots only, 1 %": -10.2
+    }
+   },
+   {
+    "frame": 3124,
+    "t": -0.476,
+    "joint": "left_toe",
+    "soft": false,
+    "rays_apart_cm": 2.3,
+    "angle_deg": 22.0,
+    "dist_cm": {
+     "baseline": 12.8,
+     "recipe": 9.8,
+     "c: feet from slow shots only": 10.2,
+     "c+h: slow shots only, 1 %": 9.9
+    },
+    "along_side_view_cm": {
+     "baseline": -2.3,
+     "recipe": 0.5,
+     "c: feet from slow shots only": 2.2,
+     "c+h: slow shots only, 1 %": 2.6
+    }
+   },
+   {
+    "frame": 3124,
+    "t": -0.476,
+    "joint": "left_ankle",
+    "soft": false,
+    "rays_apart_cm": 3.3,
+    "angle_deg": 22.0,
+    "dist_cm": {
+     "baseline": 4.5,
+     "recipe": 4.0,
+     "c: feet from slow shots only": 5.3,
+     "c+h: slow shots only, 1 %": 2.8
+    },
+    "along_side_view_cm": {
+     "baseline": -4.1,
+     "recipe": -3.0,
+     "c: feet from slow shots only": 3.7,
+     "c+h: slow shots only, 1 %": 1.1
+    }
+   },
+   {
+    "frame": 3134,
+    "t": -0.343,
+    "joint": "right_toe",
+    "soft": false,
+    "rays_apart_cm": 0.6,
+    "angle_deg": 25.0,
+    "dist_cm": {
+     "baseline": 15.4,
+     "recipe": 5.8,
+     "c: feet from slow shots only": 10.4,
+     "c+h: slow shots only, 1 %": 6.7
+    },
+    "along_side_view_cm": {
+     "baseline": 10.8,
+     "recipe": -2.9,
+     "c: feet from slow shots only": -9.9,
+     "c+h: slow shots only, 1 %": -5.1
+    }
+   },
+   {
+    "frame": 3134,
+    "t": -0.343,
+    "joint": "right_ankle",
+    "soft": false,
+    "rays_apart_cm": 0.8,
+    "angle_deg": 24.0,
+    "dist_cm": {
+     "baseline": 11.2,
+     "recipe": 1.2,
+     "c: feet from slow shots only": 4.7,
+     "c+h: slow shots only, 1 %": 2.6
+    },
+    "along_side_view_cm": {
+     "baseline": 9.2,
+     "recipe": -1.1,
+     "c: feet from slow shots only": -4.6,
+     "c+h: slow shots only, 1 %": -2.5
+    }
+   },
+   {
+    "frame": 3134,
+    "t": -0.343,
+    "joint": "left_ankle",
+    "soft": false,
+    "rays_apart_cm": 6.5,
+    "angle_deg": 24.0,
+    "dist_cm": {
+     "baseline": 4.9,
+     "recipe": 4.3,
+     "c: feet from slow shots only": 5.9,
+     "c+h: slow shots only, 1 %": 5.3
+    },
+    "along_side_view_cm": {
+     "baseline": -0.6,
+     "recipe": -1.1,
+     "c: feet from slow shots only": -2.8,
+     "c+h: slow shots only, 1 %": -3.0
+    }
+   },
+   {
+    "frame": 3144,
+    "t": -0.21,
+    "joint": "right_toe",
+    "soft": true,
+    "rays_apart_cm": 7.8,
+    "angle_deg": 24.0,
+    "dist_cm": {
+     "baseline": 12.4,
+     "recipe": 7.2,
+     "c: feet from slow shots only": 9.1,
+     "c+h: slow shots only, 1 %": 7.7
+    },
+    "along_side_view_cm": {
+     "baseline": 3.8,
+     "recipe": -0.7,
+     "c: feet from slow shots only": -3.8,
+     "c+h: slow shots only, 1 %": -3.3
+    }
+   },
+   {
+    "frame": 3144,
+    "t": -0.21,
+    "joint": "right_ankle",
+    "soft": false,
+    "rays_apart_cm": 5.3,
+    "angle_deg": 23.0,
+    "dist_cm": {
+     "baseline": 10.9,
+     "recipe": 6.6,
+     "c: feet from slow shots only": 7.9,
+     "c+h: slow shots only, 1 %": 4.9
+    },
+    "along_side_view_cm": {
+     "baseline": 9.9,
+     "recipe": 5.8,
+     "c: feet from slow shots only": 6.9,
+     "c+h: slow shots only, 1 %": 3.8
+    }
+   },
+   {
+    "frame": 3144,
+    "t": -0.21,
+    "joint": "left_toe",
+    "soft": false,
+    "rays_apart_cm": 6.3,
+    "angle_deg": 24.0,
+    "dist_cm": {
+     "baseline": 8.0,
+     "recipe": 8.0,
+     "c: feet from slow shots only": 19.5,
+     "c+h: slow shots only, 1 %": 15.4
+    },
+    "along_side_view_cm": {
+     "baseline": -2.7,
+     "recipe": -5.9,
+     "c: feet from slow shots only": -18.1,
+     "c+h: slow shots only, 1 %": -14.3
+    }
+   },
+   {
+    "frame": 3144,
+    "t": -0.21,
+    "joint": "left_ankle",
+    "soft": false,
+    "rays_apart_cm": 9.0,
+    "angle_deg": 24.0,
+    "dist_cm": {
+     "baseline": 8.2,
+     "recipe": 8.5,
+     "c: feet from slow shots only": 14.7,
+     "c+h: slow shots only, 1 %": 13.6
+    },
+    "along_side_view_cm": {
+     "baseline": -4.9,
+     "recipe": -7.1,
+     "c: feet from slow shots only": -13.6,
+     "c+h: slow shots only, 1 %": -12.8
+    }
+   },
+   {
+    "frame": 3148,
+    "t": -0.156,
+    "joint": "right_toe",
+    "soft": false,
+    "rays_apart_cm": 5.5,
+    "angle_deg": 24.0,
+    "dist_cm": {
+     "baseline": 30.9,
+     "recipe": 11.1,
+     "c: feet from slow shots only": 22.1,
+     "c+h: slow shots only, 1 %": 19.1
+    },
+    "along_side_view_cm": {
+     "baseline": -26.1,
+     "recipe": -8.5,
+     "c: feet from slow shots only": -17.3,
+     "c+h: slow shots only, 1 %": -17.8
+    }
+   },
+   {
+    "frame": 3148,
+    "t": -0.156,
+    "joint": "right_ankle",
+    "soft": false,
+    "rays_apart_cm": 5.5,
+    "angle_deg": 23.0,
+    "dist_cm": {
+     "baseline": 16.3,
+     "recipe": 5.4,
+     "c: feet from slow shots only": 3.2,
+     "c+h: slow shots only, 1 %": 9.3
+    },
+    "along_side_view_cm": {
+     "baseline": -16.2,
+     "recipe": -3.7,
+     "c: feet from slow shots only": -2.4,
+     "c+h: slow shots only, 1 %": -8.2
+    }
+   },
+   {
+    "frame": 3148,
+    "t": -0.156,
+    "joint": "left_toe",
+    "soft": false,
+    "rays_apart_cm": 7.2,
+    "angle_deg": 23.0,
+    "dist_cm": {
+     "baseline": 10.4,
+     "recipe": 8.6,
+     "c: feet from slow shots only": 15.8,
+     "c+h: slow shots only, 1 %": 15.5
+    },
+    "along_side_view_cm": {
+     "baseline": 4.1,
+     "recipe": -4.7,
+     "c: feet from slow shots only": -12.8,
+     "c+h: slow shots only, 1 %": -13.8
+    }
+   },
+   {
+    "frame": 3148,
+    "t": -0.156,
+    "joint": "left_ankle",
+    "soft": false,
+    "rays_apart_cm": 6.8,
+    "angle_deg": 23.0,
+    "dist_cm": {
+     "baseline": 6.3,
+     "recipe": 8.0,
+     "c: feet from slow shots only": 12.3,
+     "c+h: slow shots only, 1 %": 14.3
+    },
+    "along_side_view_cm": {
+     "baseline": -0.6,
+     "recipe": -7.1,
+     "c: feet from slow shots only": -10.8,
+     "c+h: slow shots only, 1 %": -13.9
+    }
+   },
+   {
+    "frame": 3152,
+    "t": -0.103,
+    "joint": "right_ankle",
+    "soft": false,
+    "rays_apart_cm": 9.3,
+    "angle_deg": 24.0,
+    "dist_cm": {
+     "baseline": 23.9,
+     "recipe": 10.4,
+     "c: feet from slow shots only": 4.0,
+     "c+h: slow shots only, 1 %": 8.0
+    },
+    "along_side_view_cm": {
+     "baseline": -22.9,
+     "recipe": -7.5,
+     "c: feet from slow shots only": -1.7,
+     "c+h: slow shots only, 1 %": -3.8
+    }
+   },
+   {
+    "frame": 3152,
+    "t": -0.103,
+    "joint": "left_toe",
+    "soft": false,
+    "rays_apart_cm": 2.0,
+    "angle_deg": 24.0,
+    "dist_cm": {
+     "baseline": 15.9,
+     "recipe": 12.2,
+     "c: feet from slow shots only": 17.8,
+     "c+h: slow shots only, 1 %": 19.8
+    },
+    "along_side_view_cm": {
+     "baseline": 5.7,
+     "recipe": 10.5,
+     "c: feet from slow shots only": -13.8,
+     "c+h: slow shots only, 1 %": -18.0
+    }
+   },
+   {
+    "frame": 3152,
+    "t": -0.103,
+    "joint": "left_ankle",
+    "soft": false,
+    "rays_apart_cm": 4.9,
+    "angle_deg": 24.0,
+    "dist_cm": {
+     "baseline": 13.4,
+     "recipe": 11.0,
+     "c: feet from slow shots only": 14.0,
+     "c+h: slow shots only, 1 %": 17.8
+    },
+    "along_side_view_cm": {
+     "baseline": 5.5,
+     "recipe": 9.8,
+     "c: feet from slow shots only": -9.8,
+     "c+h: slow shots only, 1 %": -16.2
+    }
+   },
+   {
+    "frame": 3156,
+    "t": -0.05,
+    "joint": "right_ankle",
+    "soft": true,
+    "rays_apart_cm": 9.1,
+    "angle_deg": 24.0,
+    "dist_cm": {
+     "baseline": 8.6,
+     "recipe": 13.2,
+     "c: feet from slow shots only": 13.2,
+     "c+h: slow shots only, 1 %": 18.3
+    },
+    "along_side_view_cm": {
+     "baseline": -6.5,
+     "recipe": -11.6,
+     "c: feet from slow shots only": -12.7,
+     "c+h: slow shots only, 1 %": -17.6
+    }
+   },
+   {
+    "frame": 3156,
+    "t": -0.05,
+    "joint": "left_ankle",
+    "soft": false,
+    "rays_apart_cm": 3.9,
+    "angle_deg": 24.0,
+    "dist_cm": {
+     "baseline": 6.5,
+     "recipe": 4.6,
+     "c: feet from slow shots only": 6.0,
+     "c+h: slow shots only, 1 %": 5.9
+    },
+    "along_side_view_cm": {
+     "baseline": 0.2,
+     "recipe": 0.0,
+     "c: feet from slow shots only": -2.7,
+     "c+h: slow shots only, 1 %": -3.9
+    }
+   },
+   {
+    "frame": 3160,
+    "t": 0.004,
+    "joint": "right_ankle",
+    "soft": false,
+    "rays_apart_cm": 9.2,
+    "angle_deg": 23.0,
+    "dist_cm": {
+     "baseline": 17.0,
+     "recipe": 10.4,
+     "c: feet from slow shots only": 12.3,
+     "c+h: slow shots only, 1 %": 6.5
+    },
+    "along_side_view_cm": {
+     "baseline": 16.5,
+     "recipe": 10.1,
+     "c: feet from slow shots only": 11.9,
+     "c+h: slow shots only, 1 %": 5.9
+    }
+   },
+   {
+    "frame": 3160,
+    "t": 0.004,
+    "joint": "left_ankle",
+    "soft": false,
+    "rays_apart_cm": 3.3,
+    "angle_deg": 25.0,
+    "dist_cm": {
+     "baseline": 6.5,
+     "recipe": 2.5,
+     "c: feet from slow shots only": 3.3,
+     "c+h: slow shots only, 1 %": 2.4
+    },
+    "along_side_view_cm": {
+     "baseline": 4.5,
+     "recipe": 0.2,
+     "c: feet from slow shots only": 2.2,
+     "c+h: slow shots only, 1 %": -0.2
+    }
+   },
+   {
+    "frame": 3164,
+    "t": 0.057,
+    "joint": "right_toe",
+    "soft": false,
+    "rays_apart_cm": 6.8,
+    "angle_deg": 21.0,
+    "dist_cm": {
+     "baseline": 8.1,
+     "recipe": 7.7,
+     "c: feet from slow shots only": 12.1,
+     "c+h: slow shots only, 1 %": 8.7
+    },
+    "along_side_view_cm": {
+     "baseline": -1.5,
+     "recipe": -3.2,
+     "c: feet from slow shots only": -10.1,
+     "c+h: slow shots only, 1 %": -5.1
+    }
+   },
+   {
+    "frame": 3164,
+    "t": 0.057,
+    "joint": "right_ankle",
+    "soft": false,
+    "rays_apart_cm": 7.4,
+    "angle_deg": 22.0,
+    "dist_cm": {
+     "baseline": 4.0,
+     "recipe": 2.7,
+     "c: feet from slow shots only": 3.9,
+     "c+h: slow shots only, 1 %": 5.7
+    },
+    "along_side_view_cm": {
+     "baseline": 2.9,
+     "recipe": -1.8,
+     "c: feet from slow shots only": -2.9,
+     "c+h: slow shots only, 1 %": -5.1
+    }
+   },
+   {
+    "frame": 3164,
+    "t": 0.057,
+    "joint": "left_toe",
+    "soft": false,
+    "rays_apart_cm": 2.1,
+    "angle_deg": 26.0,
+    "dist_cm": {
+     "baseline": 13.6,
+     "recipe": 18.4,
+     "c: feet from slow shots only": 22.7,
+     "c+h: slow shots only, 1 %": 21.4
+    },
+    "along_side_view_cm": {
+     "baseline": -10.7,
+     "recipe": -17.2,
+     "c: feet from slow shots only": -21.8,
+     "c+h: slow shots only, 1 %": -20.6
+    }
+   },
+   {
+    "frame": 3164,
+    "t": 0.057,
+    "joint": "left_ankle",
+    "soft": false,
+    "rays_apart_cm": 3.8,
+    "angle_deg": 25.0,
+    "dist_cm": {
+     "baseline": 3.3,
+     "recipe": 2.8,
+     "c: feet from slow shots only": 2.8,
+     "c+h: slow shots only, 1 %": 3.3
+    },
+    "along_side_view_cm": {
+     "baseline": 0.7,
+     "recipe": -1.0,
+     "c: feet from slow shots only": 0.3,
+     "c+h: slow shots only, 1 %": -2.0
+    }
+   },
+   {
+    "frame": 3170,
+    "t": 0.137,
+    "joint": "right_toe",
+    "soft": false,
+    "rays_apart_cm": 2.9,
+    "angle_deg": 21.0,
+    "dist_cm": {
+     "baseline": 5.5,
+     "recipe": 5.3,
+     "c: feet from slow shots only": 4.1,
+     "c+h: slow shots only, 1 %": 5.2
+    },
+    "along_side_view_cm": {
+     "baseline": -2.3,
+     "recipe": -3.3,
+     "c: feet from slow shots only": -0.0,
+     "c+h: slow shots only, 1 %": -3.2
+    }
+   },
+   {
+    "frame": 3170,
+    "t": 0.137,
+    "joint": "right_ankle",
+    "soft": false,
+    "rays_apart_cm": 4.4,
+    "angle_deg": 22.0,
+    "dist_cm": {
+     "baseline": 6.7,
+     "recipe": 5.9,
+     "c: feet from slow shots only": 10.1,
+     "c+h: slow shots only, 1 %": 6.6
+    },
+    "along_side_view_cm": {
+     "baseline": -5.0,
+     "recipe": -5.7,
+     "c: feet from slow shots only": -10.1,
+     "c+h: slow shots only, 1 %": -6.5
+    }
+   },
+   {
+    "frame": 3170,
+    "t": 0.137,
+    "joint": "left_toe",
+    "soft": false,
+    "rays_apart_cm": 2.2,
+    "angle_deg": 26.0,
+    "dist_cm": {
+     "baseline": 21.2,
+     "recipe": 11.1,
+     "c: feet from slow shots only": 10.4,
+     "c+h: slow shots only, 1 %": 10.9
+    },
+    "along_side_view_cm": {
+     "baseline": -19.5,
+     "recipe": -10.3,
+     "c: feet from slow shots only": -9.3,
+     "c+h: slow shots only, 1 %": -10.1
+    }
+   },
+   {
+    "frame": 3170,
+    "t": 0.137,
+    "joint": "left_ankle",
+    "soft": false,
+    "rays_apart_cm": 4.2,
+    "angle_deg": 26.0,
+    "dist_cm": {
+     "baseline": 15.6,
+     "recipe": 5.9,
+     "c: feet from slow shots only": 4.2,
+     "c+h: slow shots only, 1 %": 4.2
+    },
+    "along_side_view_cm": {
+     "baseline": -15.2,
+     "recipe": -5.1,
+     "c: feet from slow shots only": -2.1,
+     "c+h: slow shots only, 1 %": -2.8
+    }
+   },
+   {
+    "frame": 3176,
+    "t": 0.217,
+    "joint": "right_toe",
+    "soft": false,
+    "rays_apart_cm": 3.9,
+    "angle_deg": 22.0,
+    "dist_cm": {
+     "baseline": 11.5,
+     "recipe": 2.8,
+     "c: feet from slow shots only": 4.2,
+     "c+h: slow shots only, 1 %": 3.7
+    },
+    "along_side_view_cm": {
+     "baseline": -9.7,
+     "recipe": -0.9,
+     "c: feet from slow shots only": 3.6,
+     "c+h: slow shots only, 1 %": 3.1
+    }
+   },
+   {
+    "frame": 3176,
+    "t": 0.217,
+    "joint": "right_ankle",
+    "soft": false,
+    "rays_apart_cm": 2.5,
+    "angle_deg": 23.0,
+    "dist_cm": {
+     "baseline": 7.3,
+     "recipe": 1.6,
+     "c: feet from slow shots only": 5.4,
+     "c+h: slow shots only, 1 %": 1.1
+    },
+    "along_side_view_cm": {
+     "baseline": -6.8,
+     "recipe": -1.1,
+     "c: feet from slow shots only": -5.3,
+     "c+h: slow shots only, 1 %": -0.1
+    }
+   },
+   {
+    "frame": 3176,
+    "t": 0.217,
+    "joint": "left_ankle",
+    "soft": false,
+    "rays_apart_cm": 3.5,
+    "angle_deg": 26.0,
+    "dist_cm": {
+     "baseline": 7.6,
+     "recipe": 2.0,
+     "c: feet from slow shots only": 5.7,
+     "c+h: slow shots only, 1 %": 3.8
+    },
+    "along_side_view_cm": {
+     "baseline": -3.7,
+     "recipe": -0.3,
+     "c: feet from slow shots only": 3.1,
+     "c+h: slow shots only, 1 %": 3.2
+    }
+   }
+  ]
+ },
+ "toe_mark_convention": {
+  "baseline": {
+   "tuning": {
+    "raw": 20.2,
+    "pushed_out_15pct": 17.2,
+    "short_of_mark_median_foot_lengths": 0.36,
+    "n": 24
+   },
+   "held_out": {
+    "raw": 21.5,
+    "pushed_out_15pct": 18.6,
+    "short_of_mark_median_foot_lengths": 0.36,
+    "n": 24
+   },
+   "second_view": {
+    "raw": 10.8,
+    "pushed_out_15pct": 9.0,
+    "short_of_mark_median_foot_lengths": 0.65,
+    "n": 13
+   }
+  },
+  "recipe": {
+   "tuning": {
+    "raw": 13.3,
+    "pushed_out_15pct": 11.3,
+    "short_of_mark_median_foot_lengths": 0.23,
+    "n": 24
+   },
+   "held_out": {
+    "raw": 12.9,
+    "pushed_out_15pct": 11.0,
+    "short_of_mark_median_foot_lengths": 0.18,
+    "n": 24
+   },
+   "second_view": {
+    "raw": 8.0,
+    "pushed_out_15pct": 6.7,
+    "short_of_mark_median_foot_lengths": 0.47,
+    "n": 13
+   }
+  },
+  "model 2D": {
+   "tuning": {
+    "raw": 11.7,
+    "pushed_out_15pct": 9.9,
+    "short_of_mark_median_foot_lengths": 0.17,
+    "n": 24
+   },
+   "held_out": {
+    "raw": 11.4,
+    "pushed_out_15pct": 9.6,
+    "short_of_mark_median_foot_lengths": 0.16,
+    "n": 24
+   },
+   "second_view": {
+    "raw": 13.9,
+    "pushed_out_15pct": 12.5,
+    "short_of_mark_median_foot_lengths": 0.59,
+    "n": 13
+   }
+  }
+ },
+ "inputs_stamp": "af15f31f9d9f1cc6",
+ "per_frame_columns": [
+  "frame",
+  "joint",
+  "half",
+  "model 2D px",
+  "baseline px",
+  "recipe px",
+  "baseline % height",
+  "recipe % height"
+ ],
+ "per_frame": [
+  [
+   2666,
+   "right_toe",
+   "tuning",
+   12.8,
+   16.2,
+   12.9,
+   6.1,
+   4.9
+  ],
+  [
+   2666,
+   "right_ankle",
+   "tuning",
+   2.5,
+   5.3,
+   2.9,
+   2.0,
+   1.1
+  ],
+  [
+   2666,
+   "left_toe",
+   "tuning",
+   17.7,
+   17.8,
+   17.3,
+   6.7,
+   6.5
+  ],
+  [
+   2666,
+   "left_ankle",
+   "tuning",
+   2.1,
+   3.5,
+   2.4,
+   1.3,
+   0.9
+  ],
+  [
+   2669,
+   "right_toe",
+   "held_out",
+   9.3,
+   23.6,
+   9.7,
+   8.8,
+   3.6
+  ],
+  [
+   2669,
+   "right_ankle",
+   "held_out",
+   0.9,
+   12.7,
+   0.7,
+   4.8,
+   0.3
+  ],
+  [
+   2669,
+   "left_toe",
+   "held_out",
+   11.6,
+   17.2,
+   12.9,
+   6.4,
+   4.8
+  ],
+  [
+   2669,
+   "left_ankle",
+   "held_out",
+   2.9,
+   2.4,
+   2.4,
+   0.9,
+   0.9
+  ],
+  [
+   2672,
+   "right_toe",
+   "tuning",
+   6.9,
+   20.8,
+   8.6,
+   7.6,
+   3.1
+  ],
+  [
+   2672,
+   "right_ankle",
+   "tuning",
+   1.2,
+   12.5,
+   2.6,
+   4.6,
+   0.9
+  ],
+  [
+   2672,
+   "left_toe",
+   "tuning",
+   4.8,
+   11.5,
+   3.6,
+   4.2,
+   1.3
+  ],
+  [
+   2672,
+   "left_ankle",
+   "tuning",
+   1.2,
+   8.1,
+   1.7,
+   3.0,
+   0.6
+  ],
+  [
+   2675,
+   "right_toe",
+   "held_out",
+   7.9,
+   22.4,
+   10.4,
+   8.0,
+   3.7
+  ],
+  [
+   2675,
+   "right_ankle",
+   "held_out",
+   0.1,
+   13.2,
+   2.7,
+   4.7,
+   1.0
+  ],
+  [
+   2675,
+   "left_toe",
+   "held_out",
+   2.5,
+   3.7,
+   2.4,
+   1.3,
+   0.9
+  ],
+  [
+   2675,
+   "left_ankle",
+   "held_out",
+   4.6,
+   4.4,
+   5.4,
+   1.6,
+   1.9
+  ],
+  [
+   2678,
+   "right_toe",
+   "tuning",
+   7.7,
+   16.6,
+   7.8,
+   5.8,
+   2.7
+  ],
+  [
+   2678,
+   "right_ankle",
+   "tuning",
+   1.0,
+   9.6,
+   0.6,
+   3.4,
+   0.2
+  ],
+  [
+   2678,
+   "left_toe",
+   "tuning",
+   7.8,
+   11.3,
+   8.6,
+   3.9,
+   3.0
+  ],
+  [
+   2678,
+   "left_ankle",
+   "tuning",
+   2.6,
+   3.5,
+   1.4,
+   1.2,
+   0.5
+  ],
+  [
+   2681,
+   "right_toe",
+   "held_out",
+   8.9,
+   19.3,
+   10.0,
+   6.5,
+   3.4
+  ],
+  [
+   2681,
+   "right_ankle",
+   "held_out",
+   2.4,
+   10.9,
+   1.7,
+   3.7,
+   0.6
+  ],
+  [
+   2681,
+   "left_toe",
+   "held_out",
+   5.0,
+   11.3,
+   7.0,
+   3.8,
+   2.3
+  ],
+  [
+   2681,
+   "left_ankle",
+   "held_out",
+   1.1,
+   4.8,
+   2.5,
+   1.6,
+   0.8
+  ],
+  [
+   2683,
+   "right_toe",
+   "tuning",
+   13.9,
+   27.3,
+   16.2,
+   9.0,
+   5.3
+  ],
+  [
+   2683,
+   "right_ankle",
+   "tuning",
+   3.2,
+   11.2,
+   2.9,
+   3.7,
+   1.0
+  ],
+  [
+   2683,
+   "left_toe",
+   "tuning",
+   4.2,
+   12.4,
+   6.7,
+   4.1,
+   2.2
+  ],
+  [
+   2683,
+   "left_ankle",
+   "tuning",
+   1.5,
+   7.9,
+   4.5,
+   2.6,
+   1.5
+  ],
+  [
+   2685,
+   "right_toe",
+   "held_out",
+   26.3,
+   31.5,
+   21.4,
+   10.1,
+   6.9
+  ],
+  [
+   2685,
+   "right_ankle",
+   "held_out",
+   6.0,
+   10.9,
+   5.3,
+   3.5,
+   1.7
+  ],
+  [
+   2685,
+   "left_toe",
+   "held_out",
+   3.0,
+   14.4,
+   3.9,
+   4.6,
+   1.2
+  ],
+  [
+   2685,
+   "left_ankle",
+   "held_out",
+   1.5,
+   8.3,
+   0.3,
+   2.7,
+   0.1
+  ],
+  [
+   2687,
+   "right_toe",
+   "tuning",
+   16.1,
+   28.9,
+   19.7,
+   9.0,
+   6.1
+  ],
+  [
+   2687,
+   "right_ankle",
+   "tuning",
+   3.8,
+   9.9,
+   3.6,
+   3.1,
+   1.1
+  ],
+  [
+   2687,
+   "left_toe",
+   "tuning",
+   4.6,
+   9.6,
+   5.2,
+   3.0,
+   1.6
+  ],
+  [
+   2687,
+   "left_ankle",
+   "tuning",
+   2.7,
+   6.5,
+   1.7,
+   2.0,
+   0.5
+  ],
+  [
+   2689,
+   "right_toe",
+   "held_out",
+   16.4,
+   27.6,
+   20.0,
+   8.4,
+   6.1
+  ],
+  [
+   2689,
+   "right_ankle",
+   "held_out",
+   5.1,
+   10.5,
+   4.9,
+   3.2,
+   1.5
+  ],
+  [
+   2689,
+   "left_toe",
+   "held_out",
+   4.0,
+   6.5,
+   4.4,
+   2.0,
+   1.3
+  ],
+  [
+   2689,
+   "left_ankle",
+   "held_out",
+   1.8,
+   4.3,
+   1.6,
+   1.3,
+   0.5
+  ],
+  [
+   2691,
+   "right_toe",
+   "tuning",
+   17.5,
+   32.9,
+   17.8,
+   9.7,
+   5.3
+  ],
+  [
+   2691,
+   "right_ankle",
+   "tuning",
+   2.4,
+   5.0,
+   2.6,
+   1.5,
+   0.8
+  ],
+  [
+   2691,
+   "left_toe",
+   "tuning",
+   8.1,
+   10.4,
+   7.6,
+   3.1,
+   2.3
+  ],
+  [
+   2691,
+   "left_ankle",
+   "tuning",
+   3.0,
+   6.7,
+   2.6,
+   2.0,
+   0.8
+  ],
+  [
+   2693,
+   "right_toe",
+   "held_out",
+   18.3,
+   40.6,
+   19.0,
+   11.7,
+   5.5
+  ],
+  [
+   2693,
+   "right_ankle",
+   "held_out",
+   4.5,
+   10.2,
+   4.6,
+   2.9,
+   1.3
+  ],
+  [
+   2693,
+   "left_toe",
+   "held_out",
+   11.1,
+   18.3,
+   10.1,
+   5.3,
+   2.9
+  ],
+  [
+   2693,
+   "left_ankle",
+   "held_out",
+   4.9,
+   9.9,
+   2.6,
+   2.8,
+   0.7
+  ],
+  [
+   2695,
+   "right_toe",
+   "tuning",
+   24.0,
+   49.1,
+   24.8,
+   13.7,
+   6.9
+  ],
+  [
+   2695,
+   "right_ankle",
+   "tuning",
+   2.9,
+   16.9,
+   3.8,
+   4.7,
+   1.1
+  ],
+  [
+   2695,
+   "left_toe",
+   "tuning",
+   11.4,
+   26.3,
+   10.5,
+   7.4,
+   3.0
+  ],
+  [
+   2695,
+   "left_ankle",
+   "tuning",
+   5.6,
+   18.1,
+   4.9,
+   5.1,
+   1.4
+  ],
+  [
+   2697,
+   "right_toe",
+   "held_out",
+   24.9,
+   39.3,
+   24.4,
+   10.7,
+   6.6
+  ],
+  [
+   2697,
+   "right_ankle",
+   "held_out",
+   5.4,
+   10.9,
+   4.9,
+   3.0,
+   1.3
+  ],
+  [
+   2697,
+   "left_toe",
+   "held_out",
+   13.2,
+   22.6,
+   10.9,
+   6.1,
+   3.0
+  ],
+  [
+   2697,
+   "left_ankle",
+   "held_out",
+   9.1,
+   17.6,
+   7.5,
+   4.8,
+   2.0
+  ],
+  [
+   2699,
+   "right_toe",
+   "tuning",
+   12.8,
+   21.6,
+   17.2,
+   5.7,
+   4.6
+  ],
+  [
+   2699,
+   "right_ankle",
+   "tuning",
+   5.9,
+   3.8,
+   3.5,
+   1.0,
+   0.9
+  ],
+  [
+   2699,
+   "left_toe",
+   "tuning",
+   6.8,
+   13.0,
+   7.1,
+   3.4,
+   1.9
+  ],
+  [
+   2699,
+   "left_ankle",
+   "tuning",
+   6.6,
+   13.2,
+   7.7,
+   3.5,
+   2.0
+  ],
+  [
+   2701,
+   "right_toe",
+   "held_out",
+   10.4,
+   27.2,
+   16.6,
+   7.0,
+   4.3
+  ],
+  [
+   2701,
+   "right_ankle",
+   "held_out",
+   9.1,
+   8.2,
+   6.0,
+   2.1,
+   1.5
+  ],
+  [
+   2701,
+   "left_toe",
+   "held_out",
+   6.3,
+   16.1,
+   5.5,
+   4.1,
+   1.4
+  ],
+  [
+   2701,
+   "left_ankle",
+   "held_out",
+   6.0,
+   10.5,
+   3.9,
+   2.7,
+   1.0
+  ],
+  [
+   2703,
+   "right_toe",
+   "tuning",
+   12.0,
+   20.9,
+   16.5,
+   5.2,
+   4.1
+  ],
+  [
+   2703,
+   "right_ankle",
+   "tuning",
+   7.1,
+   4.2,
+   2.8,
+   1.1,
+   0.7
+  ],
+  [
+   2703,
+   "left_toe",
+   "tuning",
+   10.5,
+   23.9,
+   14.3,
+   6.0,
+   3.6
+  ],
+  [
+   2703,
+   "left_ankle",
+   "tuning",
+   5.7,
+   12.0,
+   4.8,
+   3.0,
+   1.2
+  ],
+  [
+   2705,
+   "right_toe",
+   "held_out",
+   12.1,
+   11.8,
+   9.8,
+   2.9,
+   2.4
+  ],
+  [
+   2705,
+   "right_ankle",
+   "held_out",
+   8.1,
+   3.8,
+   6.3,
+   0.9,
+   1.5
+  ],
+  [
+   2705,
+   "left_toe",
+   "held_out",
+   11.1,
+   23.5,
+   18.1,
+   5.7,
+   4.4
+  ],
+  [
+   2705,
+   "left_ankle",
+   "held_out",
+   7.1,
+   11.9,
+   5.4,
+   2.9,
+   1.3
+  ],
+  [
+   2707,
+   "right_toe",
+   "tuning",
+   14.9,
+   14.3,
+   13.9,
+   3.3,
+   3.3
+  ],
+  [
+   2707,
+   "right_ankle",
+   "tuning",
+   5.7,
+   4.5,
+   6.3,
+   1.0,
+   1.5
+  ],
+  [
+   2707,
+   "left_toe",
+   "tuning",
+   11.1,
+   22.5,
+   19.5,
+   5.3,
+   4.6
+  ],
+  [
+   2707,
+   "left_ankle",
+   "tuning",
+   4.5,
+   8.1,
+   1.8,
+   1.9,
+   0.4
+  ],
+  [
+   2709,
+   "right_toe",
+   "held_out",
+   15.1,
+   15.5,
+   14.7,
+   3.5,
+   3.3
+  ],
+  [
+   2709,
+   "right_ankle",
+   "held_out",
+   4.1,
+   2.7,
+   3.9,
+   0.6,
+   0.9
+  ],
+  [
+   2709,
+   "left_toe",
+   "held_out",
+   11.7,
+   21.4,
+   17.1,
+   4.9,
+   3.9
+  ],
+  [
+   2709,
+   "left_ankle",
+   "held_out",
+   2.3,
+   7.1,
+   1.1,
+   1.6,
+   0.2
+  ],
+  [
+   2711,
+   "right_toe",
+   "tuning",
+   16.5,
+   15.4,
+   15.0,
+   3.4,
+   3.3
+  ],
+  [
+   2711,
+   "right_ankle",
+   "tuning",
+   3.3,
+   3.4,
+   3.8,
+   0.7,
+   0.8
+  ],
+  [
+   2711,
+   "left_toe",
+   "tuning",
+   11.1,
+   23.7,
+   18.5,
+   5.2,
+   4.1
+  ],
+  [
+   2711,
+   "left_ankle",
+   "tuning",
+   3.0,
+   9.2,
+   4.8,
+   2.0,
+   1.0
+  ],
+  [
+   2714,
+   "right_toe",
+   "held_out",
+   11.6,
+   15.2,
+   14.3,
+   3.2,
+   3.0
+  ],
+  [
+   2714,
+   "right_ankle",
+   "held_out",
+   2.7,
+   6.4,
+   2.8,
+   1.3,
+   0.6
+  ],
+  [
+   2714,
+   "left_toe",
+   "held_out",
+   8.1,
+   24.1,
+   12.3,
+   5.0,
+   2.6
+  ],
+  [
+   2714,
+   "left_ankle",
+   "held_out",
+   5.8,
+   13.8,
+   2.1,
+   2.9,
+   0.4
+  ],
+  [
+   2717,
+   "right_toe",
+   "tuning",
+   7.8,
+   14.9,
+   12.4,
+   3.0,
+   2.5
+  ],
+  [
+   2717,
+   "right_ankle",
+   "tuning",
+   5.9,
+   4.9,
+   3.4,
+   1.0,
+   0.7
+  ],
+  [
+   2717,
+   "left_ankle",
+   "tuning",
+   7.2,
+   20.2,
+   7.6,
+   4.1,
+   1.5
+  ],
+  [
+   2720,
+   "right_toe",
+   "held_out",
+   7.7,
+   20.7,
+   12.2,
+   4.0,
+   2.4
+  ],
+  [
+   2720,
+   "right_ankle",
+   "held_out",
+   5.8,
+   4.0,
+   3.2,
+   0.8,
+   0.6
+  ],
+  [
+   2720,
+   "left_ankle",
+   "held_out",
+   1.2,
+   17.5,
+   7.9,
+   3.4,
+   1.5
+  ],
+  [
+   2723,
+   "right_toe",
+   "tuning",
+   20.5,
+   22.9,
+   18.6,
+   4.3,
+   3.5
+  ],
+  [
+   2723,
+   "right_ankle",
+   "tuning",
+   6.1,
+   4.2,
+   5.3,
+   0.8,
+   1.0
+  ],
+  [
+   2723,
+   "left_ankle",
+   "tuning",
+   19.0,
+   18.9,
+   14.3,
+   3.6,
+   2.7
+  ],
+  [
+   2726,
+   "right_toe",
+   "held_out",
+   18.0,
+   42.8,
+   23.7,
+   8.0,
+   4.4
+  ],
+  [
+   2726,
+   "right_ankle",
+   "held_out",
+   5.9,
+   26.8,
+   9.1,
+   5.0,
+   1.7
+  ],
+  [
+   2726,
+   "left_ankle",
+   "held_out",
+   11.6,
+   22.8,
+   27.4,
+   4.3,
+   5.1
+  ],
+  [
+   3124,
+   "right_toe",
+   "second_view",
+   14.2,
+   16.1,
+   14.1,
+   6.4,
+   5.6
+  ],
+  [
+   3124,
+   "right_ankle",
+   "second_view",
+   4.5,
+   6.7,
+   5.3,
+   2.7,
+   2.1
+  ],
+  [
+   3124,
+   "left_toe",
+   "second_view",
+   19.0,
+   17.5,
+   13.9,
+   6.9,
+   5.5
+  ],
+  [
+   3124,
+   "left_ankle",
+   "second_view",
+   4.3,
+   5.2,
+   5.5,
+   2.1,
+   2.2
+  ],
+  [
+   3134,
+   "right_toe",
+   "second_view",
+   7.0,
+   6.4,
+   6.3,
+   3.1,
+   3.1
+  ],
+  [
+   3134,
+   "right_ankle",
+   "second_view",
+   1.2,
+   2.4,
+   1.4,
+   1.2,
+   0.7
+  ],
+  [
+   3134,
+   "left_ankle",
+   "second_view",
+   8.8,
+   8.8,
+   8.0,
+   4.3,
+   3.9
+  ],
+  [
+   3144,
+   "right_toe",
+   "second_view",
+   5.8,
+   8.6,
+   3.7,
+   4.3,
+   1.9
+  ],
+  [
+   3144,
+   "right_ankle",
+   "second_view",
+   2.7,
+   1.0,
+   4.8,
+   0.5,
+   2.4
+  ],
+  [
+   3144,
+   "left_toe",
+   "second_view",
+   10.1,
+   11.2,
+   8.9,
+   5.7,
+   4.5
+  ],
+  [
+   3144,
+   "left_ankle",
+   "second_view",
+   8.9,
+   11.9,
+   10.0,
+   6.0,
+   5.1
+  ],
+  [
+   3148,
+   "right_toe",
+   "second_view",
+   22.0,
+   10.0,
+   2.6,
+   5.0,
+   1.3
+  ],
+  [
+   3148,
+   "right_ankle",
+   "second_view",
+   3.7,
+   6.2,
+   7.5,
+   3.1,
+   3.8
+  ],
+  [
+   3148,
+   "left_toe",
+   "second_view",
+   29.0,
+   12.7,
+   11.4,
+   6.4,
+   5.8
+  ],
+  [
+   3148,
+   "left_ankle",
+   "second_view",
+   25.4,
+   9.7,
+   8.0,
+   4.9,
+   4.0
+  ],
+  [
+   3152,
+   "right_ankle",
+   "second_view",
+   5.0,
+   5.7,
+   13.2,
+   2.9,
+   6.6
+  ],
+  [
+   3152,
+   "left_toe",
+   "second_view",
+   34.5,
+   14.8,
+   8.8,
+   7.5,
+   4.5
+  ],
+  [
+   3152,
+   "left_ankle",
+   "second_view",
+   31.4,
+   14.3,
+   8.4,
+   7.2,
+   4.3
+  ],
+  [
+   3156,
+   "right_ankle",
+   "second_view",
+   6.2,
+   11.3,
+   11.9,
+   5.7,
+   6.0
+  ],
+  [
+   3156,
+   "left_ankle",
+   "second_view",
+   5.5,
+   7.5,
+   6.6,
+   3.8,
+   3.4
+  ],
+  [
+   3160,
+   "right_ankle",
+   "second_view",
+   5.6,
+   11.1,
+   8.5,
+   5.6,
+   4.3
+  ],
+  [
+   3160,
+   "left_ankle",
+   "second_view",
+   2.4,
+   2.7,
+   3.6,
+   1.4,
+   1.8
+  ],
+  [
+   3164,
+   "right_toe",
+   "second_view",
+   8.8,
+   10.8,
+   9.0,
+   5.4,
+   4.5
+  ],
+  [
+   3164,
+   "right_ankle",
+   "second_view",
+   4.6,
+   6.5,
+   5.6,
+   3.3,
+   2.8
+  ],
+  [
+   3164,
+   "left_toe",
+   "second_view",
+   14.8,
+   11.6,
+   12.8,
+   5.9,
+   6.4
+  ],
+  [
+   3164,
+   "left_ankle",
+   "second_view",
+   2.5,
+   3.8,
+   4.7,
+   1.9,
+   2.4
+  ],
+  [
+   3170,
+   "right_toe",
+   "second_view",
+   3.1,
+   4.0,
+   2.3,
+   2.0,
+   1.2
+  ],
+  [
+   3170,
+   "right_ankle",
+   "second_view",
+   4.3,
+   7.8,
+   5.0,
+   3.9,
+   2.5
+  ],
+  [
+   3170,
+   "left_toe",
+   "second_view",
+   8.5,
+   15.2,
+   8.0,
+   7.7,
+   4.0
+  ],
+  [
+   3170,
+   "left_ankle",
+   "second_view",
+   6.1,
+   9.2,
+   5.8,
+   4.6,
+   2.9
+  ],
+  [
+   3176,
+   "right_toe",
+   "second_view",
+   4.4,
+   2.1,
+   2.4,
+   1.1,
+   1.2
+  ],
+  [
+   3176,
+   "right_ankle",
+   "second_view",
+   0.6,
+   5.5,
+   2.4,
+   2.8,
+   1.2
+  ],
+  [
+   3176,
+   "left_ankle",
+   "second_view",
+   89.2,
+   8.5,
+   2.5,
+   4.3,
+   1.3
+  ]
+ ]
+}

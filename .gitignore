@@ -73,3 +73,7 @@ camera/flow/cache/
 *.ply
 *.glb
 *.zip
+
+# accuracy checks: figures and intermediate results, rebuilt by the scripts
+checks/accuracy/*.jpg
+checks/accuracy/cache/
