@@ -112,4 +112,41 @@ assert.deepEqual(endJoints(D.joints).map((j) => D.joints[j]), ['left_wrist', 'ri
 const fitT = { t: [0, 1], xyz: [[], []], shots: [[3], [0]], miss_pct: [[2.5], [null]] };
 assert.deepEqual([0.4, 0.6].map((t) => fitFigures(fitT, 0, t)), [{ at: 0, shots: 3, miss: 2.5 }, { at: 1, shots: 0, miss: null }]);
 assert.equal(fitFigures(fitT, 0, 1.2), null); assert.equal(fitFigures({ t: [0, 1], shots: [[3], [0]] }, 0, 0).miss, undefined);
+// the automatic camera walkthrough: one accepted and one refused shot, and every verdict follows from the numbers and limits shown
+{
+  const C = read('autocam.json'), L = C.limits, published = read('../autocam/results.json'); assert.deepEqual(C.shots.map((s) => s.check.accepted), [true, false]);
+  assert.deepEqual([C.headline.accepted, C.headline.shots], [published.split.contact.non_dev_shots.combined.accepted, published.split.contact.non_dev_shots.combined.frames]);
+  for (const s of C.shots) {
+    const c = s.check, src = published.contact.find((r) => r.clip === s.clip && r.shot === s.shot); assert.equal(src.dev_shot, false); near(src[s.way].vs_hand.mean_px, s.vs_hand.mean_px, 0.1);
+    assert.equal(c.n >= L.n && c.P >= L.P && (c.goal === null || c.goal >= L.goal) && c.loo <= L.loo && c.sd <= L.sd, c.accepted); assert.equal(Object.keys(s.found).length, c.n); near(Math.hypot(...s.worst.auto.map((v, k) => v - s.worst.hand[k])), s.vs_hand.max_px, 0.03);
+  }
+}
+// the walkthrough's behaviour, with just enough of a page to run autocam.js
+{
+  const C = read('autocam.json'), node = () => ({ kids: [], attr: {}, on: {}, classes: new Set(), hidden: false, innerHTML: '', textContent: '',
+    classList: { toggle() {} }, style: { setProperty() {} }, clientWidth: 0,
+    append(...k) { this.kids.push(...k); }, before() {}, remove() {}, focus() { this.focused = true; },
+    setAttribute(k, v) { this.attr[k] = v; }, removeAttribute(k) { delete this.attr[k]; }, addEventListener(k, f) { this.on[k] = f; } });
+  const parts = {}, root = Object.assign(node(), { querySelector: (s) => (parts[s] ??= node()) }), made = [];
+  globalThis.document = { getElementById: () => root, createElement: (tag) => { const n = Object.assign(node(), { tag }); made.push(n); return n; } };
+  globalThis.ResizeObserver = class { observe() {} };
+  globalThis.fetch = async () => ({ ok: true, json: async () => C });
+  await import('./autocam.js'); await new Promise((r) => setTimeout(r));
+  const tabs = made.filter((n) => n.tag === 'button' && /^\d /.test(n.textContent)), at = () => tabs.findIndex((t) => t.attr['aria-current']), warned = () => !parts['.walk-missing'].hidden;
+  const press = (key, target = root, mods = {}) => { let stopped = false; root.on.keydown({ key, target, preventDefault: () => { stopped = true; }, ...mods }); return stopped; };
+  for (const g of parts['.walk-nav'].kids) assert.ok(g.attr.role === 'group' && g.attr['aria-labelledby'] === g.kids[0].id && g.kids[0].id);
+  for (const k of ['altKey', 'ctrlKey', 'metaKey', 'shiftKey']) assert.equal(press('ArrowLeft', root, { [k]: true }), false);
+  assert.equal(at(), 0); assert.equal(press('ArrowRight', tabs[3]), true); assert.equal(at(), 4); assert.ok(tabs[4].focused);
+  // the zoom and the white box are one region, inside the picture, round both points
+  for (const [k, s] of [[4, C.shots[0]], [10, C.shots[1]]]) {
+    tabs[k].onclick(); const [x, y, w, h] = parts['.walk-side'].innerHTML.match(/class="zoom" viewBox="([^"]+)"/)[1].split(' ').map(Number);
+    assert.ok(parts['.screen svg'].innerHTML.includes(`x="${x}" y="${y}" width="${w}" height="${h}"`)); assert.ok(x >= 0 && y >= 0 && x + w <= 1920 && y + h <= 1080);
+    for (const [px, py] of [s.worst.auto, s.worst.hand]) assert.ok(px >= x && px <= x + w && py >= y && py <= y + h);
+  }
+  // one missing picture warns only where it is used
+  tabs[0].onclick(); assert.equal(warned(), false);
+  made.find((n) => n.tag === 'img' && n.src === C.shots[0].picture).onerror(); assert.equal(warned(), true);
+  tabs[1].onclick(); assert.equal(warned(), false); tabs[6].onclick(); assert.equal(warned(), false);
+  tabs[4].onclick(); assert.equal(warned(), true); assert.ok(!parts['.walk-side'].innerHTML.includes('<image'));
+}
 console.log('ok; distance per moment, cm:', d.map((x) => x.toFixed(1)).join(' '));
