@@ -1,0 +1,901 @@
+{
+ "note": "Boot tip (toe) and ankle (middle of the white band above the boot) marked by eye by an AI model (Claude) in enlarged crops without any skeleton drawn. Full-frame px of the 1920x1080 video. Smears marked at the middle of the smeared tip; 'soft' = blurred or ambiguous. The body model's 'toe' is the big-toe tip inside the boot, so it should lie a few px short of the boot tip.",
+ "legs": "right = the leg that kicks at contact (2704) and stands before take-off; left = the leg that lifts first (from 2672). Followed frame to frame; unambiguous where they are apart (2666-2693, 2699-2726).",
+ "split": "alternate marked frames, fixed before any fit was run",
+ "repeat_px": {
+  "toe": {
+   "median": 1.3,
+   "max": 3.3,
+   "n": 12
+  },
+  "ankle": {
+   "median": 1.3,
+   "max": 1.5,
+   "n": 12
+  }
+ },
+ "side_slow": {
+  "2666": {
+   "half": "tuning",
+   "marks": {
+    "right_toe": [
+     562.6,
+     756.4
+    ],
+    "right_ankle": [
+     593.2,
+     742.0
+    ],
+    "left_toe": [
+     730.8,
+     748.1
+    ],
+    "left_ankle": [
+     703.4,
+     729.2
+    ]
+   },
+   "soft": []
+  },
+  "2669": {
+   "half": "held_out",
+   "marks": {
+    "right_toe": [
+     652.4,
+     765.9
+    ],
+    "right_ankle": [
+     681.1,
+     749.4
+    ],
+    "left_toe": [
+     768.6,
+     762.5
+    ],
+    "left_ankle": [
+     755.6,
+     739.4
+    ]
+   },
+   "soft": []
+  },
+  "2672": {
+   "half": "tuning",
+   "marks": {
+    "right_toe": [
+     738.4,
+     773.5
+    ],
+    "right_ankle": [
+     765.3,
+     757.0
+    ],
+    "left_toe": [
+     781.2,
+     769.8
+    ],
+    "left_ankle": [
+     792.7,
+     745.8
+    ]
+   },
+   "soft": []
+  },
+  "2675": {
+   "half": "held_out",
+   "marks": {
+    "right_toe": [
+     815.5,
+     781.2
+    ],
+    "right_ankle": [
+     844.6,
+     763.8
+    ],
+    "left_toe": [
+     791.9,
+     739.1
+    ],
+    "left_ankle": [
+     817.8,
+     732.9
+    ]
+   },
+   "soft": []
+  },
+  "2678": {
+   "half": "tuning",
+   "marks": {
+    "right_toe": [
+     892.1,
+     789.6
+    ],
+    "right_ankle": [
+     920.1,
+     769.6
+    ],
+    "left_toe": [
+     818.9,
+     691.8
+    ],
+    "left_ankle": [
+     852.8,
+     701.6
+    ]
+   },
+   "soft": []
+  },
+  "2681": {
+   "half": "held_out",
+   "marks": {
+    "right_toe": [
+     962.8,
+     797.6
+    ],
+    "right_ankle": [
+     985.9,
+     769.2
+    ],
+    "left_toe": [
+     869.7,
+     649.1
+    ],
+    "left_ankle": [
+     899.9,
+     669.1
+    ]
+   },
+   "soft": []
+  },
+  "2683": {
+   "half": "tuning",
+   "marks": {
+    "right_toe": [
+     1012.5,
+     799.6
+    ],
+    "right_ankle": [
+     1028.2,
+     763.7
+    ],
+    "left_toe": [
+     906.6,
+     626.9
+    ],
+    "left_ankle": [
+     934.0,
+     649.3
+    ]
+   },
+   "soft": []
+  },
+  "2685": {
+   "half": "held_out",
+   "marks": {
+    "right_toe": [
+     1066.0,
+     794.0
+    ],
+    "right_ankle": [
+     1072.5,
+     752.4
+    ],
+    "left_toe": [
+     940.8,
+     607.7
+    ],
+    "left_ankle": [
+     971.4,
+     629.4
+    ]
+   },
+   "soft": [
+    "right_toe"
+   ]
+  },
+  "2687": {
+   "half": "tuning",
+   "marks": {
+    "right_toe": [
+     1118.6,
+     774.7
+    ],
+    "right_ankle": [
+     1111.8,
+     732.6
+    ],
+    "left_toe": [
+     978.5,
+     585.5
+    ],
+    "left_ankle": [
+     1005.9,
+     607.0
+    ]
+   },
+   "soft": [
+    "right_toe"
+   ]
+  },
+  "2689": {
+   "half": "held_out",
+   "marks": {
+    "right_toe": [
+     1157.3,
+     748.1
+    ],
+    "right_ankle": [
+     1141.5,
+     710.2
+    ],
+    "left_toe": [
+     1010.2,
+     564.1
+    ],
+    "left_ankle": [
+     1036.1,
+     588.2
+    ]
+   },
+   "soft": []
+  },
+  "2691": {
+   "half": "tuning",
+   "marks": {
+    "right_toe": [
+     1178.8,
+     725.9
+    ],
+    "right_ankle": [
+     1161.5,
+     684.2
+    ],
+    "left_toe": [
+     1037.3,
+     544.1
+    ],
+    "left_ankle": [
+     1060.4,
+     572.8
+    ]
+   },
+   "soft": []
+  },
+  "2693": {
+   "half": "held_out",
+   "marks": {
+    "right_toe": [
+     1179.9,
+     702.5
+    ],
+    "right_ankle": [
+     1165.1,
+     663.6
+    ],
+    "left_toe": [
+     1055.2,
+     535.4
+    ],
+    "left_ankle": [
+     1080.2,
+     564.5
+    ]
+   },
+   "soft": []
+  },
+  "2695": {
+   "half": "tuning",
+   "marks": {
+    "right_toe": [
+     1155.3,
+     685.5
+    ],
+    "right_ankle": [
+     1155.3,
+     641.1
+    ],
+    "left_toe": [
+     1068.2,
+     547.4
+    ],
+    "left_ankle": [
+     1092.3,
+     571.1
+    ]
+   },
+   "soft": []
+  },
+  "2697": {
+   "half": "held_out",
+   "marks": {
+    "right_toe": [
+     1114.8,
+     639.6
+    ],
+    "right_ankle": [
+     1130.5,
+     608.5
+    ],
+    "left_toe": [
+     1070.9,
+     572.2
+    ],
+    "left_ankle": [
+     1098.4,
+     587.0
+    ]
+   },
+   "soft": [
+    "right_toe"
+   ]
+  },
+  "2699": {
+   "half": "tuning",
+   "marks": {
+    "right_toe": [
+     1065.0,
+     581.3
+    ],
+    "right_ankle": [
+     1103.9,
+     566.5
+    ],
+    "left_toe": [
+     1063.9,
+     602.8
+    ],
+    "left_ankle": [
+     1094.5,
+     609.2
+    ]
+   },
+   "soft": [
+    "right_toe",
+    "left_toe"
+   ]
+  },
+  "2701": {
+   "half": "held_out",
+   "marks": {
+    "right_toe": [
+     1047.2,
+     497.4
+    ],
+    "right_ankle": [
+     1090.2,
+     509.5
+    ],
+    "left_toe": [
+     1047.7,
+     640.1
+    ],
+    "left_ankle": [
+     1083.8,
+     634.5
+    ]
+   },
+   "soft": [
+    "right_toe"
+   ]
+  },
+  "2703": {
+   "half": "tuning",
+   "marks": {
+    "right_toe": [
+     1093.2,
+     416.0
+    ],
+    "right_ankle": [
+     1105.2,
+     464.1
+    ],
+    "left_toe": [
+     1030.4,
+     676.5
+    ],
+    "left_ankle": [
+     1070.2,
+     663.6
+    ]
+   },
+   "soft": []
+  },
+  "2705": {
+   "half": "held_out",
+   "marks": {
+    "right_toe": [
+     1133.4,
+     390.8
+    ],
+    "right_ankle": [
+     1117.6,
+     444.5
+    ],
+    "left_toe": [
+     1017.1,
+     712.2
+    ],
+    "left_ankle": [
+     1056.9,
+     691.9
+    ]
+   },
+   "soft": []
+  },
+  "2707": {
+   "half": "tuning",
+   "marks": {
+    "right_toe": [
+     1150.1,
+     374.1
+    ],
+    "right_ankle": [
+     1125.4,
+     430.6
+    ],
+    "left_toe": [
+     1003.7,
+     744.5
+    ],
+    "left_ankle": [
+     1046.9,
+     713.9
+    ]
+   },
+   "soft": []
+  },
+  "2709": {
+   "half": "held_out",
+   "marks": {
+    "right_toe": [
+     1164.2,
+     371.3
+    ],
+    "right_ankle": [
+     1127.2,
+     420.4
+    ],
+    "left_toe": [
+     985.5,
+     769.9
+    ],
+    "left_ankle": [
+     1027.2,
+     735.6
+    ]
+   },
+   "soft": []
+  },
+  "2711": {
+   "half": "tuning",
+   "marks": {
+    "right_toe": [
+     1171.9,
+     380.5
+    ],
+    "right_ankle": [
+     1125.8,
+     420.4
+    ],
+    "left_toe": [
+     947.1,
+     784.2
+    ],
+    "left_ankle": [
+     992.5,
+     753.7
+    ]
+   },
+   "soft": []
+  },
+  "2714": {
+   "half": "held_out",
+   "marks": {
+    "right_toe": [
+     1166.3,
+     399.5
+    ],
+    "right_ankle": [
+     1114.0,
+     432.4
+    ],
+    "left_toe": [
+     870.0,
+     783.7
+    ],
+    "left_ankle": [
+     919.1,
+     763.3
+    ]
+   },
+   "soft": []
+  },
+  "2717": {
+   "half": "tuning",
+   "marks": {
+    "right_toe": [
+     1136.1,
+     423.3
+    ],
+    "right_ankle": [
+     1081.8,
+     458.3
+    ],
+    "left_ankle": [
+     845.4,
+     763.7
+    ]
+   },
+   "soft": [],
+   "skipped": "left toe behind the defender's leg"
+  },
+  "2720": {
+   "half": "held_out",
+   "marks": {
+    "right_toe": [
+     1085.8,
+     453.3
+    ],
+    "right_ankle": [
+     1030.4,
+     491.1
+    ],
+    "left_ankle": [
+     781.7,
+     759.2
+    ]
+   },
+   "soft": [],
+   "skipped": "left toe merges with the defender's shorts and leg"
+  },
+  "2723": {
+   "half": "tuning",
+   "marks": {
+    "right_toe": [
+     994.1,
+     489.4
+    ],
+    "right_ankle": [
+     943.7,
+     537.6
+    ],
+    "left_ankle": [
+     706.5,
+     763.3
+    ]
+   },
+   "soft": [],
+   "skipped": "left boot merges with other players"
+  },
+  "2726": {
+   "half": "held_out",
+   "marks": {
+    "right_toe": [
+     839.5,
+     542.6
+    ],
+    "right_ankle": [
+     800.6,
+     599.1
+    ],
+    "left_ankle": [
+     599.1,
+     762.4
+    ]
+   },
+   "soft": [
+    "right_ankle",
+    "left_ankle"
+   ],
+   "skipped": "left boot hidden behind the defender"
+  }
+ },
+ "repeat_side_slow": {
+  "2714": {
+   "right_toe": [
+    1166.6,
+    399.6
+   ],
+   "right_ankle": [
+    1114.1,
+    431.9
+   ],
+   "left_toe": [
+    871.9,
+    782.8
+   ],
+   "left_ankle": [
+    919.8,
+    762.0
+   ]
+  },
+  "2697": {
+   "left_toe": [
+    1070.3,
+    572.7
+   ],
+   "left_ankle": [
+    1099.5,
+    587.7
+   ],
+   "right_toe": [
+    1111.5,
+    639.2
+   ],
+   "right_ankle": [
+    1131.2,
+    609.0
+   ]
+  },
+  "2691": {
+   "left_toe": [
+    1037.2,
+    544.2
+   ],
+   "left_ankle": [
+    1059.8,
+    572.8
+   ],
+   "right_toe": [
+    1179.2,
+    724.5
+   ],
+   "right_ankle": [
+    1160.1,
+    683.9
+   ]
+  },
+  "2683": {
+   "left_toe": [
+    905.8,
+    627.4
+   ],
+   "left_ankle": [
+    934.0,
+    647.8
+   ],
+   "right_toe": [
+    1010.9,
+    799.0
+   ],
+   "right_ankle": [
+    1027.6,
+    763.2
+   ]
+  },
+  "2672": {
+   "left_toe": [
+    780.8,
+    769.5
+   ],
+   "left_ankle": [
+    792.3,
+    746.2
+   ],
+   "right_toe": [
+    738.2,
+    772.4
+   ],
+   "right_ankle": [
+    764.0,
+    756.8
+   ]
+  },
+  "2705": {
+   "right_toe": [
+    1132.3,
+    388.0
+   ],
+   "right_ankle": [
+    1117.8,
+    443.2
+   ],
+   "left_toe": [
+    1014.2,
+    713.6
+   ],
+   "left_ankle": [
+    1056.9,
+    690.7
+   ]
+  }
+ },
+ "pitch_level": {
+  "3124": {
+   "half": "second_view",
+   "marks": {
+    "right_toe": [
+     1592.6,
+     728.2
+    ],
+    "right_ankle": [
+     1571.5,
+     718.8
+    ],
+    "left_toe": [
+     1462.0,
+     726.6
+    ],
+    "left_ankle": [
+     1492.8,
+     707.0
+    ]
+   },
+   "soft": []
+  },
+  "3134": {
+   "half": "second_view",
+   "marks": {
+    "right_toe": [
+     1304.5,
+     704.0
+    ],
+    "right_ankle": [
+     1290.1,
+     693.4
+    ],
+    "left_ankle": [
+     1323.8,
+     632.5
+    ]
+   },
+   "soft": []
+  },
+  "3144": {
+   "half": "second_view",
+   "marks": {
+    "right_toe": [
+     1157.1,
+     666.2
+    ],
+    "right_ankle": [
+     1164.4,
+     645.2
+    ],
+    "left_toe": [
+     1224.7,
+     544.9
+    ],
+    "left_ankle": [
+     1214.6,
+     557.7
+    ]
+   },
+   "soft": [
+    "right_toe"
+   ]
+  },
+  "3148": {
+   "half": "second_view",
+   "marks": {
+    "right_toe": [
+     1136.3,
+     636.9
+    ],
+    "right_ankle": [
+     1146.9,
+     613.5
+    ],
+    "left_toe": [
+     1188.6,
+     521.3
+    ],
+    "left_ankle": [
+     1181.2,
+     540.4
+    ]
+   },
+   "soft": []
+  },
+  "3152": {
+   "half": "second_view",
+   "marks": {
+    "right_ankle": [
+     1145.1,
+     575.7
+    ],
+    "left_toe": [
+     1158.1,
+     532.1
+    ],
+    "left_ankle": [
+     1152.3,
+     542.8
+    ]
+   },
+   "soft": []
+  },
+  "3156": {
+   "half": "second_view",
+   "marks": {
+    "right_ankle": [
+     1145.3,
+     523.5
+    ],
+    "left_ankle": [
+     1133.7,
+     559.7
+    ]
+   },
+   "soft": [
+    "right_ankle"
+   ]
+  },
+  "3160": {
+   "half": "second_view",
+   "marks": {
+    "right_ankle": [
+     1101.8,
+     470.4
+    ],
+    "left_ankle": [
+     1120.8,
+     580.8
+    ]
+   },
+   "soft": []
+  },
+  "3164": {
+   "half": "second_view",
+   "marks": {
+    "right_toe": [
+     1063.5,
+     437.4
+    ],
+    "right_ankle": [
+     1076.0,
+     461.6
+    ],
+    "left_toe": [
+     1125.1,
+     614.4
+    ],
+    "left_ankle": [
+     1107.1,
+     598.0
+    ]
+   },
+   "soft": []
+  },
+  "3170": {
+   "half": "second_view",
+   "marks": {
+    "right_toe": [
+     1035.6,
+     463.1
+    ],
+    "right_ankle": [
+     1057.8,
+     476.5
+    ],
+    "left_toe": [
+     1128.9,
+     617.2
+    ],
+    "left_ankle": [
+     1114.9,
+     608.5
+    ]
+   },
+   "soft": []
+  },
+  "3176": {
+   "half": "second_view",
+   "marks": {
+    "right_toe": [
+     1050.7,
+     488.6
+    ],
+    "right_ankle": [
+     1070.2,
+     505.0
+    ],
+    "left_ankle": [
+     1132.4,
+     597.8
+    ]
+   },
+   "soft": []
+  }
+ }
+}
