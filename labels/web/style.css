@@ -3,7 +3,7 @@
 body{margin:0;height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:14px/1.4 system-ui,sans-serif;overflow:hidden}
 header{display:flex;gap:14px;align-items:center;padding:8px 14px;background:var(--panel);border-bottom:1px solid var(--line);white-space:nowrap}
 #bar{width:140px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--ok)}
-#left,#what{color:var(--dim)}#what{overflow:hidden;text-overflow:ellipsis}#saved{margin-left:auto;color:var(--dim)}
+#what{color:var(--dim)}#what{overflow:hidden;text-overflow:ellipsis}#saved{margin-left:auto;color:var(--dim)}
 .tag{padding:1px 8px;border-radius:9px;background:var(--line);margin-right:6px}.tag.check{background:#1f5b46}.tag.bad{background:#6d2236}.tag.done{background:#24506a}
 #error{background:#7a1f33;padding:8px 14px}
 main{flex:1;display:flex;min-height:0}canvas{flex:1;min-width:0;outline:none;cursor:crosshair;touch-action:none}
@@ -17,6 +17,8 @@ button:focus-visible{outline:2px solid var(--L)}
 kbd{border:1px solid var(--dim);border-radius:4px;padding:0 5px;font:12px ui-monospace,monospace}
 footer{padding:6px 14px;color:var(--dim);background:var(--panel);border-top:1px solid var(--line);white-space:nowrap;overflow:hidden}
 dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px}dialog td{padding:3px 12px 3px 0}dialog::backdrop{background:#000a}
-#grid{position:fixed;inset:46px 0 0;background:var(--bg);overflow:auto;padding:14px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+#grid{position:fixed;z-index:2;inset:46px 0 0;background:var(--bg);overflow:auto;padding:14px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
 #grid h3{width:100%;margin:8px 0 0;font-size:14px;color:var(--dim)}#grid button{padding:3px;width:112px;font-size:11px}#grid img{width:104px;height:104px;object-fit:contain;display:block;background:#000}
 #grid button.done{border-color:var(--ok)}#grid button.dropped{border-color:var(--flag);opacity:.5}
+#gridB{margin-top:12px;color:var(--dim)}#count{font-weight:600}
+#done{position:fixed;inset:46px 0 0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}#done p{font-size:28px;margin:0}#more{background:none;color:var(--dim)}

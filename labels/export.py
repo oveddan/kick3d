@@ -1,8 +1,9 @@
 """Write the training pictures as a COCO keypoint dataset. Nothing is uploaded. From the project folder:
 
-    workflow/.venv/bin/python -B labels/export.py [--out DIR] [--order name,name,...] [--neck] [--unseen-flagged]
+    workflow/.venv/bin/python -B labels/export.py [--out DIR] [--order name,name,...] [--neck] [--unseen-flagged | --only-checked]
 
 Only split "train". Left out: dropped pictures and, unless --unseen-flagged, flagged pictures he has not accepted.
+--only-checked: only pictures a person confirmed or corrected; also prints how many there are per clip and split (test pictures are counted, never written).
 Flags: 2 seen, 1 hidden but placed, 0 not labelled (not in the picture). --neck adds the middle of the shoulders at the end.
 """
 import sys
@@ -26,6 +27,7 @@ def main():
     ap.add_argument("--order", default=",".join(prop["names"]))
     ap.add_argument("--neck", action="store_true")
     ap.add_argument("--unseen-flagged", action="store_true")
+    ap.add_argument("--only-checked", action="store_true")
     ap.add_argument("--corrections", type=Path, default=HERE / "corrections")
     a = ap.parse_args()
     order = a.order.split(",") + ["neck"] * (a.neck and "neck" not in a.order.split(","))
@@ -35,17 +37,20 @@ def main():
     (a.out / "train").mkdir(parents=True, exist_ok=True)
     for old in (a.out / "train").glob("*"):
         old.unlink()
-    images, notes, count = [], [], {}
+    images, notes, count, checked = [], [], {}, {}
     for q in prop["pictures"]:
         p, n = pics[q["id"]], count.setdefault(q["clip"], dict(written=0, looked_at=0, dropped=0, flagged_not_looked_at=0, test=0))
-        if p["split"] != "train":
-            n["test"] += 1
-            continue
         f = a.corrections / (q["id"] + ".json")
         c = json.loads(f.read_text()) if f.exists() else None
         done = bool(c and c["status"] == "done")
+        checked[q["clip"], p["split"]] = checked.get((q["clip"], p["split"]), 0) + done
+        if p["split"] != "train":
+            n["test"] += 1
+            continue
         if c and c["status"] == "dropped":
             n["dropped"] += 1
+            continue
+        if a.only_checked and not done:
             continue
         if q["queue"] == "flagged" and not done and not a.unseen_flagged:
             n["flagged_not_looked_at"] += 1
@@ -84,6 +89,9 @@ def main():
     (a.out / "train/_annotations.coco.json").write_text(json.dumps(dict(info=dict(description="kicker joints, proposed by models and corrected by hand"), licenses=[], images=images, annotations=notes, categories=[cat])))
     for clip, n in count.items():
         print(clip, n)
+    if a.only_checked:
+        for (clip, split), k in sorted(checked.items()):
+            print("checked by hand: %s %s %d" % (clip, split, k))
     print("%d pictures, %d joints each" % (len(images), len(order)))
 
 

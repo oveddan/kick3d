@@ -6,6 +6,7 @@
     KICK3D_KEYHELPER=http://127.0.0.1:8798 $P sam [--limit N]         # paid, $0.02 a call: SAM 3D Body, as is and mirrored -> work/answers/ (never pays twice)
     $P feet                                                           # free, local: whole-body ViTPose, toes and heels -> work/feet.json
     $P join                                                           # free -> proposals.json
+    $P shortlist                                                      # free, once: the about 40 pictures the page asks for -> shortlist.json
 """
 import sys
 from pathlib import Path
@@ -211,6 +212,32 @@ def join():
     print("flagged joints per flagged picture, median", np.median([q["score"] for q in out if q["score"]]), "legs swapped", sum("sides: legs" in q["picture_flags"] for q in out))
 
 
+def shortlist():
+    """About 40 pictures worth his time -> shortlist.json. Written once: an existing list is kept, so the page stays the same."""
+    path, want = HERE / "shortlist.json", 40
+    if path.exists():
+        raise SystemExit("shortlist.json exists; delete it first to choose again")
+    score, shots = {q["id"]: q["score"] for q in J(HERE / "proposals.json")["pictures"]}, {}
+    for p in pictures():
+        shots.setdefault((p["clip"], p["shot"]), []).append(p)
+    nearest = lambda P: min(P, key=lambda p: (abs(p["offset"]), p["offset"]))
+    out = []
+    for (clip, _), P in shots.items():                            # the demo clip: contact, the one before, the one after
+        if clip == "yamal":
+            c = nearest(P)
+            out.append((c, "yamal contact"))
+            out += [(nearest(Q), "yamal " + w) for w, Q in (("before", [p for p in P if p["offset"] < c["offset"]]), ("after", [p for p in P if p["offset"] > c["offset"]])) if Q]
+    out += [(nearest(P), "seriea contact") for (clip, _), P in shots.items() if clip == "seriea"]
+    fill = [nearest(P) for (clip, _), P in shots.items() if clip not in ("yamal", "seriea")]
+    fill = sorted((p for p in fill if p["split"] == "train"), key=lambda p: (-score[p["id"]], p["id"]))
+    out += [(p, "fill") for p in fill[:max(0, want - len(out))]]
+    path.write_text(json.dumps(dict(note="The default queue of the page, in this order. Made once by propose.py shortlist.",
+                                    pictures=[dict(id=p["id"], clip=p["clip"], shot=p["shot"], offset=p["offset"], split=p["split"], why=w) for p, w in out]), indent=1) + "\n")
+    print(len(out), "pictures")
+    for p, w in out:
+        print(p["id"], p["offset"], p["split"], w, score[p["id"]])
+
+
 def check():
     """The rule on the 36 hand-marked pictures, twice: with the stored SAM 3D Body answers, and as if there were none (most pictures). The marks are only read."""
     ent = {e["id"]: e for e in J(ROOT / "baseline/sam3d/out_kick/index.json")["entries"]}
@@ -253,4 +280,4 @@ def check():
 
 
 if __name__ == "__main__":
-    {"check": check, "vit": vit, "feet": feet, "sam": sam, "join": join}[sys.argv[1]]()
+    {"check": check, "vit": vit, "feet": feet, "sam": sam, "join": join, "shortlist": shortlist}[sys.argv[1]]()

@@ -40,7 +40,7 @@ On the 36 hand-marked Pulisic pictures (69 ankles, 60 toes, 79 others; a real mi
 | with SAM 3D Body | 12 | 33 | 4 (33%) | 12% |
 | without (299 of the 412 pictures) | 12 | 16 | 6 (50%) | 38% |
 
-- **The flags are weak: they miss half or more of the real mistakes.** So the page shows every picture, flagged first.
+- **The flags are weak: they miss half or more of the real mistakes.** Unflagged does not mean right.
 - Toes: 6 misses of 60, 5 caught without SAM 3D Body, 3 with. Ankles: 3 misses, 1 caught either way. Other joints: 3 misses, none caught.
 - Some choices (8%, turns, side names) were made on these same 36, so the numbers flatter. They say nothing sure about other clips.
 - `handmarks/README.md` says the marks are not for choosing thresholds. That was one asked-for exception; the foot limits were set before this check.
@@ -48,8 +48,9 @@ On the 36 hand-marked Pulisic pictures (69 ankles, 60 toes, 79 others; a real mi
 
 ## The page
 `python3 -B labels/server.py`, then http://127.0.0.1:8774. `?` shows the keys.
-All 412 are queued: 285 flagged (most flags first), then 127 unflagged (nearest the kick first).
-At a guessed 20 s each: 95 minutes for the flagged, 137 for all. The page uses his real pace after three pictures.
+It asks for a short list of 40 pictures (`shortlist.json`, made once): about 13 minutes at a guessed 20 s each, then his real pace.
+24 are Yamal (contact, one before, one after per shot; a hand-checked test set), 11 Serie A, 4 yfb, 1 Ronaldo (all at or nearest contact).
+"More pictures (optional)" at the end goes on with the rest: 285 flagged first, then 127 unflagged. All pictures are listed behind `?`.
 Each action is saved in `corrections/<picture id>.json`. Reloading goes to the first picture not done.
 
 ## Commands (from the project folder)
@@ -58,6 +59,7 @@ Each action is saved in `corrections/<picture id>.json`. Reloading goes to the f
     workflow/.venv/bin/python -B labels/export.py         # training pictures only, nothing is uploaded
 
 Export leaves out flagged pictures he has not accepted. Unflagged ones go in unseen (101 now), mistakes included.
+`--only-checked` writes only pictures a person confirmed or corrected, and counts them per clip and split. Test pictures are never written.
 
 Money: fal about $2.46, counted as calls times the $0.02 list price, not read from a bill. Live chain on yfb, pfof and rnvd: $1.41.
 
