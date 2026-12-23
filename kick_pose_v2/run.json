@@ -1,0 +1,136 @@
+{
+ "workspace": "3d-sports",
+ "project": "kick-pose-v2",
+ "version": "1",
+ "training_id": "406c71b5b20e7f5aaf2c",
+ "model_id": "3d-sports/kick-pose-v2-1-rfdetr-keypoint-preview-t1",
+ "model_type": "rfdetr-keypoint-preview",
+ "status": "finished",
+ "start": "2026-12-23T21:53:39+00:00",
+ "end": "2026-12-23T22:15:15+00:00",
+ "minutes": 21.6,
+ "runs_started": 1,
+ "restarts": 0,
+ "finished_epochs": 50,
+ "box_metrics_reported": {
+  "map50": 89.63,
+  "precision": 94.7,
+  "recall": 85.7
+ },
+ "metrics_note": "person box scores, percent; not joint accuracy",
+ "box_scores_by_split": {
+  "valid": [
+   {
+    "class": "player",
+    "precision": 0.947,
+    "recall": 0.857,
+    "map50": 0.8962822523912881,
+    "map95": 0.40905413297438464
+   },
+   {
+    "class": "all",
+    "precision": 0.947,
+    "recall": 0.857,
+    "map50": 0.8962822523912881,
+    "map95": 0.4090541329743846
+   }
+  ],
+  "test": [
+   {
+    "class": "player",
+    "precision": 1,
+    "recall": 0.909,
+    "map50": 0.9078295987493487,
+    "map95": 0.49345344635429633
+   },
+   {
+    "class": "all",
+    "precision": 1,
+    "recall": 0.909,
+    "map50": 0.9078295987493487,
+    "map95": 0.49345344635429633
+   }
+  ]
+ },
+ "recipe": {
+  "schema_version": 1,
+  "input": {
+   "width": 576,
+   "height": 576,
+   "resize": {
+    "enabled": false,
+    "format": "Stretch to",
+    "width": 576,
+    "height": 576
+   },
+   "resolution": 576,
+   "splits": [
+    "train",
+    "valid",
+    "test"
+   ]
+  },
+  "online_preprocessing": [],
+  "online_augmentation": {
+   "splits": [
+    "train"
+   ],
+   "steps": []
+  },
+  "source_version": {
+   "dataset_id": "WfBw6AiYBumK5vUyl5KJ",
+   "version_id": "1",
+   "baked_preprocessing": {
+    "auto-orient": {
+     "enabled": true
+    },
+    "resize": {
+     "enabled": true,
+     "width": 576,
+     "height": 576,
+     "format": "Stretch to"
+    }
+   },
+   "baked_augmentation": {},
+   "assertions": {
+    "resize_baked": true,
+    "augmentation_baked": false
+   }
+  },
+  "hyperparameters": {
+   "early_stopping": false,
+   "epochs": 50
+  }
+ },
+ "request_named_a_checkpoint": false,
+ "api_says_from_scratch": true,
+ "api_train_checkpoint": null,
+ "labels_verified": {
+  "ok": true,
+  "flags": {
+   "v2->v2": 3694,
+   "v0->v0": 1019,
+   "v1->v1": 207
+  },
+  "moved": 0,
+  "missing": []
+ },
+ "joint_order_verified_on_export": true,
+ "create_answer": {
+  "trainingId": "406c71b5b20e7f5aaf2c",
+  "status": "running",
+  "jobId": "kick-pose-v2-1-l26xp"
+ },
+ "checkpoint_finding": {
+  "call_accepts": "checkpoint: a public model ID, or one from this workspace (API reference and roboflow SDK 1.7.5)",
+  "sent": null,
+  "documented_default": "Leave it out to start from the default public checkpoint",
+  "fromScratch_documented_as": "True when training did not start from a checkpoint",
+  "tested": false
+ },
+ "hosted_inference_calls": {
+  "stock_on_upload_pictures": 246,
+  "v2_scoring": 92
+ },
+ "helper_refusals": 0
+}
