@@ -1,0 +1,55 @@
+{
+ "joint": "head",
+ "seed": 20261222,
+ "ronaldo_usable": 184,
+ "at_most_two_left_out": 156,
+ "train": 128,
+ "valid": 15,
+ "c_train": 63,
+ "test": 13,
+ "labelled_joints": {
+  "a_train": 1942,
+  "b_train": 1877,
+  "valid": 227,
+  "test": 203
+ },
+ "joint_labelled_in_train": {
+  "a": 128,
+  "b": 63
+ },
+ "joint_set_to_v0_in_b": 65,
+ "joint_flag_2_in_a_train": 127,
+ "other_v0_joints_in_both_train": 106,
+ "labels_cut_by_the_crop": 0,
+ "eval": {
+  "pulisic": 93,
+  "ronaldo": 65
+ },
+ "eval_joint_labelled": 158,
+ "a_b_pixels": {
+  "mean_abs_grey_levels": 0.643,
+  "worst_picture_mean": 1.07,
+  "largest_single_pixel": 19,
+  "a_at_92": 73
+ },
+ "shots": {
+  "live": 7,
+  "high_wide": 12,
+  "behind": 15,
+  "side_slow": 35,
+  "pitch_level": 59
+ },
+ "hidden_by_shot": {
+  "live": 3,
+  "high_wide": 6,
+  "behind": 8,
+  "side_slow": 18,
+  "pitch_level": 30
+ },
+ "crop_sides_px": [
+  163,
+  279,
+  746
+ ],
+ "video_check_worst_mean_diff": 2.25
+}

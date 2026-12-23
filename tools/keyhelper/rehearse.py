@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Rehearsal of the key helper with a fake `op`, fake keys and a fake upstream on 127.0.0.1. No 1Password, no real network, no money.
 
-    uv run -q --with numpy --with opencv-python-headless python -B tools/keyhelper/rehearse.py [--work NEW_DIR] [--helper-python /usr/bin/python3]
-    (the wired scripts need numpy and cv2)
+    python3 -I -B tools/keyhelper/rehearse.py [--work NEW_DIR] [--helper-python /usr/bin/python3] [--script-python PYTHON]
+    (the wired scripts need numpy and cv2: --script-python, or else this Python, .venv or training/exp_unlabelled/.venv, whichever has them.
+    The Roboflow SDK part needs training/exp_unlabelled/.venv: `uv sync` in that folder)
 
 Every child process may connect to 127.0.0.1 only, and is stopped from running any `op` but the fake one. The helper's connections to the real
 host names are pointed at the fake upstream. Writes only in the work folder, which must not exist yet. step1/pick is copied, never written.
@@ -90,6 +91,36 @@ sys.argv = [str(path)] + sys.argv[2:]
 sys.exit(mod.main(sys.argv[1:]))
 '''
 
+SDK_SCRIPT = r"""
+import json, os, sys
+sys.path[:0] = [%(secret)r, %(here)r]
+import guard
+import roboflow_sdk
+roboflow, rfapi, KEY = roboflow_sdk.load()
+import requests
+out = {}
+ws = roboflow.Roboflow(api_key=KEY).workspace()
+out["workspace"] = ws.url
+p = ws.create_project("unlabelled-exp-a", "keypoint-detection", "Private", "player")
+out["project"] = p.id
+out["zip"] = ws.upload_dataset(sys.argv[1], "unlabelled-exp-a", use_zip_upload=True, poll_interval=0.01)["status"]
+out["single"] = p.single_upload(image_path=sys.argv[1] + "/x.jpg", annotation_path=sys.argv[1] + "/_annotations.coco.json", split="train", tag_names=["a b"])["image"]["id"]
+out["version"] = p.generate_version({"preprocessing": {}, "augmentation": {}})
+out["export"] = p.version(1).export("coco")
+out["recipe"] = rfapi.get_train_recipe(KEY, ws.url, "unlabelled-exp-a", "1", model_type="m")["template"]
+out["training"] = rfapi.create_training_v2(KEY, ws.url, "unlabelled-exp-a", "1", model_type="m", epochs=1)["trainingId"]
+model = p.version(1).trainings()[0].models[0]
+r = requests.post(rfapi.API_URL.replace("api.", "serverless.") + "/" + model.model_id, params={"api_key": KEY}, data=b"x")
+out["predict"] = [r.status_code, model.model_id]
+refused = []
+for call in (lambda: rfapi.delete_project(KEY, ws.url, "unlabelled-exp-a"), lambda: rfapi.get_billing_usage(KEY, ws.url), lambda: rfapi.get_project(KEY, ws.url, "someone-elses"),
+             lambda: rfapi.cancel_training_v2(KEY, ws.url, "unlabelled-exp-a", "1"), lambda: rfapi.workspace_delete_images(KEY, ws.url, ["x"])):
+    try: call(); refused.append(False)
+    except Exception as e: refused.append("allowlist" in str(e))
+out["refused"] = refused
+print("OUT" + json.dumps(out))
+"""
+
 OP_STUB = '''#!/bin/sh
 echo "${OP_ACCOUNT:-}|$*" >> '%(log)s'
 fail=$(cat '%(fail)s' 2>/dev/null)
@@ -150,6 +181,8 @@ class Upstream:
                                     "auth": auth, "headers": {k.lower(): v for k, v in self.headers.items()}})
                 if path.startswith("/cdn/"):
                     return self.send(200, b"ply fake mesh")
+                if self.headers.get("Host") == "api.roboflow.com" or path.startswith(("/unlabelled-exp-", "/fake-ws/")):
+                    return self.sdk(path, auth)
                 service = "openrouter" if path.startswith("/api/") else "roboflow" if path.startswith("/sam3/") else "fal"
                 if auth != "%s %s" % ("Key" if service == "fal" else "Bearer", KEYS[service]):
                     return self.send(401, {"error": "bad key"})
@@ -179,6 +212,26 @@ class Upstream:
                     up.polls[path] = up.polls.get(path, 0) + 1
                     return self.send(200, {"status": "COMPLETED" if up.polls[path] > 1 else "IN_PROGRESS"})
                 return self.send(200, {"metadata": {"num_people": 0, "people": []}, "meshes": [{"url": up.base + "/cdn/mesh.ply"}]})
+
+            def sdk(self, path, auth):
+                """Just enough of api.roboflow.com for the SDK. Every answer quotes the key."""
+                if auth != "Bearer " + KEYS["roboflow"]:
+                    return self.send(401, {"error": "bad key"})
+                version = {"id": "fake-ws/unlabelled-exp-a/1", "augmentation": {}, "created": 0, "images": 1, "preprocessing": {}, "splits": {}, "exports": [], "generating": False, "progress": 1}
+                project = {"id": "fake-ws/unlabelled-exp-a", "name": "unlabelled-exp-a", "type": "keypoint-detection", "public": False, "annotation": "player", "classes": {},
+                           "colors": {}, "created": 0, "updated": 0, "images": 1, "splits": {}, "unannotated": 0, "versions": 1}
+                answer = {"/": {"workspace": "fake-ws"}, "/fake-ws": {"workspace": {"name": "fake", "url": "fake-ws", "members": 1, "projects": []}}, "/fake-ws/projects": project,
+                          "/fake-ws/unlabelled-exp-a": {"project": project, "versions": [version]}, "/fake-ws/unlabelled-exp-a/upload/zip": {"taskId": "t1", "signedUrl": up.base + "/cdn/zip"},
+                          "/fake-ws/upload/zip/t1": {"status": "completed"}, "/dataset/unlabelled-exp-a/upload": {"success": True, "id": "i1"},
+                          "/dataset/unlabelled-exp-a/annotate/i1": {"success": True}, "/fake-ws/unlabelled-exp-a/generate": {"message": "ok", "version": 1},
+                          "/fake-ws/unlabelled-exp-a/1": {"version": version}, "/fake-ws/unlabelled-exp-a/1/coco": {"export": {"link": "x"}},
+                          "/fake-ws/unlabelled-exp-a/1/v2/trainings/recipe": {"template": {"n": 1}},
+                          "/fake-ws/unlabelled-exp-a/1/v2/trainings": {"trainingId": "r1"} if self.command == "POST" else {"trainings": [{"id": "r1"}]},
+                          "/fake-ws/unlabelled-exp-a/1/v2/trainings/get": {"trainingId": "r1", "models": [{"modelId": "fake-ws/unlabelled-exp-a-1"}]},
+                          "/fake-ws/unlabelled-exp-a-1": {"predictions": []}}.get(path)
+                if answer is None:
+                    return self.send(404, {"error": "no such path in the rehearsal"})
+                self.send(200, dict(answer, echo=[KEYS["roboflow"], auth]), [("Location", "https://x.invalid/"), ("X-Secret", KEYS["roboflow"])])
 
             def badly(self, how):
                 """cut: 11 bytes of a promised 1000. cut-chunked: a chunk that stops halfway. drip-body, drip-head: a byte every 0.2 s for 8 s."""
@@ -270,7 +323,17 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--work", help="a folder that does not exist yet (default: a new temporary one)")
     ap.add_argument("--helper-python", default=shutil.which("python3") or sys.executable)
+    ap.add_argument("--script-python", help="a Python with numpy and cv2, for the wired scripts")
     args = ap.parse_args()
+    sdk_python = ROOT / "training/exp_unlabelled/.venv/bin/python"
+
+    def has(python, *modules):
+        return Path(python).exists() and subprocess.run([str(python), "-B", "-c", "import " + ", ".join(modules)], capture_output=True).returncode == 0
+
+    choices = [args.script_python] if args.script_python else [sys.executable, ROOT / ".venv/bin/python", sdk_python]
+    script_python = next((str(p) for p in choices if has(p, "numpy", "cv2")), None)
+    if script_python is None:
+        raise SystemExit("no Python with numpy and cv2 found (name one with --script-python); nothing was run")
     work = make_work(args.work)
     secret = work / "secret"      # the only places allowed to hold the fake keys: the stub op and its driver
     (secret / "bin").mkdir(parents=True)
@@ -467,7 +530,7 @@ def main():
             e = dict(environment or senv)
             if home:
                 e["HOME"] = str(home)
-            p = subprocess.run([sys.executable, "-B", str(script_drv), str(path), *map(str, a)], capture_output=True, env=e, cwd=str(work), timeout=300)
+            p = subprocess.run([script_python, "-B", str(script_drv), str(path), *map(str, a)], capture_output=True, env=e, cwd=str(work), timeout=300)
             outputs.append(p.stdout + p.stderr)
             return p.returncode, (p.stdout + p.stderr).decode(errors="replace")
 
@@ -543,6 +606,58 @@ def main():
               lambda: script(seg_all, "--root", seg_root, "--limit", "2", "--host", up.base), "roboflow",
               lambda rc: rc == 2 and len(list((seg_root / "seg").glob("*_*.json"))) == 2)
 
+        # ------------------------------------------------------ the Roboflow SDK, pointed at the helper
+        n = len(up.seen)
+
+        def sdk_status(method, path, headers=None, body=b""):
+            return h.raw(method, "/sdk/" + path, headers={"X-Keyhelper": "1"} if headers is None else headers, body=body)
+
+        code, hd, body = sdk_status("GET", "api.roboflow.com/fake-ws?api_key=placeholder&keep=1")
+        got = up.seen[-1]
+        check("/sdk/: the placeholder key is dropped, the real one goes in the header, and the answer is scrubbed and has no Location",
+              code == 200 and got["target"] == "/fake-ws?keep=1" and got["auth"] == "Bearer " + KEYS["roboflow"] and got["host"] == "api.roboflow.com"
+              and b"***" in body and not leaked(body) and "location" not in hd and "x-secret" not in hd, str((code, got["target"], hd)))
+        n = len(up.seen)
+        project = "api.roboflow.com/fake-ws/unlabelled-exp-a"
+        bad = [("DELETE", project), ("DELETE", project + "/1"), ("PUT", project), ("PATCH", project), ("POST", project), ("GET", "api.roboflow.com/fake-ws/other-project"),
+               ("POST", "api.roboflow.com/fake-ws/other-project/generate"), ("POST", "api.roboflow.com/dataset/other-project/upload"),
+               ("POST", "api.roboflow.com/fake-ws/unlabelled-expert/1/v2/trainings"), ("POST", project + "/1/v2/trainings/cancel"), ("POST", project + "/1/v2/trainings/stop"),
+               ("POST", project + "/1/v2/trainings/delete"), ("GET", project + "/1/yolov8"), ("GET", "api.roboflow.com/fake-ws/billing"), ("GET", "api.roboflow.com/fake-ws/api-keys"),
+               ("GET", "api.roboflow.com/fake-ws/members"), ("GET", "api.roboflow.com/organizations"), ("GET", "api.roboflow.com/"), ("GET", project + "/../other-project"),
+               ("GET", project + "%2F..%2Fother-project"), ("GET", "api.roboflow.com//fake-ws"), ("GET", "example.com/fake-ws"), ("GET", "app.roboflow.com/fake-ws"),
+               ("POST", "serverless.roboflow.com/other-project/1"), ("POST", "serverless.roboflow.com/sam3/concept_segment"), ("GET", "openrouter.ai/api/v1/models")]
+        got = [sdk_status(m, p)[0] for m, p in bad]
+        got += [sdk_status("GET", "api.roboflow.com/fake-ws", headers=x)[0] for x in ({}, {"X-Keyhelper": "1", "Origin": "null"}, {"X-Keyhelper": "1", "Referer": "https://example.com/"})]
+        check("/sdk/: deleting, cancelling, keys, members, billing, other projects, other hosts and web pages are all refused (403), nothing is sent",
+              set(got) == {403} and len(up.seen) == n, str(got))
+        new = {"name": "unlabelled-exp-a", "type": "keypoint-detection", "license": "Private", "annotation": "player"}
+        bodies = [dict(new, name="other-project"), dict(new, name="unlabelled-expert"), dict(new, license="Public"), dict(new, extra=1),
+                  {k: v for k, v in new.items() if k != "license"}, [new], None]
+        got = [sdk_status("POST", "api.roboflow.com/fake-ws/projects", body=b"name=x" if b is None else json.dumps(b).encode())[0] for b in bodies]
+        got.append(sdk_status("POST", "api.roboflow.com/fake-ws/projects?name=other-project", body=json.dumps(new).encode())[0])
+        check("/sdk/: a project can be created only private and with the experiment's names (403 otherwise, nothing sent)",
+              set(got) == {403} and len(up.seen) == n, str(got))
+        if has(sdk_python, "roboflow"):
+            pics = work / "sdk_pics"
+            pics.mkdir()
+            shutil.copy(next((sam_out / "crops").glob("*.jpg")), pics / "x.jpg")
+            (pics / "_annotations.coco.json").write_text("{}")
+            sdk_drv = secret / "sdk_driver.py"
+            sdk_drv.write_text(SDK_SCRIPT % {"secret": str(secret), "here": str(HERE)})
+            start_ops = len(op_calls())
+            p = subprocess.run([str(sdk_python), "-B", str(sdk_drv), str(pics)], capture_output=True, env=senv, cwd=str(work), timeout=120)
+            outputs.append(p.stdout + p.stderr)
+            t = p.stdout.decode(errors="replace")
+            got = json.loads(t.rpartition("OUT")[2]) if "OUT" in t else {}
+            mine = [x for x in up.seen[n:] if not x["path"].startswith("/cdn/")]
+            check("the real Roboflow SDK works through the helper: create, zip and single upload, generate, export, recipe, train, predict; deletes and billing are refused",
+                  got == {"workspace": "fake-ws", "project": "fake-ws/unlabelled-exp-a", "zip": "completed", "single": "i1", "version": 1, "export": True, "recipe": {"n": 1},
+                          "training": "r1", "predict": [200, "fake-ws/unlabelled-exp-a-1"], "refused": [True] * 5} and len(op_calls()) == start_ops and not blocked.exists()
+                  and len(mine) > 12 and all(x["auth"] == "Bearer " + KEYS["roboflow"] and "held-by" not in x["target"] and "api_key" not in x["target"] for x in mine),
+                  str(got) + p.stderr.decode(errors="replace")[-900:])
+        else:
+            print("SKIP the Roboflow SDK through the helper: run `uv sync` in training/exp_unlabelled first", flush=True)
+
         # label_shots.py as it is, run from a copy so that nothing in step1/pick can be written
         real_ask = Path.home() / ".claude/skills/openrouter/scripts/ask.py"     # it takes the address and its key reader from here
         if real_ask.exists():
@@ -584,7 +699,7 @@ def main():
 
         forwarded = wanted_calls()      # before the next script, which goes direct
         start_ops = len(op_calls())
-        shutil.rmtree(seg_root / "seg")
+        shutil.rmtree(seg_root / "seg", ignore_errors=True)
         rc, t = script(seg_all, "--root", seg_root, "--limit", "1", "--host", up.base, environment=env)
         check("without KICK3D_KEYHELPER a script reads its key with op as before (the fake one here)", rc == 2 and len(op_calls()) == start_ops + 1, t[-500:])
 
