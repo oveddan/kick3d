@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hand marks</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css?v=5"></head>
+<body>
+<header>
+  <div class="top"><strong id="where"></strong><span id="stage"></span><label id="stickyBox"><input type="checkbox" id="sticky"> Feet only from here on</label><span id="saved" role="status"></span><button id="help">How to mark</button><button id="toSummary">Summary</button></div>
+  <div class="bar" id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="36" aria-label="Pictures done"><div></div><div></div></div>
+  <nav id="dots" aria-label="Pictures"></nav>
+</header>
+<div id="error" role="alert" hidden><span></span> <button id="retry">Reload this picture</button></div>
+
+<main id="work" hidden>
+  <div id="stageBox"><canvas id="canvas" tabindex="0" aria-label="The picture. Click to place the joint named on the right."></canvas>
+    <div class="zoom"><button id="zoomOut">Zoom out</button><button id="zoomIn">Zoom in</button><button id="zoomFit">Reset view</button><button id="loupe" aria-pressed="true">Hide magnifier</button></div></div>
+  <aside>
+    <div class="prompt" aria-live="polite"><small id="ask"></small><h1 id="joint"></h1><p id="hint"></p></div>
+    <figure id="magnifier"><canvas id="lens" aria-hidden="true"></canvas><figcaption id="lensNote"></figcaption></figure>
+    <div class="aids">
+      <figure><svg id="body" viewBox="0 0 120 190" role="img" aria-label="Body diagram, facing you, with the joint lit"></svg><figcaption>Facing you, so <b>his right</b> is on your left</figcaption></figure>
+      <figure><img id="thumb" alt="The whole picture, with the player to mark in a yellow box"><figcaption>He is in the yellow box. <b>Right means HIS right</b>, also when he is upside down. He kicks with his right foot.</figcaption></figure>
+    </div>
+    <div class="row"><button id="accept">Accept <kbd>Space</kbd></button><button id="hidden">Hidden <kbd>H</kbd></button><button id="cant">Can't tell <kbd>T</kbd></button></div>
+    <div id="joints" role="group" aria-label="Joints. Choose one to mark it again."></div>
+    <div class="row"><button id="acceptRest">Accept all remaining <kbd>A</kbd></button><button id="go" class="primary"></button><button id="other"><span></span> <kbd>F</kbd></button></div>
+    <div class="row"><button id="undo">Undo <kbd>U</kbd></button><button id="skip">Skip <kbd>S</kbd></button><button id="reopen">Reopen feet</button></div>
+  </aside>
+</main>
+<footer id="keys" hidden><span><kbd>Click</kbd> place</span><span><kbd>Drag</kbd> a mark: move it</span><span><kbd>Drag</kbd> the picture: pan</span><span><kbd>Wheel</kbd> <kbd>+</kbd> <kbd>-</kbd> zoom</span><span><kbd>Arrows</kbd> pan</span><span><kbd>0</kbd> reset view</span><span><kbd>M</kbd> show or hide the magnifier</span><span><kbd>H</kbd> hidden</span><span><kbd>T</kbd> can't tell</span><span class="s2"><kbd>Space</kbd> accept one</span><span class="s2"><kbd>A</kbd> accept rest</span><span><kbd>F</kbd> feet only</span><span><kbd>U</kbd> undo</span><span><kbd>S</kbd> skip</span><span><kbd>Enter</kbd> go on</span></footer>
+
+<section id="summary" class="page" hidden><h1 id="sumTitle"></h1><p id="sumText"></p><p id="sumDone"></p><table><thead><tr><th></th><th>Placed</th><th>Hidden</th><th>Can't tell</th></tr></thead><tbody id="sumRows"></tbody></table><p id="sumMore"></p><button id="sumGo" class="primary">Go on marking</button></section>
+
+<section id="intro" class="page" hidden>
+  <h1>Marking the bicycle kick by hand</h1>
+  <p>36 pictures of the same player. Every click is saved at once, so you can stop at any time.</p>
+  <ol>
+    <li><b>Feet, by your eye alone.</b> Click his right ankle, right toe tip, left ankle, left toe tip. The toe tip is the front end of the boot. Then lock them.</li>
+    <li><b>Check the rest.</b> The computer's guesses for head, arms, hips and knees appear. Accept each one, or drag it to the right place. To leave this step out, press <b>Feet only</b>, or tick <b>Feet only from here on</b> at the top.</li>
+  </ol>
+  <p><b>Hidden:</b> the joint is behind something, his own body included. <b>Can't tell:</b> it is too blurred to place. Both are better than a guess. In a streak you can read, click the middle of the streak.</p>
+  <p><b>Right is his right</b>, not the right of the picture. He kicks with his right foot, and he is upside down in many pictures.</p>
+  <form id="who"><label>Your name <input id="name" required maxlength="60" autocomplete="off"></label> <button class="primary">Start marking</button></form>
+</section>
+<script src="coords.js?v=5"></script><script src="app.js?v=5"></script>
+</body></html>

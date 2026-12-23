@@ -1,0 +1,33 @@
+:root{--bg:#14171c;--panel:#1d2229;--line:#39424e;--ink:#eef1f5;--dim:#a9b4c0;--right:#ffa62b;--left:#4cc9f0;--go:#2f7d4f;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:15px/1.35 system-ui,sans-serif}
+header{padding:8px 14px 6px;background:var(--panel);border-bottom:1px solid var(--line)}
+.top{display:flex;gap:14px;align-items:center}#saved{color:var(--dim)}#stickyBox{margin-left:auto;cursor:pointer}#stage{color:var(--dim)}
+.bar{display:flex;overflow:hidden;height:6px;background:#313a45;border-radius:3px;margin:7px 0}.bar div{height:100%;width:0;background:#5fc98a}.bar div+div{background:#4aa3b8}
+#dots{display:flex;gap:3px}#dots button{flex:1;min-width:0;padding:2px 0;font-size:12px;border-radius:4px}
+#dots .done{background:#28573c}#dots .feet{background:#1f4f5c}#dots .part{background:#4a4425}#dots .skipped{border-style:dashed;border-color:#e6c34a}#dots [aria-current=true]{background:#eef1f5;color:#111}
+button{font:inherit;color:var(--ink);background:#2a313b;border:1px solid #566273;border-radius:6px;padding:6px 10px;cursor:pointer}
+button:hover:not(:disabled){background:#364050}button:disabled{opacity:.42;cursor:default}
+.primary{background:var(--go);border-color:#58b780;font-weight:600}.primary:hover:not(:disabled){background:#388f5c}
+:focus-visible{outline:3px solid #ffe066;outline-offset:2px}
+kbd{font:12px ui-monospace,monospace;border:1px solid #6b7889;border-radius:4px;padding:0 4px;color:var(--dim)}
+#error{background:#7a1f24;padding:8px 14px}
+main{flex:1;min-height:0;display:flex}
+#stageBox{position:relative;flex:1;min-width:0;overflow:hidden;background:#000}
+#canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M16 1v10M16 21v10M1 16h10M21 16h10' stroke='%23000' stroke-width='3'/%3E%3Cpath d='M16 1v10M16 21v10M1 16h10M21 16h10' stroke='%23fff'/%3E%3C/svg%3E") 16 16,crosshair}#canvas:focus-visible{outline-offset:-3px}
+.zoom{position:absolute;left:10px;bottom:10px;display:flex;gap:6px}
+aside{width:384px;flex:none;overflow:auto;padding:10px 14px;background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;gap:9px}
+.prompt h1{font-size:25px;line-height:1.15;margin:1px 0 3px}.prompt p{margin:0;color:var(--dim);min-height:2.7em}.prompt small{color:var(--dim)}
+.R{color:var(--right)}.L{color:var(--left)}
+.aids{display:flex;gap:10px}figure{margin:0}.aids figure:first-child{width:80px;flex:none}.aids figure:last-child{flex:1}figcaption{font-size:12px;color:var(--dim);margin-top:3px}figcaption b{color:var(--ink)}
+#lens{display:block;width:100%;height:150px;border:1px solid #66748a;border-radius:6px}#magnifier figcaption{text-align:center;color:var(--ink)}
+#body{width:100%;height:100px;background:#12151a;border-radius:6px}#thumb{width:160px;flex:none;align-self:flex-start;aspect-ratio:16/9;display:block;border-radius:6px}
+.aids figure:last-child{display:flex;gap:8px}.aids figure:first-child figcaption{display:none}.aids figcaption{margin:0}
+.row{display:flex;gap:7px}.row button{flex:1;padding:5px 6px;font-size:14px}#go{font-weight:600}
+#joints{display:grid;grid-template-columns:1fr 1fr;gap:4px}#joints button{display:flex;justify-content:space-between;gap:6px;padding:4px 8px;font-size:13px;text-align:left}
+#joints .wide{grid-column:1/3}#joints [aria-pressed=true]{outline:2px solid #fff;background:#3a4557}#joints i{font-style:normal;color:var(--dim)}
+footer{display:flex;flex-wrap:wrap;gap:3px 13px;padding:6px 14px;background:var(--panel);border-top:1px solid var(--line);font-size:12.5px;color:var(--dim)}
+.page{max-width:680px;margin:auto;padding:24px}.page li{margin:8px 0}table{border-collapse:collapse}th,td{padding:6px 18px 6px 0;text-align:left;border-bottom:1px solid var(--line)}
+input{font:inherit;padding:6px 8px;background:#0f1216;color:var(--ink);border:1px solid #66748a;border-radius:6px}
+@media(max-height:820px){#lens{height:92px}#body{height:78px}#thumb{width:138px}.aids figure:first-child{width:62px}aside{gap:6px;padding:6px 12px}.prompt h1{font-size:20px;margin:0}.prompt p{font-size:13px;min-height:2.6em}#joints button{padding:1px 8px}}
+@media(max-width:1100px){aside{width:340px}#thumb{width:138px}}
