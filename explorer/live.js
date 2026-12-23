@@ -7,14 +7,14 @@ const { pitch: PITCH, bones: BONES } = await (await fetch('data.json')).json();
 const CONFIG = await (await fetch('api/config')).json();
 const CALM = matchMedia('(prefers-reduced-motion: reduce)');
 const css = getComputedStyle(document.documentElement), colour = (k) => css.getPropertyValue(`--${k}`).trim();
-const AUTO = colour('auto'), GOOD = colour('good'), BODY = colour('body'), SOLID = colour('solid');
+const AUTO = colour('auto'), GOOD = colour('good'), BODY = colour('body'), SOLID = colour('solid'), TRAIL = colour('ball');
 const COCO = [[5, 7], [7, 9], [6, 8], [8, 10], [5, 6], [11, 12], [5, 11], [6, 12], [11, 13], [13, 15], [12, 14], [14, 16]];
 const bonesFor = (q) => q.length === 17 ? COCO : q.length === 12 ? COCO.map((e) => e.map((i) => i - 5)) : BONES;
 const video = $('video'), canvas = $('draw'), g = canvas.getContext('2d');
 
 // ---- what is known so far
 const fresh = () => ({
-  meta: null, shots: [], cutsDone: false, pick: new Map(), contact: new Map(), camera: new Map(), joints: new Map(), looked: new Map(), crops: new Map(), body: new Map(), solid: null,
+  meta: null, shots: [], cutsDone: false, pick: new Map(), contact: new Map(), camera: new Map(), joints: new Map(), looked: new Map(), crops: new Map(), body: new Map(), solid: null, seq: null, seqRuns: false,
   got: null, gotFrom: 0, base: null, speed: 1, first: {}, last: {}, done: null, over: false, failed: false, mode: null, unknownSeen: new Set(),
 });
 let S = fresh(), stream = null, blob = null, ticket = 0;
@@ -68,11 +68,17 @@ const HANDLE = {
     if (!e.frames?.length) return;
     S.body.set(e.shot, { t: e.frames, xyz: e.xyz, ball: e.ball && { t: e.frames, xyz: e.ball } }); lastBody = e.shot;
   },
+  body3d_seq_started() { S.seqRuns = true; },
+  body3d_seq(e) {      // the body through the kick: {verdict, times: seconds from contact, joints: 17 in metres for each time, views: [{shot, used, frames, cameras}, one of each for every time]}
+    S.seqRuns = false; S.seq = e; seqAt = 0; seqPlays = !CALM.matches; verdictSeq(e); if (!e.joints) return;
+    for (const v of e.views) if (v.used && v.frames.some((f) => f != null)) film.want(v);
+    if (!pinned) { queue = []; const v = e.views.find((v) => v.used && v.shot === e.reference_shot) ?? e.views.find((v) => v.used); if (v) showSeq(v.shot, SEQ_LOOP * 2); }
+  },
   done(e) { S.done = e; },
   error(e) { fail(e.message); },
   end() { S.stopT = seconds(); S.over = true; stream?.close(); tour(); },
 };
-const SHOWN = { cuts: 0, pick: 1, contact: 2, camera: 3, joints: 4, body3d: 5 };
+const SHOWN = { cuts: 0, pick: 1, contact: 2, camera: 3, joints: 4, body3d: 5, body3d_seq: 6 };
 function handle(e) {
   const h = Object.hasOwn(HANDLE, e.step) && HANDLE[e.step];
   if (!h) { if (!S.unknownSeen.has(e.step)) { S.unknownSeen.add(e.step); console.info('No handler for step', e.step); } return; }
@@ -101,17 +107,19 @@ const STAGES = [      // name, event, how many so far, out of how many, is the s
   ['Solve the camera', 'camera', () => S.camera.size, () => kicks().length, () => stageDone(2)],
   ['Joints', 'joints', () => S.looked.size, () => S.looked.size ? solved().length : null, () => false],
   ['3D', 'body3d', () => S.solid ? 1 : S.body.size, () => null, () => S.looked.size > 0 && stageDone(4)],
+  ['Motion', 'body3d_seq', () => S.seq ? 1 : 0, () => null, () => S.seqRuns],      // only shown in runs that have it
 ];
 const solved = () => [...S.camera.values()].filter((c) => c.accepted);
 function stageDone(i) {
   const [, step, n, of] = STAGES[i];
   if (i === 0) return S.cutsDone || (!!S.done && n() > 0);
+  if (step === 'body3d_seq') return !!S.seq;
   if (i > 3 && S.solid) return true;
   if (i === 4 && S.looked.size) return stageDone(3) && n() >= (of() ?? 0);
   if (i > 3) return !!S.done && n() > 0;
   return step in S.last ? stageDone(i - 1) && n() >= of() : i > 1 && stageDone(i - 1) && of() === 0;
 }
-const cells = [null, ...STAGES].map((s) => { const c = el('li', {}, el('b', { textContent: s?.[0] ?? '' }), el('span')); c.style.flexGrow = !s ? 0.6 : s[1] === 'joints' || s[1] === 'body3d' ? 0.55 : 1; $('stages').append(c); return c; });
+const cells = [null, ...STAGES].map((s) => { const c = el('li', {}, el('b', { textContent: s?.[0] ?? '' }), el('span')); c.style.flexGrow = !s ? 0.6 : s[1] === 'joints' || s[1].startsWith('body3d') ? 0.55 : 1; $('stages').append(c); return c; });
 const setText = (e, t) => { if (e.textContent !== t) e.textContent = t; };
 const setClass = (e, c) => { if (e.className !== c) e.className = c; };
 function strip() {
@@ -120,7 +128,8 @@ function strip() {
   STAGES.forEach(([, step, n, of, ready], i) => {
     const c = cells[i + 1], done = stageDone(i), seen = step in S.first, from = i === 0 ? 0 : Math.min(S.first[step] ?? Infinity, stageDone(i - 1) ? S.last[STAGES[i - 1][1]] ?? Infinity : Infinity);
     let cls = '', text = i > 3 ? 'next' : 'waiting';
-    if (done && step === 'body3d' && S.solid?.verdict === 'refused') { cls = 'failed'; text = 'refused'; }
+    if (step === 'body3d_seq') c.hidden = !S.seq && !S.seqRuns;
+    if (done && (step === 'body3d' ? S.solid : step === 'body3d_seq' ? S.seq : null)?.verdict === 'refused') { cls = 'failed'; text = 'refused'; }
     else if (done) { cls = 'done'; text = seen ? `${Math.max(0, S.last[step] - from).toFixed(1)} s` : 'none'; }
     else if (S.over && S.failed && (seen || ready())) { cls = 'failed'; text = 'stopped'; }
     else if (S.over) text = i > 3 ? 'next' : 'not run';
@@ -180,7 +189,7 @@ grab.onseeked = () => { const c = grabbing && nodes.get(`t${grabbing.shot}`)?.qu
 // ---- the director: which part of the video is on show
 // view: null = the whole clip; {shot, a, b} = loop that shot; {shot, frame, why, until} = hold one frame
 let view = null, queue = [], pinned = false, settled = true, since = 0, lastBody = null, touring = false;
-const busy = () => pinned || queue.length > 0 || view?.frame != null;
+const busy = () => pinned || queue.length > 0 || view?.frame != null || !!view?.seq;
 function seek(f) { settled = false; video.currentTime = (Math.max(0, f) + 0.25) / S.meta.fps; }
 function play(shot) {
   const s = S.shots[shot]; if (!s || !S.meta) return;
@@ -199,16 +208,25 @@ function best(shot) {      // what to hold for a shot: its solved camera, else i
   const c = S.contact.get(shot), k = S.camera.get(shot);
   return k?.accepted ? { shot, frame: k.frame, why: 'solved' } : c?.frame != null ? { shot, frame: c.frame, why: 'contact' } : null;
 }
+const seqView = (shot) => S.seq?.joints ? S.seq.views.find((v) => v.shot === shot && v.used && v.frames.some((f) => f != null)) : null;
+function showSeq(shot, ms) { view = { shot, seq: seqView(shot), until: ms ? now() + ms : 1e12 }; film.first(shot); video.pause(); video.loop = false; settled = true; label(); }
 function pin(shot) {
   if (!S.meta) return;
-  if (pinned && view?.shot === shot) { pinned = false; view.frame != null ? play(shot) : whole(); if (S.over) pinned = true; paint(); return; }
-  pinned = true; queue = []; const v = best(shot); v ? hold(v) : play(shot); paint();
+  if (pinned && view?.shot === shot) { pinned = false; view.seq || view.frame != null ? play(shot) : whole(); if (S.over) pinned = true; paint(); return; }
+  pinned = true; queue = []; if (seqView(shot)) { showSeq(shot); paint(); return; }
+  const v = best(shot); v ? hold(v) : play(shot); paint();
 }
-function tour() { touring = !!S.done && [...S.camera.values()].some((c) => c.accepted); if (!touring && !busy()) whole(); }      // after the end: go round the solved cameras
+function tour() { if (S.seq?.joints) { if (!busy()) showSeq(S.seq.reference_shot, SEQ_LOOP); return; } touring = !!S.done && [...S.camera.values()].some((c) => c.accepted); if (!touring && !busy()) whole(); }      // after the end: go round the solved cameras
 function step() {
   if (!S.meta) { strip(); return; }
   const t = now(), f = video.currentTime * S.meta.fps;
-  if (view?.frame != null) {
+  if (view?.seq) {      // the next view, or whatever waits, once it has been round
+    if (!pinned && (queue.length || t > view.until)) {
+      const all = S.seq.views.filter((v) => seqView(v.shot)).map((v) => v.shot);
+      if (queue.length) hold(queue.shift()); else showSeq(all[(all.indexOf(view.shot) + 1) % all.length], SEQ_LOOP);
+      paint();
+    }
+  } else if (view?.frame != null) {
     if (settled && view.until === null) view.until = t + (view.ms ?? 1e9) / 1000;
     if (!pinned && view.until !== null && t > view.until) {
       const from = view;
@@ -232,6 +250,7 @@ video.onseeked = () => { settled = true; since = now(); render(); };
 function label() {
   if (S.pick.has(view?.shot)) describe(S.pick.get(view.shot));
   const F = $('flash'), w = view?.why; F.className = w ?? '';
+  if (view?.seq) { F.className = 'seq'; F.replaceChildren('3D on the picture', el('small', { id: 'moment' })); return; }
   if (!w) { F.replaceChildren(); return; }
   F.replaceChildren({ contact: 'Contact', solved: 'Camera solved', refused: 'Camera refused', joints: 'Joints' }[w]);
   const c = S.contact.get(view.shot)?.frame, d = c != null ? view.frame - c : 0;
@@ -254,6 +273,7 @@ let shownFrame = 0;
 function render() {
   if (!W || !S.meta) return;
   g.clearRect(0, 0, W, H); g.lineCap = g.lineJoin = 'round';
+  if (view?.seq) { renderSeq(); return; }
   if (!settled) return;      // the picture still belongs to another frame
   const f = view?.frame ?? shownFrame, cam = S.camera.get(view?.shot), box = size();
   const scaled = (from) => (p) => p && [(p[0] + 0.5) * W / from[0], (p[1] + 0.5) * H / from[1]];
@@ -282,6 +302,74 @@ function closeUp(crop, j, over, [w, h]) {      // the kicker enlarged in the cor
   if (over) skeleton(g, over.map((p, i) => i < 5 ? null : back(p)), sureBones(), SOLID, e / 110);
   g.restore(); g.strokeRect(left, top, bw, bh);
 }
+// ---- the 3D body through the kick: one clock for the 3D panel and the picture
+const SLOW = 6, REST = 0.8;      // times slower than life; seconds held at the end
+const SEQ_LOOP = 0.75 * SLOW + REST;
+let seqAt = 0, seqPlays = true, seqTime = now(), seqRest = 0;      // seqAt: seconds since the first moment
+const seqSpan = () => S.seq.times[S.seq.times.length - 1] - S.seq.times[0];
+const seqIndex = () => { const t = S.seq.times[0] + seqAt; let k = 0; S.seq.times.forEach((x, i) => { if (Math.abs(x - t) < Math.abs(S.seq.times[k] - t)) k = i; }); return k; };
+function seqTick() {
+  const t = now(), d = Math.min(0.1, t - seqTime); seqTime = t; if (!S.seq?.joints) return;
+  if (seqPlays && !scrubbing) {
+    if (seqAt >= seqSpan()) { seqRest += d; if (seqRest > REST) { seqAt = 0; seqRest = 0; } } else seqAt = Math.min(seqSpan(), seqAt + d / SLOW);
+  }
+  $('scrub').value = 1000 * seqAt / seqSpan(); setText($('playseq'), seqPlays ? '\u275a\u275a' : '\u25b6');
+  const s = S.seq.times[seqIndex()], m = $('moment'), say = Math.abs(s) < 0.009 ? 'Contact' : `${Math.abs(s).toFixed(2)} s ${s < 0 ? 'before' : 'after'} contact`;
+  setText($('when'), say); if (m) setText(m, say);
+}
+function bodyAt() {      // between two moments: in proportion
+  const T = S.seq.times, t = T[0] + seqAt; let i = 0; while (i < T.length - 2 && T[i + 1] <= t) i++;
+  const w = Math.max(0, Math.min(1, (t - T[i]) / (T[i + 1] - T[i]))), A = S.seq.joints[i], B = S.seq.joints[i + 1];
+  return A.map((p, j) => p && B[j] ? p.map((v, k) => v + (B[j][k] - v) * w) : null);
+}
+let scrubbing = false;
+$('scrub').oninput = () => { seqAt = $('scrub').value / 1000 * seqSpan(); seqRest = 0; seqPlays = false; };
+$('scrub').onpointerdown = () => { scrubbing = true; }; $('scrub').onpointerup = $('scrub').onpointercancel = () => { scrubbing = false; };
+$('playseq').onclick = () => { seqPlays = !seqPlays; if (seqPlays && seqAt >= seqSpan()) seqAt = 0; };
+const film = {      // the pictures of each view, taken once from a hidden copy of the video, so that they can follow the 3D body without waiting
+  video: el('video', { muted: true, preload: 'auto', playsInline: true }), shots: new Map(), todo: [], now: null,
+  want(v) {
+    const pts = v.frames.map((f, i) => f == null ? [] : S.seq.joints[i].filter(Boolean).map((p) => projectIn(v.cameras[i], p, [1920, 1080])).filter(Boolean));
+    const side = 1.35 * Math.max(...pts.filter((q) => q.length).flatMap((q) => [0, 1].map((k) => Math.max(...q.map((p) => p[k])) - Math.min(...q.map((p) => p[k])))));
+    const mid = pts.map((q) => q.length ? [0, 1].map((k) => (Math.max(...q.map((p) => p[k])) + Math.min(...q.map((p) => p[k]))) / 2) : null);
+    this.shots.set(v.shot, { pics: new Map(), side, mid });
+    v.frames.forEach((f, i) => { if (f != null && !this.todo.some((x) => x.f === f)) this.todo.push({ shot: v.shot, f, i }); });
+    if (this.video.getAttribute('src') !== (blob ?? S.meta.url)) this.video.src = blob ?? S.meta.url;
+    this.next();
+  },
+  first(shot) { this.todo.sort((a, b) => (b.shot === shot) - (a.shot === shot)); },
+  next() {
+    if (this.now || !this.todo.length || this.video.readyState < 1) return;
+    this.now = this.todo.shift(); this.video.currentTime = (this.now.f + 0.25) / S.meta.fps;
+  },
+  take() {
+    const x = this.now, s = x && this.shots.get(x.shot); this.now = null;
+    if (s) {
+      const [w, h] = size(), k = w / 1920, big = el('canvas', { width: 1280, height: 720 }), near = el('canvas'), c = s.mid[x.i], n = Math.round(Math.min(900, s.side * k));
+      big.getContext('2d').drawImage(this.video, 0, 0, 1280, 720);
+      near.width = near.height = Math.max(1, n);
+      near.getContext('2d').drawImage(this.video, (c[0] - s.side / 2) * k, (c[1] - s.side / 2) * h / 1080, s.side * k, s.side * h / 1080, 0, 0, n, n);
+      s.pics.set(x.f, { big, near, c });
+    }
+    this.next();
+  },
+  clear() { this.shots.clear(); this.todo = []; this.now = null; this.video.removeAttribute('src'); this.video.load(); },
+};
+film.video.onloadedmetadata = () => film.next(); film.video.onseeked = () => film.take();
+function renderSeq() {
+  const v = view.seq, have = film.shots.get(view.shot); if (!have) return;
+  let i = seqIndex(); const near = (k) => v.frames[k] != null && have.pics.has(v.frames[k]);
+  if (!near(i)) { let best = -1; for (let k = 0; k < v.frames.length; k++) if (near(k) && (best < 0 || Math.abs(k - i) < Math.abs(best - i))) best = k; if (best < 0) return; i = best; }      // not read yet, or this view does not have that moment: the nearest one it has
+  const pic = have.pics.get(v.frames[i]), J = S.seq.joints[i], foot = S.seq.names.indexOf(S.seq.kicking_foot), on = (p) => p && projectIn(v.cameras[i], p, [1920, 1080]);
+  const path = S.seq.joints.slice(0, i + 1).map((q) => on(q[foot])), q = J.map((p, k) => k < 5 ? null : on(p));
+  g.drawImage(pic.big, 0, 0, W, H);
+  const to = (p) => p && [(p[0] + 0.5) * W / 1920, (p[1] + 0.5) * H / 1080];
+  line(g, path.map(to), TRAIL, W / 420); skeleton(g, q.map(to), COCO, SOLID, W / 420);
+  const e = H * 0.62, left = pic.c[0] > 960 ? W * 0.012 : W * 0.988 - e, top = H * 0.98 - e, a = e / have.side, back = (p) => p && [left + (p[0] + 0.5 - pic.c[0] + have.side / 2) * a, top + (p[1] + 0.5 - pic.c[1] + have.side / 2) * a];
+  g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.strokeRect(...to([pic.c[0] - have.side / 2, pic.c[1] - have.side / 2]), have.side * W / 1920, have.side * H / 1080);
+  g.save(); g.beginPath(); g.rect(left, top, e, e); g.clip(); g.imageSmoothingQuality = 'high'; g.drawImage(pic.near, left, top, e, e);
+  line(g, path.map(back), TRAIL, e / 90); skeleton(g, q.map(back), COCO, SOLID, e / 100); g.restore(); g.strokeRect(left, top, e, e);
+}
 const sureBones = () => { const no = new Set(S.solid.doubtful.map((n) => S.solid.names.indexOf(n))); return COCO.filter(([a, b]) => !no.has(a) && !no.has(b)); };
 if ('requestVideoFrameCallback' in video) { const tick = (_, m) => { if (S.meta) shownFrame = Math.round(m.mediaTime * S.meta.fps); video.requestVideoFrameCallback(tick); }; video.requestVideoFrameCallback(tick); }
 let turn = -0.9, tilt = 0.22, held = null, hadBody = false;
@@ -295,23 +383,31 @@ function verdict3d(e) {
   V.replaceChildren(el('b', { textContent: { good: '3D: good', rough: '3D: rough', refused: 'No 3D' }[e.verdict] }), ...(e.joints ? [el('span', { textContent: `${n} views` })] : []),
     ...(e.verdict === 'good' ? [] : [el('p', { textContent: e.verdict === 'refused' ? reason(e) : `${reason(e)}${e.doubtful.length ? '. Dashed: not sure' : ''}` })]));
 }
+function verdictSeq(e) {
+  $('seqbar').hidden = !e.joints;
+  if (!e.joints) { $('verdict3d').append(el('p', { className: 'noseq', textContent: `No motion: ${reason(e)}` })); return; }
+  const V = $('verdict3d'), n = e.views.filter((v) => v.used).length; V.hidden = false; V.className = e.verdict;
+  V.replaceChildren(el('b', { textContent: `3D: ${e.verdict}` }), el('span', { textContent: `${n} views` }), ...(e.verdict === 'good' ? [] : [el('p', { textContent: reason(e) })]));
+}
 function reason(e) {      // the first failed check in a few words; the event has them all
-  const w = e.why?.[0] ?? '', say = [['views:', 'Too few views agree'], ['body joints', 'Joints missing'], ['miss against', 'Off the pictures'], ['standing height', 'Wrong height'], ['left and right limbs', 'Left and right limbs differ'],
+  const w = e.why?.[0] ?? '', say = [['views at each', 'Too few views'], ['length, s', 'Short'], ['limbs keep', 'Limb lengths drift'], ['joints found', 'Joints missing'], ['shaking', 'It shakes'], ['speed of each', 'Replay speed unsure'], ['kicking foot', 'Foot speed unlikely'],
+    ['same body', 'Differs from the body at contact'], ['no 3D body', 'No body at contact'], ['no joints', 'No joints'], ['fewer than 2', 'Needs 2 views'], ['all views', 'Needs 2 cameras'], ['views:', 'Too few views agree'], ['body joints', 'Joints missing'], ['miss against', 'Off the pictures'], ['standing height', 'Wrong height'], ['left and right limbs', 'Left and right limbs differ'],
     ['left is left', 'Left or right unclear'], ['joints without', 'Views disagree on some joints'], ['no limb', 'One limb seen twice'], ['feet', 'Feet below the grass'], ['on the pitch', 'Off the pitch']];
   if (/^(no|only 1) view/.test(w)) return 'Needs 2 views';
   return say.find(([k]) => w.startsWith(k))?.[1] ?? short(w.charAt(0).toUpperCase() + w.slice(1));
 }
-function solid3d(e) {      // the body at the kick, on a patch of grass, with the pitch lines near it
+function solid3d(e, seq) {      // the body at the kick, on a patch of grass, with the pitch lines near it
   const w = three.clientWidth, h = three.clientHeight, r = devicePixelRatio || 1, c = three.getContext('2d'); if (!w || !h) return;
   if (three.width !== Math.round(w * r) || three.height !== Math.round(h * r)) { three.width = Math.round(w * r); three.height = Math.round(h * r); }
   c.setTransform(r, 0, 0, r, 0, 0); c.clearRect(0, 0, w, h); c.lineCap = c.lineJoin = 'round';
-  const J = e.joints, have = J.filter(Boolean), mid = [0, 1].map((k) => have.reduce((s, p) => s + p[k], 0) / have.length);
-  const ct = Math.cos(turn), st = Math.sin(turn), cp = Math.cos(tilt), sp = Math.sin(tilt), far = 7, f = Math.min(h * 1.9, w * 3.4);
-  const to = (p) => { const x = p[0] - mid[0], y = p[1] - mid[1], z = p[2] - 0.8, a = x * ct + y * st, d = -x * st + y * ct, k = far + d * cp - z * sp; return k < 0.5 ? null : [w / 2 + f * a / k, h * 0.6 - f * (z * cp + d * sp) / k, k]; };
+  const J = e.joints, have = J.filter(Boolean), mid = seq?.mid ?? [0, 1].map((k) => have.reduce((s, p) => s + p[k], 0) / have.length);
+  const ct = Math.cos(turn), st = Math.sin(turn), cp = Math.cos(tilt), sp = Math.sin(tilt), far = 7, top = seq ? $('verdict3d').offsetHeight : 0, room = seq ? Math.max(60, h - top - $('seqbar').offsetHeight - 16) : h, f = seq ? Math.min(room * 2.7, w * 3.4) : Math.min(h * 1.9, w * 3.4);      // with controls: between the verdict and the controls
+  const to = (p) => { const x = p[0] - mid[0], y = p[1] - mid[1], z = p[2] - 0.8, a = x * ct + y * st, d = -x * st + y * ct, k = far + d * cp - z * sp; return k < 0.5 ? null : [w / 2 + f * a / k, top + room * (seq ? 0.55 : 0.6) - f * (z * cp + d * sp) / k, k]; };
   const disc = (p, size, col) => { const q = p && to(p); if (q) { c.beginPath(); c.arc(q[0], q[1], size * f / q[2], 0, 7); c.fillStyle = col; c.fill(); } };
   c.beginPath(); for (let i = 0; i < 48; i++) { const q = to([mid[0] + 3.5 * Math.cos(i / 48 * 2 * Math.PI), mid[1] + 3.5 * Math.sin(i / 48 * 2 * Math.PI), 0]); if (q) c.lineTo(q[0], q[1]); } c.fillStyle = '#1f5b36'; c.fill();
   for (const l of PITCH) line(c, l.map((p) => Math.hypot(p[0] - mid[0], p[1] - mid[1]) < 16 ? to(p) : null), '#dfe5ee', 2.5);
-  const sure = new Set(sureBones()), low = (p) => p && to([p[0], p[1], 0]);
+  if (seq) { line(c, seq.path.map((p) => p && to(p)), `${TRAIL}55`, 3); line(c, seq.path.slice(0, seq.now + 1).concat([seq.foot]).map((p) => p && to(p)), TRAIL, 6); }
+  const sure = new Set(seq ? COCO : sureBones()), low = (p) => p && to([p[0], p[1], 0]);
   for (const [a, b] of COCO) if (J[a] && J[b]) line(c, [low(J[a]), low(J[b])], '#0c0e1270', 6);
   const neck = J[5] && J[6] && J[5].map((v, k) => (v + J[6][k]) / 2), face = J.slice(0, 5).filter(Boolean), head = face.length ? [0, 1, 2].map((k) => face.reduce((s, p) => s + p[k], 0) / face.length) : null;
   for (const b of COCO) if (J[b[0]] && J[b[1]]) { const ok = sure.has(b); c.setLineDash(ok ? [] : [4, 9]); line(c, [to(J[b[0]]), to(J[b[1]])], ok ? SOLID : `${SOLID}aa`, ok ? 7 : 4); }
@@ -319,7 +415,18 @@ function solid3d(e) {      // the body at the kick, on a patch of grass, with th
   if (neck && head) line(c, [to(neck), to(head)], SOLID, 7);
   disc(head, 0.11, SOLID);
 }
+let seqFrame = null;      // where the 3D panel looks: along with the body, smoothly
 function draw3d() {
+  if (S.seq?.joints) {
+    const e = S.seq, foot = e.names.indexOf(e.kicking_foot);
+    if (seqFrame?.of !== e) {
+      const mean = (ps) => [0, 1].map((k) => ps.reduce((s, p) => s + p[k], 0) / ps.length), at = e.joints.map((q) => mean(q.filter(Boolean)));
+      seqFrame = { of: e, at: at.map((_, i) => mean(at.slice(Math.max(0, i - 6), i + 7))), path: e.joints.map((q) => q[foot]) };
+    }
+    $('three-label').textContent = ''; hadBody = true; if (!held && !CALM.matches) turn += 0.0015;
+    const J = bodyAt(), T = e.times[0] + seqAt, now = Math.max(0, e.times.findLastIndex((x) => x <= T)), a = seqFrame.at[now], b = seqFrame.at[now + 1] ?? a, w = now + 1 < e.times.length ? (T - e.times[now]) / (e.times[now + 1] - e.times[now]) : 0;
+    solid3d({ joints: J }, { mid: a.map((v, k) => v + (b[k] - v) * w), path: seqFrame.path, now, foot: J[foot] }); return;
+  }
   if (S.solid && !S.body.size) {
     $('three-label').textContent = '';
     if (!S.solid.joints) { if (hadBody) three.width = three.width; hadBody = false; return; }
@@ -336,7 +443,7 @@ function draw3d() {
 }
 (function loop() {
   if (S.meta) $('playhead').style.left = `${100 * Math.min(1, video.currentTime * S.meta.fps / frames())}%`;
-  render(); draw3d(); requestAnimationFrame(loop);
+  seqTick(); render(); draw3d(); requestAnimationFrame(loop);
 }());
 
 // ---- starting a run
@@ -345,7 +452,7 @@ video.onerror = () => { if (video.getAttribute('src')) fail('This browser cannot
 video.onloadedmetadata = fit;
 function reset() {
   stream?.close(); stream = null; if (blob) URL.revokeObjectURL(blob); blob = null; S = fresh(); ticket++;
-  view = null; queue = []; pinned = touring = false; settled = true; lastBody = null; wants.clear(); grabbing = null;
+  view = null; queue = []; pinned = touring = false; settled = true; lastBody = null; wants.clear(); grabbing = null; film.clear(); $('seqbar').hidden = true;
   for (const v of [video, grab]) { v.pause(); v.removeAttribute('src'); v.load(); }
   for (const n of nodes.values()) n.remove(); nodes.clear();
   for (const id of ['verdict', 'says', 'flash']) $(id).textContent = ''; $('verdict').className = $('flash').className = '';
@@ -396,7 +503,7 @@ addEventListener('keydown', (e) => {
   const list = kicks(), i = list.indexOf(view?.shot);
   if (e.key === 'n') ask(true); else if (e.key === 'Escape') { ask(false); pinned = false; if (view?.frame != null && view.until === null) view.until = 0; else if (view?.until > now() + 1e5) view.until = 0; }
   else if (e.key === 'ArrowRight' && list.length) pin(list[(i + 1) % list.length]); else if (e.key === 'ArrowLeft' && list.length) pin(list[(Math.max(i, 0) - 1 + list.length) % list.length]);
-  else if (e.key === ' ') video.paused ? (view?.frame != null ? (pinned = true, play(view.shot), paint()) : run()) : video.pause(); else return;
+  else if (e.key === ' ' && view?.seq) seqPlays = !seqPlays; else if (e.key === ' ') video.paused ? (view?.frame != null ? (pinned = true, play(view.shot), paint()) : run()) : video.pause(); else return;
   e.preventDefault();
 });
 new ResizeObserver(fit).observe($('stage'));

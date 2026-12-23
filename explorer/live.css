@@ -36,6 +36,13 @@ body.live { font-size: 1.5rem; grid-template-rows: auto minmax(0, 1fr) auto auto
 #verdict3d b { font-size: 2.6rem; line-height: 1.1; } #verdict3d span { font-size: 2.2rem; font-weight: 600; margin-left: 1rem; }
 #verdict3d p { margin: .1rem 0 0; font-size: 1.4rem; color: var(--dim); }
 #verdict3d.good b { color: var(--good); } #verdict3d.rough b { color: var(--hand); } #verdict3d.refused b { color: var(--bad); }
+aside:has(#seqbar:not([hidden])) #pick { min-height: 0; } aside:has(#seqbar:not([hidden])) #says { display: none; }      /* the 3D body gets the room */
+#seqbar { position: absolute; left: 1rem; right: 1rem; bottom: .7rem; display: grid; grid-template-columns: auto 1fr; gap: 0 .8rem; align-items: center; }
+#seqbar button { width: 3.4rem; height: 3.4rem; padding: 0; font-size: 1.5rem; border-radius: 50%; border: 0; background: var(--solid); color: #0c0e12; }
+#seqbar input { width: 100%; height: 2.4rem; accent-color: var(--solid); }
+#when { grid-column: 1 / -1; text-align: center; font-size: 1.7rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+#verdict3d .noseq { color: var(--ink); }
+#flash.seq { color: var(--solid); } #flash.seq small { color: var(--ink); min-width: 17rem; font-variant-numeric: tabular-nums; }
 #flash.joints, #flash .k2d { color: var(--good); } #flash .k3d { color: var(--solid); }
 #line { position: relative; height: 5.6rem; background: var(--panel); border-radius: .5rem; }
 #blocks > * { position: absolute; }

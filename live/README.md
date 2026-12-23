@@ -120,7 +120,29 @@ Score it again: `workflow/.venv/bin/python -B live/score3d.py --hand`, or give i
 
 To revisit: a camera accepted only on the retry frame (8 frames early) is not used for 3D; the kicking leg needs a better pose model or neighbouring frames; joints in the event are the best guess from one view, and the 3D step may choose another person or swap sides.
 
-## Next: a 3D sequence through the kick (not built)
-**A camera for every frame.** The simplest way: keep the solved camera at contact, and follow the background from frame to frame. These cameras stand still and only turn and zoom, so matching grass, lines and stands between neighbouring frames (players masked out) gives each frame's turn and zoom; position and lens stay fixed. Check every tenth frame against the painted lines, and stop the sequence where the lines no longer fit. This also gives the contact-frame camera when only the retry frame was solved.
+## A 3D sequence through the kick (step 7: `sequence.py`, `cam/ptz_track.py`; 2026-12-23)
+Off by default, because it adds 17 to 29 s on this shared machine (the limit set was 20 s). Turn it on with `--sequence` or `KICK3D_SEQUENCE=1`. It needs `vitpose_server.py`, whatever model step 5 uses. On a stored run: `live/run.py --from-run DIR --out NEWDIR --pose vitpose --sequence`.
 
-**A time map between replays.** Contact is the shared zero. The simplest map has one unknown per replay, its speed, taken as constant for half a second around contact. Try speeds from 1/8 to 1 and keep the one at which the joints of all views meet best in 3D over that stretch. The live shot has speed 1 and sets the scale. Repeated or blended frames, common in slow motion, must be found first and left out. If the speed changes inside a replay, one number is not enough: cut the stretch shorter. The pose model must then run on every frame used (about 30 frames x 5 views x 4 turns = 600 calls); following left and right over time should also fix some of the side mistakes above.
+It covers 0.5 s before to 0.25 s after contact. From the contact camera it follows the background from picture to picture; position and lens stay fixed. The last picture on each side is checked against the painted lines with the chain's accept rule; an accepted check pulls the cameras onto the lines, a check that does not pass changes nothing. Joints: every picture within 6 of contact, one in three further out. Each view gets one speed and a small shift of its contact, those at which the views meet best in 3D; full speed is kept unless another speed fits 5% better. Two shots from the same camera position count as one view. An instant seen by one view only is not computed. The verdict is good, rough or refused, with reasons.
+
+The event: `body3d_seq` with `verdict, why, times` (s from contact), `joints` (17 per time, metres or null), `n_views` per time, `kicking_foot, foot_speed, peak_foot_speed, reference_shot, checks, seconds`, and `views`: `shot, used, why, speed, speed_range, shift, miss_cm, camera`, and per time `frames` and `cameras` (position 3, rotation 9, focal, k1). `body3d_seq_started` comes before it.
+
+**Pulisic, 5 views, against the hand-marked body** (`score_seq.py`; that body is itself an estimate). Started from the hand-checked cameras at contact and the chain's own contact body.
+
+| | true cameras and times | our cameras and times |
+|---|---|---|
+| 12 joints: middle / 9 in 10 / worst | 4.5 / 10 / 27 cm | 4.4 / 10 / 33 cm |
+| kicking ankle: middle / worst | 2.4 / 13 cm | 2.4 / 5 cm |
+| fastest kicking ankle (truth 10.2 m/s) | 10.6 | 10.7 |
+
+Our cameras against the hand-checked ones, middle error on pitch points: front 0.4 px, goal 0.1, live 0.1, side 0.5, low 2.4 (worst 5.2). The low and goal views never passed the line check, so there the camera is followed but not confirmed. Real time per picture: right for four views; goal 0.78 against 0.74. The worst joints are wrists.
+
+**Yamal and Serie A: no 3D truth.** Both come out rough. Yamal: 4 views at every instant (shot 9 left out, 17 cm off), middle miss 3 to 5 cm, fastest foot 12.6 m/s. Serie A: 4 views at every instant (two more shots are the same cameras again), miss 2 to 6 cm, fastest foot 13.3 m/s, and 13 cm away from the one 3D body of step 6. In both, limb lengths drift by more than the limit.
+
+**To revisit**
+- One speed per view fails for a speed ramp: a made-up ramp in one view was not noticed. Slow motion was only tested by dropping pictures on Pulisic (2, 3 and 4 times slower: found within 1%, 8 to 10% off in the low view).
+- The constants for following ankles and limbs, and the 5% rule for full speed, were chosen on Pulisic, the clip they are scored on.
+- The speed of the goal view is not certain (0.75 to 1.5 fit nearly as well). Limb speed in the picture is too rough to settle it (it says 0.5 for two views that play at 1.0).
+- Limb lengths are only a soft wish in the fit. Fitting one body with fixed limbs would remove the drift.
+- Most of the time is ViTPose, one crop after another. Real batches in the server should bring it under 20 s.
+- Step 7 has only been run on stored runs, not inside a full live run.

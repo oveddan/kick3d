@@ -86,6 +86,7 @@
       "runtimeExecutable": "env",
       "runtimeArgs": [
         "KICK3D_POSE=vitpose",
+        "KICK3D_SEQUENCE=1",
         "workflow/.venv/bin/python",
         "-B",
         "explorer/serve_live.py"

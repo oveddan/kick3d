@@ -35,3 +35,13 @@ Same day, Serie A clip (`4ow3`), from the page, pose model ViTPose+ huge served 
 - 3D body from 4 views, verdict "rough": the search could not settle left against right for the arms (legs settled).
 - $0.71. **319 s, not about a minute**: the machine was heavily loaded by another job at the time (load average 27; the cut step alone took 51 s against 4 s before). Not a fair timing; run again on a quiet machine.
 - Not looked at on the page (the pane was hidden during the run).
+
+# A full run ending in a moving 3D body
+
+Same day, Lamine Yamal clip, from the page, ViTPose as the pose step, sequence on. Events: `7fq5_page_run_sequence_20261223.events.jsonl`.
+
+- Front half as before: 15 shots, 10 of 10 kick shots, contact 9 of 10 within 2 frames, 5 cameras accepted.
+- One 3D body at contact from 5 views (verdict "rough": right hip and ankle left/right not settled).
+- A 3D sequence of 46 instants from 0.5 s before contact to 0.25 s after, 4 views at every instant, verdict "rough" (limb lengths drift a few cm; two views' replay speed not clear-cut).
+- 126 s and about $0.62: cuts done at 13 s, contact at 38 s, cameras at 85 s, the body at 86 s, the sequence 40 s more. The machine was also running a local training job; not a clean timing.
+- Looked at on the page: the body plays in a loop with the kicking foot's trail, and drawn back on the wide view it sits on the kicker. No 3D truth for this clip.

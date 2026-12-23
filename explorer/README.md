@@ -38,12 +38,15 @@ One JSON object per line. `t` is seconds since the run started. Shots count from
 {"t", "step": "joints", "shot", "frame": N, "xy": [[x, y], ...]|null, "crop": [x0, y0, x1, y1], "seconds"}   one per accepted camera; or "frames": {"N": [[x, y], ...], ...}
 {"t", "step": "body3d", "verdict": "good"|"rough"|"refused", "why": [...], "names", "joints": [[x, y, z]|null x 17]|null, "doubtful": [names], "views": [{"shot", "frame", "used", "xy", "miss_px"}], "seconds"}   one per run
 {"t", "step": "body3d", "shot", "frames": [N, ...], "xyz": [[[x, y, z] x 16], ...], "ball": [[x, y, z], ...]}   ball is optional
+{"t", "step": "body3d_seq", "verdict", "why", "times": [s from contact], "joints": [[[x, y, z]|null x 17], ...]|null, "kicking_foot", "reference_shot", "views": [{"shot", "used", "frames": [N|null, ...], "cameras": [[14 numbers]|null, ...]}]}   optional, after body3d; "body3d_seq_started" before it
 {"t", "step": "done", "seconds", "cost_usd", "usable_shots": [...]}
 ```
 
 `camera` is `{position, rotation (or R), focal, k1, size}`. Joints are pixels of the full picture: 17 (COCO), 12 (COCO without the face) or 16 (this project's order). `live/run.py` sends `joints` with `xy` and the `body3d` with a `verdict` (all fields: `live/README.md`). The forms with `frames`, for many moments, are a proposal and were tested with made-up events only.
 
 With these events the page draws the joints (green) and the 3D body put back into the picture (pink) on each solved camera's frame, with the kicker enlarged in a corner. The right panel shows the 3D body, the verdict and the number of views; dashed limbs are doubtful. A run without them looks as before.
+
+With `body3d_seq` the right panel plays the kick six times slower than life, in a loop, with pause and a scrub bar; the kicking foot leaves a yellow trail. The big picture shows the same moment with the 3D body on it; a click on a kick shot shows that view. A refused sequence only adds its reason.
 
 The address after `#` opens a run only while the server that ran it is still up: runs are kept in memory. To see a stored one later, copy its `recorded.jsonl` into `replays/`.
 
