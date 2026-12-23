@@ -28,7 +28,8 @@ function save(status, action) {
 }
 
 // ---- moving between pictures
-const queue = () => S.pictures, open = p => p.status === "open";
+let more = false;                       // false: the short list; true: everything, flagged first
+const queue = () => more || !S.shortlist?.length ? S.pictures : S.shortlist.map(id => S.pictures.find(p => p.id === id)), open = p => p.status === "open";
 const image = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error("a picture did not load")); i.src = src; });
 const ready = {};                       // the next picture is fetched ahead, so Enter feels immediate
 const fetchPic = id => ready[id] ||= Promise.all([get("/api/picture/" + id), image(`/crops/${id}.png`)]).catch(e => { delete ready[id]; throw e; });
@@ -38,7 +39,7 @@ async function load(id) {
   if (moving) return; moving = true;
   try {
     const [p, im] = await fetchPic(id); delete ready[id];
-    P = p; img = im; near = {}; film = 0; $("when").textContent = "this frame"; cur = null; drag = null; undo = []; feet = placing = false; $("hint").textContent = HINT; const c = p.correction; rev = c ? c.rev : 0; spent = c ? c.seconds : 0; last = performance.now();
+    P = p; img = im; $("done").hidden = true; near = {}; film = 0; $("when").textContent = "this frame"; cur = null; drag = null; undo = []; feet = placing = false; $("hint").textContent = HINT; const c = p.correction; rev = c ? c.rev : 0; spent = c ? c.seconds : 0; last = performance.now();
     J = {}; for (const [n, j] of Object.entries(p.joints)) J[n] = { xy: [...j.xy], state: "seen", by: "model", how: null };
     if (c) for (const n in c.joints) { const { xy, state, by, how } = c.joints[n]; J[n] = { xy: [...xy], state, by, how }; }
     size(); fit(); render(); canvas.focus();
@@ -46,11 +47,11 @@ async function load(id) {
     for (const d of p.near) image(`/crops/near/${id}${d > 0 ? "+" : ""}${d}.jpg`).then(i => { if (P.id === id) near[d] = i; }).catch(() => {});
   } catch (e) { fail(e); } finally { moving = false; }
 }
-function finished() { P = null; $("count").textContent = "All done"; $("what").textContent = "Everything is saved. You can close this page."; header(); grid(); }
+function finished() { P = null; for (const n of ["what", "saved"]) $(n).textContent = ""; $("tags").replaceChildren(); header(); $("more").hidden = more || !S.pictures.some(open); $("done").hidden = false; }
 async function leave(status, action, go) { if (!P || moving) return; try { await save(status, action); go(); } catch { /* the red line says so; stay here */ } }
 function accept() { const id = P.id; for (const n in J) if (J[n].by === "model") J[n].by = "confirmed"; leave("done", "accept", () => load(next(id))); }
 function drop() { const id = P.id; leave("dropped", "drop", () => load(next(id))); }
-function back() { const q = S.pictures, i = q.findIndex(p => p.id === P.id); saving.catch(() => {}).then(() => { if (i > 0) load(q[i - 1].id); }); }
+function back() { const q = queue(), i = q.findIndex(p => p.id === P.id); saving.catch(() => {}).then(() => { if (i > 0) load(q[i - 1].id); }); }
 
 // ---- changes
 function change(action, f) { if (!P || film) return; undo.push({ J: structuredClone(J) }); f(); save("open", action).catch(() => {}); render(); }
@@ -69,10 +70,8 @@ function undoOne() { const u = undo.pop(); if (!u) return; J = u.J; if (placing)
 // ---- side panel
 const GUESS = 20;                       // seconds a picture, until he has done three
 function header() {
-  const q = queue(), done = q.filter(p => !open(p)), left = q.filter(open), flagged = left.filter(p => p.queue === "flagged").length;
-  const t = done.map(p => p.seconds).filter(x => x > 0).slice(-60), known = t.length >= 3, pace = known ? t.reduce((a, b) => a + b, 0) / t.length : GUESS, min = n => n ? Math.max(1, Math.round(pace * n / 60)) : 0;
-  if (P) $("count").textContent = `${done.length} done`; $("bar").firstChild.style.width = 100 * done.length / q.length + "%";
-  $("left").textContent = left.length ? `flagged only: ${flagged} to do, ${min(flagged)} min. all: ${left.length} to do, ${min(left.length)} min (${known ? "" : "guess: "}${Math.round(pace)} s each)` : "";
+  const q = queue(), left = q.filter(open).length, t = S.pictures.filter(p => !open(p)).map(p => p.seconds).filter(x => x > 0).slice(-60), pace = t.length >= 3 ? t.reduce((a, b) => a + b, 0) / t.length : GUESS;
+  $("count").textContent = more ? "Optional pictures" : left ? `${left} to do, about ${Math.max(1, Math.round(pace * left / 60))} min` : "Done"; $("bar").hidden = more; $("bar").firstChild.style.width = 100 * (q.length - left) / q.length + "%";
 }
 function render() {
   header(); const row = S.pictures.find(p => p.id === P.id);
@@ -153,20 +152,21 @@ new ResizeObserver(() => { if (P && view) { size(); fit(); draw(); } }).observe(
 function step(d) { if (!P) return; const all = [...P.near.filter(k => near[k]), 0].sort((a, b) => a - b), i = Math.min(all.length - 1, Math.max(0, all.indexOf(film) + d)); film = all[i]; $("when").textContent = film ? `${film > 0 ? "+" : ""}${film} frames` : "this frame"; draw(); }
 const zoomFeet = () => { feet = !feet; fit(); draw(); };
 function grid() {
-  const g = $("grid"); if (!g.hidden && P) { g.hidden = true; canvas.focus(); return; } g.hidden = false; const parts = [["flagged", "Flagged: to look at"], ["rest", "Not flagged, nearest the kick first: the flags miss some mistakes"]];
+  const g = $("grid"); if (!g.hidden) { g.hidden = true; canvas.focus(); return; } g.hidden = false; const parts = [["flagged", "Flagged: to look at"], ["rest", "Not flagged, nearest the kick first: the flags miss some mistakes"]];
   g.replaceChildren(...parts.flatMap(([q, t]) => [Object.assign(document.createElement("h3"), { textContent: t }), ...S.pictures.filter(p => p.queue === q).map(p => { const b = document.createElement("button"), i = document.createElement("img"); i.loading = "lazy"; i.src = `/crops/${p.id}.png`; i.alt = ""; b.className = p.status; b.append(i, `${p.clip} ${p.score || ""}`); b.onclick = () => { g.hidden = true; load(p.id); }; return b; })]));
 }
 const help = () => $("help").open ? $("help").close() : $("help").showModal();
 const KEYS = { enter: accept, " ": accept, s: () => swap(true), l: () => swap(false), h: () => mark("hidden"), x: () => mark("absent"), u: undoOne, b: back, d: drop, t: () => place(!placing), ",": () => step(-1), ".": () => step(1), z: zoomFeet, v: () => { hide = true; draw(); }, g: grid };
 document.addEventListener("keydown", e => {
   const k = e.key.toLowerCase(); if (e.metaKey || e.ctrlKey || e.altKey) return; if (k === "?") { e.preventDefault(); return help(); }
+  if (!$("grid").hidden && !$("help").open && (k === "escape" || k === "g")) { e.preventDefault(); return grid(); }
   if ($("help").open || !KEYS[k] || !P || moving || drag) return; if (!$("grid").hidden && k !== "g") return;
   if (e.target.tagName === "BUTTON" && (k === "enter" || k === " ")) return;
   e.preventDefault(); if (!e.repeat) KEYS[k]();
 });
 document.addEventListener("keyup", e => { if (e.key.toLowerCase() === "v") { hide = false; draw(); } });
 document.addEventListener("click", e => { const b = e.target.closest("button"); if (b && e.detail > 0 && $("grid").hidden && !$("help").open) canvas.focus(); });      // or Enter would press the button again
-$("place").onclick = () => P && place(!placing); $("ok").onclick = () => P && accept(); $("feet").onclick = () => P && zoomFeet(); $("helpB").onclick = help; $("gridB").onclick = grid;
+$("place").onclick = () => P && place(!placing); $("ok").onclick = () => P && accept(); $("feet").onclick = () => P && zoomFeet(); $("helpB").onclick = help; $("gridB").onclick = () => { $("help").close(); grid(); }; $("more").onclick = () => { more = true; load(next(null)); };
 for (const b of $("film").querySelectorAll("button")) b.onclick = () => step(+b.dataset.d);
 
 (async () => { try { S = await get("/api/state"); await load(next(null)); } catch (e) { fail(e); } })();

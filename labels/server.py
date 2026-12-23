@@ -53,7 +53,9 @@ class Store:
         for i, p in self.prop.items():
             c = self.read(i)
             rows.append(dict(id=i, clip=p["clip"], split=p["split"], queue=p["queue"], score=p["score"], status=c["status"] if c else "open", seconds=c["seconds"] if c else 0))
-        return dict(names=self.names, pictures=rows)
+        f = HERE / "shortlist.json"
+        short = [p["id"] for p in json.loads(f.read_text())["pictures"] if p["id"] in self.prop] if f.exists() else []
+        return dict(names=self.names, pictures=rows, shortlist=short)
 
     def view(self, pid):
         c = self.read(pid)
