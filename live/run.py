@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Video in; shots, kick shots, contact frames, cameras, the kicker's joints and one 3D body out, one JSON line each, as soon as each is known.
+"""Video in; shots, kick shots, contact frames, cameras, the kicker's joints and one 3D body (and a short 3D sequence) out, one JSON line each, as soon as each is known.
 
     KICK3D_KEYHELPER=http://127.0.0.1:8798 workflow/.venv/bin/python live/run.py VIDEO [--out DIR] [--contact direct|hybrid|decision|v2]
     KICK3D_KEYHELPER=http://127.0.0.1:8798 workflow/.venv/bin/python live/run.py --from-run DIR --out NEWDIR      only joints and 3D, from a stored run
+    ... --sequence              step 7 too: the 3D body through the kick (needs live/vitpose_server.py)
     ... --pose vitpose          joints from ViTPose+ huge; first start live/vitpose_server.py (see README.md)
 
 Events go to stdout and DIR/events.jsonl. See README.md for the format.
@@ -105,6 +106,8 @@ class Run:
         for j in self.jobs:         # contact, camera and joints of each shot, added by the picker
             j.result()
         self.finish.body()
+        if self.args.sequence:
+            self.finish.sequence(self.video, shots, self.cams)
         self.events.emit("done", seconds=round(time.time() - T0, 1), cost_usd=round(self.models.spent, 4), calls=self.models.calls,
                          usable_shots=sorted(self.usable), last_event_of_step=self.last)
 
@@ -223,12 +226,13 @@ def main():
     ap.add_argument("--contact", default="direct", choices=("direct", "hybrid", "decision", "v2"))
     ap.add_argument("--cap", type=float, default=1.5, help="stop asking outside models after this many dollars")
     ap.add_argument("--pose", default=os.environ.get("KICK3D_POSE", "rfdetr"), choices=("rfdetr", "vitpose"), help="which model draws the joints (or set KICK3D_POSE)")
+    ap.add_argument("--sequence", action=argparse.BooleanOptionalAction, default=os.environ.get("KICK3D_SEQUENCE", "") == "1", help="step 7: a 3D sequence through the kick (or set KICK3D_SEQUENCE=1)")
     args = ap.parse_args()
     if args.pose not in ("rfdetr", "vitpose"):          # argparse does not check a default
         ap.error("KICK3D_POSE must be rfdetr or vitpose")
     if args.from_run:
         import finish
-        finish.from_run(args.from_run, args.out or HERE / "out" / ("from_" + args.from_run.name), args.pose)
+        finish.from_run(args.from_run, args.out or HERE / "out" / ("from_" + args.from_run.name), args.pose, args.sequence, args.video)
         return
     if not args.video or not args.video.is_file():
         ap.error("no such video: %s" % args.video)
