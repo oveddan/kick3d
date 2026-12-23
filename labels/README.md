@@ -1,0 +1,68 @@
+# Joint labels for training, to correct by hand
+
+412 pictures of the kicker from 7 clips, with joints proposed by models and a page to correct them.
+Joints: the 17 COCO points, big toes and heels. The neck is computed as the middle of the shoulders.
+
+## Pictures
+| clip | train | test |
+|---|---|---|
+| yamal (7fq5) | 0 | 44 |
+| seriea | 95 | 0 |
+| yfb | 80 | 0 |
+| rnvd | 48 | 0 |
+| pfof | 40 | 0 |
+| pulisic | 29 | 24 |
+| ronaldo | 29 | 23 |
+| all | 321 | 91 |
+
+- Yamal is the demo clip: always test. So are Pulisic's front view, Ronaldo's slow side view, and frames within 2 of ones already marked by hand or held out.
+- Other Pulisic and Ronaldo views of the same kick are in training. Only Yamal is a clip training never sees.
+- Shots give 4 to 12 pictures each, mostly 8 or 9, not 10 to 12 plus 3 to 4: that would have passed the 450 limit.
+- Left out: seriea_9, yamal_9 and pfof_1 (under 60 pixels tall), seriea_10 (a defender was followed), yfb_5 (blur), yamal_5 and rnvd_9 (no usable frames).
+
+## Proposals
+- ViTPose+ huge gives the 17 body joints. It looks at the picture upright and, if unsure or he leans, turned.
+- The whole-body ViTPose (`vitpose_wholebody/`, local, free) gives toes and heels for **all 412 pictures**. It tries upright, upside down and the body's turn, and keeps the surest.
+- The feet take the left/right names of the 17-joint body.
+- Small toes are stored under `extra`. They are not shown or corrected, and only exported if named in `--order`.
+- 113 pictures also have a SAM 3D Body answer. It is now only a second opinion. The key helper stopped at its limit of 1500 fal calls, so the rest have none. No more are planned.
+
+## Flags
+- Body joint: ViTPose's confidence is under 0.5, or SAM 3D Body is over 8% of his height away.
+- Toe or heel, with a SAM 3D Body answer: the two are over 5% apart.
+- Toe or heel, without one: confidence under 0.5, further from the ankle than a foot reaches (22% toe, 14% heel), or nearer the other ankle.
+- Any joint outside the video frame, or left and right in doubt.
+
+On the 36 hand-marked Pulisic pictures (69 ankles, 60 toes, 79 others; a real miss is over 10% of his height):
+
+| rule | real misses | joints flagged | misses caught | flags that are real |
+|---|---|---|---|---|
+| with SAM 3D Body | 12 | 33 | 4 (33%) | 12% |
+| without (299 of the 412 pictures) | 12 | 16 | 6 (50%) | 38% |
+
+- **The flags are weak: they miss half or more of the real mistakes.** So the page shows every picture, flagged first.
+- Toes: 6 misses of 60, 5 caught without SAM 3D Body, 3 with. Ankles: 3 misses, 1 caught either way. Other joints: 3 misses, none caught.
+- Some choices (8%, turns, side names) were made on these same 36, so the numbers flatter. They say nothing sure about other clips.
+- `handmarks/README.md` says the marks are not for choosing thresholds. That was one asked-for exception; the foot limits were set before this check.
+- No heel was ever marked by hand, so heel accuracy is unknown.
+
+## The page
+`python3 -B labels/server.py`, then http://127.0.0.1:8774. `?` shows the keys.
+All 412 are queued: 285 flagged (most flags first), then 127 unflagged (nearest the kick first).
+At a guessed 20 s each: 95 minutes for the flagged, 137 for all. The page uses his real pace after three pictures.
+Each action is saved in `corrections/<picture id>.json`. Reloading goes to the first picture not done.
+
+## Commands (from the project folder)
+    vitpose/.venv/bin/python -B labels/propose.py feet    # toes and heels, local
+    vitpose/.venv/bin/python -B labels/propose.py join    # corrections already made are kept
+    workflow/.venv/bin/python -B labels/export.py         # training pictures only, nothing is uploaded
+
+Export leaves out flagged pictures he has not accepted. Unflagged ones go in unseen (101 now), mistakes included.
+
+Money: fal about $2.46, counted as calls times the $0.02 list price, not read from a bill. Live chain on yfb, pfof and rnvd: $1.41.
+
+## Limits and things to revisit
+- A hidden foot is often placed on another player's boot, and a blurred one on his other foot. Those seen by eye were flagged.
+- With SAM 3D Body, low foot confidence is not a flag. Adding it might catch more; not tried, to avoid tuning on the 36 again.
+- Test pictures are mixed into the queue. If time is short, putting training first would help more.
+- Running `select.py pick` again can change the pictures and orphan corrections.
