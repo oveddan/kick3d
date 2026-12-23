@@ -1,0 +1,236 @@
+{
+ "schema": 1,
+ "picture": "front_+026",
+ "view": "front",
+ "offset": 26,
+ "video_frame": 2690,
+ "frames_sha256": "c96dd130e55dc9cea211ce1045f9bdbbab91cf9c50b56263b771478146bdb14a",
+ "proposals_body_sha256": "f3305b4b8fcc9e7a2b3894e92016254b99bb2852a11f5fc9252613a0bb9e3865",
+ "coordinates": "original 1920x1080 frame, pixel index: a whole number is the centre of a pixel",
+ "rev": 6,
+ "stage": "check",
+ "skipped": true,
+ "who": [
+  "crut"
+ ],
+ "started_at": "2026-12-22T23:48:13.900+00:00",
+ "locked_at": "2026-12-22T23:48:30.838+00:00",
+ "finished_at": null,
+ "reopened": [],
+ "blind": {
+  "locked_at": "2026-12-22T23:48:30.838+00:00",
+  "marks": {
+   "right_ankle": {
+    "joint": "right_ankle",
+    "x": 370.14,
+    "y": 644.9,
+    "status": "placed",
+    "stage": 1,
+    "origin": "clicked",
+    "seconds": 56.84,
+    "zoom": 3.328,
+    "at": "2026-12-22T23:48:13.900+00:00",
+    "who": "crut"
+   },
+   "right_toe": {
+    "joint": "right_toe",
+    "x": null,
+    "y": null,
+    "status": "cant_tell",
+    "stage": 1,
+    "origin": "button",
+    "seconds": 0.71,
+    "zoom": 3.328,
+    "at": "2026-12-22T23:48:19.932+00:00",
+    "who": "crut"
+   },
+   "left_ankle": {
+    "joint": "left_ankle",
+    "x": 439.89,
+    "y": 674.18,
+    "status": "placed",
+    "stage": 1,
+    "origin": "clicked",
+    "seconds": 3.85,
+    "zoom": 3.328,
+    "at": "2026-12-22T23:48:26.384+00:00",
+    "who": "crut"
+   },
+   "left_toe": {
+    "joint": "left_toe",
+    "x": 454.08,
+    "y": 643.33,
+    "status": "placed",
+    "stage": 1,
+    "origin": "clicked",
+    "seconds": 1.3,
+    "zoom": 3.328,
+    "at": "2026-12-22T23:48:27.699+00:00",
+    "who": "crut"
+   }
+  }
+ },
+ "marks": {
+  "right_ankle": {
+   "joint": "right_ankle",
+   "x": 370.14,
+   "y": 644.9,
+   "status": "placed",
+   "stage": 1,
+   "origin": "clicked",
+   "seconds": 56.84,
+   "zoom": 3.328,
+   "at": "2026-12-22T23:48:13.900+00:00",
+   "who": "crut"
+  },
+  "right_toe": {
+   "joint": "right_toe",
+   "x": null,
+   "y": null,
+   "status": "cant_tell",
+   "stage": 1,
+   "origin": "button",
+   "seconds": 0.71,
+   "zoom": 3.328,
+   "at": "2026-12-22T23:48:19.932+00:00",
+   "who": "crut"
+  },
+  "left_ankle": {
+   "joint": "left_ankle",
+   "x": 439.89,
+   "y": 674.18,
+   "status": "placed",
+   "stage": 1,
+   "origin": "clicked",
+   "seconds": 3.85,
+   "zoom": 3.328,
+   "at": "2026-12-22T23:48:26.384+00:00",
+   "who": "crut"
+  },
+  "left_toe": {
+   "joint": "left_toe",
+   "x": 454.08,
+   "y": 643.33,
+   "status": "placed",
+   "stage": 1,
+   "origin": "clicked",
+   "seconds": 1.3,
+   "zoom": 3.328,
+   "at": "2026-12-22T23:48:27.699+00:00",
+   "who": "crut"
+  }
+ },
+ "history": [
+  {
+   "n": 0,
+   "at": "2026-12-22T23:48:13.900+00:00",
+   "who": "crut",
+   "stage": "blind",
+   "type": "marks",
+   "before": {
+    "right_ankle": null
+   },
+   "after": {
+    "right_ankle": {
+     "joint": "right_ankle",
+     "x": 370.14,
+     "y": 644.9,
+     "status": "placed",
+     "stage": 1,
+     "origin": "clicked",
+     "seconds": 56.84,
+     "zoom": 3.328,
+     "at": "2026-12-22T23:48:13.900+00:00",
+     "who": "crut"
+    }
+   }
+  },
+  {
+   "n": 1,
+   "at": "2026-12-22T23:48:19.932+00:00",
+   "who": "crut",
+   "stage": "blind",
+   "type": "marks",
+   "before": {
+    "right_toe": null
+   },
+   "after": {
+    "right_toe": {
+     "joint": "right_toe",
+     "x": null,
+     "y": null,
+     "status": "cant_tell",
+     "stage": 1,
+     "origin": "button",
+     "seconds": 0.71,
+     "zoom": 3.328,
+     "at": "2026-12-22T23:48:19.932+00:00",
+     "who": "crut"
+    }
+   }
+  },
+  {
+   "n": 2,
+   "at": "2026-12-22T23:48:26.384+00:00",
+   "who": "crut",
+   "stage": "blind",
+   "type": "marks",
+   "before": {
+    "left_ankle": null
+   },
+   "after": {
+    "left_ankle": {
+     "joint": "left_ankle",
+     "x": 439.89,
+     "y": 674.18,
+     "status": "placed",
+     "stage": 1,
+     "origin": "clicked",
+     "seconds": 3.85,
+     "zoom": 3.328,
+     "at": "2026-12-22T23:48:26.384+00:00",
+     "who": "crut"
+    }
+   }
+  },
+  {
+   "n": 3,
+   "at": "2026-12-22T23:48:27.699+00:00",
+   "who": "crut",
+   "stage": "blind",
+   "type": "marks",
+   "before": {
+    "left_toe": null
+   },
+   "after": {
+    "left_toe": {
+     "joint": "left_toe",
+     "x": 454.08,
+     "y": 643.33,
+     "status": "placed",
+     "stage": 1,
+     "origin": "clicked",
+     "seconds": 1.3,
+     "zoom": 3.328,
+     "at": "2026-12-22T23:48:27.699+00:00",
+     "who": "crut"
+    }
+   }
+  },
+  {
+   "n": 4,
+   "at": "2026-12-22T23:48:30.838+00:00",
+   "who": "crut",
+   "stage": "check",
+   "type": "lock"
+  },
+  {
+   "n": 5,
+   "at": "2026-12-22T23:48:37.835+00:00",
+   "who": "crut",
+   "stage": "check",
+   "type": "skip"
+  }
+ ],
+ "updated_at": "2026-12-22T23:48:37.835+00:00"
+}

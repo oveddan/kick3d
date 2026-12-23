@@ -1,0 +1,715 @@
+{
+ "note": "FROZEN test set, chosen by handmarks/select.py. Do not edit.",
+ "video": "video/pulisic-bicycle-kick.mp4",
+ "seed": 20261222,
+ "min_gap_frames": 4,
+ "phases": {
+  "approach": {
+   "first": -30,
+   "last": -18,
+   "per_angle": 3
+  },
+  "take-off": {
+   "first": -16,
+   "last": -8,
+   "per_angle": 2
+  },
+  "inverted/contact": {
+   "first": -6,
+   "last": 12,
+   "per_angle": 4
+  },
+  "landing": {
+   "first": 14,
+   "last": 30,
+   "per_angle": 3
+  }
+ },
+ "sha256": "c96dd130e55dc9cea211ce1045f9bdbbab91cf9c50b56263b771478146bdb14a",
+ "frames": [
+  {
+   "id": "live_-030",
+   "view": "live",
+   "offset": -30,
+   "phase": "approach",
+   "frame": 243,
+   "box": [
+    440,
+    511,
+    535,
+    633
+   ],
+   "crop": [
+    359,
+    444,
+    615,
+    700
+   ]
+  },
+  {
+   "id": "live_-026",
+   "view": "live",
+   "offset": -26,
+   "phase": "approach",
+   "frame": 247,
+   "box": [
+    441,
+    512,
+    541,
+    641
+   ],
+   "crop": [
+    362,
+    447,
+    620,
+    705
+   ]
+  },
+  {
+   "id": "live_-020",
+   "view": "live",
+   "offset": -20,
+   "phase": "approach",
+   "frame": 253,
+   "box": [
+    466,
+    516,
+    523,
+    643
+   ],
+   "crop": [
+    366,
+    451,
+    622,
+    707
+   ]
+  },
+  {
+   "id": "live_-016",
+   "view": "live",
+   "offset": -16,
+   "phase": "take-off",
+   "frame": 257,
+   "box": [
+    464,
+    512,
+    526,
+    643
+   ],
+   "crop": [
+    364,
+    446,
+    626,
+    708
+   ]
+  },
+  {
+   "id": "live_-012",
+   "view": "live",
+   "offset": -12,
+   "phase": "take-off",
+   "frame": 261,
+   "box": [
+    445,
+    511,
+    543,
+    642
+   ],
+   "crop": [
+    363,
+    445,
+    625,
+    707
+   ]
+  },
+  {
+   "id": "live_+000",
+   "view": "live",
+   "offset": 0,
+   "phase": "inverted/contact",
+   "frame": 273,
+   "box": [
+    454,
+    492,
+    532,
+    610
+   ],
+   "crop": [
+    365,
+    423,
+    621,
+    679
+   ]
+  },
+  {
+   "id": "live_+004",
+   "view": "live",
+   "offset": 4,
+   "phase": "inverted/contact",
+   "frame": 277,
+   "box": [
+    452,
+    487,
+    531,
+    616
+   ],
+   "crop": [
+    362,
+    422,
+    620,
+    680
+   ]
+  },
+  {
+   "id": "live_+008",
+   "view": "live",
+   "offset": 8,
+   "phase": "inverted/contact",
+   "frame": 281,
+   "box": [
+    456,
+    499,
+    531,
+    635
+   ],
+   "crop": [
+    357,
+    431,
+    629,
+    703
+   ]
+  },
+  {
+   "id": "live_+012",
+   "view": "live",
+   "offset": 12,
+   "phase": "inverted/contact",
+   "frame": 285,
+   "box": [
+    460,
+    511,
+    535,
+    641
+   ],
+   "crop": [
+    367,
+    446,
+    627,
+    706
+   ]
+  },
+  {
+   "id": "live_+018",
+   "view": "live",
+   "offset": 18,
+   "phase": "landing",
+   "frame": 291,
+   "box": [
+    460,
+    528,
+    534,
+    643
+   ],
+   "crop": [
+    369,
+    457,
+    625,
+    713
+   ]
+  },
+  {
+   "id": "live_+024",
+   "view": "live",
+   "offset": 24,
+   "phase": "landing",
+   "frame": 297,
+   "box": [
+    456,
+    554,
+    532,
+    648
+   ],
+   "crop": [
+    366,
+    473,
+    622,
+    729
+   ]
+  },
+  {
+   "id": "live_+028",
+   "view": "live",
+   "offset": 28,
+   "phase": "landing",
+   "frame": 301,
+   "box": [
+    447,
+    580,
+    545,
+    652
+   ],
+   "crop": [
+    368,
+    488,
+    624,
+    744
+   ]
+  },
+  {
+   "id": "side_-030",
+   "view": "side",
+   "offset": -30,
+   "phase": "approach",
+   "frame": 3176,
+   "box": [
+    959,
+    441,
+    1026,
+    560
+   ],
+   "crop": [
+    864,
+    372,
+    1120,
+    628
+   ]
+  },
+  {
+   "id": "side_-026",
+   "view": "side",
+   "offset": -26,
+   "phase": "approach",
+   "frame": 3180,
+   "box": [
+    969,
+    443,
+    1027,
+    568
+   ],
+   "crop": [
+    870,
+    377,
+    1126,
+    633
+   ]
+  },
+  {
+   "id": "side_-020",
+   "view": "side",
+   "offset": -20,
+   "phase": "approach",
+   "frame": 3186,
+   "box": [
+    970,
+    448,
+    1028,
+    569
+   ],
+   "crop": [
+    871,
+    380,
+    1127,
+    636
+   ]
+  },
+  {
+   "id": "side_-014",
+   "view": "side",
+   "offset": -14,
+   "phase": "take-off",
+   "frame": 3192,
+   "box": [
+    945,
+    443,
+    1051,
+    569
+   ],
+   "crop": [
+    870,
+    378,
+    1126,
+    634
+   ]
+  },
+  {
+   "id": "side_-010",
+   "view": "side",
+   "offset": -10,
+   "phase": "take-off",
+   "frame": 3196,
+   "box": [
+    944,
+    442,
+    1070,
+    558
+   ],
+   "crop": [
+    879,
+    372,
+    1135,
+    628
+   ]
+  },
+  {
+   "id": "side_-006",
+   "view": "side",
+   "offset": -6,
+   "phase": "inverted/contact",
+   "frame": 3200,
+   "box": [
+    953,
+    446,
+    1075,
+    531
+   ],
+   "crop": [
+    886,
+    360,
+    1142,
+    616
+   ]
+  },
+  {
+   "id": "side_-002",
+   "view": "side",
+   "offset": -2,
+   "phase": "inverted/contact",
+   "frame": 3204,
+   "box": [
+    952,
+    451,
+    1071,
+    534
+   ],
+   "crop": [
+    883,
+    364,
+    1139,
+    620
+   ]
+  },
+  {
+   "id": "side_+002",
+   "view": "side",
+   "offset": 2,
+   "phase": "inverted/contact",
+   "frame": 3208,
+   "box": [
+    952,
+    416,
+    1054,
+    547
+   ],
+   "crop": [
+    872,
+    350,
+    1134,
+    612
+   ]
+  },
+  {
+   "id": "side_+010",
+   "view": "side",
+   "offset": 10,
+   "phase": "inverted/contact",
+   "frame": 3216,
+   "box": [
+    955,
+    438,
+    1061,
+    569
+   ],
+   "crop": [
+    877,
+    372,
+    1139,
+    634
+   ]
+  },
+  {
+   "id": "side_+014",
+   "view": "side",
+   "offset": 14,
+   "phase": "landing",
+   "frame": 3220,
+   "box": [
+    955,
+    450,
+    1065,
+    572
+   ],
+   "crop": [
+    882,
+    383,
+    1138,
+    639
+   ]
+  },
+  {
+   "id": "side_+018",
+   "view": "side",
+   "offset": 18,
+   "phase": "landing",
+   "frame": 3224,
+   "box": [
+    954,
+    469,
+    1046,
+    574
+   ],
+   "crop": [
+    872,
+    393,
+    1128,
+    649
+   ]
+  },
+  {
+   "id": "side_+026",
+   "view": "side",
+   "offset": 26,
+   "phase": "landing",
+   "frame": 3232,
+   "box": [
+    949,
+    497,
+    1039,
+    584
+   ],
+   "crop": [
+    866,
+    412,
+    1122,
+    668
+   ]
+  },
+  {
+   "id": "front_-030",
+   "view": "front",
+   "offset": -30,
+   "phase": "approach",
+   "frame": 2634,
+   "box": [
+    217,
+    615,
+    359,
+    808
+   ],
+   "crop": [
+    95,
+    518,
+    481,
+    904
+   ]
+  },
+  {
+   "id": "front_-026",
+   "view": "front",
+   "offset": -26,
+   "phase": "approach",
+   "frame": 2638,
+   "box": [
+    257,
+    616,
+    426,
+    815
+   ],
+   "crop": [
+    142,
+    516,
+    540,
+    914
+   ]
+  },
+  {
+   "id": "front_-020",
+   "view": "front",
+   "offset": -20,
+   "phase": "approach",
+   "frame": 2644,
+   "box": [
+    346,
+    618,
+    530,
+    824
+   ],
+   "crop": [
+    232,
+    515,
+    644,
+    927
+   ]
+  },
+  {
+   "id": "front_-016",
+   "view": "front",
+   "offset": -16,
+   "phase": "take-off",
+   "frame": 2648,
+   "box": [
+    418,
+    609,
+    536,
+    825
+   ],
+   "crop": [
+    261,
+    501,
+    693,
+    933
+   ]
+  },
+  {
+   "id": "front_-010",
+   "view": "front",
+   "offset": -10,
+   "phase": "take-off",
+   "frame": 2654,
+   "box": [
+    465,
+    593,
+    594,
+    801
+   ],
+   "crop": [
+    321,
+    489,
+    737,
+    905
+   ]
+  },
+  {
+   "id": "front_-006",
+   "view": "front",
+   "offset": -6,
+   "phase": "inverted/contact",
+   "frame": 2658,
+   "box": [
+    447,
+    592,
+    599,
+    744
+   ],
+   "crop": [
+    371,
+    516,
+    675,
+    820
+   ]
+  },
+  {
+   "id": "front_+000",
+   "view": "front",
+   "offset": 0,
+   "phase": "inverted/contact",
+   "frame": 2664,
+   "box": [
+    464,
+    541,
+    566,
+    766
+   ],
+   "crop": [
+    290,
+    428,
+    740,
+    878
+   ]
+  },
+  {
+   "id": "front_+004",
+   "view": "front",
+   "offset": 4,
+   "phase": "inverted/contact",
+   "frame": 2668,
+   "box": [
+    437,
+    531,
+    558,
+    775
+   ],
+   "crop": [
+    253,
+    409,
+    741,
+    897
+   ]
+  },
+  {
+   "id": "front_+008",
+   "view": "front",
+   "offset": 8,
+   "phase": "inverted/contact",
+   "frame": 2672,
+   "box": [
+    405,
+    546,
+    541,
+    793
+   ],
+   "crop": [
+    226,
+    422,
+    720,
+    916
+   ]
+  },
+  {
+   "id": "front_+014",
+   "view": "front",
+   "offset": 14,
+   "phase": "landing",
+   "frame": 2678,
+   "box": [
+    413,
+    564,
+    541,
+    788
+   ],
+   "crop": [
+    253,
+    452,
+    701,
+    900
+   ]
+  },
+  {
+   "id": "front_+022",
+   "view": "front",
+   "offset": 22,
+   "phase": "landing",
+   "frame": 2686,
+   "box": [
+    393,
+    593,
+    521,
+    775
+   ],
+   "crop": [
+    275,
+    502,
+    639,
+    866
+   ]
+  },
+  {
+   "id": "front_+026",
+   "view": "front",
+   "offset": 26,
+   "phase": "landing",
+   "frame": 2690,
+   "box": [
+    363,
+    621,
+    481,
+    777
+   ],
+   "crop": [
+    266,
+    543,
+    578,
+    855
+   ]
+  }
+ ]
+}
