@@ -138,6 +138,22 @@ Docs: https://docs.roboflow.com/datasets/annotate/annotate/ai-labeling/auto-labe
 - Keep a hand-checked test set of about 100 frames from matches we never train on. Split by match, not by frame.
 - Compare before and after on 2D error and on the 3D result. Starting point for the kicking leg: 24 to 80 px off.
 
+### Noted 2026-12-23, not to build yet (Dan: "just note that. Don't build it yet")
+
+Read in the roboflow/inference source on 2026-12-23 (commit cf13cfcd9), not run:
+- A Workflow block `roboflow_core/decision_model@v1` exists ("Answer a yes/no, multiple-choice or scoring question about an image or clip"). Models: GPT-6 Luna and Gemini Decision 2. There are also `openai_decisions` and `openai_decisions_switch` blocks.
+- Its input is an image or a recorded clip. The clip is the window of frames just before the frame that triggers the block, taken from a buffer the video pipeline keeps (up to about 14 MB). GPT-6 Luna refuses clips; Gemini Decision 2 takes them.
+- Limits seen in the code: one question per call (the Decisions API itself takes up to 1,000); the clip is "the seconds before now" in a running video, not a chosen range such as one whole shot.
+
+Ideas for it in this project (from Dan, and from asking Gemini; brief and answer in `reviews/2026-12-23/decision-ideas/`):
+- Contact frame: ask "has the ball been kicked yet?" on each frame around the kick and take the frame where the answer jumps from no to yes. Never silent, and a weak jump says not to trust the shot.
+- Slow motion: ask "is this clip in slow motion?" per shot (needs a clip). A choice question can give a rough speed; the exact speed still has to be measured.
+- Hidden kicking foot: line a replay up from other moments ("has his standing foot landed?", "has the ball crossed the arc?").
+- Joint checks: left or right foot, dot on a hidden foot.
+- Not for cutting: the cheap detector already works.
+- Possible feedback for Roboflow: many questions in one call; a clip made from a chosen frame range or a whole shot.
+- Truth to test against: contact frames and slow-motion labels for 23 kick shots in `fresh/7fq5/truth/` and `fresh/4ow3/truth/`.
+
 ## What Roboflow is missing, so what we could contribute
 
 1. Solving a camera from known markings
@@ -172,6 +188,19 @@ The file-to-link matching was written down afterwards from the order the links w
 - Added 2026-12-21, for the step 1 test set: https://www.youtube.com/watch?v=6VGnwUTpIVg
 - Added 2026-12-21, for the step 1 test set: https://www.youtube.com/watch?v=Y1YgnpYyQfc (shared from playlist PLKHdj0BT9oN6cZ23e8pfRqaYVBRjTo-pJ, item 6; the playlist may hold more candidates)
 - Added 2026-12-21, for the step 1 test set: https://www.youtube.com/watch?v=PfofPAS4M2I (same playlist, item 26)
+- Chosen by Dan 2026-12-23 as the fresh test clip: https://www.youtube.com/watch?v=7fq5-PfVlCg (Lamine Yamal v France, FOX "Every Angle", 104 s, 1080p, 59.94 fps). Downloaded to `video/7fq5-PfVlCg/`. Never used for development. Frozen run in `fresh/7fq5/`.
+- Chosen by Dan 2026-12-23 as the second test clip: https://www.youtube.com/watch?v=4ow3pfN9g88 (already in the step 1 test set, so only its contact and camera steps count as unseen).
+
+### Saved to review later (Dan, 2026-12-23; nothing run on them)
+- https://www.youtube.com/watch?v=RNVDMLhgVbk (Kevin De Bruyne v Brazil, FIFA "All the Angles", 2018 World Cup, 54 s, 1080p, 25 fps). Downloaded to `video/RNVDMLhgVbk/`, not looked at.
+- https://www.youtube.com/watch?v=rN_q1AD_Hwg (Luka Modric v Argentina, same FIFA series, 57 s). Not downloaded.
+- https://www.youtube.com/watch?v=eQQH8fV1Mi0 (David Villa v Australia, same FIFA series, 2014 World Cup, 64 s). Dan: "this is cool". Not downloaded.
+- https://www.youtube.com/watch?v=3pCPQDxZzfY (Andres Iniesta v Netherlands, same FIFA series, 2010 World Cup, 52 s). Dan: "another good one". Not downloaded.
+- https://www.youtube.com/watch?v=HniHdTRH8Bc (Felipe Baloy v England, same FIFA series, 2018 World Cup, 45 s). Added by Dan. Not downloaded.
+- https://www.youtube.com/watch?v=yfbTTmvIGG0 (Jude Bellingham's bicycle kick v Slovakia, FOX "Every Angle", 80 s). Sent again by Dan 2026-12-23. Already downloaded and in the step 1 test set since 2026-12-21, so only its contact, camera and 3D steps would count as unseen.
+- https://www.youtube.com/watch?v=PfofPAS4M2I (Vinicius Junior's goal, Brazil v Morocco, 2026 World Cup, FOX "Every Angle", 62 s, 59.94 fps). Sent again by Dan 2026-12-23: "this ones great". Already downloaded and in the step 1 test set since 2026-12-21, so only its contact, camera and 3D steps would count as unseen.
+- The FIFA links above came with playlist PLCGIzmTE4d0j5b6jLy7YD-oTHyV8-knYn (FIFA "All the Angles", 32 goals, 33 s to 71 s each). Dan chose only the ones listed here; the rest of the playlist is not his selection.
+- By-eye notes on the FOX "Every Angle" playlist (22 videos screened 2026-12-23, not Dan's selection): `step1/candidates/screen.md`.
 
 ## Target: drop in a video, get a 3D pose sequence (noted 2026-12-18)
 Dan's aim: one Workflow-style pipeline, using Roboflow wherever it fits, that takes a highlight video and outputs the 3D pose sequence.

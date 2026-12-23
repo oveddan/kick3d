@@ -62,6 +62,16 @@
         "handmarks/server.py"
       ],
       "port": 8773
+    },
+    {
+      "name": "explorer",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-I",
+        "-B",
+        "explorer/serve.py"
+      ],
+      "port": 8780
     }
   ]
 }
