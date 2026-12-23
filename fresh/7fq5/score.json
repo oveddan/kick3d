@@ -1,0 +1,445 @@
+{
+ "video": "7fq5-PfVlCg",
+ "project_commit": "bdffcee",
+ "cuts": {
+  "ours": {
+   "labelled": 14,
+   "predicted": 14,
+   "found": 14,
+   "tolerance_frames": 5,
+   "missed": [],
+   "false_alarms": []
+  },
+  "transnetv2": {
+   "labelled": 14,
+   "predicted": 14,
+   "found": 14,
+   "tolerance_frames": 5,
+   "missed": [],
+   "false_alarms": []
+  }
+ },
+ "shot_boundaries": {
+  "ok": true,
+  "differences_inside_a_transition": [
+   {
+    "shot": 12,
+    "edge": "end",
+    "truth": 5396,
+    "run": 5402
+   },
+   {
+    "shot": 13,
+    "edge": "start",
+    "truth": 5411,
+    "run": 5403
+   }
+  ],
+  "other_differences": []
+ },
+ "picker": {
+  "shots": 15,
+  "show_kick": 10,
+  "picked": 10,
+  "picked_and_show_kick": 10,
+  "picked_without_kick": [],
+  "missed": []
+ },
+ "contact": {
+  "shots": 10,
+  "runs": 30,
+  "runs_with_frame": 16,
+  "runs_on_target": 14,
+  "shots_with_a_frame": 6,
+  "shots_with_chosen_frame": 4,
+  "chosen_on_target": 4,
+  "shots_with_no_frame": [
+   {
+    "shot": 1,
+    "angle": "live wide",
+    "kicker_height_px": 100
+   },
+   {
+    "shot": 4,
+    "angle": "high side wide",
+    "kicker_height_px": 95
+   },
+   {
+    "shot": 5,
+    "angle": "behind goal, low",
+    "kicker_height_px": 60
+   },
+   {
+    "shot": 8,
+    "angle": "high behind kicker, diagonal",
+    "kicker_height_px": 110
+   }
+  ],
+  "per_shot": [
+   {
+    "shot": 1,
+    "truth_frame": 734,
+    "slow_motion": false,
+    "limit": 1,
+    "angle": "live wide",
+    "kicker_height_px": 100,
+    "runs": [
+     {
+      "run": 1,
+      "frame": null,
+      "error": null,
+      "on_target": false
+     },
+     {
+      "run": 2,
+      "frame": null,
+      "error": null,
+      "on_target": false
+     },
+     {
+      "run": 3,
+      "frame": null,
+      "error": null,
+      "on_target": false
+     }
+    ],
+    "chosen_frame": null,
+    "chosen_error": null,
+    "chosen_on_target": false
+   },
+   {
+    "shot": 3,
+    "truth_frame": 1832,
+    "slow_motion": true,
+    "limit": 2,
+    "angle": "behind kicker, close",
+    "kicker_height_px": 715,
+    "runs": [
+     {
+      "run": 1,
+      "frame": 1832,
+      "error": 0,
+      "on_target": true
+     },
+     {
+      "run": 2,
+      "frame": 1833,
+      "error": 1,
+      "on_target": true
+     },
+     {
+      "run": 3,
+      "frame": 1832,
+      "error": 0,
+      "on_target": true
+     }
+    ],
+    "chosen_frame": 1832,
+    "chosen_error": 0,
+    "chosen_on_target": true
+   },
+   {
+    "shot": 4,
+    "truth_frame": 2323,
+    "slow_motion": false,
+    "limit": 1,
+    "angle": "high side wide",
+    "kicker_height_px": 95,
+    "runs": [
+     {
+      "run": 1,
+      "frame": null,
+      "error": null,
+      "on_target": false
+     },
+     {
+      "run": 2,
+      "frame": null,
+      "error": null,
+      "on_target": false
+     },
+     {
+      "run": 3,
+      "frame": null,
+      "error": null,
+      "on_target": false
+     }
+    ],
+    "chosen_frame": null,
+    "chosen_error": null,
+    "chosen_on_target": false
+   },
+   {
+    "shot": 5,
+    "truth_frame": 2473,
+    "slow_motion": true,
+    "limit": 2,
+    "angle": "behind goal, low",
+    "kicker_height_px": 60,
+    "runs": [
+     {
+      "run": 1,
+      "frame": null,
+      "error": null,
+      "on_target": false
+     },
+     {
+      "run": 2,
+      "frame": null,
+      "error": null,
+      "on_target": false
+     },
+     {
+      "run": 3,
+      "frame": null,
+      "error": null,
+      "on_target": false
+     }
+    ],
+    "chosen_frame": null,
+    "chosen_error": null,
+    "chosen_on_target": false
+   },
+   {
+    "shot": 6,
+    "truth_frame": 3067,
+    "slow_motion": false,
+    "limit": 1,
+    "angle": "high behind play",
+    "kicker_height_px": 125,
+    "runs": [
+     {
+      "run": 1,
+      "frame": null,
+      "error": null,
+      "on_target": false
+     },
+     {
+      "run": 2,
+      "frame": 3067,
+      "error": 0,
+      "on_target": true
+     },
+     {
+      "run": 3,
+      "frame": 3068,
+      "error": 1,
+      "on_target": true
+     }
+    ],
+    "chosen_frame": null,
+    "chosen_error": null,
+    "chosen_on_target": false
+   },
+   {
+    "shot": 7,
+    "truth_frame": 3252,
+    "slow_motion": true,
+    "limit": 2,
+    "angle": "close front side",
+    "kicker_height_px": 690,
+    "runs": [
+     {
+      "run": 1,
+      "frame": 3253,
+      "error": 1,
+      "on_target": true
+     },
+     {
+      "run": 2,
+      "frame": 3253,
+      "error": 1,
+      "on_target": true
+     },
+     {
+      "run": 3,
+      "frame": 3253,
+      "error": 1,
+      "on_target": true
+     }
+    ],
+    "chosen_frame": 3253,
+    "chosen_error": 1,
+    "chosen_on_target": true
+   },
+   {
+    "shot": 8,
+    "truth_frame": 3737,
+    "slow_motion": false,
+    "limit": 1,
+    "angle": "high behind kicker, diagonal",
+    "kicker_height_px": 110,
+    "runs": [
+     {
+      "run": 1,
+      "frame": null,
+      "error": null,
+      "on_target": false
+     },
+     {
+      "run": 2,
+      "frame": null,
+      "error": null,
+      "on_target": false
+     },
+     {
+      "run": 3,
+      "frame": null,
+      "error": null,
+      "on_target": false
+     }
+    ],
+    "chosen_frame": null,
+    "chosen_error": null,
+    "chosen_on_target": false
+   },
+   {
+    "shot": 9,
+    "truth_frame": 4000,
+    "slow_motion": false,
+    "limit": 1,
+    "angle": "top down, behind goal",
+    "kicker_height_px": 35,
+    "runs": [
+     {
+      "run": 1,
+      "frame": null,
+      "error": null,
+      "on_target": false
+     },
+     {
+      "run": 2,
+      "frame": 4005,
+      "error": 5,
+      "on_target": false
+     },
+     {
+      "run": 3,
+      "frame": 4007,
+      "error": 7,
+      "on_target": false
+     }
+    ],
+    "chosen_frame": null,
+    "chosen_error": null,
+    "chosen_on_target": false
+   },
+   {
+    "shot": 10,
+    "truth_frame": 4276,
+    "slow_motion": true,
+    "limit": 2,
+    "angle": "close behind kicker, high",
+    "kicker_height_px": 600,
+    "runs": [
+     {
+      "run": 1,
+      "frame": 4276,
+      "error": 0,
+      "on_target": true
+     },
+     {
+      "run": 2,
+      "frame": 4275,
+      "error": -1,
+      "on_target": true
+     },
+     {
+      "run": 3,
+      "frame": 4275,
+      "error": -1,
+      "on_target": true
+     }
+    ],
+    "chosen_frame": 4276,
+    "chosen_error": 0,
+    "chosen_on_target": true
+   },
+   {
+    "shot": 11,
+    "truth_frame": 4739,
+    "slow_motion": true,
+    "limit": 2,
+    "angle": "close side, ground level",
+    "kicker_height_px": 755,
+    "runs": [
+     {
+      "run": 1,
+      "frame": 4739,
+      "error": 0,
+      "on_target": true
+     },
+     {
+      "run": 2,
+      "frame": 4739,
+      "error": 0,
+      "on_target": true
+     },
+     {
+      "run": 3,
+      "frame": 4739,
+      "error": 0,
+      "on_target": true
+     }
+    ],
+    "chosen_frame": 4739,
+    "chosen_error": 0,
+    "chosen_on_target": true
+   }
+  ]
+ },
+ "camera": {
+  "frames_tried": 34,
+  "shots_tried": [
+   3,
+   6,
+   7,
+   9,
+   10,
+   11
+  ],
+  "accepted": 4,
+  "accepted_shots": [
+   6,
+   9
+  ],
+  "accepted_frames": [
+   {
+    "shot": 6,
+    "frame": 3067,
+    "method": "classical",
+    "score": 0.775,
+    "frames_from_truth_contact": 0,
+    "is_a_frame_some_run_gave": true
+   },
+   {
+    "shot": 6,
+    "frame": 3077,
+    "method": "learned_MV",
+    "score": 0.894,
+    "frames_from_truth_contact": 10,
+    "is_a_frame_some_run_gave": false
+   },
+   {
+    "shot": 6,
+    "frame": 3097,
+    "method": "classical",
+    "score": 0.873,
+    "frames_from_truth_contact": 30,
+    "is_a_frame_some_run_gave": false
+   },
+   {
+    "shot": 9,
+    "frame": 4035,
+    "method": "classical",
+    "score": 0.687,
+    "frames_from_truth_contact": 35,
+    "is_a_frame_some_run_gave": false
+   }
+  ],
+  "any_accepted_in_a_shot_with_chosen_contact": false,
+  "checked_for_correctness": false,
+  "note": "No hand-solved camera exists for this clip, so accepted cameras were not checked for correctness."
+ },
+ "cost_usd": 1.3354
+}

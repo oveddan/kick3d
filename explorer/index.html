@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What the pipeline does to one video</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav id="steps" aria-label="Steps"></nav>
+<p id="sentence"></p>
+<main>
+  <section id="stage">
+    <div id="frame"><video id="video" src="/video/pulisic-bicycle-kick.mp4" muted playsinline preload="auto"></video><canvas id="draw"></canvas>
+      <div id="notes"></div><div id="flash"></div></div>
+  </section>
+  <aside>
+    <div id="jumps" aria-label="Jump to contact"></div>
+    <div id="shot"></div>
+    <div id="view3d"><canvas id="three"></canvas><span id="three-label">3D result. Drag to turn it.</span></div>
+  </aside>
+</main>
+<div id="bar">
+  <button id="back" title="One frame back (left arrow)">&#9664;&#xFE0E; 1</button>
+  <button id="play" title="Play or pause (space)">Play</button>
+  <button id="next" title="One frame forward (right arrow)">1 &#9654;&#xFE0E;</button>
+  <button id="slow" title="Speed">0.25x</button>
+  <output id="clock"></output>
+  <span id="toggles"></span>
+</div>
+<div id="timeline"></div>
+<footer><span id="legend"></span><button id="span">Zoom timeline to this shot</button></footer>
+<div id="tip" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
