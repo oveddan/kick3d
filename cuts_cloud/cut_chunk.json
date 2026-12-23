@@ -1,0 +1,283 @@
+{
+ "version": "1.0",
+ "inputs": [
+  {
+   "type": "WorkflowImage",
+   "name": "image"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "first_frame",
+   "default_value": 0
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "core_start",
+   "default_value": 0
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "core_end",
+   "default_value": -1
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "fps",
+   "default_value": 0
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "hist_threshold",
+   "default_value": 0.25
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "grey_threshold",
+   "default_value": 0.07
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "span_seconds",
+   "default_value": 0.1
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "span_hist_threshold",
+   "default_value": 0.45
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "span_grey_threshold",
+   "default_value": 0.1
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "min_shot_seconds",
+   "default_value": 0.2
+  }
+ ],
+ "dynamic_blocks_definitions": [
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "CutDetectorChunk",
+    "description": "Finds cuts and dissolves in a run of neighbouring video frames. Keeps no state.",
+    "inputs": {
+     "images": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_image"
+      ]
+     },
+     "first_frame": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter"
+      ],
+      "value_types": [
+       "float",
+       "integer"
+      ],
+      "has_default_value": true,
+      "is_optional": true,
+      "default_value": 0
+     },
+     "core_start": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter"
+      ],
+      "value_types": [
+       "float",
+       "integer"
+      ],
+      "has_default_value": true,
+      "is_optional": true,
+      "default_value": 0
+     },
+     "core_end": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter"
+      ],
+      "value_types": [
+       "float",
+       "integer"
+      ],
+      "has_default_value": true,
+      "is_optional": true,
+      "default_value": -1
+     },
+     "fps": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter"
+      ],
+      "value_types": [
+       "float",
+       "integer"
+      ],
+      "has_default_value": true,
+      "is_optional": true,
+      "default_value": 0
+     },
+     "hist_threshold": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter"
+      ],
+      "value_types": [
+       "float",
+       "integer"
+      ],
+      "has_default_value": true,
+      "is_optional": true,
+      "default_value": 0.25
+     },
+     "grey_threshold": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter"
+      ],
+      "value_types": [
+       "float",
+       "integer"
+      ],
+      "has_default_value": true,
+      "is_optional": true,
+      "default_value": 0.07
+     },
+     "span_seconds": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter"
+      ],
+      "value_types": [
+       "float",
+       "integer"
+      ],
+      "has_default_value": true,
+      "is_optional": true,
+      "default_value": 0.1
+     },
+     "span_hist_threshold": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter"
+      ],
+      "value_types": [
+       "float",
+       "integer"
+      ],
+      "has_default_value": true,
+      "is_optional": true,
+      "default_value": 0.45
+     },
+     "span_grey_threshold": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter"
+      ],
+      "value_types": [
+       "float",
+       "integer"
+      ],
+      "has_default_value": true,
+      "is_optional": true,
+      "default_value": 0.1
+     },
+     "min_shot_seconds": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter"
+      ],
+      "value_types": [
+       "float",
+       "integer"
+      ],
+      "has_default_value": true,
+      "is_optional": true,
+      "default_value": 0.2
+     }
+    },
+    "outputs": {
+     "candidates": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "list_of_values"
+      ]
+     },
+     "shots": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "list_of_values"
+      ]
+     },
+     "change_scores": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "list_of_values"
+      ]
+     },
+     "n_frames": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "integer"
+      ]
+     }
+    },
+    "accepts_batch_input": true,
+    "output_dimensionality_offset": -1
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "\"\"\"Pieces shared by the cut-detector blocks (pasted ahead of each block's run function by build_cut_workflow.py).\"\"\"\n\nimport cv2\nimport numpy as np\n\n\ndef fingerprint(bgr):\n    \"\"\"(colour histogram summing to 1, grey picture 0..1) of a frame shrunk to 64x36.\"\"\"\n    small = cv2.resize(bgr, (64, 36), interpolation=cv2.INTER_AREA)\n    hist = cv2.calcHist([small], [0, 1, 2], None, [8, 8, 8], [0, 256] * 3).ravel()\n    return hist / hist.sum(), cv2.cvtColor(small, cv2.COLOR_BGR2GRAY).astype(np.float32) / 255.0\n\n\ndef hist_dist(a, b):\n    return 0.5 * np.abs(a - b).sum(-1)  # 0 identical .. 1 disjoint; works on one pair or stacks of pairs\n\n\ndef grey_dist(a, b):\n    return np.abs(a - b).mean((-1, -2))  # 0 identical .. 1 black against white\n\n\ndef blend_residual(grey, c, s):\n    \"\"\"How badly frame mid-points between c-s and c+s fail to be a cross-fade of the two ends: ~0 for a dissolve,\n    large for pans and zooms (measured: dissolves 0.2-0.4, pans/zooms 0.57-0.68).\"\"\"\n    a, d = grey[c - s], grey[c + s] - grey[c - s]\n    out = []\n    for k in range(c - s + 2, c + s - 1, 2):\n        m = grey[k] - a\n        alpha = np.clip((m * d).sum() / max(float((d * d).sum()), 1e-6), 0, 1)\n        out.append(np.abs(m - alpha * d).mean() / max(float(np.abs(d).mean()), 1e-6))\n    return float(np.mean(out)) if out else 1.0\n\n\ndef frames_for(seconds, fps, floor=2):\n    return max(floor, int(round(seconds * (fps or 25.0))))\n\n\ndef video_state(self, image, make):\n    \"\"\"House pattern (byte_tracker v3, frame_delay): one state per video_identifier on self; a frame number that goes\n    backwards means the identifier was reused by a new stream, so that video starts again.\"\"\"\n    md = image.video_metadata\n    states = getattr(self, \"cut_states\", None)\n    if states is None:\n        states = self.cut_states = {}\n    fn = getattr(md, \"frame_number\", None)\n    st = states.get(md.video_identifier)\n    if st is None or (fn is not None and st[\"last_frame\"] is not None and fn < st[\"last_frame\"]):\n        st = states[md.video_identifier] = make()\n        st[\"fresh\"] = True\n    else:\n        st[\"fresh\"] = False\n    st[\"last_frame\"] = fn\n    return st, getattr(md, \"fps\", None)\n\n\n\n\"\"\"Cut finder for a RUN OF NEIGHBOURING FRAMES, no memory between calls. Pasted after workflow/cuts/cut_common.py by build.py.\n\nA long video is sent as overlapping runs. Each call judges only its own core frames [core_start, core_end) and uses the\noverlap on both sides as context, so the runs together give the same answer as one call with the whole video.\nSame tests as find_shots in workflow/cuts/cut_clip.py; only the minimum-shot-length rule is left out, because it needs\nthe previous accepted cut, which may be in another run (run_cloud.py applies it: merge()).\n\"\"\"\n\ntry:  # when imported as a module; inside the Workflow the shared source is pasted in front instead\n    from cut_common import *  # noqa: F401,F403\nexcept ImportError:\n    pass\n\n\ndef candidates(hist, grey, fps, hist_threshold, grey_threshold, span_seconds, span_hist_threshold, span_grey_threshold,\n               flash_seconds=0.1, blend_limit=0.45):\n    \"\"\"-> ([[frame, kind]], change score per frame; 1.0 is the cut threshold).\"\"\"\n    n, s, flash = len(hist), frames_for(span_seconds, fps, 3), frames_for(flash_seconds, fps, 2)\n    step = np.zeros(n)\n    if n > 1:\n        step[1:] = np.minimum(hist_dist(hist[1:], hist[:-1]) / hist_threshold, grey_dist(grey[1:], grey[:-1]) / grey_threshold)\n    hard = [int(i) for i in np.flatnonzero(step >= 1.0)]\n\n    def returns(i, j):  # frame j is back at the picture before the jump at i\n        return hist_dist(hist[i - 1], hist[j]) < 0.5 * hist_threshold\n\n    found = [[i, \"cut\"] for i in hard if not any((i < j <= i + flash and returns(i, j)) or (j < i <= j + flash and returns(j, i))\n                                                 for j in hard)]\n    if n > 2 * s:\n        far = np.zeros(n)\n        far[s:n - s] = np.minimum(hist_dist(hist[2 * s:], hist[:n - 2 * s]) / span_hist_threshold,\n                                  grey_dist(grey[2 * s:], grey[:n - 2 * s]) / span_grey_threshold)\n        for c in range(s, n - s):\n            if far[c] >= 1.0 and far[c] == far[max(c - s, 0):c + s + 1].max() and far[c] > far[c - 1] - 1e-9 \\\n                    and not any(c - s < i <= c + s for i in hard) and blend_residual(grey, c, s) < blend_limit:\n                found.append([c, \"dissolve\"])\n    return sorted(found), step\n\n\ndef run_cut_chunk(self, images, first_frame=0, core_start=0, core_end=-1, fps=0, hist_threshold=0.25, grey_threshold=0.07,\n                  span_seconds=0.1, span_hist_threshold=0.45, span_grey_threshold=0.10, min_shot_seconds=0.2):\n    \"\"\"One call with all frames of the run (images[0]: see workflow/cuts/README.md), one result, video frame numbers.\n    fps 0: taken from the frames' video_metadata. `shots` is final only when the run is the whole video.\"\"\"\n    fps = fps or images[0][0].video_metadata.fps\n    fp = [fingerprint(im.numpy_image) for im in images[0]]\n    found, step = candidates(np.array([h for h, _ in fp]), np.array([g for _, g in fp]), fps, hist_threshold, grey_threshold,\n                             span_seconds, span_hist_threshold, span_grey_threshold)\n    end = first_frame + len(fp) if core_end < 0 else core_end\n    core = [[first_frame + i, kind] for i, kind in found if core_start <= first_frame + i < end]\n    starts = [[core_start, \"start\"]]\n    for i, kind in core:\n        if i - starts[-1][0] >= frames_for(min_shot_seconds, fps, 3):\n            starts.append([i, kind])\n    ends = [i - 1 for i, _ in starts[1:]] + [end - 1]\n    return {\"candidates\": core, \"shots\": [[i, last, kind] for (i, kind), last in zip(starts, ends)],\n            \"change_scores\": [round(float(x), 3) for x in step[core_start - first_frame:end - first_frame]], \"n_frames\": len(fp)}\n",
+    "run_function_name": "run_cut_chunk",
+    "imports": [
+     "import cv2",
+     "import numpy as np"
+    ]
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": "CutDetectorChunk",
+   "name": "cut",
+   "images": "$inputs.image",
+   "first_frame": "$inputs.first_frame",
+   "core_start": "$inputs.core_start",
+   "core_end": "$inputs.core_end",
+   "fps": "$inputs.fps",
+   "hist_threshold": "$inputs.hist_threshold",
+   "grey_threshold": "$inputs.grey_threshold",
+   "span_seconds": "$inputs.span_seconds",
+   "span_hist_threshold": "$inputs.span_hist_threshold",
+   "span_grey_threshold": "$inputs.span_grey_threshold",
+   "min_shot_seconds": "$inputs.min_shot_seconds"
+  }
+ ],
+ "outputs": [
+  {
+   "type": "JsonField",
+   "name": "candidates",
+   "selector": "$steps.cut.candidates"
+  },
+  {
+   "type": "JsonField",
+   "name": "shots",
+   "selector": "$steps.cut.shots"
+  },
+  {
+   "type": "JsonField",
+   "name": "change_scores",
+   "selector": "$steps.cut.change_scores"
+  },
+  {
+   "type": "JsonField",
+   "name": "n_frames",
+   "selector": "$steps.cut.n_frames"
+  }
+ ]
+}
