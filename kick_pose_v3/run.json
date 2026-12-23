@@ -1,0 +1,98 @@
+{
+ "workspace": "3d-sports",
+ "project": "kick-pose-v2",
+ "version": "1",
+ "status": "refused, no training started",
+ "asked": "2026-12-23T22:21:23+00:00",
+ "runs_started": 0,
+ "model_id": null,
+ "request": {
+  "method": "POST",
+  "path": "/3d-sports/kick-pose-v2/1/v2/trainings",
+  "body": {
+   "modelType": "rfdetr-keypoint-preview",
+   "checkpoint": "microsoft/coco-pose-detection-17-rfdetr-keypoint-preview-t1",
+   "epochs": 50,
+   "trainRecipe": {
+    "schema_version": 1,
+    "input": {
+     "width": 576,
+     "height": 576,
+     "resize": {
+      "enabled": false,
+      "format": "Stretch to",
+      "width": 576,
+      "height": 576
+     },
+     "resolution": 576,
+     "splits": [
+      "train",
+      "valid",
+      "test"
+     ]
+    },
+    "online_preprocessing": [],
+    "online_augmentation": {
+     "splits": [
+      "train"
+     ],
+     "steps": []
+    },
+    "source_version": {
+     "dataset_id": "WfBw6AiYBumK5vUyl5KJ",
+     "version_id": "1",
+     "baked_preprocessing": {
+      "auto-orient": {
+       "enabled": true
+      },
+      "resize": {
+       "enabled": true,
+       "width": 576,
+       "height": 576,
+       "format": "Stretch to"
+      }
+     },
+     "baked_augmentation": {},
+     "assertions": {
+      "resize_baked": true,
+      "augmentation_baked": false
+     }
+    },
+    "hyperparameters": {
+     "early_stopping": false,
+     "epochs": 50
+    }
+   }
+  }
+ },
+ "response": {
+  "http_status": 403,
+  "body": {
+   "error": "Checkpoint \"microsoft/coco-pose-detection-17-rfdetr-keypoint-preview-t1\" is private to another workspace. Training through the API can only start from this workspace's own checkpoints or public ones; start this training in the Roboflow app to use it.",
+   "code": "checkpoint_access_denied",
+   "details": {
+    "checkpoint": "microsoft/coco-pose-detection-17-rfdetr-keypoint-preview-t1"
+   }
+  }
+ },
+ "trainings_on_version_afterwards": [
+  "406c71b5b20e7f5aaf2c"
+ ],
+ "note": "the one training listed is v2's own",
+ "data_check": {
+  "ok": true,
+  "flags": {
+   "v2->v2": 3694,
+   "v0->v0": 1019,
+   "v1->v1": 207
+  },
+  "moved": 0,
+  "missing": []
+ },
+ "pictures": {
+  "train": 203,
+  "valid": 21,
+  "test": 22
+ },
+ "hosted_inference_calls": 0
+}

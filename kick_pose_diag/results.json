@@ -1,0 +1,2019 @@
+{
+ "units": "reach = predicted over true distance from the own hip centre, 1 = right; errors in % of player height",
+ "D1_labels": {
+  "hand_marked_pictures_with_labels": 36,
+  "reach_with_hand_marked_hips": {
+   "wrists": {
+    "n": 15,
+    "pictures": 8,
+    "median": 1.0,
+    "ci90": [
+     1.0,
+     1.0
+    ],
+    "marks_accepted_unchanged": 12
+   },
+   "ankles": {
+    "n": 7,
+    "pictures": 5,
+    "median": 1.0,
+    "ci90": [
+     0.95,
+     1.06
+    ],
+    "marks_accepted_unchanged": 0
+   },
+   "wrists_and_ankles": {
+    "n": 22,
+    "pictures": 8,
+    "median": 1.0,
+    "ci90": [
+     1.0,
+     1.0
+    ],
+    "marks_accepted_unchanged": 12
+   },
+   "elbows": {
+    "n": 16,
+    "pictures": 8,
+    "median": 1.0,
+    "ci90": [
+     1.0,
+     1.0
+    ],
+    "marks_accepted_unchanged": 14
+   },
+   "shoulders": {
+    "n": 16,
+    "pictures": 8,
+    "median": 1.0,
+    "ci90": [
+     1.0,
+     1.0
+    ],
+    "marks_accepted_unchanged": 16
+   },
+   "knees": {
+    "n": 16,
+    "pictures": 8,
+    "median": 1.0,
+    "ci90": [
+     1.0,
+     1.0
+    ],
+    "marks_accepted_unchanged": 14
+   },
+   "toes": {
+    "n": 1,
+    "pictures": 1,
+    "median": 0.94,
+    "ci90": [
+     0.94,
+     0.94
+    ],
+    "marks_accepted_unchanged": 0
+   },
+   "per_joint": {
+    "left_shoulder": {
+     "n": 8,
+     "median": 1.0
+    },
+    "right_shoulder": {
+     "n": 8,
+     "median": 1.0
+    },
+    "left_elbow": {
+     "n": 8,
+     "median": 1.0
+    },
+    "right_elbow": {
+     "n": 8,
+     "median": 1.0
+    },
+    "left_wrist": {
+     "n": 7,
+     "median": 1.0
+    },
+    "right_wrist": {
+     "n": 8,
+     "median": 1.0
+    },
+    "left_knee": {
+     "n": 8,
+     "median": 1.0
+    },
+    "right_knee": {
+     "n": 8,
+     "median": 1.0
+    },
+    "left_ankle": {
+     "n": 5,
+     "median": 1.0
+    },
+    "right_ankle": {
+     "n": 2,
+     "median": 0.98
+    },
+    "left_toe": {
+     "n": 1,
+     "median": 0.94
+    }
+   }
+  },
+  "reach_with_the_labels_own_hips": {
+   "wrists": {
+    "n": 15,
+    "pictures": 8,
+    "median": 1.0,
+    "ci90": [
+     1.0,
+     1.0
+    ],
+    "marks_accepted_unchanged": 12
+   },
+   "ankles": {
+    "n": 31,
+    "pictures": 24,
+    "median": 0.99,
+    "ci90": [
+     0.98,
+     1.0
+    ],
+    "marks_accepted_unchanged": 0
+   },
+   "wrists_and_ankles": {
+    "n": 46,
+    "pictures": 27,
+    "median": 1.0,
+    "ci90": [
+     0.99,
+     1.0
+    ],
+    "marks_accepted_unchanged": 12
+   },
+   "elbows": {
+    "n": 16,
+    "pictures": 8,
+    "median": 1.0,
+    "ci90": [
+     1.0,
+     1.0
+    ],
+    "marks_accepted_unchanged": 14
+   },
+   "shoulders": {
+    "n": 16,
+    "pictures": 8,
+    "median": 1.0,
+    "ci90": [
+     1.0,
+     1.0
+    ],
+    "marks_accepted_unchanged": 16
+   },
+   "knees": {
+    "n": 16,
+    "pictures": 8,
+    "median": 1.0,
+    "ci90": [
+     1.0,
+     1.0
+    ],
+    "marks_accepted_unchanged": 14
+   },
+   "toes": {
+    "n": 13,
+    "pictures": 12,
+    "median": 0.97,
+    "ci90": [
+     0.94,
+     1.01
+    ],
+    "marks_accepted_unchanged": 0
+   },
+   "per_joint": {
+    "left_shoulder": {
+     "n": 8,
+     "median": 1.0
+    },
+    "right_shoulder": {
+     "n": 8,
+     "median": 1.0
+    },
+    "left_elbow": {
+     "n": 8,
+     "median": 1.0
+    },
+    "right_elbow": {
+     "n": 8,
+     "median": 1.0
+    },
+    "left_wrist": {
+     "n": 7,
+     "median": 1.0
+    },
+    "right_wrist": {
+     "n": 8,
+     "median": 1.0
+    },
+    "left_knee": {
+     "n": 8,
+     "median": 1.0
+    },
+    "right_knee": {
+     "n": 8,
+     "median": 1.0
+    },
+    "left_ankle": {
+     "n": 14,
+     "median": 0.99
+    },
+    "right_ankle": {
+     "n": 17,
+     "median": 0.99
+    },
+    "left_toe": {
+     "n": 6,
+     "median": 0.97
+    },
+    "right_toe": {
+     "n": 7,
+     "median": 0.99
+    }
+   }
+  },
+  "error_pct_height": {
+   "head": {
+    "accepted": {
+     "n": 8,
+     "median": 0.0,
+     "p90": 0.1
+    }
+   },
+   "shoulder": {
+    "accepted": {
+     "n": 16,
+     "median": 0.0,
+     "p90": 0.1
+    }
+   },
+   "elbow": {
+    "moved": {
+     "n": 2,
+     "median": 3.0,
+     "p90": 3.3
+    },
+    "accepted": {
+     "n": 14,
+     "median": 0.0,
+     "p90": 0.0
+    }
+   },
+   "wrist": {
+    "moved": {
+     "n": 3,
+     "median": 3.4,
+     "p90": 4.6
+    },
+    "accepted": {
+     "n": 12,
+     "median": 0.0,
+     "p90": 0.1
+    }
+   },
+   "hip": {
+    "accepted": {
+     "n": 16,
+     "median": 0.0,
+     "p90": 0.1
+    }
+   },
+   "knee": {
+    "moved": {
+     "n": 2,
+     "median": 2.3,
+     "p90": 3.3
+    },
+    "accepted": {
+     "n": 14,
+     "median": 0.0,
+     "p90": 0.1
+    }
+   },
+   "ankle": {
+    "blind": {
+     "n": 31,
+     "median": 1.9,
+     "p90": 5.7
+    }
+   },
+   "toe": {
+    "blind": {
+     "n": 13,
+     "median": 4.0,
+     "p90": 15.3
+    }
+   }
+  },
+  "proposals_shown_to_the_marker_against_labels_px": {
+   "n": 396,
+   "median": 0.04
+  }
+ },
+ "D2_unseen_angle": {
+  "stock": {
+   "pictures": 31,
+   "missed": 0,
+   "all": {
+    "n": 262,
+    "pictures": 31,
+    "ax": 0.69,
+    "ay": 0.71,
+    "corr_x": 0.66,
+    "corr_y": 0.71,
+    "scatter_x_pct_height": 14.2,
+    "scatter_y_pct_height": 17.7,
+    "reach": 0.96,
+    "median_error_pct_height": 8.6,
+    "median_error_if_rescaled": 18.5
+   },
+   "joints": {
+    "shoulder": {
+     "n": 62,
+     "pictures": 31,
+     "ax": 0.62,
+     "ay": 0.85,
+     "corr_x": 0.47,
+     "corr_y": 0.87,
+     "scatter_x_pct_height": 9.8,
+     "scatter_y_pct_height": 9.9,
+     "reach": 0.92,
+     "median_error_pct_height": 7.1,
+     "median_error_if_rescaled": 10.6
+    },
+    "elbow": {
+     "n": 62,
+     "pictures": 31,
+     "ax": 0.64,
+     "ay": 0.7,
+     "corr_x": 0.55,
+     "corr_y": 0.6,
+     "scatter_x_pct_height": 15.9,
+     "scatter_y_pct_height": 19.9,
+     "reach": 0.96,
+     "median_error_pct_height": 8.7,
+     "median_error_if_rescaled": 18.4
+    },
+    "wrist": {
+     "n": 62,
+     "pictures": 31,
+     "ax": 0.78,
+     "ay": 0.77,
+     "corr_x": 0.74,
+     "corr_y": 0.72,
+     "scatter_x_pct_height": 16.8,
+     "scatter_y_pct_height": 21.4,
+     "reach": 0.97,
+     "median_error_pct_height": 8.9,
+     "median_error_if_rescaled": 17.1
+    },
+    "knee": {
+     "n": 62,
+     "pictures": 31,
+     "ax": 0.5,
+     "ay": 0.57,
+     "corr_x": 0.54,
+     "corr_y": 0.76,
+     "scatter_x_pct_height": 12.7,
+     "scatter_y_pct_height": 13.8,
+     "reach": 1.01,
+     "median_error_pct_height": 11.4,
+     "median_error_if_rescaled": 29.7
+    },
+    "ankle": {
+     "n": 14,
+     "pictures": 13,
+     "ax": 0.59,
+     "ay": 0.56,
+     "corr_x": 0.61,
+     "corr_y": 0.76,
+     "scatter_x_pct_height": 13.6,
+     "scatter_y_pct_height": 26.0,
+     "reach": 1.01,
+     "median_error_pct_height": 12.0,
+     "median_error_if_rescaled": 37.3
+    },
+    "toe": {
+     "n": 0
+    }
+   },
+   "after_exchanging_left_right": {
+    "pictures_exchanged": 6,
+    "all": {
+     "n": 262,
+     "pictures": 31,
+     "ax": 0.86,
+     "ay": 0.78,
+     "corr_x": 0.88,
+     "corr_y": 0.79,
+     "scatter_x_pct_height": 9.0,
+     "scatter_y_pct_height": 15.5,
+     "reach": 0.96,
+     "median_error_pct_height": 7.3,
+     "median_error_if_rescaled": 10.8
+    }
+   },
+   "reach_wrists_and_ankles": {
+    "n": 76,
+    "median": 0.97,
+    "ci90": [
+     0.94,
+     1.01
+    ]
+   },
+   "reach_wrists": {
+    "n": 62,
+    "median": 0.97,
+    "ci90": [
+     0.94,
+     1.0
+    ]
+   },
+   "reach_ankles": {
+    "n": 14,
+    "median": 1.01,
+    "ci90": [
+     0.85,
+     1.12
+    ]
+   },
+   "joint_error_pct_height": {
+    "head": {
+     "n": 31,
+     "median": 7.8
+    },
+    "shoulder": {
+     "n": 62,
+     "median": 4.9
+    },
+    "elbow": {
+     "n": 62,
+     "median": 6.0
+    },
+    "wrist": {
+     "n": 62,
+     "median": 4.9
+    },
+    "hip": {
+     "n": 62,
+     "median": 7.0
+    },
+    "knee": {
+     "n": 62,
+     "median": 12.4
+    },
+    "ankle": {
+     "n": 14,
+     "median": 7.0
+    }
+   },
+   "hip_centre": {
+    "n": 31,
+    "median_error_pct_height": 5.0,
+    "median_offset_x": 4.1,
+    "median_offset_y": -0.8
+   },
+   "box_against_label_box": {
+    "n": 31,
+    "width_ratio": 0.79,
+    "height_ratio": 0.78,
+    "median_centre_error_pct_height": 1.2
+   },
+   "reach_depends_on": {
+    "n": 31,
+    "player_height_px": {
+     "rank_corr": -0.15,
+     "p": 0.406,
+     "range": [
+      164.3,
+      188.5
+     ]
+    },
+    "picture_longer_side_px": {
+     "rank_corr": 0.43,
+     "p": 0.017,
+     "range": [
+      213.0,
+      409.0
+     ]
+    },
+    "picture_width_over_height": {
+     "rank_corr": -0.18,
+     "p": 0.32,
+     "range": [
+      0.4,
+      1.39
+     ]
+    },
+    "label_box_width_over_height": {
+     "rank_corr": -0.12,
+     "p": 0.524,
+     "range": [
+      0.38,
+      1.48
+     ]
+    }
+   }
+  },
+  "v1": {
+   "pictures": 31,
+   "missed": 0,
+   "all": {
+    "n": 273,
+    "pictures": 31,
+    "ax": 0.21,
+    "ay": 0.83,
+    "corr_x": 0.42,
+    "corr_y": 0.91,
+    "scatter_x_pct_height": 10.3,
+    "scatter_y_pct_height": 10.0,
+    "reach": 0.75,
+    "median_error_pct_height": 18.0,
+    "median_error_if_rescaled": 33.7
+   },
+   "joints": {
+    "shoulder": {
+     "n": 62,
+     "pictures": 31,
+     "ax": 0.17,
+     "ay": 0.87,
+     "corr_x": 0.08,
+     "corr_y": 0.96,
+     "scatter_x_pct_height": 7.3,
+     "scatter_y_pct_height": 5.6,
+     "reach": 0.83,
+     "median_error_pct_height": 11.5,
+     "median_error_if_rescaled": 28.0
+    },
+    "elbow": {
+     "n": 62,
+     "pictures": 31,
+     "ax": 0.23,
+     "ay": 0.72,
+     "corr_x": 0.29,
+     "corr_y": 0.91,
+     "scatter_x_pct_height": 10.0,
+     "scatter_y_pct_height": 8.1,
+     "reach": 0.66,
+     "median_error_pct_height": 18.7,
+     "median_error_if_rescaled": 31.4
+    },
+    "wrist": {
+     "n": 62,
+     "pictures": 31,
+     "ax": 0.31,
+     "ay": 0.77,
+     "corr_x": 0.58,
+     "corr_y": 0.94,
+     "scatter_x_pct_height": 11.8,
+     "scatter_y_pct_height": 9.0,
+     "reach": 0.62,
+     "median_error_pct_height": 21.6,
+     "median_error_if_rescaled": 30.1
+    },
+    "knee": {
+     "n": 62,
+     "pictures": 31,
+     "ax": 0.03,
+     "ay": 0.86,
+     "corr_x": 0.33,
+     "corr_y": 0.9,
+     "scatter_x_pct_height": 8.5,
+     "scatter_y_pct_height": 9.4,
+     "reach": 0.87,
+     "median_error_pct_height": 17.7,
+     "median_error_if_rescaled": null
+    },
+    "ankle": {
+     "n": 14,
+     "pictures": 13,
+     "ax": -0.08,
+     "ay": 0.95,
+     "corr_x": 0.35,
+     "corr_y": 0.87,
+     "scatter_x_pct_height": 11.8,
+     "scatter_y_pct_height": 21.3,
+     "reach": 1.06,
+     "median_error_pct_height": 27.2,
+     "median_error_if_rescaled": null
+    },
+    "toe": {
+     "n": 11,
+     "pictures": 11,
+     "ax": -0.02,
+     "ay": 0.9,
+     "corr_x": 0.03,
+     "corr_y": 0.95,
+     "scatter_x_pct_height": 14.2,
+     "scatter_y_pct_height": 16.5,
+     "reach": 0.87,
+     "median_error_pct_height": 33.5,
+     "median_error_if_rescaled": null
+    }
+   },
+   "after_exchanging_left_right": {
+    "pictures_exchanged": 1,
+    "all": {
+     "n": 273,
+     "pictures": 31,
+     "ax": 0.21,
+     "ay": 0.83,
+     "corr_x": 0.42,
+     "corr_y": 0.91,
+     "scatter_x_pct_height": 10.3,
+     "scatter_y_pct_height": 10.0,
+     "reach": 0.75,
+     "median_error_pct_height": 18.0,
+     "median_error_if_rescaled": 33.9
+    }
+   },
+   "reach_wrists_and_ankles": {
+    "n": 76,
+    "median": 0.69,
+    "ci90": [
+     0.61,
+     0.75
+    ]
+   },
+   "reach_wrists": {
+    "n": 62,
+    "median": 0.62,
+    "ci90": [
+     0.56,
+     0.7
+    ]
+   },
+   "reach_ankles": {
+    "n": 14,
+    "median": 1.06,
+    "ci90": [
+     0.9,
+     1.23
+    ]
+   },
+   "joint_error_pct_height": {
+    "head": {
+     "n": 31,
+     "median": 4.3
+    },
+    "neck": {
+     "n": 31,
+     "median": 3.6
+    },
+    "shoulder": {
+     "n": 62,
+     "median": 10.3
+    },
+    "elbow": {
+     "n": 62,
+     "median": 17.3
+    },
+    "wrist": {
+     "n": 62,
+     "median": 19.6
+    },
+    "hip": {
+     "n": 62,
+     "median": 7.1
+    },
+    "knee": {
+     "n": 62,
+     "median": 14.9
+    },
+    "ankle": {
+     "n": 14,
+     "median": 22.7
+    },
+    "toe": {
+     "n": 11,
+     "median": 20.5
+    }
+   },
+   "hip_centre": {
+    "n": 31,
+    "median_error_pct_height": 6.8,
+    "median_offset_x": 6.2,
+    "median_offset_y": -0.3
+   },
+   "box_against_label_box": {
+    "n": 31,
+    "width_ratio": 1.0,
+    "height_ratio": 0.98,
+    "median_centre_error_pct_height": 2.0
+   },
+   "reach_depends_on": {
+    "n": 31,
+    "player_height_px": {
+     "rank_corr": -0.32,
+     "p": 0.08,
+     "range": [
+      164.3,
+      188.5
+     ]
+    },
+    "picture_longer_side_px": {
+     "rank_corr": 0.28,
+     "p": 0.134,
+     "range": [
+      213.0,
+      409.0
+     ]
+    },
+    "picture_width_over_height": {
+     "rank_corr": -0.38,
+     "p": 0.036,
+     "range": [
+      0.4,
+      1.39
+     ]
+    },
+    "label_box_width_over_height": {
+     "rank_corr": -0.5,
+     "p": 0.004,
+     "range": [
+      0.38,
+      1.48
+     ]
+    }
+   }
+  },
+  "v2": {
+   "pictures": 31,
+   "missed": 0,
+   "all": {
+    "n": 273,
+    "pictures": 31,
+    "ax": 0.17,
+    "ay": 0.83,
+    "corr_x": 0.28,
+    "corr_y": 0.91,
+    "scatter_x_pct_height": 10.8,
+    "scatter_y_pct_height": 10.4,
+    "reach": 0.81,
+    "median_error_pct_height": 19.1,
+    "median_error_if_rescaled": 41.9
+   },
+   "joints": {
+    "shoulder": {
+     "n": 62,
+     "pictures": 31,
+     "ax": 0.29,
+     "ay": 0.81,
+     "corr_x": -0.03,
+     "corr_y": 0.96,
+     "scatter_x_pct_height": 8.6,
+     "scatter_y_pct_height": 5.1,
+     "reach": 0.82,
+     "median_error_pct_height": 12.9,
+     "median_error_if_rescaled": 22.6
+    },
+    "elbow": {
+     "n": 62,
+     "pictures": 31,
+     "ax": 0.22,
+     "ay": 0.78,
+     "corr_x": 0.23,
+     "corr_y": 0.94,
+     "scatter_x_pct_height": 10.5,
+     "scatter_y_pct_height": 6.9,
+     "reach": 0.68,
+     "median_error_pct_height": 21.8,
+     "median_error_if_rescaled": 35.0
+    },
+    "wrist": {
+     "n": 62,
+     "pictures": 31,
+     "ax": 0.19,
+     "ay": 0.71,
+     "corr_x": 0.29,
+     "corr_y": 0.9,
+     "scatter_x_pct_height": 14.2,
+     "scatter_y_pct_height": 10.4,
+     "reach": 0.61,
+     "median_error_pct_height": 28.9,
+     "median_error_if_rescaled": 46.1
+    },
+    "knee": {
+     "n": 62,
+     "pictures": 31,
+     "ax": 0.1,
+     "ay": 1.05,
+     "corr_x": 0.41,
+     "corr_y": 0.9,
+     "scatter_x_pct_height": 8.4,
+     "scatter_y_pct_height": 11.0,
+     "reach": 1.02,
+     "median_error_pct_height": 16.9,
+     "median_error_if_rescaled": 64.9
+    },
+    "ankle": {
+     "n": 14,
+     "pictures": 13,
+     "ax": -0.08,
+     "ay": 0.79,
+     "corr_x": 0.31,
+     "corr_y": 0.86,
+     "scatter_x_pct_height": 10.4,
+     "scatter_y_pct_height": 20.6,
+     "reach": 0.96,
+     "median_error_pct_height": 27.3,
+     "median_error_if_rescaled": null
+    },
+    "toe": {
+     "n": 11,
+     "pictures": 11,
+     "ax": -0.03,
+     "ay": 0.96,
+     "corr_x": 0.84,
+     "corr_y": 0.97,
+     "scatter_x_pct_height": 9.7,
+     "scatter_y_pct_height": 11.4,
+     "reach": 0.86,
+     "median_error_pct_height": 34.7,
+     "median_error_if_rescaled": null
+    }
+   },
+   "after_exchanging_left_right": {
+    "pictures_exchanged": 2,
+    "all": {
+     "n": 273,
+     "pictures": 31,
+     "ax": 0.18,
+     "ay": 0.83,
+     "corr_x": 0.31,
+     "corr_y": 0.91,
+     "scatter_x_pct_height": 10.7,
+     "scatter_y_pct_height": 10.4,
+     "reach": 0.8,
+     "median_error_pct_height": 19.1,
+     "median_error_if_rescaled": 38.5
+    }
+   },
+   "reach_wrists_and_ankles": {
+    "n": 76,
+    "median": 0.69,
+    "ci90": [
+     0.61,
+     0.74
+    ]
+   },
+   "reach_wrists": {
+    "n": 62,
+    "median": 0.61,
+    "ci90": [
+     0.54,
+     0.69
+    ]
+   },
+   "reach_ankles": {
+    "n": 14,
+    "median": 0.96,
+    "ci90": [
+     0.84,
+     1.15
+    ]
+   },
+   "joint_error_pct_height": {
+    "head": {
+     "n": 31,
+     "median": 5.6
+    },
+    "neck": {
+     "n": 31,
+     "median": 6.6
+    },
+    "shoulder": {
+     "n": 62,
+     "median": 11.5
+    },
+    "elbow": {
+     "n": 62,
+     "median": 19.2
+    },
+    "wrist": {
+     "n": 62,
+     "median": 27.2
+    },
+    "hip": {
+     "n": 62,
+     "median": 10.9
+    },
+    "knee": {
+     "n": 62,
+     "median": 17.0
+    },
+    "ankle": {
+     "n": 14,
+     "median": 19.8
+    },
+    "toe": {
+     "n": 11,
+     "median": 26.0
+    }
+   },
+   "hip_centre": {
+    "n": 31,
+    "median_error_pct_height": 9.7,
+    "median_offset_x": 8.6,
+    "median_offset_y": -4.5
+   },
+   "box_against_label_box": {
+    "n": 31,
+    "width_ratio": 0.98,
+    "height_ratio": 0.96,
+    "median_centre_error_pct_height": 2.1
+   },
+   "reach_depends_on": {
+    "n": 31,
+    "player_height_px": {
+     "rank_corr": -0.47,
+     "p": 0.007,
+     "range": [
+      164.3,
+      188.5
+     ]
+    },
+    "picture_longer_side_px": {
+     "rank_corr": -0.01,
+     "p": 0.959,
+     "range": [
+      213.0,
+      409.0
+     ]
+    },
+    "picture_width_over_height": {
+     "rank_corr": -0.15,
+     "p": 0.419,
+     "range": [
+      0.4,
+      1.39
+     ]
+    },
+    "label_box_width_over_height": {
+     "rank_corr": -0.24,
+     "p": 0.199,
+     "range": [
+      0.38,
+      1.48
+     ]
+    }
+   }
+  }
+ },
+ "sideways_width_in_heights": {
+  "unseen_angle": {
+   "shoulder": {
+    "label": 0.181,
+    "stock": 0.177,
+    "v1": 0.053,
+    "v2": 0.044
+   },
+   "hip": {
+    "label": 0.101,
+    "stock": 0.12,
+    "v1": 0.033,
+    "v2": 0.033
+   }
+  },
+  "training_sample": {
+   "shoulder": {
+    "label": 0.106,
+    "stock": 0.136,
+    "v1": 0.086,
+    "v2": 0.101
+   },
+   "hip": {
+    "label": 0.046,
+    "stock": 0.073,
+    "v1": 0.041,
+    "v2": 0.04
+   }
+  },
+  "all_training_labels": {
+   "shoulder": 0.128,
+   "hip": 0.045
+  }
+ },
+ "v1_on_held_out_moments_at_trained_angles": {
+  "pictures": 43,
+  "missed": 0,
+  "all": {
+   "n": 451,
+   "pictures": 43,
+   "ax": 0.86,
+   "ay": 0.83,
+   "corr_x": 0.85,
+   "corr_y": 0.93,
+   "scatter_x_pct_height": 11.0,
+   "scatter_y_pct_height": 8.6,
+   "reach": 0.96,
+   "median_error_pct_height": 8.0,
+   "median_error_if_rescaled": 9.7
+  },
+  "joints": {
+   "shoulder": {
+    "n": 86,
+    "pictures": 43,
+    "ax": 0.98,
+    "ay": 0.71,
+    "corr_x": 0.98,
+    "corr_y": 0.85,
+    "scatter_x_pct_height": 4.6,
+    "scatter_y_pct_height": 3.8,
+    "reach": 0.99,
+    "median_error_pct_height": 3.7,
+    "median_error_if_rescaled": 4.1
+   },
+   "elbow": {
+    "n": 86,
+    "pictures": 43,
+    "ax": 1.0,
+    "ay": 0.69,
+    "corr_x": 0.94,
+    "corr_y": 0.93,
+    "scatter_x_pct_height": 6.6,
+    "scatter_y_pct_height": 7.2,
+    "reach": 0.98,
+    "median_error_pct_height": 8.5,
+    "median_error_if_rescaled": 10.1
+   },
+   "wrist": {
+    "n": 86,
+    "pictures": 43,
+    "ax": 0.73,
+    "ay": 0.7,
+    "corr_x": 0.82,
+    "corr_y": 0.92,
+    "scatter_x_pct_height": 9.9,
+    "scatter_y_pct_height": 10.1,
+    "reach": 0.77,
+    "median_error_pct_height": 13.9,
+    "median_error_if_rescaled": 16.4
+   },
+   "knee": {
+    "n": 86,
+    "pictures": 43,
+    "ax": 0.79,
+    "ay": 1.03,
+    "corr_x": 0.87,
+    "corr_y": 0.93,
+    "scatter_x_pct_height": 6.1,
+    "scatter_y_pct_height": 4.5,
+    "reach": 1.03,
+    "median_error_pct_height": 5.5,
+    "median_error_if_rescaled": 6.1
+   },
+   "ankle": {
+    "n": 62,
+    "pictures": 38,
+    "ax": 0.87,
+    "ay": 0.93,
+    "corr_x": 0.74,
+    "corr_y": 0.89,
+    "scatter_x_pct_height": 18.0,
+    "scatter_y_pct_height": 12.4,
+    "reach": 1.03,
+    "median_error_pct_height": 14.6,
+    "median_error_if_rescaled": 16.4
+   },
+   "toe": {
+    "n": 45,
+    "pictures": 28,
+    "ax": 0.66,
+    "ay": 0.81,
+    "corr_x": 0.71,
+    "corr_y": 0.91,
+    "scatter_x_pct_height": 17.7,
+    "scatter_y_pct_height": 8.4,
+    "reach": 0.84,
+    "median_error_pct_height": 19.8,
+    "median_error_if_rescaled": 24.8
+   }
+  },
+  "after_exchanging_left_right": {
+   "pictures_exchanged": 0,
+   "all": {
+    "n": 451,
+    "pictures": 43,
+    "ax": 0.86,
+    "ay": 0.83,
+    "corr_x": 0.85,
+    "corr_y": 0.93,
+    "scatter_x_pct_height": 11.0,
+    "scatter_y_pct_height": 8.6,
+    "reach": 0.96,
+    "median_error_pct_height": 8.0,
+    "median_error_if_rescaled": 9.7
+   }
+  },
+  "reach_wrists_and_ankles": {
+   "n": 148,
+   "median": 0.91,
+   "ci90": [
+    0.87,
+    0.95
+   ]
+  },
+  "reach_wrists": {
+   "n": 86,
+   "median": 0.77,
+   "ci90": [
+    0.68,
+    0.79
+   ]
+  },
+  "reach_ankles": {
+   "n": 62,
+   "median": 1.03,
+   "ci90": [
+    0.99,
+    1.08
+   ]
+  },
+  "joint_error_pct_height": {
+   "head": {
+    "n": 43,
+    "median": 3.0
+   },
+   "neck": {
+    "n": 43,
+    "median": 3.3
+   },
+   "shoulder": {
+    "n": 86,
+    "median": 3.4
+   },
+   "elbow": {
+    "n": 86,
+    "median": 7.6
+   },
+   "wrist": {
+    "n": 86,
+    "median": 11.5
+   },
+   "hip": {
+    "n": 86,
+    "median": 2.9
+   },
+   "knee": {
+    "n": 86,
+    "median": 5.6
+   },
+   "ankle": {
+    "n": 62,
+    "median": 13.9
+   },
+   "toe": {
+    "n": 45,
+    "median": 18.9
+   }
+  },
+  "hip_centre": {
+   "n": 43,
+   "median_error_pct_height": 2.3,
+   "median_offset_x": 0.3,
+   "median_offset_y": -1.0
+  },
+  "box_against_label_box": {
+   "n": 43,
+   "width_ratio": 1.0,
+   "height_ratio": 0.99,
+   "median_centre_error_pct_height": 2.5
+  },
+  "reach_depends_on": {
+   "n": 43,
+   "player_height_px": {
+    "rank_corr": 0.38,
+    "p": 0.012,
+    "range": [
+     101.0,
+     538.7
+    ]
+   },
+   "picture_longer_side_px": {
+    "rank_corr": 0.23,
+    "p": 0.138,
+    "range": [
+     161.0,
+     916.0
+    ]
+   },
+   "picture_width_over_height": {
+    "rank_corr": -0.06,
+    "p": 0.683,
+    "range": [
+     0.57,
+     1.13
+    ]
+   },
+   "label_box_width_over_height": {
+    "rank_corr": -0.07,
+    "p": 0.644,
+    "range": [
+     0.51,
+     1.14
+    ]
+   }
+  }
+ },
+ "raw_response_same_picture": {
+  "picture": "pulisic_front_m030",
+  "sent_size": [
+   216,
+   297
+  ],
+  "models": {
+   "stock": {
+    "top_fields": [
+     "image",
+     "inference_id",
+     "predictions",
+     "resolved_model",
+     "time"
+    ],
+    "image": {
+     "width": 216,
+     "height": 297
+    },
+    "prediction_fields": [
+     "class",
+     "class_id",
+     "confidence",
+     "detection_id",
+     "height",
+     "keypoints",
+     "width",
+     "x",
+     "y"
+    ],
+    "keypoint_fields": [
+     "class",
+     "class_id",
+     "confidence",
+     "x",
+     "y"
+    ],
+    "joints": 17,
+    "package_id": "5362b72bfb9f01d2e0b8cba2048d932c",
+    "box": [
+     111.5,
+     137.0,
+     145.0,
+     198.0
+    ]
+   },
+   "v1": {
+    "top_fields": [
+     "image",
+     "inference_id",
+     "predictions",
+     "resolved_model",
+     "time"
+    ],
+    "image": {
+     "width": 216,
+     "height": 297
+    },
+    "prediction_fields": [
+     "class",
+     "class_id",
+     "confidence",
+     "detection_id",
+     "height",
+     "keypoints",
+     "width",
+     "x",
+     "y"
+    ],
+    "keypoint_fields": [
+     "class",
+     "class_id",
+     "confidence",
+     "x",
+     "y"
+    ],
+    "joints": 16,
+    "package_id": "5362b72bfb9f01d2e0b8cba2048d932c",
+    "box": [
+     110.5,
+     138.5,
+     179.0,
+     249.0
+    ]
+   },
+   "v2": {
+    "top_fields": [
+     "image",
+     "inference_id",
+     "predictions",
+     "resolved_model",
+     "time"
+    ],
+    "image": {
+     "width": 216,
+     "height": 297
+    },
+    "prediction_fields": [
+     "class",
+     "class_id",
+     "confidence",
+     "detection_id",
+     "height",
+     "keypoints",
+     "width",
+     "x",
+     "y"
+    ],
+    "keypoint_fields": [
+     "class",
+     "class_id",
+     "confidence",
+     "x",
+     "y"
+    ],
+    "joints": 20,
+    "package_id": "5362b72bfb9f01d2e0b8cba2048d932c",
+    "box": [
+     111.0,
+     140.0,
+     176.0,
+     242.0
+    ]
+   }
+  }
+ },
+ "D3_training_pictures": {
+  "sample": {
+   "pulisic live": 6,
+   "pulisic side": 6,
+   "ronaldo behind": 6,
+   "ronaldo high_wide": 6,
+   "ronaldo live": 6,
+   "ronaldo pitch_level": 5,
+   "ronaldo side_slow": 5
+  },
+  "calls": {
+   "new_calls": 72,
+   "refused": null,
+   "reused_v1_answers": 8
+  },
+  "stock": {
+   "pictures": 40,
+   "missed": 0,
+   "all": {
+    "n": 365,
+    "pictures": 40,
+    "ax": 0.43,
+    "ay": 0.59,
+    "corr_x": 0.46,
+    "corr_y": 0.55,
+    "scatter_x_pct_height": 16.7,
+    "scatter_y_pct_height": 18.5,
+    "reach": 0.98,
+    "median_error_pct_height": 14.3,
+    "median_error_if_rescaled": 35.3
+   },
+   "joints": {
+    "shoulder": {
+     "n": 80,
+     "pictures": 40,
+     "ax": 0.44,
+     "ay": 0.96,
+     "corr_x": 0.54,
+     "corr_y": 0.64,
+     "scatter_x_pct_height": 12.1,
+     "scatter_y_pct_height": 12.3,
+     "reach": 0.97,
+     "median_error_pct_height": 8.6,
+     "median_error_if_rescaled": 21.8
+    },
+    "elbow": {
+     "n": 80,
+     "pictures": 40,
+     "ax": 0.39,
+     "ay": 0.66,
+     "corr_x": 0.42,
+     "corr_y": 0.46,
+     "scatter_x_pct_height": 17.0,
+     "scatter_y_pct_height": 17.0,
+     "reach": 1.01,
+     "median_error_pct_height": 13.6,
+     "median_error_if_rescaled": 40.6
+    },
+    "wrist": {
+     "n": 80,
+     "pictures": 40,
+     "ax": 0.39,
+     "ay": 0.45,
+     "corr_x": 0.4,
+     "corr_y": 0.37,
+     "scatter_x_pct_height": 21.6,
+     "scatter_y_pct_height": 22.7,
+     "reach": 1.02,
+     "median_error_pct_height": 16.0,
+     "median_error_if_rescaled": 57.2
+    },
+    "knee": {
+     "n": 80,
+     "pictures": 40,
+     "ax": 0.4,
+     "ay": 0.34,
+     "corr_x": 0.37,
+     "corr_y": 0.51,
+     "scatter_x_pct_height": 14.8,
+     "scatter_y_pct_height": 14.3,
+     "reach": 0.91,
+     "median_error_pct_height": 22.5,
+     "median_error_if_rescaled": 49.2
+    },
+    "ankle": {
+     "n": 45,
+     "pictures": 30,
+     "ax": 0.62,
+     "ay": 0.57,
+     "corr_x": 0.65,
+     "corr_y": 0.62,
+     "scatter_x_pct_height": 15.3,
+     "scatter_y_pct_height": 23.3,
+     "reach": 1.0,
+     "median_error_pct_height": 14.6,
+     "median_error_if_rescaled": 33.7
+    },
+    "toe": {
+     "n": 0
+    }
+   },
+   "after_exchanging_left_right": {
+    "pictures_exchanged": 14,
+    "all": {
+     "n": 365,
+     "pictures": 40,
+     "ax": 0.65,
+     "ay": 0.68,
+     "corr_x": 0.69,
+     "corr_y": 0.64,
+     "scatter_x_pct_height": 13.7,
+     "scatter_y_pct_height": 17.2,
+     "reach": 0.98,
+     "median_error_pct_height": 9.0,
+     "median_error_if_rescaled": 20.2
+    }
+   },
+   "reach_wrists_and_ankles": {
+    "n": 125,
+    "median": 1.01,
+    "ci90": [
+     0.97,
+     1.03
+    ]
+   },
+   "reach_wrists": {
+    "n": 80,
+    "median": 1.02,
+    "ci90": [
+     0.97,
+     1.04
+    ]
+   },
+   "reach_ankles": {
+    "n": 45,
+    "median": 1.0,
+    "ci90": [
+     0.79,
+     1.03
+    ]
+   },
+   "joint_error_pct_height": {
+    "head": {
+     "n": 40,
+     "median": 6.4
+    },
+    "shoulder": {
+     "n": 80,
+     "median": 7.3
+    },
+    "elbow": {
+     "n": 80,
+     "median": 14.7
+    },
+    "wrist": {
+     "n": 80,
+     "median": 16.5
+    },
+    "hip": {
+     "n": 80,
+     "median": 5.7
+    },
+    "knee": {
+     "n": 80,
+     "median": 19.8
+    },
+    "ankle": {
+     "n": 45,
+     "median": 18.6
+    }
+   },
+   "hip_centre": {
+    "n": 40,
+    "median_error_pct_height": 3.5,
+    "median_offset_x": -1.2,
+    "median_offset_y": -0.3
+   },
+   "box_against_label_box": {
+    "n": 40,
+    "width_ratio": 0.79,
+    "height_ratio": 0.79,
+    "median_centre_error_pct_height": 2.7
+   },
+   "reach_depends_on": {
+    "n": 40,
+    "player_height_px": {
+     "rank_corr": -0.18,
+     "p": 0.26,
+     "range": [
+      97.4,
+      447.5
+     ]
+    },
+    "picture_longer_side_px": {
+     "rank_corr": -0.17,
+     "p": 0.286,
+     "range": [
+      133.0,
+      651.0
+     ]
+    },
+    "picture_width_over_height": {
+     "rank_corr": 0.12,
+     "p": 0.451,
+     "range": [
+      0.41,
+      2.48
+     ]
+    },
+    "label_box_width_over_height": {
+     "rank_corr": 0.17,
+     "p": 0.305,
+     "range": [
+      0.41,
+      2.48
+     ]
+    }
+   }
+  },
+  "v1": {
+   "pictures": 40,
+   "missed": 0,
+   "all": {
+    "n": 397,
+    "pictures": 40,
+    "ax": 0.91,
+    "ay": 0.89,
+    "corr_x": 0.94,
+    "corr_y": 0.95,
+    "scatter_x_pct_height": 6.8,
+    "scatter_y_pct_height": 6.7,
+    "reach": 0.96,
+    "median_error_pct_height": 5.1,
+    "median_error_if_rescaled": 5.6
+   },
+   "joints": {
+    "shoulder": {
+     "n": 80,
+     "pictures": 40,
+     "ax": 1.03,
+     "ay": 0.92,
+     "corr_x": 0.98,
+     "corr_y": 0.99,
+     "scatter_x_pct_height": 3.2,
+     "scatter_y_pct_height": 1.6,
+     "reach": 0.98,
+     "median_error_pct_height": 3.0,
+     "median_error_if_rescaled": 2.2
+    },
+    "elbow": {
+     "n": 80,
+     "pictures": 40,
+     "ax": 0.98,
+     "ay": 0.85,
+     "corr_x": 0.96,
+     "corr_y": 0.95,
+     "scatter_x_pct_height": 5.5,
+     "scatter_y_pct_height": 5.1,
+     "reach": 0.95,
+     "median_error_pct_height": 5.2,
+     "median_error_if_rescaled": 5.2
+    },
+    "wrist": {
+     "n": 80,
+     "pictures": 40,
+     "ax": 0.83,
+     "ay": 0.8,
+     "corr_x": 0.89,
+     "corr_y": 0.92,
+     "scatter_x_pct_height": 9.6,
+     "scatter_y_pct_height": 7.9,
+     "reach": 0.9,
+     "median_error_pct_height": 8.0,
+     "median_error_if_rescaled": 10.6
+    },
+    "knee": {
+     "n": 80,
+     "pictures": 40,
+     "ax": 0.89,
+     "ay": 0.97,
+     "corr_x": 0.95,
+     "corr_y": 0.97,
+     "scatter_x_pct_height": 3.9,
+     "scatter_y_pct_height": 4.0,
+     "reach": 0.98,
+     "median_error_pct_height": 4.1,
+     "median_error_if_rescaled": 4.4
+    },
+    "ankle": {
+     "n": 45,
+     "pictures": 30,
+     "ax": 0.97,
+     "ay": 1.0,
+     "corr_x": 0.93,
+     "corr_y": 0.97,
+     "scatter_x_pct_height": 7.6,
+     "scatter_y_pct_height": 8.5,
+     "reach": 1.03,
+     "median_error_pct_height": 8.7,
+     "median_error_if_rescaled": 8.7
+    },
+    "toe": {
+     "n": 32,
+     "pictures": 24,
+     "ax": 0.79,
+     "ay": 0.82,
+     "corr_x": 0.9,
+     "corr_y": 0.94,
+     "scatter_x_pct_height": 9.6,
+     "scatter_y_pct_height": 11.7,
+     "reach": 0.88,
+     "median_error_pct_height": 11.1,
+     "median_error_if_rescaled": 14.3
+    }
+   },
+   "after_exchanging_left_right": {
+    "pictures_exchanged": 0,
+    "all": {
+     "n": 397,
+     "pictures": 40,
+     "ax": 0.91,
+     "ay": 0.89,
+     "corr_x": 0.94,
+     "corr_y": 0.95,
+     "scatter_x_pct_height": 6.8,
+     "scatter_y_pct_height": 6.7,
+     "reach": 0.96,
+     "median_error_pct_height": 5.1,
+     "median_error_if_rescaled": 5.6
+    }
+   },
+   "reach_wrists_and_ankles": {
+    "n": 125,
+    "median": 0.95,
+    "ci90": [
+     0.92,
+     0.99
+    ]
+   },
+   "reach_wrists": {
+    "n": 80,
+    "median": 0.9,
+    "ci90": [
+     0.84,
+     0.95
+    ]
+   },
+   "reach_ankles": {
+    "n": 45,
+    "median": 1.03,
+    "ci90": [
+     0.95,
+     1.09
+    ]
+   },
+   "joint_error_pct_height": {
+    "head": {
+     "n": 40,
+     "median": 1.7
+    },
+    "neck": {
+     "n": 40,
+     "median": 1.9
+    },
+    "shoulder": {
+     "n": 80,
+     "median": 2.8
+    },
+    "elbow": {
+     "n": 80,
+     "median": 4.1
+    },
+    "wrist": {
+     "n": 80,
+     "median": 7.0
+    },
+    "hip": {
+     "n": 80,
+     "median": 2.6
+    },
+    "knee": {
+     "n": 80,
+     "median": 4.3
+    },
+    "ankle": {
+     "n": 45,
+     "median": 8.2
+    },
+    "toe": {
+     "n": 32,
+     "median": 11.5
+    }
+   },
+   "hip_centre": {
+    "n": 40,
+    "median_error_pct_height": 2.5,
+    "median_offset_x": -0.0,
+    "median_offset_y": -2.0
+   },
+   "box_against_label_box": {
+    "n": 40,
+    "width_ratio": 1.01,
+    "height_ratio": 1.01,
+    "median_centre_error_pct_height": 0.7
+   },
+   "reach_depends_on": {
+    "n": 40,
+    "player_height_px": {
+     "rank_corr": -0.0,
+     "p": 0.986,
+     "range": [
+      97.4,
+      447.5
+     ]
+    },
+    "picture_longer_side_px": {
+     "rank_corr": 0.14,
+     "p": 0.385,
+     "range": [
+      133.0,
+      651.0
+     ]
+    },
+    "picture_width_over_height": {
+     "rank_corr": 0.28,
+     "p": 0.082,
+     "range": [
+      0.41,
+      2.48
+     ]
+    },
+    "label_box_width_over_height": {
+     "rank_corr": 0.28,
+     "p": 0.085,
+     "range": [
+      0.41,
+      2.48
+     ]
+    }
+   }
+  },
+  "v2": {
+   "pictures": 40,
+   "missed": 0,
+   "all": {
+    "n": 397,
+    "pictures": 40,
+    "ax": 0.9,
+    "ay": 0.92,
+    "corr_x": 0.94,
+    "corr_y": 0.97,
+    "scatter_x_pct_height": 6.5,
+    "scatter_y_pct_height": 5.9,
+    "reach": 0.97,
+    "median_error_pct_height": 5.8,
+    "median_error_if_rescaled": 6.6
+   },
+   "joints": {
+    "shoulder": {
+     "n": 80,
+     "pictures": 40,
+     "ax": 1.04,
+     "ay": 0.93,
+     "corr_x": 0.97,
+     "corr_y": 0.99,
+     "scatter_x_pct_height": 4.1,
+     "scatter_y_pct_height": 2.6,
+     "reach": 0.99,
+     "median_error_pct_height": 3.7,
+     "median_error_if_rescaled": 3.5
+    },
+    "elbow": {
+     "n": 80,
+     "pictures": 40,
+     "ax": 0.91,
+     "ay": 0.96,
+     "corr_x": 0.94,
+     "corr_y": 0.96,
+     "scatter_x_pct_height": 6.1,
+     "scatter_y_pct_height": 4.6,
+     "reach": 0.96,
+     "median_error_pct_height": 4.9,
+     "median_error_if_rescaled": 5.3
+    },
+    "wrist": {
+     "n": 80,
+     "pictures": 40,
+     "ax": 0.86,
+     "ay": 0.83,
+     "corr_x": 0.93,
+     "corr_y": 0.93,
+     "scatter_x_pct_height": 7.4,
+     "scatter_y_pct_height": 7.6,
+     "reach": 0.9,
+     "median_error_pct_height": 7.8,
+     "median_error_if_rescaled": 9.1
+    },
+    "knee": {
+     "n": 80,
+     "pictures": 40,
+     "ax": 0.88,
+     "ay": 1.02,
+     "corr_x": 0.91,
+     "corr_y": 0.96,
+     "scatter_x_pct_height": 5.5,
+     "scatter_y_pct_height": 5.7,
+     "reach": 1.03,
+     "median_error_pct_height": 6.0,
+     "median_error_if_rescaled": 6.0
+    },
+    "ankle": {
+     "n": 45,
+     "pictures": 30,
+     "ax": 0.95,
+     "ay": 0.95,
+     "corr_x": 0.94,
+     "corr_y": 0.97,
+     "scatter_x_pct_height": 6.8,
+     "scatter_y_pct_height": 7.5,
+     "reach": 1.02,
+     "median_error_pct_height": 7.4,
+     "median_error_if_rescaled": 7.4
+    },
+    "toe": {
+     "n": 32,
+     "pictures": 24,
+     "ax": 0.75,
+     "ay": 0.88,
+     "corr_x": 0.91,
+     "corr_y": 0.99,
+     "scatter_x_pct_height": 9.0,
+     "scatter_y_pct_height": 6.1,
+     "reach": 0.89,
+     "median_error_pct_height": 9.8,
+     "median_error_if_rescaled": 11.1
+    }
+   },
+   "after_exchanging_left_right": {
+    "pictures_exchanged": 0,
+    "all": {
+     "n": 397,
+     "pictures": 40,
+     "ax": 0.9,
+     "ay": 0.92,
+     "corr_x": 0.94,
+     "corr_y": 0.97,
+     "scatter_x_pct_height": 6.5,
+     "scatter_y_pct_height": 5.9,
+     "reach": 0.97,
+     "median_error_pct_height": 5.8,
+     "median_error_if_rescaled": 6.6
+    }
+   },
+   "reach_wrists_and_ankles": {
+    "n": 125,
+    "median": 0.94,
+    "ci90": [
+     0.9,
+     0.97
+    ]
+   },
+   "reach_wrists": {
+    "n": 80,
+    "median": 0.9,
+    "ci90": [
+     0.85,
+     0.95
+    ]
+   },
+   "reach_ankles": {
+    "n": 45,
+    "median": 1.02,
+    "ci90": [
+     0.94,
+     1.04
+    ]
+   },
+   "joint_error_pct_height": {
+    "head": {
+     "n": 40,
+     "median": 3.5
+    },
+    "neck": {
+     "n": 40,
+     "median": 2.8
+    },
+    "shoulder": {
+     "n": 80,
+     "median": 3.9
+    },
+    "elbow": {
+     "n": 80,
+     "median": 6.5
+    },
+    "wrist": {
+     "n": 80,
+     "median": 9.5
+    },
+    "hip": {
+     "n": 80,
+     "median": 3.9
+    },
+    "knee": {
+     "n": 80,
+     "median": 6.6
+    },
+    "ankle": {
+     "n": 45,
+     "median": 6.4
+    },
+    "toe": {
+     "n": 32,
+     "median": 10.4
+    }
+   },
+   "hip_centre": {
+    "n": 40,
+    "median_error_pct_height": 3.7,
+    "median_offset_x": 1.8,
+    "median_offset_y": -3.2
+   },
+   "box_against_label_box": {
+    "n": 40,
+    "width_ratio": 1.0,
+    "height_ratio": 0.99,
+    "median_centre_error_pct_height": 0.8
+   },
+   "reach_depends_on": {
+    "n": 40,
+    "player_height_px": {
+     "rank_corr": 0.09,
+     "p": 0.572,
+     "range": [
+      97.4,
+      447.5
+     ]
+    },
+    "picture_longer_side_px": {
+     "rank_corr": 0.3,
+     "p": 0.063,
+     "range": [
+      133.0,
+      651.0
+     ]
+    },
+    "picture_width_over_height": {
+     "rank_corr": 0.25,
+     "p": 0.113,
+     "range": [
+      0.41,
+      2.48
+     ]
+    },
+    "label_box_width_over_height": {
+     "rank_corr": 0.26,
+     "p": 0.109,
+     "range": [
+      0.41,
+      2.48
+     ]
+    }
+   }
+  }
+ }
+}
