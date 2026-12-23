@@ -4,10 +4,12 @@
 
 1. person   Every pair of people from two views, arms and legs each as named and with left and right swapped, gives a rough body. The bodies that
             most joints in most views agree with go on. This picks the kicker in each view and lines up left and right between views.
-2. joints   Each joint on its own: the point most views agree on. Views further off than LIMIT are dropped for that joint, not averaged in.
+2. sides    Which side is left in each view: every combination of as named, all swapped, arms swapped, legs swapped over the views is tried (4 to
+            the power of the number of views). The one with the smallest miss wins; near ties go to the more human body. See `name`.
+3. joints   Each joint on its own: the point most views agree on. Views further off than LIMIT are dropped for that joint, not averaged in.
             The rest are weighed by the model's confidence and by the camera's own score. Of the rough bodies, the one whose joints then have the
             most agreement and human limbs (length, left like right) is the answer.
-3. checks   Everything we can say without knowing the truth, and a verdict: good, rough or refused.
+4. checks   Everything we can say without knowing the truth, and a verdict: good, rough or refused.
 A miss is measured in metres at the player (pixels / pixels per metre there), so a wide view and a close one are held to the same limit.
 """
 import itertools
@@ -25,6 +27,9 @@ UNEVEN_COST, TWIST_COST, SCORE_GAIN, SIDE_GAIN = 2, 5, 3, 2     # in joints agre
 TRY = 200                    # rough bodies that are worked out in full
 TOUCH = 0.10                # metres: two limbs closer than this lie in the same place, which is one limb drawn twice
 UNEVEN = 0.25               # left and right limbs may differ by this much of the longer one
+TIE = 1.0                   # two namings are a near tie if their misses differ by less than this: 1 is one joint lost in one view
+PEOPLE_TRIED = 4            # choices of person for which the naming is worked out in full
+FOLDED = 25                 # degrees: no knee or elbow closes further than this
 PITCH = (105.0, 68.0)
 BONES = [(5, 7, .18, .42), (6, 8, .18, .42), (7, 9, .15, .38), (8, 10, .15, .38), (11, 13, .28, .58), (12, 14, .28, .58), (13, 15, .28, .58),
          (14, 16, .28, .58), (5, 6, .15, .55), (11, 12, .08, .45), (5, 11, .3, .7), (6, 12, .3, .7)]
@@ -87,11 +92,11 @@ def meet(p1, d1, p2, d2):
     return (p1 + ((b * e - d) / den)[..., None] * d1 + p2 + ((e - b * d) / den)[..., None] * d2) / 2
 
 
-def person(views):
+def person(views, swaps=SWAPS):
     """Rough bodies, the one most views agree on first: [{view number: (person number, swap)}, ...]"""
     a, b = np.array([x[:2] for x in BONES]).T
     lo, hi = np.array([x[2:] for x in BONES]).T
-    cand = {v: [(i, s) for i in range(len(V.people)) for s in SWAPS] for v, V in enumerate(views)}
+    cand = {v: [(i, s) for i in range(len(V.people)) for s in swaps] for v, V in enumerate(views)}
     P = {v: np.array([views[v].k[i][order(*s)] for i, s in cand[v]]) for v in cand}
     D = {v: np.array([views[v].rays[i][order(*s)] for i, s in cand[v]]) for v in cand}
     found = {}
@@ -199,6 +204,77 @@ def sides(views, got, J):
     return out
 
 
+def faults(J):
+    """How many things about this body no person does: limb lengths, left unlike right, shoulders against hips, folded knees and elbows."""
+    size = {(a, b): np.linalg.norm(J[a] - J[b]) for a, b, _, _ in BONES if J[a] is not None and J[b] is not None}
+    n = sum(not lo < size[a, b] < hi for a, b, lo, hi in BONES if (a, b) in size)
+    n += sum(uneven(size.get((a, b)), size.get((a + 1, b + 1))) for a, b in PAIRS.values())
+    for a, b, c in ((5, 7, 9), (6, 8, 10), (11, 13, 15), (12, 14, 16)):
+        if (a, b) in size and (b, c) in size:
+            n += (J[a] - J[b]) @ (J[c] - J[b]) / max(1e-9, size[a, b] * size[b, c]) > np.cos(np.radians(FOLDED))
+    turn = twist(J)
+    return int(n) + 2 * (turn is not None and turn < 0)
+
+
+def twist(J):
+    """1: the shoulders face the way the hips do; -1: the opposite way."""
+    if any(J[j] is None for j in (5, 6, 11, 12)):
+        return None
+    a, b = J[5] - J[6], J[11] - J[12]
+    return float(a @ b / max(1e-9, np.linalg.norm(a) * np.linalg.norm(b)))
+
+
+def name(views, got):
+    """Left and right in every view, for one choice of people -> (the same choice with the best sides, what we know about how sure that is).
+
+    The miss of a naming: over the 12 body joints and the views, (miss / LIMIT) squared, at most 1, times the model's confidence. Arms and legs do
+    not share a joint, so the 2^n ways for the arms and the 2^n for the legs are worked out apart and every pair of them is compared."""
+    vs = list(got)
+    n = len(vs)
+    ways = list(itertools.product((0, 1), repeat=n))
+    miss, point = {}, {}
+    for g, lefts in enumerate(((5, 7, 9), (11, 13, 15))):
+        one = {}
+        for w in ways:                      # the left joints of a naming are the right joints of the opposite one
+            for j in lefts:
+                obs = []
+                for v, x in zip(vs, w):
+                    i, k = got[v][0], j + x
+                    if views[v].conf[i][k] >= LEAST_CONF:
+                        obs.append((views[v], views[v].k[i][k], views[v].rays[i][k], float(views[v].conf[i][k] * views[v].score), float(views[v].conf[i][k])))
+                Y, _ = joint(obs)
+                one[w, j] = Y, sum(o[4] * (1.0 if Y is None else min(1.0, (np.linalg.norm(o[0].px(Y) - o[1]) / o[0].ppm / LIMIT) ** 2)) for o in obs)
+        for w in ways:
+            other = tuple(1 - x for x in w)
+            miss[g, w] = sum(one[w, j][1] + one[other, j][1] for j in lefts)
+            point[g, w] = {**{j: one[w, j][0] for j in lefts}, **{j + 1: one[other, j][0] for j in lefts}}
+    pairs = [(miss[0, a] + miss[1, b], a, b) for a in ways if a[0] == 0 for b in ways]       # a mirrored body misses by as much: settled in `solve`
+    low = min(pairs)[0]
+
+    def human(p):
+        J = [None] * 5 + [{**point[0, p[1]], **point[1, p[2]]}[j] for j in range(5, 17)]
+        return faults(J), round(p[0], 6), sum(p[1]) + sum(p[2])
+    total, a, b = min((p for p in pairs if p[0] <= low + TIE), key=human)
+    sure = {}
+    for g, (part, mine) in enumerate((("arms", a), ("legs", b))):
+        here = point[g, mine]
+
+        def moved(w):                       # how far each joint goes, the other naming mirrored if that is nearer
+            def far(q):
+                return {j: float("inf") if q[j] is None or here[j] is None else float(np.linalg.norm(q[j] - here[j])) for j in here if not (q[j] is None and here[j] is None)}
+            return min((far(point[g, w]), far(point[g, tuple(1 - x for x in w)])), key=lambda d: sum(min(x, 1.0) for x in d.values()))
+        rest = sorted((miss[g, w] - miss[g, mine], w) for w in ways if w[0] == mine[0] and w != mine)
+        close = [w for m, w in rest if m < TIE]
+        unsure = sorted({j for w in close for j, x in moved(w).items() if x > TOUCH})
+        sure[part] = dict(margin=round(rest[0][0], 2) if rest else None, small=bool(close), near_ties=len(close), unsure=[NAMES[j] for j in unsure],
+                          runner_up=[views[v].shot for v, x, y in zip(vs, rest[0][1], mine) if x != y] if rest else [],
+                          by_view={str(views[v].shot): round(miss[g, tuple(x ^ (k == m) for m, x in enumerate(mine))] - miss[g, mine], 2) for k, v in enumerate(vs)})
+    J = [None] * 5 + [{**point[0, a], **point[1, b]}[j] for j in range(5, 17)]
+    turn = twist(J)
+    about = dict(tried=len(ways) ** 2, miss=round(total, 2), lowest_miss=round(low, 2), faults=faults(J), shoulders_with_hips=None if turn is None else round(turn, 2), **sure)
+    return {v: (got[v][0], (int(x), int(y))) for v, x, y in zip(vs, a, b)}, about
+
+
 LIMBS = {"left arm": (5, 7, 9), "right arm": (6, 8, 10), "left leg": (11, 13, 15), "right leg": (12, 14, 16)}
 
 
@@ -225,13 +301,14 @@ def refuse(why, views, **more):
     return dict(verdict="refused", why=[why], joints=None, names=NAMES, doubtful=[], n_views=0, views=views, checks={}, **more)
 
 
-def solve(given):
-    """The whole of step 6. Never raises for want of data: it refuses."""
+def solve(given, naming="search"):
+    """The whole of step 6. Never raises for want of data: it refuses.
+    naming: "search" (every combination, see `name`), "old" (whatever the rough search used), "given" (the model's own names, never swapped)."""
     have = [v for v in given if v["people"]]
     if len(have) < 2:
         return refuse("%s with a camera gave joints; at least 2 are needed" % ("no view" if not have else "only 1 view"), [{"shot": v["shot"], "used": False, "why": "the only view" if v["people"] else "nobody found"} for v in given])
     views = [View(v) for v in have]
-    rough = person(views)
+    rough = person(views, SWAPS[:1] if naming == "given" else SWAPS)
     if not rough:
         return refuse("the views do not agree on one body", [{"shot": v["shot"], "used": False, "why": "does not agree with another view" if v["people"] else "nobody found"} for v in given])
     done = []
@@ -240,7 +317,19 @@ def solve(given):
         for v in got:
             views[v].scale(np.median(middle, 0) if middle else np.zeros(3))
         done.append((got, *work_out(views, got)))
-    got, J, used, _ = max(done, key=lambda d: d[3])
+    about = None
+    if naming == "search":
+        best, tried = {}, []
+        for d in sorted(done, key=lambda d: -d[3]):
+            best.setdefault(tuple((v, i) for v, (i, _) in sorted(d[0].items())), d)
+        for got, J, _, _ in list(best.values())[:PEOPLE_TRIED]:
+            for v in got:
+                views[v].scale(np.mean([p for p in J if p is not None] or [np.zeros(3)], 0))
+            got, about = name(views, got)
+            tried.append((got, *work_out(views, got), about))
+        got, J, used, _, about = max(tried, key=lambda d: d[3])
+    else:
+        got, J, used, _ = max(done, key=lambda d: d[3])
     where = np.mean([p for p in J if p is not None], 0) if any(p is not None for p in J) else None
     if where is not None:               # once more with the true distances to him
         for v in got:
@@ -248,14 +337,17 @@ def solve(given):
         J, used, _ = work_out(views, got)
     used = [[o[0].shot for o in u] for u in used]
     side = sides(views, got, J)
-    if sum(side.values()) < 0:          # everything mirrored: the names go round
+    if sum(side.values()) < 0 and naming != "given":          # everything mirrored: the names go round
         got = {v: (i, (1 - s[0], 1 - s[1])) for v, (i, s) in got.items()}
         side, k = {n: -x for n, x in side.items()}, order(1, 1)
         J, used = [J[j] for j in k], [used[j] for j in k]
-    return report(given, views, got, J, used, side)
+        if about:                       # what was said about left joints is now about right ones
+            for part in ("arms", "legs"):
+                about[part]["unsure"] = [NAMES[k[NAMES.index(n)]] for n in about[part]["unsure"]]
+    return report(given, views, got, J, used, side, dict(method=naming, **(about or {})))
 
 
-def report(given, views, got, J, used, side):
+def report(given, views, got, J, used, side, about):
     ok = [j for j in range(17) if J[j] is not None]
     body = [j for j in ok if j >= 5]
     seen, spread = {}, [None] * 17
@@ -272,6 +364,7 @@ def report(given, views, got, J, used, side):
         # his height in this picture: 1.8 m at his distance (his own extent changes with the pose)
         seen[V.shot] = dict(shot=V.shot, used=len(kept) >= 4, joints_used=len(kept), miss_px=round(px, 1) if every else None, miss_pct=round(100 * px / (1.8 * V.ppm), 1) if every else None,
                             miss_cm=round(100 * px / V.ppm, 1) if every else None, turn=V.people[i]["turn"], person=i, swapped=[n for n, x in zip(("arms", "legs"), s) if x],
+                            naming={(0, 0): "as named", (1, 1): "whole body swapped", (1, 0): "arms swapped", (0, 1): "legs swapped"}[tuple(s)],
                             why=None if len(kept) >= 4 else "disagrees with the other views", xy=[[round(float(a), 1) for a in q] for q in V.k[i][k]])
     for j in ok:
         spread[j] = round(100 * float(np.sqrt(np.mean(np.square(miss[j])))), 1) if miss[j] else None
@@ -302,10 +395,15 @@ def report(given, views, got, J, used, side):
     check("left is left", min(side.values()) > -0.5 and sum(side.values()) > 0.5, {n: round(x, 2) for n, x in side.items()}, "names, face and knees agree: none under -0.5, together over 0.5")
     weak = [NAMES[j] for j in body if len(used[j]) < max(3, 0.6 * sum(views[v].conf[i][order(*s)[j]] >= LEAST_CONF for v, (i, s) in got.items()))]
     check("joints without enough agreement", not weak, weak, "none: 3 views, and 6 in 10 of those that see the joint, agree on it")
+    unsure = [n for part in ("arms", "legs") if part in about for n in about[part]["unsure"]]
+    if "arms" in about:
+        check("left is left in every view", not unsure, unsure, "none: no other naming of the views fits nearly as well and moves a joint by over 10 cm")
+        if about["shoulders_with_hips"] is not None:
+            check("left is left, shoulders against hips", about["shoulders_with_hips"] > 0.2, about["shoulders_with_hips"], "over 0.2 (1 the same way, -1 opposite)")
     twice = doubled(J)
     check("no limb on top of another", not twice, ["%s on the %s" % (NAMES[j], o) for j, o in twice.items()], "none within 10 cm")
     drawn_twice = {j for _, *ends in LIMBS.values() if set(ends) & set(twice) for j in ends}
-    doubt = {NAMES.index(n) for n in weak} | drawn_twice | {j + k for n in odd for j in PAIRS[n][1:] for k in (0, 1)}
+    doubt = {NAMES.index(n) for n in weak + unsure} | drawn_twice | {j + k for n in odd for j in PAIRS[n][1:] for k in (0, 1)}
     doubt = sorted(doubt | {j + 2 for j in doubt if 7 <= j <= 8 or 13 <= j <= 14})       # past a doubtful elbow or knee nothing is sure
     feet = [J[j][2] for j in (15, 16) if J[j] is not None]
     lowest = min(J[j][2] for j in body) if body else None
@@ -318,10 +416,13 @@ def report(given, views, got, J, used, side):
     checks["each view's own place for his hips, m from the body's"] = dict(ok=None, value=apart, limit="for information: how well the cameras agree, one by one")
     failed = [n for n, c in checks.items() if c["ok"] is False]
     why = ["%s: %s (should be %s)" % (n, checks[n]["value"], checks[n]["limit"]) for n in failed]
+    about["may_be_mirrored"] = "left is left" in failed
+    if about["may_be_mirrored"]:
+        why.append("left and right may be mirrored")
     bad = len(body) < 6 or n_views < 2 or checks["on the pitch"]["ok"] is False or (tall is not None and not 1.2 <= tall <= 2.4) or (lowest is not None and lowest < -0.5)
     verdict = "refused" if bad else "rough" if failed else "good"
     return dict(verdict=verdict, why=why, names=NAMES, joints=None if bad else [None if p is None else [round(float(x), 3) for x in p] for p in J],
-                doubtful=[NAMES[j] for j in doubt], joint_views=[len(u) for u in used], joint_shots=used, spread_cm=spread, n_views=n_views, views=table, checks=checks,
+                doubtful=[NAMES[j] for j in doubt], joint_views=[len(u) for u in used], joint_shots=used, spread_cm=spread, naming=about, n_views=n_views, views=table, checks=checks,
                 reference_shot=max((v for v in table if v["used"]), key=lambda v: v["joints_used"], default={}).get("shot"))
 
 

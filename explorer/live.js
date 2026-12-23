@@ -51,8 +51,8 @@ const HANDLE = {
     if (e.accepted && e.camera) { e.c = pack(e.camera); thumb(e.shot, e.frame); show({ shot: e.shot, frame: e.frame, why: 'solved', ms: 3600 }); }
     else if (e.frame != null) show({ shot: e.shot, frame: e.frame, why: 'refused', ms: 900 });
   },
-  joints(e) {      // one frame {frame, xy} or many {frames: {"123": [[x, y], ...]}}
-    const m = S.joints.get(e.shot) ?? {}; S.joints.set(e.shot, m);
+  joints(e) {      // `pose_name`: the model that drew them. one frame {frame, xy} or many {frames: {"123": [[x, y], ...]}}
+    const m = S.joints.get(e.shot) ?? {}; S.joints.set(e.shot, m); if (e.pose_name) S.pose = e.pose_name;
     Object.assign(m, e.frames ?? (e.frame != null && e.xy ? { [e.frame]: e.xy } : {}));
     S.looked.set(e.shot, !!(e.frames ?? e.xy)); if (e.crop) S.crops.set(e.shot, e.crop);
     if (e.frame == null) { if (!busy()) play(e.shot); return; }
@@ -125,6 +125,7 @@ function strip() {
     else if (S.over && S.failed && (seen || ready())) { cls = 'failed'; text = 'stopped'; }
     else if (S.over) text = i > 3 ? 'next' : 'not run';
     else if (seen || ready()) { cls = 'running'; text = of() ? `${n()} of ${of()}` : n() ? `${n()} shot${n() === 1 ? '' : 's'}` : i === 0 ? `${seconds().toFixed(0)} s` : 'running'; }
+    if (step === 'joints') { c.title = S.pose ?? ''; if (seen && S.pose) text = `${S.pose.split(' ')[0]} ${text}`; }
     setClass(c, cls); setText(c.lastChild, text);
   });
   setText($('clock'), seconds().toFixed(1));

@@ -3,6 +3,7 @@
 
     KICK3D_KEYHELPER=http://127.0.0.1:8798 workflow/.venv/bin/python live/run.py VIDEO [--out DIR] [--contact direct|hybrid|decision|v2]
     KICK3D_KEYHELPER=http://127.0.0.1:8798 workflow/.venv/bin/python live/run.py --from-run DIR --out NEWDIR      only joints and 3D, from a stored run
+    ... --pose vitpose          joints from ViTPose+ huge; first start live/vitpose_server.py (see README.md)
 
 Events go to stdout and DIR/events.jsonl. See README.md for the format.
 """
@@ -74,7 +75,7 @@ class Run:
         self.video = Video(args.video)
         self.pool, self.describing, self.jobs, self.labels, self.usable, self.accepted = ThreadPoolExecutor(48), [], [], {}, [], {}
         self.last = {}
-        self.finish = finish.Finish(self.note)
+        self.finish = finish.Finish(self.note, args.pose)
 
     def go(self):
         shots, launched = [], 0
@@ -221,10 +222,13 @@ def main():
     ap.add_argument("--out", type=Path)
     ap.add_argument("--contact", default="direct", choices=("direct", "hybrid", "decision", "v2"))
     ap.add_argument("--cap", type=float, default=1.5, help="stop asking outside models after this many dollars")
+    ap.add_argument("--pose", default=os.environ.get("KICK3D_POSE", "rfdetr"), choices=("rfdetr", "vitpose"), help="which model draws the joints (or set KICK3D_POSE)")
     args = ap.parse_args()
+    if args.pose not in ("rfdetr", "vitpose"):          # argparse does not check a default
+        ap.error("KICK3D_POSE must be rfdetr or vitpose")
     if args.from_run:
         import finish
-        finish.from_run(args.from_run, args.out or HERE / "out" / ("from_" + args.from_run.name))
+        finish.from_run(args.from_run, args.out or HERE / "out" / ("from_" + args.from_run.name), args.pose)
         return
     if not args.video or not args.video.is_file():
         ap.error("no such video: %s" % args.video)

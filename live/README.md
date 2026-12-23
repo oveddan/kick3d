@@ -2,7 +2,8 @@
 
 ```sh
 KICK3D_KEYHELPER=http://127.0.0.1:8798 workflow/.venv/bin/python live/run.py VIDEO [--out DIR] [--contact direct|hybrid|decision|v2] [--cap 1.5]
-KICK3D_KEYHELPER=http://127.0.0.1:8798 workflow/.venv/bin/python -B live/run.py --from-run DIR --out NEWDIR     # only joints and 3D, from a stored run: 3 s, no outside models
+KICK3D_KEYHELPER=http://127.0.0.1:8798 workflow/.venv/bin/python -B live/run.py --from-run DIR --out NEWDIR     # only joints and 3D, from a stored run: 2 to 5 s, no paid models
+vitpose/.venv/bin/python -B live/vitpose_server.py      # only for --pose vitpose (or KICK3D_POSE=vitpose): start it before the demo, stop it with Ctrl-C
 python3 live/score.py live/out/<name>/events.jsonl fresh/<name>/truth/<name>.json     # scoring only; run.py never reads an answer key
 ```
 Output: `DIR/events.jsonl` (default `live/out/<name>/`), contact frames `contact_<shot>.jpg`, accepted cameras drawn on the picture `camera_<shot>_<frame>_<method>.jpg`. `live/out/` holds footage: not in git.
@@ -12,8 +13,8 @@ One JSON object per line, on stdout and in the file. `t` = seconds since start. 
 - `pick`: `shot, picked, kind, description, why`. Kick shots come first; the others wait for one whole-video question.
 - `contact`: `shot, frame` (null = not trusted), `confidence, method, why`
 - `camera`: `shot, frame, accepted, camera` {position (m), rotation, focal (px), k1, size} for a 1920x1080 picture, or null; `score, method, choice, from_contact` (0, or -8 for the retry frame), `why`, `tried`
-- `joints`: `shot, frame, xy` (17 COCO joints, pixels of the video, or null), `conf, score, turn` (how the crop was turned), `crop, people` (how many could be him), `why, seconds`
-- `body3d`: one per run. `verdict` good, rough or refused, `why, joints` (17 x metres, or null), `names, doubtful` (joints not to trust), `joint_views, joint_shots, spread_cm, n_views, views` (per view: used or why not, miss in px, cm and % of his height, names swapped, the joints used), `checks` (each with ok, value, limit)
+- `joints`: `pose, pose_name` (the model that answered), `pose_note` (why it is not the one asked for, or null), `shot, frame, xy` (17 COCO joints, pixels of the video, or null), `conf, score, turn` (how the crop was turned), `crop, people` (how many could be him), `why, seconds`
+- `body3d`: one per run. `verdict` good, rough or refused, `why, joints` (17 x metres, or null), `names, doubtful` (joints not to trust), `joint_views, joint_shots, spread_cm, n_views, views` (per view: used or why not, miss in px, cm and % of his height, `naming`: as named, whole body, arms or legs swapped, the joints used), `pose, pose_name, naming` (how sure left and right are: for arms and for legs the `margin`, the `runner_up` views, the joints that are `unsure`), `checks` (each with ok, value, limit)
 - `done`: `seconds, cost_usd, calls, usable_shots` (contact frame and accepted camera), `last_event_of_step`; `error` if it broke
 ## Time on 7fq5 (104 s, 10 kick shots)
 | step | before | now: takes | now: last result at |
@@ -61,7 +62,41 @@ The decision model never missed the kick in the coarse pass (its jump came 0 to 
 - Contact: silent on 2 low, close shots of 4ow3; the 60 px kicker behind the goal on 7fq5. Model answers take 3 to 10 s each and vary.
 - Building this cost $6.33 of outside models, over the $6 budget. Assumes a 105 x 68 m pitch, a 16:9 picture, and one main kick per shot.
 
+## Which pose model, and left and right (2026-12-23)
+`--pose rfdetr` (default, hosted) or `--pose vitpose` (ViTPose+ huge, on this machine). If the ViTPose service does not answer, the `joints` event says so and RF-DETR is used.
+
+**Left and right.** For each view step 6 tries the names as given, all swapped, arms swapped and legs swapped, in every combination (1024 for 5 views). The smallest miss wins. Near ties (within 1 joint in 1 view) go to the more human body. If a near tie would move a joint by over 10 cm, that joint is doubtful and the verdict is rough. A body mirrored in every view fits just as well, so face, knees and the model's names decide that; if they do not agree, `why` says "left and right may be mirrored".
+
+| Pulisic, 12 joints against the hand-marked body, cm | median | worst | left ankle | right (kicking) ankle |
+|---|---|---|---|---|
+| RF-DETR, step 6 before | 8 | 80 | 9 | 80 |
+| RF-DETR, new search | 6 | 86 | 2 | 86 |
+| ViTPose, names as given | 5 | 11 | 5 | **2** |
+| ViTPose, new search | 5 | 11 | 5 | **2** |
+
+| Yamal, no 3D truth | verdict | forearms, cm | middle miss per view, % of height |
+|---|---|---|---|
+| RF-DETR, step 6 before, stored run | rough: forearms | 18, 31 | 2.3, 2.7, 3.1, 4.3, 3.4 |
+| the same, model asked again | good | 21, 21 | 1.7, 2.2, 3.0, 3.4, 4.9 |
+| RF-DETR, new search | rough: left wrist, left ankle | 28, 29 | 2.6, 2.4, 3.6, 2.9, 3.7 |
+| ViTPose, names as given | good | 22, 25 | 1.7, 2.8, 2.4, 4.5, 6.4 |
+| ViTPose, new search | rough: right knee and ankle unsure | 24, 26 | 1.6, 2.6, 2.9, 4.0, 3.5 |
+
+- **The gain comes from the model, not from the search.** The search cannot repair RF-DETR's kicking leg: the leg is drawn in the wrong place, not only misnamed. With ViTPose the search and the old step 6 give the same Pulisic body.
+- **The search itself works** on made-up joints (the hand-marked body with random swaps and noise): right in 30 of 30 with 1.5 cm noise, 29 of 30 with 4 cm.
+- **The margin is often small**: in 5 of 8 cases (arms and legs, 2 clips, 2 models); in 3 of those a joint would move by over 10 cm. For ViTPose: Pulisic arms (harmless) and Yamal legs.
+- On Yamal, ViTPose is rough only because of the new left and right check. Views 6 and 8 cannot tell the legs apart; the other naming moves the right ankle 15 cm.
+- **The box matters.** On Pulisic the box comes from the hand marks. With its edges moved at random by 8% (19 tries) the median stays 3 to 6 cm and the kicking ankle 2 to 6 cm. The worst joint reached 43 cm; in the 11 tries where we looked at which, it was the right wrist, up to 37 cm and marked doubtful. In a 20th try a joint was lost. On Yamal, 3% changes the verdict back and forth.
+- **Time for 5 crops:** ViTPose 0.6 to 1.0 s, about 0.12 s a crop, each looked at twice (upright and turned 180 degrees). RF-DETR took 1.3 to 3.0 s. The service loads in 5.5 s with the weights in the disk cache.
+
+**Why ViTPose runs locally, and what a Roboflow Workflow would need.** No Workflow block that runs ViTPose is used or known here. It needs torch, a 3.6 GB set of weights and a player box, and its Python packages do not fit in the pipeline's environment, so it is a small http service beside it. In a Workflow it would need a model block that takes a picture and boxes and returns keypoints with confidence, on a machine with a GPU; the weights loaded once and kept; and a turned second look. A custom Python block that calls a service like this one would be the short way there.
+
+Score again: `workflow/.venv/bin/python -B live/compare_pose.py` (with the service running). It keeps the models' answers in `out/pose_answers/`; delete them to ask again.
+
+To revisit: near ties could lean towards ViTPose's own names; quarter turns; the model's second answer only when he is tipped over; whether elbows bend the right way is not checked, only that they do not fold shut.
+
 ## Joints and 3D (steps 5 and 6: `joints.py`, `body3d.py`, `finish.py`)
+This section was measured with RF-DETR and the step 6 before the new search.
 - **Joints.** As soon as a shot's camera is accepted, a square around the kicker's box goes to Roboflow's hosted stock RF-DETR keypoint model, upright and in three quarter turns, all at once. About 1 s a shot, free.
 - **3D.** The views are compared to settle who the kicker is and which side is left. Then each joint is the point where the lines of sight meet. A view more than 15 cm off is dropped for that joint. The model's side names are checked against the face and the knees.
 - **Verdict.** Good: every check passes. Rough: a check fails, and `why` says which. Refused: fewer than 2 views, or a body that cannot be right. No body model is fitted.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compare the 3D body with the hand-marked one of the Pulisic clip at the contact instant. Scoring only: run.py never reads this truth.
 
-    KICK3D_KEYHELPER=http://127.0.0.1:8798 workflow/.venv/bin/python -B live/score3d.py --hand         steps 5 and 6 with hand-solved cameras and known contact frames
+    KICK3D_KEYHELPER=http://127.0.0.1:8798 workflow/.venv/bin/python -B live/score3d.py --hand [vitpose]         steps 5 and 6 with hand-solved cameras and known contact frames
     workflow/.venv/bin/python -B live/score3d.py live/out/<name>/events.jsonl                          a finished run on that clip
 
 With --hand the player's box is the hand-marked body projected into each picture: it says who is meant, as the contact step's box does in a run.
@@ -24,20 +24,28 @@ def truth():
     return dict(zip(d["joints"], np.array(xyz, float)))
 
 
-def hand():
+def hand_views():
+    """The five views with their hand-solved cameras, pictures and boxes; no joints yet."""
     import cv2
-    from concurrent.futures import ThreadPoolExecutor
     import body3d
-    import joints
     cap, body, views = cv2.VideoCapture(str(ROOT / "video/pulisic-bicycle-kick.mp4")), np.array(list(truth().values())), []
     for name, entries in json.loads((ROOT / "ball/cameras.json").read_text())["views"].items():
         cam = entries["0"]["camera"]
         cap.set(cv2.CAP_PROP_POS_FRAMES, entries["0"]["frame"])
         q = body3d.View(dict(shot=name, people=[], camera=cam)).px(body)
         views.append(dict(shot=name, camera=cam, score=0.7, picture=cap.read()[1], box=[*q.min(0), *q.max(0)]))
+    return views
+
+
+def hand(pose):
+    from concurrent.futures import ThreadPoolExecutor
+    import body3d
+    import joints
+    views = hand_views()
     with ThreadPoolExecutor(len(views)) as pool:
-        for v, r in zip(views, pool.map(lambda v: joints.look(v["picture"], v["box"]), views)):
+        for v, r in zip(views, pool.map(lambda v: joints.look_with(pose, v["picture"], v["box"]), views)):
             v["people"] = r["people"]
+            print("view %s: joints from %s%s" % (v["shot"], joints.LABEL[r["pose"]], " (%s)" % r["note"] if r["note"] else ""))
     return body3d.solve(views)
 
 
@@ -60,7 +68,7 @@ def show(r):
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] == ["--hand"]:
-        show(hand())
+    if sys.argv[1:2] == ["--hand"]:
+        show(hand(*(sys.argv[2:] or ["rfdetr"])))
     else:
         show(next(e for e in map(json.loads, open(sys.argv[1])) if e["step"] == "body3d"))
