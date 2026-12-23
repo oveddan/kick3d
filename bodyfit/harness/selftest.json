@@ -1,0 +1,66 @@
+{
+ "hidden_joints_never_reach_the_fitter": true,
+ "perfect_fitter_hidden_px": {
+  "auto": {
+   "noise_px_per_axis": 2.0,
+   "n": 372,
+   "median": 2.28,
+   "expected_median": 2.35,
+   "p90": 4.18,
+   "expected_p90": 4.29,
+   "within_12_percent": true,
+   "all_schemes_ankle_toe_median_p90": [
+    [
+     2.200024131411354,
+     4.214205542123015
+    ],
+    [
+     2.331832430083929,
+     4.182298668793382
+    ]
+   ]
+  },
+  "hand": {
+   "noise_px_per_axis": 3.0,
+   "n": 144,
+   "median": 3.69,
+   "expected_median": 3.53,
+   "p90": 6.51,
+   "expected_p90": 6.44,
+   "within_12_percent": true,
+   "all_schemes_ankle_toe_median_p90": [
+    [
+     3.716058733530983,
+     6.154959513270568
+    ],
+    [
+     3.912600777137815,
+     7.014525570516073
+    ]
+   ]
+  }
+ },
+ "no_noise_perfect_fitter_max_px": 0.0,
+ "no_noise_no_body_one_angle_hidden_max_px": 0.0,
+ "fitter_wrong_by_10cm_upwards_median_pct": 7.76,
+ "10cm_is_about_pct": 7.8,
+ "folds": {
+  "none": 1,
+  "angle": 3,
+  "window": 78,
+  "marked": 21
+ },
+ "guards": {
+  "one_leaked_hidden_joint_is_caught": true,
+  "also_when_marked_as_shown": true,
+  "hidden_joint_marked_as_shown_is_caught": true,
+  "fitter_with_undefined_3d_stops_the_run": true,
+  "fitter_whose_joint_does_not_project_stops_the_run": true,
+  "a_fitter_cannot_change_cameras_or_joints_for_others": true,
+  "exchanged_legs_are_recovered_with_all_feet_hidden": true,
+  "nonsense_in_hidden_feet_does_not_change_the_names": true,
+  "the_same_nonsense_shown_does_change_them": true
+ },
+ "max_difference_from_score_H_px": 0.0,
+ "passed": true
+}
