@@ -24,3 +24,14 @@ Same day, same clip, same page, with steps 5 and 6 added. Events: `7fq5_page_run
 - Looked at on the page in two views: the joints are on the kicker, and the 3D body drawn back into the picture is 3.1 and 5.8 px from them. There is no 3D truth for this clip.
 
 Pulisic, where a hand-marked 3D body exists (the agent's numbers, not rechecked): with hand cameras the triangulated body is a median 8 cm from it, but the kicking leg is 80 cm off, because the pose model draws the raised leg of an upside-down player on the other leg. End to end on Pulisic the chain refused to give a body: only one view had both a contact frame and a camera.
+
+# A full run on a second clip, with ViTPose as the pose step
+
+Same day, Serie A clip (`4ow3`), from the page, pose model ViTPose+ huge served locally. Events: `4ow3_page_run_vitpose_20261223.events.jsonl`. Scored against `fresh/4ow3/truth/`.
+
+- Cuts: 16 shots, as labelled. Kick shots: 13 of 13, none wrong.
+- Contact: 10 of 13 within 2 frames; 2 silent; 1 four frames late.
+- Cameras: 6 accepted, 7 refused. Usable shots: 6. Joints in all 6.
+- 3D body from 4 views, verdict "rough": the search could not settle left against right for the arms (legs settled).
+- $0.71. **319 s, not about a minute**: the machine was heavily loaded by another job at the time (load average 27; the cut step alone took 51 s against 4 s before). Not a fair timing; run again on a quiet machine.
+- Not looked at on the page (the pane was hidden during the run).

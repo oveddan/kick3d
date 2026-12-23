@@ -75,8 +75,10 @@
     },
     {
       "name": "live",
-      "runtimeExecutable": "workflow/.venv/bin/python",
+      "runtimeExecutable": "env",
       "runtimeArgs": [
+        "KICK3D_POSE=vitpose",
+        "workflow/.venv/bin/python",
         "-B",
         "explorer/serve_live.py"
       ],
