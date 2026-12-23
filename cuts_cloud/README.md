@@ -70,5 +70,5 @@ Some frame numbers also shift; see `eval_sandbox*.md`.
 
 - Only one unseen video. This is an early result, not proof it works on other footage.
 - Labels (the answer key) for the eight videos were made by an AI model by eye; about a quarter were double-checked.
-- Not run on the hosted service.
+- Run on Roboflow's hosted service on 2026-12-23 (`hosted.md`): the unseen video gave the same 14 of 14 on the same frames; Pulisic gave the same 12 of 12 and 1 false alarm, with three transitions shifted by 1 to 4 frames, inside the scoring tolerance. The shifts come from the hosted path re-encoding pictures as JPEG; the local `--sandbox` mode reproduces them exactly. About 41 to 47 s per video (11 to 13 requests of 1.7 to 4.1 MB). Statements elsewhere in this file that it was not run hosted were written before that run.
 - Run boundaries: identical results on all nine videos however the runs were cut (local engine; see `boundaries.md`).

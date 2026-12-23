@@ -1,0 +1,158 @@
+{
+ "train": {
+  "pulisic": {
+   "pictures": 11,
+   "missed": 0,
+   "body": {
+    "n": 132,
+    "median": 4.5,
+    "p90": 12.6,
+    "over10": 21
+   },
+   "ankles": {
+    "n": 8,
+    "median": 7.5,
+    "p90": 10.5,
+    "over10": 3
+   },
+   "toes": {
+    "n": 4,
+    "median": 23.7,
+    "p90": 27.8,
+    "over10": 4
+   }
+  },
+  "ronaldo": {
+   "pictures": 30,
+   "missed": 0,
+   "body": {
+    "n": 360,
+    "median": 2.5,
+    "p90": 7.5,
+    "over10": 23
+   },
+   "ankles": {
+    "n": 47,
+    "median": 4.6,
+    "p90": 12.9,
+    "over10": 11
+   },
+   "toes": {
+    "n": 37,
+    "median": 10.8,
+    "p90": 18.9,
+    "over10": 20
+   }
+  }
+ },
+ "valid": {
+  "pulisic": {
+   "pictures": 4,
+   "missed": 0,
+   "body": {
+    "n": 48,
+    "median": 7.3,
+    "p90": 22.9,
+    "over10": 15
+   },
+   "ankles": {
+    "n": 3,
+    "median": 36.0,
+    "p90": 41.8,
+    "over10": 3
+   },
+   "toes": {
+    "n": 0
+   }
+  },
+  "ronaldo": {
+   "pictures": 17,
+   "missed": 0,
+   "body": {
+    "n": 204,
+    "median": 4.4,
+    "p90": 16.1,
+    "over10": 39
+   },
+   "ankles": {
+    "n": 24,
+    "median": 14.9,
+    "p90": 37.9,
+    "over10": 16
+   },
+   "toes": {
+    "n": 23,
+    "median": 27.8,
+    "p90": 38.4,
+    "over10": 14
+   }
+  }
+ },
+ "test": {
+  "pulisic": {
+   "pictures": 6,
+   "missed": 0,
+   "body": {
+    "n": 72,
+    "median": 7.2,
+    "p90": 25.3,
+    "over10": 25
+   },
+   "ankles": {
+    "n": 9,
+    "median": 13.7,
+    "p90": 36.1,
+    "over10": 6
+   },
+   "toes": {
+    "n": 0
+   }
+  },
+  "ronaldo": {
+   "pictures": 16,
+   "missed": 0,
+   "body": {
+    "n": 192,
+    "median": 3.6,
+    "p90": 10.5,
+    "over10": 21
+   },
+   "ankles": {
+    "n": 26,
+    "median": 12.5,
+    "p90": 33.3,
+    "over10": 14
+   },
+   "toes": {
+    "n": 22,
+    "median": 17.6,
+    "p90": 30.5,
+    "over10": 15
+   }
+  }
+ },
+ "front": {
+  "pulisic": {
+   "pictures": 31,
+   "missed": 0,
+   "body": {
+    "n": 372,
+    "median": 10.8,
+    "p90": 28.9,
+    "over10": 202
+   },
+   "ankles": {
+    "n": 14,
+    "median": 22.7,
+    "p90": 49.7,
+    "over10": 13
+   },
+   "toes": {
+    "n": 11,
+    "median": 20.5,
+    "p90": 52.4,
+    "over10": 10
+   }
+  }
+ }
+}

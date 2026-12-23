@@ -41,7 +41,9 @@ HOSTS = {"openrouter.ai": "openrouter", "serverless.roboflow.com": "roboflow", "
 # Only the calls the project makes. A whole host would let a caller reach account endpoints (for example ones that mint new keys).
 PATHS = {
     "openrouter.ai": ("/api/v1/chat/completions", "/api/v1/decisions", "/api/v1/models", "/api/v1/generation"),
-    "serverless.roboflow.com": ("/sam3/", "/soccer-field-localization/", "/football-field-detection-f07vi/"),   # two public pitch keypoint models
+    "serverless.roboflow.com": ("/sam3/", "/soccer-field-localization/", "/football-field-detection-f07vi/",   # two public pitch keypoint models
+                                "/football-players-detection-3zvbc/",   # public player and ball detector, for the ball (2026-12-23)
+                                "/workflows/run"),                      # run a Workflow sent inline: the cut detector (cuts_cloud); creates nothing in the workspace
     "queue.fal.run": ("/fal-ai/",),
     "rest.alpha.fal.ai": ("/storage/upload/initiate",),
 }

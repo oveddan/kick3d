@@ -1,0 +1,126 @@
+{
+ "workspace": "3d-sports",
+ "project": "kick-pose-v1",
+ "version": "1",
+ "training_id": "48af919907919685171d",
+ "model_id": "3d-sports/kick-pose-v1-1-rfdetr-keypoint-preview-t1",
+ "model_type": "rfdetr-keypoint-preview",
+ "start": "2026-12-23T20:58:04+00:00",
+ "end": "2026-12-23T21:18:08+00:00",
+ "minutes": 20.1,
+ "status": "finished",
+ "runs_started": 1,
+ "restarts": 0,
+ "box_metrics_reported": {
+  "map50": 95.81,
+  "precision": 95,
+  "recall": 90.5
+ },
+ "metrics_note": "person box scores, percent; not joint accuracy",
+ "credits": "not shown by the API",
+ "recipe": {
+  "schema_version": 1,
+  "input": {
+   "width": 576,
+   "height": 576,
+   "resize": {
+    "enabled": false,
+    "format": "Stretch to",
+    "width": 576,
+    "height": 576
+   },
+   "resolution": 576,
+   "splits": [
+    "train",
+    "valid",
+    "test"
+   ]
+  },
+  "online_preprocessing": [],
+  "online_augmentation": {
+   "splits": [
+    "train"
+   ],
+   "steps": []
+  },
+  "source_version": {
+   "dataset_id": "IKrCh5HytjXMeSTcVzUt",
+   "version_id": "1",
+   "baked_preprocessing": {
+    "auto-orient": {
+     "enabled": true
+    },
+    "resize": {
+     "enabled": true,
+     "width": 576,
+     "height": 576,
+     "format": "Stretch to"
+    }
+   },
+   "baked_augmentation": {},
+   "assertions": {
+    "resize_baked": true,
+    "augmentation_baked": false
+   }
+  },
+  "hyperparameters": {
+   "early_stopping": false,
+   "epochs": 50
+  }
+ },
+ "pictures_uploaded": {
+  "train": 203,
+  "test": 22,
+  "valid": 21,
+  "front": 31
+ },
+ "labels_verified": {
+  "ok": true,
+  "flags": {
+   "v2->v2": 3336,
+   "v1->v1": 207,
+   "v0->v0": 393
+  },
+  "moved": 0,
+  "missing": []
+ },
+ "finished_epochs": 50,
+ "box_scores_by_split": {
+  "valid": [
+   {
+    "class": "player",
+    "precision": 0.95,
+    "recall": 0.905,
+    "map50": 0.9580830176040859,
+    "map95": 0.568918638150504
+   },
+   {
+    "class": "all",
+    "precision": 0.95,
+    "recall": 0.905,
+    "map50": 0.9580830176040859,
+    "map95": 0.568918638150504
+   }
+  ],
+  "test": [
+   {
+    "class": "player",
+    "precision": 1,
+    "recall": 1,
+    "map50": 1,
+    "map95": 0.6194029402940294
+   },
+   {
+    "class": "all",
+    "precision": 1,
+    "recall": 1,
+    "map50": 1,
+    "map95": 0.6194029402940294
+   }
+  ]
+ },
+ "api_says_from_scratch": true,
+ "from_scratch_note": "field as returned by the API; whether COCO pose weights were the start is not confirmed",
+ "per_epoch_curve": "not in the API answers we got, so box loss jumps could not be checked",
+ "hosted_inference_calls": 298
+}
