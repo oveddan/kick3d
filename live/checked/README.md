@@ -12,3 +12,15 @@ Scored against `fresh/7fq5/truth/7fq5-PfVlCg.json` (labelled separately, before 
 | usable for 3D (contact and camera) | 5 shots | |
 
 61.0 s, 46 model calls, $0.61. Accepted cameras were looked at on the page for three shots (pitch lines on the paint); not measured, since this clip has no hand-solved cameras.
+
+# A second full run, now ending in a 3D body
+
+Same day, same clip, same page, with steps 5 and 6 added. Events: `7fq5_page_run_to_3d_20261223.events.jsonl`.
+
+- Front half as before: 15 shots, 10 of 10 kick shots, contact 9 of 10 within 2 frames (1 silent), 5 cameras accepted.
+- Joints from the stock hosted RF-DETR keypoint model in all 5 usable shots (first at 32 s, last at 53 s).
+- One 3D body at the contact instant from 5 views at 55 s. Verdict "rough": the only failed check is left against right limb lengths (forearms 18 and 31 cm). Spread per joint 2 to 9 cm. Both wrists marked doubtful.
+- 55.3 s, $0.62.
+- Looked at on the page in two views: the joints are on the kicker, and the 3D body drawn back into the picture is 3.1 and 5.8 px from them. There is no 3D truth for this clip.
+
+Pulisic, where a hand-marked 3D body exists (the agent's numbers, not rechecked): with hand cameras the triangulated body is a median 8 cm from it, but the kicking leg is 80 cm off, because the pose model draws the raised leg of an upside-down player on the other leg. End to end on Pulisic the chain refused to give a body: only one view had both a contact frame and a camera.

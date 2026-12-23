@@ -1,5 +1,5 @@
 /* Only for live.html; style.css gives the colours. Every size follows the window, so it reads the same on a laptop and a projector. */
-:root { --good: #6ff0a4; --ball: #fff27a; --off: #232a35; }
+:root { --good: #6ff0a4; --ball: #fff27a; --off: #232a35; --solid: #ff8ad8; }
 html { font-size: min(1vw, 1.7778vh); }
 body.live { font-size: 1.5rem; grid-template-rows: auto minmax(0, 1fr) auto auto; padding: 1rem 1.2rem; gap: .9rem; }
 .live [hidden] { display: none !important; }
@@ -32,6 +32,11 @@ body.live { font-size: 1.5rem; grid-template-rows: auto minmax(0, 1fr) auto auto
 #pick p { margin: .5rem 0 0; font-size: 1.75rem; line-height: 1.25; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
 .live #view3d { border-radius: .6rem; min-height: 0; }
 .live #three-label { font-size: 1.6rem; font-weight: 600; left: 1rem; top: .6rem; }
+#verdict3d { position: absolute; left: 1rem; right: 1rem; top: .5rem; pointer-events: none; }
+#verdict3d b { font-size: 2.6rem; line-height: 1.1; } #verdict3d span { font-size: 2.2rem; font-weight: 600; margin-left: 1rem; }
+#verdict3d p { margin: .1rem 0 0; font-size: 1.4rem; color: var(--dim); }
+#verdict3d.good b { color: var(--good); } #verdict3d.rough b { color: var(--hand); } #verdict3d.refused b { color: var(--bad); }
+#flash.joints, #flash .k2d { color: var(--good); } #flash .k3d { color: var(--solid); }
 #line { position: relative; height: 5.6rem; background: var(--panel); border-radius: .5rem; }
 #blocks > * { position: absolute; }
 .shot { top: 0; height: 3.6rem; padding: 0; border: 0; border-right: .25rem solid var(--bg); border-radius: .4rem; background: #55617a; color: #fff; font-size: 1.8rem; font-weight: 700; overflow: hidden; animation: land .45s ease-out; transition: background .4s, color .4s; }

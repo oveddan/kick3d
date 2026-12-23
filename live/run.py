@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Video in; shots, kick shots, contact frames and cameras out, one JSON line each, as soon as each is known.
+"""Video in; shots, kick shots, contact frames, cameras, the kicker's joints and one 3D body out, one JSON line each, as soon as each is known.
 
-    KICK3D_KEYHELPER=http://127.0.0.1:8799 workflow/.venv/bin/python live/run.py VIDEO [--out DIR] [--contact direct|hybrid|decision|v2]
+    KICK3D_KEYHELPER=http://127.0.0.1:8798 workflow/.venv/bin/python live/run.py VIDEO [--out DIR] [--contact direct|hybrid|decision|v2]
+    KICK3D_KEYHELPER=http://127.0.0.1:8798 workflow/.venv/bin/python live/run.py --from-run DIR --out NEWDIR      only joints and 3D, from a stored run
 
 Events go to stdout and DIR/events.jsonl. See README.md for the format.
 """
@@ -61,6 +62,7 @@ class Run:
         import contact
         import contact_sheets
         import cv2
+        import finish
         import label_shots
         import rank
         from models import Models
@@ -70,8 +72,9 @@ class Run:
         contact_sheets.SHEETS = self.out
         self.models = Models(args.cap, self.out / "calls.jsonl")
         self.video = Video(args.video)
-        self.pool, self.describing, self.jobs, self.labels, self.usable = ThreadPoolExecutor(48), [], [], {}, []
+        self.pool, self.describing, self.jobs, self.labels, self.usable, self.accepted = ThreadPoolExecutor(48), [], [], {}, [], {}
         self.last = {}
+        self.finish = finish.Finish(self.note)
 
     def go(self):
         shots, launched = [], 0
@@ -98,8 +101,9 @@ class Run:
         doubtful = [n for n, picked in enumerate(described) if not picked]
         if doubtful:
             self.consolidate(doubtful)
-        for j in self.jobs:         # contact and camera jobs, added by the picker
+        for j in self.jobs:         # contact, camera and joints of each shot, added by the picker
             j.result()
+        self.finish.body()
         self.events.emit("done", seconds=round(time.time() - T0, 1), cost_usd=round(self.models.spent, 4), calls=self.models.calls,
                          usable_shots=sorted(self.usable), last_event_of_step=self.last)
 
@@ -155,7 +159,7 @@ class Run:
             self.picked(n, self.shots[n], not no, v["kind"] if v else label["kind"], label["description"],
                         v["reason"] if v else "no answer from the whole-video call: kept")
 
-    # ---- contact frame and camera of one shot
+    # ---- contact frame, camera and joints of one shot
     def kick(self, n, shot, about):
         trace = {}
         try:
@@ -167,13 +171,16 @@ class Run:
         if c["frame"] is None:
             return self.note("camera", shot=n, frame=None, accepted=False, camera=None, score=None, why=["no contact frame"])
         try:
-            self.camera(n, shot, c["frame"])
+            picture = self.camera(n, shot, c["frame"])
         except Exception as error:  # noqa: BLE001
             self.note("camera", shot=n, frame=c["frame"], accepted=False, camera=None, score=None, why=["failed: %s" % str(error)[:200]])
+            return
+        if picture is not None:
+            self.finish.joints(n, shot, self.video.fps, c["frame"], picture, trace, self.accepted[n])
 
     def camera(self, n, shot, frame):
         """Learned start first (quick). If refused: the classical search and both methods on the retry frame, all at once; the first accepted
-        answer in that order wins."""
+        answer in that order wins. Returns the picture of the contact frame if a camera was accepted."""
         again = max(shot[0], frame - RETRY_BACK)
         pictures = self.video.grab([again, frame])
         self.cv2.imwrite(str(self.out / ("contact_%d.jpg" % n)), pictures[frame], [self.cv2.IMWRITE_JPEG_QUALITY, 88])
@@ -192,8 +199,10 @@ class Run:
                     for _, other in jobs:
                         other.cancel()
                     self.usable.append(n)
-                    return self.note("camera", shot=n, frame=f, accepted=True, camera=r["camera"], score=r["score"], method=r["kind"],
-                                     from_contact=f - frame, choice=r["choice"], tried=tried)
+                    self.accepted[n] = dict(frame=f, camera=r["camera"], score=r["score"])
+                    self.note("camera", shot=n, frame=f, accepted=True, camera=r["camera"], score=r["score"], method=r["kind"],
+                              from_contact=f - frame, choice=r["choice"], tried=tried)
+                    return pictures[frame]
         best = max(tried, key=lambda x: x["score"] or 0)
         self.note("camera", shot=n, frame=frame, accepted=False, camera=None, score=best["score"], why=best["why"], tried=tried)
 
@@ -207,12 +216,17 @@ class Run:
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("video", type=Path)
+    ap.add_argument("video", type=Path, nargs="?")
+    ap.add_argument("--from-run", type=Path, help="run only joints and 3D, on what this earlier run stored")
     ap.add_argument("--out", type=Path)
     ap.add_argument("--contact", default="direct", choices=("direct", "hybrid", "decision", "v2"))
     ap.add_argument("--cap", type=float, default=1.5, help="stop asking outside models after this many dollars")
     args = ap.parse_args()
-    if not args.video.is_file():
+    if args.from_run:
+        import finish
+        finish.from_run(args.from_run, args.out or HERE / "out" / ("from_" + args.from_run.name))
+        return
+    if not args.video or not args.video.is_file():
         ap.error("no such video: %s" % args.video)
     args.out = (args.out or HERE / "out" / (args.video.parent.name if args.video.stem.startswith("source") else args.video.stem)).resolve()
     sys.path[:0] = [str(ROOT / "workflow" / "cuts"), str(ROOT / "step1" / "pick")]
