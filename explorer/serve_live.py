@@ -233,7 +233,8 @@ class Run:
         if self.stopped:
             raise Refused("Stopped")
         with (self.dir / "stderr.txt").open("a") as err:
-            self.proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=err, text=True, errors="replace", bufsize=1, cwd=ROOT, start_new_session=True)
+            self.proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=err, text=True, errors="replace", bufsize=1, cwd=ROOT, start_new_session=True,
+                                         env={**os.environ, "KICK3D_KEYHELPER": os.environ.get("KICK3D_KEYHELPER", "http://127.0.0.1:8798")})   # the local key helper the live chain asks for model calls
         if self.stopped:      # stop() came in while the program was starting
             self.kill()
 
