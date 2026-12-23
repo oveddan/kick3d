@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Correct the joints</title>
+<meta name="viewport" content="width=device-width"><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><b id="count"></b><div id="bar"><i></i></div><span id="left"></span><span id="what"></span><span id="tags"></span><span id="saved" role="status"></span><button id="gridB">All pictures</button><button id="helpB" aria-label="Keys">?</button></header>
+<div id="error" hidden></div>
+<main><canvas id="canvas" tabindex="0" aria-label="The picture with the joints"></canvas>
+<aside><div id="pics"></div><div id="joints"></div>
+<div id="film"><button data-d="-1" aria-label="Earlier frame">&#9664;</button><span id="when">this frame</span><button data-d="1" aria-label="Later frame">&#9654;</button></div>
+<button id="place">Place toes and heels <kbd>t</kbd></button><button id="feet">Zoom to the feet <kbd>z</kbd></button><button id="ok">Good, next <kbd>Enter</kbd></button></aside></main>
+<footer id="hint">Drag what is wrong, then Enter. Blue is HIS left, orange HIS right. Ringed joints need a look.</footer>
+<dialog id="help"><table>
+<tr><td><kbd>Enter</kbd> <kbd>Space</kbd></td><td>good, next picture</td></tr><tr><td>drag</td><td>move a joint</td></tr>
+<tr><td><kbd>s</kbd></td><td>swap left and right, whole body</td></tr><tr><td><kbd>l</kbd></td><td>swap left and right, legs only</td></tr>
+<tr><td>click, <kbd>h</kbd></td><td>joint is hidden, placed by guess</td></tr><tr><td>click, <kbd>x</kbd></td><td>joint is not in the picture</td></tr>
+<tr><td><kbd>t</kbd></td><td>place missing toes and heels, one click each</td></tr><tr><td><kbd>u</kbd></td><td>undo</td></tr><tr><td><kbd>b</kbd></td><td>back one picture</td></tr><tr><td><kbd>d</kbd></td><td>drop: wrong player or unreadable</td></tr>
+<tr><td><kbd>,</kbd> <kbd>.</kbd></td><td>earlier / later frame</td></tr><tr><td><kbd>z</kbd></td><td>zoom to the feet and back</td></tr><tr><td>wheel, drag empty space</td><td>zoom, move</td></tr>
+<tr><td><kbd>v</kbd></td><td>hide the joints while held</td></tr><tr><td><kbd>g</kbd></td><td>all pictures</td></tr></table></dialog>
+<div id="grid" hidden></div>
+<script src="/app.js"></script></body></html>
