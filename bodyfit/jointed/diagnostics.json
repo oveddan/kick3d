@@ -1,0 +1,517 @@
+{
+ "clip": "Pulisic",
+ "paired_foot_distance_control_vs_jointed": {
+  "all tests": {
+   "hidden": {
+    "all": {
+     "n": 1672,
+     "median_cm": 0.21,
+     "p90_cm": 1.54,
+     "max_cm": 24.42
+    },
+    "ankles": {
+     "n": 836,
+     "median_cm": 0.27,
+     "p90_cm": 0.8,
+     "max_cm": 15.98
+    },
+    "toes": {
+     "n": 836,
+     "median_cm": 0.15,
+     "p90_cm": 2.66,
+     "max_cm": 24.42
+    }
+   },
+   "shown": {
+    "all": {
+     "n": 10976,
+     "median_cm": 0.14,
+     "p90_cm": 0.32,
+     "max_cm": 1.96
+    },
+    "ankles": {
+     "n": 5488,
+     "median_cm": 0.18,
+     "p90_cm": 0.33,
+     "max_cm": 0.73
+    },
+    "toes": {
+     "n": 5488,
+     "median_cm": 0.11,
+     "p90_cm": 0.22,
+     "max_cm": 1.96
+    }
+   }
+  },
+  "one angle": {
+   "hidden": {
+    "all": {
+     "n": 372,
+     "median_cm": 0.16,
+     "p90_cm": 0.51,
+     "max_cm": 5.64
+    },
+    "ankles": {
+     "n": 186,
+     "median_cm": 0.19,
+     "p90_cm": 0.51,
+     "max_cm": 1.58
+    },
+    "toes": {
+     "n": 186,
+     "median_cm": 0.11,
+     "p90_cm": 0.49,
+     "max_cm": 5.64
+    }
+   },
+   "shown": {
+    "all": null,
+    "ankles": null,
+    "toes": null
+   }
+  },
+  "windows": {
+   "hidden": {
+    "all": {
+     "n": 1216,
+     "median_cm": 0.24,
+     "p90_cm": 2.17,
+     "max_cm": 24.42
+    },
+    "ankles": {
+     "n": 608,
+     "median_cm": 0.29,
+     "p90_cm": 1.08,
+     "max_cm": 15.98
+    },
+    "toes": {
+     "n": 608,
+     "median_cm": 0.17,
+     "p90_cm": 4.95,
+     "max_cm": 24.42
+    }
+   },
+   "shown": {
+    "all": {
+     "n": 8456,
+     "median_cm": 0.14,
+     "p90_cm": 0.32,
+     "max_cm": 1.96
+    },
+    "ankles": {
+     "n": 4228,
+     "median_cm": 0.18,
+     "p90_cm": 0.33,
+     "max_cm": 0.73
+    },
+    "toes": {
+     "n": 4228,
+     "median_cm": 0.11,
+     "p90_cm": 0.23,
+     "max_cm": 1.96
+    }
+   }
+  },
+  "one marked moment": {
+   "hidden": {
+    "all": {
+     "n": 84,
+     "median_cm": 0.18,
+     "p90_cm": 0.46,
+     "max_cm": 1.7
+    },
+    "ankles": {
+     "n": 42,
+     "median_cm": 0.26,
+     "p90_cm": 0.42,
+     "max_cm": 1.7
+    },
+    "toes": {
+     "n": 42,
+     "median_cm": 0.14,
+     "p90_cm": 0.45,
+     "max_cm": 1.6
+    }
+   },
+   "shown": {
+    "all": {
+     "n": 2520,
+     "median_cm": 0.14,
+     "p90_cm": 0.31,
+     "max_cm": 1.94
+    },
+    "ankles": {
+     "n": 1260,
+     "median_cm": 0.19,
+     "p90_cm": 0.32,
+     "max_cm": 0.71
+    },
+    "toes": {
+     "n": 1260,
+     "median_cm": 0.11,
+     "p90_cm": 0.19,
+     "max_cm": 1.94
+    }
+   }
+  },
+  "nothing hidden": {
+   "hidden": {
+    "all": null,
+    "ankles": null,
+    "toes": null
+   },
+   "shown": {
+    "all": {
+     "n": 124,
+     "median_cm": 0.15,
+     "p90_cm": 0.31,
+     "max_cm": 1.82
+    },
+    "ankles": {
+     "n": 62,
+     "median_cm": 0.19,
+     "p90_cm": 0.32,
+     "max_cm": 0.65
+    },
+    "toes": {
+     "n": 62,
+     "median_cm": 0.11,
+     "p90_cm": 0.19,
+     "max_cm": 1.82
+    }
+   }
+  }
+ },
+ "bone_length_change": {
+  "current": {
+   "all tests": {
+    "all bones": {
+     "sd_pct": {
+      "median": 0.13,
+      "worst": 3.7
+     },
+     "range_pct": {
+      "median": 0.61,
+      "worst": 11.06
+     }
+    },
+    "arm and leg bones": {
+     "sd_pct": {
+      "median": 0.12,
+      "worst": 0.19
+     },
+     "range_pct": {
+      "median": 0.5,
+      "worst": 0.84
+     }
+    },
+    "widest bone": "neck-head",
+    "median by bone, range_pct": {
+     "neck-head": 10.74,
+     "neck-left_shoulder": 7.23,
+     "neck-right_shoulder": 4.57,
+     "left_hip-right_hip": 7.56,
+     "left_shoulder-left_elbow": 0.48,
+     "left_elbow-left_wrist": 0.63,
+     "left_hip-left_knee": 0.43,
+     "left_knee-left_ankle": 0.49,
+     "left_ankle-left_toe": 0.48,
+     "right_shoulder-right_elbow": 0.68,
+     "right_elbow-right_wrist": 0.81,
+     "right_hip-right_knee": 0.51,
+     "right_knee-right_ankle": 0.54,
+     "right_ankle-right_toe": 0.48
+    }
+   },
+   "nothing hidden": {
+    "all bones": {
+     "sd_pct": {
+      "median": 0.13,
+      "worst": 3.6
+     },
+     "range_pct": {
+      "median": 0.58,
+      "worst": 10.73
+     }
+    },
+    "arm and leg bones": {
+     "sd_pct": {
+      "median": 0.12,
+      "worst": 0.19
+     },
+     "range_pct": {
+      "median": 0.5,
+      "worst": 0.81
+     }
+    },
+    "widest bone": "neck-head",
+    "median by bone, range_pct": {
+     "neck-head": 10.73,
+     "neck-left_shoulder": 7.23,
+     "neck-right_shoulder": 4.57,
+     "left_hip-right_hip": 7.56,
+     "left_shoulder-left_elbow": 0.48,
+     "left_elbow-left_wrist": 0.63,
+     "left_hip-left_knee": 0.43,
+     "left_knee-left_ankle": 0.49,
+     "left_ankle-left_toe": 0.48,
+     "right_shoulder-right_elbow": 0.68,
+     "right_elbow-right_wrist": 0.81,
+     "right_hip-right_knee": 0.51,
+     "right_knee-right_ankle": 0.54,
+     "right_ankle-right_toe": 0.48
+    }
+   }
+  },
+  "control": {
+   "all tests": {
+    "all bones": {
+     "sd_pct": {
+      "median": 0.17,
+      "worst": 4.59
+     },
+     "range_pct": {
+      "median": 0.71,
+      "worst": 13.9
+     }
+    },
+    "arm and leg bones": {
+     "sd_pct": {
+      "median": 0.13,
+      "worst": 0.2
+     },
+     "range_pct": {
+      "median": 0.56,
+      "worst": 0.84
+     }
+    },
+    "widest bone": "neck-head",
+    "median by bone, range_pct": {
+     "neck-head": 13.72,
+     "neck-left_shoulder": 7.5,
+     "neck-right_shoulder": 5.97,
+     "left_hip-right_hip": 11.03,
+     "left_shoulder-left_elbow": 0.69,
+     "left_elbow-left_wrist": 0.71,
+     "left_hip-left_knee": 0.45,
+     "left_knee-left_ankle": 0.5,
+     "left_ankle-left_toe": 0.35,
+     "right_shoulder-right_elbow": 0.8,
+     "right_elbow-right_wrist": 0.83,
+     "right_hip-right_knee": 0.57,
+     "right_knee-right_ankle": 0.44,
+     "right_ankle-right_toe": 0.44
+    }
+   },
+   "nothing hidden": {
+    "all bones": {
+     "sd_pct": {
+      "median": 0.16,
+      "worst": 4.54
+     },
+     "range_pct": {
+      "median": 0.7,
+      "worst": 13.72
+     }
+    },
+    "arm and leg bones": {
+     "sd_pct": {
+      "median": 0.13,
+      "worst": 0.2
+     },
+     "range_pct": {
+      "median": 0.54,
+      "worst": 0.83
+     }
+    },
+    "widest bone": "neck-head",
+    "median by bone, range_pct": {
+     "neck-head": 13.72,
+     "neck-left_shoulder": 7.5,
+     "neck-right_shoulder": 5.96,
+     "left_hip-right_hip": 11.02,
+     "left_shoulder-left_elbow": 0.69,
+     "left_elbow-left_wrist": 0.71,
+     "left_hip-left_knee": 0.45,
+     "left_knee-left_ankle": 0.51,
+     "left_ankle-left_toe": 0.35,
+     "right_shoulder-right_elbow": 0.8,
+     "right_elbow-right_wrist": 0.83,
+     "right_hip-right_knee": 0.57,
+     "right_knee-right_ankle": 0.45,
+     "right_ankle-right_toe": 0.45
+    }
+   }
+  },
+  "jointed": {
+   "all tests": {
+    "all bones": {
+     "sd_pct": {
+      "median": 0.0,
+      "worst": 0.0
+     },
+     "range_pct": {
+      "median": 0.0,
+      "worst": 0.0
+     }
+    },
+    "arm and leg bones": {
+     "sd_pct": {
+      "median": 0.0,
+      "worst": 0.0
+     },
+     "range_pct": {
+      "median": 0.0,
+      "worst": 0.0
+     }
+    },
+    "widest bone": "neck-right_shoulder",
+    "median by bone, range_pct": {
+     "neck-head": 0.0,
+     "neck-left_shoulder": 0.0,
+     "neck-right_shoulder": 0.0,
+     "left_hip-right_hip": 0.0,
+     "left_shoulder-left_elbow": 0.0,
+     "left_elbow-left_wrist": 0.0,
+     "left_hip-left_knee": 0.0,
+     "left_knee-left_ankle": 0.0,
+     "left_ankle-left_toe": 0.0,
+     "right_shoulder-right_elbow": 0.0,
+     "right_elbow-right_wrist": 0.0,
+     "right_hip-right_knee": 0.0,
+     "right_knee-right_ankle": 0.0,
+     "right_ankle-right_toe": 0.0
+    }
+   },
+   "nothing hidden": {
+    "all bones": {
+     "sd_pct": {
+      "median": 0.0,
+      "worst": 0.0
+     },
+     "range_pct": {
+      "median": 0.0,
+      "worst": 0.0
+     }
+    },
+    "arm and leg bones": {
+     "sd_pct": {
+      "median": 0.0,
+      "worst": 0.0
+     },
+     "range_pct": {
+      "median": 0.0,
+      "worst": 0.0
+     }
+    },
+    "widest bone": "neck-right_shoulder",
+    "median by bone, range_pct": {
+     "neck-head": 0.0,
+     "neck-left_shoulder": 0.0,
+     "neck-right_shoulder": 0.0,
+     "left_hip-right_hip": 0.0,
+     "left_shoulder-left_elbow": 0.0,
+     "left_elbow-left_wrist": 0.0,
+     "left_hip-left_knee": 0.0,
+     "left_knee-left_ankle": 0.0,
+     "left_ankle-left_toe": 0.0,
+     "right_shoulder-right_elbow": 0.0,
+     "right_elbow-right_wrist": 0.0,
+     "right_hip-right_knee": 0.0,
+     "right_knee-right_ankle": 0.0,
+     "right_ankle-right_toe": 0.0
+    }
+   }
+  }
+ },
+ "ankle_outside_limit": {
+  "limit_deg": [
+   60,
+   160
+  ],
+  "control": {
+   "right": {
+    "tests_outside": 89,
+    "tests": 103,
+    "tests_pct": 86.4,
+    "pairs_outside": 112,
+    "pairs": 3193,
+    "pairs_pct": 3.5,
+    "pairs_over_5deg_pct": 0.7,
+    "worst_excess_deg": 49.5,
+    "nothing_hidden": {
+     "tests_outside": 1,
+     "tests": 1,
+     "tests_pct": 100.0,
+     "pairs_outside": 1,
+     "pairs": 31,
+     "pairs_pct": 3.2,
+     "pairs_over_5deg_pct": 0.0,
+     "worst_excess_deg": 0.9
+    }
+   },
+   "left": {
+    "tests_outside": 10,
+    "tests": 103,
+    "tests_pct": 9.7,
+    "pairs_outside": 18,
+    "pairs": 3193,
+    "pairs_pct": 0.6,
+    "pairs_over_5deg_pct": 0.3,
+    "worst_excess_deg": 43.4,
+    "nothing_hidden": {
+     "tests_outside": 0,
+     "tests": 1,
+     "tests_pct": 0.0,
+     "pairs_outside": 0,
+     "pairs": 31,
+     "pairs_pct": 0.0,
+     "pairs_over_5deg_pct": 0.0,
+     "worst_excess_deg": 0.0
+    }
+   }
+  },
+  "jointed": {
+   "right": {
+    "tests_outside": 89,
+    "tests": 103,
+    "tests_pct": 86.4,
+    "pairs_outside": 104,
+    "pairs": 3193,
+    "pairs_pct": 3.3,
+    "pairs_over_5deg_pct": 0.0,
+    "worst_excess_deg": 0.4,
+    "nothing_hidden": {
+     "tests_outside": 1,
+     "tests": 1,
+     "tests_pct": 100.0,
+     "pairs_outside": 1,
+     "pairs": 31,
+     "pairs_pct": 3.2,
+     "pairs_over_5deg_pct": 0.0,
+     "worst_excess_deg": 0.1
+    }
+   },
+   "left": {
+    "tests_outside": 10,
+    "tests": 103,
+    "tests_pct": 9.7,
+    "pairs_outside": 14,
+    "pairs": 3193,
+    "pairs_pct": 0.4,
+    "pairs_over_5deg_pct": 0.0,
+    "worst_excess_deg": 0.4,
+    "nothing_hidden": {
+     "tests_outside": 0,
+     "tests": 1,
+     "tests_pct": 0.0,
+     "pairs_outside": 0,
+     "pairs": 31,
+     "pairs_pct": 0.0,
+     "pairs_over_5deg_pct": 0.0,
+     "worst_excess_deg": 0.0
+    }
+   }
+  }
+ }
+}
