@@ -46,9 +46,9 @@ PATHS = {
     "rest.alpha.fal.ai": ("/storage/upload/initiate",),
 }
 # The `roboflow` Python SDK, pointed at http://127.0.0.1:PORT/sdk/<host> by roboflow_sdk.py. Whole paths, not prefixes, and every call that
-# names a project works only on the unlabelled-joint experiment's own projects (training/exp_unlabelled). Reading and adding only: nothing
+# names a project works only on the unlabelled-joint experiment's own projects (training/exp_unlabelled) and the kick-pose fine-tune's (kick_pose_v1, approved 2026-12-23). Reading and adding only: nothing
 # that deletes, moves, cancels, or reaches keys, members or billing.
-_W, _P, _V, _ID = r"(?!(?:dataset|organizations|universe|vision-events|workspaces)(?:/|$))[a-z0-9][a-z0-9_-]*", r"unlabelled-exp-[ab](?:-[a-z0-9]+)*", r"[0-9]+", r"[A-Za-z0-9_-]+"
+_W, _P, _V, _ID = r"(?!(?:dataset|organizations|universe|vision-events|workspaces)(?:/|$))[a-z0-9][a-z0-9_-]*", r"(?:unlabelled-exp-[ab]|kick-pose-v[0-9]+[a-z]?)(?:-[a-z0-9]+)*", r"[0-9]+", r"[A-Za-z0-9_-]+"
 SDK_CALLS = {
     "api.roboflow.com": tuple((method, re.compile(pattern)) for method, pattern in (
         ("POST", "/"),                                              # which workspace is this key for
@@ -67,7 +67,8 @@ SDK_CALLS = {
         ("POST", "/%s/%s/%s/v2/trainings" % (_W, _P, _V)))),        # start a training: this spends credits
     "serverless.roboflow.com": tuple((method, re.compile(pattern)) for method, pattern in (
         ("POST", "/%s/%s" % (_P, _V)),                              # a trained model, by project and version
-        ("POST", "/%s/%s" % (_W, _P)))),                            # or by workspace and model name
+        ("POST", "/%s/%s" % (_W, _P)),                              # or by workspace and model name
+        ("POST", "/microsoft/coco-pose-detection-17-rfdetr-keypoint-preview-t[0-9]+"))),   # the stock RF-DETR keypoint model, to compare against
 }
 CAPS = {"openrouter": 300, "roboflow": 3000, "fal": 1500}
 
