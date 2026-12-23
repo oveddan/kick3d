@@ -1,0 +1,1556 @@
+{
+ "date": "2026-12-23",
+ "hosted_requests_total": 25,
+ "frames_sent_as": "64x36 PNG, base64",
+ "videos": {
+  "first_small_request": {
+   "video": "video/7fq5-PfVlCg/source.f299.mp4",
+   "frames": 6244,
+   "fps": 59.94005994005994,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://serverless.roboflow.com/workflows/run",
+     "sent_bytes": 1310743,
+     "status": 200,
+     "seconds": 10.66,
+     "received_bytes": 1322,
+     "headers": {
+      "content-type": "application/json",
+      "x-request-id": "b95ea600-cd1c-4a06-8f8e-dd7c85fc7dda"
+     }
+    }
+   ],
+   "per_run": [
+    {
+     "core": [
+      0,
+      200
+     ],
+     "frames_sent": 212,
+     "n_scores": [
+      200,
+      200
+     ],
+     "scores_differing": 199,
+     "max_score_diff": 0.048999999999999995,
+     "candidates_hosted": [
+      [
+       164,
+       "cut"
+      ]
+     ],
+     "candidates_local": [
+      [
+       164,
+       "cut"
+      ]
+     ]
+    }
+   ],
+   "total_seconds_incl_local_check": 10.7
+  },
+  "7fq5-PfVlCg": {
+   "video": "video/7fq5-PfVlCg/source.f299.mp4",
+   "frames": 6244,
+   "fps": 59.94005994005994,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://serverless.roboflow.com/workflows/run",
+     "sent_bytes": 3163393,
+     "status": 200,
+     "seconds": 7.45,
+     "received_bytes": 3086,
+     "headers": {
+      "content-type": "application/json",
+      "x-request-id": "dc43a2fc-a5fd-4f3a-b95e-c5b3f2573c63"
+     }
+    },
+    {
+     "method": "POST",
+     "url": "https://serverless.roboflow.com/workflows/run",
+     "sent_bytes": 3325804,
+     "status": 200,
+     "seconds": 2.04,
+     "received_bytes": 3081,
+     "headers": {
+      "content-type": "application/json",
+      "x-request-id": "8a1489b4-4fa4-430c-9c36-13383b16ad92"
+     }
+    },
+    {
+     "method": "POST",
+     "url": "https://serverless.roboflow.com/workflows/run",
+     "sent_bytes": 3977637,
+     "status": 200,
+     "seconds": 2.91,
+     "received_bytes": 3059,
+     "headers": {
+      "content-type": "application/json",
+      "x-request-id": "243d8f41-5acf-4cda-839a-158011ce835e"
+     }
+    },
+    {
+     "method": "POST",
+     "url": "https://serverless.roboflow.com/workflows/run",
+     "sent_bytes": 3564478,
+     "status": 200,
+     "seconds": 2.73,
+     "received_bytes": 3092,
+     "headers": {
+      "content-type": "application/json",
+      "x-request-id": "88381c2f-f178-44a1-9e43-f38408ed8a4e"
+     }
+    },
+    {
+     "method": "POST",
+     "url": "https://serverless.roboflow.com/workflows/run",
+     "sent_bytes": 3473934,
+     "status": 200,
+     "seconds": 3.71,
+     "received_bytes": 3137,
+     "headers": {
+      "content-type": "application/json",
+      "x-request-id": "7f5e4ec6-6fb7-45f5-82e2-775901ce42de"
+     }
+    },
+    {
+     "method": "POST",
+     "url": "https://serverless.roboflow.com/workflows/run",
+     "sent_bytes": 3608362,
+     "status": 200,
+     "seconds": 3.46,
+     "received_bytes": 3082,
+     "headers": {
+      "content-type": "application/json",
+      "x-request-id": "6d0f6cb3-c67c-45c0-9a01-a5a7b6999584"
+     }
+    },
+    {
+     "method": "POST",
+     "url": "https://serverless.roboflow.com/workflows/run",
+     "sent_bytes": 3453750,
+     "status": 200,
+     "seconds": 4.11,
+     "received_bytes": 3095,
+     "headers": {
+      "content-type": "application/json",
+      "x-request-id": "461995b9-668e-41bb-b752-5e501ef7347a"
+     }
+    },
+    {
+     "method": "POST",
+     "url": "https://serverless.roboflow.com/workflows/run",
+     "sent_bytes": 3549450,
+     "status": 200,
+     "seconds": 3.35,
+     "received_bytes": 3123,
+     "headers": {
+      "content-type": "application/json",
+      "x-request-id": "161e4019-f010-4bbd-9682-1a2602a81748"
+     }
+    },
+    {
+     "method": "POST",
+     "url": "https://serverless.roboflow.com/workflows/run",
+     "sent_bytes": 3017270,
+     "status": 200,
+     "seconds": 3.04,
+     "received_bytes": 3092,
+     "headers": {
+      "content-type": "application/json",
+      "x-request-id": "b7c1a00b-a4e4-49a8-96f2-c52a2b790ed3"
+     }
+    },
+    {
+     "method": "POST",
+     "url": "https://serverless.roboflow.com/workflows/run",
+     "sent_bytes": 3949242,
+     "status": 200,
+     "seconds": 3.6,
+     "received_bytes": 3069,
+     "headers": {
+      "content-type": "application/json",
+      "x-request-id": "245c860e-9690-4a52-b021-2939b85fc898"
+     }
+    },
+    {
+     "method": "POST",
+     "url": "https://serverless.roboflow.com/workflows/run",
+     "sent_bytes": 4027538,
+     "status": 200,
+     "seconds": 4.39,
+     "received_bytes": 3116,
+     "headers": {
+      "content-type": "application/json",
+      "x-request-id": "8a7f058c-5f00-4cb6-97b8-098d34a6c130"
+     }
+    },
+    {
+     "method": "POST",
+     "url": "https://serverless.roboflow.com/workflows/run",
+     "sent_bytes": 3480894,
+     "status": 200,
+     "seconds": 3.25,
+     "received_bytes": 3092,
+     "headers": {
+      "content-type": "application/json",
+      "x-request-id": "0b73f330-8ebe-4dba-960c-24d3b06320ac"
+     }
+    },
+    {
+     "method": "POST",
+     "url": "https://serverless.roboflow.com/workflows/run",
+     "sent_bytes": 1704072,
+     "status": 200,
+     "seconds": 2.68,
+     "received_bytes": 1549,
+     "headers": {
+      "content-type": "application/json",
+      "x-request-id": "898dcd5e-7e05-4c88-b922-6398719ad6f7"
+     }
+    }
+   ],
+   "per_run": [
+    {
+     "core": [
+      0,
+      500
+     ],
+     "frames_sent": 514,
+     "n_scores": [
+      500,
+      500
+     ],
+     "scores_differing": 499,
+     "max_score_diff": 0.05199999999999999,
+     "candidates_hosted": [
+      [
+       164,
+       "cut"
+      ]
+     ],
+     "candidates_local": [
+      [
+       164,
+       "cut"
+      ]
+     ]
+    },
+    {
+     "core": [
+      500,
+      1000
+     ],
+     "frames_sent": 528,
+     "n_scores": [
+      500,
+      500
+     ],
+     "scores_differing": 497,
+     "max_score_diff": 0.10400000000000004,
+     "candidates_hosted": [
+      [
+       888,
+       "cut"
+      ]
+     ],
+     "candidates_local": [
+      [
+       888,
+       "cut"
+      ]
+     ]
+    },
+    {
+     "core": [
+      1000,
+      1500
+     ],
+     "frames_sent": 528,
+     "n_scores": [
+      500,
+      500
+     ],
+     "scores_differing": 491,
+     "max_score_diff": 0.118,
+     "candidates_hosted": [],
+     "candidates_local": []
+    },
+    {
+     "core": [
+      1500,
+      2000
+     ],
+     "frames_sent": 528,
+     "n_scores": [
+      500,
+      500
+     ],
+     "scores_differing": 497,
+     "max_score_diff": 0.118,
+     "candidates_hosted": [
+      [
+       1564,
+       "cut"
+      ]
+     ],
+     "candidates_local": [
+      [
+       1564,
+       "cut"
+      ]
+     ]
+    },
+    {
+     "core": [
+      2000,
+      2500
+     ],
+     "frames_sent": 528,
+     "n_scores": [
+      500,
+      500
+     ],
+     "scores_differing": 497,
+     "max_score_diff": 0.123,
+     "candidates_hosted": [
+      [
+       2133,
+       "cut"
+      ],
+      [
+       2460,
+       "cut"
+      ]
+     ],
+     "candidates_local": [
+      [
+       2133,
+       "cut"
+      ],
+      [
+       2460,
+       "cut"
+      ]
+     ]
+    },
+    {
+     "core": [
+      2500,
+      3000
+     ],
+     "frames_sent": 528,
+     "n_scores": [
+      500,
+      500
+     ],
+     "scores_differing": 500,
+     "max_score_diff": 0.088,
+     "candidates_hosted": [
+      [
+       2861,
+       "cut"
+      ]
+     ],
+     "candidates_local": [
+      [
+       2861,
+       "cut"
+      ]
+     ]
+    },
+    {
+     "core": [
+      3000,
+      3500
+     ],
+     "frames_sent": 528,
+     "n_scores": [
+      500,
+      500
+     ],
+     "scores_differing": 500,
+     "max_score_diff": 0.12999999999999998,
+     "candidates_hosted": [
+      [
+       3192,
+       "cut"
+      ]
+     ],
+     "candidates_local": [
+      [
+       3192,
+       "cut"
+      ]
+     ]
+    },
+    {
+     "core": [
+      3500,
+      4000
+     ],
+     "frames_sent": 528,
+     "n_scores": [
+      500,
+      500
+     ],
+     "scores_differing": 498,
+     "max_score_diff": 0.068,
+     "candidates_hosted": [
+      [
+       3597,
+       "cut"
+      ],
+      [
+       3881,
+       "cut"
+      ]
+     ],
+     "candidates_local": [
+      [
+       3597,
+       "cut"
+      ],
+      [
+       3881,
+       "cut"
+      ]
+     ]
+    },
+    {
+     "core": [
+      4000,
+      4500
+     ],
+     "frames_sent": 528,
+     "n_scores": [
+      500,
+      500
+     ],
+     "scores_differing": 497,
+     "max_score_diff": 0.137,
+     "candidates_hosted": [
+      [
+       4199,
+       "cut"
+      ]
+     ],
+     "candidates_local": [
+      [
+       4199,
+       "cut"
+      ]
+     ]
+    },
+    {
+     "core": [
+      4500,
+      5000
+     ],
+     "frames_sent": 528,
+     "n_scores": [
+      500,
+      500
+     ],
+     "scores_differing": 496,
+     "max_score_diff": 0.101,
+     "candidates_hosted": [
+      [
+       4662,
+       "cut"
+      ]
+     ],
+     "candidates_local": [
+      [
+       4662,
+       "cut"
+      ]
+     ]
+    },
+    {
+     "core": [
+      5000,
+      5500
+     ],
+     "frames_sent": 528,
+     "n_scores": [
+      500,
+      500
+     ],
+     "scores_differing": 492,
+     "max_score_diff": 0.123,
+     "candidates_hosted": [
+      [
+       5092,
+       "cut"
+      ],
+      [
+       5403,
+       "dissolve"
+      ]
+     ],
+     "candidates_local": [
+      [
+       5092,
+       "cut"
+      ],
+      [
+       5403,
+       "dissolve"
+      ]
+     ]
+    },
+    {
+     "core": [
+      5500,
+      6000
+     ],
+     "frames_sent": 528,
+     "n_scores": [
+      500,
+      500
+     ],
+     "scores_differing": 498,
+     "max_score_diff": 0.10500000000000001,
+     "candidates_hosted": [
+      [
+       5644,
+       "cut"
+      ]
+     ],
+     "candidates_local": [
+      [
+       5644,
+       "cut"
+      ]
+     ]
+    },
+    {
+     "core": [
+      6000,
+      6244
+     ],
+     "frames_sent": 258,
+     "n_scores": [
+      244,
+      244
+     ],
+     "scores_differing": 244,
+     "max_score_diff": 0.033,
+     "candidates_hosted": [],
+     "candidates_local": []
+    }
+   ],
+   "total_seconds_incl_local_check": 47.4,
+   "hosted": {
+    "transitions": [
+     {
+      "first": 164,
+      "last": 164,
+      "type": "cut",
+      "score": null
+     },
+     {
+      "first": 888,
+      "last": 888,
+      "type": "cut",
+      "score": null
+     },
+     {
+      "first": 1564,
+      "last": 1564,
+      "type": "cut",
+      "score": null
+     },
+     {
+      "first": 2133,
+      "last": 2133,
+      "type": "cut",
+      "score": null
+     },
+     {
+      "first": 2460,
+      "last": 2460,
+      "type": "cut",
+      "score": null
+     },
+     {
+      "first": 2861,
+      "last": 2861,
+      "type": "cut",
+      "score": null
+     },
+     {
+      "first": 3192,
+      "last": 3192,
+      "type": "cut",
+      "score": null
+     },
+     {
+      "first": 3597,
+      "last": 3597,
+      "type": "cut",
+      "score": null
+     },
+     {
+      "first": 3881,
+      "last": 3881,
+      "type": "cut",
+      "score": null
+     },
+     {
+      "first": 4199,
+      "last": 4199,
+      "type": "cut",
+      "score": null
+     },
+     {
+      "first": 4662,
+      "last": 4662,
+      "type": "cut",
+      "score": null
+     },
+     {
+      "first": 5092,
+      "last": 5092,
+      "type": "cut",
+      "score": null
+     },
+     {
+      "first": 5403,
+      "last": 5403,
+      "type": "dissolve",
+      "score": null
+     },
+     {
+      "first": 5644,
+      "last": 5644,
+      "type": "cut",
+      "score": null
+     }
+    ],
+    "score": {
+     "tp": 14,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tolerance_frames": 5,
+     "per_type": {
+      "cut": {
+       "labelled": 13,
+       "found": 13
+      },
+      "dissolve": {
+       "labelled": 1,
+       "found": 1
+      }
+     },
+     "cut_boundary_errors": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "misses": [],
+     "false_alarms": []
+    }
+   },
+   "local": {
+    "transitions": [
+     {
+      "first": 164,
+      "last": 164,
+      "type": "cut",
+      "score": null
+     },
+     {
+      "first": 888,
+      "last": 888,
+      "type": "cut",
+      "score": null
+     },
+     {
+      "first": 1564,
+      "last": 1564,
+      "type": "cut",
+      "score": null
+     },
+     {
+      "first": 2133,
+      "last": 2133,
+      "type": "cut",
+      "score": null
+     },
+     {
+      "first": 2460,
+      "last": 2460,
+      "type": "cut",
+      "score": null
+     },
+     {
+      "first": 2861,
+      "last": 2861,
+      "type": "cut",
+      "score": null
+     },
+     {
+      "first": 3192,
+      "last": 3192,
+      "type": "cut",
+      "score": null
+     },
+     {
+      "first": 3597,
+      "last": 3597,
+      "type": "cut",
+      "score": null
+     },
+     {
+      "first": 3881,
+      "last": 3881,
+      "type": "cut",
+      "score": null
+     },
+     {
+      "first": 4199,
+      "last": 4199,
+      "type": "cut",
+      "score": null
+     },
+     {
+      "first": 4662,
+      "last": 4662,
+      "type": "cut",
+      "score": null
+     },
+     {
+      "first": 5092,
+      "last": 5092,
+      "type": "cut",
+      "score": null
+     },
+     {
+      "first": 5403,
+      "last": 5403,
+      "type": "dissolve",
+      "score": null
+     },
+     {
+      "first": 5644,
+      "last": 5644,
+      "type": "cut",
+      "score": null
+     }
+    ],
+    "score": {
+     "tp": 14,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tolerance_frames": 5,
+     "per_type": {
+      "cut": {
+       "labelled": 13,
+       "found": 13
+      },
+      "dissolve": {
+       "labelled": 1,
+       "found": 1
+      }
+     },
+     "cut_boundary_errors": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "misses": [],
+     "false_alarms": []
+    }
+   },
+   "only_hosted": [],
+   "only_local": [],
+   "sandbox_imitation": {
+    "candidates_equal_hosted": true,
+    "transitions_equal_hosted": true
+   }
+  },
+  "pulisic-bicycle-kick": {
+   "video": "video/pulisic-bicycle-kick.mp4",
+   "frames": 5310,
+   "fps": 60.0,
+   "requests": [
+    {
+     "method": "POST",
+     "url": "https://serverless.roboflow.com/workflows/run",
+     "sent_bytes": 3444296,
+     "status": 200,
+     "seconds": 6.77,
+     "received_bytes": 3061,
+     "headers": {
+      "content-type": "application/json",
+      "x-request-id": "94821fcf-963d-44ef-832f-1dbc1d9bd5ad"
+     }
+    },
+    {
+     "method": "POST",
+     "url": "https://serverless.roboflow.com/workflows/run",
+     "sent_bytes": 3713103,
+     "status": 200,
+     "seconds": 3.2,
+     "received_bytes": 3107,
+     "headers": {
+      "content-type": "application/json",
+      "x-request-id": "2d915a89-e3fc-4e27-8ebc-29d8d3a95b0e"
+     }
+    },
+    {
+     "method": "POST",
+     "url": "https://serverless.roboflow.com/workflows/run",
+     "sent_bytes": 4073792,
+     "status": 200,
+     "seconds": 3.02,
+     "received_bytes": 3123,
+     "headers": {
+      "content-type": "application/json",
+      "x-request-id": "cf325b60-6d5e-44cb-a633-45e6c2f0d224"
+     }
+    },
+    {
+     "method": "POST",
+     "url": "https://serverless.roboflow.com/workflows/run",
+     "sent_bytes": 3881677,
+     "status": 200,
+     "seconds": 3.48,
+     "received_bytes": 3215,
+     "headers": {
+      "content-type": "application/json",
+      "x-request-id": "f92b2747-d301-44c6-a67d-44b2a6546d50"
+     }
+    },
+    {
+     "method": "POST",
+     "url": "https://serverless.roboflow.com/workflows/run",
+     "sent_bytes": 3709001,
+     "status": 200,
+     "seconds": 4.93,
+     "received_bytes": 3050,
+     "headers": {
+      "content-type": "application/json",
+      "x-request-id": "db95d66c-4cea-4002-91b7-054f98b9556e"
+     }
+    },
+    {
+     "method": "POST",
+     "url": "https://serverless.roboflow.com/workflows/run",
+     "sent_bytes": 3597605,
+     "status": 200,
+     "seconds": 3.12,
+     "received_bytes": 3087,
+     "headers": {
+      "content-type": "application/json",
+      "x-request-id": "910ccc98-186f-4527-ae1c-18c1370c207f"
+     }
+    },
+    {
+     "method": "POST",
+     "url": "https://serverless.roboflow.com/workflows/run",
+     "sent_bytes": 3523889,
+     "status": 200,
+     "seconds": 3.72,
+     "received_bytes": 3092,
+     "headers": {
+      "content-type": "application/json",
+      "x-request-id": "c7fef187-95f9-4cba-9d76-feddbceb7b58"
+     }
+    },
+    {
+     "method": "POST",
+     "url": "https://serverless.roboflow.com/workflows/run",
+     "sent_bytes": 3837213,
+     "status": 200,
+     "seconds": 3.05,
+     "received_bytes": 3083,
+     "headers": {
+      "content-type": "application/json",
+      "x-request-id": "e59c5e5b-3fec-41fd-bab2-74079f96fbbe"
+     }
+    },
+    {
+     "method": "POST",
+     "url": "https://serverless.roboflow.com/workflows/run",
+     "sent_bytes": 3763153,
+     "status": 200,
+     "seconds": 3.97,
+     "received_bytes": 3084,
+     "headers": {
+      "content-type": "application/json",
+      "x-request-id": "6e6a66e9-92e9-4fa9-937f-107742207ec4"
+     }
+    },
+    {
+     "method": "POST",
+     "url": "https://serverless.roboflow.com/workflows/run",
+     "sent_bytes": 3741669,
+     "status": 200,
+     "seconds": 3.4,
+     "received_bytes": 3135,
+     "headers": {
+      "content-type": "application/json",
+      "x-request-id": "5032ffce-bca4-401d-9ccc-8e37142616c8"
+     }
+    },
+    {
+     "method": "POST",
+     "url": "https://serverless.roboflow.com/workflows/run",
+     "sent_bytes": 2377121,
+     "status": 200,
+     "seconds": 2.17,
+     "received_bytes": 1933,
+     "headers": {
+      "content-type": "application/json",
+      "x-request-id": "68e34e7d-571d-4140-b128-bae641bb381c"
+     }
+    }
+   ],
+   "per_run": [
+    {
+     "core": [
+      0,
+      500
+     ],
+     "frames_sent": 514,
+     "n_scores": [
+      500,
+      500
+     ],
+     "scores_differing": 499,
+     "max_score_diff": 0.061000000000000006,
+     "candidates_hosted": [],
+     "candidates_local": []
+    },
+    {
+     "core": [
+      500,
+      1000
+     ],
+     "frames_sent": 528,
+     "n_scores": [
+      500,
+      500
+     ],
+     "scores_differing": 495,
+     "max_score_diff": 0.16100000000000003,
+     "candidates_hosted": [
+      [
+       524,
+       "cut"
+      ],
+      [
+       880,
+       "cut"
+      ]
+     ],
+     "candidates_local": [
+      [
+       524,
+       "cut"
+      ],
+      [
+       880,
+       "cut"
+      ]
+     ]
+    },
+    {
+     "core": [
+      1000,
+      1500
+     ],
+     "frames_sent": 528,
+     "n_scores": [
+      500,
+      500
+     ],
+     "scores_differing": 493,
+     "max_score_diff": 0.17400000000000004,
+     "candidates_hosted": [
+      [
+       1205,
+       "cut"
+      ],
+      [
+       1380,
+       "cut"
+      ]
+     ],
+     "candidates_local": [
+      [
+       1205,
+       "cut"
+      ],
+      [
+       1380,
+       "cut"
+      ]
+     ]
+    },
+    {
+     "core": [
+      1500,
+      2000
+     ],
+     "frames_sent": 528,
+     "n_scores": [
+      500,
+      500
+     ],
+     "scores_differing": 496,
+     "max_score_diff": 0.252,
+     "candidates_hosted": [
+      [
+       1524,
+       "cut"
+      ],
+      [
+       1846,
+       "cut"
+      ],
+      [
+       1848,
+       "cut"
+      ],
+      [
+       1850,
+       "cut"
+      ],
+      [
+       1852,
+       "cut"
+      ],
+      [
+       1854,
+       "cut"
+      ],
+      [
+       1886,
+       "cut"
+      ],
+      [
+       1888,
+       "cut"
+      ],
+      [
+       1890,
+       "cut"
+      ]
+     ],
+     "candidates_local": [
+      [
+       1524,
+       "cut"
+      ],
+      [
+       1846,
+       "cut"
+      ],
+      [
+       1848,
+       "cut"
+      ],
+      [
+       1850,
+       "cut"
+      ],
+      [
+       1852,
+       "cut"
+      ],
+      [
+       1854,
+       "cut"
+      ],
+      [
+       1884,
+       "cut"
+      ],
+      [
+       1886,
+       "cut"
+      ],
+      [
+       1888,
+       "cut"
+      ],
+      [
+       1890,
+       "cut"
+      ]
+     ]
+    },
+    {
+     "core": [
+      2000,
+      2500
+     ],
+     "frames_sent": 528,
+     "n_scores": [
+      500,
+      500
+     ],
+     "scores_differing": 490,
+     "max_score_diff": 0.132,
+     "candidates_hosted": [],
+     "candidates_local": []
+    },
+    {
+     "core": [
+      2500,
+      3000
+     ],
+     "frames_sent": 528,
+     "n_scores": [
+      500,
+      500
+     ],
+     "scores_differing": 498,
+     "max_score_diff": 0.099,
+     "candidates_hosted": [
+      [
+       2802,
+       "dissolve"
+      ]
+     ],
+     "candidates_local": [
+      [
+       2802,
+       "dissolve"
+      ]
+     ]
+    },
+    {
+     "core": [
+      3000,
+      3500
+     ],
+     "frames_sent": 528,
+     "n_scores": [
+      500,
+      500
+     ],
+     "scores_differing": 497,
+     "max_score_diff": 0.08500000000000002,
+     "candidates_hosted": [
+      [
+       3356,
+       "dissolve"
+      ]
+     ],
+     "candidates_local": [
+      [
+       3357,
+       "dissolve"
+      ]
+     ]
+    },
+    {
+     "core": [
+      3500,
+      4000
+     ],
+     "frames_sent": 528,
+     "n_scores": [
+      500,
+      500
+     ],
+     "scores_differing": 494,
+     "max_score_diff": 0.12399999999999997,
+     "candidates_hosted": [
+      [
+       3791,
+       "dissolve"
+      ]
+     ],
+     "candidates_local": [
+      [
+       3791,
+       "dissolve"
+      ]
+     ]
+    },
+    {
+     "core": [
+      4000,
+      4500
+     ],
+     "frames_sent": 528,
+     "n_scores": [
+      500,
+      500
+     ],
+     "scores_differing": 495,
+     "max_score_diff": 0.144,
+     "candidates_hosted": [
+      [
+       4229,
+       "dissolve"
+      ]
+     ],
+     "candidates_local": [
+      [
+       4229,
+       "dissolve"
+      ]
+     ]
+    },
+    {
+     "core": [
+      4500,
+      5000
+     ],
+     "frames_sent": 528,
+     "n_scores": [
+      500,
+      500
+     ],
+     "scores_differing": 496,
+     "max_score_diff": 0.10200000000000001,
+     "candidates_hosted": [
+      [
+       4589,
+       "dissolve"
+      ],
+      [
+       4946,
+       "dissolve"
+      ]
+     ],
+     "candidates_local": [
+      [
+       4585,
+       "dissolve"
+      ],
+      [
+       4946,
+       "dissolve"
+      ]
+     ]
+    },
+    {
+     "core": [
+      5000,
+      5310
+     ],
+     "frames_sent": 324,
+     "n_scores": [
+      310,
+      310
+     ],
+     "scores_differing": 306,
+     "max_score_diff": 0.08199999999999999,
+     "candidates_hosted": [],
+     "candidates_local": []
+    }
+   ],
+   "total_seconds_incl_local_check": 41.4,
+   "hosted": {
+    "transitions": [
+     {
+      "first": 524,
+      "last": 524,
+      "type": "cut",
+      "score": null
+     },
+     {
+      "first": 880,
+      "last": 880,
+      "type": "cut",
+      "score": null
+     },
+     {
+      "first": 1205,
+      "last": 1205,
+      "type": "cut",
+      "score": null
+     },
+     {
+      "first": 1380,
+      "last": 1380,
+      "type": "cut",
+      "score": null
+     },
+     {
+      "first": 1524,
+      "last": 1524,
+      "type": "cut",
+      "score": null
+     },
+     {
+      "first": 1846,
+      "last": 1846,
+      "type": "cut",
+      "score": null
+     },
+     {
+      "first": 1886,
+      "last": 1886,
+      "type": "cut",
+      "score": null
+     },
+     {
+      "first": 2802,
+      "last": 2802,
+      "type": "dissolve",
+      "score": null
+     },
+     {
+      "first": 3356,
+      "last": 3356,
+      "type": "dissolve",
+      "score": null
+     },
+     {
+      "first": 3791,
+      "last": 3791,
+      "type": "dissolve",
+      "score": null
+     },
+     {
+      "first": 4229,
+      "last": 4229,
+      "type": "dissolve",
+      "score": null
+     },
+     {
+      "first": 4589,
+      "last": 4589,
+      "type": "dissolve",
+      "score": null
+     },
+     {
+      "first": 4946,
+      "last": 4946,
+      "type": "dissolve",
+      "score": null
+     }
+    ],
+    "score": {
+     "tp": 12,
+     "fp": 1,
+     "fn": 0,
+     "precision": 0.9230769230769231,
+     "recall": 1.0,
+     "f1": 0.96,
+     "tolerance_frames": 5,
+     "per_type": {
+      "cut": {
+       "labelled": 5,
+       "found": 5
+      },
+      "sting": {
+       "labelled": 1,
+       "found": 1
+      },
+      "dissolve": {
+       "labelled": 6,
+       "found": 6
+      }
+     },
+     "cut_boundary_errors": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "misses": [],
+     "false_alarms": [
+      {
+       "type": "cut",
+       "first": 1886,
+       "last": 1886,
+       "score": null
+      }
+     ]
+    }
+   },
+   "local": {
+    "transitions": [
+     {
+      "first": 524,
+      "last": 524,
+      "type": "cut",
+      "score": null
+     },
+     {
+      "first": 880,
+      "last": 880,
+      "type": "cut",
+      "score": null
+     },
+     {
+      "first": 1205,
+      "last": 1205,
+      "type": "cut",
+      "score": null
+     },
+     {
+      "first": 1380,
+      "last": 1380,
+      "type": "cut",
+      "score": null
+     },
+     {
+      "first": 1524,
+      "last": 1524,
+      "type": "cut",
+      "score": null
+     },
+     {
+      "first": 1846,
+      "last": 1846,
+      "type": "cut",
+      "score": null
+     },
+     {
+      "first": 1884,
+      "last": 1884,
+      "type": "cut",
+      "score": null
+     },
+     {
+      "first": 2802,
+      "last": 2802,
+      "type": "dissolve",
+      "score": null
+     },
+     {
+      "first": 3357,
+      "last": 3357,
+      "type": "dissolve",
+      "score": null
+     },
+     {
+      "first": 3791,
+      "last": 3791,
+      "type": "dissolve",
+      "score": null
+     },
+     {
+      "first": 4229,
+      "last": 4229,
+      "type": "dissolve",
+      "score": null
+     },
+     {
+      "first": 4585,
+      "last": 4585,
+      "type": "dissolve",
+      "score": null
+     },
+     {
+      "first": 4946,
+      "last": 4946,
+      "type": "dissolve",
+      "score": null
+     }
+    ],
+    "score": {
+     "tp": 12,
+     "fp": 1,
+     "fn": 0,
+     "precision": 0.9230769230769231,
+     "recall": 1.0,
+     "f1": 0.96,
+     "tolerance_frames": 5,
+     "per_type": {
+      "cut": {
+       "labelled": 5,
+       "found": 5
+      },
+      "sting": {
+       "labelled": 1,
+       "found": 1
+      },
+      "dissolve": {
+       "labelled": 6,
+       "found": 6
+      }
+     },
+     "cut_boundary_errors": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "misses": [],
+     "false_alarms": [
+      {
+       "type": "cut",
+       "first": 1846,
+       "last": 1846,
+       "score": null
+      }
+     ]
+    }
+   },
+   "only_hosted": [
+    [
+     1886,
+     "cut"
+    ],
+    [
+     3356,
+     "dissolve"
+    ],
+    [
+     4589,
+     "dissolve"
+    ]
+   ],
+   "only_local": [
+    [
+     1884,
+     "cut"
+    ],
+    [
+     3357,
+     "dissolve"
+    ],
+    [
+     4585,
+     "dissolve"
+    ]
+   ],
+   "sandbox_imitation": {
+    "candidates_equal_hosted": true,
+    "transitions_equal_hosted": true
+   }
+  }
+ }
+}

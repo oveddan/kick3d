@@ -72,6 +72,15 @@
         "explorer/serve.py"
       ],
       "port": 8780
+    },
+    {
+      "name": "live",
+      "runtimeExecutable": "workflow/.venv/bin/python",
+      "runtimeArgs": [
+        "-B",
+        "explorer/serve_live.py"
+      ],
+      "port": 8781
     }
   ]
 }

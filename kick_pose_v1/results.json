@@ -1,0 +1,1563 @@
+{
+ "units": "% of his height (head centre to ankles)",
+ "A": {
+  "upright/ankle/all": {
+   "new": {
+    "n": 24,
+    "median": 24.5,
+    "p90": 51.4,
+    "over10": 22
+   },
+   "stock": {
+    "n": 24,
+    "median": 4.0,
+    "p90": 72.4,
+    "over10": 10
+   },
+   "new_minus_stock": {
+    "points": 24,
+    "pictures": 12,
+    "median": 15.4,
+    "ci90": [
+     4.0,
+     23.4
+    ],
+    "verdict": "worse"
+   }
+  },
+  "upright/ankle/near": {
+   "new": {
+    "n": 6,
+    "median": 32.6,
+    "p90": 53.9,
+    "over10": 6
+   },
+   "stock": {
+    "n": 6,
+    "median": 25.5,
+    "p90": 87.4,
+    "over10": 4
+   },
+   "new_minus_stock": {
+    "points": 6,
+    "pictures": 3,
+    "median": 16.0,
+    "ci90": [
+     -23.5,
+     28.4
+    ],
+    "verdict": "cannot tell"
+   }
+  },
+  "upright/ankle/rest": {
+   "new": {
+    "n": 18,
+    "median": 23.1,
+    "p90": 44.4,
+    "over10": 16
+   },
+   "stock": {
+    "n": 18,
+    "median": 2.1,
+    "p90": 54.0,
+    "over10": 6
+   },
+   "new_minus_stock": {
+    "points": 18,
+    "pictures": 9,
+    "median": 15.4,
+    "ci90": [
+     -1.3,
+     24.1
+    ],
+    "verdict": "cannot tell"
+   }
+  },
+  "upright/toe/all": {
+   "new": {
+    "n": 21,
+    "median": 38.4,
+    "p90": 80.8,
+    "over10": 21
+   },
+   "stock": {
+    "n": 0
+   },
+   "new_minus_stock": null
+  },
+  "upright/toe/near": {
+   "new": {
+    "n": 4,
+    "median": 82.0,
+    "p90": 87.2,
+    "over10": 4
+   },
+   "stock": {
+    "n": 0
+   },
+   "new_minus_stock": null
+  },
+  "upright/toe/rest": {
+   "new": {
+    "n": 17,
+    "median": 27.1,
+    "p90": 64.2,
+    "over10": 17
+   },
+   "stock": {
+    "n": 0
+   },
+   "new_minus_stock": null
+  },
+  "best/ankle/all": {
+   "new": {
+    "n": 24,
+    "median": 24.6,
+    "p90": 65.9,
+    "over10": 19
+   },
+   "stock": {
+    "n": 24,
+    "median": 6.0,
+    "p90": 72.4,
+    "over10": 10
+   },
+   "new_minus_stock": {
+    "points": 24,
+    "pictures": 12,
+    "median": 11.9,
+    "ci90": [
+     0.4,
+     21.6
+    ],
+    "verdict": "worse"
+   }
+  },
+  "best/ankle/near": {
+   "new": {
+    "n": 6,
+    "median": 38.7,
+    "p90": 77.2,
+    "over10": 4
+   },
+   "stock": {
+    "n": 6,
+    "median": 25.5,
+    "p90": 87.4,
+    "over10": 4
+   },
+   "new_minus_stock": {
+    "points": 6,
+    "pictures": 3,
+    "median": -6.2,
+    "ci90": [
+     -13.0,
+     10.7
+    ],
+    "verdict": "cannot tell"
+   }
+  },
+  "best/ankle/rest": {
+   "new": {
+    "n": 18,
+    "median": 23.3,
+    "p90": 46.1,
+    "over10": 15
+   },
+   "stock": {
+    "n": 18,
+    "median": 2.1,
+    "p90": 48.8,
+    "over10": 6
+   },
+   "new_minus_stock": {
+    "points": 18,
+    "pictures": 9,
+    "median": 12.5,
+    "ci90": [
+     5.9,
+     22.2
+    ],
+    "verdict": "worse"
+   }
+  },
+  "best/toe/all": {
+   "new": {
+    "n": 21,
+    "median": 37.9,
+    "p90": 66.1,
+    "over10": 20
+   },
+   "stock": {
+    "n": 0
+   },
+   "new_minus_stock": null
+  },
+  "best/toe/near": {
+   "new": {
+    "n": 4,
+    "median": 29.0,
+    "p90": 38.2,
+    "over10": 4
+   },
+   "stock": {
+    "n": 0
+   },
+   "new_minus_stock": null
+  },
+  "best/toe/rest": {
+   "new": {
+    "n": 17,
+    "median": 45.7,
+    "p90": 71.6,
+    "over10": 16
+   },
+   "stock": {
+    "n": 0
+   },
+   "new_minus_stock": null
+  }
+ },
+ "B": {
+  "head": {
+   "new": {
+    "n": 31,
+    "median": 4.3,
+    "p90": 16.8,
+    "over10": 9
+   },
+   "stock": {
+    "n": 31,
+    "median": 7.8,
+    "p90": 26.1,
+    "over10": 7
+   },
+   "new_minus_stock": {
+    "points": 31,
+    "pictures": 31,
+    "median": -3.1,
+    "ci90": [
+     -5.8,
+     -0.7
+    ],
+    "verdict": "better"
+   }
+  },
+  "neck": {
+   "new": {
+    "n": 31,
+    "median": 3.6,
+    "p90": 11.4,
+    "over10": 5
+   },
+   "stock": {
+    "n": 0
+   },
+   "new_minus_stock": null
+  },
+  "arms": {
+   "new": {
+    "n": 186,
+    "median": 13.1,
+    "p90": 32.0,
+    "over10": 127
+   },
+   "stock": {
+    "n": 186,
+    "median": 5.0,
+    "p90": 46.2,
+    "over10": 71
+   },
+   "new_minus_stock": {
+    "points": 186,
+    "pictures": 31,
+    "median": 5.0,
+    "ci90": [
+     0.4,
+     8.0
+    ],
+    "verdict": "worse"
+   }
+  },
+  "hips": {
+   "new": {
+    "n": 62,
+    "median": 7.1,
+    "p90": 16.2,
+    "over10": 20
+   },
+   "stock": {
+    "n": 62,
+    "median": 7.0,
+    "p90": 16.4,
+    "over10": 20
+   },
+   "new_minus_stock": {
+    "points": 62,
+    "pictures": 31,
+    "median": -0.0,
+    "ci90": [
+     -1.0,
+     1.3
+    ],
+    "verdict": "cannot tell"
+   }
+  },
+  "knees": {
+   "new": {
+    "n": 62,
+    "median": 14.9,
+    "p90": 27.0,
+    "over10": 41
+   },
+   "stock": {
+    "n": 62,
+    "median": 12.4,
+    "p90": 38.4,
+    "over10": 34
+   },
+   "new_minus_stock": {
+    "points": 62,
+    "pictures": 31,
+    "median": 1.2,
+    "ci90": [
+     -3.9,
+     8.9
+    ],
+    "verdict": "cannot tell"
+   }
+  },
+  "ankles": {
+   "new": {
+    "n": 14,
+    "median": 22.7,
+    "p90": 49.7,
+    "over10": 13
+   },
+   "stock": {
+    "n": 14,
+    "median": 7.0,
+    "p90": 65.1,
+    "over10": 6
+   },
+   "new_minus_stock": {
+    "points": 14,
+    "pictures": 13,
+    "median": 12.1,
+    "ci90": [
+     5.3,
+     25.1
+    ],
+    "verdict": "worse"
+   }
+  },
+  "toes": {
+   "new": {
+    "n": 11,
+    "median": 20.5,
+    "p90": 52.4,
+    "over10": 10
+   },
+   "stock": {
+    "n": 0
+   },
+   "new_minus_stock": null
+  },
+  "shoulders_to_ankles": {
+   "new": {
+    "n": 324,
+    "median": 12.5,
+    "p90": 30.3,
+    "over10": 201
+   },
+   "stock": {
+    "n": 324,
+    "median": 6.6,
+    "p90": 38.9,
+    "over10": 131
+   },
+   "new_minus_stock": {
+    "points": 324,
+    "pictures": 31,
+    "median": 2.7,
+    "ci90": [
+     -0.5,
+     5.3
+    ],
+    "verdict": "cannot tell"
+   }
+  }
+ },
+ "C": {
+  "crops": 30,
+  "counts": {
+   "stock": {
+    "any_person_over_05": 27,
+    "kicker_over_05": 25,
+    "kicker_found_over_005": 29
+   },
+   "new": {
+    "any_person_over_05": 27,
+    "kicker_over_05": 27,
+    "kicker_found_over_005": 30
+   }
+  },
+  "per_crop": {
+   "yamal_734_-10.jpg": {
+    "stock": {
+     "top": 0.729,
+     "kicker": 0.729
+    },
+    "new": {
+     "top": 0.555,
+     "kicker": 0.555
+    }
+   },
+   "yamal_734_+0.jpg": {
+    "stock": {
+     "top": 0.758,
+     "kicker": 0.758
+    },
+    "new": {
+     "top": 0.706,
+     "kicker": 0.706
+    }
+   },
+   "yamal_734_+10.jpg": {
+    "stock": {
+     "top": 0.651,
+     "kicker": 0.651
+    },
+    "new": {
+     "top": 0.702,
+     "kicker": 0.702
+    }
+   },
+   "yamal_1832_-10.jpg": {
+    "stock": {
+     "top": 0.775,
+     "kicker": 0.775
+    },
+    "new": {
+     "top": 0.74,
+     "kicker": 0.74
+    }
+   },
+   "yamal_1832_+0.jpg": {
+    "stock": {
+     "top": 0.808,
+     "kicker": 0.808
+    },
+    "new": {
+     "top": 0.732,
+     "kicker": 0.732
+    }
+   },
+   "yamal_1832_+10.jpg": {
+    "stock": {
+     "top": 0.772,
+     "kicker": 0.736
+    },
+    "new": {
+     "top": 0.72,
+     "kicker": 0.72
+    }
+   },
+   "yamal_2323_-10.jpg": {
+    "stock": {
+     "top": 0.669,
+     "kicker": 0.669
+    },
+    "new": {
+     "top": 0.664,
+     "kicker": 0.664
+    }
+   },
+   "yamal_2323_+0.jpg": {
+    "stock": {
+     "top": 0.702,
+     "kicker": 0.702
+    },
+    "new": {
+     "top": 0.693,
+     "kicker": 0.693
+    }
+   },
+   "yamal_2323_+10.jpg": {
+    "stock": {
+     "top": 0.66,
+     "kicker": 0.606
+    },
+    "new": {
+     "top": 0.704,
+     "kicker": 0.704
+    }
+   },
+   "yamal_2473_-10.jpg": {
+    "stock": {
+     "top": 0.607,
+     "kicker": 0.554
+    },
+    "new": {
+     "top": 0.463,
+     "kicker": 0.463
+    }
+   },
+   "yamal_2473_+0.jpg": {
+    "stock": {
+     "top": 0.578,
+     "kicker": 0.578
+    },
+    "new": {
+     "top": 0.579,
+     "kicker": 0.579
+    }
+   },
+   "yamal_2473_+10.jpg": {
+    "stock": {
+     "top": 0.508,
+     "kicker": 0.39
+    },
+    "new": {
+     "top": 0.162,
+     "kicker": 0.162
+    }
+   },
+   "yamal_3067_-10.jpg": {
+    "stock": {
+     "top": 0.684,
+     "kicker": 0.628
+    },
+    "new": {
+     "top": 0.693,
+     "kicker": 0.693
+    }
+   },
+   "yamal_3067_+0.jpg": {
+    "stock": {
+     "top": 0.56,
+     "kicker": 0.56
+    },
+    "new": {
+     "top": 0.63,
+     "kicker": 0.63
+    }
+   },
+   "yamal_3067_+10.jpg": {
+    "stock": {
+     "top": 0.579,
+     "kicker": 0.489
+    },
+    "new": {
+     "top": 0.694,
+     "kicker": 0.694
+    }
+   },
+   "yamal_3252_-10.jpg": {
+    "stock": {
+     "top": 0.809,
+     "kicker": 0.809
+    },
+    "new": {
+     "top": 0.734,
+     "kicker": 0.734
+    }
+   },
+   "yamal_3252_+0.jpg": {
+    "stock": {
+     "top": 0.816,
+     "kicker": 0.816
+    },
+    "new": {
+     "top": 0.732,
+     "kicker": 0.732
+    }
+   },
+   "yamal_3252_+10.jpg": {
+    "stock": {
+     "top": 0.785,
+     "kicker": 0.785
+    },
+    "new": {
+     "top": 0.746,
+     "kicker": 0.746
+    }
+   },
+   "yamal_3737_-10.jpg": {
+    "stock": {
+     "top": 0.697,
+     "kicker": 0.697
+    },
+    "new": {
+     "top": 0.682,
+     "kicker": 0.682
+    }
+   },
+   "yamal_3737_+0.jpg": {
+    "stock": {
+     "top": 0.662,
+     "kicker": 0.662
+    },
+    "new": {
+     "top": 0.693,
+     "kicker": 0.693
+    }
+   },
+   "yamal_3737_+10.jpg": {
+    "stock": {
+     "top": 0.555,
+     "kicker": 0.555
+    },
+    "new": {
+     "top": 0.698,
+     "kicker": 0.698
+    }
+   },
+   "yamal_4000_-10.jpg": {
+    "stock": {
+     "top": 0,
+     "kicker": null
+    },
+    "new": {
+     "top": 0.267,
+     "kicker": 0.267
+    }
+   },
+   "yamal_4000_+0.jpg": {
+    "stock": {
+     "top": 0.359,
+     "kicker": 0.359
+    },
+    "new": {
+     "top": 0.625,
+     "kicker": 0.625
+    }
+   },
+   "yamal_4000_+10.jpg": {
+    "stock": {
+     "top": 0.354,
+     "kicker": 0.354
+    },
+    "new": {
+     "top": 0.637,
+     "kicker": 0.637
+    }
+   },
+   "yamal_4276_-10.jpg": {
+    "stock": {
+     "top": 0.785,
+     "kicker": 0.785
+    },
+    "new": {
+     "top": 0.738,
+     "kicker": 0.738
+    }
+   },
+   "yamal_4276_+0.jpg": {
+    "stock": {
+     "top": 0.777,
+     "kicker": 0.777
+    },
+    "new": {
+     "top": 0.731,
+     "kicker": 0.731
+    }
+   },
+   "yamal_4276_+10.jpg": {
+    "stock": {
+     "top": 0.696,
+     "kicker": 0.696
+    },
+    "new": {
+     "top": 0.735,
+     "kicker": 0.735
+    }
+   },
+   "yamal_4739_-10.jpg": {
+    "stock": {
+     "top": 0.766,
+     "kicker": 0.766
+    },
+    "new": {
+     "top": 0.693,
+     "kicker": 0.693
+    }
+   },
+   "yamal_4739_+0.jpg": {
+    "stock": {
+     "top": 0.703,
+     "kicker": 0.703
+    },
+    "new": {
+     "top": 0.714,
+     "kicker": 0.714
+    }
+   },
+   "yamal_4739_+10.jpg": {
+    "stock": {
+     "top": 0.65,
+     "kicker": 0.65
+    },
+    "new": {
+     "top": 0.635,
+     "kicker": 0.635
+    }
+   }
+  },
+  "box_from": {
+   "stock detection": 30,
+   "by eye": 0
+  }
+ },
+ "missed": {
+  "stock/upright": [],
+  "stock/best": [],
+  "new/upright": [],
+  "new/best": []
+ },
+ "ankles_better_if_exchanged": {
+  "new": [
+   "front_-026",
+   "front_-020"
+  ],
+  "stock": [
+   "front_+008",
+   "front_+026"
+  ]
+ },
+ "picked_score_upright": {
+  "new": {
+   "median": 0.69,
+   "over_05": 31,
+   "n": 31
+  },
+  "stock": {
+   "median": 0.4,
+   "over_05": 12,
+   "n": 31
+  }
+ },
+ "A_for_reference_same_marks": {
+  "fit/ankle": {
+   "n": 24,
+   "pct_median": 2.18,
+   "pct_p90": 7.25,
+   "gross": 2
+  },
+  "fit_pushed/toe": {
+   "n": 21,
+   "pct_median": 3.99,
+   "pct_p90": 13.66,
+   "gross": 3
+  },
+  "rf_upright/ankle": {
+   "n": 24,
+   "pct_median": 9.53,
+   "pct_p90": 62.52,
+   "gross": 11
+  },
+  "rf_best/ankle": {
+   "n": 24,
+   "pct_median": 7.11,
+   "pct_p90": 41.92,
+   "gross": 11
+  }
+ },
+ "planned_rule": {
+  "units": "% of his height (head centre to ankles)",
+  "A": {
+   "upright/ankle/all": {
+    "new": {
+     "n": 4,
+     "median": 10.1,
+     "p90": 23.4,
+     "over10": 2
+    },
+    "stock": {
+     "n": 24,
+     "median": 4.6,
+     "p90": 78.7,
+     "over10": 10
+    },
+    "new_minus_stock": {
+     "points": 4,
+     "pictures": 2,
+     "median": -4.8,
+     "ci90": [
+      -29.6,
+      -4.8
+     ],
+     "verdict": "better"
+    }
+   },
+   "upright/ankle/near": {
+    "new": {
+     "n": 2,
+     "median": 19.9,
+     "p90": 27.0,
+     "over10": 2
+    },
+    "stock": {
+     "n": 6,
+     "median": 25.5,
+     "p90": 91.9,
+     "over10": 4
+    },
+    "new_minus_stock": {
+     "points": 2,
+     "pictures": 1,
+     "median": -29.6,
+     "ci90": [
+      -29.6,
+      -29.6
+     ],
+     "verdict": "better"
+    }
+   },
+   "upright/ankle/rest": {
+    "new": {
+     "n": 2,
+     "median": 9.2,
+     "p90": 9.2,
+     "over10": 0
+    },
+    "stock": {
+     "n": 18,
+     "median": 2.1,
+     "p90": 38.5,
+     "over10": 6
+    },
+    "new_minus_stock": {
+     "points": 2,
+     "pictures": 1,
+     "median": -4.8,
+     "ci90": [
+      -4.8,
+      -4.8
+     ],
+     "verdict": "better"
+    }
+   },
+   "upright/toe/all": {
+    "new": {
+     "n": 3,
+     "median": 19.1,
+     "p90": 75.0,
+     "over10": 3
+    },
+    "stock": {
+     "n": 0
+    },
+    "new_minus_stock": null
+   },
+   "upright/toe/near": {
+    "new": {
+     "n": 1,
+     "median": 88.9,
+     "p90": 88.9,
+     "over10": 1
+    },
+    "stock": {
+     "n": 0
+    },
+    "new_minus_stock": null
+   },
+   "upright/toe/rest": {
+    "new": {
+     "n": 2,
+     "median": 17.3,
+     "p90": 18.7,
+     "over10": 2
+    },
+    "stock": {
+     "n": 0
+    },
+    "new_minus_stock": null
+   },
+   "best/ankle/all": {
+    "new": {
+     "n": 14,
+     "median": 17.8,
+     "p90": 27.7,
+     "over10": 11
+    },
+    "stock": {
+     "n": 24,
+     "median": 9.3,
+     "p90": 79.4,
+     "over10": 11
+    },
+    "new_minus_stock": {
+     "points": 14,
+     "pictures": 7,
+     "median": 10.3,
+     "ci90": [
+      0.5,
+      17.3
+     ],
+     "verdict": "worse"
+    }
+   },
+   "best/ankle/near": {
+    "new": {
+     "n": 2,
+     "median": 19.9,
+     "p90": 27.0,
+     "over10": 2
+    },
+    "stock": {
+     "n": 6,
+     "median": 38.4,
+     "p90": 94.3,
+     "over10": 5
+    },
+    "new_minus_stock": {
+     "points": 2,
+     "pictures": 1,
+     "median": -29.6,
+     "ci90": [
+      -29.6,
+      -29.6
+     ],
+     "verdict": "better"
+    }
+   },
+   "best/ankle/rest": {
+    "new": {
+     "n": 12,
+     "median": 17.8,
+     "p90": 25.3,
+     "over10": 9
+    },
+    "stock": {
+     "n": 18,
+     "median": 2.1,
+     "p90": 46.0,
+     "over10": 6
+    },
+    "new_minus_stock": {
+     "points": 12,
+     "pictures": 6,
+     "median": 11.9,
+     "ci90": [
+      0.1,
+      21.6
+     ],
+     "verdict": "worse"
+    }
+   },
+   "best/toe/all": {
+    "new": {
+     "n": 12,
+     "median": 36.2,
+     "p90": 64.2,
+     "over10": 11
+    },
+    "stock": {
+     "n": 0
+    },
+    "new_minus_stock": null
+   },
+   "best/toe/near": {
+    "new": {
+     "n": 1,
+     "median": 88.9,
+     "p90": 88.9,
+     "over10": 1
+    },
+    "stock": {
+     "n": 0
+    },
+    "new_minus_stock": null
+   },
+   "best/toe/rest": {
+    "new": {
+     "n": 11,
+     "median": 34.4,
+     "p90": 46.8,
+     "over10": 10
+    },
+    "stock": {
+     "n": 0
+    },
+    "new_minus_stock": null
+   }
+  },
+  "B": {
+   "head": {
+    "new": {
+     "n": 8,
+     "median": 10.6,
+     "p90": 27.0,
+     "over10": 4
+    },
+    "stock": {
+     "n": 30,
+     "median": 7.7,
+     "p90": 23.4,
+     "over10": 7
+    },
+    "new_minus_stock": {
+     "points": 7,
+     "pictures": 7,
+     "median": -1.6,
+     "ci90": [
+      -5.0,
+      2.7
+     ],
+     "verdict": "cannot tell"
+    }
+   },
+   "neck": {
+    "new": {
+     "n": 8,
+     "median": 6.0,
+     "p90": 17.3,
+     "over10": 3
+    },
+    "stock": {
+     "n": 0
+    },
+    "new_minus_stock": null
+   },
+   "arms": {
+    "new": {
+     "n": 48,
+     "median": 11.0,
+     "p90": 32.7,
+     "over10": 29
+    },
+    "stock": {
+     "n": 180,
+     "median": 4.1,
+     "p90": 31.7,
+     "over10": 59
+    },
+    "new_minus_stock": {
+     "points": 42,
+     "pictures": 7,
+     "median": 2.2,
+     "ci90": [
+      -1.6,
+      3.5
+     ],
+     "verdict": "cannot tell"
+    }
+   },
+   "hips": {
+    "new": {
+     "n": 16,
+     "median": 9.7,
+     "p90": 18.7,
+     "over10": 7
+    },
+    "stock": {
+     "n": 60,
+     "median": 5.6,
+     "p90": 13.7,
+     "over10": 11
+    },
+    "new_minus_stock": {
+     "points": 14,
+     "pictures": 7,
+     "median": 3.6,
+     "ci90": [
+      0.6,
+      6.1
+     ],
+     "verdict": "worse"
+    }
+   },
+   "knees": {
+    "new": {
+     "n": 16,
+     "median": 8.8,
+     "p90": 24.8,
+     "over10": 7
+    },
+    "stock": {
+     "n": 60,
+     "median": 8.5,
+     "p90": 43.3,
+     "over10": 27
+    },
+    "new_minus_stock": {
+     "points": 14,
+     "pictures": 7,
+     "median": 0.6,
+     "ci90": [
+      -2.0,
+      3.9
+     ],
+     "verdict": "cannot tell"
+    }
+   },
+   "ankles": {
+    "new": {
+     "n": 6,
+     "median": 14.8,
+     "p90": 21.8,
+     "over10": 5
+    },
+    "stock": {
+     "n": 14,
+     "median": 19.1,
+     "p90": 71.0,
+     "over10": 8
+    },
+    "new_minus_stock": {
+     "points": 6,
+     "pictures": 5,
+     "median": -21.0,
+     "ci90": [
+      -63.7,
+      13.8
+     ],
+     "verdict": "cannot tell"
+    }
+   },
+   "toes": {
+    "new": {
+     "n": 1,
+     "median": 13.5,
+     "p90": 13.5,
+     "over10": 1
+    },
+    "stock": {
+     "n": 0
+    },
+    "new_minus_stock": null
+   },
+   "shoulders_to_ankles": {
+    "new": {
+     "n": 86,
+     "median": 11.0,
+     "p90": 28.7,
+     "over10": 48
+    },
+    "stock": {
+     "n": 314,
+     "median": 5.0,
+     "p90": 32.2,
+     "over10": 105
+    },
+    "new_minus_stock": {
+     "points": 76,
+     "pictures": 7,
+     "median": 1.7,
+     "ci90": [
+      -0.9,
+      2.3
+     ],
+     "verdict": "cannot tell"
+    }
+   }
+  },
+  "C": {
+   "crops": 30,
+   "counts": {
+    "stock": {
+     "any_person_over_05": 27,
+     "kicker_over_05": 25,
+     "kicker_found_over_005": 29
+    },
+    "new": {
+     "any_person_over_05": 27,
+     "kicker_over_05": 21,
+     "kicker_found_over_005": 22
+    }
+   },
+   "per_crop": {
+    "yamal_734_-10.jpg": {
+     "stock": {
+      "top": 0.729,
+      "kicker": 0.729
+     },
+     "new": {
+      "top": 0.555,
+      "kicker": null
+     }
+    },
+    "yamal_734_+0.jpg": {
+     "stock": {
+      "top": 0.758,
+      "kicker": 0.758
+     },
+     "new": {
+      "top": 0.706,
+      "kicker": 0.706
+     }
+    },
+    "yamal_734_+10.jpg": {
+     "stock": {
+      "top": 0.651,
+      "kicker": 0.651
+     },
+     "new": {
+      "top": 0.702,
+      "kicker": 0.702
+     }
+    },
+    "yamal_1832_-10.jpg": {
+     "stock": {
+      "top": 0.775,
+      "kicker": 0.775
+     },
+     "new": {
+      "top": 0.74,
+      "kicker": 0.74
+     }
+    },
+    "yamal_1832_+0.jpg": {
+     "stock": {
+      "top": 0.808,
+      "kicker": 0.808
+     },
+     "new": {
+      "top": 0.732,
+      "kicker": 0.732
+     }
+    },
+    "yamal_1832_+10.jpg": {
+     "stock": {
+      "top": 0.772,
+      "kicker": 0.736
+     },
+     "new": {
+      "top": 0.72,
+      "kicker": 0.72
+     }
+    },
+    "yamal_2323_-10.jpg": {
+     "stock": {
+      "top": 0.669,
+      "kicker": 0.669
+     },
+     "new": {
+      "top": 0.664,
+      "kicker": 0.664
+     }
+    },
+    "yamal_2323_+0.jpg": {
+     "stock": {
+      "top": 0.702,
+      "kicker": 0.702
+     },
+     "new": {
+      "top": 0.693,
+      "kicker": null
+     }
+    },
+    "yamal_2323_+10.jpg": {
+     "stock": {
+      "top": 0.66,
+      "kicker": 0.606
+     },
+     "new": {
+      "top": 0.704,
+      "kicker": 0.704
+     }
+    },
+    "yamal_2473_-10.jpg": {
+     "stock": {
+      "top": 0.607,
+      "kicker": 0.554
+     },
+     "new": {
+      "top": 0.463,
+      "kicker": null
+     }
+    },
+    "yamal_2473_+0.jpg": {
+     "stock": {
+      "top": 0.578,
+      "kicker": 0.578
+     },
+     "new": {
+      "top": 0.579,
+      "kicker": 0.579
+     }
+    },
+    "yamal_2473_+10.jpg": {
+     "stock": {
+      "top": 0.508,
+      "kicker": 0.299
+     },
+     "new": {
+      "top": 0.162,
+      "kicker": 0.069
+     }
+    },
+    "yamal_3067_-10.jpg": {
+     "stock": {
+      "top": 0.684,
+      "kicker": 0.628
+     },
+     "new": {
+      "top": 0.693,
+      "kicker": 0.693
+     }
+    },
+    "yamal_3067_+0.jpg": {
+     "stock": {
+      "top": 0.56,
+      "kicker": 0.56
+     },
+     "new": {
+      "top": 0.63,
+      "kicker": null
+     }
+    },
+    "yamal_3067_+10.jpg": {
+     "stock": {
+      "top": 0.579,
+      "kicker": 0.489
+     },
+     "new": {
+      "top": 0.694,
+      "kicker": null
+     }
+    },
+    "yamal_3252_-10.jpg": {
+     "stock": {
+      "top": 0.809,
+      "kicker": 0.809
+     },
+     "new": {
+      "top": 0.734,
+      "kicker": 0.734
+     }
+    },
+    "yamal_3252_+0.jpg": {
+     "stock": {
+      "top": 0.816,
+      "kicker": 0.816
+     },
+     "new": {
+      "top": 0.732,
+      "kicker": 0.732
+     }
+    },
+    "yamal_3252_+10.jpg": {
+     "stock": {
+      "top": 0.785,
+      "kicker": 0.785
+     },
+     "new": {
+      "top": 0.746,
+      "kicker": 0.746
+     }
+    },
+    "yamal_3737_-10.jpg": {
+     "stock": {
+      "top": 0.697,
+      "kicker": 0.697
+     },
+     "new": {
+      "top": 0.682,
+      "kicker": 0.682
+     }
+    },
+    "yamal_3737_+0.jpg": {
+     "stock": {
+      "top": 0.662,
+      "kicker": 0.662
+     },
+     "new": {
+      "top": 0.693,
+      "kicker": 0.693
+     }
+    },
+    "yamal_3737_+10.jpg": {
+     "stock": {
+      "top": 0.555,
+      "kicker": 0.555
+     },
+     "new": {
+      "top": 0.698,
+      "kicker": 0.698
+     }
+    },
+    "yamal_4000_-10.jpg": {
+     "stock": {
+      "top": 0,
+      "kicker": null
+     },
+     "new": {
+      "top": 0.267,
+      "kicker": null
+     }
+    },
+    "yamal_4000_+0.jpg": {
+     "stock": {
+      "top": 0.359,
+      "kicker": 0.359
+     },
+     "new": {
+      "top": 0.625,
+      "kicker": 0.625
+     }
+    },
+    "yamal_4000_+10.jpg": {
+     "stock": {
+      "top": 0.354,
+      "kicker": 0.354
+     },
+     "new": {
+      "top": 0.637,
+      "kicker": 0.637
+     }
+    },
+    "yamal_4276_-10.jpg": {
+     "stock": {
+      "top": 0.785,
+      "kicker": 0.785
+     },
+     "new": {
+      "top": 0.738,
+      "kicker": 0.738
+     }
+    },
+    "yamal_4276_+0.jpg": {
+     "stock": {
+      "top": 0.777,
+      "kicker": 0.777
+     },
+     "new": {
+      "top": 0.731,
+      "kicker": null
+     }
+    },
+    "yamal_4276_+10.jpg": {
+     "stock": {
+      "top": 0.696,
+      "kicker": 0.696
+     },
+     "new": {
+      "top": 0.735,
+      "kicker": 0.735
+     }
+    },
+    "yamal_4739_-10.jpg": {
+     "stock": {
+      "top": 0.766,
+      "kicker": 0.766
+     },
+     "new": {
+      "top": 0.693,
+      "kicker": 0.693
+     }
+    },
+    "yamal_4739_+0.jpg": {
+     "stock": {
+      "top": 0.703,
+      "kicker": 0.703
+     },
+     "new": {
+      "top": 0.714,
+      "kicker": null
+     }
+    },
+    "yamal_4739_+10.jpg": {
+     "stock": {
+      "top": 0.65,
+      "kicker": 0.65
+     },
+     "new": {
+      "top": 0.635,
+      "kicker": 0.635
+     }
+    }
+   },
+   "box_from": {
+    "stock detection": 30,
+    "by eye": 0
+   }
+  },
+  "missed": {
+   "stock/upright": [
+    "front_+018"
+   ],
+   "stock/best": [],
+   "new/upright": [
+    "front_-030",
+    "front_-028",
+    "front_-026",
+    "front_-024",
+    "front_-022",
+    "front_-020",
+    "front_-016",
+    "front_-012",
+    "front_-010",
+    "front_-008",
+    "front_-006",
+    "front_-004",
+    "front_-002",
+    "front_+000",
+    "front_+006",
+    "front_+008",
+    "front_+010",
+    "front_+012",
+    "front_+014",
+    "front_+024",
+    "front_+026",
+    "front_+028",
+    "front_+030"
+   ],
+   "new/best": [
+    "front_-030",
+    "front_-028",
+    "front_-010",
+    "front_-006",
+    "front_-004",
+    "front_+000",
+    "front_+006",
+    "front_+008"
+   ]
+  },
+  "ankles_better_if_exchanged": {
+   "new": [],
+   "stock": [
+    "front_+008"
+   ]
+  },
+  "picked_score_upright": {
+   "new": {
+    "median": 0.0,
+    "over_05": 8,
+    "n": 31
+   },
+   "stock": {
+    "median": 0.33,
+    "over_05": 11,
+    "n": 31
+   }
+  },
+  "A_for_reference_same_marks": {
+   "fit/ankle": {
+    "n": 24,
+    "pct_median": 2.18,
+    "pct_p90": 7.25,
+    "gross": 2
+   },
+   "fit_pushed/toe": {
+    "n": 21,
+    "pct_median": 3.99,
+    "pct_p90": 13.66,
+    "gross": 3
+   },
+   "rf_upright/ankle": {
+    "n": 24,
+    "pct_median": 9.53,
+    "pct_p90": 62.52,
+    "gross": 11
+   },
+   "rf_best/ankle": {
+    "n": 24,
+    "pct_median": 7.11,
+    "pct_p90": 41.92,
+    "gross": 11
+   }
+  }
+ }
+}
