@@ -54,6 +54,14 @@
         "v2"
       ],
       "port": 8772
+    },
+    {
+      "name": "handmarks",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "handmarks/server.py"
+      ],
+      "port": 8773
     }
   ]
 }

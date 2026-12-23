@@ -179,6 +179,7 @@ Dan's aim: one Workflow-style pipeline, using Roboflow wherever it fits, that ta
 2. Per frame, in a Workflow: pitch-line model (Roboflow) -> camera solve (custom); player detector and tracker (Roboflow); crop; pose model trained on Roboflow.
 3. Line up the replays in time. Whole-clip step, outside the per-frame Workflow.
 4. Combine angles into 3D and fit across time (bone lengths, smoothing, left/right identity). Whole-clip step, outside.
+   - **Body fit fills in what the keypoint model can't place (decided 2026-12-22, issue 50).** Drop joints below a confidence cut-off, then let the skeleton fit (fixed bone lengths, joint limits, other cameras, neighbouring frames) supply them. Reason: the keypoint model has no "in the picture but can't say where" label, so blurred feet at contact come out low-confidence or missing; we accept that as a limitation and do not train around it. Light version (numpy only) is a candidate Workflow block; open question is how a block gets several cameras and frames at once.
 5. Output the 3D sequence with per-joint uncertainty; send unsure frames to Annotate; retrain; repeat.
 Steps 3 and 4 need a thin wrapper that calls the Workflows and runs the whole-clip steps. Missing Roboflow pieces (possible contributions): shot splitter, camera from pitch lines, multi-view time sync, triangulation and fit across time.
 Checks that must run automatically (from the 2026-12-18 left/right error and reviews): anatomical side must never change sign; knees and elbows must not bend backwards; flag left/right joints within 25 cm together with an acceleration spike; flag uncertainty spikes and narrow camera angles; uncertainty judged in pixels relative to player height (about 5%), not a flat centimetre cutoff.
@@ -188,6 +189,7 @@ Checks that must run automatically (from the 2026-12-18 left/right error and rev
 1. Cut detector: remembers the previous frame; outputs shot number and a new-shot flag.
 2. Camera from field keypoints: field template per sport; outputs position, rotation, zoom, lens distortion and an error score per frame; uses the previous frame's camera as a start.
 3. Players on the pitch: detections + camera -> pitch positions; and a match-across-angles block for several images of one instant.
+4. Body fit after keypoints (added 2026-12-22, issue 50): keypoints with confidence from several cameras and frames -> skeleton with fixed bone lengths; low-confidence joints are filled in by the fit.
 Already custom blocks in workflow/: triangulate pose, leg metrics, project skeleton.
 For built-in versions Roboflow would need: a camera data type, 3D joint data type, field templates, tracker reset at cuts. Whole-clip steps (replay sync, fit across time) stay outside.
 To verify first: custom blocks keeping memory between video frames; where custom blocks may run (hosted vs self-hosted); supervision 0.34 `Detections.from_key_points` with the upload block.
