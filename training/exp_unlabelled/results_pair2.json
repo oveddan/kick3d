@@ -1,0 +1,839 @@
+{
+ "ronaldo": {
+  "pictures": 65,
+  "player_missed": {
+   "a": 0,
+   "b": 0
+  },
+  "note": "B's unlabelled half (trained on by both)",
+  "used": 65,
+  "time_blocks": 12,
+  "joints": {
+   "head": {
+    "conf_a": 0.992,
+    "conf_b": 0.78,
+    "found_a": 1.0,
+    "found_b": 1.0,
+    "err_a": 2.578,
+    "err_b": 6.064,
+    "conf": 0.211,
+    "found": 0.0,
+    "err": 3.486,
+    "conf_ci": [
+     0.188,
+     0.23
+    ],
+    "found_ci": [
+     0.0,
+     0.0
+    ],
+    "err_ci": [
+     2.073,
+     8.455
+    ]
+   },
+   "neck": {
+    "conf_a": 0.993,
+    "conf_b": 0.978,
+    "found_a": 1.0,
+    "found_b": 1.0,
+    "err_a": 1.952,
+    "err_b": 1.482,
+    "conf": 0.016,
+    "found": 0.0,
+    "err": -0.471,
+    "conf_ci": [
+     0.013,
+     0.018
+    ],
+    "found_ci": [
+     0.0,
+     0.0
+    ],
+    "err_ci": [
+     -0.711,
+     -0.212
+    ]
+   },
+   "left_shoulder": {
+    "conf_a": 0.991,
+    "conf_b": 0.973,
+    "found_a": 1.0,
+    "found_b": 1.0,
+    "err_a": 2.099,
+    "err_b": 2.118,
+    "conf": 0.018,
+    "found": 0.0,
+    "err": 0.018,
+    "conf_ci": [
+     0.014,
+     0.023
+    ],
+    "found_ci": [
+     0.0,
+     0.0
+    ],
+    "err_ci": [
+     -0.467,
+     0.497
+    ]
+   },
+   "right_shoulder": {
+    "conf_a": 0.992,
+    "conf_b": 0.975,
+    "found_a": 1.0,
+    "found_b": 1.0,
+    "err_a": 2.499,
+    "err_b": 2.533,
+    "conf": 0.017,
+    "found": 0.0,
+    "err": 0.034,
+    "conf_ci": [
+     0.013,
+     0.02
+    ],
+    "found_ci": [
+     0.0,
+     0.0
+    ],
+    "err_ci": [
+     -0.363,
+     0.535
+    ]
+   },
+   "left_elbow": {
+    "conf_a": 0.982,
+    "conf_b": 0.963,
+    "found_a": 1.0,
+    "found_b": 1.0,
+    "err_a": 3.189,
+    "err_b": 2.526,
+    "conf": 0.02,
+    "found": 0.0,
+    "err": -0.662,
+    "conf_ci": [
+     0.009,
+     0.034
+    ],
+    "found_ci": [
+     0.0,
+     0.0
+    ],
+    "err_ci": [
+     -1.47,
+     0.232
+    ]
+   },
+   "right_elbow": {
+    "conf_a": 0.984,
+    "conf_b": 0.961,
+    "found_a": 1.0,
+    "found_b": 1.0,
+    "err_a": 4.25,
+    "err_b": 3.298,
+    "conf": 0.023,
+    "found": 0.0,
+    "err": -0.952,
+    "conf_ci": [
+     0.016,
+     0.03
+    ],
+    "found_ci": [
+     0.0,
+     0.0
+    ],
+    "err_ci": [
+     -2.358,
+     0.628
+    ]
+   },
+   "left_wrist": {
+    "conf_a": 0.963,
+    "conf_b": 0.936,
+    "found_a": 1.0,
+    "found_b": 1.0,
+    "err_a": 6.32,
+    "err_b": 4.474,
+    "conf": 0.027,
+    "found": 0.0,
+    "err": -1.846,
+    "conf_ci": [
+     0.006,
+     0.053
+    ],
+    "found_ci": [
+     0.0,
+     0.0
+    ],
+    "err_ci": [
+     -2.567,
+     -0.432
+    ]
+   },
+   "right_wrist": {
+    "conf_a": 0.966,
+    "conf_b": 0.931,
+    "found_a": 1.0,
+    "found_b": 1.0,
+    "err_a": 8.437,
+    "err_b": 4.855,
+    "conf": 0.034,
+    "found": 0.0,
+    "err": -3.582,
+    "conf_ci": [
+     0.02,
+     0.048
+    ],
+    "found_ci": [
+     0.0,
+     0.0
+    ],
+    "err_ci": [
+     -5.492,
+     -1.46
+    ]
+   },
+   "left_hip": {
+    "conf_a": 0.991,
+    "conf_b": 0.984,
+    "found_a": 1.0,
+    "found_b": 1.0,
+    "err_a": 3.266,
+    "err_b": 2.334,
+    "conf": 0.007,
+    "found": 0.0,
+    "err": -0.932,
+    "conf_ci": [
+     0.005,
+     0.008
+    ],
+    "found_ci": [
+     0.0,
+     0.0
+    ],
+    "err_ci": [
+     -1.676,
+     0.373
+    ]
+   },
+   "right_hip": {
+    "conf_a": 0.993,
+    "conf_b": 0.985,
+    "found_a": 1.0,
+    "found_b": 1.0,
+    "err_a": 2.594,
+    "err_b": 2.191,
+    "conf": 0.008,
+    "found": 0.0,
+    "err": -0.402,
+    "conf_ci": [
+     0.007,
+     0.008
+    ],
+    "found_ci": [
+     0.0,
+     0.0
+    ],
+    "err_ci": [
+     -0.971,
+     0.212
+    ]
+   },
+   "left_knee": {
+    "conf_a": 0.975,
+    "conf_b": 0.962,
+    "found_a": 1.0,
+    "found_b": 1.0,
+    "err_a": 6.395,
+    "err_b": 3.039,
+    "conf": 0.013,
+    "found": 0.0,
+    "err": -3.356,
+    "conf_ci": [
+     0.009,
+     0.017
+    ],
+    "found_ci": [
+     0.0,
+     0.0
+    ],
+    "err_ci": [
+     -4.425,
+     -2.905
+    ]
+   },
+   "right_knee": {
+    "conf_a": 0.974,
+    "conf_b": 0.942,
+    "found_a": 1.0,
+    "found_b": 1.0,
+    "err_a": 4.419,
+    "err_b": 4.349,
+    "conf": 0.032,
+    "found": 0.0,
+    "err": -0.07,
+    "conf_ci": [
+     0.025,
+     0.038
+    ],
+    "found_ci": [
+     0.0,
+     0.0
+    ],
+    "err_ci": [
+     -1.486,
+     1.604
+    ]
+   },
+   "left_ankle": {
+    "conf_a": 0.891,
+    "conf_b": 0.916,
+    "found_a": 1.0,
+    "found_b": 1.0,
+    "err_a": 9.736,
+    "err_b": 5.458,
+    "conf": -0.025,
+    "found": 0.0,
+    "err": -4.279,
+    "conf_ci": [
+     -0.051,
+     -0.002
+    ],
+    "found_ci": [
+     0.0,
+     0.0
+    ],
+    "err_ci": [
+     -13.476,
+     -1.316
+    ]
+   },
+   "right_ankle": {
+    "conf_a": 0.956,
+    "conf_b": 0.911,
+    "found_a": 1.0,
+    "found_b": 1.0,
+    "err_a": 5.321,
+    "err_b": 4.509,
+    "conf": 0.045,
+    "found": 0.0,
+    "err": -0.812,
+    "conf_ci": [
+     0.021,
+     0.071
+    ],
+    "found_ci": [
+     0.0,
+     0.0
+    ],
+    "err_ci": [
+     -2.262,
+     0.825
+    ]
+   },
+   "left_toe": {
+    "conf_a": 0.836,
+    "conf_b": 0.846,
+    "found_a": 1.0,
+    "found_b": 1.0,
+    "err_a": 12.609,
+    "err_b": 8.089,
+    "conf": -0.01,
+    "found": 0.0,
+    "err": -4.52,
+    "conf_ci": [
+     -0.033,
+     0.015
+    ],
+    "found_ci": [
+     0.0,
+     0.0
+    ],
+    "err_ci": [
+     -18.94,
+     -2.055
+    ]
+   },
+   "right_toe": {
+    "conf_a": 0.906,
+    "conf_b": 0.822,
+    "found_a": 1.0,
+    "found_b": 1.0,
+    "err_a": 7.762,
+    "err_b": 6.749,
+    "conf": 0.084,
+    "found": 0.0,
+    "err": -1.013,
+    "conf_ci": [
+     0.032,
+     0.133
+    ],
+    "found_ci": [
+     0.0,
+     0.0
+    ],
+    "err_ci": [
+     -4.553,
+     0.291
+    ]
+   }
+  },
+  "control_joints": [
+   "neck",
+   "left_shoulder",
+   "right_shoulder",
+   "left_elbow",
+   "right_elbow",
+   "left_wrist",
+   "right_wrist",
+   "left_hip",
+   "right_hip",
+   "left_knee",
+   "right_knee"
+  ],
+  "largest_control_conf_gap": 0.015,
+  "tested_less_control": {
+   "conf": {
+    "value": 0.192,
+    "ci": [
+     0.169,
+     0.211
+    ]
+   },
+   "found": {
+    "value": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "err": {
+    "value": 4.597,
+    "ci": [
+     3.013,
+     9.496
+    ]
+   }
+  },
+  "verdict": "inconclusive: between the two"
+ },
+ "pulisic": {
+  "pictures": 93,
+  "player_missed": {
+   "a": 0,
+   "b": 0
+  },
+  "note": "another clip, never trained on",
+  "used": 93,
+  "time_blocks": 14,
+  "joints": {
+   "head": {
+    "conf_a": 0.989,
+    "conf_b": 0.729,
+    "found_a": 1.0,
+    "found_b": 1.0,
+    "err_a": 10.001,
+    "err_b": 21.682,
+    "conf": 0.26,
+    "found": 0.0,
+    "err": 11.681,
+    "conf_ci": [
+     0.231,
+     0.288
+    ],
+    "found_ci": [
+     0.0,
+     0.0
+    ],
+    "err_ci": [
+     5.357,
+     18.155
+    ]
+   },
+   "neck": {
+    "conf_a": 0.992,
+    "conf_b": 0.975,
+    "found_a": 1.0,
+    "found_b": 1.0,
+    "err_a": 8.401,
+    "err_b": 6.326,
+    "conf": 0.017,
+    "found": 0.0,
+    "err": -2.075,
+    "conf_ci": [
+     0.014,
+     0.02
+    ],
+    "found_ci": [
+     0.0,
+     0.0
+    ],
+    "err_ci": [
+     -3.023,
+     -0.009
+    ]
+   },
+   "left_shoulder": {
+    "conf_a": 0.989,
+    "conf_b": 0.969,
+    "found_a": 1.0,
+    "found_b": 1.0,
+    "err_a": 10.615,
+    "err_b": 9.483,
+    "conf": 0.02,
+    "found": 0.0,
+    "err": -1.132,
+    "conf_ci": [
+     0.016,
+     0.025
+    ],
+    "found_ci": [
+     0.0,
+     0.0
+    ],
+    "err_ci": [
+     -3.937,
+     0.186
+    ]
+   },
+   "right_shoulder": {
+    "conf_a": 0.99,
+    "conf_b": 0.975,
+    "found_a": 1.0,
+    "found_b": 1.0,
+    "err_a": 10.464,
+    "err_b": 12.865,
+    "conf": 0.016,
+    "found": 0.0,
+    "err": 2.401,
+    "conf_ci": [
+     0.013,
+     0.018
+    ],
+    "found_ci": [
+     0.0,
+     0.0
+    ],
+    "err_ci": [
+     0.138,
+     3.831
+    ]
+   },
+   "left_elbow": {
+    "conf_a": 0.972,
+    "conf_b": 0.954,
+    "found_a": 1.0,
+    "found_b": 1.0,
+    "err_a": 15.099,
+    "err_b": 15.084,
+    "conf": 0.018,
+    "found": 0.0,
+    "err": -0.015,
+    "conf_ci": [
+     0.004,
+     0.033
+    ],
+    "found_ci": [
+     0.0,
+     0.0
+    ],
+    "err_ci": [
+     -2.657,
+     2.092
+    ]
+   },
+   "right_elbow": {
+    "conf_a": 0.98,
+    "conf_b": 0.957,
+    "found_a": 1.0,
+    "found_b": 1.0,
+    "err_a": 26.989,
+    "err_b": 26.886,
+    "conf": 0.022,
+    "found": 0.0,
+    "err": -0.103,
+    "conf_ci": [
+     0.017,
+     0.028
+    ],
+    "found_ci": [
+     0.0,
+     0.0
+    ],
+    "err_ci": [
+     -2.396,
+     2.714
+    ]
+   },
+   "left_wrist": {
+    "conf_a": 0.932,
+    "conf_b": 0.916,
+    "found_a": 1.0,
+    "found_b": 1.0,
+    "err_a": 25.136,
+    "err_b": 18.601,
+    "conf": 0.017,
+    "found": 0.0,
+    "err": -6.535,
+    "conf_ci": [
+     -0.006,
+     0.04
+    ],
+    "found_ci": [
+     0.0,
+     0.0
+    ],
+    "err_ci": [
+     -8.955,
+     -1.11
+    ]
+   },
+   "right_wrist": {
+    "conf_a": 0.956,
+    "conf_b": 0.916,
+    "found_a": 1.0,
+    "found_b": 1.0,
+    "err_a": 32.967,
+    "err_b": 38.241,
+    "conf": 0.041,
+    "found": 0.0,
+    "err": 5.274,
+    "conf_ci": [
+     0.028,
+     0.053
+    ],
+    "found_ci": [
+     0.0,
+     0.0
+    ],
+    "err_ci": [
+     -1.001,
+     8.731
+    ]
+   },
+   "left_hip": {
+    "conf_a": 0.991,
+    "conf_b": 0.984,
+    "found_a": 1.0,
+    "found_b": 1.0,
+    "err_a": 5.783,
+    "err_b": 5.999,
+    "conf": 0.007,
+    "found": 0.0,
+    "err": 0.215,
+    "conf_ci": [
+     0.005,
+     0.008
+    ],
+    "found_ci": [
+     0.0,
+     0.0
+    ],
+    "err_ci": [
+     -0.979,
+     0.99
+    ]
+   },
+   "right_hip": {
+    "conf_a": 0.992,
+    "conf_b": 0.985,
+    "found_a": 1.0,
+    "found_b": 1.0,
+    "err_a": 9.683,
+    "err_b": 8.826,
+    "conf": 0.007,
+    "found": 0.0,
+    "err": -0.857,
+    "conf_ci": [
+     0.006,
+     0.008
+    ],
+    "found_ci": [
+     0.0,
+     0.0
+    ],
+    "err_ci": [
+     -2.597,
+     0.085
+    ]
+   },
+   "left_knee": {
+    "conf_a": 0.966,
+    "conf_b": 0.953,
+    "found_a": 1.0,
+    "found_b": 1.0,
+    "err_a": 18.243,
+    "err_b": 19.302,
+    "conf": 0.013,
+    "found": 0.0,
+    "err": 1.059,
+    "conf_ci": [
+     0.008,
+     0.018
+    ],
+    "found_ci": [
+     0.0,
+     0.0
+    ],
+    "err_ci": [
+     -2.138,
+     5.633
+    ]
+   },
+   "right_knee": {
+    "conf_a": 0.955,
+    "conf_b": 0.924,
+    "found_a": 1.0,
+    "found_b": 1.0,
+    "err_a": 14.378,
+    "err_b": 13.948,
+    "conf": 0.03,
+    "found": 0.0,
+    "err": -0.43,
+    "conf_ci": [
+     0.023,
+     0.036
+    ],
+    "found_ci": [
+     0.0,
+     0.0
+    ],
+    "err_ci": [
+     -3.169,
+     1.005
+    ]
+   },
+   "left_ankle": {
+    "conf_a": 0.823,
+    "conf_b": 0.86,
+    "found_a": 1.0,
+    "found_b": 1.0,
+    "err_a": 22.419,
+    "err_b": 19.568,
+    "conf": -0.038,
+    "found": 0.0,
+    "err": -2.85,
+    "conf_ci": [
+     -0.071,
+     -0.01
+    ],
+    "found_ci": [
+     0.0,
+     0.0
+    ],
+    "err_ci": [
+     -15.86,
+     4.342
+    ]
+   },
+   "right_ankle": {
+    "conf_a": 0.895,
+    "conf_b": 0.883,
+    "found_a": 1.0,
+    "found_b": 1.0,
+    "err_a": 16.491,
+    "err_b": 13.347,
+    "conf": 0.011,
+    "found": 0.0,
+    "err": -3.144,
+    "conf_ci": [
+     -0.01,
+     0.035
+    ],
+    "found_ci": [
+     0.0,
+     0.0
+    ],
+    "err_ci": [
+     -8.143,
+     -0.047
+    ]
+   },
+   "left_toe": {
+    "conf_a": 0.71,
+    "conf_b": 0.77,
+    "found_a": 1.0,
+    "found_b": 1.0,
+    "err_a": 44.989,
+    "err_b": 36.775,
+    "conf": -0.06,
+    "found": 0.0,
+    "err": -8.213,
+    "conf_ci": [
+     -0.081,
+     -0.029
+    ],
+    "found_ci": [
+     0.0,
+     0.0
+    ],
+    "err_ci": [
+     -21.172,
+     17.433
+    ]
+   },
+   "right_toe": {
+    "conf_a": 0.783,
+    "conf_b": 0.762,
+    "found_a": 1.0,
+    "found_b": 1.0,
+    "err_a": 27.794,
+    "err_b": 32.371,
+    "conf": 0.021,
+    "found": 0.0,
+    "err": 4.577,
+    "conf_ci": [
+     -0.057,
+     0.12
+    ],
+    "found_ci": [
+     0.0,
+     0.0
+    ],
+    "err_ci": [
+     -3.049,
+     8.85
+    ]
+   }
+  },
+  "control_joints": [
+   "neck",
+   "left_shoulder",
+   "right_shoulder",
+   "left_elbow",
+   "right_elbow",
+   "left_wrist",
+   "right_wrist",
+   "left_hip",
+   "right_hip",
+   "left_knee",
+   "right_knee"
+  ],
+  "largest_control_conf_gap": 0.022,
+  "tested_less_control": {
+   "conf": {
+    "value": 0.241,
+    "ci": [
+     0.208,
+     0.273
+    ]
+   },
+   "found": {
+    "value": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "err": {
+    "value": 11.88,
+    "ci": [
+     6.262,
+     17.909
+    ]
+   }
+  },
+  "verdict": "taught a wrong place"
+ },
+ "overall": "inconclusive: the two groups disagree"
+}

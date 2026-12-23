@@ -15,6 +15,7 @@ import http.server
 import json
 import math
 import os
+import re
 import signal
 import socket
 import ssl
@@ -40,9 +41,33 @@ HOSTS = {"openrouter.ai": "openrouter", "serverless.roboflow.com": "roboflow", "
 # Only the calls the project makes. A whole host would let a caller reach account endpoints (for example ones that mint new keys).
 PATHS = {
     "openrouter.ai": ("/api/v1/chat/completions", "/api/v1/decisions", "/api/v1/models", "/api/v1/generation"),
-    "serverless.roboflow.com": ("/sam3/",),
+    "serverless.roboflow.com": ("/sam3/", "/soccer-field-localization/", "/football-field-detection-f07vi/"),   # two public pitch keypoint models
     "queue.fal.run": ("/fal-ai/",),
     "rest.alpha.fal.ai": ("/storage/upload/initiate",),
+}
+# The `roboflow` Python SDK, pointed at http://127.0.0.1:PORT/sdk/<host> by roboflow_sdk.py. Whole paths, not prefixes, and every call that
+# names a project works only on the unlabelled-joint experiment's own projects (training/exp_unlabelled). Reading and adding only: nothing
+# that deletes, moves, cancels, or reaches keys, members or billing.
+_W, _P, _V, _ID = r"(?!(?:dataset|organizations|universe|vision-events|workspaces)(?:/|$))[a-z0-9][a-z0-9_-]*", r"unlabelled-exp-[ab](?:-[a-z0-9]+)*", r"[0-9]+", r"[A-Za-z0-9_-]+"
+SDK_CALLS = {
+    "api.roboflow.com": tuple((method, re.compile(pattern)) for method, pattern in (
+        ("POST", "/"),                                              # which workspace is this key for
+        ("GET", "/" + _W),                                          # workspace and its project list
+        ("POST", "/%s/projects" % _W),                              # create a project
+        ("GET", "/%s/%s" % (_W, _P)),
+        ("GET", "/%s/%s/images/%s" % (_W, _P, _ID)),
+        ("POST", "/dataset/%s/upload" % _P),                        # one picture
+        ("POST", "/dataset/%s/annotate/%s" % (_P, _ID)),            # its annotation
+        ("POST", "/%s/%s/upload/zip" % (_W, _P)),                   # a whole folder: answers with a signed address that needs no key
+        ("GET", "/%s/upload/zip/%s" % (_W, _ID)),
+        ("POST", "/%s/%s/generate" % (_W, _P)),
+        ("GET", "/%s/%s/%s" % (_W, _P, _V)),
+        ("GET", "/%s/%s/%s/coco" % (_W, _P, _V)),                   # export
+        ("GET", "/%s/%s/%s/v2/trainings(?:/get|/recipe)?" % (_W, _P, _V)),
+        ("POST", "/%s/%s/%s/v2/trainings" % (_W, _P, _V)))),        # start a training: this spends credits
+    "serverless.roboflow.com": tuple((method, re.compile(pattern)) for method, pattern in (
+        ("POST", "/%s/%s" % (_P, _V)),                              # a trained model, by project and version
+        ("POST", "/%s/%s" % (_W, _P)))),                            # or by workspace and model name
 }
 CAPS = {"openrouter": 300, "roboflow": 3000, "fal": 1500}
 
@@ -192,6 +217,10 @@ def exchange(connection, method, target, body, headers, timeout):
     return got["answer"]
 
 
+def clean_query(query):
+    return "&".join(q for q in query.split("&") if q and urllib.parse.unquote_plus(q.split("=", 1)[0]).strip().lower() not in SECRET_PARAMS)
+
+
 def check_url(url, test_upstreams):
     """-> (service, scheme, host, port, netloc, path, query). Raises Refused. The request is rebuilt from these parts only."""
     if not isinstance(url, str) or not url or any(not 33 <= ord(c) <= 126 for c in url) or "\\" in url:
@@ -217,9 +246,36 @@ def check_url(url, test_upstreams):
         raise Refused(403, "path not allowed")
     if not any(path == p.rstrip("/") or path.startswith(p if p.endswith("/") else p + "/") for p in prefixes):
         raise Refused(403, "path not in the allowlist for this host")
-    query = "&".join(q for q in parts.query.split("&")
-                     if q and urllib.parse.unquote_plus(q.split("=", 1)[0]).strip().lower() not in SECRET_PARAMS)
-    return service, scheme, host, port, netloc, path, query
+    return service, scheme, host, port, netloc, path, clean_query(parts.query)
+
+
+def check_sdk(method, target):
+    """A request line under /sdk/ -> the same parts as check_url. Raises Refused. The caller's placeholder key is dropped with the query's other secrets."""
+    raw, _, query = target[len("/sdk/"):].partition("?")
+    host, slash, path = raw.partition("/")
+    if any(not 33 <= ord(c) <= 126 for c in target) or host not in SDK_CALLS:
+        raise Refused(403, "host not in the allowlist")
+    path = slash + path
+    if not any(method == m and p.fullmatch(path) for m, p in SDK_CALLS[host]):
+        raise Refused(403, "call not in the allowlist for the Roboflow SDK")
+    return "roboflow", "https", host, 443, host, path, clean_query(query)
+
+
+def check_new_project(method, parts, headers, body):
+    """The one allowed call that names a project in its body, not in its path: creating it. -> (headers, body) to send. Raises Refused.
+    Only a private project with one of the experiment's names; the body sent is the one that was checked."""
+    host, path, query = parts[2], parts[5], parts[6]
+    if not (method == "POST" and host == "api.roboflow.com" and re.fullmatch("/%s/projects" % _W, path)):
+        return headers, body
+    try:
+        ask = json.loads(body)
+    except (ValueError, TypeError, RecursionError):
+        ask = None
+    if not (not query and isinstance(ask, dict) and set(ask) <= {"name", "type", "license", "annotation"} and isinstance(ask.get("name"), str)
+            and re.fullmatch(_P, ask["name"]) and ask.get("license") == "Private"):
+        raise Refused(403, "only a private project with a name in the allowlist may be created")
+    headers = {k: v for k, v in headers.items() if k.lower() != "content-type"}
+    return dict(headers, **{"Content-Type": "application/json"}), json.dumps(ask).encode()
 
 
 class State:
@@ -252,17 +308,10 @@ class State:
         method = ask.get("method")
         if method not in ("GET", "POST", "PUT"):
             raise Refused(400, "method must be GET, POST or PUT")
-        service, scheme, host, port, netloc, path, query = check_url(ask.get("url"), self.test_upstreams)
+        where = check_url(ask.get("url"), self.test_upstreams)
         given = ask.get("headers") or {}
         if not isinstance(given, dict):
             raise Refused(400, "headers must be an object")
-        headers = {}
-        for name, value in given.items():
-            if str(name).lower() in PASS_HEADERS:
-                value = str(value)
-                if any(not 32 <= ord(c) <= 126 for c in value):
-                    raise Refused(400, "a header value is not plain ASCII")
-                headers[str(name).title()] = value
         try:
             body = base64.b64decode(ask["body_b64"], validate=True) if ask.get("body_b64") else None
             timeout = float(ask.get("timeout") or 120)
@@ -270,7 +319,19 @@ class State:
             raise Refused(400, "bad body_b64 or timeout")
         if not math.isfinite(timeout):
             raise Refused(400, "bad timeout")
-        timeout = min(600.0, max(1.0, timeout))
+        status, back, data = self.send(method, where, given, body, min(600.0, max(1.0, timeout)))
+        return {"status": status, "headers": back, "body_b64": base64.b64encode(data).decode()}
+
+    def send(self, method, parts, given, body, timeout):
+        """An allowed call, with the key added -> (status, headers, body), scrubbed. `parts` comes from check_url or check_sdk. Raises Refused."""
+        service, scheme, host, port, netloc, path, query = parts
+        headers = {}
+        for name, value in given.items():
+            if str(name).lower() in PASS_HEADERS:
+                value = str(value)
+                if any(not 32 <= ord(c) <= 126 for c in value):
+                    raise Refused(400, "a header value is not plain ASCII")
+                headers[str(name).title()] = value
         key = self.keys.get(service)
         if key is None:
             raise Refused(503, "%s is unavailable: its key was not read at start" % service)
@@ -293,7 +354,7 @@ class State:
             raise Refused(504 if slow else 502, scrub("upstream %s: %s" % (type(error).__name__, error))[:300])
         data = scrub_bytes(data)
         self.log(service, method, where, status, sent, len(data))
-        return {"status": status, "headers": back, "body_b64": base64.b64encode(data).decode()}
+        return status, back, data
 
 
 # ---------------------------------------------------------------- the local server
@@ -313,7 +374,18 @@ class Handler(http.server.BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
-    def guard(self):
+    def relay(self, status, headers, data):
+        """An SDK call's answer as it is. No Location: the SDK would follow it by itself."""
+        self.send_response(status)
+        for name in ("content-type", "retry-after"):
+            if name in headers:
+                self.send_header(name.title(), " ".join(headers[name].split()))
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(data)
+
+    def guard(self, any_type=False):
         """Browser protection. A web page cannot send the custom header cross-origin without a preflight, which is refused."""
         port = self.server.server_address[1]
         hosts = self.headers.get_all("Host") or []
@@ -323,7 +395,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             raise Refused(403, "requests from web pages are refused")
         if self.headers.get("X-Keyhelper") != "1":
             raise Refused(403, "the X-Keyhelper: 1 header is required")
-        if (self.headers.get("Content-Type") or "").split(";")[0].strip().lower() != "application/json":
+        if not any_type and (self.headers.get("Content-Type") or "").split(";")[0].strip().lower() != "application/json":
             raise Refused(403, "Content-Type: application/json is required")
 
     def handle_one(self):
@@ -339,9 +411,14 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if not 0 <= length <= MAX_REQUEST:
                 raise Refused(413, "the request is too large or has a bad length")
             body = self.rfile.read(length)
-            self.guard()
+            sdk = self.path.startswith("/sdk/")
+            self.guard(any_type=sdk)     # the SDK sends pictures as forms; the X-Keyhelper header alone already keeps web pages out
             if state.left() <= 0:
                 raise Refused(503, "the session has ended")
+            if sdk:
+                parts = check_sdk(self.command, self.path)
+                headers, body = check_new_project(self.command, parts, dict(self.headers.items()), body)
+                return self.relay(*state.send(self.command, parts, headers, body or None, 300.0))
             if self.command == "GET" and self.path == "/status":
                 return self.reply(200, state.status())
             if self.command == "POST" and self.path == "/stop":
