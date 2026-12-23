@@ -1,11 +1,13 @@
-"""Step 5: the kicker's 17 joints in one picture, from Roboflow's hosted stock RF-DETR keypoint model.
+"""Step 5: the kicker's 17 joints in one picture. Two models to choose from: "rfdetr", Roboflow's hosted stock RF-DETR keypoint model, and
+"vitpose", ViTPose+ huge, asked from live/vitpose_server.py on this machine (`look_vitpose`, at the end).
 
-The model gets a square crop around the kicker's box, upright and in three quarter turns (a player who is upside down is often only
+RF-DETR gets a square crop around the kicker's box, upright and in three quarter turns (a player who is upside down is often only
 found in a turned picture), all at once. It answers with everybody it sees; we keep the people who could be the kicker, best first.
 Which of them really is the kicker is settled in body3d.py, where the views are compared.
 """
 import base64
 import json
+import os
 import sys
 import time
 import urllib.error
@@ -28,6 +30,9 @@ TURNS = (0, 1, 2, 3)        # quarter turns clockwise
 SCORE = 0.10                # detections below this are ignored
 UPRIGHT_BONUS = 0.10        # a turned picture must beat the upright one by this much to be shown for one view alone
 KEEP = 8                    # people kept per view
+LABEL = {"rfdetr": "RF-DETR", "vitpose": "ViTPose+ huge"}
+SERVICE = os.environ.get("KICK3D_VITPOSE", "http://127.0.0.1:8782")
+WIDER = 1.2                 # ViTPose looks at the kicker's box made this much larger: the box is from other frames and may be tight
 
 
 class PoseError(Exception):
@@ -98,3 +103,39 @@ def look(picture, box, asker=ask):
             kept.append(p)
     return {"people": kept[:KEEP], "crop": [round(float(v)) for v in (max(c[0] - half, 0), max(c[1] - half, 0), min(c[0] + half, w), min(c[1] + half, h))],
             "seen": sum(map(len, answers))}
+
+
+def look_vitpose(picture, box):
+    """The same answer as `look`, from the ViTPose service. It draws the one person in the box; a second entry is its answer for the crop turned
+    upside down, when the two differ much. Raises PoseError if the service does not answer."""
+    h, w = picture.shape[:2]
+    c, size = np.array([(box[0] + box[2]) / 2, (box[1] + box[3]) / 2]), np.array([box[2] - box[0], box[3] - box[1]])
+    half = max(MARGIN * size.max() / 2, 40)
+    x0, y0 = (max(int(v), 0) for v in c - half)
+    x1, y1 = min(int(c[0] + half) + 1, w), min(int(c[1] + half) + 1, h)
+    if x1 - x0 < 2 or y1 - y0 < 2:
+        raise PoseError("the kicker's box is outside the picture")
+    inner = np.concatenate([c - WIDER * size / 2, c + WIDER * size / 2]) - [x0, y0, x0, y0]
+    image = base64.b64encode(cv2.imencode(".png", picture[y0:y1, x0:x1])[1].tobytes()).decode()
+    body = json.dumps({"items": [{"image": image, "box": inner.tolist()}]}).encode()
+    try:
+        with client._OPENER.open(urllib.request.Request(SERVICE, body, {"Content-Type": "application/json"}), timeout=20) as r:
+            answer = json.loads(r.read())
+        people = [dict(p, xy=np.array(p["xy"], float) + [x0, y0], conf=np.array(p["conf"], float)) for p in answer["items"][0]["people"]]
+    except (OSError, ValueError, KeyError) as error:
+        raise PoseError("the ViTPose service at %s did not answer (%s)" % (SERVICE, str(error)[:100]))
+    return {"people": people, "crop": [x0, y0, x1, y1], "seen": 1, "model_seconds": answer["seconds"]}
+
+
+def look_with(pose, picture, box):
+    """-> what `look` gives, plus "pose" (the model that answered) and "note" (why it is not the one asked for, else None)."""
+    note = None
+    if pose == "vitpose":
+        try:
+            return dict(look_vitpose(picture, box), pose="vitpose", note=None)
+        except PoseError as error:
+            note = "%s; RF-DETR was used instead. Start it with: vitpose/.venv/bin/python -B live/vitpose_server.py" % error
+    try:
+        return dict(look(picture, box), pose="rfdetr", note=note)
+    except PoseError as error:
+        raise PoseError("%s; RF-DETR failed too: %s" % (note.split(";")[0], error) if note else str(error))

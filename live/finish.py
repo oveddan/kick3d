@@ -11,23 +11,26 @@ import joints
 
 
 class Finish:
-    def __init__(self, note):
+    def __init__(self, note, pose="rfdetr"):
+        """`pose`: which model draws the joints, "rfdetr" or "vitpose" (see joints.py)."""
+        self.pose, self.asked = pose, []
         self.note, self.views, self.left_out, self.lock = note, [], [], threading.Lock()
 
     def joints(self, n, shot, fps, frame, picture, trace, camera):
         """Step 5 for one shot with an accepted camera. `camera` is that shot's camera event. Never raises."""
         t = time.time()
         h, w = picture.shape[:2]
-        people, crop, why, seen = [], None, None, 0
+        people, crop, why, seen, model, note = [], None, None, 0, self.pose, None
         try:
-            got = joints.look(picture, joints.box_at(trace, shot, frame, fps, (w, h)))
-            people, crop, seen = got["people"], got["crop"], got["seen"]
+            got = joints.look_with(self.pose, picture, joints.box_at(trace, shot, frame, fps, (w, h)))
+            people, crop, seen, model, note = got["people"], got["crop"], got["seen"], got["pose"], got["note"]
             if not people:
                 why = "nobody found where the kicker should be (%d people seen in the crop, all elsewhere or of the wrong size)" % seen
         except Exception as error:  # noqa: BLE001
             why = "failed: %s" % str(error)[:200]
         best = people[0] if people else None
-        self.note("joints", shot=n, frame=frame, xy=np.round(best["xy"], 1).tolist() if best else None, conf=np.round(best["conf"], 3).tolist() if best else None,
+        self.asked.append(model)
+        self.note("joints", shot=n, frame=frame, pose=model, pose_name=joints.LABEL[model], pose_note=note, xy=np.round(best["xy"], 1).tolist() if best else None, conf=np.round(best["conf"], 3).tolist() if best else None,
                   score=round(best["score"], 3) if best else None, turn=best["turn"] if best else None, crop=crop, people=len(people), why=why, seconds=round(time.time() - t, 2))
         if camera["frame"] != frame:
             with self.lock:
@@ -51,11 +54,12 @@ class Finish:
             if row.get("xy"):
                 row["xy"] = np.round(np.array(row["xy"]) / v["k"], 1).tolist()
         r["views"] += self.left_out
-        self.note("body3d", **r, seconds=round(time.time() - t, 2))
+        used = sorted(set(self.asked))
+        self.note("body3d", **r, pose=used[0] if len(used) == 1 else used, pose_name=" and ".join(joints.LABEL[m] for m in used), seconds=round(time.time() - t, 2))
         return r
 
 
-def from_run(folder, out):
+def from_run(folder, out, pose="rfdetr"):
     """Only steps 5 and 6, on the pictures, boxes and cameras a finished run left in `folder`. Costs nothing on the outside models."""
     from concurrent.futures import ThreadPoolExecutor
     import cv2
@@ -78,7 +82,7 @@ def from_run(folder, out):
             f.write(json.dumps(e) + "\n")
         cuts = [e for e in old if e["step"] == "cuts"][-1]
         contact = {e["shot"]: e["frame"] for e in old if e["step"] == "contact"}
-        finish = Finish(emit)
+        finish = Finish(emit, pose)
         with ThreadPoolExecutor(16) as pool:
             for e in [e for e in old if e["step"] == "camera" and e["accepted"]]:
                 n = e["shot"]
