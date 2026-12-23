@@ -1,0 +1,1695 @@
+{
+ "clip": "Pulisic bicycle kick (item 6 also holds a RONALDO comparison)",
+ "ball_radius_used_m": 0.11,
+ "item1_drawn_ball": {
+  "scene/app.js": {
+   "BALL_R_m": 0.11,
+   "mesh_uses_it": true,
+   "ball_mesh_scaled": false
+  },
+  "v1/scene/app.js": {
+   "BALL_R_m": 0.11,
+   "mesh_uses_it": true,
+   "ball_mesh_scaled": false
+  },
+  "v2/viewer.js": {
+   "BALL_R_m": 0.11,
+   "mesh_uses_it": true,
+   "ball_mesh_scaled": false
+  },
+  "highlight_halo_radius_m": 0.165,
+  "drawn_joint_dot_min_radius_m": 0.035,
+  "regulation_radius_m": 0.11
+ },
+ "item2_scene_distances": {
+  "fps": 60,
+  "contact_offset": 0,
+  "heel_present": false,
+  "frame_step": [
+   1
+  ],
+  "data_js_equals_kick_json_near_contact": true,
+  "video_frame_at_contact": {
+   "live": 273,
+   "side": 3206,
+   "front": 2664
+  },
+  "real_offset_at_contact": {
+   "live": 0.0,
+   "side": -0.13,
+   "front": -0.02
+  },
+  "joint_status_at_contact": {
+   "kick_toe": "seen",
+   "kick_ank": "seen"
+  },
+  "joint_sd_cm_at_contact": {
+   "kick_toe": 7.6,
+   "kick_ank": 6.4
+  },
+  "foot_length_cm_at_contact": 19.4,
+  "frames": {
+   "-6": {
+    "toe_to_centre_cm": 218.8,
+    "toe_minus_radius_cm": 207.8,
+    "ankle_to_centre_cm": 198.9,
+    "ankle_minus_radius_cm": 187.9,
+    "segment_closest_cm": 198.9,
+    "segment_minus_radius_cm": 187.9,
+    "segment_fraction_from_ankle": 0.0
+   },
+   "-5": {
+    "toe_to_centre_cm": 188.9,
+    "toe_minus_radius_cm": 177.9,
+    "ankle_to_centre_cm": 170.9,
+    "ankle_minus_radius_cm": 159.9,
+    "segment_closest_cm": 170.9,
+    "segment_minus_radius_cm": 159.9,
+    "segment_fraction_from_ankle": 0.0
+   },
+   "-4": {
+    "toe_to_centre_cm": 157.3,
+    "toe_minus_radius_cm": 146.3,
+    "ankle_to_centre_cm": 142.2,
+    "ankle_minus_radius_cm": 131.2,
+    "segment_closest_cm": 142.2,
+    "segment_minus_radius_cm": 131.2,
+    "segment_fraction_from_ankle": 0.0
+   },
+   "-3": {
+    "toe_to_centre_cm": 124.0,
+    "toe_minus_radius_cm": 113.0,
+    "ankle_to_centre_cm": 112.3,
+    "ankle_minus_radius_cm": 101.3,
+    "segment_closest_cm": 112.3,
+    "segment_minus_radius_cm": 101.3,
+    "segment_fraction_from_ankle": 0.0
+   },
+   "-2": {
+    "toe_to_centre_cm": 84.5,
+    "toe_minus_radius_cm": 73.5,
+    "ankle_to_centre_cm": 79.4,
+    "ankle_minus_radius_cm": 68.4,
+    "segment_closest_cm": 79.4,
+    "segment_minus_radius_cm": 68.4,
+    "segment_fraction_from_ankle": 0.0
+   },
+   "-1": {
+    "toe_to_centre_cm": 41.2,
+    "toe_minus_radius_cm": 30.2,
+    "ankle_to_centre_cm": 44.6,
+    "ankle_minus_radius_cm": 33.6,
+    "segment_closest_cm": 41.2,
+    "segment_minus_radius_cm": 30.2,
+    "segment_fraction_from_ankle": 0.9
+   },
+   "0": {
+    "toe_to_centre_cm": 11.0,
+    "toe_minus_radius_cm": 0.0,
+    "ankle_to_centre_cm": 11.0,
+    "ankle_minus_radius_cm": -0.0,
+    "segment_closest_cm": 5.1,
+    "segment_minus_radius_cm": -5.9,
+    "segment_fraction_from_ankle": 0.5
+   },
+   "1": {
+    "toe_to_centre_cm": 36.2,
+    "toe_minus_radius_cm": 25.2,
+    "ankle_to_centre_cm": 29.1,
+    "ankle_minus_radius_cm": 18.1,
+    "segment_closest_cm": 29.1,
+    "segment_minus_radius_cm": 18.1,
+    "segment_fraction_from_ankle": 0.0
+   },
+   "2": {
+    "toe_to_centre_cm": 61.1,
+    "toe_minus_radius_cm": 50.1,
+    "ankle_to_centre_cm": 56.8,
+    "ankle_minus_radius_cm": 45.8,
+    "segment_closest_cm": 56.8,
+    "segment_minus_radius_cm": 45.8,
+    "segment_fraction_from_ankle": 0.0
+   },
+   "3": {
+    "toe_to_centre_cm": 86.7,
+    "toe_minus_radius_cm": 75.7,
+    "ankle_to_centre_cm": 85.2,
+    "ankle_minus_radius_cm": 74.2,
+    "segment_closest_cm": 85.2,
+    "segment_minus_radius_cm": 74.2,
+    "segment_fraction_from_ankle": 0.14
+   },
+   "4": {
+    "toe_to_centre_cm": 114.3,
+    "toe_minus_radius_cm": 103.3,
+    "ankle_to_centre_cm": 115.1,
+    "ankle_minus_radius_cm": 104.1,
+    "segment_closest_cm": 114.2,
+    "segment_minus_radius_cm": 103.2,
+    "segment_fraction_from_ankle": 0.76
+   },
+   "5": {
+    "toe_to_centre_cm": 141.5,
+    "toe_minus_radius_cm": 130.5,
+    "ankle_to_centre_cm": 145.7,
+    "ankle_minus_radius_cm": 134.7,
+    "segment_closest_cm": 141.5,
+    "segment_minus_radius_cm": 130.5,
+    "segment_fraction_from_ankle": 1.0
+   },
+   "6": {
+    "toe_to_centre_cm": 170.5,
+    "toe_minus_radius_cm": 159.5,
+    "ankle_to_centre_cm": 176.7,
+    "ankle_minus_radius_cm": 165.7,
+    "segment_closest_cm": 170.5,
+    "segment_minus_radius_cm": 159.5,
+    "segment_fraction_from_ankle": 1.0
+   }
+  },
+  "closest_toe_in_interpolated_playback": {
+   "offset": 0.0,
+   "toe_to_centre_cm": 11.0
+  }
+ },
+ "item3_ball_at_contact": {
+  "near_contact": {
+   "-2": {
+    "xyz": [
+     7.414,
+     -6.739,
+     2.023
+    ],
+    "sd": [
+     0.007,
+     0.009,
+     0.007
+    ],
+    "seen_views": 5,
+    "model": "flight",
+    "speed": 11.36
+   },
+   "-1": {
+    "xyz": [
+     7.476,
+     -6.889,
+     1.926
+    ],
+    "sd": [
+     0.008,
+     0.01,
+     0.007
+    ],
+    "seen_views": 5,
+    "model": "flight",
+    "speed": 11.4
+   },
+   "0": {
+    "xyz": [
+     7.539,
+     -7.039,
+     1.826
+    ],
+    "sd": [
+     0.009,
+     0.01,
+     0.008
+    ],
+    "seen_views": 4,
+    "model": "flight",
+    "speed": 11.44
+   },
+   "1": {
+    "xyz": [
+     7.351,
+     -6.776,
+     1.744
+    ],
+    "sd": [
+     0.008,
+     0.01,
+     0.006
+    ],
+    "seen_views": 4,
+    "model": "flight",
+    "speed": 19.94
+   },
+   "2": {
+    "xyz": [
+     7.166,
+     -6.515,
+     1.658
+    ],
+    "sd": [
+     0.007,
+     0.009,
+     0.006
+    ],
+    "seen_views": 4,
+    "model": "flight",
+    "speed": 19.86
+   }
+  },
+  "scene_ball_equals_ball_json": true,
+  "fit_chi2_dof": 0.72,
+  "fit_reprojection_whole_clip": {
+   "live": {
+    "n": 174,
+    "median_px": 2.27,
+    "rms_px": 2.7,
+    "p90_px": 3.76
+   },
+   "side": {
+    "n": 180,
+    "median_px": 1.77,
+    "rms_px": 2.24,
+    "p90_px": 3.15
+   },
+   "front": {
+    "n": 175,
+    "median_px": 3.83,
+    "rms_px": 5.89,
+    "p90_px": 9.38
+   },
+   "low": {
+    "n": 170,
+    "median_px": 10.83,
+    "rms_px": 13.51,
+    "p90_px": 21.14
+   },
+   "goal": {
+    "n": 95,
+    "median_px": 11.84,
+    "rms_px": 18.81,
+    "p90_px": 14.9
+   }
+  },
+  "dropped_observations": [
+   [
+    "front",
+    31
+   ],
+   [
+    "low",
+    73
+   ]
+  ],
+  "leave_one_view_out_strike_shift_cm": {
+   "none": 0.0,
+   "live": 1.1,
+   "side": 0.4,
+   "front": 14.6,
+   "low": 3.8,
+   "goal": 1.5
+  },
+  "projection_vs_detection": {
+   "live": {
+    "-2": {
+     "projected": [
+      528.7,
+      478.3
+     ],
+     "radius_px": 8.8,
+     "detected": [
+      525.6,
+      481.3
+     ],
+     "miss_px": 4.3,
+     "miss_px_at_views_own_time": 4.3,
+     "miss_cm_at_ball_depth": 5.3
+    },
+    "-1": {
+     "projected": [
+      525.5,
+      487.6
+     ],
+     "radius_px": 8.9,
+     "detected": [
+      528.1,
+      482.6
+     ],
+     "miss_px": 5.6,
+     "miss_px_at_views_own_time": 5.6,
+     "miss_cm_at_ball_depth": 7.0
+    },
+    "0": {
+     "projected": [
+      522.2,
+      497.2
+     ],
+     "radius_px": 8.9,
+     "detected": null,
+     "miss_px": null,
+     "miss_px_at_views_own_time": null,
+     "miss_cm_at_ball_depth": null
+    },
+    "1": {
+     "projected": [
+      525.6,
+      500.3
+     ],
+     "radius_px": 8.8,
+     "detected": [
+      526.5,
+      500.8
+     ],
+     "miss_px": 1.0,
+     "miss_px_at_views_own_time": 1.0,
+     "miss_cm_at_ball_depth": 1.2
+    },
+    "2": {
+     "projected": [
+      529.0,
+      503.8
+     ],
+     "radius_px": 8.8,
+     "detected": [
+      527.6,
+      504.8
+     ],
+     "miss_px": 1.7,
+     "miss_px_at_views_own_time": 1.7,
+     "miss_cm_at_ball_depth": 2.2
+    }
+   },
+   "side": {
+    "-2": {
+     "projected": [
+      1025.8,
+      408.9
+     ],
+     "radius_px": 8.5,
+     "detected": [
+      1025.9,
+      408.5
+     ],
+     "miss_px": 0.4,
+     "miss_px_at_views_own_time": 0.9,
+     "miss_cm_at_ball_depth": 1.2
+    },
+    "-1": {
+     "projected": [
+      1028.1,
+      418.3
+     ],
+     "radius_px": 8.6,
+     "detected": [
+      1029.6,
+      419.9
+     ],
+     "miss_px": 2.1,
+     "miss_px_at_views_own_time": 3.3,
+     "miss_cm_at_ball_depth": 4.3
+    },
+    "0": {
+     "projected": [
+      1030.3,
+      428.5
+     ],
+     "radius_px": 8.6,
+     "detected": [
+      1026.0,
+      426.3
+     ],
+     "miss_px": 4.8,
+     "miss_px_at_views_own_time": 4.1,
+     "miss_cm_at_ball_depth": 5.2
+    },
+    "1": {
+     "projected": [
+      1019.3,
+      430.4
+     ],
+     "radius_px": 8.5,
+     "detected": [
+      1016.9,
+      428.2
+     ],
+     "miss_px": 3.3,
+     "miss_px_at_views_own_time": 4.2,
+     "miss_cm_at_ball_depth": 5.5
+    },
+    "2": {
+     "projected": [
+      1008.6,
+      433.1
+     ],
+     "radius_px": 8.5,
+     "detected": [
+      1009.8,
+      431.5
+     ],
+     "miss_px": 2.0,
+     "miss_px_at_views_own_time": 1.3,
+     "miss_cm_at_ball_depth": 1.7
+    }
+   },
+   "front": {
+    "-2": {
+     "projected": [
+      574.5,
+      526.0
+     ],
+     "radius_px": 15.7,
+     "detected": [
+      581.5,
+      530.8
+     ],
+     "miss_px": 8.5,
+     "miss_px_at_views_own_time": 8.3,
+     "miss_cm_at_ball_depth": 5.8
+    },
+    "-1": {
+     "projected": [
+      551.7,
+      538.5
+     ],
+     "radius_px": 15.7,
+     "detected": [
+      559.1,
+      538.7
+     ],
+     "miss_px": 7.4,
+     "miss_px_at_views_own_time": 7.0,
+     "miss_cm_at_ball_depth": 4.9
+    },
+    "0": {
+     "projected": [
+      528.3,
+      551.5
+     ],
+     "radius_px": 15.7,
+     "detected": [
+      543.2,
+      555.7
+     ],
+     "miss_px": 15.5,
+     "miss_px_at_views_own_time": 15.1,
+     "miss_cm_at_ball_depth": 10.6
+    },
+    "1": {
+     "projected": [
+      566.7,
+      560.5
+     ],
+     "radius_px": 15.7,
+     "detected": null,
+     "miss_px": null,
+     "miss_px_at_views_own_time": null,
+     "miss_cm_at_ball_depth": null
+    },
+    "2": {
+     "projected": [
+      604.7,
+      570.0
+     ],
+     "radius_px": 15.6,
+     "detected": null,
+     "miss_px": null,
+     "miss_px_at_views_own_time": null,
+     "miss_cm_at_ball_depth": null
+    }
+   },
+   "low": {
+    "-2": {
+     "projected": [
+      1139.5,
+      387.5
+     ],
+     "radius_px": 36.2,
+     "detected": [
+      1154.1,
+      404.3
+     ],
+     "miss_px": 22.3,
+     "miss_px_at_views_own_time": 12.1,
+     "miss_cm_at_ball_depth": 3.7
+    },
+    "-1": {
+     "projected": [
+      1145.1,
+      397.7
+     ],
+     "radius_px": 35.9,
+     "detected": [
+      1156.9,
+      409.8
+     ],
+     "miss_px": 16.9,
+     "miss_px_at_views_own_time": 17.1,
+     "miss_cm_at_ball_depth": 5.2
+    },
+    "0": {
+     "projected": [
+      1156.5,
+      405.4
+     ],
+     "radius_px": 35.9,
+     "detected": [
+      1128.8,
+      406.0
+     ],
+     "miss_px": 27.7,
+     "miss_px_at_views_own_time": 28.0,
+     "miss_cm_at_ball_depth": 8.6
+    },
+    "1": {
+     "projected": [
+      1104.9,
+      412.4
+     ],
+     "radius_px": 35.4,
+     "detected": [
+      1059.6,
+      438.9
+     ],
+     "miss_px": 52.5,
+     "miss_px_at_views_own_time": 6.5,
+     "miss_cm_at_ball_depth": 2.0
+    },
+    "2": {
+     "projected": [
+      1058.2,
+      422.4
+     ],
+     "radius_px": 34.7,
+     "detected": [
+      1031.9,
+      437.4
+     ],
+     "miss_px": 30.3,
+     "miss_px_at_views_own_time": 16.0,
+     "miss_cm_at_ball_depth": 5.1
+    }
+   }
+  },
+  "side_front_triangulation_at_contact": {
+   "xyz": [
+    7.466,
+    -6.939,
+    1.803
+   ],
+   "from_scene_ball_cm": 12.6,
+   "residual_px": [
+    2.5,
+    1.3
+   ]
+  },
+  "separate_flights_before_and_after": {
+   "pictures_before": 36,
+   "pictures_after": 30,
+   "median_residual_px": [
+    2.7,
+    1.8
+   ],
+   "before_at_0_from_scene_ball_cm": 6.3,
+   "after_at_0_from_scene_ball_cm": 4.8,
+   "gap_between_them_at_0_cm": 4.8,
+   "closest_at_offset": 0.01,
+   "closest_gap_cm": 4.8,
+   "meeting_point_from_scene_ball_cm": 5.2,
+   "toe_to_meeting_point_cm": 15.8
+  }
+ },
+ "scene_fit_own_ball": {
+  "note": "approximate: triangulated from the model ball marks at contact only, without the fit's smoothing or per-view time shifts",
+  "constant_BALL_R_m": 0.12,
+  "constant_SIG_CONTACT_m": 0.06,
+  "views": [
+   "front",
+   "live",
+   "low",
+   "side"
+  ],
+  "n_marks": 4,
+  "xyz": [
+   7.469,
+   -6.937,
+   1.829
+  ],
+  "from_tracked_ball_cm": 12.4,
+  "median_residual_px": 6.2,
+  "scene_foot_to_this_ball": {
+   "toe_to_centre_cm": 21.2,
+   "toe_minus_radius_cm": 10.2,
+   "ankle_to_centre_cm": 18.8,
+   "ankle_minus_radius_cm": 7.8,
+   "segment_closest_cm": 17.3,
+   "segment_minus_radius_cm": 6.3,
+   "segment_fraction_from_ankle": 0.37
+  }
+ },
+ "item4_hand_marks": [
+  {
+   "picture": "side_-002",
+   "offset": -2,
+   "view_real_offset": -2.13,
+   "video_frame": 3204,
+   "ball_radius_px": 8.5,
+   "ball_centre_px": [
+    1025.5,
+    407.7
+   ],
+   "detected_ball_px": [
+    1025.9,
+    408.5
+   ],
+   "toe": {
+    "status": "cant_tell",
+    "scene_px": [
+     1036.4,
+     454.3
+    ],
+    "scene_to_ball_centre_in_radii": 5.61
+   },
+   "ankle": {
+    "status": "cant_tell",
+    "scene_px": [
+     1031.2,
+     459.6
+    ],
+    "scene_to_ball_centre_in_radii": 6.12
+   }
+  },
+  {
+   "picture": "live_+000",
+   "offset": 0,
+   "view_real_offset": 0.0,
+   "video_frame": 273,
+   "ball_radius_px": 8.9,
+   "ball_centre_px": [
+    522.2,
+    497.2
+   ],
+   "detected_ball_px": null,
+   "toe": {
+    "status": "placed",
+    "scene_px": [
+     524.7,
+     492.0
+    ],
+    "scene_to_ball_centre_in_radii": 0.64,
+    "hand_px": [
+     526.4,
+     490.0
+    ],
+    "hand_to_ball_centre_px": 8.3,
+    "hand_to_ball_centre_in_radii": 0.93,
+    "scene_miss_px": 2.6,
+    "scene_miss_cm_at_ball_depth": 3.3,
+    "hand_line_of_sight_closest_to_ball_centre_cm": 10.3
+   },
+   "ankle": {
+    "status": "placed",
+    "scene_px": [
+     517.9,
+     504.8
+    ],
+    "scene_to_ball_centre_in_radii": 0.99,
+    "hand_px": [
+     515.9,
+     504.2
+    ],
+    "hand_to_ball_centre_px": 9.5,
+    "hand_to_ball_centre_in_radii": 1.07,
+    "scene_miss_px": 2.1,
+    "scene_miss_cm_at_ball_depth": 2.5,
+    "hand_line_of_sight_closest_to_ball_centre_cm": 11.8
+   }
+  },
+  {
+   "picture": "front_+000",
+   "offset": 0,
+   "view_real_offset": -0.02,
+   "video_frame": 2664,
+   "ball_radius_px": 15.7,
+   "ball_centre_px": [
+    528.7,
+    551.2
+   ],
+   "detected_ball_px": [
+    543.2,
+    555.7
+   ],
+   "toe": {
+    "status": "cant_tell",
+    "scene_px": [
+     521.9,
+     541.8
+    ],
+    "scene_to_ball_centre_in_radii": 0.74
+   },
+   "ankle": {
+    "status": "placed",
+    "scene_px": [
+     520.5,
+     564.6
+    ],
+    "scene_to_ball_centre_in_radii": 1.0,
+    "hand_px": [
+     518.5,
+     560.9
+    ],
+    "hand_to_ball_centre_px": 14.1,
+    "hand_to_ball_centre_in_radii": 0.9,
+    "scene_miss_px": 4.2,
+    "scene_miss_cm_at_ball_depth": 3.0,
+    "hand_line_of_sight_closest_to_ball_centre_cm": 9.8,
+    "hand_to_DETECTED_ball_in_radii": 1.6
+   }
+  },
+  {
+   "picture": "side_+002",
+   "offset": 2,
+   "view_real_offset": 1.87,
+   "video_frame": 3208,
+   "ball_radius_px": 8.5,
+   "ball_centre_px": [
+    1009.9,
+    432.8
+   ],
+   "detected_ball_px": [
+    1009.8,
+    431.5
+   ],
+   "toe": {
+    "status": "cant_tell",
+    "scene_px": [
+     1026.4,
+     416.6
+    ],
+    "scene_to_ball_centre_in_radii": 2.72
+   },
+   "ankle": {
+    "status": "placed",
+    "scene_px": [
+     1019.6,
+     430.4
+    ],
+    "scene_to_ball_centre_in_radii": 1.17,
+    "hand_px": [
+     1020.3,
+     429.1
+    ],
+    "hand_to_ball_centre_px": 11.0,
+    "hand_to_ball_centre_in_radii": 1.29,
+    "scene_miss_px": 1.5,
+    "scene_miss_cm_at_ball_depth": 2.0,
+    "hand_line_of_sight_closest_to_ball_centre_cm": 14.2,
+    "hand_to_DETECTED_ball_in_radii": 1.27
+   }
+  },
+  {
+   "picture": "live_+004",
+   "offset": 4,
+   "view_real_offset": 4.0,
+   "video_frame": 277,
+   "ball_radius_px": 8.7,
+   "ball_centre_px": [
+    535.7,
+    511.3
+   ],
+   "detected_ball_px": [
+    535.8,
+    511.1
+   ],
+   "toe": {
+    "status": "placed",
+    "scene_px": [
+     519.4,
+     487.6
+    ],
+    "scene_to_ball_centre_in_radii": 3.31,
+    "hand_px": [
+     514.0,
+     484.9
+    ],
+    "hand_to_ball_centre_px": 34.2,
+    "hand_to_ball_centre_in_radii": 3.93,
+    "scene_miss_px": 6.1,
+    "scene_miss_cm_at_ball_depth": 7.7,
+    "hand_line_of_sight_closest_to_ball_centre_cm": 43.1,
+    "hand_to_DETECTED_ball_in_radii": 3.93
+   },
+   "ankle": {
+    "status": "placed",
+    "scene_px": [
+     512.5,
+     501.1
+    ],
+    "scene_to_ball_centre_in_radii": 2.91,
+    "hand_px": [
+     511.2,
+     499.5
+    ],
+    "hand_to_ball_centre_px": 27.2,
+    "hand_to_ball_centre_in_radii": 3.12,
+    "scene_miss_px": 2.1,
+    "scene_miss_cm_at_ball_depth": 2.6,
+    "hand_line_of_sight_closest_to_ball_centre_cm": 34.0,
+    "hand_to_DETECTED_ball_in_radii": 3.13
+   }
+  },
+  {
+   "picture": "front_+004",
+   "offset": 4,
+   "view_real_offset": 3.98,
+   "video_frame": 2668,
+   "ball_radius_px": 15.6,
+   "ball_centre_px": [
+    679.0,
+    589.9
+   ],
+   "detected_ball_px": [
+    681.1,
+    593.6
+   ],
+   "toe": {
+    "status": "cant_tell",
+    "scene_px": [
+     545.1,
+     531.3
+    ],
+    "scene_to_ball_centre_in_radii": 9.39
+   },
+   "ankle": {
+    "status": "placed",
+    "scene_px": [
+     532.4,
+     554.2
+    ],
+    "scene_to_ball_centre_in_radii": 9.7,
+    "hand_px": [
+     540.3,
+     550.5
+    ],
+    "hand_to_ball_centre_px": 144.2,
+    "hand_to_ball_centre_in_radii": 9.27,
+    "scene_miss_px": 8.7,
+    "scene_miss_cm_at_ball_depth": 6.1,
+    "hand_line_of_sight_closest_to_ball_centre_cm": 101.5,
+    "hand_to_DETECTED_ball_in_radii": 9.47
+   }
+  }
+ ],
+ "item5_hand_triangulation": {
+  "cases": {
+   "toe": {},
+   "ankle": {
+    "0": {
+     "views": [
+      "live",
+      "front"
+     ],
+     "xyz": [
+      7.497,
+      -7.11,
+      1.753
+     ],
+     "residual_px": [
+      0.9,
+      0.5
+     ],
+     "to_ball_centre_cm": 11.1,
+     "scene_joint_off_by_cm": 3.1
+    },
+    "4": {
+     "views": [
+      "live",
+      "front"
+     ],
+     "xyz": [
+      7.225,
+      -6.953,
+      1.772
+     ],
+     "residual_px": [
+      0.8,
+      0.4
+     ],
+     "to_ball_centre_cm": 108.7,
+     "scene_joint_off_by_cm": 8.3
+    }
+   }
+  },
+  "counts": {
+   "toe": 0,
+   "ankle": 2
+  }
+ },
+ "extra_ai_dense_marks": {
+  "-2": {
+   "kick_toe": {
+    "views": [
+     "live",
+     "side",
+     "front"
+    ],
+    "to_ball_centre_cm": 89.8,
+    "from_scene_joint_cm": 6.2,
+    "residual_px": [
+     4.8,
+     2.4,
+     1.4
+    ]
+   },
+   "kick_ank": {
+    "views": [
+     "live",
+     "side",
+     "front"
+    ],
+    "to_ball_centre_cm": 78.7,
+    "from_scene_joint_cm": 2.5,
+    "residual_px": [
+     5.1,
+     5.9,
+     2.9
+    ]
+   }
+  },
+  "-1": {
+   "kick_toe": {
+    "views": [
+     "live",
+     "side",
+     "front"
+    ],
+    "to_ball_centre_cm": 46.3,
+    "from_scene_joint_cm": 5.3,
+    "residual_px": [
+     4.4,
+     2.5,
+     1.3
+    ]
+   },
+   "kick_ank": {
+    "views": [
+     "live",
+     "side",
+     "front"
+    ],
+    "to_ball_centre_cm": 48.6,
+    "from_scene_joint_cm": 4.2,
+    "residual_px": [
+     6.6,
+     4.5,
+     2.7
+    ]
+   }
+  },
+  "0": {
+   "kick_toe": {
+    "views": [
+     "live",
+     "side",
+     "front"
+    ],
+    "to_ball_centre_cm": 9.6,
+    "from_scene_joint_cm": 2.4,
+    "residual_px": [
+     4.5,
+     6.9,
+     6.0
+    ]
+   },
+   "kick_ank": {
+    "views": [
+     "live",
+     "side",
+     "front"
+    ],
+    "to_ball_centre_cm": 12.0,
+    "from_scene_joint_cm": 1.2,
+    "residual_px": [
+     2.6,
+     4.6,
+     2.3
+    ]
+   }
+  },
+  "1": {
+   "kick_toe": {
+    "views": [
+     "live",
+     "side",
+     "front"
+    ],
+    "to_ball_centre_cm": 34.5,
+    "from_scene_joint_cm": 5.0,
+    "residual_px": [
+     7.2,
+     3.7,
+     5.8
+    ]
+   },
+   "kick_ank": {
+    "views": [
+     "live",
+     "side",
+     "front"
+    ],
+    "to_ball_centre_cm": 29.7,
+    "from_scene_joint_cm": 0.7,
+    "residual_px": [
+     3.2,
+     2.4,
+     1.4
+    ]
+   }
+  },
+  "2": {
+   "kick_toe": {
+    "views": [
+     "live",
+     "side",
+     "front"
+    ],
+    "to_ball_centre_cm": 59.0,
+    "from_scene_joint_cm": 5.4,
+    "residual_px": [
+     8.6,
+     1.6,
+     4.3
+    ]
+   },
+   "kick_ank": {
+    "views": [
+     "live",
+     "side",
+     "front"
+    ],
+    "to_ball_centre_cm": 56.8,
+    "from_scene_joint_cm": 0.4,
+    "residual_px": [
+     1.8,
+     1.5,
+     1.0
+    ]
+   }
+  }
+ },
+ "item6_other_fits": {
+  "sam3d_fit (baseline/sam3d/fit_kick)": {
+   "-2": {
+    "toe_to_centre_cm": 77.8,
+    "toe_minus_radius_cm": 66.8,
+    "ankle_to_centre_cm": 91.9,
+    "ankle_minus_radius_cm": 80.9,
+    "segment_closest_cm": 77.8,
+    "segment_minus_radius_cm": 66.8,
+    "segment_fraction_from_ankle": 1.0,
+    "boot_tip_pushed_15pct_to_centre_cm": 75.8,
+    "toe_from_scene_toe_cm": 37.5
+   },
+   "0": {
+    "toe_to_centre_cm": 4.8,
+    "toe_minus_radius_cm": -6.2,
+    "ankle_to_centre_cm": 14.8,
+    "ankle_minus_radius_cm": 3.8,
+    "segment_closest_cm": 1.7,
+    "segment_minus_radius_cm": -9.3,
+    "segment_fraction_from_ankle": 0.77,
+    "boot_tip_pushed_15pct_to_centre_cm": 7.5,
+    "toe_from_scene_toe_cm": 9.7
+   },
+   "2": {
+    "toe_to_centre_cm": 51.9,
+    "toe_minus_radius_cm": 40.9,
+    "ankle_to_centre_cm": 64.6,
+    "ankle_minus_radius_cm": 53.6,
+    "segment_closest_cm": 51.9,
+    "segment_minus_radius_cm": 40.9,
+    "segment_fraction_from_ankle": 1.0,
+    "boot_tip_pushed_15pct_to_centre_cm": 50.3,
+    "toe_from_scene_toe_cm": 28.8
+   }
+  },
+  "sam3d_triangulation (tri_kick)": {
+   "-2": {
+    "toe_to_centre_cm": 81.5,
+    "toe_minus_radius_cm": 70.5,
+    "ankle_to_centre_cm": 86.0,
+    "ankle_minus_radius_cm": 75.0,
+    "segment_closest_cm": 81.5,
+    "segment_minus_radius_cm": 70.5,
+    "segment_fraction_from_ankle": 1.0,
+    "boot_tip_pushed_15pct_to_centre_cm": 81.2,
+    "toe_from_scene_toe_cm": 37.2
+   },
+   "0": {
+    "toe_to_centre_cm": 4.8,
+    "toe_minus_radius_cm": -6.2,
+    "ankle_to_centre_cm": 14.3,
+    "ankle_minus_radius_cm": 3.3,
+    "segment_closest_cm": 3.0,
+    "segment_minus_radius_cm": -8.0,
+    "segment_fraction_from_ankle": 0.79,
+    "boot_tip_pushed_15pct_to_centre_cm": 7.1,
+    "toe_from_scene_toe_cm": 8.6
+   },
+   "2": {
+    "toe_to_centre_cm": 50.7,
+    "toe_minus_radius_cm": 39.7,
+    "ankle_to_centre_cm": 64.5,
+    "ankle_minus_radius_cm": 53.5,
+    "segment_closest_cm": 50.7,
+    "segment_minus_radius_cm": 39.7,
+    "segment_fraction_from_ankle": 1.0,
+    "boot_tip_pushed_15pct_to_centre_cm": 49.0,
+    "toe_from_scene_toe_cm": 31.9
+   }
+  },
+  "X_current (bodyfit/control/fits.npz, nothing hidden)": {
+   "-2": {
+    "toe_to_centre_cm": 77.8,
+    "toe_minus_radius_cm": 66.8,
+    "ankle_to_centre_cm": 91.9,
+    "ankle_minus_radius_cm": 80.9,
+    "segment_closest_cm": 77.8,
+    "segment_minus_radius_cm": 66.8,
+    "segment_fraction_from_ankle": 1.0,
+    "boot_tip_pushed_15pct_to_centre_cm": 75.8,
+    "toe_from_scene_toe_cm": 37.5
+   },
+   "0": {
+    "toe_to_centre_cm": 4.8,
+    "toe_minus_radius_cm": -6.2,
+    "ankle_to_centre_cm": 14.8,
+    "ankle_minus_radius_cm": 3.8,
+    "segment_closest_cm": 1.7,
+    "segment_minus_radius_cm": -9.3,
+    "segment_fraction_from_ankle": 0.77,
+    "boot_tip_pushed_15pct_to_centre_cm": 7.5,
+    "toe_from_scene_toe_cm": 9.7
+   },
+   "2": {
+    "toe_to_centre_cm": 51.9,
+    "toe_minus_radius_cm": 40.9,
+    "ankle_to_centre_cm": 64.6,
+    "ankle_minus_radius_cm": 53.6,
+    "segment_closest_cm": 51.9,
+    "segment_minus_radius_cm": 40.9,
+    "segment_fraction_from_ankle": 1.0,
+    "boot_tip_pushed_15pct_to_centre_cm": 50.3,
+    "toe_from_scene_toe_cm": 28.8
+   }
+  },
+  "X_control (bodyfit/control/fits.npz, nothing hidden)": {
+   "-2": {
+    "toe_to_centre_cm": 73.1,
+    "toe_minus_radius_cm": 62.1,
+    "ankle_to_centre_cm": 89.7,
+    "ankle_minus_radius_cm": 78.7,
+    "segment_closest_cm": 73.1,
+    "segment_minus_radius_cm": 62.1,
+    "segment_fraction_from_ankle": 1.0,
+    "boot_tip_pushed_15pct_to_centre_cm": 70.7,
+    "toe_from_scene_toe_cm": 35.2
+   },
+   "0": {
+    "toe_to_centre_cm": 5.3,
+    "toe_minus_radius_cm": -5.7,
+    "ankle_to_centre_cm": 14.3,
+    "ankle_minus_radius_cm": 3.3,
+    "segment_closest_cm": 1.7,
+    "segment_minus_radius_cm": -9.3,
+    "segment_fraction_from_ankle": 0.74,
+    "boot_tip_pushed_15pct_to_centre_cm": 8.1,
+    "toe_from_scene_toe_cm": 10.4
+   },
+   "2": {
+    "toe_to_centre_cm": 50.3,
+    "toe_minus_radius_cm": 39.3,
+    "ankle_to_centre_cm": 64.2,
+    "ankle_minus_radius_cm": 53.2,
+    "segment_closest_cm": 50.3,
+    "segment_minus_radius_cm": 39.3,
+    "segment_fraction_from_ankle": 1.0,
+    "boot_tip_pushed_15pct_to_centre_cm": 48.6,
+    "toe_from_scene_toe_cm": 27.8
+   }
+  },
+  "X_no_body (bodyfit/control/fits.npz, nothing hidden)": {
+   "-2": {
+    "toe_to_centre_cm": 80.1,
+    "toe_minus_radius_cm": 69.1,
+    "ankle_to_centre_cm": 85.3,
+    "ankle_minus_radius_cm": 74.3,
+    "segment_closest_cm": 80.1,
+    "segment_minus_radius_cm": 69.1,
+    "segment_fraction_from_ankle": 1.0,
+    "boot_tip_pushed_15pct_to_centre_cm": 79.6,
+    "toe_from_scene_toe_cm": 36.9
+   },
+   "0": {
+    "toe_to_centre_cm": 0.9,
+    "toe_minus_radius_cm": -10.1,
+    "ankle_to_centre_cm": 17.4,
+    "ankle_minus_radius_cm": 6.4,
+    "segment_closest_cm": 0.9,
+    "segment_minus_radius_cm": -10.1,
+    "segment_fraction_from_ankle": 1.0,
+    "boot_tip_pushed_15pct_to_centre_cm": 2.6,
+    "toe_from_scene_toe_cm": 11.3
+   },
+   "2": {
+    "toe_to_centre_cm": 51.0,
+    "toe_minus_radius_cm": 40.0,
+    "ankle_to_centre_cm": 63.8,
+    "ankle_minus_radius_cm": 52.8,
+    "segment_closest_cm": 51.0,
+    "segment_minus_radius_cm": 40.0,
+    "segment_fraction_from_ankle": 1.0,
+    "boot_tip_pushed_15pct_to_centre_cm": 49.5,
+    "toe_from_scene_toe_cm": 24.4
+   }
+  },
+  "X_jointed (bodyfit/jointed/fits.npz, nothing hidden)": {
+   "-2": {
+    "toe_to_centre_cm": 73.3,
+    "toe_minus_radius_cm": 62.3,
+    "ankle_to_centre_cm": 89.7,
+    "ankle_minus_radius_cm": 78.7,
+    "segment_closest_cm": 73.3,
+    "segment_minus_radius_cm": 62.3,
+    "segment_fraction_from_ankle": 1.0,
+    "boot_tip_pushed_15pct_to_centre_cm": 70.9,
+    "toe_from_scene_toe_cm": 35.1
+   },
+   "0": {
+    "toe_to_centre_cm": 5.2,
+    "toe_minus_radius_cm": -5.8,
+    "ankle_to_centre_cm": 14.2,
+    "ankle_minus_radius_cm": 3.2,
+    "segment_closest_cm": 1.7,
+    "segment_minus_radius_cm": -9.3,
+    "segment_fraction_from_ankle": 0.74,
+    "boot_tip_pushed_15pct_to_centre_cm": 8.0,
+    "toe_from_scene_toe_cm": 10.4
+   },
+   "2": {
+    "toe_to_centre_cm": 50.4,
+    "toe_minus_radius_cm": 39.4,
+    "ankle_to_centre_cm": 64.1,
+    "ankle_minus_radius_cm": 53.1,
+    "segment_closest_cm": 50.4,
+    "segment_minus_radius_cm": 39.4,
+    "segment_fraction_from_ankle": 1.0,
+    "boot_tip_pushed_15pct_to_centre_cm": 48.7,
+    "toe_from_scene_toe_cm": 27.7
+   }
+  },
+  "X_jointed_67ms (bodyfit/jointed/fits.npz, nothing hidden)": {
+   "-2": {
+    "toe_to_centre_cm": 77.9,
+    "toe_minus_radius_cm": 66.9,
+    "ankle_to_centre_cm": 85.5,
+    "ankle_minus_radius_cm": 74.5,
+    "segment_closest_cm": 77.9,
+    "segment_minus_radius_cm": 66.9,
+    "segment_fraction_from_ankle": 1.0,
+    "boot_tip_pushed_15pct_to_centre_cm": 77.1,
+    "toe_from_scene_toe_cm": 22.0
+   },
+   "0": {
+    "toe_to_centre_cm": 3.2,
+    "toe_minus_radius_cm": -7.8,
+    "ankle_to_centre_cm": 21.0,
+    "ankle_minus_radius_cm": 10.0,
+    "segment_closest_cm": 3.2,
+    "segment_minus_radius_cm": -7.8,
+    "segment_fraction_from_ankle": 1.0,
+    "boot_tip_pushed_15pct_to_centre_cm": 2.7,
+    "toe_from_scene_toe_cm": 12.9
+   },
+   "2": {
+    "toe_to_centre_cm": 46.4,
+    "toe_minus_radius_cm": 35.4,
+    "ankle_to_centre_cm": 61.8,
+    "ankle_minus_radius_cm": 50.8,
+    "segment_closest_cm": 46.4,
+    "segment_minus_radius_cm": 35.4,
+    "segment_fraction_from_ankle": 1.0,
+    "boot_tip_pushed_15pct_to_centre_cm": 44.3,
+    "toe_from_scene_toe_cm": 26.1
+   }
+  },
+  "v2_page_pulisic_at_contact": {
+   "hand": {
+    "toe_to_centre_cm": 11.0,
+    "toe_minus_radius_cm": 0.0,
+    "ankle_to_centre_cm": 11.0,
+    "ankle_minus_radius_cm": -0.0,
+    "segment_closest_cm": 5.1,
+    "segment_minus_radius_cm": -5.9,
+    "segment_fraction_from_ankle": 0.5
+   },
+   "auto": {
+    "toe_to_centre_cm": 4.8,
+    "toe_minus_radius_cm": -6.2,
+    "ankle_to_centre_cm": 14.8,
+    "ankle_minus_radius_cm": 3.8,
+    "segment_closest_cm": 1.7,
+    "segment_minus_radius_cm": -9.3,
+    "segment_fraction_from_ankle": 0.77
+   }
+  },
+  "v2_page_RONALDO_auto": {
+   "body_step_s": 0.02,
+   "ball_step_s": 0.01,
+   "rows": {
+    "-0.02 s": {
+     "toe_to_centre_cm": 48.6,
+     "toe_minus_radius_cm": 37.6,
+     "ankle_to_centre_cm": 61.9,
+     "ankle_minus_radius_cm": 50.9,
+     "segment_closest_cm": 48.6,
+     "segment_minus_radius_cm": 37.6,
+     "segment_fraction_from_ankle": 1.0,
+     "boot_tip_pushed_15pct_to_centre_cm": 47.0
+    },
+    "+0.00 s": {
+     "toe_to_centre_cm": 6.1,
+     "toe_minus_radius_cm": -4.9,
+     "ankle_to_centre_cm": 25.0,
+     "ankle_minus_radius_cm": 14.0,
+     "segment_closest_cm": 6.1,
+     "segment_minus_radius_cm": -4.9,
+     "segment_fraction_from_ankle": 1.0,
+     "boot_tip_pushed_15pct_to_centre_cm": 4.6
+    },
+    "+0.02 s": {
+     "toe_to_centre_cm": 31.7,
+     "toe_minus_radius_cm": 20.7,
+     "ankle_to_centre_cm": 40.8,
+     "ankle_minus_radius_cm": 29.8,
+     "segment_closest_cm": 31.7,
+     "segment_minus_radius_cm": 20.7,
+     "segment_fraction_from_ankle": 1.0,
+     "boot_tip_pushed_15pct_to_centre_cm": 31.3
+    }
+   }
+  }
+ },
+ "item7_time_shift": {
+  "toe_moves_cm_from_minus1_to_0": 19.7,
+  "toe_moves_cm_from_0_to_plus1": 10.5,
+  "ankle_moves_cm_from_minus1_to_0": 16.8,
+  "scene_toe_speed_m_s": {
+   "-1": 14.97,
+   "0": 8.49,
+   "1": 5.78
+  },
+  "foot_shifted_against_ball_at_contact": {
+   "-2": {
+    "toe_to_centre_cm": 46.5,
+    "toe_minus_radius_cm": 35.5,
+    "ankle_to_centre_cm": 43.0,
+    "ankle_minus_radius_cm": 32.0,
+    "segment_closest_cm": 43.0,
+    "segment_minus_radius_cm": 32.0,
+    "segment_fraction_from_ankle": 0.01
+   },
+   "-1": {
+    "toe_to_centre_cm": 23.0,
+    "toe_minus_radius_cm": 12.0,
+    "ankle_to_centre_cm": 26.3,
+    "ankle_minus_radius_cm": 15.3,
+    "segment_closest_cm": 22.4,
+    "segment_minus_radius_cm": 11.4,
+    "segment_fraction_from_ankle": 0.72
+   },
+   "0": {
+    "toe_to_centre_cm": 11.0,
+    "toe_minus_radius_cm": 0.0,
+    "ankle_to_centre_cm": 11.0,
+    "ankle_minus_radius_cm": -0.0,
+    "segment_closest_cm": 5.1,
+    "segment_minus_radius_cm": -5.9,
+    "segment_fraction_from_ankle": 0.5
+   },
+   "1": {
+    "toe_to_centre_cm": 12.3,
+    "toe_minus_radius_cm": 1.3,
+    "ankle_to_centre_cm": 10.0,
+    "ankle_minus_radius_cm": -1.0,
+    "segment_closest_cm": 4.5,
+    "segment_minus_radius_cm": -6.5,
+    "segment_fraction_from_ankle": 0.44
+   },
+   "2": {
+    "toe_to_centre_cm": 17.5,
+    "toe_minus_radius_cm": 6.5,
+    "ankle_to_centre_cm": 15.0,
+    "ankle_minus_radius_cm": 4.0,
+    "segment_closest_cm": 12.8,
+    "segment_minus_radius_cm": 1.8,
+    "segment_fraction_from_ankle": 0.4
+   }
+  }
+ },
+ "extra_sam_body_vs_hand_marks": {
+  "side_-002": {
+   "toe": {
+    "to_ball_centre_in_radii": 6.56
+   },
+   "toe_pushed_to_boot_tip": {
+    "to_ball_centre_in_radii": 6.41
+   },
+   "ankle": {
+    "to_ball_centre_in_radii": 7.7
+   }
+  },
+  "live_+000": {
+   "toe": {
+    "to_ball_centre_in_radii": 0.43,
+    "miss_to_hand_px": 5.8,
+    "miss_to_hand_cm_at_ball_depth": 7.2
+   },
+   "toe_pushed_to_boot_tip": {
+    "to_ball_centre_in_radii": 0.67,
+    "miss_to_hand_px": 4.5,
+    "miss_to_hand_cm_at_ball_depth": 5.6
+   },
+   "ankle": {
+    "to_ball_centre_in_radii": 1.25,
+    "miss_to_hand_px": 4.9,
+    "miss_to_hand_cm_at_ball_depth": 6.1
+   }
+  },
+  "front_+000": {
+   "toe": {
+    "to_ball_centre_in_radii": 0.43
+   },
+   "toe_pushed_to_boot_tip": {
+    "to_ball_centre_in_radii": 0.68
+   },
+   "ankle": {
+    "to_ball_centre_in_radii": 1.35,
+    "miss_to_hand_px": 8.5,
+    "miss_to_hand_cm_at_ball_depth": 6.0
+   }
+  },
+  "side_+002": {
+   "toe": {
+    "to_ball_centre_in_radii": 0.38
+   },
+   "toe_pushed_to_boot_tip": {
+    "to_ball_centre_in_radii": 0.18
+   },
+   "ankle": {
+    "to_ball_centre_in_radii": 1.91,
+    "miss_to_hand_px": 11.7,
+    "miss_to_hand_cm_at_ball_depth": 15.2
+   }
+  },
+  "live_+004": {
+   "toe": {
+    "to_ball_centre_in_radii": 3.47,
+    "miss_to_hand_px": 8.4,
+    "miss_to_hand_cm_at_ball_depth": 10.6
+   },
+   "toe_pushed_to_boot_tip": {
+    "to_ball_centre_in_radii": 3.61,
+    "miss_to_hand_px": 6.7,
+    "miss_to_hand_cm_at_ball_depth": 8.5
+   },
+   "ankle": {
+    "to_ball_centre_in_radii": 2.79,
+    "miss_to_hand_px": 5.1,
+    "miss_to_hand_cm_at_ball_depth": 6.5
+   }
+  },
+  "front_+004": {
+   "toe": {
+    "to_ball_centre_in_radii": 9.07
+   },
+   "toe_pushed_to_boot_tip": {
+    "to_ball_centre_in_radii": 8.99
+   },
+   "ankle": {
+    "to_ball_centre_in_radii": 9.74,
+    "miss_to_hand_px": 13.2,
+    "miss_to_hand_cm_at_ball_depth": 9.3
+   }
+  }
+ },
+ "extra_sam_playback": {
+  "closest_toe_offset": -0.1,
+  "closest_toe_to_centre_cm": 2.1,
+  "foot_shifted_interpolated": {
+   "-1": {
+    "toe_to_centre_cm": 21.1,
+    "toe_minus_radius_cm": 10.1,
+    "ankle_to_centre_cm": 36.7,
+    "ankle_minus_radius_cm": 25.7,
+    "segment_closest_cm": 21.1,
+    "segment_minus_radius_cm": 10.1,
+    "segment_fraction_from_ankle": 1.0
+   },
+   "0": {
+    "toe_to_centre_cm": 4.8,
+    "toe_minus_radius_cm": -6.2,
+    "ankle_to_centre_cm": 14.8,
+    "ankle_minus_radius_cm": 3.8,
+    "segment_closest_cm": 1.7,
+    "segment_minus_radius_cm": -9.3,
+    "segment_fraction_from_ankle": 0.77
+   },
+   "1": {
+    "toe_to_centre_cm": 12.8,
+    "toe_minus_radius_cm": 1.8,
+    "ankle_to_centre_cm": 15.8,
+    "ankle_minus_radius_cm": 4.8,
+    "segment_closest_cm": 11.3,
+    "segment_minus_radius_cm": 0.3,
+    "segment_fraction_from_ankle": 0.64
+   }
+  }
+ },
+ "extra_ball_alternatives": {
+  "scene (ball.json)": {
+   "from_scene_ball_cm": 0.0,
+   "scene": {
+    "toe_cm": 11.0,
+    "ankle_cm": 11.0,
+    "segment_cm": 5.1
+   },
+   "sam": {
+    "toe_cm": 4.8,
+    "ankle_cm": 14.8,
+    "segment_cm": 1.7
+   }
+  },
+  "flight fit without live": {
+   "from_scene_ball_cm": 1.1,
+   "scene": {
+    "toe_cm": 11.8,
+    "ankle_cm": 10.7,
+    "segment_cm": 5.6
+   },
+   "sam": {
+    "toe_cm": 5.6,
+    "ankle_cm": 14.6,
+    "segment_cm": 2.7
+   }
+  },
+  "flight fit without side": {
+   "from_scene_ball_cm": 0.4,
+   "scene": {
+    "toe_cm": 10.8,
+    "ankle_cm": 11.0,
+    "segment_cm": 5.0
+   },
+   "sam": {
+    "toe_cm": 4.9,
+    "ankle_cm": 14.7,
+    "segment_cm": 1.9
+   }
+  },
+  "flight fit without front": {
+   "from_scene_ball_cm": 14.6,
+   "scene": {
+    "toe_cm": 11.1,
+    "ankle_cm": 16.5,
+    "segment_cm": 9.4
+   },
+   "sam": {
+    "toe_cm": 15.0,
+    "ankle_cm": 16.9,
+    "segment_cm": 12.7
+   }
+  },
+  "flight fit without low": {
+   "from_scene_ball_cm": 3.8,
+   "scene": {
+    "toe_cm": 14.3,
+    "ankle_cm": 11.2,
+    "segment_cm": 8.1
+   },
+   "sam": {
+    "toe_cm": 5.7,
+    "ankle_cm": 16.1,
+    "segment_cm": 4.4
+   }
+  },
+  "flight fit without goal": {
+   "from_scene_ball_cm": 1.5,
+   "scene": {
+    "toe_cm": 11.2,
+    "ankle_cm": 12.1,
+    "segment_cm": 6.4
+   },
+   "sam": {
+    "toe_cm": 4.7,
+    "ankle_cm": 15.9,
+    "segment_cm": 3.0
+   }
+  },
+  "side+front pictures at contact": {
+   "from_scene_ball_cm": 12.6,
+   "scene": {
+    "toe_cm": 22.2,
+    "ankle_cm": 17.4,
+    "segment_cm": 16.8
+   },
+   "sam": {
+    "toe_cm": 13.4,
+    "ankle_cm": 22.4,
+    "segment_cm": 13.3
+   }
+  }
+ },
+ "checks": {
+  "floor_case": "left_ankle -30 predicted in live",
+  "stored_px": [
+   490.43,
+   618.86
+  ],
+  "recomputed_px": [
+   490.43,
+   618.86
+  ],
+  "difference_px": 0.0,
+  "penalty_spot_px": {
+   "live": [
+    1070.7,
+    598.6
+   ],
+   "side": [
+    1355.4,
+    482.4
+   ],
+   "front": [
+    1530.1,
+    863.9
+   ]
+  },
+  "penalty_spot_paint_rms_px": {
+   "live": 0.9,
+   "side": 2.04,
+   "front": 2.26
+  }
+ }
+}

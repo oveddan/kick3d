@@ -1,0 +1,788 @@
+{
+ "clip": "Pulisic bicycle kick, offset 0 only",
+ "d_min_cm": 13.5,
+ "sds": {
+  "hand_px": {
+   "kick_ank": 3.0,
+   "kick_toe": 7.5
+  },
+  "ai_mark_factor": 2.0,
+  "foot_prior_m": {
+   "kick_ank": 0.064,
+   "kick_toe": 0.076
+  },
+  "foot_length_m": 0.002,
+  "ball_px": {
+   "live": 2.7,
+   "side": 2.24,
+   "front": 5.89,
+   "low": 13.51
+  },
+  "ball_prior_m": 0.08,
+  "touch_pull_m": 0.03
+ },
+ "sds_from": {
+  "hand_px": "ankle 3: handmarks/score/summary.md, an ankle error of 2-3 px may be mostly marking noise. toe 7.5: 2.5 times the ankle, the toe/ankle error ratio in bodyfit/floor/summary.md",
+  "ai_mark_factor": "each AI by-eye mark (foot_dense.json, the scene fit's input) keeps its own sigma times 2, a choice, so it counts less than a hand mark",
+  "foot_prior_m": "the joint's stored sd in scene/kick.json, applied to each axis",
+  "foot_length_m": "a choice: tight",
+  "ball_px": "rms miss of the flight fit in that view over the whole clip, ball/fit_report_joint.json",
+  "ball_prior_m": "independent checks of the ball at contact disagree by 5 to 15 cm (summary.md), applied to each axis",
+  "touch_pull_m": "a choice: weak"
+ },
+ "solver": {
+  "method": "SLSQP",
+  "converged": true,
+  "cost_before": 23.678,
+  "cost_after": 7.596,
+  "constraint_slack_mm": 2.3374,
+  "perturbed_starts_3cm_sd": [
+   {
+    "converged": true,
+    "cost": 7.5956,
+    "largest_difference_mm": 0.0
+   },
+   {
+    "converged": true,
+    "cost": 7.5956,
+    "largest_difference_mm": 0.0
+   },
+   {
+    "converged": true,
+    "cost": 7.5956,
+    "largest_difference_mm": 0.0
+   },
+   {
+    "converged": true,
+    "cost": 7.5956,
+    "largest_difference_mm": 0.0
+   },
+   {
+    "converged": true,
+    "cost": 7.5956,
+    "largest_difference_mm": 0.0
+   },
+   {
+    "converged": true,
+    "cost": 7.5956,
+    "largest_difference_mm": 0.0
+   },
+   {
+    "converged": true,
+    "cost": 7.5956,
+    "largest_difference_mm": 0.0
+   },
+   {
+    "converged": true,
+    "cost": 7.5956,
+    "largest_difference_mm": 0.0
+   },
+   {
+    "converged": true,
+    "cost": 7.5956,
+    "largest_difference_mm": 0.0
+   },
+   {
+    "converged": true,
+    "cost": 7.5956,
+    "largest_difference_mm": 0.0
+   },
+   {
+    "converged": true,
+    "cost": 7.5956,
+    "largest_difference_mm": 0.0
+   },
+   {
+    "converged": true,
+    "cost": 7.5956,
+    "largest_difference_mm": 0.0
+   }
+  ],
+  "start_with_ball_on_other_side": {
+   "converged": true,
+   "cost": 7.596,
+   "ball_step": {
+    "speed_in_m_s": 7.5,
+    "speed_out_m_s": 15.2,
+    "turn_deg": 107.0,
+    "angle_foot_to_ball_vs_push_deg": 9.0
+   },
+   "result": {
+    "toe": 17.7,
+    "ankle": 16.1,
+    "foot_line": 13.73,
+    "ankle_moved": 2.5,
+    "toe_moved": 0.4,
+    "ball_moved": 8.5,
+    "playback_min": 13.73,
+    "converged": true
+   }
+  }
+ },
+ "xyz_m": {
+  "before": {
+   "kick_ank": [
+    7.5126,
+    -7.0922,
+    1.7338
+   ],
+   "kick_toe": [
+    7.6117,
+    -7.0758,
+    1.9003
+   ],
+   "ball": [
+    7.539,
+    -7.039,
+    1.826
+   ]
+  },
+  "after": {
+   "kick_ank": [
+    7.4989,
+    -7.1063,
+    1.75
+   ],
+   "kick_toe": [
+    7.6143,
+    -7.0743,
+    1.9032
+   ],
+   "ball": [
+    7.4943,
+    -6.9671,
+    1.8301
+   ]
+  }
+ },
+ "before": {
+  "toe_to_centre_cm": 11.0,
+  "ankle_to_centre_cm": 11.0,
+  "foot_line_to_centre_cm": 5.14,
+  "drawn_foot_clear_of_ball_cm": -7.9,
+  "closest_point_pct_from_ankle": 50.0,
+  "foot_length_cm": 19.45,
+  "shin_length_cm": 35.1
+ },
+ "after": {
+  "toe_to_centre_cm": 17.7,
+  "ankle_to_centre_cm": 16.1,
+  "foot_line_to_centre_cm": 13.73,
+  "drawn_foot_clear_of_ball_cm": 0.69,
+  "closest_point_pct_from_ankle": 43.0,
+  "foot_length_cm": 19.44,
+  "shin_length_cm": 35.5
+ },
+ "moved": {
+  "kick_ank": {
+   "cm": 2.5,
+   "toward_live_camera_cm": 0.4,
+   "up_cm": 1.6,
+   "into_pitch_x_cm": -1.4,
+   "along_goal_line_y_cm": -1.4
+  },
+  "kick_toe": {
+   "cm": 0.4,
+   "toward_live_camera_cm": 0.1,
+   "up_cm": 0.3,
+   "into_pitch_x_cm": 0.3,
+   "along_goal_line_y_cm": 0.2
+  },
+  "ball": {
+   "cm": 8.5,
+   "toward_live_camera_cm": -8.2,
+   "up_cm": 0.4,
+   "into_pitch_x_cm": -4.5,
+   "along_goal_line_y_cm": 7.2
+  }
+ },
+ "pictures_before": [
+  {
+   "item": "kick_ank",
+   "source": "hand",
+   "view": "live",
+   "frame": 0,
+   "shows_offset": 0.0,
+   "miss_px": 2.1,
+   "miss_cm": 2.6,
+   "miss_px_without_time_shift": 2.1
+  },
+  {
+   "item": "kick_ank",
+   "source": "ai",
+   "view": "live",
+   "frame": 0,
+   "shows_offset": 0.0,
+   "miss_px": 3.4,
+   "miss_cm": 4.3,
+   "miss_px_without_time_shift": 3.4
+  },
+  {
+   "item": "kick_toe",
+   "source": "hand",
+   "view": "live",
+   "frame": 0,
+   "shows_offset": 0.0,
+   "miss_px": 2.6,
+   "miss_cm": 3.3,
+   "miss_px_without_time_shift": 2.6
+  },
+  {
+   "item": "kick_toe",
+   "source": "ai",
+   "view": "live",
+   "frame": 0,
+   "shows_offset": 0.0,
+   "miss_px": 5.0,
+   "miss_cm": 6.3,
+   "miss_px_without_time_shift": 5.0
+  },
+  {
+   "item": "kick_ank",
+   "source": "ai",
+   "view": "side",
+   "frame": 0,
+   "shows_offset": -0.13,
+   "miss_px": 5.0,
+   "miss_cm": 6.4,
+   "miss_px_without_time_shift": 3.9
+  },
+  {
+   "item": "kick_toe",
+   "source": "ai",
+   "view": "side",
+   "frame": 0,
+   "shows_offset": -0.13,
+   "miss_px": 7.6,
+   "miss_cm": 9.8,
+   "miss_px_without_time_shift": 6.2
+  },
+  {
+   "item": "ball",
+   "source": "detection",
+   "view": "side",
+   "frame": 0,
+   "shows_offset": -0.13,
+   "miss_px": 4.1,
+   "miss_cm": 5.2,
+   "miss_px_without_time_shift": 4.8
+  },
+  {
+   "item": "kick_ank",
+   "source": "hand",
+   "view": "front",
+   "frame": 0,
+   "shows_offset": -0.02,
+   "miss_px": 4.2,
+   "miss_cm": 3.0,
+   "miss_px_without_time_shift": 4.1
+  },
+  {
+   "item": "kick_ank",
+   "source": "ai",
+   "view": "front",
+   "frame": 0,
+   "shows_offset": -0.02,
+   "miss_px": 2.8,
+   "miss_cm": 2.0,
+   "miss_px_without_time_shift": 3.2
+  },
+  {
+   "item": "kick_toe",
+   "source": "ai",
+   "view": "front",
+   "frame": 0,
+   "shows_offset": -0.02,
+   "miss_px": 6.7,
+   "miss_cm": 4.7,
+   "miss_px_without_time_shift": 7.1
+  },
+  {
+   "item": "ball",
+   "source": "detection",
+   "view": "front",
+   "frame": 0,
+   "shows_offset": -0.02,
+   "miss_px": 15.1,
+   "miss_cm": 10.7,
+   "miss_px_without_time_shift": 15.5
+  },
+  {
+   "item": "ball",
+   "source": "detection",
+   "view": "low",
+   "frame": -1,
+   "shows_offset": -0.09,
+   "miss_px": 17.1,
+   "miss_cm": 5.2,
+   "miss_px_without_time_shift": 20.0
+  }
+ ],
+ "pictures_after": [
+  {
+   "item": "kick_ank",
+   "source": "hand",
+   "view": "live",
+   "frame": 0,
+   "shows_offset": 0.0,
+   "miss_px": 0.8,
+   "miss_cm": 1.0,
+   "miss_px_without_time_shift": 0.8
+  },
+  {
+   "item": "kick_ank",
+   "source": "ai",
+   "view": "live",
+   "frame": 0,
+   "shows_offset": 0.0,
+   "miss_px": 2.4,
+   "miss_cm": 3.1,
+   "miss_px_without_time_shift": 2.4
+  },
+  {
+   "item": "kick_toe",
+   "source": "hand",
+   "view": "live",
+   "frame": 0,
+   "shows_offset": 0.0,
+   "miss_px": 2.3,
+   "miss_cm": 2.9,
+   "miss_px_without_time_shift": 2.3
+  },
+  {
+   "item": "kick_toe",
+   "source": "ai",
+   "view": "live",
+   "frame": 0,
+   "shows_offset": 0.0,
+   "miss_px": 5.0,
+   "miss_cm": 6.3,
+   "miss_px_without_time_shift": 5.0
+  },
+  {
+   "item": "kick_ank",
+   "source": "ai",
+   "view": "side",
+   "frame": 0,
+   "shows_offset": -0.13,
+   "miss_px": 4.5,
+   "miss_cm": 5.8,
+   "miss_px_without_time_shift": 3.8
+  },
+  {
+   "item": "kick_toe",
+   "source": "ai",
+   "view": "side",
+   "frame": 0,
+   "shows_offset": -0.13,
+   "miss_px": 7.4,
+   "miss_cm": 9.5,
+   "miss_px_without_time_shift": 5.9
+  },
+  {
+   "item": "ball",
+   "source": "detection",
+   "view": "side",
+   "frame": 0,
+   "shows_offset": -0.13,
+   "miss_px": 1.9,
+   "miss_cm": 2.4,
+   "miss_px_without_time_shift": 2.1
+  },
+  {
+   "item": "kick_ank",
+   "source": "hand",
+   "view": "front",
+   "frame": 0,
+   "shows_offset": -0.02,
+   "miss_px": 1.3,
+   "miss_cm": 0.9,
+   "miss_px_without_time_shift": 1.1
+  },
+  {
+   "item": "kick_ank",
+   "source": "ai",
+   "view": "front",
+   "frame": 0,
+   "shows_offset": -0.02,
+   "miss_px": 5.1,
+   "miss_cm": 3.6,
+   "miss_px_without_time_shift": 5.5
+  },
+  {
+   "item": "kick_toe",
+   "source": "ai",
+   "view": "front",
+   "frame": 0,
+   "shows_offset": -0.02,
+   "miss_px": 7.1,
+   "miss_cm": 5.0,
+   "miss_px_without_time_shift": 7.5
+  },
+  {
+   "item": "ball",
+   "source": "detection",
+   "view": "front",
+   "frame": 0,
+   "shows_offset": -0.02,
+   "miss_px": 6.6,
+   "miss_cm": 4.6,
+   "miss_px_without_time_shift": 6.5
+  },
+  {
+   "item": "ball",
+   "source": "detection",
+   "view": "low",
+   "frame": -1,
+   "shows_offset": -0.09,
+   "miss_px": 19.1,
+   "miss_cm": 5.8,
+   "miss_px_without_time_shift": 21.4
+  }
+ ],
+ "playback_before": {
+  "min_foot_line_cm": 5.14,
+  "at_offset": 0.0,
+  "under_11_cm_from_to": [
+   -0.17,
+   0.26
+  ]
+ },
+ "playback_after": {
+  "min_foot_line_cm": 13.73,
+  "at_offset": 0.0,
+  "under_11_cm_from_to": null
+ },
+ "motion_reproduction": {
+  "kick_ank": {
+   "offsets": [
+    -5,
+    -4,
+    -3,
+    -2,
+    2,
+    3,
+    4,
+    5
+   ],
+   "stored": [
+    9.74,
+    9.31,
+    9.81,
+    10.04,
+    4.28,
+    3.53,
+    2.84,
+    2.93
+   ],
+   "recomputed": [
+    9.74,
+    9.3,
+    9.81,
+    10.04,
+    4.28,
+    3.53,
+    2.84,
+    2.93
+   ],
+   "largest_difference_m_s": 0.0055,
+   "same_two_decimals": 7,
+   "exact_within_rounding_of_stored_positions": true
+  },
+  "kick_toe": {
+   "offsets": [
+    -5,
+    -4,
+    -3,
+    -2,
+    2,
+    3,
+    4,
+    5
+   ],
+   "stored": [
+    13.43,
+    12.8,
+    13.8,
+    16.36,
+    5.28,
+    4.5,
+    5.02,
+    4.15
+   ],
+   "recomputed": [
+    13.44,
+    12.81,
+    13.8,
+    16.36,
+    5.27,
+    4.5,
+    5.02,
+    4.16
+   ],
+   "largest_difference_m_s": 0.0079,
+   "same_two_decimals": 4,
+   "exact_within_rounding_of_stored_positions": true
+  },
+  "ball": {
+   "rule": "derivative of the fitted flight (ball/track.py); needs the whole flight refitted",
+   "stored": {
+    "-5": 11.24,
+    "-4": 11.28,
+    "-3": 11.32,
+    "-2": 11.36,
+    "2": 19.86,
+    "3": 19.77,
+    "4": 19.69,
+    "5": 19.61
+   },
+   "central_difference": {
+    "-5": 11.23,
+    "-4": 11.26,
+    "-3": 11.32,
+    "-2": 11.35,
+    "2": 19.85,
+    "3": 19.77,
+    "4": 19.68,
+    "5": 19.61
+   },
+   "same_two_decimals": 3
+  }
+ },
+ "foot_speed_recomputed": true,
+ "foot_speed_m_s_stored_and_new": {
+  "kick_ank": {
+   "-5": [
+    9.74,
+    9.75
+   ],
+   "-4": [
+    9.31,
+    9.29
+   ],
+   "-3": [
+    9.81,
+    9.83
+   ],
+   "-2": [
+    10.04,
+    9.98
+   ],
+   "-1": [
+    10.84,
+    11.26
+   ],
+   "0": [
+    7.34,
+    7.34
+   ],
+   "1": [
+    4.02,
+    3.71
+   ],
+   "2": [
+    4.28,
+    4.43
+   ],
+   "3": [
+    3.53,
+    3.52
+   ],
+   "4": [
+    2.84,
+    2.84
+   ],
+   "5": [
+    2.93,
+    2.93
+   ]
+  },
+  "kick_toe": {
+   "-5": [
+    13.43,
+    13.44
+   ],
+   "-4": [
+    12.8,
+    12.8
+   ],
+   "-3": [
+    13.8,
+    13.81
+   ],
+   "-2": [
+    16.36,
+    16.32
+   ],
+   "-1": [
+    14.97,
+    15.1
+   ],
+   "0": [
+    8.49,
+    8.49
+   ],
+   "1": [
+    5.78,
+    5.79
+   ],
+   "2": [
+    5.28,
+    5.25
+   ],
+   "3": [
+    4.5,
+    4.51
+   ],
+   "4": [
+    5.02,
+    5.02
+   ],
+   "5": [
+    4.15,
+    4.16
+   ]
+  }
+ },
+ "ball_step_before": {
+  "speed_in_m_s": 11.5,
+  "speed_out_m_s": 20.0,
+  "turn_deg": 133.0,
+  "angle_foot_to_ball_vs_push_deg": 9.0
+ },
+ "ball_step_after": {
+  "speed_in_m_s": 7.5,
+  "speed_out_m_s": 15.2,
+  "turn_deg": 107.0,
+  "angle_foot_to_ball_vs_push_deg": 9.0
+ },
+ "sensitivity": {
+  "d_min 11 cm": {
+   "toe": 15.8,
+   "ankle": 15.1,
+   "foot_line": 11.98,
+   "ankle_moved": 2.6,
+   "toe_moved": 1.2,
+   "ball_moved": 7.4,
+   "playback_min": 11.98,
+   "converged": true
+  },
+  "d_min 12 cm": {
+   "toe": 16.5,
+   "ankle": 15.5,
+   "foot_line": 12.69,
+   "ankle_moved": 2.6,
+   "toe_moved": 0.8,
+   "ball_moved": 7.8,
+   "playback_min": 12.69,
+   "converged": true
+  },
+  "d_min 13.5 cm": {
+   "toe": 17.7,
+   "ankle": 16.1,
+   "foot_line": 13.73,
+   "ankle_moved": 2.5,
+   "toe_moved": 0.4,
+   "ball_moved": 8.5,
+   "playback_min": 13.73,
+   "converged": true
+  },
+  "d_min 14 cm": {
+   "toe": 18.0,
+   "ankle": 16.3,
+   "foot_line": 14.08,
+   "ankle_moved": 2.5,
+   "toe_moved": 0.5,
+   "ball_moved": 8.7,
+   "playback_min": 14.08,
+   "converged": true
+  },
+  "ball prior sd 4 cm": {
+   "toe": 18.1,
+   "ankle": 15.4,
+   "foot_line": 13.5,
+   "ankle_moved": 2.5,
+   "toe_moved": 2.3,
+   "ball_moved": 6.9,
+   "playback_min": 13.5,
+   "converged": true
+  },
+  "ball prior sd 15 cm": {
+   "toe": 17.8,
+   "ankle": 16.6,
+   "foot_line": 14.14,
+   "ankle_moved": 2.6,
+   "toe_moved": 0.7,
+   "ball_moved": 9.2,
+   "playback_min": 14.14,
+   "converged": true
+  },
+  "without the low camera": {
+   "toe": 19.3,
+   "ankle": 15.2,
+   "foot_line": 13.96,
+   "ankle_moved": 2.6,
+   "toe_moved": 0.4,
+   "ball_moved": 9.4,
+   "playback_min": 13.96,
+   "converged": true
+  },
+  "without the front ball detection": {
+   "toe": 17.6,
+   "ankle": 15.7,
+   "foot_line": 13.5,
+   "ankle_moved": 2.5,
+   "toe_moved": 2.0,
+   "ball_moved": 7.3,
+   "playback_min": 13.5,
+   "converged": true
+  },
+  "no constraint, no pull to contact": {
+   "toe": 18.2,
+   "ankle": 16.4,
+   "foot_line": 14.26,
+   "ankle_moved": 2.5,
+   "toe_moved": 0.5,
+   "ball_moved": 8.8,
+   "playback_min": 14.26,
+   "converged": true
+  },
+  "stay-put sds divided by sqrt 3": {
+   "toe": 17.7,
+   "ankle": 15.7,
+   "foot_line": 13.5,
+   "ankle_moved": 2.2,
+   "toe_moved": 1.1,
+   "ball_moved": 7.6,
+   "playback_min": 13.5,
+   "converged": true
+  }
+ },
+ "copy": {
+  "foot_line_cm_as_stored": 13.74,
+  "kick_json_changed": [
+   "ball_events[1].xyz",
+   "frames[offset -1].motion.kick_ank.speed",
+   "frames[offset -1].motion.kick_toe.speed",
+   "frames[offset 0].ball",
+   "frames[offset 0].joints.kick_ank.xyz",
+   "frames[offset 0].joints.kick_toe.xyz",
+   "frames[offset 1].motion.kick_ank.speed",
+   "frames[offset 1].motion.kick_toe.speed",
+   "note"
+  ],
+  "data_js_changed": [
+   "ball_events[1].xyz",
+   "frames[offset -1].motion.kick_ank.speed",
+   "frames[offset -1].motion.kick_toe.speed",
+   "frames[offset 0].ball",
+   "frames[offset 0].joints.kick_ank.xyz",
+   "frames[offset 0].joints.kick_toe.xyz",
+   "frames[offset 1].motion.kick_ank.speed",
+   "frames[offset 1].motion.kick_toe.speed",
+   "note"
+  ],
+  "kick3d_html_data_equals_data_js": true,
+  "page_offset_0_equals_kick_json": true
+ }
+}

@@ -77,3 +77,6 @@ camera/flow/cache/
 # accuracy checks: figures and intermediate results, rebuilt by the scripts
 checks/accuracy/*.jpg
 checks/accuracy/cache/
+
+# the contact-fixed copy of scene/, rebuilt by: workflow/.venv/bin/python -B contact/toe_in_ball/fix.py
+scene_contact/
