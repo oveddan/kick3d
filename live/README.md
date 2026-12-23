@@ -1,7 +1,8 @@
-# Live: video in; shots, kick shots, contact frames and cameras out
+# Live: video in; shots, kick shots, contact frames, cameras, joints and one 3D body out
 
 ```sh
-KICK3D_KEYHELPER=http://127.0.0.1:8799 workflow/.venv/bin/python live/run.py VIDEO [--out DIR] [--contact direct|hybrid|decision|v2] [--cap 1.5]
+KICK3D_KEYHELPER=http://127.0.0.1:8798 workflow/.venv/bin/python live/run.py VIDEO [--out DIR] [--contact direct|hybrid|decision|v2] [--cap 1.5]
+KICK3D_KEYHELPER=http://127.0.0.1:8798 workflow/.venv/bin/python -B live/run.py --from-run DIR --out NEWDIR     # only joints and 3D, from a stored run: 3 s, no outside models
 python3 live/score.py live/out/<name>/events.jsonl fresh/<name>/truth/<name>.json     # scoring only; run.py never reads an answer key
 ```
 Output: `DIR/events.jsonl` (default `live/out/<name>/`), contact frames `contact_<shot>.jpg`, accepted cameras drawn on the picture `camera_<shot>_<frame>_<method>.jpg`. `live/out/` holds footage: not in git.
@@ -11,6 +12,8 @@ One JSON object per line, on stdout and in the file. `t` = seconds since start. 
 - `pick`: `shot, picked, kind, description, why`. Kick shots come first; the others wait for one whole-video question.
 - `contact`: `shot, frame` (null = not trusted), `confidence, method, why`
 - `camera`: `shot, frame, accepted, camera` {position (m), rotation, focal (px), k1, size} for a 1920x1080 picture, or null; `score, method, choice, from_contact` (0, or -8 for the retry frame), `why`, `tried`
+- `joints`: `shot, frame, xy` (17 COCO joints, pixels of the video, or null), `conf, score, turn` (how the crop was turned), `crop, people` (how many could be him), `why, seconds`
+- `body3d`: one per run. `verdict` good, rough or refused, `why, joints` (17 x metres, or null), `names, doubtful` (joints not to trust), `joint_views, joint_shots, spread_cm, n_views, views` (per view: used or why not, miss in px, cm and % of his height, names swapped, the joints used), `checks` (each with ok, value, limit)
 - `done`: `seconds, cost_usd, calls, usable_shots` (contact frame and accepted camera), `last_event_of_step`; `error` if it broke
 ## Time on 7fq5 (104 s, 10 kick shots)
 | step | before | now: takes | now: last result at |
@@ -57,3 +60,32 @@ The decision model never missed the kick in the coarse pass (its jump came 0 to 
 - Cameras on close and low views (all 5 refused on 4ow3): too few lines in one picture. They also take the last 15 to 20 s.
 - Contact: silent on 2 low, close shots of 4ow3; the 60 px kicker behind the goal on 7fq5. Model answers take 3 to 10 s each and vary.
 - Building this cost $6.33 of outside models, over the $6 budget. Assumes a 105 x 68 m pitch, a 16:9 picture, and one main kick per shot.
+
+## Joints and 3D (steps 5 and 6: `joints.py`, `body3d.py`, `finish.py`)
+- **Joints.** As soon as a shot's camera is accepted, a square around the kicker's box goes to Roboflow's hosted stock RF-DETR keypoint model, upright and in three quarter turns, all at once. About 1 s a shot, free.
+- **3D.** The views are compared to settle who the kicker is and which side is left. Then each joint is the point where the lines of sight meet. A view more than 15 cm off is dropped for that joint. The model's side names are checked against the face and the knees.
+- **Verdict.** Good: every check passes. Rough: a check fails, and `why` says which. Refused: fewer than 2 views, or a body that cannot be right. No body model is fitted.
+- "% of his height" takes him as 1.8 m tall at his distance from that camera.
+
+| | Yamal (7fq5), stored run | Pulisic, hand-solved cameras |
+|---|---|---|
+| views with joints, used in 3D | 5 of 5, 5 | 5 of 5, 5 |
+| verdict | rough: forearms 18 and 27 cm | rough: right leg drawn on the left leg, right wrist unsure |
+| middle miss per view | 2.1 to 5.9 px, 1.8 to 4.7% of his height | 2.1 to 32 px, 1.5 to 5.5% |
+| time added | 2.7 to 3.2 s | |
+| against the hand-marked body, 12 joints | no 3D truth exists | median 8 cm, worst 80; left ankle 9, right (kicking) ankle 80 |
+
+- **Yamal** has no 3D truth. The evidence: the misses above; the five cameras, each alone, put his hips within 28 cm of the body's; height from the limbs 1.66 m; ankles 13 and 18 cm above the grass.
+- **Pulisic is upside down and the model fails on part of him.** Trunk, left arm and left leg are 3 to 9 cm off. The right arm (51, 44 cm) and the raised kicking leg (knee 61, ankle 80 cm) are wrong: most views draw that leg on the other leg, so the views agree on a mistake. The wrist, knee and ankle are marked doubtful. **The elbow, 51 cm off, is not.**
+- **These numbers are optimistic.** The rules for people, sides and doubled limbs were developed on these same two kicks. No fresh clip has been tried.
+- **Pulisic end to end** (one run, 52 s, $0.39): refused. Only the front view got both a contact frame and a camera. Three kick shots got no contact frame, two cameras were refused. Steps 5 and 6 added no time.
+- With only 2 of the 5 Yamal views the body moved by 5 to 28 cm (median joint); with 3, by 2 to 9 cm, single joints up to 60. So with fewer than 3 views the verdict is never good.
+
+Score it again: `workflow/.venv/bin/python -B live/score3d.py --hand`, or give it a run's `events.jsonl`.
+
+To revisit: a camera accepted only on the retry frame (8 frames early) is not used for 3D; the kicking leg needs a better pose model or neighbouring frames; joints in the event are the best guess from one view, and the 3D step may choose another person or swap sides.
+
+## Next: a 3D sequence through the kick (not built)
+**A camera for every frame.** The simplest way: keep the solved camera at contact, and follow the background from frame to frame. These cameras stand still and only turn and zoom, so matching grass, lines and stands between neighbouring frames (players masked out) gives each frame's turn and zoom; position and lens stay fixed. Check every tenth frame against the painted lines, and stop the sequence where the lines no longer fit. This also gives the contact-frame camera when only the retry frame was solved.
+
+**A time map between replays.** Contact is the shared zero. The simplest map has one unknown per replay, its speed, taken as constant for half a second around contact. Try speeds from 1/8 to 1 and keep the one at which the joints of all views meet best in 3D over that stretch. The live shot has speed 1 and sets the scale. Repeated or blended frames, common in slow motion, must be found first and left out. If the speed changes inside a replay, one number is not enough: cut the stretch shorter. The pose model must then run on every frame used (about 30 frames x 5 views x 4 turns = 600 calls); following left and right over time should also fix some of the side mistakes above.

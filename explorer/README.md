@@ -35,12 +35,19 @@ One JSON object per line. `t` is seconds since the run started. Shots count from
 {"t", "step": "pick", "shot", "picked", "kind", "description"}                     one per shot
 {"t", "step": "contact", "shot", "frame": N|null, "confidence", "method"}          one per picked shot
 {"t", "step": "camera", "shot", "frame": N|null, "accepted", "camera": {...}|null, "score"}   one per picked shot; frame null = not tried
-{"t", "step": "joints", "shot", "frame": N, "xy": [[x, y], ...]}                   or "frames": {"N": [[x, y], ...], ...}
+{"t", "step": "joints", "shot", "frame": N, "xy": [[x, y], ...]|null, "crop": [x0, y0, x1, y1], "seconds"}   one per accepted camera; or "frames": {"N": [[x, y], ...], ...}
+{"t", "step": "body3d", "verdict": "good"|"rough"|"refused", "why": [...], "names", "joints": [[x, y, z]|null x 17]|null, "doubtful": [names], "views": [{"shot", "frame", "used", "xy", "miss_px"}], "seconds"}   one per run
 {"t", "step": "body3d", "shot", "frames": [N, ...], "xyz": [[[x, y, z] x 16], ...], "ball": [[x, y, z], ...]}   ball is optional
 {"t", "step": "done", "seconds", "cost_usd", "usable_shots": [...]}
 ```
 
-`camera` is `{position, rotation (or R), focal, k1, size}`. Joints are pixels of the full picture: 17 (COCO), 12 (COCO without the face) or 16 (this project's order). `joints` and `body3d` are a proposal: no program sends them yet, and they were tested with made-up events only. To add a step, add a handler to `HANDLE` in `live.js`.
+`camera` is `{position, rotation (or R), focal, k1, size}`. Joints are pixels of the full picture: 17 (COCO), 12 (COCO without the face) or 16 (this project's order). `live/run.py` sends `joints` with `xy` and the `body3d` with a `verdict` (all fields: `live/README.md`). The forms with `frames`, for many moments, are a proposal and were tested with made-up events only.
+
+With these events the page draws the joints (green) and the 3D body put back into the picture (pink) on each solved camera's frame, with the kicker enlarged in a corner. The right panel shows the 3D body, the verdict and the number of views; dashed limbs are doubtful. A run without them looks as before.
+
+The address after `#` opens a run only while the server that ran it is still up: runs are kept in memory. To see a stored one later, copy its `recorded.jsonl` into `replays/`.
+
+ To add a step, add a handler to `HANDLE` in `live.js`.
 
 The server adds its own events: `upload`/`download` (percent), `video`, `started`, `error`, `end`.
 
