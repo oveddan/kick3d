@@ -2,6 +2,9 @@
 
     python3 -B labels/server.py            then open http://127.0.0.1:8774
 
+    /             the short list          /?q=sides, /?q=sides2   left and right only
+    /?q=blind     his legs marked from nothing: web/blind.*, answers in blind/, no proposal and no correction is ever sent to that page
+
 Every action is written at once to corrections/<picture id>.json (to a temporary file, then renamed). Copied in part from handmarks/server.py.
 """
 import sys
@@ -34,6 +37,63 @@ def number(v, lo, hi):
     return v
 
 
+LEGS = [s + "_" + j for j in ("hip", "knee", "ankle", "big_toe") for s in ("left", "right")]       # the order he clicks them in
+
+
+def write(f, d):
+    tmp = f.with_suffix(".tmp")
+    with open(tmp, "w") as h:
+        json.dump(d, h, indent=1)
+        h.flush()
+        os.fsync(h.fileno())
+    os.replace(tmp, f)
+
+
+class Blind:
+    def __init__(self, folder, pictures):
+        f = HERE / "blind_list.json"
+        self.ids = [p["id"] for p in json.loads(f.read_text())["pictures"]] if f.exists() else []
+        self.pic, self.dir, self.guard = pictures, Path(folder), threading.RLock()
+
+    def read(self, pid):
+        f = self.dir / (pid + ".json")
+        return json.loads(f.read_text()) if f.exists() else None
+
+    def state(self):
+        rows = []
+        for i in self.ids:
+            m = self.read(i)
+            rows.append(dict({k: self.pic[i].get(k) for k in ("id", "view", "crop", "scale", "frame")}, near=self.pic[i].get("near", []), mark=m, status=m["status"] if m else "open"))
+        return dict(names=LEGS, pictures=rows)
+
+    def save(self, q):
+        pid = q.get("id")
+        if pid not in self.ids:
+            raise Refused("no such picture", 404)
+        with self.guard:
+            old = self.read(pid)
+            if q.get("rev") != (old["rev"] if old else 0):
+                raise Refused("this picture was changed in another window: reload the page", 409)
+            if q.get("status") not in ("open", "done") or not isinstance(q.get("joints"), dict) or not set(q["joints"]) <= set(LEGS) or (q["status"] == "done" and len(q["joints"]) < len(LEGS)):
+                raise Refused("bad request")
+            joints = {}
+            for n in LEGS:
+                if n not in q["joints"]:
+                    continue
+                j = q["joints"][n]
+                if not isinstance(j, dict) or j.get("state") not in STATES or (j["state"] in ("seen", "hidden")) != (j.get("xy") is not None):
+                    raise Refused("bad joint " + n)
+                if j["xy"] is not None and (not isinstance(j["xy"], list) or len(j["xy"]) != 2):
+                    raise Refused("bad position of " + n)
+                joints[n] = dict(xy=j["xy"] and [round(number(v, -400, 4000), 2) for v in j["xy"]], state=j["state"])
+            now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+            d = dict(id=pid, rev=(old["rev"] if old else 0) + 1, status=q["status"], seconds=round(number(q.get("seconds"), 0, 1e6), 1), joints=joints,
+                     started_at=old["started_at"] if old else now, updated_at=now, actions=(old["actions"] if old else []) + [dict(at=now, what=str(q.get("action"))[:60])])
+            self.dir.mkdir(exist_ok=True)
+            write(self.dir / (pid + ".json"), d)
+            return d
+
+
 class Store:
     def __init__(self, folder):
         P = json.loads((HERE / "proposals.json").read_text())
@@ -55,7 +115,7 @@ class Store:
             rows.append(dict(id=i, clip=p["clip"], split=p["split"], queue=p["queue"], score=p["score"], status=c["status"] if c else "open", seconds=c["seconds"] if c else 0,
                              sides=((c or {}).get("sides") or {}).get("status", "open")))
         ids = lambda f: [p["id"] for p in json.loads(f.read_text())["pictures"] if p["id"] in self.prop] if f.exists() else []
-        return dict(names=self.names, pictures=rows, shortlist=ids(HERE / "shortlist.json"), sides=ids(HERE / "sides_list.json"))
+        return dict(names=self.names, pictures=rows, shortlist=ids(HERE / "shortlist.json"), sides=ids(HERE / "sides_list.json"), sides2=ids(HERE / "sides2_list.json"))
 
     def view(self, pid):
         c = self.read(pid)
@@ -94,19 +154,13 @@ class Store:
                      started_at=old["started_at"] if old else now, updated_at=now, actions=(old["actions"] if old else []) + [dict(at=now, what=what)])
             if sides:
                 d["sides"] = sides
-            f = self.dir / (pid + ".json")
-            tmp = f.with_suffix(".tmp")
-            with open(tmp, "w") as h:
-                json.dump(d, h, indent=1)
-                h.flush()
-                os.fsync(h.fileno())
-            os.replace(tmp, f)
+            write(self.dir / (pid + ".json"), d)
             return d
 
 
-def handler(store, port):
+def handler(store, blind, port):
     hosts = {"127.0.0.1:%d" % port, "localhost:%d" % port}
-    web = {"/": "index.html", "/app.js": "app.js", "/style.css": "style.css"}
+    web = {"/": "index.html", "/app.js": "app.js", "/style.css": "style.css", "/blind.js": "blind.js"}
 
     class H(BaseHTTPRequestHandler):
         def send(self, code, body, kind="application/json"):
@@ -136,8 +190,10 @@ def handler(store, port):
                 p = self.path.split("?")[0]
                 pic = re.fullmatch(r"/crops/((?:near/)?[a-z0-9_]+(?:[+-]\d+)?\.(?:png|jpg))", p)
                 if p in web:
-                    f = HERE / "web" / web[p]
+                    f = HERE / "web" / ("blind.html" if self.path == "/?q=blind" else web[p])
                     self.send(200, f.read_bytes(), TYPES[f.suffix])
+                elif p == "/api/blind":
+                    self.send(200, blind.state())
                 elif p == "/api/state":
                     self.send(200, store.state())
                 elif p.startswith("/api/picture/"):
@@ -154,7 +210,7 @@ def handler(store, port):
         def do_POST(self):
             def go():
                 n = int(self.headers.get("Content-Length") or 0)
-                if self.path != "/api/save":
+                if self.path not in ("/api/save", "/api/blind/save"):
                     raise Refused("not found", 404)
                 if self.headers.get("Origin", "").removeprefix("http://") not in hosts or not self.headers.get("Content-Type", "").startswith("application/json") or n > 50000:
                     raise Refused("refused", 403)
@@ -164,7 +220,7 @@ def handler(store, port):
                     raise Refused("not JSON")
                 if not isinstance(q, dict):
                     raise Refused("not an object")
-                self.send(200, store.save(q))
+                self.send(200, (blind if self.path == "/api/blind/save" else store).save(q))
             self.run(go)
 
         def log_message(self, *a):
@@ -176,13 +232,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=PORT)
     ap.add_argument("--corrections", default=str(HERE / "corrections"), help="folder for the answers (tests use another one)")
+    ap.add_argument("--blind", default=str(HERE / "blind"), help="folder for the marks made from nothing")
     a = ap.parse_args()
     store = Store(a.corrections)
+    blind = Blind(a.blind, store.pic)
     if not all((HERE / "crops" / (i + ".png")).exists() for i in store.prop):
         sys.exit("pictures are missing: run labels/select.py pick")
     print("correction page: http://127.0.0.1:%d   (Ctrl-C stops it)" % a.port, flush=True)
     try:
-        ThreadingHTTPServer(("127.0.0.1", a.port), handler(store, a.port)).serve_forever()
+        ThreadingHTTPServer(("127.0.0.1", a.port), handler(store, blind, a.port)).serve_forever()
     except KeyboardInterrupt:
         pass
 
