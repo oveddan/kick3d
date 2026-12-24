@@ -20,7 +20,7 @@
 }
 ```
 
-Answer: 200, training `7a94e8bd5dc24ede4225`, status running. To repeat: `rfpose_api.py start` (it refuses a second request). `rfpose_api.py start coco17` sends the same request to `kick-pose-v4`, version 1 (17 joints): also 200, training `97776fe8e69d95f7384f`.
+Answer: 200, training `7a94e8bd5dc24ede4225`, status running. To repeat: `rfpose_api.py start` (it refuses a second request). `rfpose_api.py start coco17` sends the same request to `kick-pose-v4`, version 1 (17 joints): also 200, training `97776fe8e69d95f7384f`, which finished with a working model.
 
 - One parent training with two stages of its own: `detector` and `keypointHead`. Each has its own training id.
 - With no recipe sent, Roboflow uses its defaults.

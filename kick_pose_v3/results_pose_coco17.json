@@ -1,0 +1,2895 @@
+{
+ "units": "% of his height (head centre to ankles); bunching: fraction of the labelled distance from the hip centre, 1 = right",
+ "rule": "detection picked by its own box, IoU >= 0.3 with his box, highest score",
+ "A": {
+  "upright/ankle/all": {
+   "stock": {
+    "n": 24,
+    "median": 4.0,
+    "p90": 72.4,
+    "over10": 10
+   },
+   "pose_coco17": {
+    "n": 24,
+    "median": 2.8,
+    "p90": 27.8,
+    "over10": 5
+   },
+   "v3": {
+    "n": 24,
+    "median": 4.5,
+    "p90": 58.7,
+    "over10": 10
+   },
+   "laptop": {
+    "n": 24,
+    "median": 13.9,
+    "p90": 50.1,
+    "over10": 13
+   },
+   "app": {
+    "n": 24,
+    "median": 25.1,
+    "p90": 38.1,
+    "over10": 20
+   },
+   "v2": {
+    "n": 24,
+    "median": 29.6,
+    "p90": 41.0,
+    "over10": 24
+   },
+   "v1": {
+    "n": 24,
+    "median": 24.5,
+    "p90": 51.4,
+    "over10": 22
+   },
+   "pose_coco17_minus_stock": {
+    "points": 24,
+    "pictures": 12,
+    "median": -0.7,
+    "ci90": [
+     -7.7,
+     1.2
+    ],
+    "verdict": "cannot tell"
+   },
+   "pose_coco17_minus_v2": {
+    "points": 24,
+    "pictures": 12,
+    "median": -17.2,
+    "ci90": [
+     -26.5,
+     -12.7
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_v1": {
+    "points": 24,
+    "pictures": 12,
+    "median": -20.8,
+    "ci90": [
+     -24.1,
+     -15.3
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_app": {
+    "points": 24,
+    "pictures": 12,
+    "median": -17.9,
+    "ci90": [
+     -24.4,
+     -6.1
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_laptop": {
+    "points": 24,
+    "pictures": 12,
+    "median": -2.5,
+    "ci90": [
+     -21.7,
+     -1.0
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_v3": {
+    "points": 24,
+    "pictures": 12,
+    "median": -1.1,
+    "ci90": [
+     -13.2,
+     0.5
+    ],
+    "verdict": "cannot tell"
+   },
+   "v2_minus_stock": {
+    "points": 24,
+    "pictures": 12,
+    "median": 12.8,
+    "ci90": [
+     6.0,
+     26.6
+    ],
+    "verdict": "worse"
+   },
+   "v1_minus_stock": {
+    "points": 24,
+    "pictures": 12,
+    "median": 15.4,
+    "ci90": [
+     4.0,
+     23.4
+    ],
+    "verdict": "worse"
+   }
+  },
+  "upright/ankle/near": {
+   "stock": {
+    "n": 6,
+    "median": 25.5,
+    "p90": 87.4,
+    "over10": 4
+   },
+   "pose_coco17": {
+    "n": 6,
+    "median": 10.3,
+    "p90": 64.9,
+    "over10": 3
+   },
+   "v3": {
+    "n": 6,
+    "median": 24.0,
+    "p90": 57.1,
+    "over10": 4
+   },
+   "laptop": {
+    "n": 6,
+    "median": 33.1,
+    "p90": 54.4,
+    "over10": 6
+   },
+   "app": {
+    "n": 6,
+    "median": 30.7,
+    "p90": 44.3,
+    "over10": 6
+   },
+   "v2": {
+    "n": 6,
+    "median": 33.2,
+    "p90": 51.9,
+    "over10": 6
+   },
+   "v1": {
+    "n": 6,
+    "median": 32.6,
+    "p90": 53.9,
+    "over10": 6
+   },
+   "pose_coco17_minus_stock": {
+    "points": 6,
+    "pictures": 3,
+    "median": -7.2,
+    "ci90": [
+     -31.1,
+     -7.2
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_v2": {
+    "points": 6,
+    "pictures": 3,
+    "median": -20.7,
+    "ci90": [
+     -23.6,
+     -9.8
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_v1": {
+    "points": 6,
+    "pictures": 3,
+    "median": -24.5,
+    "ci90": [
+     -29.2,
+     -15.4
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_app": {
+    "points": 6,
+    "pictures": 3,
+    "median": -7.8,
+    "ci90": [
+     -12.6,
+     -7.8
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_laptop": {
+    "points": 6,
+    "pictures": 3,
+    "median": -23.2,
+    "ci90": [
+     -28.5,
+     -15.1
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_v3": {
+    "points": 6,
+    "pictures": 3,
+    "median": -14.9,
+    "ci90": [
+     -15.6,
+     -14.9
+    ],
+    "verdict": "better"
+   },
+   "v2_minus_stock": {
+    "points": 6,
+    "pictures": 3,
+    "median": 2.5,
+    "ci90": [
+     -2.4,
+     2.5
+    ],
+    "verdict": "cannot tell"
+   },
+   "v1_minus_stock": {
+    "points": 6,
+    "pictures": 3,
+    "median": 16.0,
+    "ci90": [
+     -23.5,
+     28.4
+    ],
+    "verdict": "cannot tell"
+   }
+  },
+  "upright/ankle/rest": {
+   "stock": {
+    "n": 18,
+    "median": 2.1,
+    "p90": 54.0,
+    "over10": 6
+   },
+   "pose_coco17": {
+    "n": 18,
+    "median": 2.6,
+    "p90": 9.3,
+    "over10": 2
+   },
+   "v3": {
+    "n": 18,
+    "median": 4.2,
+    "p90": 47.4,
+    "over10": 6
+   },
+   "laptop": {
+    "n": 18,
+    "median": 5.2,
+    "p90": 41.8,
+    "over10": 7
+   },
+   "app": {
+    "n": 18,
+    "median": 24.2,
+    "p90": 36.6,
+    "over10": 14
+   },
+   "v2": {
+    "n": 18,
+    "median": 26.1,
+    "p90": 38.3,
+    "over10": 18
+   },
+   "v1": {
+    "n": 18,
+    "median": 23.1,
+    "p90": 44.4,
+    "over10": 16
+   },
+   "pose_coco17_minus_stock": {
+    "points": 18,
+    "pictures": 9,
+    "median": 0.2,
+    "ci90": [
+     -9.3,
+     1.8
+    ],
+    "verdict": "cannot tell"
+   },
+   "pose_coco17_minus_v2": {
+    "points": 18,
+    "pictures": 9,
+    "median": -16.1,
+    "ci90": [
+     -28.6,
+     -11.8
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_v1": {
+    "points": 18,
+    "pictures": 9,
+    "median": -19.1,
+    "ci90": [
+     -22.5,
+     -13.4
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_app": {
+    "points": 18,
+    "pictures": 9,
+    "median": -19.9,
+    "ci90": [
+     -24.4,
+     -6.5
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_laptop": {
+    "points": 18,
+    "pictures": 9,
+    "median": -1.8,
+    "ci90": [
+     -13.7,
+     -0.4
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_v3": {
+    "points": 18,
+    "pictures": 9,
+    "median": -0.3,
+    "ci90": [
+     -13.2,
+     1.0
+    ],
+    "verdict": "cannot tell"
+   },
+   "v2_minus_stock": {
+    "points": 18,
+    "pictures": 9,
+    "median": 14.0,
+    "ci90": [
+     5.5,
+     27.4
+    ],
+    "verdict": "worse"
+   },
+   "v1_minus_stock": {
+    "points": 18,
+    "pictures": 9,
+    "median": 15.4,
+    "ci90": [
+     -1.3,
+     24.1
+    ],
+    "verdict": "cannot tell"
+   }
+  },
+  "upright/toe/all": {
+   "stock": {
+    "n": 0
+   },
+   "pose_coco17": {
+    "n": 0
+   },
+   "v3": {
+    "n": 21,
+    "median": 27.6,
+    "p90": 46.9,
+    "over10": 21
+   },
+   "laptop": {
+    "n": 21,
+    "median": 66.7,
+    "p90": 97.2,
+    "over10": 21
+   },
+   "app": {
+    "n": 21,
+    "median": 33.4,
+    "p90": 69.2,
+    "over10": 19
+   },
+   "v2": {
+    "n": 21,
+    "median": 37.5,
+    "p90": 61.3,
+    "over10": 21
+   },
+   "v1": {
+    "n": 21,
+    "median": 38.4,
+    "p90": 80.8,
+    "over10": 21
+   },
+   "pose_coco17_minus_stock": null,
+   "pose_coco17_minus_v2": null,
+   "pose_coco17_minus_v1": null,
+   "pose_coco17_minus_app": null,
+   "pose_coco17_minus_laptop": null,
+   "pose_coco17_minus_v3": null,
+   "v2_minus_stock": null,
+   "v1_minus_stock": null
+  },
+  "upright/toe/near": {
+   "stock": {
+    "n": 0
+   },
+   "pose_coco17": {
+    "n": 0
+   },
+   "v3": {
+    "n": 4,
+    "median": 27.8,
+    "p90": 39.0,
+    "over10": 4
+   },
+   "laptop": {
+    "n": 4,
+    "median": 63.0,
+    "p90": 69.8,
+    "over10": 4
+   },
+   "app": {
+    "n": 4,
+    "median": 61.8,
+    "p90": 77.7,
+    "over10": 4
+   },
+   "v2": {
+    "n": 4,
+    "median": 52.7,
+    "p90": 65.4,
+    "over10": 4
+   },
+   "v1": {
+    "n": 4,
+    "median": 82.0,
+    "p90": 87.2,
+    "over10": 4
+   },
+   "pose_coco17_minus_stock": null,
+   "pose_coco17_minus_v2": null,
+   "pose_coco17_minus_v1": null,
+   "pose_coco17_minus_app": null,
+   "pose_coco17_minus_laptop": null,
+   "pose_coco17_minus_v3": null,
+   "v2_minus_stock": null,
+   "v1_minus_stock": null
+  },
+  "upright/toe/rest": {
+   "stock": {
+    "n": 0
+   },
+   "pose_coco17": {
+    "n": 0
+   },
+   "v3": {
+    "n": 17,
+    "median": 26.6,
+    "p90": 48.6,
+    "over10": 17
+   },
+   "laptop": {
+    "n": 17,
+    "median": 70.6,
+    "p90": 97.7,
+    "over10": 17
+   },
+   "app": {
+    "n": 17,
+    "median": 29.1,
+    "p90": 46.3,
+    "over10": 15
+   },
+   "v2": {
+    "n": 17,
+    "median": 33.4,
+    "p90": 39.3,
+    "over10": 17
+   },
+   "v1": {
+    "n": 17,
+    "median": 27.1,
+    "p90": 64.2,
+    "over10": 17
+   },
+   "pose_coco17_minus_stock": null,
+   "pose_coco17_minus_v2": null,
+   "pose_coco17_minus_v1": null,
+   "pose_coco17_minus_app": null,
+   "pose_coco17_minus_laptop": null,
+   "pose_coco17_minus_v3": null,
+   "v2_minus_stock": null,
+   "v1_minus_stock": null
+  },
+  "best/ankle/all": {
+   "stock": {
+    "n": 24,
+    "median": 6.0,
+    "p90": 72.4,
+    "over10": 10
+   },
+   "pose_coco17": {
+    "n": 24,
+    "median": 2.8,
+    "p90": 27.8,
+    "over10": 5
+   },
+   "v3": {
+    "n": 24,
+    "median": 4.6,
+    "p90": 36.3,
+    "over10": 9
+   },
+   "laptop": {
+    "n": 24,
+    "median": 13.9,
+    "p90": 50.1,
+    "over10": 13
+   },
+   "app": {
+    "n": 24,
+    "median": 29.1,
+    "p90": 42.7,
+    "over10": 23
+   },
+   "v2": {
+    "n": 24,
+    "median": 32.0,
+    "p90": 43.7,
+    "over10": 22
+   },
+   "v1": {
+    "n": 24,
+    "median": 24.6,
+    "p90": 65.9,
+    "over10": 19
+   },
+   "pose_coco17_minus_stock": {
+    "points": 24,
+    "pictures": 12,
+    "median": -0.7,
+    "ci90": [
+     -8.2,
+     1.2
+    ],
+    "verdict": "cannot tell"
+   },
+   "pose_coco17_minus_v2": {
+    "points": 24,
+    "pictures": 12,
+    "median": -23.0,
+    "ci90": [
+     -30.4,
+     -15.1
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_v1": {
+    "points": 24,
+    "pictures": 12,
+    "median": -18.2,
+    "ci90": [
+     -24.4,
+     -9.6
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_app": {
+    "points": 24,
+    "pictures": 12,
+    "median": -24.8,
+    "ci90": [
+     -29.5,
+     -13.3
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_laptop": {
+    "points": 24,
+    "pictures": 12,
+    "median": -2.5,
+    "ci90": [
+     -21.7,
+     -1.0
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_v3": {
+    "points": 24,
+    "pictures": 12,
+    "median": -2.0,
+    "ci90": [
+     -5.9,
+     -0.0
+    ],
+    "verdict": "better"
+   },
+   "v2_minus_stock": {
+    "points": 24,
+    "pictures": 12,
+    "median": 18.0,
+    "ci90": [
+     -5.7,
+     30.5
+    ],
+    "verdict": "cannot tell"
+   },
+   "v1_minus_stock": {
+    "points": 24,
+    "pictures": 12,
+    "median": 11.9,
+    "ci90": [
+     0.4,
+     21.6
+    ],
+    "verdict": "worse"
+   }
+  },
+  "best/ankle/near": {
+   "stock": {
+    "n": 6,
+    "median": 25.5,
+    "p90": 87.4,
+    "over10": 4
+   },
+   "pose_coco17": {
+    "n": 6,
+    "median": 10.3,
+    "p90": 64.9,
+    "over10": 3
+   },
+   "v3": {
+    "n": 6,
+    "median": 7.2,
+    "p90": 47.9,
+    "over10": 3
+   },
+   "laptop": {
+    "n": 6,
+    "median": 33.1,
+    "p90": 54.4,
+    "over10": 6
+   },
+   "app": {
+    "n": 6,
+    "median": 30.7,
+    "p90": 44.3,
+    "over10": 6
+   },
+   "v2": {
+    "n": 6,
+    "median": 33.2,
+    "p90": 51.9,
+    "over10": 6
+   },
+   "v1": {
+    "n": 6,
+    "median": 38.7,
+    "p90": 77.2,
+    "over10": 4
+   },
+   "pose_coco17_minus_stock": {
+    "points": 6,
+    "pictures": 3,
+    "median": -7.2,
+    "ci90": [
+     -31.1,
+     -7.2
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_v2": {
+    "points": 6,
+    "pictures": 3,
+    "median": -20.7,
+    "ci90": [
+     -23.6,
+     -9.8
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_v1": {
+    "points": 6,
+    "pictures": 3,
+    "median": -14.4,
+    "ci90": [
+     -41.8,
+     10.4
+    ],
+    "verdict": "cannot tell"
+   },
+   "pose_coco17_minus_app": {
+    "points": 6,
+    "pictures": 3,
+    "median": -7.8,
+    "ci90": [
+     -12.6,
+     -7.8
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_laptop": {
+    "points": 6,
+    "pictures": 3,
+    "median": -23.2,
+    "ci90": [
+     -28.5,
+     -15.1
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_v3": {
+    "points": 6,
+    "pictures": 3,
+    "median": -3.2,
+    "ci90": [
+     -15.6,
+     11.0
+    ],
+    "verdict": "cannot tell"
+   },
+   "v2_minus_stock": {
+    "points": 6,
+    "pictures": 3,
+    "median": 2.5,
+    "ci90": [
+     -2.4,
+     2.5
+    ],
+    "verdict": "cannot tell"
+   },
+   "v1_minus_stock": {
+    "points": 6,
+    "pictures": 3,
+    "median": -6.2,
+    "ci90": [
+     -13.0,
+     10.7
+    ],
+    "verdict": "cannot tell"
+   }
+  },
+  "best/ankle/rest": {
+   "stock": {
+    "n": 18,
+    "median": 2.1,
+    "p90": 48.8,
+    "over10": 6
+   },
+   "pose_coco17": {
+    "n": 18,
+    "median": 2.6,
+    "p90": 9.3,
+    "over10": 2
+   },
+   "v3": {
+    "n": 18,
+    "median": 4.6,
+    "p90": 25.5,
+    "over10": 6
+   },
+   "laptop": {
+    "n": 18,
+    "median": 5.2,
+    "p90": 41.8,
+    "over10": 7
+   },
+   "app": {
+    "n": 18,
+    "median": 28.3,
+    "p90": 40.7,
+    "over10": 17
+   },
+   "v2": {
+    "n": 18,
+    "median": 29.0,
+    "p90": 43.0,
+    "over10": 16
+   },
+   "v1": {
+    "n": 18,
+    "median": 23.3,
+    "p90": 46.1,
+    "over10": 15
+   },
+   "pose_coco17_minus_stock": {
+    "points": 18,
+    "pictures": 9,
+    "median": 0.2,
+    "ci90": [
+     -8.2,
+     1.8
+    ],
+    "verdict": "cannot tell"
+   },
+   "pose_coco17_minus_v2": {
+    "points": 18,
+    "pictures": 9,
+    "median": -23.0,
+    "ci90": [
+     -31.1,
+     -14.4
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_v1": {
+    "points": 18,
+    "pictures": 9,
+    "median": -18.2,
+    "ci90": [
+     -24.0,
+     -10.9
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_app": {
+    "points": 18,
+    "pictures": 9,
+    "median": -26.0,
+    "ci90": [
+     -32.7,
+     -17.8
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_laptop": {
+    "points": 18,
+    "pictures": 9,
+    "median": -1.8,
+    "ci90": [
+     -13.7,
+     -0.4
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_v3": {
+    "points": 18,
+    "pictures": 9,
+    "median": -2.0,
+    "ci90": [
+     -9.6,
+     0.3
+    ],
+    "verdict": "cannot tell"
+   },
+   "v2_minus_stock": {
+    "points": 18,
+    "pictures": 9,
+    "median": 21.5,
+    "ci90": [
+     -5.7,
+     31.2
+    ],
+    "verdict": "cannot tell"
+   },
+   "v1_minus_stock": {
+    "points": 18,
+    "pictures": 9,
+    "median": 12.5,
+    "ci90": [
+     5.9,
+     22.2
+    ],
+    "verdict": "worse"
+   }
+  },
+  "best/toe/all": {
+   "stock": {
+    "n": 0
+   },
+   "pose_coco17": {
+    "n": 0
+   },
+   "v3": {
+    "n": 21,
+    "median": 25.2,
+    "p90": 52.5,
+    "over10": 21
+   },
+   "laptop": {
+    "n": 21,
+    "median": 66.7,
+    "p90": 97.2,
+    "over10": 21
+   },
+   "app": {
+    "n": 21,
+    "median": 41.8,
+    "p90": 73.8,
+    "over10": 21
+   },
+   "v2": {
+    "n": 21,
+    "median": 42.4,
+    "p90": 70.4,
+    "over10": 20
+   },
+   "v1": {
+    "n": 21,
+    "median": 37.9,
+    "p90": 66.1,
+    "over10": 20
+   },
+   "pose_coco17_minus_stock": null,
+   "pose_coco17_minus_v2": null,
+   "pose_coco17_minus_v1": null,
+   "pose_coco17_minus_app": null,
+   "pose_coco17_minus_laptop": null,
+   "pose_coco17_minus_v3": null,
+   "v2_minus_stock": null,
+   "v1_minus_stock": null
+  },
+  "best/toe/near": {
+   "stock": {
+    "n": 0
+   },
+   "pose_coco17": {
+    "n": 0
+   },
+   "v3": {
+    "n": 4,
+    "median": 23.9,
+    "p90": 26.7,
+    "over10": 4
+   },
+   "laptop": {
+    "n": 4,
+    "median": 63.0,
+    "p90": 69.8,
+    "over10": 4
+   },
+   "app": {
+    "n": 4,
+    "median": 61.8,
+    "p90": 77.7,
+    "over10": 4
+   },
+   "v2": {
+    "n": 4,
+    "median": 52.7,
+    "p90": 65.4,
+    "over10": 4
+   },
+   "v1": {
+    "n": 4,
+    "median": 29.0,
+    "p90": 38.2,
+    "over10": 4
+   },
+   "pose_coco17_minus_stock": null,
+   "pose_coco17_minus_v2": null,
+   "pose_coco17_minus_v1": null,
+   "pose_coco17_minus_app": null,
+   "pose_coco17_minus_laptop": null,
+   "pose_coco17_minus_v3": null,
+   "v2_minus_stock": null,
+   "v1_minus_stock": null
+  },
+  "best/toe/rest": {
+   "stock": {
+    "n": 0
+   },
+   "pose_coco17": {
+    "n": 0
+   },
+   "v3": {
+    "n": 17,
+    "median": 32.4,
+    "p90": 56.2,
+    "over10": 17
+   },
+   "laptop": {
+    "n": 17,
+    "median": 70.6,
+    "p90": 97.7,
+    "over10": 17
+   },
+   "app": {
+    "n": 17,
+    "median": 37.5,
+    "p90": 69.4,
+    "over10": 17
+   },
+   "v2": {
+    "n": 17,
+    "median": 42.2,
+    "p90": 71.3,
+    "over10": 16
+   },
+   "v1": {
+    "n": 17,
+    "median": 45.7,
+    "p90": 71.6,
+    "over10": 16
+   },
+   "pose_coco17_minus_stock": null,
+   "pose_coco17_minus_v2": null,
+   "pose_coco17_minus_v1": null,
+   "pose_coco17_minus_app": null,
+   "pose_coco17_minus_laptop": null,
+   "pose_coco17_minus_v3": null,
+   "v2_minus_stock": null,
+   "v1_minus_stock": null
+  }
+ },
+ "B": {
+  "head": {
+   "stock": {
+    "n": 31,
+    "median": 7.8,
+    "p90": 26.1,
+    "over10": 7
+   },
+   "pose_coco17": {
+    "n": 31,
+    "median": 3.1,
+    "p90": 4.4,
+    "over10": 2
+   },
+   "v3": {
+    "n": 31,
+    "median": 3.2,
+    "p90": 5.7,
+    "over10": 3
+   },
+   "laptop": {
+    "n": 31,
+    "median": 4.6,
+    "p90": 21.2,
+    "over10": 11
+   },
+   "app": {
+    "n": 31,
+    "median": 5.0,
+    "p90": 13.8,
+    "over10": 7
+   },
+   "v2": {
+    "n": 31,
+    "median": 5.6,
+    "p90": 15.1,
+    "over10": 8
+   },
+   "v1": {
+    "n": 31,
+    "median": 4.3,
+    "p90": 16.8,
+    "over10": 9
+   },
+   "pose_coco17_minus_stock": {
+    "points": 31,
+    "pictures": 31,
+    "median": -5.2,
+    "ci90": [
+     -5.6,
+     -4.1
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_v2": {
+    "points": 31,
+    "pictures": 31,
+    "median": -3.1,
+    "ci90": [
+     -4.6,
+     -0.1
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_v1": {
+    "points": 31,
+    "pictures": 31,
+    "median": -2.4,
+    "ci90": [
+     -3.0,
+     -0.1
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_app": {
+    "points": 31,
+    "pictures": 31,
+    "median": -1.8,
+    "ci90": [
+     -2.4,
+     -1.1
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_laptop": {
+    "points": 31,
+    "pictures": 31,
+    "median": -1.2,
+    "ci90": [
+     -3.8,
+     -0.5
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_v3": {
+    "points": 31,
+    "pictures": 31,
+    "median": -0.4,
+    "ci90": [
+     -0.5,
+     0.1
+    ],
+    "verdict": "cannot tell"
+   },
+   "v2_minus_stock": {
+    "points": 31,
+    "pictures": 31,
+    "median": -2.1,
+    "ci90": [
+     -3.6,
+     0.5
+    ],
+    "verdict": "cannot tell"
+   },
+   "v1_minus_stock": {
+    "points": 31,
+    "pictures": 31,
+    "median": -3.1,
+    "ci90": [
+     -5.8,
+     -0.7
+    ],
+    "verdict": "better"
+   }
+  },
+  "neck": {
+   "stock": {
+    "n": 0
+   },
+   "pose_coco17": {
+    "n": 0
+   },
+   "v3": {
+    "n": 31,
+    "median": 3.9,
+    "p90": 5.2,
+    "over10": 2
+   },
+   "laptop": {
+    "n": 31,
+    "median": 5.0,
+    "p90": 15.6,
+    "over10": 8
+   },
+   "app": {
+    "n": 31,
+    "median": 4.1,
+    "p90": 9.9,
+    "over10": 3
+   },
+   "v2": {
+    "n": 31,
+    "median": 6.6,
+    "p90": 10.3,
+    "over10": 4
+   },
+   "v1": {
+    "n": 31,
+    "median": 3.6,
+    "p90": 11.4,
+    "over10": 5
+   },
+   "pose_coco17_minus_stock": null,
+   "pose_coco17_minus_v2": null,
+   "pose_coco17_minus_v1": null,
+   "pose_coco17_minus_app": null,
+   "pose_coco17_minus_laptop": null,
+   "pose_coco17_minus_v3": null,
+   "v2_minus_stock": null,
+   "v1_minus_stock": null
+  },
+  "arms": {
+   "stock": {
+    "n": 186,
+    "median": 5.0,
+    "p90": 46.2,
+    "over10": 71
+   },
+   "pose_coco17": {
+    "n": 186,
+    "median": 3.4,
+    "p90": 14.6,
+    "over10": 25
+   },
+   "v3": {
+    "n": 186,
+    "median": 6.5,
+    "p90": 27.3,
+    "over10": 68
+   },
+   "laptop": {
+    "n": 186,
+    "median": 7.3,
+    "p90": 33.1,
+    "over10": 79
+   },
+   "app": {
+    "n": 186,
+    "median": 15.8,
+    "p90": 34.9,
+    "over10": 135
+   },
+   "v2": {
+    "n": 186,
+    "median": 17.4,
+    "p90": 34.9,
+    "over10": 143
+   },
+   "v1": {
+    "n": 186,
+    "median": 13.1,
+    "p90": 32.0,
+    "over10": 127
+   },
+   "pose_coco17_minus_stock": {
+    "points": 186,
+    "pictures": 31,
+    "median": -0.7,
+    "ci90": [
+     -2.3,
+     -0.1
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_v2": {
+    "points": 186,
+    "pictures": 31,
+    "median": -12.4,
+    "ci90": [
+     -13.9,
+     -9.3
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_v1": {
+    "points": 186,
+    "pictures": 31,
+    "median": -8.0,
+    "ci90": [
+     -10.0,
+     -6.4
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_app": {
+    "points": 186,
+    "pictures": 31,
+    "median": -10.2,
+    "ci90": [
+     -12.2,
+     -8.3
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_laptop": {
+    "points": 186,
+    "pictures": 31,
+    "median": -2.5,
+    "ci90": [
+     -3.5,
+     -1.5
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_v3": {
+    "points": 186,
+    "pictures": 31,
+    "median": -1.6,
+    "ci90": [
+     -2.6,
+     -0.9
+    ],
+    "verdict": "better"
+   },
+   "v2_minus_stock": {
+    "points": 186,
+    "pictures": 31,
+    "median": 6.9,
+    "ci90": [
+     2.7,
+     10.7
+    ],
+    "verdict": "worse"
+   },
+   "v1_minus_stock": {
+    "points": 186,
+    "pictures": 31,
+    "median": 5.0,
+    "ci90": [
+     0.4,
+     8.0
+    ],
+    "verdict": "worse"
+   }
+  },
+  "hips": {
+   "stock": {
+    "n": 62,
+    "median": 7.0,
+    "p90": 16.4,
+    "over10": 20
+   },
+   "pose_coco17": {
+    "n": 62,
+    "median": 7.1,
+    "p90": 12.5,
+    "over10": 16
+   },
+   "v3": {
+    "n": 62,
+    "median": 6.5,
+    "p90": 12.7,
+    "over10": 13
+   },
+   "laptop": {
+    "n": 62,
+    "median": 9.8,
+    "p90": 17.1,
+    "over10": 30
+   },
+   "app": {
+    "n": 62,
+    "median": 8.9,
+    "p90": 12.8,
+    "over10": 22
+   },
+   "v2": {
+    "n": 62,
+    "median": 10.9,
+    "p90": 17.7,
+    "over10": 35
+   },
+   "v1": {
+    "n": 62,
+    "median": 7.1,
+    "p90": 16.2,
+    "over10": 20
+   },
+   "pose_coco17_minus_stock": {
+    "points": 62,
+    "pictures": 31,
+    "median": -1.1,
+    "ci90": [
+     -2.4,
+     0.8
+    ],
+    "verdict": "cannot tell"
+   },
+   "pose_coco17_minus_v2": {
+    "points": 62,
+    "pictures": 31,
+    "median": -4.9,
+    "ci90": [
+     -6.0,
+     -2.5
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_v1": {
+    "points": 62,
+    "pictures": 31,
+    "median": -2.0,
+    "ci90": [
+     -3.0,
+     0.5
+    ],
+    "verdict": "cannot tell"
+   },
+   "pose_coco17_minus_app": {
+    "points": 62,
+    "pictures": 31,
+    "median": -1.2,
+    "ci90": [
+     -2.2,
+     -0.3
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_laptop": {
+    "points": 62,
+    "pictures": 31,
+    "median": -2.0,
+    "ci90": [
+     -2.8,
+     -1.3
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_v3": {
+    "points": 62,
+    "pictures": 31,
+    "median": 0.7,
+    "ci90": [
+     -1.3,
+     1.9
+    ],
+    "verdict": "cannot tell"
+   },
+   "v2_minus_stock": {
+    "points": 62,
+    "pictures": 31,
+    "median": 3.3,
+    "ci90": [
+     0.7,
+     5.2
+    ],
+    "verdict": "worse"
+   },
+   "v1_minus_stock": {
+    "points": 62,
+    "pictures": 31,
+    "median": -0.0,
+    "ci90": [
+     -1.0,
+     1.3
+    ],
+    "verdict": "cannot tell"
+   }
+  },
+  "knees": {
+   "stock": {
+    "n": 62,
+    "median": 12.4,
+    "p90": 38.4,
+    "over10": 34
+   },
+   "pose_coco17": {
+    "n": 62,
+    "median": 3.7,
+    "p90": 13.5,
+    "over10": 10
+   },
+   "v3": {
+    "n": 62,
+    "median": 5.8,
+    "p90": 34.6,
+    "over10": 22
+   },
+   "laptop": {
+    "n": 62,
+    "median": 7.5,
+    "p90": 27.3,
+    "over10": 28
+   },
+   "app": {
+    "n": 62,
+    "median": 15.2,
+    "p90": 22.3,
+    "over10": 48
+   },
+   "v2": {
+    "n": 62,
+    "median": 17.0,
+    "p90": 24.4,
+    "over10": 41
+   },
+   "v1": {
+    "n": 62,
+    "median": 14.9,
+    "p90": 27.0,
+    "over10": 41
+   },
+   "pose_coco17_minus_stock": {
+    "points": 62,
+    "pictures": 31,
+    "median": -4.2,
+    "ci90": [
+     -9.1,
+     -0.9
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_v2": {
+    "points": 62,
+    "pictures": 31,
+    "median": -10.1,
+    "ci90": [
+     -15.2,
+     -8.3
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_v1": {
+    "points": 62,
+    "pictures": 31,
+    "median": -9.9,
+    "ci90": [
+     -14.5,
+     -6.2
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_app": {
+    "points": 62,
+    "pictures": 31,
+    "median": -11.0,
+    "ci90": [
+     -13.1,
+     -8.8
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_laptop": {
+    "points": 62,
+    "pictures": 31,
+    "median": -2.9,
+    "ci90": [
+     -7.7,
+     -0.6
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_v3": {
+    "points": 62,
+    "pictures": 31,
+    "median": -1.1,
+    "ci90": [
+     -3.6,
+     0.5
+    ],
+    "verdict": "cannot tell"
+   },
+   "v2_minus_stock": {
+    "points": 62,
+    "pictures": 31,
+    "median": 4.1,
+    "ci90": [
+     0.3,
+     8.9
+    ],
+    "verdict": "worse"
+   },
+   "v1_minus_stock": {
+    "points": 62,
+    "pictures": 31,
+    "median": 1.2,
+    "ci90": [
+     -3.9,
+     8.9
+    ],
+    "verdict": "cannot tell"
+   }
+  },
+  "ankles": {
+   "stock": {
+    "n": 14,
+    "median": 7.0,
+    "p90": 65.1,
+    "over10": 6
+   },
+   "pose_coco17": {
+    "n": 14,
+    "median": 4.4,
+    "p90": 66.7,
+    "over10": 4
+   },
+   "v3": {
+    "n": 14,
+    "median": 6.3,
+    "p90": 31.0,
+    "over10": 4
+   },
+   "laptop": {
+    "n": 14,
+    "median": 9.0,
+    "p90": 38.1,
+    "over10": 7
+   },
+   "app": {
+    "n": 14,
+    "median": 18.9,
+    "p90": 46.2,
+    "over10": 12
+   },
+   "v2": {
+    "n": 14,
+    "median": 19.8,
+    "p90": 51.8,
+    "over10": 13
+   },
+   "v1": {
+    "n": 14,
+    "median": 22.7,
+    "p90": 49.7,
+    "over10": 13
+   },
+   "pose_coco17_minus_stock": {
+    "points": 14,
+    "pictures": 13,
+    "median": -2.9,
+    "ci90": [
+     -16.7,
+     -0.4
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_v2": {
+    "points": 14,
+    "pictures": 13,
+    "median": -14.1,
+    "ci90": [
+     -17.9,
+     -9.5
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_v1": {
+    "points": 14,
+    "pictures": 13,
+    "median": -13.1,
+    "ci90": [
+     -30.1,
+     -7.1
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_app": {
+    "points": 14,
+    "pictures": 13,
+    "median": -7.6,
+    "ci90": [
+     -18.0,
+     -3.7
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_laptop": {
+    "points": 14,
+    "pictures": 13,
+    "median": -0.5,
+    "ci90": [
+     -3.2,
+     1.2
+    ],
+    "verdict": "cannot tell"
+   },
+   "pose_coco17_minus_v3": {
+    "points": 14,
+    "pictures": 13,
+    "median": -1.1,
+    "ci90": [
+     -3.8,
+     0.1
+    ],
+    "verdict": "cannot tell"
+   },
+   "v2_minus_stock": {
+    "points": 14,
+    "pictures": 13,
+    "median": 12.8,
+    "ci90": [
+     10.1,
+     17.5
+    ],
+    "verdict": "worse"
+   },
+   "v1_minus_stock": {
+    "points": 14,
+    "pictures": 13,
+    "median": 12.1,
+    "ci90": [
+     5.3,
+     25.1
+    ],
+    "verdict": "worse"
+   }
+  },
+  "toes": {
+   "stock": {
+    "n": 0
+   },
+   "pose_coco17": {
+    "n": 0
+   },
+   "v3": {
+    "n": 11,
+    "median": 27.0,
+    "p90": 42.8,
+    "over10": 10
+   },
+   "laptop": {
+    "n": 11,
+    "median": 47.6,
+    "p90": 81.5,
+    "over10": 11
+   },
+   "app": {
+    "n": 11,
+    "median": 24.9,
+    "p90": 42.8,
+    "over10": 9
+   },
+   "v2": {
+    "n": 11,
+    "median": 26.0,
+    "p90": 33.2,
+    "over10": 10
+   },
+   "v1": {
+    "n": 11,
+    "median": 20.5,
+    "p90": 52.4,
+    "over10": 10
+   },
+   "pose_coco17_minus_stock": null,
+   "pose_coco17_minus_v2": null,
+   "pose_coco17_minus_v1": null,
+   "pose_coco17_minus_app": null,
+   "pose_coco17_minus_laptop": null,
+   "pose_coco17_minus_v3": null,
+   "v2_minus_stock": null,
+   "v1_minus_stock": null
+  },
+  "shoulders_to_ankles": {
+   "stock": {
+    "n": 324,
+    "median": 6.6,
+    "p90": 38.9,
+    "over10": 131
+   },
+   "pose_coco17": {
+    "n": 324,
+    "median": 3.9,
+    "p90": 14.6,
+    "over10": 55
+   },
+   "v3": {
+    "n": 324,
+    "median": 6.3,
+    "p90": 26.5,
+    "over10": 107
+   },
+   "laptop": {
+    "n": 324,
+    "median": 7.7,
+    "p90": 27.8,
+    "over10": 144
+   },
+   "app": {
+    "n": 324,
+    "median": 13.9,
+    "p90": 30.5,
+    "over10": 217
+   },
+   "v2": {
+    "n": 324,
+    "median": 15.7,
+    "p90": 31.3,
+    "over10": 232
+   },
+   "v1": {
+    "n": 324,
+    "median": 12.5,
+    "p90": 30.3,
+    "over10": 201
+   },
+   "pose_coco17_minus_stock": {
+    "points": 324,
+    "pictures": 31,
+    "median": -1.2,
+    "ci90": [
+     -2.6,
+     -0.5
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_v2": {
+    "points": 324,
+    "pictures": 31,
+    "median": -8.8,
+    "ci90": [
+     -11.0,
+     -7.7
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_v1": {
+    "points": 324,
+    "pictures": 31,
+    "median": -6.4,
+    "ci90": [
+     -7.8,
+     -5.0
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_app": {
+    "points": 324,
+    "pictures": 31,
+    "median": -7.8,
+    "ci90": [
+     -8.9,
+     -6.6
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_laptop": {
+    "points": 324,
+    "pictures": 31,
+    "median": -2.3,
+    "ci90": [
+     -3.3,
+     -1.4
+    ],
+    "verdict": "better"
+   },
+   "pose_coco17_minus_v3": {
+    "points": 324,
+    "pictures": 31,
+    "median": -1.2,
+    "ci90": [
+     -1.8,
+     -0.5
+    ],
+    "verdict": "better"
+   },
+   "v2_minus_stock": {
+    "points": 324,
+    "pictures": 31,
+    "median": 6.2,
+    "ci90": [
+     2.5,
+     7.7
+    ],
+    "verdict": "worse"
+   },
+   "v1_minus_stock": {
+    "points": 324,
+    "pictures": 31,
+    "median": 2.7,
+    "ci90": [
+     -0.5,
+     5.3
+    ],
+    "verdict": "cannot tell"
+   }
+  }
+ },
+ "bunching": {
+  "wrists_and_ankles": {
+   "stock": {
+    "n": 76,
+    "median": 0.97,
+    "p10": 0.53,
+    "p90": 1.39
+   },
+   "pose_coco17": {
+    "n": 76,
+    "median": 0.96,
+    "p10": 0.7,
+    "p90": 1.26
+   },
+   "v3": {
+    "n": 76,
+    "median": 0.93,
+    "p10": 0.57,
+    "p90": 1.32
+   },
+   "laptop": {
+    "n": 76,
+    "median": 0.83,
+    "p10": 0.45,
+    "p90": 1.06
+   },
+   "app": {
+    "n": 76,
+    "median": 0.67,
+    "p10": 0.27,
+    "p90": 1.09
+   },
+   "v2": {
+    "n": 76,
+    "median": 0.69,
+    "p10": 0.28,
+    "p90": 1.12
+   },
+   "v1": {
+    "n": 76,
+    "median": 0.69,
+    "p10": 0.33,
+    "p90": 1.11
+   },
+   "pictures": 31
+  },
+  "wrists": {
+   "stock": {
+    "n": 62,
+    "median": 0.97,
+    "p10": 0.67,
+    "p90": 1.29
+   },
+   "pose_coco17": {
+    "n": 62,
+    "median": 0.92,
+    "p10": 0.64,
+    "p90": 1.09
+   },
+   "v3": {
+    "n": 62,
+    "median": 0.93,
+    "p10": 0.6,
+    "p90": 1.31
+   },
+   "laptop": {
+    "n": 62,
+    "median": 0.79,
+    "p10": 0.44,
+    "p90": 1.04
+   },
+   "app": {
+    "n": 62,
+    "median": 0.62,
+    "p10": 0.25,
+    "p90": 0.98
+   },
+   "v2": {
+    "n": 62,
+    "median": 0.61,
+    "p10": 0.27,
+    "p90": 0.96
+   },
+   "v1": {
+    "n": 62,
+    "median": 0.62,
+    "p10": 0.27,
+    "p90": 0.95
+   },
+   "pictures": 31
+  },
+  "ankles": {
+   "stock": {
+    "n": 14,
+    "median": 1.01,
+    "p10": 0.5,
+    "p90": 1.41
+   },
+   "pose_coco17": {
+    "n": 14,
+    "median": 1.06,
+    "p10": 1.0,
+    "p90": 2.44
+   },
+   "v3": {
+    "n": 14,
+    "median": 1.03,
+    "p10": 0.46,
+    "p90": 1.64
+   },
+   "laptop": {
+    "n": 14,
+    "median": 0.99,
+    "p10": 0.73,
+    "p90": 1.3
+   },
+   "app": {
+    "n": 14,
+    "median": 0.98,
+    "p10": 0.69,
+    "p90": 1.61
+   },
+   "v2": {
+    "n": 14,
+    "median": 0.96,
+    "p10": 0.73,
+    "p90": 1.28
+   },
+   "v1": {
+    "n": 14,
+    "median": 1.06,
+    "p10": 0.69,
+    "p90": 1.95
+   },
+   "pictures": 13
+  }
+ },
+ "missed": {
+  "stock/upright": [],
+  "stock/best": [],
+  "pose_coco17/upright": [],
+  "pose_coco17/best": [],
+  "v3/upright": [],
+  "v3/best": [],
+  "laptop/upright": [],
+  "laptop/best": [],
+  "app/upright": [],
+  "app/best": [],
+  "v2/upright": [],
+  "v2/best": [],
+  "v1/upright": [],
+  "v1/best": []
+ },
+ "ankles_better_if_exchanged": {
+  "stock": [
+   "front_+008",
+   "front_+026"
+  ],
+  "pose_coco17": [
+   "front_+008"
+  ],
+  "v3": [
+   "front_-030"
+  ],
+  "laptop": [],
+  "app": [
+   "front_+026"
+  ],
+  "v2": [
+   "front_+022",
+   "front_+026"
+  ],
+  "v1": [
+   "front_-026",
+   "front_-020"
+  ]
+ },
+ "picked_score_upright": {
+  "stock": {
+   "median": 0.4,
+   "over_05": 12,
+   "n": 31
+  },
+  "pose_coco17": {
+   "median": 0.37,
+   "over_05": 8,
+   "n": 31
+  },
+  "v3": {
+   "median": 0.69,
+   "over_05": 31,
+   "n": 31
+  },
+  "laptop": {
+   "median": 0.69,
+   "over_05": 31,
+   "n": 31
+  },
+  "app": {
+   "median": 0.72,
+   "over_05": 31,
+   "n": 31
+  },
+  "v2": {
+   "median": 0.7,
+   "over_05": 31,
+   "n": 31
+  },
+  "v1": {
+   "median": 0.69,
+   "over_05": 31,
+   "n": 31
+  }
+ },
+ "C": {
+  "crops": 30,
+  "counts": {
+   "stock": {
+    "any_person_over_05": 27,
+    "kicker_over_05": 25,
+    "kicker_found_over_005": 29
+   },
+   "pose_coco17": {
+    "any_person_over_05": 11,
+    "kicker_over_05": 11,
+    "kicker_found_over_005": 30
+   },
+   "v3": {
+    "any_person_over_05": 25,
+    "kicker_over_05": 25,
+    "kicker_found_over_005": 30
+   },
+   "app": {
+    "any_person_over_05": 26,
+    "kicker_over_05": 26,
+    "kicker_found_over_005": 30
+   },
+   "v2": {
+    "any_person_over_05": 28,
+    "kicker_over_05": 28,
+    "kicker_found_over_005": 30
+   },
+   "v1": {
+    "any_person_over_05": 27,
+    "kicker_over_05": 27,
+    "kicker_found_over_005": 30
+   }
+  },
+  "per_crop": {
+   "yamal_734_-10.jpg": {
+    "stock": {
+     "top": 0.729,
+     "kicker": 0.729
+    },
+    "pose_coco17": {
+     "top": 0.146,
+     "kicker": 0.146
+    },
+    "v3": {
+     "top": 0.701,
+     "kicker": 0.701
+    },
+    "app": {
+     "top": 0.471,
+     "kicker": 0.471
+    },
+    "v2": {
+     "top": 0.526,
+     "kicker": 0.526
+    },
+    "v1": {
+     "top": 0.555,
+     "kicker": 0.555
+    }
+   },
+   "yamal_734_+0.jpg": {
+    "stock": {
+     "top": 0.758,
+     "kicker": 0.758
+    },
+    "pose_coco17": {
+     "top": 0.574,
+     "kicker": 0.574
+    },
+    "v3": {
+     "top": 0.775,
+     "kicker": 0.775
+    },
+    "app": {
+     "top": 0.712,
+     "kicker": 0.712
+    },
+    "v2": {
+     "top": 0.703,
+     "kicker": 0.703
+    },
+    "v1": {
+     "top": 0.706,
+     "kicker": 0.706
+    }
+   },
+   "yamal_734_+10.jpg": {
+    "stock": {
+     "top": 0.651,
+     "kicker": 0.651
+    },
+    "pose_coco17": {
+     "top": 0.366,
+     "kicker": 0.366
+    },
+    "v3": {
+     "top": 0.698,
+     "kicker": 0.698
+    },
+    "app": {
+     "top": 0.712,
+     "kicker": 0.712
+    },
+    "v2": {
+     "top": 0.698,
+     "kicker": 0.698
+    },
+    "v1": {
+     "top": 0.702,
+     "kicker": 0.702
+    }
+   },
+   "yamal_1832_-10.jpg": {
+    "stock": {
+     "top": 0.775,
+     "kicker": 0.775
+    },
+    "pose_coco17": {
+     "top": 0.609,
+     "kicker": 0.609
+    },
+    "v3": {
+     "top": 0.781,
+     "kicker": 0.781
+    },
+    "app": {
+     "top": 0.754,
+     "kicker": 0.754
+    },
+    "v2": {
+     "top": 0.737,
+     "kicker": 0.737
+    },
+    "v1": {
+     "top": 0.74,
+     "kicker": 0.74
+    }
+   },
+   "yamal_1832_+0.jpg": {
+    "stock": {
+     "top": 0.808,
+     "kicker": 0.808
+    },
+    "pose_coco17": {
+     "top": 0.63,
+     "kicker": 0.63
+    },
+    "v3": {
+     "top": 0.787,
+     "kicker": 0.787
+    },
+    "app": {
+     "top": 0.749,
+     "kicker": 0.749
+    },
+    "v2": {
+     "top": 0.731,
+     "kicker": 0.731
+    },
+    "v1": {
+     "top": 0.732,
+     "kicker": 0.732
+    }
+   },
+   "yamal_1832_+10.jpg": {
+    "stock": {
+     "top": 0.772,
+     "kicker": 0.736
+    },
+    "pose_coco17": {
+     "top": 0.434,
+     "kicker": 0.434
+    },
+    "v3": {
+     "top": 0.755,
+     "kicker": 0.755
+    },
+    "app": {
+     "top": 0.733,
+     "kicker": 0.733
+    },
+    "v2": {
+     "top": 0.718,
+     "kicker": 0.718
+    },
+    "v1": {
+     "top": 0.72,
+     "kicker": 0.72
+    }
+   },
+   "yamal_2323_-10.jpg": {
+    "stock": {
+     "top": 0.669,
+     "kicker": 0.669
+    },
+    "pose_coco17": {
+     "top": 0.406,
+     "kicker": 0.406
+    },
+    "v3": {
+     "top": 0.718,
+     "kicker": 0.718
+    },
+    "app": {
+     "top": 0.669,
+     "kicker": 0.669
+    },
+    "v2": {
+     "top": 0.681,
+     "kicker": 0.681
+    },
+    "v1": {
+     "top": 0.664,
+     "kicker": 0.664
+    }
+   },
+   "yamal_2323_+0.jpg": {
+    "stock": {
+     "top": 0.702,
+     "kicker": 0.702
+    },
+    "pose_coco17": {
+     "top": 0.569,
+     "kicker": 0.569
+    },
+    "v3": {
+     "top": 0.777,
+     "kicker": 0.777
+    },
+    "app": {
+     "top": 0.701,
+     "kicker": 0.701
+    },
+    "v2": {
+     "top": 0.676,
+     "kicker": 0.676
+    },
+    "v1": {
+     "top": 0.693,
+     "kicker": 0.693
+    }
+   },
+   "yamal_2323_+10.jpg": {
+    "stock": {
+     "top": 0.66,
+     "kicker": 0.606
+    },
+    "pose_coco17": {
+     "top": 0.6,
+     "kicker": 0.6
+    },
+    "v3": {
+     "top": 0.746,
+     "kicker": 0.746
+    },
+    "app": {
+     "top": 0.713,
+     "kicker": 0.713
+    },
+    "v2": {
+     "top": 0.707,
+     "kicker": 0.707
+    },
+    "v1": {
+     "top": 0.704,
+     "kicker": 0.704
+    }
+   },
+   "yamal_2473_-10.jpg": {
+    "stock": {
+     "top": 0.607,
+     "kicker": 0.554
+    },
+    "pose_coco17": {
+     "top": 0.138,
+     "kicker": 0.138
+    },
+    "v3": {
+     "top": 0.359,
+     "kicker": 0.359
+    },
+    "app": {
+     "top": 0.438,
+     "kicker": 0.438
+    },
+    "v2": {
+     "top": 0.293,
+     "kicker": 0.242
+    },
+    "v1": {
+     "top": 0.463,
+     "kicker": 0.463
+    }
+   },
+   "yamal_2473_+0.jpg": {
+    "stock": {
+     "top": 0.578,
+     "kicker": 0.578
+    },
+    "pose_coco17": {
+     "top": 0.136,
+     "kicker": 0.136
+    },
+    "v3": {
+     "top": 0.525,
+     "kicker": 0.525
+    },
+    "app": {
+     "top": 0.612,
+     "kicker": 0.612
+    },
+    "v2": {
+     "top": 0.64,
+     "kicker": 0.64
+    },
+    "v1": {
+     "top": 0.579,
+     "kicker": 0.579
+    }
+   },
+   "yamal_2473_+10.jpg": {
+    "stock": {
+     "top": 0.508,
+     "kicker": 0.39
+    },
+    "pose_coco17": {
+     "top": 0.083,
+     "kicker": 0.083
+    },
+    "v3": {
+     "top": 0.117,
+     "kicker": 0.067
+    },
+    "app": {
+     "top": 0.107,
+     "kicker": 0.098
+    },
+    "v2": {
+     "top": 0.248,
+     "kicker": 0.248
+    },
+    "v1": {
+     "top": 0.162,
+     "kicker": 0.162
+    }
+   },
+   "yamal_3067_-10.jpg": {
+    "stock": {
+     "top": 0.684,
+     "kicker": 0.628
+    },
+    "pose_coco17": {
+     "top": 0.432,
+     "kicker": 0.432
+    },
+    "v3": {
+     "top": 0.387,
+     "kicker": 0.387
+    },
+    "app": {
+     "top": 0.696,
+     "kicker": 0.696
+    },
+    "v2": {
+     "top": 0.679,
+     "kicker": 0.679
+    },
+    "v1": {
+     "top": 0.693,
+     "kicker": 0.693
+    }
+   },
+   "yamal_3067_+0.jpg": {
+    "stock": {
+     "top": 0.56,
+     "kicker": 0.56
+    },
+    "pose_coco17": {
+     "top": 0.226,
+     "kicker": 0.226
+    },
+    "v3": {
+     "top": 0.4,
+     "kicker": 0.4
+    },
+    "app": {
+     "top": 0.573,
+     "kicker": 0.573
+    },
+    "v2": {
+     "top": 0.607,
+     "kicker": 0.607
+    },
+    "v1": {
+     "top": 0.63,
+     "kicker": 0.63
+    }
+   },
+   "yamal_3067_+10.jpg": {
+    "stock": {
+     "top": 0.579,
+     "kicker": 0.489
+    },
+    "pose_coco17": {
+     "top": 0.233,
+     "kicker": 0.233
+    },
+    "v3": {
+     "top": 0.677,
+     "kicker": 0.677
+    },
+    "app": {
+     "top": 0.704,
+     "kicker": 0.704
+    },
+    "v2": {
+     "top": 0.693,
+     "kicker": 0.693
+    },
+    "v1": {
+     "top": 0.694,
+     "kicker": 0.694
+    }
+   },
+   "yamal_3252_-10.jpg": {
+    "stock": {
+     "top": 0.809,
+     "kicker": 0.809
+    },
+    "pose_coco17": {
+     "top": 0.632,
+     "kicker": 0.632
+    },
+    "v3": {
+     "top": 0.741,
+     "kicker": 0.741
+    },
+    "app": {
+     "top": 0.754,
+     "kicker": 0.754
+    },
+    "v2": {
+     "top": 0.742,
+     "kicker": 0.742
+    },
+    "v1": {
+     "top": 0.734,
+     "kicker": 0.734
+    }
+   },
+   "yamal_3252_+0.jpg": {
+    "stock": {
+     "top": 0.816,
+     "kicker": 0.816
+    },
+    "pose_coco17": {
+     "top": 0.62,
+     "kicker": 0.62
+    },
+    "v3": {
+     "top": 0.757,
+     "kicker": 0.757
+    },
+    "app": {
+     "top": 0.75,
+     "kicker": 0.75
+    },
+    "v2": {
+     "top": 0.738,
+     "kicker": 0.738
+    },
+    "v1": {
+     "top": 0.732,
+     "kicker": 0.732
+    }
+   },
+   "yamal_3252_+10.jpg": {
+    "stock": {
+     "top": 0.785,
+     "kicker": 0.785
+    },
+    "pose_coco17": {
+     "top": 0.621,
+     "kicker": 0.621
+    },
+    "v3": {
+     "top": 0.729,
+     "kicker": 0.729
+    },
+    "app": {
+     "top": 0.75,
+     "kicker": 0.75
+    },
+    "v2": {
+     "top": 0.733,
+     "kicker": 0.733
+    },
+    "v1": {
+     "top": 0.746,
+     "kicker": 0.746
+    }
+   },
+   "yamal_3737_-10.jpg": {
+    "stock": {
+     "top": 0.697,
+     "kicker": 0.697
+    },
+    "pose_coco17": {
+     "top": 0.472,
+     "kicker": 0.472
+    },
+    "v3": {
+     "top": 0.667,
+     "kicker": 0.667
+    },
+    "app": {
+     "top": 0.691,
+     "kicker": 0.691
+    },
+    "v2": {
+     "top": 0.685,
+     "kicker": 0.685
+    },
+    "v1": {
+     "top": 0.682,
+     "kicker": 0.682
+    }
+   },
+   "yamal_3737_+0.jpg": {
+    "stock": {
+     "top": 0.662,
+     "kicker": 0.662
+    },
+    "pose_coco17": {
+     "top": 0.416,
+     "kicker": 0.416
+    },
+    "v3": {
+     "top": 0.751,
+     "kicker": 0.751
+    },
+    "app": {
+     "top": 0.712,
+     "kicker": 0.712
+    },
+    "v2": {
+     "top": 0.688,
+     "kicker": 0.688
+    },
+    "v1": {
+     "top": 0.693,
+     "kicker": 0.693
+    }
+   },
+   "yamal_3737_+10.jpg": {
+    "stock": {
+     "top": 0.555,
+     "kicker": 0.555
+    },
+    "pose_coco17": {
+     "top": 0.273,
+     "kicker": 0.273
+    },
+    "v3": {
+     "top": 0.705,
+     "kicker": 0.705
+    },
+    "app": {
+     "top": 0.703,
+     "kicker": 0.703
+    },
+    "v2": {
+     "top": 0.702,
+     "kicker": 0.702
+    },
+    "v1": {
+     "top": 0.698,
+     "kicker": 0.698
+    }
+   },
+   "yamal_4000_-10.jpg": {
+    "stock": {
+     "top": 0,
+     "kicker": null
+    },
+    "pose_coco17": {
+     "top": 0.108,
+     "kicker": 0.108
+    },
+    "v3": {
+     "top": 0.268,
+     "kicker": 0.268
+    },
+    "app": {
+     "top": 0.197,
+     "kicker": 0.197
+    },
+    "v2": {
+     "top": 0.517,
+     "kicker": 0.517
+    },
+    "v1": {
+     "top": 0.267,
+     "kicker": 0.267
+    }
+   },
+   "yamal_4000_+0.jpg": {
+    "stock": {
+     "top": 0.359,
+     "kicker": 0.359
+    },
+    "pose_coco17": {
+     "top": 0.186,
+     "kicker": 0.186
+    },
+    "v3": {
+     "top": 0.68,
+     "kicker": 0.68
+    },
+    "app": {
+     "top": 0.616,
+     "kicker": 0.616
+    },
+    "v2": {
+     "top": 0.603,
+     "kicker": 0.603
+    },
+    "v1": {
+     "top": 0.625,
+     "kicker": 0.625
+    }
+   },
+   "yamal_4000_+10.jpg": {
+    "stock": {
+     "top": 0.354,
+     "kicker": 0.354
+    },
+    "pose_coco17": {
+     "top": 0.15,
+     "kicker": 0.15
+    },
+    "v3": {
+     "top": 0.649,
+     "kicker": 0.649
+    },
+    "app": {
+     "top": 0.628,
+     "kicker": 0.628
+    },
+    "v2": {
+     "top": 0.644,
+     "kicker": 0.644
+    },
+    "v1": {
+     "top": 0.637,
+     "kicker": 0.637
+    }
+   },
+   "yamal_4276_-10.jpg": {
+    "stock": {
+     "top": 0.785,
+     "kicker": 0.785
+    },
+    "pose_coco17": {
+     "top": 0.663,
+     "kicker": 0.663
+    },
+    "v3": {
+     "top": 0.766,
+     "kicker": 0.766
+    },
+    "app": {
+     "top": 0.749,
+     "kicker": 0.749
+    },
+    "v2": {
+     "top": 0.738,
+     "kicker": 0.738
+    },
+    "v1": {
+     "top": 0.738,
+     "kicker": 0.738
+    }
+   },
+   "yamal_4276_+0.jpg": {
+    "stock": {
+     "top": 0.777,
+     "kicker": 0.777
+    },
+    "pose_coco17": {
+     "top": 0.628,
+     "kicker": 0.628
+    },
+    "v3": {
+     "top": 0.775,
+     "kicker": 0.775
+    },
+    "app": {
+     "top": 0.753,
+     "kicker": 0.753
+    },
+    "v2": {
+     "top": 0.741,
+     "kicker": 0.741
+    },
+    "v1": {
+     "top": 0.731,
+     "kicker": 0.731
+    }
+   },
+   "yamal_4276_+10.jpg": {
+    "stock": {
+     "top": 0.696,
+     "kicker": 0.696
+    },
+    "pose_coco17": {
+     "top": 0.619,
+     "kicker": 0.619
+    },
+    "v3": {
+     "top": 0.756,
+     "kicker": 0.756
+    },
+    "app": {
+     "top": 0.745,
+     "kicker": 0.745
+    },
+    "v2": {
+     "top": 0.734,
+     "kicker": 0.734
+    },
+    "v1": {
+     "top": 0.735,
+     "kicker": 0.735
+    }
+   },
+   "yamal_4739_-10.jpg": {
+    "stock": {
+     "top": 0.766,
+     "kicker": 0.766
+    },
+    "pose_coco17": {
+     "top": 0.416,
+     "kicker": 0.416
+    },
+    "v3": {
+     "top": 0.74,
+     "kicker": 0.74
+    },
+    "app": {
+     "top": 0.714,
+     "kicker": 0.714
+    },
+    "v2": {
+     "top": 0.688,
+     "kicker": 0.688
+    },
+    "v1": {
+     "top": 0.693,
+     "kicker": 0.693
+    }
+   },
+   "yamal_4739_+0.jpg": {
+    "stock": {
+     "top": 0.703,
+     "kicker": 0.703
+    },
+    "pose_coco17": {
+     "top": 0.443,
+     "kicker": 0.443
+    },
+    "v3": {
+     "top": 0.734,
+     "kicker": 0.734
+    },
+    "app": {
+     "top": 0.736,
+     "kicker": 0.736
+    },
+    "v2": {
+     "top": 0.69,
+     "kicker": 0.69
+    },
+    "v1": {
+     "top": 0.714,
+     "kicker": 0.714
+    }
+   },
+   "yamal_4739_+10.jpg": {
+    "stock": {
+     "top": 0.65,
+     "kicker": 0.65
+    },
+    "pose_coco17": {
+     "top": 0.199,
+     "kicker": 0.199
+    },
+    "v3": {
+     "top": 0.552,
+     "kicker": 0.552
+    },
+    "app": {
+     "top": 0.666,
+     "kicker": 0.666
+    },
+    "v2": {
+     "top": 0.624,
+     "kicker": 0.624
+    },
+    "v1": {
+     "top": 0.635,
+     "kicker": 0.635
+    }
+   }
+  }
+ }
+}

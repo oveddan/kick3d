@@ -1,14 +1,25 @@
 {
  "trainingId": "b6f808c6f08873349f9a",
  "versionId": "1",
- "status": "running",
+ "status": "finished",
  "start": 1798089218434,
- "end": null,
+ "end": 1798090452540,
  "jobType": "fine-tune",
  "modelType": "rfdetr-keypoint-preview",
  "modelGroup": null,
- "modelCount": 0,
- "models": [],
+ "modelCount": 1,
+ "models": [
+  {
+   "modelId": "3d-sports/kick-pose-v4-1-rfdetr-keypoint-preview-t1",
+   "modelType": "rfdetr-keypoint-preview",
+   "status": "finished",
+   "metrics": {
+    "map50": 95.06,
+    "precision": 100,
+    "recall": 90.5
+   }
+  }
+ ],
  "trainRecipe": {
   "schema_version": 1,
   "input": {

@@ -12,28 +12,50 @@
   },
   "trainingId": "97776fe8e69d95f7384f",
   "versionId": "1",
-  "status": "running",
+  "status": "finished",
   "start": 1798089824847,
-  "end": null,
+  "end": 1798090823319,
   "jobType": "fine-tune-multi-stage",
   "modelType": "rfdetr-keypoint-two-stage",
   "modelGroup": null,
-  "modelCount": 0,
-  "models": [],
+  "modelCount": 1,
+  "models": [
+   {
+    "modelId": "3d-sports/kick-pose-v4-1-rfdetr-keypoint-two-stage-t2",
+    "modelType": "rfdetr-keypoint-two-stage",
+    "status": "finished",
+    "metrics": {
+     "map50": 100,
+     "precision": 100,
+     "recall": 100
+    }
+   }
+  ],
   "trainRecipe": null,
   "epochs": []
  },
  "detector": {
   "trainingId": "4d515b60007a31644097",
   "versionId": "1",
-  "status": "running",
+  "status": "finished",
   "start": 1798089824958,
-  "end": null,
+  "end": 1798090822210,
   "jobType": "fine-tune",
   "modelType": "rfdetr-small",
   "modelGroup": null,
-  "modelCount": 0,
-  "models": [],
+  "modelCount": 1,
+  "models": [
+   {
+    "modelId": "3d-sports/kick-pose-v4-1-rfdetr-small-t2",
+    "modelType": "rfdetr-small",
+    "status": "finished",
+    "metrics": {
+     "map50": 100,
+     "precision": 100,
+     "recall": 100
+    }
+   }
+  ],
   "trainRecipe": null,
   "targetEpochs": 100,
   "epochs": [
@@ -801,20 +823,82 @@
      "loss_giou": 0.14009250700473785,
      "loss_ce": 0.2405010610818863
     }
+   },
+   {
+    "epoch": 45,
+    "ts_ms": 1798090328803,
+    "map50": 100,
+    "map50_95": 89.3,
+    "precision": 100,
+    "recall": 100,
+    "nativeMetrics": {
+     "mAP": 1,
+     "mAP_50_95": 0.8930023216939807,
+     "precision": 1,
+     "recall": 1,
+     "loss_bbox": 0.3478612005710602,
+     "loss_giou": 0.1384754255414009,
+     "loss_ce": 0.2377830222249031
+    }
+   },
+   {
+    "epoch": 46,
+    "ts_ms": 1798090336572,
+    "map50": 100,
+    "map50_95": 89.48,
+    "precision": 100,
+    "recall": 100,
+    "nativeMetrics": {
+     "mAP": 1,
+     "mAP_50_95": 0.8947568419523441,
+     "precision": 1,
+     "recall": 1,
+     "loss_bbox": 0.3572831451892853,
+     "loss_giou": 0.13619820773601532,
+     "loss_ce": 0.23312970250844955
+    }
+   },
+   {
+    "epoch": 47,
+    "ts_ms": 1798090344277,
+    "map50": 100,
+    "map50_95": 89.44,
+    "precision": 100,
+    "recall": 100,
+    "nativeMetrics": {
+     "mAP": 1,
+     "mAP_50_95": 0.8943751265133536,
+     "precision": 1,
+     "recall": 1,
+     "loss_bbox": 0.35335972905158997,
+     "loss_giou": 0.13811521977186203,
+     "loss_ce": 0.23547855019569397
+    }
    }
   ]
  },
  "keypoint": {
   "trainingId": "bc78f51ce36c5a199a34",
   "versionId": "1",
-  "status": "running",
+  "status": "finished",
   "start": 1798089825851,
-  "end": null,
+  "end": 1798090452751,
   "jobType": "fine-tune",
   "modelType": "rfpose-medium",
   "modelGroup": null,
-  "modelCount": 0,
-  "models": [],
+  "modelCount": 1,
+  "models": [
+   {
+    "modelId": "3d-sports/kick-pose-v4-1-rfpose-medium-t2",
+    "modelType": "rfpose-medium",
+    "status": "finished",
+    "metrics": {
+     "map50": 100,
+     "precision": 100,
+     "recall": 100
+    }
+   }
+  ],
   "trainRecipe": null,
   "targetEpochs": 100,
   "epochs": [
