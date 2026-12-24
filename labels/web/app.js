@@ -51,7 +51,9 @@ async function load(id) {
     if (!sides) for (const d of p.near) image(`/crops/near/${id}${d > 0 ? "+" : ""}${d}.jpg`).then(i => { if (P.id === id) near[d] = i; }).catch(() => {});
   } catch (e) { fail(e); } finally { moving = false; }
 }
-function finished() { P = null; for (const n of ["what", "saved"]) $(n).textContent = ""; $("tags").replaceChildren(); header(); $("more").hidden = sides || more || !S.pictures.some(open); const n = sides ? 0 : sidesLeft(); $("sidesA").hidden = !n; $("sidesA").textContent = `Sides check (optional, about ${sidesMin(n)} min)`; $("done").hidden = false; }
+function finished() { P = null; for (const n of ["what", "saved"]) $(n).textContent = ""; $("tags").replaceChildren(); header(); $("more").hidden = sides || more || !S.pictures.some(open); const n = sides ? 0 : sidesLeft(); $("sidesA").hidden = !n; $("sidesA").textContent = `Sides check (optional, about ${sidesMin(n)} min)`; $("done").hidden = false;
+  const q = queue(), last = q.map((p, i) => [p, i]).filter(([p]) => !open(p)).slice(-8).reverse(); $("recentT").hidden = !last.length;      // the last pictures answered, newest first, to reopen
+  $("recent").replaceChildren(...last.map(([p, i]) => { const b = document.createElement("button"), im = new Image(); im.src = `/crops/${p.id}.png`; im.alt = ""; b.append(im, `Picture ${i + 1}: ${CLIPS[p.clip] || p.clip}`); b.title = p.id; b.onclick = () => load(p.id); return b; })); }
 async function leave(status, action, go) { if (!P || moving) return; try { await save(status, action); go(); } catch { /* the red line says so; stay here */ } }
 function accept() { const id = P.id; if (!sides) for (const n in J) if (J[n].by === "model") J[n].by = "confirmed"; leave("done", "accept", () => load(next(id))); }
 function drop() { const id = P.id; leave("dropped", "drop", () => load(next(id))); }
@@ -180,7 +182,8 @@ const help = () => $("help").open ? $("help").close() : $("help").showModal();
 const KEYS = { enter: accept, " ": accept, s: () => swap(true), l: () => swap(false), h: () => mark("hidden"), n: () => mark("unsure"), x: () => mark("absent"), u: undoOne, b: back, d: drop, t: () => place(!placing), ",": () => step(-1), ".": () => step(1), z: zoomFeet, v: () => { hide = true; draw(); }, g: grid };
 const SIDES = { enter: accept, " ": accept, s: () => exchange("arms", "legs", "hips", "face"), l: () => exchange("legs", "hips"), h: () => exchange("hips"), w: () => { const id = P.id; leave("done", "sides: answered, a joint is in the wrong place", () => load(next(id))); }, a: () => exchange("arms", "face"), d: drop, b: back };
 document.addEventListener("keydown", e => {
-  const k = e.key.toLowerCase(); if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key.toLowerCase(); if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && k === "z" && !sides && P && !moving && !drag && !$("help").open && $("grid").hidden) { e.preventDefault(); return undoOne(); }
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
   if (sides) { if (SIDES[k] && P && !moving) { e.preventDefault(); if (!e.repeat) SIDES[k](); } return; } if (k === "?") { e.preventDefault(); return help(); }
   if (!$("grid").hidden && !$("help").open && (k === "escape" || k === "g")) { e.preventDefault(); return grid(); }
   if ($("help").open || !KEYS[k] || !P || moving || drag) return; if (!$("grid").hidden && k !== "g") return;
@@ -189,7 +192,7 @@ document.addEventListener("keydown", e => {
 });
 document.addEventListener("keyup", e => { if (e.key.toLowerCase() === "v") { hide = false; draw(); } });
 document.addEventListener("click", e => { const b = e.target.closest("button"); if (b && e.detail > 0 && $("grid").hidden && !$("help").open) canvas.focus(); });      // or Enter would press the button again
-$("place").onclick = () => P && place(!placing); $("ok").onclick = () => P && accept(); $("feet").onclick = () => P && zoomFeet(); $("helpB").onclick = help; $("gridB").onclick = () => { $("help").close(); grid(); }; $("more").onclick = () => { more = true; load(next(null)); };
+$("place").onclick = () => P && place(!placing); $("ok").onclick = () => P && accept(); $("undoB").onclick = () => P && undoOne(); $("feet").onclick = () => P && zoomFeet(); $("helpB").onclick = help; $("gridB").onclick = () => { $("help").close(); grid(); }; $("more").onclick = () => { more = true; load(next(null)); };
 for (const b of $("film").querySelectorAll("button")) b.onclick = () => step(+b.dataset.d);
 
 (async () => { try { S = await get("/api/state");
