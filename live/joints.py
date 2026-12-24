@@ -1,8 +1,9 @@
-"""Step 5: the kicker's 17 joints in one picture. Two models to choose from: "rfdetr", Roboflow's hosted stock RF-DETR keypoint model, and
-"vitpose", ViTPose+ huge, asked from live/vitpose_server.py on this machine (`look_vitpose`, at the end). Whichever draws the joints, the same
-service finds the tips of the boots (`toes`), if it is running.
+"""Step 5: the kicker's 17 joints in one picture. Three models to choose from: "rfdetr", Roboflow's hosted stock RF-DETR keypoint model;
+"ours", RF-DETR Pose fine-tuned on our own pictures, hosted there too (kick_pose_v7); and "vitpose", ViTPose+ huge, asked from
+live/vitpose_server.py on this machine (`look_vitpose`, at the end). Whichever draws the joints, the same service finds the tips of the
+boots (`toes`), if it is running.
 
-RF-DETR gets a square crop around the kicker's box, upright and in three quarter turns (a player who is upside down is often only
+Each hosted model gets a square crop around the kicker's box, upright and in three quarter turns (a player who is upside down is often only
 found in a turned picture), all at once. It answers with everybody it sees; we keep the people who could be the kicker, best first.
 Which of them really is the kicker is settled in body3d.py, where the views are compared.
 """
@@ -23,15 +24,17 @@ sys.path.append(str(Path(__file__).resolve().parent.parent / "tools" / "keyhelpe
 import client  # noqa: E402
 
 MODEL = "microsoft/coco-pose-detection-17-rfdetr-keypoint-preview-t1"
+OURS = "3d-sports/kick-pose-v7-1-rfdetr-keypoint-two-stage-t1"      # COCO's 17 joints, no toes; kick_pose_v7/run.json
 NAMES = ["nose", "left_eye", "right_eye", "left_ear", "right_ear", "left_shoulder", "right_shoulder", "left_elbow", "right_elbow",
          "left_wrist", "right_wrist", "left_hip", "right_hip", "left_knee", "right_knee", "left_ankle", "right_ankle"]
 SIDE = 780                  # the crop is enlarged to this many pixels
 MARGIN = 2.2                # side of the crop, in box sizes
 TURNS = (0, 1, 2, 3)        # quarter turns clockwise
 SCORE = 0.10                # detections below this are ignored
+SCORE_OURS = 0.05           # the fine-tuned model can score the right man low and still place his joints well (FAILURES.md, O11)
 UPRIGHT_BONUS = 0.10        # a turned picture must beat the upright one by this much to be shown for one view alone
 KEEP = 8                    # people kept per view
-LABEL = {"rfdetr": "RF-DETR", "vitpose": "ViTPose+ huge"}
+LABEL = {"rfdetr": "RF-DETR", "vitpose": "ViTPose+ huge", "ours": "RF-DETR Pose, fine-tuned"}
 SERVICE = os.environ.get("KICK3D_VITPOSE", "http://127.0.0.1:8782")
 TOE_NAMES = ["left_toe", "right_toe"]
 TOE_CONF = 0.20             # toes the model itself gives less than this are not used
@@ -44,12 +47,12 @@ class PoseError(Exception):
     pass
 
 
-def ask(picture, timeout=20, tries=2):
+def ask(picture, timeout=20, tries=2, model=MODEL, score=SCORE):
     """Everybody the model sees in this picture. The key stays in the helper; this address is the one its Roboflow SDK route uses."""
     base = client._base()
     if base is None:
         raise PoseError("no key helper: set KICK3D_KEYHELPER")
-    url = "%s/sdk/serverless.roboflow.com/%s?confidence=%d&keypoint_confidence=0" % (base, MODEL, 100 * SCORE)
+    url = "%s/sdk/serverless.roboflow.com/%s?confidence=%d&keypoint_confidence=0" % (base, model, 100 * score)
     body = base64.b64encode(cv2.imencode(".jpg", picture, [cv2.IMWRITE_JPEG_QUALITY, 95])[1].tobytes())
     for k in range(tries):
         try:
@@ -76,7 +79,12 @@ def box_at(trace, shot, frame, fps, size):
     return [round(float(np.interp(frame, f, b[:, k])), 1) for k in range(4)]
 
 
-def look(picture, box, asker=ask):
+def ask_ours(picture):
+    """The same question to our fine-tuned model."""
+    return ask(picture, model=OURS, score=SCORE_OURS)
+
+
+def look(picture, box, asker=ask, score=SCORE):
     """-> {"people": [best first], "crop": [x0, y0, x1, y1]}. A person is {"xy": 17 x 2 full-picture pixels, "conf": 17, "score", "turn"}."""
     h, w = picture.shape[:2]
     c, tall = np.array([(box[0] + box[2]) / 2, (box[1] + box[3]) / 2]), max(box[2] - box[0], box[3] - box[1])
@@ -97,7 +105,7 @@ def look(picture, box, asker=ask):
             body = xy[5:]
             far = np.linalg.norm(np.median(body, 0) - c) / tall
             size = np.linalg.norm(body.max(0) - body.min(0)) / tall
-            if p["confidence"] < SCORE or far > 0.6 or not 0.45 < size < 1.9:
+            if p["confidence"] < score or far > 0.6 or not 0.45 < size < 1.9:
                 continue
             people.append({"xy": xy, "conf": np.array([by[n]["confidence"] for n in NAMES]), "score": float(p["confidence"]), "turn": 90 * turn,
                            "rank": p["confidence"] - 0.8 * far + UPRIGHT_BONUS * (turn == 0)})
@@ -175,6 +183,11 @@ def look_with(pose, picture, box):
             return dict(look_vitpose(picture, box), pose="vitpose", note=None)
         except PoseError as error:
             note = "%s; RF-DETR was used instead. Start it with: vitpose/.venv/bin/python -B live/vitpose_server.py" % error
+    if pose == "ours":
+        try:
+            return dict(look(picture, box, ask_ours, SCORE_OURS), pose="ours", note=None)
+        except PoseError as error:
+            note = "the fine-tuned model did not answer (%s); stock RF-DETR was used instead" % error
     try:
         return dict(look(picture, box), pose="rfdetr", note=note)
     except PoseError as error:

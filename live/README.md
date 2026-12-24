@@ -67,7 +67,9 @@ The decision model never missed the kick in the coarse pass (its jump came 0 to 
 - Building this cost $6.33 of outside models, over the $6 budget. Assumes a 105 x 68 m pitch, a 16:9 picture, and one main kick per shot.
 
 ## Which pose model, and left and right (2026-12-23)
-`--pose rfdetr` (default, hosted) or `--pose vitpose` (ViTPose+ huge, on this machine). If the ViTPose service does not answer, the `joints` event says so and RF-DETR is used.
+`--pose rfdetr` (default, hosted), `--pose vitpose` (ViTPose+ huge, on this machine) or `--pose ours` (RF-DETR Pose fine-tuned on our pictures, hosted; its events say `ours`, "RF-DETR Pose, fine-tuned"). If the ViTPose service or our model does not answer, the `joints` event says so and stock RF-DETR is used. The toes, and every joint of step 7, come from the ViTPose service whichever is chosen. All three on every stored run: `pose_models.md`.
+
+On the page, a live run has a small select for this; the server starts it at `KICK3D_POSE`. The measurements below are from before `ours`.
 
 **Left and right.** For each view step 6 tries the names as given, all swapped, arms swapped and legs swapped, in every combination (1024 for 5 views). The smallest miss wins. Near ties (within 1 joint in 1 view) go to the more human body. If a near tie would move a joint by over 10 cm, that joint is doubtful and the verdict is rough. A body mirrored in every view fits just as well, so face, knees and the model's names decide that; if they do not agree, `why` says "left and right may be mirrored".
 

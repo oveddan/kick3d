@@ -15,7 +15,7 @@ const video = $('video'), canvas = $('draw'), g = canvas.getContext('2d');
 
 // ---- what is known so far
 const fresh = () => ({
-  meta: null, shots: [], cutsDone: false, pick: new Map(), contact: new Map(), camera: new Map(), joints: new Map(), looked: new Map(), crops: new Map(), body: new Map(), solid: null, seq: null, seqRuns: false, ball: null,
+  meta: null, shots: [], cutsDone: false, pick: new Map(), contact: new Map(), camera: new Map(), joints: new Map(), looked: new Map(), crops: new Map(), body: new Map(), poses: new Set(), solid: null, seq: null, seqRuns: false, ball: null,
   got: null, gotFrom: 0, base: null, speed: 1, first: {}, last: {}, done: null, over: false, failed: false, mode: null, unknownSeen: new Set(),
 });
 let S = fresh(), stream = null, blob = null, ticket = 0;
@@ -53,7 +53,7 @@ const HANDLE = {
     else if (e.frame != null) show({ shot: e.shot, frame: e.frame, why: 'refused', ms: 900 });
   },
   joints(e) {      // `pose_name`: the model that drew them. one frame {frame, xy} or many {frames: {"123": [[x, y], ...]}}
-    const m = S.joints.get(e.shot) ?? {}; S.joints.set(e.shot, m); if (e.pose_name) S.pose = e.pose_name;
+    const m = S.joints.get(e.shot) ?? {}; S.joints.set(e.shot, m); if (e.pose_name) S.poses.add(e.pose_name);
     Object.assign(m, e.frames ?? (e.frame != null && e.xy ? { [e.frame]: withToes(e.xy, e) } : {}));
     S.looked.set(e.shot, !!(e.frames ?? e.xy)); if (e.crop) S.crops.set(e.shot, e.crop);
     if (e.frame == null) { if (!busy()) play(e.shot); return; }
@@ -126,6 +126,7 @@ function stageDone(i) {
   return step in S.last ? stageDone(i - 1) && n() >= of() : i > 1 && stageDone(i - 1) && of() === 0;
 }
 const cells = [null, ...STAGES].map((s) => { const c = el('li', {}, el('b', { textContent: s?.[0] ?? '' }), el('span')); c.style.flexGrow = !s ? 0.6 : s[1] === 'joints' || s[1].startsWith('body3d') ? 0.55 : 1; $('stages').append(c); return c; });
+const poseShort = (name) => /fine-tuned/.test(name) ? 'Fine-tuned' : name.split(' ')[0];      // stock RF-DETR keeps the plain name
 const setText = (e, t) => { if (e.textContent !== t) e.textContent = t; };
 const setClass = (e, c) => { if (e.className !== c) e.className = c; };
 function strip() {
@@ -140,7 +141,7 @@ function strip() {
     else if (S.over && S.failed && (seen || ready())) { cls = 'failed'; text = 'stopped'; }
     else if (S.over) text = i > 3 ? 'next' : 'not run';
     else if (seen || ready()) { cls = 'running'; text = of() ? `${n()} of ${of()}` : n() ? `${n()} shot${n() === 1 ? '' : 's'}` : i === 0 ? `${seconds().toFixed(0)} s` : 'running'; }
-    if (step === 'joints') { c.title = S.pose ?? ''; if (seen && S.pose) text = `${S.pose.split(' ')[0]} ${text}`; }
+    if (step === 'joints') { c.title = [...S.poses].join(' and '); if (seen && S.poses.size) text = `${S.poses.size > 1 ? 'Mixed' : poseShort([...S.poses][0])} ${text}`; c.style.flexGrow = /^Fine/.test(text) ? 0.9 : 0.55; }
     setClass(c, cls); setText(c.lastChild, text);
   });
   setText($('clock'), seconds().toFixed(1));
@@ -492,7 +493,7 @@ function reset() {
 async function start(source) {
   const mine = ticket;
   try {
-    const r = await (await fetch('api/run', { method: 'POST', body: JSON.stringify({ source, mode: $('mode').value }) })).json();
+    const r = await (await fetch('api/run', { method: 'POST', body: JSON.stringify({ source, mode: $('mode').value, ...(CONFIG.poses && $('mode').value === 'live' ? { pose: $('pose').value } : {}) }) })).json();
     if (mine !== ticket) return;
     if (r.error) { fail(r.error); paint(); return; }
     history.replaceState(null, '', `#${r.run}`); listen(r.run);
@@ -520,6 +521,9 @@ $('drop').onsubmit = (e) => { e.preventDefault(); const s = $('source').value.tr
 $('new').onclick = () => ask(true); $('cancel').onclick = () => ask(false);
 const NAMES = { replay: 'Replay', 'cuts-live': 'Live, cuts only', live: 'Live' };
 $('mode').append(...CONFIG.modes.map((m) => el('option', { value: m, textContent: NAMES[m] ?? m, selected: m === CONFIG.mode })));
+$('pose').append(...Object.entries(CONFIG.poses ?? {}).map(([k, name]) => el('option', { value: k, textContent: name, selected: k === CONFIG.pose })));
+const poseShows = () => { $('pose').hidden = !CONFIG.poses || $('mode').value !== 'live'; };      // only a live run draws joints anew; a server from before this choice has no `poses`
+$('mode').onchange = poseShows; poseShows();
 let depth = 0;
 addEventListener('dragenter', (e) => { e.preventDefault(); depth++; document.body.classList.add('dragging'); });
 addEventListener('dragover', (e) => e.preventDefault());
