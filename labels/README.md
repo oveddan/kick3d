@@ -51,10 +51,12 @@ On the 36 hand-marked Pulisic pictures (69 ankles, 60 toes, 79 others; a real mi
 It asks for a short list of 40 pictures (`shortlist.json`, made once): about 13 minutes at a guessed 20 s each, then his real pace.
 24 are Yamal (contact, one before, one after per shot; a hand-checked test set), 11 Serie A, 4 yfb, 1 Ronaldo (all at or nearest contact).
 "More pictures (optional)" at the end goes on with the rest: 285 flagged first, then 127 unflagged. All pictures are listed behind `?`.
+A joint can be marked hard to tell (`n`, state `unsure`, added 12-24): the export writes it as not labelled, like a joint that is not there.
 Each action is saved in `corrections/<picture id>.json`. Reloading goes to the first picture not done.
 
 **Sides check** (`/?q=sides`): 80 training pictures (`sides_list.json`), one question: are his left and right the right way round? About 7 minutes at 5 s each.
 It holds the 6 where 3D disagrees with the label, 45 where the stock model does, then 29 seen from behind (from `kick_pose_v5/sides_all.json`).
+Keys: `s` swaps all, `l` legs with hips, `h` hips only (added 12-24: the hips can be right when the legs are not), `a` arms. The hips' state is read back from the saved joints, not from `swapped`.
 Answers go under `sides` in the same file; joint positions are not confirmed by it. A swap of the arms also swaps eyes and ears, which are not drawn.
 `export.py --sides-checked` uses these answers and leaves out "cannot tell". Without it they are ignored.
 
