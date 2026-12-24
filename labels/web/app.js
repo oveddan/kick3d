@@ -2,6 +2,8 @@
 const $ = id => document.getElementById(id), canvas = $("canvas"), ctx = canvas.getContext("2d");
 const COLOR = { left: "#4cc9f0", right: "#ffa62b", nose: "#ffffff" };
 const BONES = [["shoulder", "elbow"], ["elbow", "wrist"], ["hip", "knee"], ["knee", "ankle"], ["ankle", "heel"], ["heel", "big_toe"], ["ankle", "big_toe"], ["shoulder", "hip"]];
+const CLIPS = { yamal: "Lamine Yamal", seriea: "Serie A", yfb: "Bellingham", rnvd: "De Bruyne", pfof: "Vinícius", pulisic: "Pulisic", ronaldo: "Ronaldo" };
+const VIDEO = { yamal: ["7fq5-PfVlCg", 59.94], seriea: ["4ow3pfN9g88", 50], yfb: ["yfbTTmvIGG0", 59.94], pfof: ["PfofPAS4M2I", 59.94], rnvd: ["RNVDMLhgVbk", 25], ronaldo: ["Nt8198a0acA", 25] };      // YouTube id and frames a second; Pulisic is a local file only
 const LEGS = ["hip", "knee", "ankle", "big_toe", "heel"], FACE = ["nose", "eye", "ear"], FEET = ["ankle", "big_toe", "heel"];
 const side = j => j.split("_")[0], part = j => j.includes("_") ? j.slice(j.indexOf("_") + 1) : j, other = j => j.startsWith("left_") ? "right_" + part(j) : j.startsWith("right_") ? "left_" + part(j) : j;
 const colour = j => COLOR[side(j)], word = j => j.replace("big_toe", "toe").replace(/_/g, " ");
@@ -41,7 +43,7 @@ async function load(id) {
   if (moving) return; moving = true;
   try {
     const [p, im] = await fetchPic(id); delete ready[id];
-    P = p; img = im; $("done").hidden = true; near = {}; film = 0; $("when").textContent = "this frame"; cur = null; drag = null; undo = []; feet = placing = false; if (!sides) $("hint").textContent = HINT; const c = p.correction; rev = c ? c.rev : 0; spent = sides ? c?.sides?.seconds || 0 : c ? c.seconds : 0; flip = { arms: false, legs: false, face: false, ...c?.sides?.swapped }; last = performance.now();
+    P = p; img = im; $("done").hidden = true; near = {}; film = 0; $("when").textContent = "this frame"; cur = null; drag = null; undo = []; feet = placing = false; if (!sides) $("hint").textContent = HINT; const c = p.correction; rev = c ? c.rev : 0; spent = sides ? c?.sides?.seconds || 0 : c ? c.seconds : 0; flip = { arms: false, legs: false, face: false, ...c?.sides?.swapped, hips: c?.joints?.left_hip?.how === "swap" }; last = performance.now();
     J = {}; for (const [n, j] of Object.entries(p.joints)) J[n] = { xy: [...j.xy], state: "seen", by: "model", how: null };
     if (c) for (const n in c.joints) { const { xy, state, by, how } = c.joints[n]; J[n] = { xy: [...xy], state, by, how }; }
     size(); fit(); render(); canvas.focus();
@@ -62,7 +64,7 @@ function swap(all) {
     const o = other(n), a = J[n], b = J[o]; if (b) J[n] = { ...b, by: "moved", how: "swap" }; else delete J[n]; if (a) J[o] = { ...a, by: "moved", how: "swap" }; else delete J[o]; } if (cur) cur = other(cur); });
 }
 // In the sides check a swap only exchanges names: "by" stays, because nobody looked at the positions. The face goes with the arms.
-const GROUP = n => LEGS.includes(part(n)) ? "legs" : FACE.includes(part(n)) ? "face" : "arms";
+const GROUP = n => part(n) === "hip" ? "hips" : LEGS.includes(part(n)) ? "legs" : FACE.includes(part(n)) ? "face" : "arms";
 function exchange(...groups) {
   const was = structuredClone(J); for (const g of groups) flip[g] = !flip[g];
   for (const n of S.names) if (other(n) !== n && groups.includes(GROUP(n))) { const j = was[other(n)]; if (j) J[n] = { ...j, how: j.by === "model" ? (flip[GROUP(n)] ? "swap" : null) : j.how }; else delete J[n]; }
@@ -85,12 +87,14 @@ function header() {
 }
 function render() {
   header(); const row = S.pictures.find(p => p.id === P.id);
-  $("what").textContent = `${P.clip}, ${P.view || "view not named"}, ${P.offset > 0 ? "+" : ""}${P.offset} frames from the kick`;
+  const ids = sides ? S.sides : queue().map(p => p.id), k = ids.indexOf(P.id);
+  $("what").textContent = `${k >= 0 ? `Picture ${k + 1} of ${ids.length}: ` : ""}${CLIPS[P.clip] || P.clip}, ${P.view || "view not named"}, frame ${P.frame}, ${P.offset > 0 ? "+" : ""}${P.offset} from the kick (${P.id})`;
+  const v = VIDEO[P.clip]; $("vid").hidden = !v; if (v) $("vid").href = `https://www.youtube.com/watch?v=${v[0]}&t=${Math.max(0, Math.floor(P.frame / v[1]) - 2)}s`;
   $("tags").replaceChildren(...[[P.queue === "rest", "not flagged", "check"], [P.split === "test", "test picture", ""], [row.status === "done", "done", "done"], [row.status === "dropped", "dropped", "bad"]].filter(t => t[0]).map(([, t, c]) => Object.assign(document.createElement("span"), { className: "tag " + c, textContent: t })));
   $("pics").textContent = P.picture_flags.some(f => f.startsWith("sides: legs")) ? "Left and right leg swapped? (l)" : P.picture_flags.some(f => f.startsWith("sides")) ? "Left and right arm swapped? (s)" : P.picture_flags.join("; ");
   const flagged = n => P.joints[n]?.flags.length || !J[n], names = S.names.filter(n => n === cur || flagged(n) || (J[n] && J[n].by === "moved")).sort((a, b) => !!flagged(b) - !!flagged(a));
   $("joints").replaceChildren(...names.map(n => { const b = document.createElement("button"), j = J[n]; b.style.setProperty("--c", colour(n)); b.className = flagged(n) ? "flag" : ""; b.setAttribute("aria-pressed", n === cur);
-    b.append(word(n), Object.assign(document.createElement("small"), { textContent: !j ? "missing: click it in" : j.state === "absent" ? "not there" : j.state === "hidden" ? "hidden" : j.how === "swap" ? "swapped" : j.how ? "moved" : (P.joints[n]?.flags[0] || "") })); b.title = (P.joints[n]?.flags || []).join(", "); b.onclick = () => { cur = n; render(); canvas.focus(); }; return b; }));
+    b.append(word(n), Object.assign(document.createElement("small"), { textContent: !j ? "missing: click it in" : j.state === "absent" ? "not there" : j.state === "hidden" ? "hidden" : j.state === "unsure" ? "hard to tell" : j.how === "swap" ? "swapped" : j.how ? "moved" : (P.joints[n]?.flags[0] || "") })); b.title = (P.joints[n]?.flags || []).join(", "); b.onclick = () => { cur = n; render(); canvas.focus(); }; return b; }));
   $("place").hidden = !missing().length; draw();
 }
 
@@ -127,7 +131,7 @@ function limbs() {
 function dot(n) {
   const j = J[n], [x, y] = scr(j.xy), c = colour(n), small = FACE.includes(part(n)), r = small ? 3 : 5; ctx.lineWidth = 2;
   if (drag && drag.joint === n && drag.moved) { ctx.strokeStyle = c; ctx.beginPath(); ctx.arc(x, y, 12, 0, 7); ctx.stroke(); return; }
-  ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.strokeStyle = "#000"; ctx.stroke(); if (j.state === "hidden") { ctx.setLineDash([3, 2]); ctx.strokeStyle = c; ctx.stroke(); ctx.setLineDash([]); } else { ctx.fillStyle = c; ctx.fill(); }
+  ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.strokeStyle = "#000"; ctx.stroke(); if (j.state === "hidden") { ctx.setLineDash([3, 2]); ctx.strokeStyle = c; ctx.stroke(); ctx.setLineDash([]); } else if (j.state === "unsure") { ctx.setLineDash([1, 2]); ctx.strokeStyle = c; ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = c; ctx.font = "bold 13px sans-serif"; ctx.fillText("?", x + r + 2, y + 4); } else { ctx.fillStyle = c; ctx.fill(); }
   if (P.joints[n]?.flags.length && j.by === "model") { ctx.strokeStyle = "#ff4d6d"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(x, y, 11, 0, 7); ctx.stroke(); }
   if (n === cur) { ctx.strokeStyle = "#fff"; ctx.beginPath(); ctx.arc(x, y, 14, 0, 7); ctx.stroke(); }
   if (n === cur || n === hover) { ctx.font = "600 14px system-ui"; ctx.lineWidth = 4; ctx.strokeStyle = "#000"; ctx.strokeText(word(n), x + 17, y + 5); ctx.fillStyle = c; ctx.fillText(word(n), x + 17, y + 5); }
@@ -173,8 +177,8 @@ function grid() {
   g.replaceChildren(...parts.flatMap(([q, t]) => [Object.assign(document.createElement("h3"), { textContent: t }), ...S.pictures.filter(p => p.queue === q).map(p => { const b = document.createElement("button"), i = document.createElement("img"); i.loading = "lazy"; i.src = `/crops/${p.id}.png`; i.alt = ""; b.className = p.status; b.append(i, `${p.clip} ${p.score || ""}`); b.onclick = () => { g.hidden = true; load(p.id); }; return b; })]));
 }
 const help = () => $("help").open ? $("help").close() : $("help").showModal();
-const KEYS = { enter: accept, " ": accept, s: () => swap(true), l: () => swap(false), h: () => mark("hidden"), x: () => mark("absent"), u: undoOne, b: back, d: drop, t: () => place(!placing), ",": () => step(-1), ".": () => step(1), z: zoomFeet, v: () => { hide = true; draw(); }, g: grid };
-const SIDES = { enter: accept, " ": accept, s: () => exchange("arms", "legs", "face"), l: () => exchange("legs"), a: () => exchange("arms", "face"), d: drop, b: back };
+const KEYS = { enter: accept, " ": accept, s: () => swap(true), l: () => swap(false), h: () => mark("hidden"), n: () => mark("unsure"), x: () => mark("absent"), u: undoOne, b: back, d: drop, t: () => place(!placing), ",": () => step(-1), ".": () => step(1), z: zoomFeet, v: () => { hide = true; draw(); }, g: grid };
+const SIDES = { enter: accept, " ": accept, s: () => exchange("arms", "legs", "hips", "face"), l: () => exchange("legs", "hips"), h: () => exchange("hips"), w: () => { const id = P.id; leave("done", "sides: answered, a joint is in the wrong place", () => load(next(id))); }, a: () => exchange("arms", "face"), d: drop, b: back };
 document.addEventListener("keydown", e => {
   const k = e.key.toLowerCase(); if (e.metaKey || e.ctrlKey || e.altKey) return;
   if (sides) { if (SIDES[k] && P && !moving) { e.preventDefault(); if (!e.repeat) SIDES[k](); } return; } if (k === "?") { e.preventDefault(); return help(); }
@@ -191,7 +195,7 @@ for (const b of $("film").querySelectorAll("button")) b.onclick = () => step(+b.
 (async () => { try { S = await get("/api/state");
   if (sides) {
     if (!S.sides) throw new Error("the server must be restarted for the sides check");
-    document.body.className = "sides"; $("ask").hidden = false; $("hint").innerHTML = "<kbd>Enter</kbd> yes &nbsp; <kbd>s</kbd> swap all &nbsp; <kbd>l</kbd> swap legs &nbsp; <kbd>a</kbd> swap arms &nbsp; <kbd>d</kbd> cannot tell &nbsp; <kbd>b</kbd> back";
+    document.body.className = "sides"; $("ask").hidden = false; $("hint").innerHTML = "<kbd>Enter</kbd> yes &nbsp; <kbd>s</kbd> swap all &nbsp; <kbd>l</kbd> swap legs &nbsp; <kbd>h</kbd> swap hips only &nbsp; <kbd>a</kbd> swap arms &nbsp; <kbd>w</kbd> sides right now, but a joint is in the wrong place &nbsp; <kbd>d</kbd> cannot tell &nbsp; <kbd>b</kbd> back";
     sidesQueue = S.sides.map(id => S.pictures.find(p => p.id === id)).filter(p => p.status === "open");
   }
-  await load(next(null)); } catch (e) { fail(e); } })();
+  await load((!sides && new URLSearchParams(location.search).get("id")) || next(null)); } catch (e) { fail(e); } })();      // /?id=NAME opens one picture to correct its joints

@@ -66,7 +66,7 @@ def main():
         if q["queue"] == "flagged" and not done and not a.unseen_flagged:
             n["flagged_not_looked_at"] += 1
             continue
-        joints = {k: (j["xy"], {"seen": 2, "hidden": 1, "absent": 0}[j["state"]]) for k, j in c["joints"].items()} if done or side else {k: (j["xy"], 2) for k, j in q["joints"].items()}
+        joints = {k: (j["xy"], {"seen": 2, "hidden": 1, "absent": 0, "unsure": 0}[j["state"]]) for k, j in c["joints"].items()} if done or side else {k: (j["xy"], 2) for k, j in q["joints"].items()}
         if "left_shoulder" in joints and "right_shoulder" in joints:
             (l, u), (r, w) = joints["left_shoulder"], joints["right_shoulder"]
             joints["neck"] = ([(l[0] + r[0]) / 2, (l[1] + r[1]) / 2], min(u, w))
