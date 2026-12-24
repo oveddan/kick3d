@@ -1,5 +1,5 @@
 // The live page: events in, picture out. The event format is in README.md. Events with an unknown "step" are ignored.
-import { pack, projectIn, line, skeleton, scene, at } from './geometry.js';
+import { pack, projectIn, depthOf, line, skeleton, scene, at } from './geometry.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
@@ -8,13 +8,14 @@ const CONFIG = await (await fetch('api/config')).json();
 const CALM = matchMedia('(prefers-reduced-motion: reduce)');
 const css = getComputedStyle(document.documentElement), colour = (k) => css.getPropertyValue(`--${k}`).trim();
 const AUTO = colour('auto'), GOOD = colour('good'), BODY = colour('body'), SOLID = colour('solid'), TRAIL = colour('ball');
-const COCO = [[5, 7], [7, 9], [6, 8], [8, 10], [5, 6], [11, 12], [5, 11], [6, 12], [11, 13], [13, 15], [12, 14], [14, 16]];
-const bonesFor = (q) => q.length === 17 ? COCO : q.length === 12 ? COCO.map((e) => e.map((i) => i - 5)) : BONES;
+const COCO = [[5, 7], [7, 9], [6, 8], [8, 10], [5, 6], [11, 12], [5, 11], [6, 12], [11, 13], [13, 15], [12, 14], [14, 16], [15, 17], [16, 18]];      // 17 and 18: the toes, where the run has them
+const withToes = (q, from, i) => { const t = [from.left_toe, from.right_toe].map((p) => (i === undefined ? p : p?.[i]) ?? null); return q && [...q, ...t]; };
+const bonesFor = (q) => q.length >= 17 ? COCO : q.length === 12 ? COCO.map((e) => e.map((i) => i - 5)) : BONES;
 const video = $('video'), canvas = $('draw'), g = canvas.getContext('2d');
 
 // ---- what is known so far
 const fresh = () => ({
-  meta: null, shots: [], cutsDone: false, pick: new Map(), contact: new Map(), camera: new Map(), joints: new Map(), looked: new Map(), crops: new Map(), body: new Map(), solid: null, seq: null, seqRuns: false,
+  meta: null, shots: [], cutsDone: false, pick: new Map(), contact: new Map(), camera: new Map(), joints: new Map(), looked: new Map(), crops: new Map(), body: new Map(), solid: null, seq: null, seqRuns: false, ball: null,
   got: null, gotFrom: 0, base: null, speed: 1, first: {}, last: {}, done: null, over: false, failed: false, mode: null, unknownSeen: new Set(),
 });
 let S = fresh(), stream = null, blob = null, ticket = 0;
@@ -53,7 +54,7 @@ const HANDLE = {
   },
   joints(e) {      // `pose_name`: the model that drew them. one frame {frame, xy} or many {frames: {"123": [[x, y], ...]}}
     const m = S.joints.get(e.shot) ?? {}; S.joints.set(e.shot, m); if (e.pose_name) S.pose = e.pose_name;
-    Object.assign(m, e.frames ?? (e.frame != null && e.xy ? { [e.frame]: e.xy } : {}));
+    Object.assign(m, e.frames ?? (e.frame != null && e.xy ? { [e.frame]: withToes(e.xy, e) } : {}));
     S.looked.set(e.shot, !!(e.frames ?? e.xy)); if (e.crop) S.crops.set(e.shot, e.crop);
     if (e.frame == null) { if (!busy()) play(e.shot); return; }
     if (view?.shot === e.shot && view.frame === e.frame) { label(); if (view.until) view.until = Math.max(view.until, now() + 2.5); }      // he appears on the picture already on show
@@ -61,8 +62,8 @@ const HANDLE = {
   },
   body3d(e) {      // one body at the kick {verdict, joints: 17 in metres, views}; or many: frames: frame numbers of the video, xyz: 16 joints in metres for each, ball: a point for each (optional)
     if (e.verdict) {
-      S.solid = e; verdict3d(e);
-      for (const v of e.views ?? []) if (v.used && v.xy) S.joints.set(v.shot, { ...S.joints.get(v.shot), [v.frame]: v.xy });      // the person and the sides the views agreed on
+      S.solid = e = { ...e, joints: withToes(e.joints, e) }; verdict3d(e);
+      for (const v of e.views ?? []) if (v.used && v.xy) S.joints.set(v.shot, { ...S.joints.get(v.shot), [v.frame]: withToes(v.xy, v) });      // the person and the sides the views agreed on
       label(); return;
     }
     if (!e.frames?.length) return;
@@ -70,9 +71,13 @@ const HANDLE = {
   },
   body3d_seq_started() { S.seqRuns = true; },
   body3d_seq(e) {      // the body through the kick: {verdict, times: seconds from contact, joints: 17 in metres for each time, views: [{shot, used, frames, cameras}, one of each for every time]}
-    S.seqRuns = false; S.seq = e; seqAt = 0; seqPlays = !CALM.matches; verdictSeq(e); if (!e.joints) return;
+    S.seqRuns = false; S.seq = e = { ...e, joints: e.joints && e.joints.map((q, i) => withToes(q, e, i)) }; seqAt = 0; seqPlays = !CALM.matches; verdictSeq(e); if (!e.joints) return;
     for (const v of e.views) if (v.used && v.frames.some((f) => f != null)) film.want(v);
     if (!pinned) { queue = []; const v = e.views.find((v) => v.used && v.shot === e.reference_shot) ?? e.views.find((v) => v.used); if (v) showSeq(v.shot, SEQ_LOOP * 2); }
+  },
+  ball(e) {      // after the sequence: {verdict, radius, contact: {position}, launch: {use, start, velocity, speed_kmh}, views: [{shot, frame, xy, flight: [{frame, xy}]}]}, xy in a 1920x1080 picture
+    S.ball = e; for (const old of document.querySelectorAll('#verdict3d .shotspeed')) old.remove();
+    if (e.contact && e.launch?.use) $('verdict3d').append(el('div', { className: 'shotspeed' }, 'Ball ', el('b', { textContent: `${e.launch.speed_kmh} km/h` }), ` ${Math.round(e.launch.speed_ms)} m/s, ${e.verdict}`));
   },
   done(e) { S.done = e; },
   error(e) { fail(e.message); },
@@ -288,18 +293,36 @@ function render() {
   const J = S.joints.get(view?.shot), j = J && (J[f] ?? (video.paused ? null : J[f - 1]));
   if (j) skeleton(g, j.map(scaled(box)), bonesFor(j), GOOD, W / 300);
   if (over) skeleton(g, over.map((p, i) => i < 5 ? null : p), sureBones(), SOLID, W / 550);      // thinner, on top: green shows where they differ
-  if (j && view?.frame === f && S.crops.has(view.shot)) closeUp(S.crops.get(view.shot), j, over, box);
+  const ball = view?.frame === f ? seenBall(view.shot, f, cam?.c) : null;
+  if (ball) ring([(ball.xy[0] + 0.5) * W / 1920, (ball.xy[1] + 0.5) * H / 1080], ball.r * W / 1920, W / 550);
+  if (j && view?.frame === f && S.crops.has(view.shot)) closeUp(S.crops.get(view.shot), j, over, box, ball);
 }
-function closeUp(crop, j, over, [w, h]) {      // the kicker enlarged in the corner away from him, with the same joints
-  const X = j.map((p) => p[0]), Y = j.map((p) => p[1]), half = Math.max(Math.max(...X) - Math.min(...X), Math.max(...Y) - Math.min(...Y)) * 0.75;
+// ---- the ball: where it was at contact, then along the flight worked out for it
+const FLIGHT = 0.21;      // seconds after contact the flight was measured over
+const flightAt = (t) => S.ball.launch.start.map((x, k) => x + S.ball.launch.velocity[k] * t - (k === 2 ? 4.905 * t * t : 0));
+function ballAt(t) {      // null: not known then
+  if (!S.ball?.contact) return null;
+  return t <= 0.009 ? S.ball.contact.position : S.ball.launch?.use && t <= FLIGHT ? flightAt(t) : null;
+}
+function seenBall(shot, frame, c) {      // {xy, r}: the ball as found in this picture, in 1920x1080 pixels
+  const v = S.ball?.contact && S.ball.views.find((x) => x.shot === shot); if (!v || !c) return null;
+  const xy = v.at_contact && v.frame === frame ? v.xy : S.ball.launch?.use ? v.flight.find((f) => f.frame === frame)?.xy : null;
+  return xy && { xy, r: Math.max(5, 1.5 * S.ball.radius * c[12] / depthOf(c, S.ball.contact.position)) };
+}
+function ring(q, r, w) {
+  for (const [col, k] of [['#0c0e12b0', w + 3], ['#fff', w]]) { g.beginPath(); g.arc(q[0], q[1], r, 0, 7); g.strokeStyle = col; g.lineWidth = k; g.stroke(); }
+}
+function closeUp(crop, j, over, [w, h], ball) {      // the kicker enlarged in the corner away from him, with the same joints
+  const X = j.filter(Boolean).map((p) => p[0]), Y = j.filter(Boolean).map((p) => p[1]), half = Math.max(Math.max(...X) - Math.min(...X), Math.max(...Y) - Math.min(...Y)) * 0.75;
   const mid = [(Math.max(...X) + Math.min(...X)) / 2, (Math.max(...Y) + Math.min(...Y)) / 2], x0 = Math.max(crop[0], mid[0] - half), y0 = Math.max(crop[1], mid[1] - half), x1 = Math.min(crop[2], mid[0] + half), y1 = Math.min(crop[3], mid[1] + half);
   const e = H * 0.62, a = Math.min(e / (x1 - x0), e / (y1 - y0)), bw = (x1 - x0) * a, bh = (y1 - y0) * a, left = (x0 + x1) / 2 > w / 2 ? W * 0.012 : W * 0.988 - bw, top = H * 0.98 - bh;
   g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.strokeRect(x0 * W / w, y0 * H / h, (x1 - x0) * W / w, (y1 - y0) * H / h);
   g.save(); g.beginPath(); g.rect(left, top, bw, bh); g.clip(); g.imageSmoothingQuality = 'high';
   g.drawImage(video, x0, y0, x1 - x0, y1 - y0, left, top, bw, bh);
   const from = (p) => p && [left + (p[0] + 0.5 - x0) * a, top + (p[1] + 0.5 - y0) * a], back = (p) => p && from([p[0] * w / W - 0.5, p[1] * h / H - 0.5]);
-  skeleton(g, j.map((p, i) => i < 5 && j.length === 17 ? null : from(p)), bonesFor(j), GOOD, e / 60);
+  skeleton(g, j.map((p, i) => i < 5 && j.length >= 17 ? null : from(p)), bonesFor(j), GOOD, e / 60);
   if (over) skeleton(g, over.map((p, i) => i < 5 ? null : back(p)), sureBones(), SOLID, e / 110);
+  if (ball) ring(from([(ball.xy[0] + 0.5) * w / 1920 - 0.5, (ball.xy[1] + 0.5) * h / 1080 - 0.5]), ball.r * w / 1920 * a, e / 110);
   g.restore(); g.strokeRect(left, top, bw, bh);
 }
 // ---- the 3D body through the kick: one clock for the 3D panel and the picture
@@ -365,10 +388,11 @@ function renderSeq() {
   g.drawImage(pic.big, 0, 0, W, H);
   const to = (p) => p && [(p[0] + 0.5) * W / 1920, (p[1] + 0.5) * H / 1080];
   line(g, path.map(to), TRAIL, W / 420); skeleton(g, q.map(to), COCO, SOLID, W / 420);
+  const ball = seenBall(view.shot, v.frames[i], v.cameras[i]); if (ball) ring(to(ball.xy), ball.r * W / 1920, W / 550);
   const e = H * 0.62, left = pic.c[0] > 960 ? W * 0.012 : W * 0.988 - e, top = H * 0.98 - e, a = e / have.side, back = (p) => p && [left + (p[0] + 0.5 - pic.c[0] + have.side / 2) * a, top + (p[1] + 0.5 - pic.c[1] + have.side / 2) * a];
   g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.strokeRect(...to([pic.c[0] - have.side / 2, pic.c[1] - have.side / 2]), have.side * W / 1920, have.side * H / 1080);
   g.save(); g.beginPath(); g.rect(left, top, e, e); g.clip(); g.imageSmoothingQuality = 'high'; g.drawImage(pic.near, left, top, e, e);
-  line(g, path.map(back), TRAIL, e / 90); skeleton(g, q.map(back), COCO, SOLID, e / 100); g.restore(); g.strokeRect(left, top, e, e);
+  line(g, path.map(back), TRAIL, e / 90); skeleton(g, q.map(back), COCO, SOLID, e / 100); if (ball) ring(back(ball.xy), ball.r * a, e / 110); g.restore(); g.strokeRect(left, top, e, e);
 }
 const sureBones = () => { const no = new Set(S.solid.doubtful.map((n) => S.solid.names.indexOf(n))); return COCO.filter(([a, b]) => !no.has(a) && !no.has(b)); };
 if ('requestVideoFrameCallback' in video) { const tick = (_, m) => { if (S.meta) shownFrame = Math.round(m.mediaTime * S.meta.fps); video.requestVideoFrameCallback(tick); }; video.requestVideoFrameCallback(tick); }
@@ -414,6 +438,12 @@ function solid3d(e, seq) {      // the body at the kick, on a patch of grass, wi
   c.setLineDash([]);
   if (neck && head) line(c, [to(neck), to(head)], SOLID, 7);
   disc(head, 0.11, SOLID);
+  const t = seq ? seq.t : 0, ball = ballAt(t), q = ball && to(ball), size = q && Math.max(4, S.ball.radius * f / q[2]);
+  if (!q) return;
+  if (t > 0.009) line(c, Array.from({ length: 12 }, (_, i) => to(flightAt(t * i / 11))), '#ffffff80', 2.5);
+  c.beginPath(); c.arc(q[0], q[1], size, 0, 7); c.lineWidth = 2;
+  if (t < -0.009) { c.strokeStyle = '#ffffff90'; c.stroke(); }      // before contact: only where it will be hit
+  else { c.fillStyle = '#fff'; c.fill(); c.strokeStyle = '#0c0e12'; c.stroke(); }
 }
 let seqFrame = null;      // where the 3D panel looks: along with the body, smoothly
 function draw3d() {
@@ -425,7 +455,7 @@ function draw3d() {
     }
     $('three-label').textContent = ''; hadBody = true; if (!held && !CALM.matches) turn += 0.0015;
     const J = bodyAt(), T = e.times[0] + seqAt, now = Math.max(0, e.times.findLastIndex((x) => x <= T)), a = seqFrame.at[now], b = seqFrame.at[now + 1] ?? a, w = now + 1 < e.times.length ? (T - e.times[now]) / (e.times[now + 1] - e.times[now]) : 0;
-    solid3d({ joints: J }, { mid: a.map((v, k) => v + (b[k] - v) * w), path: seqFrame.path, now, foot: J[foot] }); return;
+    solid3d({ joints: J }, { mid: a.map((v, k) => v + (b[k] - v) * w), path: seqFrame.path, now, foot: J[foot], t: T }); return;
   }
   if (S.solid && !S.body.size) {
     $('three-label').textContent = '';

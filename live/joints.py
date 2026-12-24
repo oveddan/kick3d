@@ -1,5 +1,6 @@
 """Step 5: the kicker's 17 joints in one picture. Two models to choose from: "rfdetr", Roboflow's hosted stock RF-DETR keypoint model, and
-"vitpose", ViTPose+ huge, asked from live/vitpose_server.py on this machine (`look_vitpose`, at the end).
+"vitpose", ViTPose+ huge, asked from live/vitpose_server.py on this machine (`look_vitpose`, at the end). Whichever draws the joints, the same
+service finds the tips of the boots (`toes`), if it is running.
 
 RF-DETR gets a square crop around the kicker's box, upright and in three quarter turns (a player who is upside down is often only
 found in a turned picture), all at once. It answers with everybody it sees; we keep the people who could be the kicker, best first.
@@ -32,6 +33,10 @@ UPRIGHT_BONUS = 0.10        # a turned picture must beat the upright one by this
 KEEP = 8                    # people kept per view
 LABEL = {"rfdetr": "RF-DETR", "vitpose": "ViTPose+ huge"}
 SERVICE = os.environ.get("KICK3D_VITPOSE", "http://127.0.0.1:8782")
+TOE_NAMES = ["left_toe", "right_toe"]
+TOE_CONF = 0.20             # toes the model itself gives less than this are not used
+SAME_ANKLE = 0.15           # of the body's size in the picture: the toe model's ankle must be this near to one of his
+LONGEST_FOOT = 0.35         # of the body's size in the picture: a toe further from its ankle is not used
 WIDER = 1.2                 # ViTPose looks at the kicker's box made this much larger: the box is from other frames and may be tight
 
 
@@ -105,9 +110,8 @@ def look(picture, box, asker=ask):
             "seen": sum(map(len, answers))}
 
 
-def look_vitpose(picture, box):
-    """The same answer as `look`, from the ViTPose service. It draws the one person in the box; a second entry is its answer for the crop turned
-    upside down, when the two differ much. Raises PoseError if the service does not answer."""
+def cut(picture, box):
+    """-> (the picture round this box, the box WIDER and in that cut, the corner of the cut)"""
     h, w = picture.shape[:2]
     c, size = np.array([(box[0] + box[2]) / 2, (box[1] + box[3]) / 2]), np.array([box[2] - box[0], box[3] - box[1]])
     half = max(MARGIN * size.max() / 2, 40)
@@ -116,15 +120,51 @@ def look_vitpose(picture, box):
     if x1 - x0 < 2 or y1 - y0 < 2:
         raise PoseError("the kicker's box is outside the picture")
     inner = np.concatenate([c - WIDER * size / 2, c + WIDER * size / 2]) - [x0, y0, x0, y0]
-    image = base64.b64encode(cv2.imencode(".png", picture[y0:y1, x0:x1])[1].tobytes()).decode()
-    body = json.dumps({"items": [{"image": image, "box": inner.tolist()}]}).encode()
+    return base64.b64encode(cv2.imencode(".png", picture[y0:y1, x0:x1])[1].tobytes()).decode(), inner.tolist(), [x0, y0, x1, y1]
+
+
+def toes(looks, timeout=60):
+    """The tip of each boot (big toe), for many pictures at once. looks: [(picture, box, turn: 0, 180 or None to try both ways and take the surer)]
+    -> [{"toes": 2 x 2 full-picture pixels, "conf": 2, "ankles": 2 x 2}], left first by that model's own names. Raises PoseError."""
+    try:
+        with client._OPENER.open(SERVICE, timeout=5) as r:
+            about = json.loads(r.read())
+        if not about.get("toes"):
+            raise PoseError(about.get("note") or "the ViTPose service was started before it could find toes: restart it")
+        with ThreadPoolExecutor(8) as pool:
+            cuts = list(pool.map(lambda x: cut(x[0], x[1]), looks))
+        body = json.dumps({"items": [{"image": image, "box": box, "turn": turn} for (image, box, _), (_, _, turn) in zip(cuts, looks)]}).encode()
+        with client._OPENER.open(urllib.request.Request(SERVICE + "/toes", body, {"Content-Type": "application/json"}), timeout=timeout) as r:
+            items = json.loads(r.read())["items"]
+        return [dict(toes=np.array(a["toes"], float) + at[:2], conf=np.array(a["toe_conf"], float), ankles=np.array(a["ankles"], float) + at[:2]) for a, (_, _, at) in zip(items, cuts)]
+    except (OSError, ValueError, KeyError) as error:
+        raise PoseError("no toes from the service at %s (%s)" % (SERVICE, str(error)[:100]))
+
+
+def own_toes(xy, conf, seen):
+    """His toes, each with the ankle it hangs on: left and right follow the ankles of `xy` (17 joints), not the toe model's names.
+    -> (2 x 2 with nan where there is none, 2)"""
+    size, ankles = np.linalg.norm(np.ptp(xy[5:], axis=0)), xy[[15, 16]]
+    e = np.linalg.norm(ankles[:, None] - seen["ankles"][None], axis=2)
+    pick = [0, 1] if e[0, 0] + e[1, 1] <= e[0, 1] + e[1, 0] else [1, 0]
+    toe, sure = seen["toes"][pick].copy(), seen["conf"][pick].copy()
+    bad = (e[[0, 1], pick] > SAME_ANKLE * size) | (sure < TOE_CONF) | (conf[[15, 16]] < 0.10) | (np.linalg.norm(toe - ankles, axis=1) > LONGEST_FOOT * size)
+    toe[bad], sure[bad] = np.nan, 0.0
+    return toe, sure
+
+
+def look_vitpose(picture, box):
+    """The same answer as `look`, from the ViTPose service. It draws the one person in the box; a second entry is its answer for the crop turned
+    upside down, when the two differ much. Raises PoseError if the service does not answer."""
+    image, inner, crop = cut(picture, box)
+    body = json.dumps({"items": [{"image": image, "box": inner}]}).encode()
     try:
         with client._OPENER.open(urllib.request.Request(SERVICE, body, {"Content-Type": "application/json"}), timeout=20) as r:
             answer = json.loads(r.read())
-        people = [dict(p, xy=np.array(p["xy"], float) + [x0, y0], conf=np.array(p["conf"], float)) for p in answer["items"][0]["people"]]
+        people = [dict(p, xy=np.array(p["xy"], float) + crop[:2], conf=np.array(p["conf"], float)) for p in answer["items"][0]["people"]]
     except (OSError, ValueError, KeyError) as error:
         raise PoseError("the ViTPose service at %s did not answer (%s)" % (SERVICE, str(error)[:100]))
-    return {"people": people, "crop": [x0, y0, x1, y1], "seen": 1, "model_seconds": answer["seconds"]}
+    return {"people": people, "crop": crop, "seen": 1, "model_seconds": answer["seconds"]}
 
 
 def look_with(pose, picture, box):

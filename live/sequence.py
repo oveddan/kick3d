@@ -8,7 +8,8 @@
             of its contact instant: those at which the lines of sight of all views meet best (`speeds`).
 4. body     The two ankles (knees, wrists, ...) are followed together through the window (`bodies`). Which is the left one is said once, for the whole
             window (`name`).
-5. checks   Far-off points out, light smoothing, checks, a verdict: good, rough or refused.
+5. toes     The tips of the boots, asked for in one go while 3 and 4 run, then placed on the finished ankles (`toes`).
+6. checks   Far-off points out, light smoothing, checks, a verdict: good, rough or refused.
 Times are seconds from contact, on the clock of the view taken as real speed.
 """
 import itertools
@@ -63,9 +64,9 @@ def differ(a, b, tall):
     return d / 12 / tall
 
 
-def follow(pictures, order, box, first=None, asker=pose.look_vitpose):
+def follow(pictures, order, box, first=None, asker=pose.look_vitpose, turns=None):
     """The same player from picture to picture. pictures: {offset: picture}; order: offsets outwards from contact; box: his box at order[0].
-    -> ({offset: (xy, conf)}, why it stopped or None)"""
+    turns, if given, is filled with how the crop was turned for each. -> ({offset: (xy, conf)}, why it stopped or None)"""
     out, last, before, tall, weak = {}, first, None, None, 0
     for k in order:
         people = asker(pictures[k], [float(v) for v in box])["people"]
@@ -77,6 +78,8 @@ def follow(pictures, order, box, first=None, asker=pose.look_vitpose):
             bad = p["score"] < 0.35 or jump > 0.35 or not 0.4 < size < 2.2
         else:
             p, bad = people[0], people[0]["score"] < 0.35
+        if turns is not None:
+            turns[k] = p["turn"]
         weak = weak + 1 if bad else 0
         if weak >= 3:
             return out, "the kicker was lost at picture %+d" % k
@@ -428,13 +431,81 @@ def camera_at(t, c):
     return body3d.View(dict(shot=t.shot, people=[], score=t.score, camera=dict(position=a.pos, rotation=u @ vt, focal=a.f * (1 - w) + b.f * w, k1=a.k1 * (1 - w) + b.k1 * w)))
 
 
+def ask_toes(shots):
+    """Toes for every picture that has joints and an ankle and no toes yet, all shots in one request."""
+    want = [(s, k) for s in shots for k in sorted(s.joints) if k not in s.toes and s.joints[k][1][[15, 16]].max() >= 0.10]
+    if want:
+        for (s, k), seen in zip(want, pose.toes([(s.keep[k], around(*s.joints[k]), s.turns[k]) for s, k in want])):
+            s.toes[k] = pose.own_toes(*s.joints[k], seen)
+    return len(want)
+
+
+def toes(T, at, times, fps, near, J, trust):
+    """The two toes at every instant, for finished ankles. In each view a foot goes with the 3D ankle its own ankle lies on, whatever the view calls
+    left; a view whose ankle is off does not count for that toe. -> (instants, 2, 3) with nan, views used (instants, 2)"""
+    P, used = np.full((len(times), 2, 3), np.nan), np.zeros((len(times), 2), int)
+    seen = []
+    for t in T:             # left and right as this track has them now
+        own = [t.owner.toes.get(k) or (np.full((2, 2), np.nan), np.zeros(2)) for k in t.k]
+        t.toe = np.array([q[::-1] if x else q for (q, _), x in zip(own, t.swapped["legs"])]).reshape(-1, 2, 2)
+        t.toe_conf = np.array([w[::-1] if x else w for (_, w), x in zip(own, t.swapped["legs"])]).reshape(-1, 2)
+    for t, (s, o) in zip(T, at):
+        c = times * fps / s + o
+        seen.append([t.at(c, f, GAP) for f in ("xy", "toe", "toe_conf")])
+    for n, x in enumerate(times):
+        ankles, obs = J[n, [15, 16]], ([], [])
+        for (xy, toe, conf), t, (s, o), w in zip(seen, T, at, trust):
+            if np.isnan(xy[n, 15, 0]):
+                continue
+            c = camera_at(t, x * fps / s + o)
+            c.scale(near)
+            e = np.linalg.norm(c.px(ankles)[:, None] - xy[n, [15, 16]][None], axis=2) / c.ppm       # nan where there is no 3D ankle
+            e = np.where(np.isnan(e), CAP, np.minimum(e, CAP))
+            for k, own in enumerate((0, 1) if e[0, 0] + e[1, 1] <= e[0, 1] + e[1, 0] else (1, 0)):
+                if e[k, own] < body3d.LIMIT and not np.isnan(toe[n, own, 0]):
+                    obs[k].append((c, toe[n, own], c.ray(toe[n, own]), float(conf[n, own] * t.score * w)))
+        for k in (0, 1):
+            Y, use, _ = body3d.toe(obs[k], None if np.isnan(ankles[k, 0]) else ankles[k])
+            if Y is not None:
+                P[n, k], used[n, k] = Y, len(use)
+    return P, used
+
+
+def struck(J, P, times, foot):
+    """The kicking foot at contact: which way it points, how it moves, and which side of it goes first. That side is where it would meet something in
+    its way; the ball is not looked at here."""
+    z, k = int(np.argmin(np.abs(times))), foot - 15
+    if np.isnan(P[z, k, 0]) or np.isnan(J[z, foot, 0]):
+        return None
+    out = dict(foot=("left", "right")[k], **body3d.direction(J[z, foot], P[z, k]), leading_part=None)
+    a = max(0, z - 2)
+    middle = (J[[a, z], foot] + P[[a, z], k]) / 2
+    if a == z or np.isnan(middle).any() or np.isnan(J[z, foot - 2, 0]):
+        return out
+    v = (middle[1] - middle[0]) / (times[z] - times[a])
+    ahead = np.array(P[z, k] - J[z, foot])
+    ahead /= np.linalg.norm(ahead)
+    shin = J[z, foot - 2] - J[z, foot]
+    top = shin - (shin @ ahead) * ahead                     # up out of the laces
+    out["speed"] = round(float(np.linalg.norm(v)), 1)
+    if np.linalg.norm(top) < 0.25 * np.linalg.norm(shin):    # foot stretched in line with the shin: laces, inside and outside cannot be told apart
+        return out
+    top /= np.linalg.norm(top)
+    inside = np.cross(ahead, top) * (1 if k == 1 else -1)     # to his left for the right foot, to his right for the left one
+    v = v / max(1e-9, np.linalg.norm(v))
+    share = {"toe": v @ ahead, "heel end": -v @ ahead, "laces": v @ top, "sole": -v @ top, "inside": v @ inside, "outside": -v @ inside}
+    out["leading_part"] = max(share, key=share.get)
+    out["leading_shares"] = {n: round(float(x), 2) for n, x in share.items() if x > 0}
+    return out
+
+
 def smooth(J, reach=2, off=0.10):
     """A straight-to-curved fit through each joint's near neighbours in time. -> (smoothed, raw with far-off points taken out, points taken out)"""
     raw, out = J.copy(), np.full_like(J, np.nan)
     n, gone = len(J), 0
     for _ in range(2):
         far = []
-        for j in range(17):
+        for j in range(J.shape[1]):
             for k in range(n):
                 near = [m for m in range(max(0, k - 3), min(n, k + 4)) if m != k and not np.isnan(raw[m, j, 0])]
                 if not np.isnan(raw[k, j, 0]) and len(near) >= 4:
@@ -449,7 +520,7 @@ def smooth(J, reach=2, off=0.10):
         gone += len(far)
         if not far:
             break
-    for j in range(17):
+    for j in range(J.shape[1]):
         for k in range(n):
             m = np.array([m for m in range(max(0, k - reach), min(n, k + reach + 1)) if not np.isnan(raw[m, j, 0])])
             if len(m) >= 3 and m.min() <= k <= m.max():
@@ -511,7 +582,7 @@ class Shot:
         self.box = around(q, np.ones(len(q)), 0.2)
         self.cams, self.grey, self.joints, self.jobs, self.stops, self.facts = {0: self.start}, {}, {}, {}, {}, {}
         self.reach = {-1: 0, 1: 0}
-        self.keep = {}
+        self.keep, self.turns, self.toes = {}, {}, {}
         self.ready, self.failed = threading.Condition(), None
 
     def look(self, back, ahead, wanted):
@@ -562,7 +633,7 @@ class Shot:
             first, box = self.joints[k][0], around(*self.joints[k])
         else:
             first, box = None, self.box
-        got, why = follow(self, [k for k in order if k not in self.joints], box, first)
+        got, why = follow(self, [k for k in order if k not in self.joints], box, first, turns=self.turns)
         self.joints.update(got)
         if why:
             self.stops.setdefault("him %+d" % side, why)
@@ -639,6 +710,8 @@ def build(video, views, body, pool, fps=None, true=None):
     except (pose.PoseError, KeyError) as error:
         return refuse("no joints: %s" % str(error)[:150])
     spent["pictures, cameras and joints"] = round(time.time() - t0, 1)
+    asking = ThreadPoolExecutor(1)              # toes change nothing below, so they are found meanwhile
+    toe_jobs = [asking.submit(timed, ask_toes, shots)]
 
     def tracks(live):
         T = []
@@ -673,6 +746,7 @@ def build(video, views, body, pool, fps=None, true=None):
             if any(m != (back, ahead) for m in more.values()):
                 t2 = time.time()
                 both({s: m for s, m in more.items() if m != (back, ahead)})
+                toe_jobs.append(asking.submit(timed, ask_toes, shots))
                 spent["further out in the slow views"] = round(time.time() - t2, 1)
                 T = tracks([t.owner for t in T])
                 continue
@@ -689,10 +763,24 @@ def build(video, views, body, pool, fps=None, true=None):
     J, k, says = name(T, at, times, fps, J)
     used = used[:, k]
     spent["speeds and 3D"] = round(time.time() - t1 - spent.get("further out in the slow views", 0), 1)
-    r = report(T, at, how, times, fps, J, used, have, miss, trust, says, J0)
+    t3, tips, toe_note = time.time(), (np.full((len(times), 2, 3), np.nan), np.zeros((len(times), 2), int)), None
+    try:
+        jobs = [j.result() for j in toe_jobs]
+        spent["waiting for toes"], spent["toes, meanwhile"] = round(time.time() - t3, 2), round(sum(x for _, x in jobs), 2)
+        tips = toes(T, at, times, fps, where, J, trust)
+    except Exception as error:  # noqa: BLE001              never at the cost of the body
+        toe_note = str(error)[:200]
+    spent["toes, added"] = round(time.time() - t3, 2)
+    r = report(T, at, how, times, fps, J, used, have, miss, trust, says, J0, tips)
+    r["toe_note"] = toe_note
     r["views"] = describe(shots, r.pop("rows"), dropped, dict(zip([t.shot for t in T], trust))) + apart_from
     r.update(seconds=round(time.time() - t0, 1), spent=spent, crops=sum(len(s.joints) for s in shots), fps=fps, contact_moved_cm=r["checks"].get("same body as at contact", {}).get("value"))
     return r
+
+
+def timed(f, *a):
+    t = time.time()
+    return f(*a), time.time() - t
 
 
 def describe(shots, rows, dropped, trust):
@@ -706,7 +794,7 @@ def describe(shots, rows, dropped, trust):
     return out
 
 
-def report(T, at, how, times, fps, J, used, have, miss, trust, says, J0):
+def report(T, at, how, times, fps, J, used, have, miss, trust, says, J0, tips):
     body_ok = (~np.isnan(J[:, 5:, 0])).sum(1) >= 8
     zero = int(np.argmin(np.abs(times)))
     a = b = zero                            # the stretch round contact without a hole of more than 2 instants
@@ -723,6 +811,10 @@ def report(T, at, how, times, fps, J, used, have, miss, trust, says, J0):
     J, used, have, times = J[a:b + 1], used[a:b + 1], have[a:b + 1], times[a:b + 1]
     raw = J.copy()
     J, _, gone = smooth(J)
+    P, toe_views = smooth(tips[0][a:b + 1])[0], tips[1][a:b + 1]
+    for n, k in itertools.product(range(len(P)), (0, 1)):       # once more, now that both ends are smoothed
+        if not np.isnan(P[n, k, 0]) and (np.isnan(J[n, 15 + k, 0]) or body3d.fits(P[n, k], J[n, 15 + k])):
+            P[n, k] = np.nan
     shake = 100 * np.linalg.norm(raw[1:-1, 5:] - (raw[2:, 5:] + raw[:-2, 5:]) / 2, axis=2)          # how far a point is from the middle of its neighbours
     dt = 1 / fps
     speed = {j: np.linalg.norm(np.diff(J[:, j], axis=0), axis=1) / dt for j in (15, 16)}
@@ -787,6 +879,8 @@ def report(T, at, how, times, fps, J, used, have, miss, trust, says, J0):
                             cameras=[None if k is None else pack(cams[k]) for k in shown])
     return dict(verdict="refused" if bad else "rough" if failed else "good", why=bad + why, names=NAMES, times=[round(float(x), 4) for x in times],
                 joints=None if bad else [[None if np.isnan(p[0]) else [round(float(x), 3) for x in p] for p in P] for P in J],
+                **{n: [None if bad or np.isnan(p[0]) else [round(float(x), 3) for x in p] for p in P[:, k]] for k, n in enumerate(pose.TOE_NAMES)}, toe_views=toe_views.tolist(),
+                kicking_foot_at_contact=None if bad else struck(J, P, times, foot),
                 n_views=count, joint_views=used.tolist(), kicking_foot=NAMES[foot], foot_speed=[None if np.isnan(x) else round(float(x), 1) for x in np.r_[np.nan, speed[foot]]], peak_foot_speed=round(peak[foot], 1),
                 taken_out=gone, pair_miss_cm=how["pair_miss_cm"], reference_shot=T[0].shot, checks=checks, rows=rows)
 
