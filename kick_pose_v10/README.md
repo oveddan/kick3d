@@ -196,3 +196,69 @@ d beats run C, a and b on leaning, but c does as well without the extra pictures
 - On the project, version 3 leaves out the tag `kick-pose-v10` (a and b). The new pictures have the tag `kick-pose-v10d`. Any later version must filter by tag.
 
 d's files: `plan_d.md`, `build_d.py`, `manifest_d.json`, `results_d.json`, `checked_his_d.json`, `checked_fixed_d.json`, `epochs_d.json`, `big_misses_d.json`, `fresh_clip_d.jpg`.
+
+# Recipe: what the hosted training does
+
+**No augmentation is set for any of our trainings, and a probe agrees: c was not shown mirrored pictures. So mirrored and turned copies are worth adding ourselves. The pose head learns for only 3 to 7 epochs, and our version setting stretches every body.**
+
+Where it was read, 2026-12-24: the recipe endpoint (`recipe.json`), version 2's settings, the records of our trainings, Roboflow's documentation, its RF-Keypoint paper (arXiv 2612.15952), the open-source `rfdetr` 1.13.2 (package cache of this machine) and Roboflow's serving code `inference_models` (same cache).
+
+| Question | Answer | How sure |
+|---|---|---|
+| Augmentation | None: `online_augmentation.steps` and the version's `augmentation` are empty. Offered are nine steps, all on pixels only (brightness, exposure, blur, noise, saturation, hue, grey, motion blur, camera gain) | Read. A default that is hidden from the recipe cannot be excluded |
+| Horizontal flip | Not offered: not in the recipe, and "not available for keypoint detection" in a version | Read |
+| Would a flip exchange left and right? | In the open-source code yes: it exchanges the pairs, and drops the flip if no pairs are given. The code that trains our pose head (`rfpose`) is not in that package | Read, but for another model |
+| Is training teaching swaps through a bad flip? | No. A flip without renaming would give wrong sides about half the time; c swaps in 0 of 44 | Inferred, near certain |
+| Rotation | Not offered, neither in the recipe nor in a version | Read |
+| Were the starting weights trained with them? | Yes: flips, scaling, rotation and half-body crops, on COCO | Read in the paper |
+| Size of the picture | 576 x 576, stretched. We chose it in the version | Read |
+| Size of the pose crop | Not stated. The paper's largest budget is 384 x 384 or 512 x 288 | Gap |
+| Learning rate | Pose head 0.0005, detector 0.0001. Constant in the paper; not stated for the service | Read |
+| Epochs | At most 100, patience 15, smallest gain 0.0005 | Read |
+| Why 18 against 22 epochs | It stops 15 epochs after the best validation score. That was epoch 3 for run C, a and b, and epoch 7 for c and d. The scores wander between 94 and 97.5 on 40 near-alike pictures, so the choice is mostly noise | Fits all five runs exactly |
+| Seed | Cannot be set. But the pose head is nearly the same each time: see "Spread" | Read, measured |
+| What can be set by API | Size of each stage, starting checkpoint of each stage, epochs, learning rates, patience, loss weights, resize, pixel augmentation | Read; size of the head tried, the rest not |
+| What cannot | Flip, rotation, seed, pose crop size, which score stops the training | Not in the schema |
+
+**The probe** (`probe.py mirror`): 60 of c's own training pictures and the 44 Yamal ones. Joints over 10% off, shoulders to ankles:
+
+| | n | as they are | mirrored | turned 30 degrees | stretched to 576 x 576 |
+|---|---|---|---|---|---|
+| c, its training pictures | 714 | 17 | 77 | 44 | 20 |
+| stock, the same pictures | 714 | 236 | 208 | 257 | 240 |
+| c, Yamal (against ViTPose) | 502 | 12 | 18 | 7 | 5 |
+| stock, Yamal | 502 | 32 | 51 | 66 | 47 |
+
+- Had c been shown mirrored copies, it would know them as well as the originals. It does not; stock shows they are not harder in themselves.
+- **Stretch:** the serving code cuts the body from the picture as sent, but training cuts it from the stretched one. Asking c with stretched pictures is no clear gain: over 10% on 25 Yamal 3 (was 5), but on Pulisic's front view 53 of 324 (was 26). Only c was asked; the other three wait for credits (`stretch.py`, `plan_spread.md`).
+- The serving code also rounds each joint to a whole pixel.
+
+**Useful for toes:** the documentation lists a pretrained "RF-DETR Pose (COCO WholeBody)" with 133 points, feet included. It is picked in a Workflow block. We have not tried it.
+
+# Spread: c trained again, three times
+
+**Not finished. c2, c3 and c4 are trained but not scored: at 14:16 on 2026-12-24 Roboflow answered that the workspace is out of credits (402, `credit_cap_exceeded`). No range can be given yet.**
+
+- The service ran at least five trainings side by side.
+- **The pose head comes out nearly the same each time.** Validation loss at the first three epochs differs by at most 0.001 between c, c2, c3 and c4, and all four stop at epoch 22 with the best score at epoch 7. The same holds for a and b. It looks like a fixed seed. The detector does differ: it stopped after 58, 62, 56 and 43 epochs.
+- So the range of four identical trainings will probably be too narrow to judge a new training set by: a new set also changes what the head sees, and in which order. The differences between run C, a, b, c and d remain the better guide for that (inferred).
+- **Asked twice** (`twice.json`): the 25 checked Yamal pictures, c, twice on the same day. No joint moved, no swap or big miss changed. On the 44 Yamal pictures one of 44 moved, by 1 px. The earlier 7 of 24 did not come back today.
+
+Files: `plan_spread.md`, `r2.py`, `r2_score.py`, `probe.py`, `stretch.py`, `twice.json`, `mirror_probe.json`, `epochs_c2.json` to `epochs_c4.json`. `r2_table.json` so far holds only the earlier models, so its "range" is c alone and means nothing yet.
+
+# Rotation and mirror
+
+**Not finished. The sets are built, uploaded and checked. R and the larger head were started twice each; M and RM were refused for lack of credits.**
+
+| Set | Version | Training pictures | Trainings |
+|---|---|---|---|
+| R: c and three turned copies of each | 4 | 1,012 | R1, R2 started |
+| M: c and a mirrored copy of each | 5 | 506 | refused |
+| RM: c, turned, mirrored, and both | 6 | 2,024 | not asked |
+| L: c's plain set, head `rfpose-large` | 2 | 253 | L1, L2 started |
+
+- All labels came back as sent. Validation is c's 40. The sources were checked again: 145 held-out frames, none shared, no Yamal and no Pulisic front picture.
+- Turned and mirrored pictures with their joints were drawn and looked at (`rm_look.jpg`, 6 pictures): body, box and side names are right.
+- Rules: `plan_rm.md`, written before the upload. Builder: `build_rm.py`, `manifest_rm.json`.
+- Open: `seriea_6_02803` and `seriea_3_01797` name the legs of one moment in opposite ways. Both are left as they are in every set.
+- A second by-pose view on Yamal is not possible: no body leans there.
