@@ -8,6 +8,9 @@
 Who looks for the ball: `--finder sam3` (default), `detector` (our RF-DETR Small) or `both` (the detector, then SAM 3 where that is not good enough); in
 `run.py` it is `--ball-finder`. Compared on all seven clips in `ball_finder.md`. Everything below was measured with SAM 3.
 
+`--centre circle` (`run.py`: `--ball-centre`) takes the middle of a circle on the edge of the mask instead of the middle of the mask. It changed no verdict on
+seven clips, so it is off: `ball_centre.md`.
+
 ## How
 1. In each view, 17 pictures (4 before to 12 after contact) are cropped round the kicking foot and sent to SAM 3 ("soccer ball").
 2. Masks that are not a ball's size at that distance go. So does anything that stays put after the kick, and anything on an ankle: **SAM 3 often
