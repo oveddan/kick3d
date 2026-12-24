@@ -203,3 +203,22 @@ The last one names the right foot, but the flag covers its whole length: most vi
 - All exchanging of joints now goes through `Track.swap`, so anything kept per joint has one place to be exchanged.
 
 Settings are in `sides.py`; `SPLIT = None, EDGE = 1.0` gives the first round's naming.
+
+# Two identical trainings on Lamine Yamal: c and c4 (2026-12-24)
+
+**Verdict: they differ as much as any two models here. c4 has no exchanged instant, even with `view`; c has 12 with `view` and 5 with `window`.** So one training's count of exchanged instants on this clip does not rank a recipe.
+
+c4 (`kick-pose-v10-2-rfdetr-keypoint-two-stage-t4`) is c's training repeated with nothing changed. All start from ViTPose's contact body; `view` / `window`. Every row: rough, 46 instants, left foot (right).
+
+| Model | instants exchanged | person's pictures | drift, cm | ankles from ViTPose's, `window`: middle / 9 in 10, cm | single pictures with ankles named the other way, of 93 |
+|---|---|---|---|---|---|
+| ViTPose | 0 / 0 | 9 of 9 / 9 of 9 | 3.4 / 3.4 | reference | reference |
+| run C | 14 / 0 | 7 of 9 / 9 of 9 | 3.6 / 3.9 | 4.1 / 11.6 | 18 |
+| c | 12 / 5 | 6 of 9 / 7 of 8 | 3.6 / 3.5 | 4.2 / 72.9 | 15 |
+| **c4** | **0 / 0** | 9 of 9 / 9 of 9 | 3.6 / 3.5 | 4.2 / 17.5 | 15 |
+
+- c and c4 name the ankles the other way in the **same number of pictures**, 15. In c, four of them (two in shot 1, two in shot 8) fall in the last pictures, where shot 6 is wrong too, so most views agree on the error. In c4 they do not coincide.
+- With perfect names all three have 0, and the 9-in-10 ankle is 12 cm (run C), 16 (c) and 18 (c4) from ViTPose's.
+- Asking a model twice tells nothing about this: both runs of c4 give the same table, as did both of c. Only another training does.
+
+Any hosted model with the same 17 joints: `run.py --motion-model workspace/model`, or `motion_sides_check.py record NAME=workspace/model 1 yamal`, then `score --only NAME yamal`.

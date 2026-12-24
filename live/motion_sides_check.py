@@ -3,7 +3,9 @@
 single-picture answers. Scoring only; needs live/vitpose_server.py running.
 
     KICK3D_KEYHELPER=http://127.0.0.1:8796 workflow/.venv/bin/python -B live/motion_sides_check.py record MODEL RUN [clip ...]    ask the hosted model, keep every answer
-    workflow/.venv/bin/python -B live/motion_sides_check.py score [clip ...]       both ways, for ViTPose and for every recorded run; asks nobody at Roboflow
+    workflow/.venv/bin/python -B live/motion_sides_check.py score [--only MODEL,...] [clip ...]       both ways, for ViTPose and for every recorded run; asks nobody at Roboflow
+
+MODEL: ours, ours-c, or NAME=ID for any other hosted model (its Roboflow id, workspace/model); NAME is what the tables call it.
 
 Everything starts from ViTPose's contact body, but for one run of Lamine Yamal ("1-own-body"). A recorded run is a folder live/out/motion-sides/answers/MODEL-RUN/ (one file per crop); run C's first run is the
 one motion_pose_check.py kept. The time limit of the hosted model is off here, so that no picture goes to ViTPose for want of time.
@@ -25,7 +27,7 @@ from motion_pose_check import joints, sequence  # noqa: E402
 
 OUT = M.HERE / "out/motion-sides"
 ASK, LOCK, NEW = joints.ask, threading.Lock(), [0]
-MOST = 3900                                 # calls to Roboflow over all recordings
+MOST = 1500                                 # calls to Roboflow in one recording
 at = dict(folder=None, may_ask=False)
 
 
@@ -36,10 +38,15 @@ def kept(picture, timeout=20, tries=2, model=joints.MODEL, score=joints.SCORE):
     if not at["may_ask"]:
         raise joints.PoseError("not recorded")
     with LOCK:
-        if sum(1 for _ in (OUT / "answers").glob("*/*.json")) + NEW[0] % 50 >= MOST:
-            raise joints.PoseError("no calls left")
+        if NEW[0] >= MOST or at.get("stop"):
+            raise joints.PoseError(at.get("stop") or "no calls left")
         NEW[0] += 1
-    r = ASK(picture, timeout, tries, model, score)
+    try:
+        r = ASK(picture, timeout, tries, model, score)
+    except joints.PoseError as error:
+        if "HTTP 402" in str(error):            # out of credits: ask nothing more
+            at["stop"] = str(error)
+        raise
     f.write_text(json.dumps(r))
     return r
 
@@ -55,16 +62,21 @@ def start(clip, body="vitpose"):
 
 
 def record(model, run, clips):
+    model, _, id_ = model.partition("=")
     at.update(folder=M.OUT / "answers" if (model, run) == ("ours", "1") else OUT / "answers" / ("%s-%s" % (model, run)), may_ask=True)
     at["folder"].mkdir(parents=True, exist_ok=True)
+    if id_:
+        (at["folder"] / "model.txt").write_text(id_)
     joints.ask, sequence.HOSTED_WAIT = kept, 200.0
     with ProcessPoolExecutor(4, initializer=M.solve.warm) as pool:
         list(pool.map(abs, range(8)))
         for clip in clips or M.CLIPS:
             body, views, film = start(clip)
-            r = sequence.build(M.finish.stored_video(film), views, body, pool, motion=model)
+            r = sequence.build(M.finish.stored_video(film), views, body, pool, motion=id_ or model)
             m = r["motion_pose"]
             print(clip, model, run, r["verdict"], len(r["times"]), r.get("kicking_foot"), r.get("seconds"), {k: m[k] for k in ("calls", "calls_failed", "pictures", "from_vitpose", "vitpose_why")}, "asked so far", NEW[0], flush=True)
+            if at.get("stop"):
+                sys.exit("stopped: " + at["stop"])
             if m["calls_failed"] > m["calls"] / 4:
                 sys.exit("too many calls failed: stopped")
 
@@ -95,6 +107,8 @@ def runs():
 
 
 def score(clips):
+    only = clips[1].split(",") if clips[:1] == ["--only"] else None
+    clips = clips[2:] if only else clips
     joints.ask, sequence.HOSTED_WAIT = kept, 600.0
     sequence.Track.steady, sequence.name, truth = M.steady, M.name, M.score_seq.hand_body()
     f, real, array = OUT / "result.json", sequence.window.settle, lambda r: np.array([[[np.nan] * 3 if p is None else p for p in P] for P in r["joints"]], float)
@@ -105,6 +119,10 @@ def score(clips):
             by = json.loads((M.OUT / ("%s-from-vitpose-vitpose.seq.json" % clip)).read_text())
             both = body, views
             for model, run, folder in runs():
+                if only and model not in only:
+                    continue
+                id_ = folder / "model.txt" if folder else None
+                id_ = id_.read_text() if id_ and id_.is_file() else model
                 if model != "vitpose":
                     at.update(folder=folder, may_ask=False)
                 body, views = both
@@ -120,7 +138,7 @@ def score(clips):
                         B = np.array([np.vstack([np.full((5, 3), np.nan), truth(t)]) for t in x]) if clip.startswith("pulisic") else array(by)
                         sequence.window.settle = told(B, x)
                     try:
-                        r = sequence.build(M.finish.stored_video(film), views, body, pool, motion=model, sides="view" if how == "view" else "window")
+                        r = sequence.build(M.finish.stored_video(film), views, body, pool, motion=id_, sides="view" if how == "view" else "window")
                     finally:
                         sequence.window.settle = real
                     if model != "vitpose" and r["motion_pose"]["vitpose_why"].get("not recorded"):
