@@ -1,16 +1,17 @@
 """The Roboflow side, with run C's request. Each step runs once; state in work/.
-    training/exp_unlabelled/.venv/bin/python -B kick_pose_v10/rf.py upload | generate | verify | train a | train b | watch [hours]"""
+    training/exp_unlabelled/.venv/bin/python -B kick_pose_v10/rf.py upload | generate | verify | train a | train b | watch [hours]
+    ... rf.py c upload | generate | verify | train c | watch      training c, on his final labels: version 2 of the same project, limited to its own pictures by their tag (work/c)"""
 import importlib.util as U, sys, time
 from pathlib import Path
 sys.dont_write_bytecode = True
-HERE = Path(__file__).resolve().parent; ROOT = HERE.parent; sys.path.insert(0, str(ROOT / "kick_pose_v2"))
+HERE = Path(__file__).resolve().parent; ROOT = HERE.parent; sys.path.insert(0, str(ROOT / "kick_pose_v2")); FINAL = sys.argv[1:2] == ["c"]; sys.argv = sys.argv[:1] + sys.argv[1 + FINAL:]; W = HERE / ("work/c" if FINAL else "work"); MAN = HERE / ("manifest_c.json" if FINAL else "manifest.json"); RUNS = "c" if FINAL else "ab"; PLAN = HERE / ("plan_c.md" if FINAL else "plan.md")
 spec = U.spec_from_file_location("v2_rf", ROOT / "kick_pose_v2/rf.py"); R = U.module_from_spec(spec); spec.loader.exec_module(R)
-R.HERE, R.DATA, R.STATE, R.NAME = HERE, HERE / "work/data", HERE / "work/state.json", "kick-pose-v10"; R.NAMES = R.load(HERE / "manifest.json")["joints"]
+R.HERE, R.DATA, R.STATE, R.NAME = W if FINAL else HERE, W / "data", W / "state.json", "kick-pose-v10"; TAG = "kick-pose-v10c"; R.NAMES = R.load(MAN)["joints"]
 END = ("finished", "failed", "stopped", "cancelled", "canceled", "error"); BODY = R.load(ROOT / "kick_pose_v7/run.json")["request"]["body"]
 
 
 def local():
-    m = R.load(HERE / "manifest.json"); bad = {p["id"] + ".jpg" for p in R.load(ROOT / "labels/pictures.json")["pictures"] if p["split"] != "train"}
+    m = R.load(MAN); bad = {p["id"] + ".jpg" for p in R.load(ROOT / "labels/pictures.json")["pictures"] if p["split"] != "train"}
     for s in R.SPLITS:
         if R.sha(R.DATA / s / "_annotations.coco.json") != m["annotations_sha256"][s] or sorted(p.name for p in (R.DATA / s).glob("*.jpg")) != m["files"][s]: R.stop(s + " is not what build.py made")
         if any(f.removeprefix("copy_") in bad or f.startswith(("yamal", "pulisic_front")) for f in m["files"][s]): R.stop("a held-out picture is in the upload")
@@ -20,11 +21,28 @@ def local():
 R.local = local
 
 
+def upload_c(rfapi, key, ws, st):
+    """Adds c's pictures beside a/b's, under another tag. Nothing there is changed or removed; version 1 is frozen."""
+    import shutil, tempfile
+    m = local(); want = sum(m["totals"].values()); pr = ws.project("kick-pose-v10")
+    if st.get("uploaded") or pr.public or pr.images != 298: R.stop("uploaded already, or the project is not as a and b left it")
+    R.remember(st, project="kick-pose-v10", started=R.now())
+    with tempfile.TemporaryDirectory(prefix="kick-pose-") as tmp:
+        for s in R.SPLITS: shutil.copytree(R.DATA / s, Path(tmp) / s)
+        a = ws.upload_dataset(tmp, "kick-pose-v10", project_license="Private", project_type="keypoint-detection", use_zip_upload=True, annotation_overwrite=False, batch_name=TAG, tags=[TAG])
+    R.dump(W / "upload.json", a); q = a.get("result") or {}; print(a.get("status"), {k: v for k, v in q.items() if k in ("uploaded", "duplicates", "annotated")}, str(q.get("annotationErrors"))[:300])
+    if a.get("status") != "completed" or q.get("duplicates") or q.get("uploaded") != want or q.get("annotated") != want: R.stop("the upload did not take all %d pictures" % want)
+    R.remember(st, uploaded=want)
+
+
+if FINAL: R.upload = upload_c; R.SETTINGS = dict(R.SETTINGS, preprocessing=dict(R.SETTINGS["preprocessing"], **{"filter-tags": {TAG: True, "kick-pose-v10": False}}))
+
+
 def train(rfapi, key, ws, st):
     import requests
-    which = sys.argv[2]; log = HERE / ("work/start_%s.json" % which)
-    if which not in ("a", "b") or log.exists() or len(st.get("trainings", [])) != "ab".index(which): R.stop("already asked, or out of turn")
-    if not (st.get("verified") or {}).get("ok") or not (HERE / "plan.md").exists(): R.stop("verify first, and have a plan")
+    which = sys.argv[2]; log = W / ("start_%s.json" % which)
+    if which not in RUNS or log.exists() or len(st.get("trainings", [])) != RUNS.index(which): R.stop("already asked, or out of turn")
+    if not (st.get("verified") or {}).get("ok") or not PLAN.exists(): R.stop("verify first, and have a plan")
     path = "/3d-sports/%s/%s/v2/trainings" % (st["project"], st["version"]); a = requests.post(rfapi.API_URL + path, params=dict(api_key=key), json=BODY, timeout=300); ans = a.json() if "json" in a.headers.get("content-type", "") else a.text[:2000]
     R.dump(log, dict(at=R.now(), method="POST", path=path, body=BODY, status=a.status_code, answer=ans)); print(a.status_code, str(ans)[:900])
     if a.status_code >= 300: R.stop("refused")

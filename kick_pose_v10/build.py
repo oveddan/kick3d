@@ -1,20 +1,21 @@
 """Run C's training set with the labels a person checked. No network.
     workflow/.venv/bin/python -B labels/export.py --unseen-flagged --sides-checked --order <kick_pose_v5/build.py's ORDER> --out kick_pose_v10/work/export
-    training/exp_unlabelled/.venv/bin/python -B kick_pose_v10/build.py      -> work/data, manifest.json (what differs from run C)"""
+    training/exp_unlabelled/.venv/bin/python -B kick_pose_v10/build.py      -> work/data, manifest.json (what differs from run C): the set of trainings a and b
+    The same two with the frozen copy of his final labels (export.py --corrections kick_pose_v10/work/c/corrections --out kick_pose_v10/work/c/export), then build.py c -> work/c/data, manifest_c.json"""
 import collections, copy, hashlib, json, shutil, sys
 from pathlib import Path
 import cv2, numpy as np
 sys.dont_write_bytecode = True
-HERE = Path(__file__).resolve().parent; ROOT = HERE.parent; C = ROOT / "kick_pose_v7"; DATA = HERE / "work/data"; SPLITS = ("train", "valid", "test"); Q1, Q2 = 99, 92
+HERE = Path(__file__).resolve().parent; ROOT = HERE.parent; C = ROOT / "kick_pose_v7"; FINAL = sys.argv[1:] == ["c"]; W = HERE / ("work/c" if FINAL else "work"); DATA = W / "data"; SPLITS = ("train", "valid", "test"); Q1, Q2 = (100, 83) if FINAL else (99, 92)
 WRONG = {"pulisic_closeup_04367", "yfb_6_02100", "pulisic_low_03642", "yfb_2_00927", "pfof_5_02600"}      # a joint is known to be misplaced and not fixed
 load = lambda p: json.loads(Path(p).read_text()); sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest(); px = lambda f: hashlib.sha256(cv2.imread(str(f)).tobytes()).hexdigest()
 FACE = ("left_eye", "right_eye", "left_ear", "right_ear")
 
 if __name__ == "__main__":
-    P = {p["id"]: p for p in load(ROOT / "labels/pictures.json")["pictures"]}; COR = {f.stem: load(f) for f in (ROOT / "labels/corrections").glob("*.json")}; MC = load(C / "manifest.json"); PROP = {q["id"]: q for q in load(ROOT / "labels/proposals.json")["pictures"]}
-    e = load(HERE / "work/export/train/_annotations.coco.json"); names = [n.replace("big_", "") for n in e["categories"][0]["keypoints"]]; ims = {i["id"]: i for i in e["images"]}; EX = {ims[a["image_id"]]["file_name"][:-4]: {n: a["keypoints"][3 * t:3 * t + 3] for t, n in enumerate(names)} for a in e["annotations"]}
-    tag = {i for i, c in COR.items() if any("wrong place" in a["what"] for a in c["actions"])}; assert tag == WRONG - {"pfof_5_02600"}, tag
-    diff, n, out = collections.defaultdict(dict), collections.Counter(), dict(project="kick-pose-v10", joints=MC["joints"], files={}, totals={}, clips={}, flags={}, annotations_sha256={}); shutil.rmtree(DATA, ignore_errors=True)
+    P = {p["id"]: p for p in load(ROOT / "labels/pictures.json")["pictures"]}; COR = {f.stem: load(f) for f in ((W if FINAL else ROOT / "labels") / "corrections").glob("*.json")}; MC = load(C / "manifest.json"); PROP = {q["id"]: q for q in load(ROOT / "labels/proposals.json")["pictures"]}
+    e = load(W / "export/train/_annotations.coco.json"); names = [n.replace("big_", "") for n in e["categories"][0]["keypoints"]]; ims = {i["id"]: i for i in e["images"]}; EX = {ims[a["image_id"]]["file_name"][:-4]: {n: a["keypoints"][3 * t:3 * t + 3] for t, n in enumerate(names)} for a in e["annotations"]}
+    tag = {i for i, c in COR.items() if any("wrong place" in a["what"] for a in c["actions"])}; assert tag == WRONG - {"pfof_5_02600"}, tag; WRONG = {i for i in tag if COR[i]["status"] != "done"} if FINAL else WRONG      # pfof_5_02600: its wrist was fixed since, and it never had that mark
+    diff, n, out = collections.defaultdict(dict), collections.Counter(), dict(project="kick-pose-v10c" if FINAL else "kick-pose-v10", joints=MC["joints"], files={}, totals={}, clips={}, flags={}, annotations_sha256={}); shutil.rmtree(DATA, ignore_errors=True)
     for s in SPLITS:
         d = load(C / "work/data" / s / "_annotations.coco.json"); assert sha(C / "work/data" / s / "_annotations.coco.json") == MC["annotations_sha256"][s]; N = d["categories"][0]["keypoints"]; (DATA / s).mkdir(parents=True); keep, notes = [], []; an = {a["image_id"]: a for a in d["annotations"]}
         for im in d["images"]:
@@ -36,7 +37,7 @@ if __name__ == "__main__":
                 if done: diff["corrected"].setdefault(P[i]["clip"], []).append(i)
                 if sides == "done" and any(c["sides"]["swapped"].values()): diff["swapped_by_him"][i] = c["sides"]["swapped"]
             a["keypoints"] = [v for j in N for v in new[j]]; a["num_keypoints"] = sum(v > 0 for v in a["keypoints"][2::3])
-            if done:      # make the box larger only for a joint he moved
+            if done or FINAL and changed:      # make the box larger only for a joint he moved
                 x, y, w, h = a["bbox"]; b = [x, y, x + w, y + h]; o = list(b)
                 for j in N:
                     if new[j][2] and j in changed and new[j][:2] != was[j][:2]: b = [min(b[0], new[j][0]), min(b[1], new[j][1]), max(b[2], new[j][0]), max(b[3], new[j][1])]
@@ -50,5 +51,5 @@ if __name__ == "__main__":
     mine = {f[:-4].removeprefix("copy_") for s in SPLITS for f in out["files"][s]}; assert mine <= {f[:-4].removeprefix("copy_") for s in SPLITS for f in MC["files"][s]}; assert all(P[i]["split"] == "train" and P[i]["clip"] != "yamal" and not i.startswith("pulisic_front") for i in mine)
     V = {p["clip"]: p["video"] for p in P.values()}; held = {(V["pulisic"], f["frame"]) for f in load(ROOT / "handmarks/frames.json")["frames"]} | {(V["pulisic"], i["video_frame"]) for i in load(ROOT / "kick_pose_v1/work/data/front/_annotations.coco.json")["images"]} | {(V["ronaldo"], int(f)) for f in load(ROOT / "kick_pose_v1/manifest.json")["ronaldo_test_frames_held_out"]} | {(p["video"], p["frame"]) for p in P.values() if p["split"] == "test"}
     assert not {(P[i]["video"], P[i]["frame"]) for i in mine} & held; out["held_out_check"] = dict(held_out_frames=len(held), shared=0, all_among_run_Cs_checked_pictures=True, note="run C's 321 were also compared by picture content (kick_pose_v5/manifest.json)")
-    old = {px(f) for g in ROOT.glob("*/work/data") if g.parent.parent != HERE for f in g.rglob("*.jpg")} | {px(f) for f in (ROOT / "training/exp_unlabelled/data").rglob("*.jpg")}; fresh = {px(f) for f in DATA.rglob("*.jpg")}; assert len(fresh) == sum(out["totals"].values()) and not fresh & old, "same pixels twice or as an earlier upload"
-    out["difference_from_run_C"] = dict(counts=dict(n), **diff); (HERE / "manifest.json").write_text(json.dumps(out, indent=1, ensure_ascii=False)); print(json.dumps({k: v for k, v in out.items() if k not in ("files", "joints", "difference_from_run_C")}, indent=1)); print({k: v for k, v in diff.items() if k != "joints_changed"}, n, {k: len(v) for k, v in diff["joints_changed"].items()})
+    old = {px(f) for g in [*ROOT.glob("*/work/data"), HERE / "work/c/data"] if g != DATA for f in g.rglob("*.jpg")} | {px(f) for f in (ROOT / "training/exp_unlabelled/data").rglob("*.jpg")}; fresh = {px(f) for f in DATA.rglob("*.jpg")}; assert len(fresh) == sum(out["totals"].values()) and not fresh & old, "same pixels twice or as an earlier upload"
+    out["difference_from_run_C"] = dict(counts=dict(n), **diff); (HERE / ("manifest_c.json" if FINAL else "manifest.json")).write_text(json.dumps(out, indent=1, ensure_ascii=False)); print(json.dumps({k: v for k, v in out.items() if k not in ("files", "joints", "difference_from_run_C")}, indent=1)); print({k: v for k, v in diff.items() if k != "joints_changed"}, n, {k: len(v) for k, v in diff["joints_changed"].items()})
