@@ -1,0 +1,417 @@
+{
+ "model": "STOCK RF-DETR keypoint preview, not our fine-tune",
+ "hand_marked_ankles": {
+  "all": {
+   "joints": 69,
+   "pictures": 36,
+   "miss_median": 26.1,
+   "spread_median": 3.2,
+   "rank_spread": [
+    0.48,
+    0.25,
+    0.63
+   ],
+   "rank_confidence": [
+    0.35,
+    0.1,
+    0.55
+   ],
+   "inside_1_sigma": "19 of 69",
+   "inside_2_sigma": "36 of 69",
+   "sigma_needs_times": 1.7
+  },
+  "right_leg_only": {
+   "joints": 38,
+   "pictures": 25,
+   "miss_median": 1.6,
+   "spread_median": 1.9,
+   "rank_spread": [
+    0.66,
+    0.44,
+    0.79
+   ],
+   "rank_confidence": [
+    0.57,
+    0.3,
+    0.78
+   ],
+   "inside_1_sigma": "19 of 38",
+   "inside_2_sigma": "32 of 38",
+   "sigma_needs_times": 0.8
+  },
+  "wrong": {
+   "wrong_leg": 31,
+   "of": 69,
+   "spread_wrong": 6.8,
+   "spread_right": 1.9,
+   "most_unsure_quarter_holds": 9
+  },
+  "kicking_within_6": {
+   "joints": 7
+  },
+  "planted_within_6": {
+   "joints": 8,
+   "pictures": 8,
+   "miss_median": 28.4,
+   "spread_median": 17.2,
+   "rank_spread": [
+    0.07,
+    -0.63,
+    0.75
+   ],
+   "rank_confidence": [
+    -0.1,
+    -0.78,
+    0.62
+   ],
+   "inside_1_sigma": "0 of 8",
+   "inside_2_sigma": "5 of 8",
+   "sigma_needs_times": 1.6
+  }
+ },
+ "checked": {
+  "note": "began as ViTPose's proposals; joints a person moved are the fairer part",
+  "yamal": {
+   "seen": {
+    "joints": 278,
+    "pictures": 25,
+    "miss_median": 1.2,
+    "spread_median": 2.0,
+    "rank_spread": [
+     0.63,
+     0.53,
+     0.7
+    ],
+    "rank_confidence": [
+     0.42,
+     0.28,
+     0.52
+    ],
+    "inside_1_sigma": "200 of 278",
+    "inside_2_sigma": "255 of 278",
+    "sigma_needs_times": 0.6
+   },
+   "hidden": {
+    "joints": 15,
+    "pictures": 10,
+    "miss_median": 7.9,
+    "spread_median": 7.3,
+    "rank_spread": [
+     0.21,
+     -0.3,
+     0.89
+    ],
+    "rank_confidence": [
+     0.25,
+     -0.2,
+     0.8
+    ],
+    "inside_1_sigma": "7 of 15",
+    "inside_2_sigma": "13 of 15",
+    "sigma_needs_times": 0.9
+   },
+   "moved_by_person": {
+    "joints": 21,
+    "pictures": 12,
+    "miss_median": 4.3,
+    "spread_median": 6.1,
+    "rank_spread": [
+     0.28,
+     -0.1,
+     0.76
+    ],
+    "rank_confidence": [
+     0.44,
+     0.05,
+     0.77
+    ],
+    "inside_1_sigma": "10 of 21",
+    "inside_2_sigma": "18 of 21",
+    "sigma_needs_times": 0.9
+   },
+   "legs": {
+    "wrong_leg": 15,
+    "of": 97,
+    "spread_wrong": 2.9,
+    "spread_right": 2.0,
+    "most_unsure_quarter_holds": 7
+   }
+  },
+  "pulisic": {
+   "seen": {
+    "joints": 23,
+    "pictures": 2,
+    "miss_median": 16.8,
+    "spread_median": 4.3,
+    "rank_spread": [
+     0.05,
+     0.05,
+     0.22
+    ],
+    "rank_confidence": [
+     -0.02,
+     -0.13,
+     0.48
+    ],
+    "inside_1_sigma": "5 of 23",
+    "inside_2_sigma": "9 of 23",
+    "sigma_needs_times": 4.0
+   },
+   "hidden": {
+    "joints": 0
+   },
+   "moved_by_person": {
+    "joints": 1
+   },
+   "legs": {
+    "wrong_leg": 3,
+    "of": 7,
+    "spread_wrong": 4.5,
+    "spread_right": 3.5,
+    "most_unsure_quarter_holds": 0
+   }
+  },
+  "ronaldo": {
+   "seen": {
+    "joints": 48,
+    "pictures": 4,
+    "miss_median": 20.7,
+    "spread_median": 3.0,
+    "rank_spread": [
+     -0.04,
+     -0.25,
+     0.49
+    ],
+    "rank_confidence": [
+     -0.05,
+     -0.08,
+     0.26
+    ],
+    "inside_1_sigma": "13 of 48",
+    "inside_2_sigma": "21 of 48",
+    "sigma_needs_times": 2.8
+   },
+   "hidden": {
+    "joints": 0
+   },
+   "moved_by_person": {
+    "joints": 6
+   },
+   "legs": {
+    "wrong_leg": 6,
+    "of": 16,
+    "spread_wrong": 5.2,
+    "spread_right": 2.5,
+    "most_unsure_quarter_holds": 2
+   }
+  },
+  "seriea": {
+   "seen": {
+    "joints": 126,
+    "pictures": 11,
+    "miss_median": 1.7,
+    "spread_median": 2.3,
+    "rank_spread": [
+     0.68,
+     0.53,
+     0.77
+    ],
+    "rank_confidence": [
+     0.52,
+     0.4,
+     0.6
+    ],
+    "inside_1_sigma": "80 of 126",
+    "inside_2_sigma": "114 of 126",
+    "sigma_needs_times": 0.7
+   },
+   "hidden": {
+    "joints": 5
+   },
+   "moved_by_person": {
+    "joints": 7
+   },
+   "legs": {
+    "wrong_leg": 1,
+    "of": 44,
+    "spread_wrong": 8.2,
+    "spread_right": 2.3,
+    "most_unsure_quarter_holds": 1
+   }
+  },
+  "bellingham": {
+   "seen": {
+    "joints": 121,
+    "pictures": 11,
+    "miss_median": 12.6,
+    "spread_median": 4.4,
+    "rank_spread": [
+     0.21,
+     -0.15,
+     0.53
+    ],
+    "rank_confidence": [
+     0.25,
+     -0.0,
+     0.5
+    ],
+    "inside_1_sigma": "34 of 121",
+    "inside_2_sigma": "64 of 121",
+    "sigma_needs_times": 1.6
+   },
+   "hidden": {
+    "joints": 5
+   },
+   "moved_by_person": {
+    "joints": 33,
+    "pictures": 9,
+    "miss_median": 12.9,
+    "spread_median": 5.8,
+    "rank_spread": [
+     -0.21,
+     -0.51,
+     0.18
+    ],
+    "rank_confidence": [
+     0.06,
+     -0.18,
+     0.33
+    ],
+    "inside_1_sigma": "11 of 33",
+    "inside_2_sigma": "18 of 33",
+    "sigma_needs_times": 1.5
+   },
+   "legs": {
+    "wrong_leg": 19,
+    "of": 42,
+    "spread_wrong": 3.6,
+    "spread_right": 7.8,
+    "most_unsure_quarter_holds": 2
+   }
+  },
+  "debruyne": {
+   "seen": {
+    "joints": 12,
+    "pictures": 1,
+    "miss_median": 1.2,
+    "spread_median": 1.9,
+    "rank_spread": [
+     0.83,
+     0.83,
+     0.83
+    ],
+    "rank_confidence": [
+     0.11,
+     0.11,
+     0.11
+    ],
+    "inside_1_sigma": "8 of 12",
+    "inside_2_sigma": "12 of 12",
+    "sigma_needs_times": 0.7
+   },
+   "hidden": {
+    "joints": 0
+   },
+   "moved_by_person": {
+    "joints": 0
+   },
+   "legs": {
+    "wrong_leg": 0,
+    "of": 4,
+    "spread_wrong": NaN,
+    "spread_right": 2.4,
+    "most_unsure_quarter_holds": 0
+   }
+  },
+  "vinicius": {
+   "seen": {
+    "joints": 0
+   },
+   "hidden": {
+    "joints": 0
+   },
+   "moved_by_person": {
+    "joints": 0
+   },
+   "legs": null
+  },
+  "all clips": {
+   "seen": {
+    "joints": 608,
+    "pictures": 54,
+    "miss_median": 2.2,
+    "spread_median": 2.4,
+    "rank_spread": [
+     0.64,
+     0.55,
+     0.71
+    ],
+    "rank_confidence": [
+     0.49,
+     0.4,
+     0.56
+    ],
+    "inside_1_sigma": "340 of 608",
+    "inside_2_sigma": "475 of 608",
+    "sigma_needs_times": 0.7
+   },
+   "seen_right_side": {
+    "joints": 507,
+    "pictures": 54,
+    "miss_median": 1.6,
+    "spread_median": 2.2,
+    "rank_spread": [
+     0.66,
+     0.59,
+     0.72
+    ],
+    "rank_confidence": [
+     0.48,
+     0.39,
+     0.54
+    ],
+    "inside_1_sigma": "334 of 507",
+    "inside_2_sigma": "454 of 507",
+    "sigma_needs_times": 0.6
+   },
+   "hidden": {
+    "joints": 25,
+    "pictures": 20,
+    "miss_median": 9.6,
+    "spread_median": 6.1,
+    "rank_spread": [
+     0.12,
+     -0.26,
+     0.58
+    ],
+    "rank_confidence": [
+     0.13,
+     -0.26,
+     0.55
+    ],
+    "inside_1_sigma": "10 of 25",
+    "inside_2_sigma": "19 of 25",
+    "sigma_needs_times": 1.0
+   },
+   "moved_by_person": {
+    "joints": 68,
+    "pictures": 30,
+    "miss_median": 10.5,
+    "spread_median": 5.5,
+    "rank_spread": [
+     0.05,
+     -0.19,
+     0.31
+    ],
+    "rank_confidence": [
+     0.01,
+     -0.16,
+     0.22
+    ],
+    "inside_1_sigma": "24 of 68",
+    "inside_2_sigma": "43 of 68",
+    "sigma_needs_times": 1.0
+   }
+  }
+ }
+}

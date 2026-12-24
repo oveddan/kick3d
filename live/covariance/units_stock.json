@@ -1,0 +1,41 @@
+{
+ "model": "STOCK RF-DETR keypoint preview, rfdetr 1.13.2, this laptop",
+ "units": {
+  "twice as many pixels": {
+   "joints": 335,
+   "box_fraction_changes_by": 1.0,
+   "variance_as_returned_changes_by": 4.03,
+   "variance_times_box_fraction_changes_by": 4.03,
+   "expected": 4
+  },
+  "more background": {
+   "joints": 264,
+   "box_fraction_changes_by": 0.45,
+   "variance_as_returned_changes_by": 2.45,
+   "variance_times_box_fraction_changes_by": 1.08,
+   "expected": 1
+  }
+ },
+ "local_against_hosted": {
+  "pictures": 81,
+  "joints": 972,
+  "px": [
+   0.5,
+   5.0,
+   216.1
+  ],
+  "percent_of_height": [
+   0.4,
+   3.3,
+   86.5
+  ],
+  "over_4_px": 109,
+  "not_found_hosted_local": [],
+  "pictures_with_another_answer": [
+   "live_+000",
+   "live_+008",
+   "front_+014",
+   "yfb_8_02562"
+  ]
+ }
+}
