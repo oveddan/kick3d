@@ -140,6 +140,9 @@ Where a clear name went against the model there are 3 cases: 2 right (`yfb_4_013
 ## As a mark for a second look
 Dense, live's method disagrees with the model's legs on 16 of the 348 labelled pictures in these shots. 7 have his answer: 4 were real swaps. The other 9 are not checked.
 
+**Note, 2026-12-24, later:** he then looked at the open ones. The coordinating session counted 8 real swaps among the 12 he could judge. Counted again here from `corrections/`: 8 real swaps, 3 left as they were, and
+`seriea_8_03586`, which he first left as it was and then dropped (12 with it, 11 without). So the list is useful to a person. It is still not good enough to swap by itself.
+
 ## Not checked, and limits
 - 5 swaps, in 3 clips. One more or less changes the picture. Yamal, Serie A, De Bruyne and Vinicius have none, so there only harm could show.
 - The pictures he answered were not drawn at random: many were chosen because models disagreed. The rates do not carry over to all 412.
