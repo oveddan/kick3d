@@ -14,7 +14,7 @@ BALL_WAIT = 30              # seconds: a ball that is not there by then is given
 
 class Finish:
     def __init__(self, note, pose="rfdetr", motion="vitpose"):
-        """`pose`: which model draws the joints at contact (see joints.py); `motion`: which draws those of step 7, "vitpose" or "ours"."""
+        """`pose`: which model draws the joints at contact (see joints.py); `motion`: which draws those of step 7, "vitpose", "ours" or "ours-c"."""
         self.motion = motion
         self.pose, self.asked = pose, []
         self.note, self.views, self.left_out, self.lock = note, [], [], threading.Lock()
@@ -81,7 +81,7 @@ class Finish:
 
     def sequence(self, video, shots, pool):
         """Step 7, after `body`. `shots`: [start, end, ...] of every shot; `pool`: camera workers. Always emits one body3d_seq event. Never raises.
-        The joints come from ViTPose whatever model step 5 used, unless `motion` is "ours" (motion_pose.md)."""
+        The joints come from ViTPose whatever model step 5 used, unless `motion` is "ours" or "ours-c" (motion_pose.md)."""
         t = time.time()
         self.note("body3d_seq_started")
         try:

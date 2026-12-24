@@ -3,6 +3,7 @@
 
     KICK3D_KEYHELPER=http://127.0.0.1:8798 workflow/.venv/bin/python -B live/motion_pose_check.py [clip ...]       needs live/vitpose_server.py running
     workflow/.venv/bin/python -B live/motion_pose_check.py --person       the stored motions against the pictures in which a person settled left and right (labels/); asks nobody
+    ... live/motion_pose_check.py --fresh ours-c 1 [clip ...]             run 1 of that model from ViTPose's contact body, asking everything anew (no stored answers); all to fresh.json
 
 Both start from the same cameras, contact frames and 3D body at contact. All of it twice: from the contact body of `--pose vitpose` and from that of
 `--pose ours`, because where the motion starts from matters too. Pulisic once more with the hand-solved cameras (and true times: pulisic-true).
@@ -153,6 +154,40 @@ def person():
     (OUT / "person.json").write_text(json.dumps(out, indent=1))
 
 
+def exchanged(r, by):
+    """One sign per instant: X if the ankles lie nearer to the other leg's of the motion `by`, = if not, . if either lacks one."""
+    A, B = ({round(t, 3): np.array([[np.nan] * 3 if p is None else p for p in q], float) for t, q in zip(x["times"], x["joints"] or [])} for x in (r, by))
+    out = ""
+    for t in sorted(set(A) & set(B)):
+        a, b = (np.linalg.norm(A[t][[15, 16]] - B[t][k], axis=1).mean() for k in ([15, 16], [16, 15]))
+        out += "." if np.isnan([a, b]).any() else "X" if b < a else "="
+    return out
+
+
+def fresh(motion, run, want):
+    """A run of a hosted model from ViTPose's contact body, beside the stored ViTPose motion from the same body."""
+    f = OUT / "fresh.json"
+    sequence.Track.steady, sequence.name, truth = steady, name, score_seq.hand_body()
+    with ProcessPoolExecutor(4, initializer=solve.warm) as pool:
+        list(pool.map(abs, range(8)))
+        for clip in want or CLIPS:
+            folder, film, _ = CLIPS[clip]
+            c, shots = contact(RUNS / folder, "vitpose")
+            views = [dict(shot=v["shot"], frame=v["frame"], range=shots[v["shot"]][:2], camera=v["camera"], score=v["score"]) for v in c.views]
+            seen.pop("sides", None)
+            r = sequence.build(finish.stored_video(ROOT / "video" / film), views, c.found, pool, motion=motion)
+            by = json.loads((OUT / ("%s-from-vitpose-vitpose.seq.json" % clip)).read_text())
+            row = dict(summary(r, seen.get("sides")), exchanged=exchanged(r, by), between=between(by, r))
+            if clip == "pulisic":
+                row["hand"] = against_hand(r, truth)
+            (OUT / ("%s-from-vitpose-%s-%s.seq.json" % (clip, motion, run))).write_text(json.dumps(r))
+            f.write_text(json.dumps({**(json.loads(f.read_text()) if f.is_file() else {}), "%s %s %s" % (clip, motion, run): row}, indent=1))
+            m = r["motion_pose"]
+            print(clip, motion, run, r["verdict"], len(r["times"]), r.get("kicking_foot"), row["peak"], row["drift_cm"], row["exchanged"], r.get("seconds"), m, flush=True)
+            if m["calls_failed"] > m["calls"] / 4:
+                sys.exit("too many calls failed: stopped")
+
+
 def main():
     (OUT / "answers").mkdir(parents=True, exist_ok=True)
     joints.ask, sequence.Track.steady, sequence.name = kept, steady, name
@@ -194,4 +229,4 @@ def main():
 
 
 if __name__ == "__main__":
-    person() if sys.argv[1:] == ["--person"] else main()
+    person() if sys.argv[1:] == ["--person"] else fresh(sys.argv[2], sys.argv[3], sys.argv[4:]) if sys.argv[1:2] == ["--fresh"] else main()

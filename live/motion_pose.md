@@ -66,7 +66,7 @@ Arms: Ronaldo's shot 0 or 4 was renamed in every run but not on any other clip.
 - Run 3 (our body again, asked afresh): exchanged for the first 11 of 46 instants. Foot named left.
 - The person's pictures confirm the exchange in runs 1 and 2. In run 3 none falls in those first 11 instants, so there it rests on ViTPose alone; its one miss there is a tie (22 px either way).
 - Same settings in runs 2 and 3, opposite feet. The hosted answers are not repeatable: 7 of 24 crops asked twice came back 1 to 4 px different. The code itself repeats exactly on stored answers.
-- Inferred: `steady` only sees a jump. When the legs pass each other the wrong path is as smooth as the right one, so the cross goes through. `name` then says left once for the whole window, which cannot mend legs that cross in the middle.
+- Inferred then; a replay found more, see the last section: `steady` only sees a jump. When the legs pass each other the wrong path is as smooth as the right one, so the cross goes through. `name` then says left once for the whole window, which cannot mend legs that cross in the middle.
 
 ## Pulisic against the hand-marked 3D body
 
@@ -99,6 +99,59 @@ With two views ours keeps the kicking ankle better. With five they are level. In
 - Only stored runs were used, no full paid run.
 - No setting was changed after seeing scores. The person threshold (0.05), the 20 s and the 32 calls were chosen before. The two starting bodies, the third Yamal run and the check against the person's pictures were added after the first results.
 - One fix was made during the measuring: a flag that could not be written into the event stopped the run on Ronaldo. It changed no joint.
-- To revisit: a later training (`kick_pose_v10`, c) had no leg swaps on the Yamal pictures, against run C's 2 of 25, but it is one training. It was not tried here.
+- To revisit: a later training (`kick_pose_v10`, c) had no leg swaps on the Yamal pictures, against run C's 2 of 25, but it is one training. Tried since: last section.
 
 Repeat: `live/motion_pose_check.py` (all clips), then `live/motion_pose_check.py --person`.
+
+# The same with training c (added later on 2026-12-24)
+
+**Verdict: c does not cure it. On Lamine Yamal its 3D legs are exchanged mid-kick in three runs of three, like run C's.** Three runs each cannot show that c is better or worse than run C. ViTPose stays.
+
+Switch: `--motion-pose ours-c` (`kick_pose_v10`, training c). `vitpose` stays the default and `ours` is still run C. After the change, 8 stored runs give the same default events as before, times aside.
+
+## Lamine Yamal, unseen by both, truth: left foot
+
+All from ViTPose's contact body, with nothing changed between runs. Run C's run 1 is the earlier one; the other five are new and were taken in turn. "Exchanged" is against the ViTPose motion from the same body.
+
+| Run | foot | instants with legs exchanged | where | legs right, person's pictures | views renamed (legs) | drift, cm | seconds |
+|---|---|---|---|---|---|---|---|
+| ViTPose | left | reference | | 9 of 9 | 0 | 3.4 | 15 |
+| run C, 1 | left | 14 of 46 | the end, from just after contact | 7 of 9 | 0 | 3.6 | 24 |
+| run C, 2 | left | 11 of 45 | the start | 9 of 9 (none falls in the start) | 2 | 3.4 | 25 |
+| run C, 3 | left | 14 of 46 | the end | 7 of 9 | 0 | 3.4 | 25 |
+| c, 1 | left | 12 of 46, 3 more unknown | the end | 6 of 9 | 0 | 3.7 | 24 |
+| c, 2 | left | 12 of 46, 3 more unknown | the end | 6 of 9 | 0 | 3.6 | 25 |
+| c, 3 | left | 12 of 46, 3 more unknown | the end | 6 of 9 | 0 | 3.7 | 26 |
+
+- All seven name the foot correctly. The foot's speed is read up to contact, so an exchange after contact does not show in it.
+- c's extra miss (`yamal_6_03067`) is a tie, 18 px either way. Without that picture c has 6 of 8 each time, run C 6, 8 and 6.
+- `yamal_8_03741` and `yamal_1_00742` are exchanged in every c run, by 49 and 119 px: not ties. c named the first one correctly when shown the single picture (`kick_pose_v10/README.md`).
+- c repeats itself closely, so its three runs are nearly one test, not three. Run C varies between two outcomes.
+- ViTPose is favoured, as before: the person's marks began as its own.
+
+## Where it goes wrong
+
+Measured for run C only, by replaying its run 1 from stored answers (no calls). In shot 8, from just after contact, **the model itself names the legs the wrong way round in 6 of the last 8 pictures. `steady` then exchanges the other 2 to agree with them.** So the handling did its job, no jumps, and made a mostly wrong stretch wholly wrong. Wrong is judged against ViTPose's names; the person's picture there agrees with ViTPose.
+
+- The other views used (shots 1, 4 and 6) have the legs mostly right after contact, yet the 3D legs still cross. So following the legs in 3D plays a part too. Not looked into.
+- Inferred for c: the same. `steady` also exchanged 2 pictures of shot 8 there, but c's single answers were not kept.
+
+## The other clips, one run each
+
+From ViTPose's contact body. **run C (earlier) / c.** c trained on other frames of the first five; Vinícius was in its validation set.
+
+| Clip | verdict, instants | foot | fastest ankle, m/s | drift, cm | instants exchanged | seconds | pictures from ViTPose |
+|---|---|---|---|---|---|---|---|
+| Pulisic (truth right) | rough 44 / rough 44 | right / right | 10.3 / 9.6 | 3.7 / 3.6 | 0 / 0 | 16 / 24 | 0 / 3 of 48 |
+| Ronaldo (truth right) | rough 8 / refused | right / right | 8.3 / 8.4 | 5.7 / 7.0 | no shared instants | 12 / 23 | 4 / 8 of 63 |
+| Serie A | rough 37 / rough 37 | left / left | 14.8 / 15.2 | 3.9 / 4.6 | 0 / 0 | 19 / 27 | 0 / 1 of 88 |
+| Bellingham | rough 38 / **refused** | right / left | 14.6 / 25.7 | 5.8 / 6.4 | 1 / no shared instants | 21 / 53 | 0 / **201 of 245** |
+| De Bruyne | rough 16 / rough 17 | left / left | 6.0 / 6.4 | 4.8 / 4.4 | 3 / 0 (9 of 17 unknown) | 15 / 20 | 0 / 0 of 60 |
+| Vinícius | refused / refused | none | | | | | 0 / 0 |
+
+- **Bellingham says nothing about c:** the 20 s ran out and most pictures are ViTPose's.
+- Pulisic against the hand-marked body: middle joint 4.8 / 5.1 cm, kicking ankle at worst 7 / 8 cm, instants without it 0 / 3.
+- c's longer times come with calls that failed or ran out of time, on a service shared with a training job. They are not a property of c.
+- One run each, so small differences mean nothing.
+
+3,608 calls, 29 of them failed. No setting was changed. Repeat: `live/motion_pose_check.py --fresh ours-c 1 [clip ...]`, then `--person`.
