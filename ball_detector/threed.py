@@ -12,6 +12,7 @@ CUT, CROP = 0.3, False      # TAG ending in "crop": the detector gets the same c
 
 class Detector:
     """Stands in for ball.Sam."""
+    name, side = "the detector", None                       # live/ball.py asks for these since 24 December
     def __init__(self, tag): self.model, self.keep, self.calls, self.lock = json.loads((HERE / "work/answers" / tag / "_model.json").read_text())["model"], HERE / "work/answers" / tag / "3d", 0, threading.Lock(); self.keep.mkdir(parents=True, exist_ok=True)
     def balls(self, picture):
         jpg = cv2.imencode(".jpg", picture, [cv2.IMWRITE_JPEG_QUALITY, 92])[1].tobytes(); f = self.keep / (hashlib.sha1(jpg).hexdigest()[:20] + ".json")
@@ -34,7 +35,7 @@ def call(model, jpg):
 
 
 def find(look, picture, foot, det):
-    h, w = picture.shape[:2]; grey = cv2.cvtColor(picture, cv2.COLOR_BGR2GRAY); look["grey"] = grey if (w, h) == (1920, 1080) else cv2.resize(grey, (1920, 1080)); look["found"], look["seen"], look["crop"] = [], 0, ball.window(look, foot, (1920, 1080)); V, ppm = look["view"], look["view"].ppm
+    h, w = picture.shape[:2]; grey = cv2.cvtColor(picture, cv2.COLOR_BGR2GRAY); look["grey"] = grey if (w, h) == (1920, 1080) else cv2.resize(grey, (1920, 1080)); look["found"], look["seen"], look["crop"], look["by"] = [], 0, ball.window(look, foot, (1920, 1080)), det.name; V, ppm = look["view"], look["view"].ppm
     if CROP:
         if look["crop"] is None: return
         x0, y0, x1, y1 = [int(round(v * k)) for v, k in zip(look["crop"], (w / 1920, h / 1080) * 2)]; balls = [dict(d, box=[d["box"][0] + x0, d["box"][1] + y0, d["box"][2] + x0, d["box"][3] + y0]) for d in det.balls(picture[y0:y1, x0:x1])]
