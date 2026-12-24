@@ -1,23 +1,16 @@
-# kick-pose-v3: plan, written 2026-12-23 before any training
+# kick-pose-v3: plan, rewritten 2026-12-23 before any training
 
-**Question:** were v1 and v2 worse than the stock model because training did not start from the stock pose model's weights?
-Neither run named a starting checkpoint, and the API marked both models `fromScratch: true`.
+**Question:** does a hosted training work if it really starts from the stock pose weights?
+The first route, naming the stock model as `checkpoint`, was refused (403, see `README.md`). This is the second route. **Status: stopped at step 2.** Four uploads were accepted but none became usable (`upload.md`), so steps 3 and 4 have not happened.
 
-## The one change
+## Route
 
-The training call also sends `checkpoint = microsoft/coco-pose-detection-17-rfdetr-keypoint-preview-t1`.
+1. Build the stock pose weights in our 20-joint skeleton, no training (`bundle.py`). Done and checked.
+2. Upload them as the model `kick-pose-v3-start` in the project `kick-pose-v2`, not tied to a version (`upload.py`).
+3. Compare hosted and local joints on 5 training pictures. If they do not match, stop.
+4. One training of `kick-pose-v2` version 1 with `checkpoint` set to the uploaded model. Everything else as v2: 203 / 21 / 22 pictures, 20 joints, 50 epochs, early stopping off, no augmentation, same recipe. One run at most.
 
-- **Why this one:** it is the stock pose model v1 and v2 were compared with, called by this same ID for every stock answer. If its knowledge carries over, this is the knowledge we measured.
-- **The alternative** seen in the documentation is the short name `rfdetr-keypoint-preview`, the general name of the same preview model for inference. Not used: it is also the model type, so a run naming it could not be told from the default. Whether both are the same weights was not checked.
-- The API reference allows "a public model ID, or one from this workspace". Whether this ID counts, and whether a 17-joint model may start a 20-joint one, is not known.
-- **If the call is refused, the request and answer are recorded and nothing else is started.** One run at most.
-
-## The same as v2
-
-The data is not uploaded again. This is a second training on the **same dataset version** (`kick-pose-v2`, version 1): 246 pictures, 203 train, 21 validation, 22 test, 20 joints.
-Before training, the version's export is compared with v2's label files: names, order, positions, flags, split.
-Same model type, 50 epochs, early stopping off, no augmentation, same recipe (`rf.py` stops if it differs from v2's). `manifest.json` is v2's.
-The 31 Pulisic front pictures and 25 Ronaldo test frames stay out. Hand marks are used for scoring only.
+The 31 Pulisic front pictures and 25 Ronaldo test frames are never uploaded. Hand marks are used for scoring only.
 
 ## Measures: v2's rules, unchanged
 
@@ -30,15 +23,18 @@ The detection is the highest-scoring one whose own box overlaps his box by at le
 - **Bunching** on B's pictures: distance of wrists and ankles from the model's own hip centre over the labelled distance, median. 1 = right.
 - **Better / worse** only if the 90% interval of the paired difference (4000 resamples of whole pictures) is wholly on one side of 0.
 
-## What would count
+## Pass mark
 
-Known: A ankles stock 4.0, v1 24.5, v2 29.6. Bunching stock 0.97, v1 0.69, v2 0.69.
+All three:
 
-| result | rule |
-|---|---|
-| **The starting weights were the problem** | A, all ankles: v3's median at most 2 points above stock's (at most 6.0), **and** bunching (wrists and ankles together) between 0.90 and 1.10 |
-| **They were part of it** | not the above, but v3 is "better" than v2 on A's ankles **or** on B's shoulders to ankles, and "worse" on neither |
-| **No sign that they mattered** | anything else |
+| | v2 | needed |
+|---|---|---|
+| Keypoint mAP50 on validation, epochs 1 to 5 | 0.02 to 0.4 | well above zero: at least 10 in one of them (laptop run from pose weights: 87 at epoch 3) |
+| Reach, wrists and ankles, B (n = 76) | 0.69 | 0.90 to 1.10 |
+| A ankles, hand marks (n = 24) | 29.6 | at most 6.0 (stock 4.0) |
 
-If the API takes the call but does not show that the checkpoint was used, a poor result says nothing about the starting weights, and the README must say so.
+- Only the first: the weights were used, but training still harms the unseen angle.
+- Not even the first: the uploaded weights were probably not used. Then nothing is learned about the starting weights.
+- The laptop's own fine-tune did not pass all three: reach 0.83, hand-marked ankles 13.9. So a pass is not expected for certain.
+
 One run each, one held-out clip, chance between runs not measured.

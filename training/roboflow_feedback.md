@@ -31,3 +31,22 @@ for this note. Links in `research.md`.
 ## Limits to note
 
 13. The platform offers the keypoint preview at X Large only, and it is a preview that may change.
+
+## Starting weights for a keypoint fine-tune (2026-12-23)
+
+14. **For the RF-DETR Preview keypoint model we found no way to start a hosted training from the stock COCO pose model.**
+    - API: naming the stock pose model as `checkpoint` gives a 403, because it belongs to another workspace.
+    - App: "Train from Public Checkpoint" is greyed out ("No public checkpoints available for this model type"). The app's
+      RF-DETR Pose card has the same three checkpoint options, with public and previous checkpoints greyed out.
+    - We did not find in the docs whether "COCO pretrained weights" means pose weights or detection weights for this model.
+    - What the curves show: the same pictures, started through the API and from the app, both sit under 0.5% keypoint mAP50 for
+      the first 7 epochs. The open-source package on a laptop, from the pose weights, was at 87% by epoch 3. So the hosted Preview
+      runs behave as if they did not start with pose knowledge. We have not seen which weights they load.
+    - RF-DETR Pose, trained from the app on the same pictures, reached 89% by epoch 5. That run then failed at export
+      (`ONNX verification failed for sigmas: max abs difference 0.0107421875 > 0.001`), so there was no model to use.
+15. **Uploading our own keypoint weights does not work, and the reason is hard to see (2026-12-23).** The docs list
+    `rfdetr-keypoint-preview` as uploadable. Four uploads of the stock pose weights in our 20-joint skeleton were accepted (200) and
+    none became usable.
+    - Tied to a version: the record says failed, `max() iterable argument is empty`. That does not say what to change in the file.
+    - Tied to the workspace: the model is listed, inference answers 404, and no error is shown anywhere we could find.
+    - Using it as a `checkpoint` gives a 400, "is not trained".

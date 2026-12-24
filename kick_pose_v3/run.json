@@ -94,5 +94,208 @@
   "valid": 21,
   "test": 22
  },
- "hosted_inference_calls": 0
+ "hosted_inference_calls": 0,
+ "upload_attempt": {
+  "date": "2026-12-23",
+  "status": "refused by our own key helper, nothing reached Roboflow",
+  "http": 403,
+  "request": {
+   "method": "POST",
+   "host": "api.roboflow.com",
+   "path": "/3d-sports/models/prepareUpload",
+   "query": {
+    "modelType": "rfdetr-keypoint-preview",
+    "modelName": "kick-pose-v3-start",
+    "projectIds": "kick-pose-v2",
+    "nocache": "true"
+   }
+  },
+  "answer": {
+   "error": "call not in the allowlist for the Roboflow SDK",
+   "keyhelper": true
+  },
+  "note": "first try only; see upload_done"
+ },
+ "upload_done": {
+  "date": "2026-12-23",
+  "listed_as": "3d-sports/kick-pose-v3-start",
+  "request": {
+   "method": "POST",
+   "host": "api.roboflow.com",
+   "path": "/3d-sports/models/prepareUpload",
+   "query": {
+    "modelType": "rfdetr-keypoint-preview",
+    "modelName": "kick-pose-v3-start",
+    "projectIds": "kick-pose-v2",
+    "nocache": "true"
+   }
+  },
+  "status": 200,
+  "answer_fields": [
+   "url"
+  ],
+  "put_status": 200,
+  "sent": true
+ },
+ "training_from_upload": [
+  {
+   "at": "2026-12-23T18:06:15-0800",
+   "method": "POST",
+   "path": "/3d-sports/kick-pose-v2/1/v2/trainings",
+   "body": {
+    "modelType": "rfdetr-keypoint-preview",
+    "checkpoint": "3d-sports/kick-pose-v3-start",
+    "epochs": 50,
+    "trainRecipe": {
+     "schema_version": 1,
+     "input": {
+      "width": 576,
+      "height": 576,
+      "resize": {
+       "enabled": false,
+       "format": "Stretch to",
+       "width": 576,
+       "height": 576
+      },
+      "resolution": 576,
+      "splits": [
+       "train",
+       "valid",
+       "test"
+      ]
+     },
+     "online_preprocessing": [],
+     "online_augmentation": {
+      "splits": [
+       "train"
+      ],
+      "steps": []
+     },
+     "source_version": {
+      "dataset_id": "WfBw6AiYBumK5vUyl5KJ",
+      "version_id": "1",
+      "baked_preprocessing": {
+       "auto-orient": {
+        "enabled": true
+       },
+       "resize": {
+        "enabled": true,
+        "width": 576,
+        "height": 576,
+        "format": "Stretch to"
+       }
+      },
+      "baked_augmentation": {},
+      "assertions": {
+       "resize_baked": true,
+       "augmentation_baked": false
+      }
+     },
+     "hyperparameters": {
+      "early_stopping": false,
+      "epochs": 50
+     }
+    }
+   },
+   "status": 400,
+   "answer": {
+    "error": {
+     "message": "Model \"kick-pose-v3-start\" is not trained. Please train the model first.",
+     "checkpoint": "3d-sports/kick-pose-v3-start"
+    }
+   }
+  }
+ ],
+ "other_uploads": {
+  "version2_fixed": {
+   "at": "2026-12-24T02:09:13+00:00",
+   "method": "GET",
+   "path": "/3d-sports/kick-pose-v2/2/uploadModel",
+   "query": {
+    "modelType": "rfdetr-keypoint-preview",
+    "nocache": "true"
+   },
+   "status": 200,
+   "answer_fields": [
+    "url"
+   ],
+   "put_status": 200,
+   "put_at": "2026-12-24T02:09:25+00:00"
+  },
+  "version3_stray": {
+   "at": "2026-12-24T02:18:17+00:00",
+   "method": "GET",
+   "path": "/3d-sports/kick-pose-v2/3/uploadModel",
+   "query": {
+    "modelType": "rfdetr-keypoint-preview",
+    "nocache": "true"
+   },
+   "status": 200,
+   "answer_fields": [
+    "url"
+   ],
+   "put_status": 200,
+   "put_at": "2026-12-24T02:18:22+00:00"
+  },
+  "workspace_fixed": {
+   "at": "2026-12-24T02:17:51+00:00",
+   "method": "POST",
+   "path": "/3d-sports/models/prepareUpload",
+   "query": {
+    "modelType": "rfdetr-keypoint-preview",
+    "modelName": "kick-pose-v3-start-b",
+    "projectIds": "kick-pose-v2",
+    "nocache": "true"
+   },
+   "status": 200,
+   "put_status": 200,
+   "put_at": "2026-12-24T02:17:57+00:00"
+  },
+  "last_state": {
+   "at": "2026-12-24T04:46:54+00:00",
+   "1 workspace, stray line": {
+    "listed": true,
+    "train": {},
+    "record": [],
+    "http": 404,
+    "answer": "{\"message\":\"Requested Roboflow resource not found. Make sure that workspace, project or model you referred in request exists.\"}"
+   },
+   "2 workspace, fixed (A)": {
+    "listed": true,
+    "train": {},
+    "record": [],
+    "http": 404,
+    "answer": "{\"message\":\"Requested Roboflow resource not found. Make sure that workspace, project or model you referred in request exists.\"}"
+   },
+   "3 version, stray line (B)": {
+    "listed": true,
+    "train": {
+     "status": "failed"
+    },
+    "record": {
+     "id": "d05463fc128bd8ecf2ac",
+     "jobType": "external-upload",
+     "status": "failed",
+     "end": 1798078866475
+    },
+    "http": 404,
+    "answer": "{\"message\":\"Requested Roboflow resource not found. Make sure that workspace, project or model you referred in request exists.\"}"
+   },
+   "4 version, fixed": {
+    "listed": true,
+    "train": {
+     "status": "failed"
+    },
+    "record": {
+     "id": "62564772932b7c2e89ca",
+     "jobType": "external-upload",
+     "status": "failed",
+     "end": 1798078361990
+    },
+    "http": 404,
+    "answer": "{\"message\":\"Requested Roboflow resource not found. Make sure that workspace, project or model you referred in request exists.\"}"
+   }
+  },
+  "version_exception": "max() iterable argument is empty"
+ }
 }
