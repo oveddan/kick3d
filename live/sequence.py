@@ -1,7 +1,7 @@
 """Step 7: a short 3D sequence through the kick, from the same views as the one 3D body at contact.
 
     build(video, views, body, pool) -> the body3d_seq event (plain dict). It refuses rather than guess.
-    build(..., motion="ours")       the same with the joints of our hosted RF-DETR Pose (`Hosted`; motion_pose.md)
+    build(..., motion="ours")       the same with the joints of our hosted RF-DETR Pose (`Hosted`; motion_pose.md); "ours-c": a later training of it
 
 1. camera   cam/ptz_track.py: a camera for every picture, from the contact camera. Position and lens are held; turn and zoom follow the background.
 2. joints   ViTPose (or our hosted model) on the pictures used, the box from the joints of the picture before it (`follow`).
@@ -46,6 +46,8 @@ TRUSTED = 0.03                  # metres: a view whose middle miss is larger tha
 GAP = 3.01                      # new pictures: joints are not filled in over a longer hole in a view
 HOSTED_WAIT = 20.0              # seconds from the start of the step: after that ViTPose draws what our hosted model has not
 HOSTED_AT_ONCE = 32             # calls to it under way at the same time, as in ball.py
+HOSTED_MODELS = {"ours": (pose.OURS, pose.LABEL["ours"]),         # run C
+                 "ours-c": ("3d-sports/kick-pose-v10-2-rfdetr-keypoint-two-stage-t1", "RF-DETR Pose, fine-tuned (training c)")}      # kick_pose_v10/README.md
 SAME_PLACE = 3.0                # metres: two cameras nearer than this are one direction
 
 
@@ -71,7 +73,8 @@ class Hosted:
     """The motion's joints from our fine-tuned RF-DETR Pose at Roboflow: four turned crops a picture, as at contact. A picture it cannot do (a call
     failed twice, nobody found, or the time is up) goes to ViTPose instead. Counts everything, for the event."""
 
-    def __init__(self):
+    def __init__(self, motion="ours"):
+        self.motion, (self.model, self.name) = motion, HOSTED_MODELS[motion]
         self.until, self.gate, self.lock = time.time() + HOSTED_WAIT, threading.Semaphore(HOSTED_AT_ONCE), threading.Lock()
         self.n = dict(calls=0, calls_failed=0, pictures=0, from_vitpose=0)
         self.why, self.chosen = {}, []
@@ -88,7 +91,7 @@ class Hosted:
                     raise pose.PoseError("time up")
                 self.add("calls")
                 try:
-                    return pose.ask(crop, timeout=min(8, max(1, left)), tries=1, model=pose.OURS, score=pose.SCORE_OURS)
+                    return pose.ask(crop, timeout=min(8, max(1, left)), tries=1, model=self.model, score=pose.SCORE_OURS)
                 except pose.PoseError:
                     self.add("calls_failed")
                     if last:
@@ -110,7 +113,7 @@ class Hosted:
 
     def facts(self):
         """not_first: pictures in which another answer than the best-ranked one carried on from the picture before; rejected: none did."""
-        return dict(pose="ours", pose_name=pose.LABEL["ours"], **self.n, vitpose_why=self.why, not_first=sum(i > 0 and not bad for i, bad in self.chosen),
+        return dict(pose=self.motion, pose_name=self.name, **self.n, vitpose_why=self.why, not_first=sum(i > 0 and not bad for i, bad in self.chosen),
                     rejected=sum(bad for _, bad in self.chosen), toes_from="ViTPose whole-body (this model has no toes)")
 
 
@@ -742,10 +745,10 @@ def refuse(why, views=(), **more):
 
 
 def build(video, views, body, pool, fps=None, true=None, motion="vitpose"):
-    """`make`, with the joints from ViTPose or, with motion="ours", from our hosted model; then the event also says so, in `motion_pose`."""
+    """`make`, with the joints from ViTPose or, with a motion of HOSTED_MODELS, from our hosted model; then the event also says so, in `motion_pose`."""
     if motion == "vitpose":
         return make(video, views, body, pool, fps, true)
-    hosted = Hosted()
+    hosted = Hosted(motion)
     return dict(make(video, views, body, pool, fps, true, hosted), motion_pose=hosted.facts())
 
 
