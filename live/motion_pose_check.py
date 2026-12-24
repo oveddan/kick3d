@@ -118,38 +118,41 @@ def against_hand(r, truth):
                 ankle_missing=int(np.isnan(a).sum()), fastest=q(np.nanmax, np.where((t > -0.10) & (t <= 0.02), v, np.nan)))
 
 
-def person():
+def by_person(clip, r):
     """The 3D legs drawn into each picture whose left and right a person settled (labels/track_check): do left knee and ankle lie on his left ones?"""
     names = {"yamal": "yamal", "pulisic": "pulisic", "ronaldo": "ronaldo", "seriea": "seriea", "bellingham": "yfb", "debruyne": "rnvd", "vinicius": "pfof"}
     pictures = {p["id"]: p for p in json.loads((ROOT / "labels/pictures.json").read_text())["pictures"]}
     settled = json.loads((ROOT / "labels/track_check/results.json").read_text())["truth"]
+    cap = cv2.VideoCapture(str(ROOT / "video" / CLIPS[clip][1]))
+    k, rows = np.array([1920 / cap.get(3), 1080 / cap.get(4)]), []
+    for i in sorted(settled):
+        p = pictures[i]
+        if p["clip"] != names[clip] or "legs" not in settled[i] or not r["joints"]:
+            continue
+        for v in r["views"]:
+            near = [(abs(x - p["frame"]), n) for n, x in enumerate(v.get("frames") or []) if x is not None]
+            if not near or min(near)[0] > 1:
+                continue
+            n = min(near)[1]
+            c, mark = v["cameras"][n], json.loads((ROOT / "labels/corrections" / (i + ".json")).read_text())["joints"]
+            view = sequence.body3d.View(dict(shot="", people=[], camera=dict(position=c[:3], rotation=np.reshape(c[3:12], (3, 3)), focal=c[12], k1=c[13])))
+            e = np.zeros(2)
+            for l, q in ((13, "knee"), (15, "ankle")):
+                a, b = r["joints"][n][l], r["joints"][n][l + 1]
+                x, y = (mark.get(side + q, {}).get("xy") for side in ("left_", "right_"))
+                if a and b and x and y:
+                    z, x, y = view.px(np.array([a, b], float)), np.array(x) * k, np.array(y) * k
+                    e += np.linalg.norm(z[0] - x) + np.linalg.norm(z[1] - y), np.linalg.norm(z[0] - y) + np.linalg.norm(z[1] - x)
+            if e.any():
+                rows.append(dict(picture=i, t=r["times"][n], right=bool(e[0] < e[1]), as_named_px=round(e[0]), exchanged_px=round(e[1])))
+    return rows
+
+
+def person():
     out = {}
-    for clip, (_, film, _) in CLIPS.items():
-        cap = cv2.VideoCapture(str(ROOT / "video" / film))
-        k = np.array([1920 / cap.get(3), 1080 / cap.get(4)])
+    for clip in CLIPS:
         for f in sorted(OUT.glob("%s-from-*.seq.json" % clip)):
-            r, rows = json.loads(f.read_text()), []
-            for i in sorted(settled):
-                p = pictures[i]
-                if p["clip"] != names[clip] or "legs" not in settled[i] or not r["joints"]:
-                    continue
-                for v in r["views"]:
-                    near = [(abs(x - p["frame"]), n) for n, x in enumerate(v.get("frames") or []) if x is not None]
-                    if not near or min(near)[0] > 1:
-                        continue
-                    n = min(near)[1]
-                    c, mark = v["cameras"][n], json.loads((ROOT / "labels/corrections" / (i + ".json")).read_text())["joints"]
-                    view = sequence.body3d.View(dict(shot="", people=[], camera=dict(position=c[:3], rotation=np.reshape(c[3:12], (3, 3)), focal=c[12], k1=c[13])))
-                    e = np.zeros(2)
-                    for l, q in ((13, "knee"), (15, "ankle")):
-                        a, b = r["joints"][n][l], r["joints"][n][l + 1]
-                        x, y = (mark.get(side + q, {}).get("xy") for side in ("left_", "right_"))
-                        if a and b and x and y:
-                            z, x, y = view.px(np.array([a, b], float)), np.array(x) * k, np.array(y) * k
-                            e += np.linalg.norm(z[0] - x) + np.linalg.norm(z[1] - y), np.linalg.norm(z[0] - y) + np.linalg.norm(z[1] - x)
-                    if e.any():
-                        rows.append(dict(picture=i, t=r["times"][n], right=bool(e[0] < e[1]), as_named_px=round(e[0]), exchanged_px=round(e[1])))
-            out[f.name[:-9]] = rows
+            rows = out[f.name[:-9]] = by_person(clip, json.loads(f.read_text()))
             print(f.name[:-9], "%d of %d" % (sum(x["right"] for x in rows), len(rows)), "wrong:", [(x["picture"], x["t"], x["as_named_px"], x["exchanged_px"]) for x in rows if not x["right"]])
     (OUT / "person.json").write_text(json.dumps(out, indent=1))
 
