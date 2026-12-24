@@ -67,7 +67,7 @@ The decision model never missed the kick in the coarse pass (its jump came 0 to 
 - Building this cost $6.33 of outside models, over the $6 budget. Assumes a 105 x 68 m pitch, a 16:9 picture, and one main kick per shot.
 
 ## Which pose model, and left and right (2026-12-23)
-`--pose rfdetr` (default, hosted), `--pose vitpose` (ViTPose+ huge, on this machine) or `--pose ours` (RF-DETR Pose fine-tuned on our pictures, hosted; its events say `ours`, "RF-DETR Pose, fine-tuned"). If the ViTPose service or our model does not answer, the `joints` event says so and stock RF-DETR is used. The toes, and every joint of step 7, come from the ViTPose service whichever is chosen. All three on every stored run: `pose_models.md`.
+`--pose rfdetr` (default, hosted), `--pose vitpose` (ViTPose+ huge, on this machine) or `--pose ours` (RF-DETR Pose fine-tuned on our pictures, hosted; its events say `ours`, "RF-DETR Pose, fine-tuned"). If the ViTPose service or our model does not answer, the `joints` event says so and stock RF-DETR is used. The toes, and every joint of step 7, come from the ViTPose service whichever is chosen. `--motion-pose ours` takes step 7's joints from our model instead (not the toes): slower, and on Lamine Yamal its legs cross, so it is off (`motion_pose.md`). All three on every stored run: `pose_models.md`.
 
 On the page, a live run has a small select for this; the server starts it at `KICK3D_POSE`. The measurements below are from before `ours`.
 

@@ -3,7 +3,7 @@
 **Verdict: show our fine-tune as a switch; keep ViTPose as the demo default.** Ours is clearly better than stock RF-DETR and steadier than ViTPose on Lamine Yamal, the only clip it never saw. But ViTPose is better or equal on Ronaldo, Serie A and Bellingham, takes about half the time or less, and gives a cleaner kicking foot around contact on Pulisic.
 
 - `--pose ours`: RF-DETR Pose, COCO's 17 joints, hosted at Roboflow (`kick_pose_v7`, run C).
-- **What it does not do:** toes always come from the local ViTPose service, and so do all joints of the motion (step 7). The switch changes the joints and the 3D body at contact, and the body the motion starts from. The demo needs the ViTPose service either way.
+- **What it does not do:** toes always come from the local ViTPose service, and so do all joints of the motion (step 7) unless `--motion-pose ours` is given. That was measured on 2026-12-24 and is not the default: on Lamine Yamal the legs cross (`motion_pose.md`). `--pose` changes the joints and the 3D body at contact, and the body the motion starts from. The demo needs the ViTPose service either way.
 
 **Unfair in our favour:** run C trained on pictures from Pulisic, Ronaldo, Serie A, Bellingham and De Bruyne, with Vinícius as validation. **Only Lamine Yamal is unseen.** ViTPose was trained on none of them. Our labels came largely from ViTPose, so agreeing with it proves little.
 
@@ -67,4 +67,4 @@ Ours takes 1.0 to 2.1 s for a clip's joints, ViTPose 0.4 to 0.8 s, both with toe
 - The person threshold is 0.05 (stock 0.10). The right man scored 0.54 to 0.90 in these runs, so the low threshold was not needed here.
 - If the hosted model does not answer, stock RF-DETR is used and the `joints` event says so.
 - The page and the model choice were tested with stored events. No full paid run was made with `--pose ours`.
-- To revisit: use ours inside the motion too; score it on a second unseen clip.
+- To revisit: score it on a second unseen clip. Ours inside the motion has been tried since: `motion_pose.md`.

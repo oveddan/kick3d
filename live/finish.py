@@ -13,8 +13,9 @@ BALL_WAIT = 30              # seconds: a ball that is not there by then is given
 
 
 class Finish:
-    def __init__(self, note, pose="rfdetr"):
-        """`pose`: which model draws the joints, "rfdetr" or "vitpose" (see joints.py)."""
+    def __init__(self, note, pose="rfdetr", motion="vitpose"):
+        """`pose`: which model draws the joints at contact (see joints.py); `motion`: which draws those of step 7, "vitpose" or "ours"."""
+        self.motion = motion
         self.pose, self.asked = pose, []
         self.note, self.views, self.left_out, self.lock = note, [], [], threading.Lock()
 
@@ -80,13 +81,13 @@ class Finish:
 
     def sequence(self, video, shots, pool):
         """Step 7, after `body`. `shots`: [start, end, ...] of every shot; `pool`: camera workers. Always emits one body3d_seq event. Never raises.
-        The joints come from ViTPose whatever model step 5 used."""
+        The joints come from ViTPose whatever model step 5 used, unless `motion` is "ours" (motion_pose.md)."""
         t = time.time()
         self.note("body3d_seq_started")
         try:
             import sequence
             views = [dict(shot=v["shot"], frame=v["frame"], range=shots[v["shot"]][:2], camera=v["camera"], score=v["score"]) for v in self.views]
-            r = sequence.build(video, views, self.found, pool)
+            r = sequence.build(video, views, self.found, pool, motion=self.motion)
         except Exception as error:  # noqa: BLE001
             r = dict(verdict="refused", why=["failed: %s" % str(error)[:200]], names=joints.NAMES, times=[], joints=None, views=[], checks={})
         self.note("body3d_seq", **{**r, "seconds": round(time.time() - t, 2)})
@@ -146,7 +147,7 @@ def stored_video(path):
     return v
 
 
-def from_run(folder, out, pose="rfdetr", sequence=False, video=None, ball=False, ball_finder="sam3", ball_centre="centroid"):
+def from_run(folder, out, pose="rfdetr", sequence=False, video=None, ball=False, ball_finder="sam3", ball_centre="centroid", motion="vitpose"):
     """Only steps 5 to 8, on the pictures, boxes and cameras a finished run left in `folder`. Costs nothing on the outside models
     (the ball asks SAM 3, our detector or both at Roboflow, through the key helper). Steps 7 and 8 need the video too: `video`, or the one named in the run's recorded.jsonl."""
     from concurrent.futures import ThreadPoolExecutor
@@ -184,7 +185,7 @@ def from_run(folder, out, pose="rfdetr", sequence=False, video=None, ball=False,
             f.write(json.dumps(e) + "\n")
         cuts = [e for e in old if e["step"] == "cuts"][-1]
         contact = {e["shot"]: e["frame"] for e in old if e["step"] == "contact"}
-        finish = Finish(emit, pose)
+        finish = Finish(emit, pose, motion)
         with ThreadPoolExecutor(16) as pool:
             for e in [e for e in old if e["step"] == "camera" and e["accepted"]]:
                 n = e["shot"]

@@ -1,9 +1,10 @@
 """Step 7: a short 3D sequence through the kick, from the same views as the one 3D body at contact.
 
     build(video, views, body, pool) -> the body3d_seq event (plain dict). It refuses rather than guess.
+    build(..., motion="ours")       the same with the joints of our hosted RF-DETR Pose (`Hosted`; motion_pose.md)
 
 1. camera   cam/ptz_track.py: a camera for every picture, from the contact camera. Position and lens are held; turn and zoom follow the background.
-2. joints   ViTPose on the pictures used, the box from the joints of the picture before it (`follow`).
+2. joints   ViTPose (or our hosted model) on the pictures used, the box from the joints of the picture before it (`follow`).
 3. clock    A repeated picture does not move a view's clock on (`clock`). Each view then has one speed, constant over the window, and a small shift
             of its contact instant: those at which the lines of sight of all views meet best (`speeds`).
 4. body     The two ankles (knees, wrists, ...) are followed together through the window (`bodies`). Which is the left one is said once, for the whole
@@ -43,6 +44,8 @@ DENSE, SPARSE = 6, 3            # every picture within DENSE of contact, further
 WORST_VIEW = 0.13               # metres: a view whose middle miss is larger is left out
 TRUSTED = 0.03                  # metres: a view whose middle miss is larger than this counts for less, in proportion
 GAP = 3.01                      # new pictures: joints are not filled in over a longer hole in a view
+HOSTED_WAIT = 20.0              # seconds from the start of the step: after that ViTPose draws what our hosted model has not
+HOSTED_AT_ONCE = 32             # calls to it under way at the same time, as in ball.py
 SAME_PLACE = 3.0                # metres: two cameras nearer than this are one direction
 
 
@@ -64,9 +67,56 @@ def differ(a, b, tall):
     return d / 12 / tall
 
 
-def follow(pictures, order, box, first=None, asker=pose.look_vitpose, turns=None):
+class Hosted:
+    """The motion's joints from our fine-tuned RF-DETR Pose at Roboflow: four turned crops a picture, as at contact. A picture it cannot do (a call
+    failed twice, nobody found, or the time is up) goes to ViTPose instead. Counts everything, for the event."""
+
+    def __init__(self):
+        self.until, self.gate, self.lock = time.time() + HOSTED_WAIT, threading.Semaphore(HOSTED_AT_ONCE), threading.Lock()
+        self.n = dict(calls=0, calls_failed=0, pictures=0, from_vitpose=0)
+        self.why, self.chosen = {}, []
+
+    def add(self, what, more=1):
+        with self.lock:
+            self.n[what] += more
+
+    def ask(self, crop):
+        for last in (False, True):
+            with self.gate:
+                left = self.until - time.time()
+                if left <= 0:
+                    raise pose.PoseError("time up")
+                self.add("calls")
+                try:
+                    return pose.ask(crop, timeout=min(8, max(1, left)), tries=1, model=pose.OURS, score=pose.SCORE_OURS)
+                except pose.PoseError:
+                    self.add("calls_failed")
+                    if last:
+                        raise
+
+    def look(self, picture, box):
+        self.add("pictures")
+        try:
+            r = pose.look(picture, box, self.ask, pose.SCORE_OURS)
+            if r["people"]:
+                return dict(r, people=[dict(p, least=pose.SCORE_OURS) for p in r["people"]])
+            why = "nobody found"
+        except pose.PoseError as error:
+            why = str(error)[:100]
+        with self.lock:
+            self.n["from_vitpose"] += 1
+            self.why[why] = self.why.get(why, 0) + 1
+        return pose.look_vitpose(picture, box)
+
+    def facts(self):
+        """not_first: pictures in which another answer than the best-ranked one carried on from the picture before; rejected: none did."""
+        return dict(pose="ours", pose_name=pose.LABEL["ours"], **self.n, vitpose_why=self.why, not_first=sum(i > 0 and not bad for i, bad in self.chosen),
+                    rejected=sum(bad for _, bad in self.chosen), toes_from="ViTPose whole-body (this model has no toes)")
+
+
+def follow(pictures, order, box, first=None, asker=pose.look_vitpose, turns=None, chosen=None):
     """The same player from picture to picture. pictures: {offset: picture}; order: offsets outwards from contact; box: his box at order[0].
-    turns, if given, is filled with how the crop was turned for each. -> ({offset: (xy, conf)}, why it stopped or None)"""
+    turns, if given, is filled with how the crop was turned for each; chosen, a list, with (which of the people, was it rejected). -> ({offset: (xy, conf)}, why it stopped or None)"""
     out, last, before, tall, weak = {}, first, None, None, 0
     for k in order:
         people = asker(pictures[k], [float(v) for v in box])["people"]
@@ -75,9 +125,11 @@ def follow(pictures, order, box, first=None, asker=pose.look_vitpose, turns=None
             tall = tall or np.linalg.norm(np.ptp(last[5:], 0))
             p = min(people, key=lambda p: differ(p["xy"], guess, tall) - 0.3 * p["score"])
             jump, size = differ(p["xy"], guess, tall), np.linalg.norm(np.ptp(p["xy"][5:], 0)) / tall
-            bad = p["score"] < 0.35 or jump > 0.35 or not 0.4 < size < 2.2
+            bad = p["score"] < p.get("least", 0.35) or jump > 0.35 or not 0.4 < size < 2.2
         else:
-            p, bad = people[0], people[0]["score"] < 0.35
+            p, bad = people[0], people[0]["score"] < people[0].get("least", 0.35)
+        if chosen is not None:
+            chosen.append((next(i for i, q in enumerate(people) if q is p), bool(bad)))
         if turns is not None:
             turns[k] = p["turn"]
         weak = weak + 1 if bad else 0
@@ -573,7 +625,8 @@ def name(T, at, times, fps, J):
 class Shot:
     """Pictures, cameras and joints of one view around contact; offsets are pictures from the contact frame."""
 
-    def __init__(self, video, v, body, fps, pool):
+    def __init__(self, video, v, body, fps, pool, hosted=None):
+        self.hosted = hosted
         self.video, self.v, self.fps, self.pool, self.shot, self.contact = video, v, fps, pool, v["shot"], v["frame"]
         self.lo, self.hi = v["range"][0] - v["frame"], v["range"][1] - v["frame"]
         self.start = track.from_json(v["camera"])
@@ -625,7 +678,7 @@ class Shot:
             return self.keep[k]
 
     def people(self, order):
-        """ViTPose along `order` (offsets outwards), going on from the joints already there."""
+        """The pose model along `order` (offsets outwards), going on from the joints already there."""
         side = np.sign(order[-1]) if order else 0
         have = [k for k in self.joints if k * side >= 0]
         if have:
@@ -633,10 +686,26 @@ class Shot:
             first, box = self.joints[k][0], around(*self.joints[k])
         else:
             first, box = None, self.box
-        got, why = follow(self, [k for k in order if k not in self.joints], box, first, turns=self.turns)
+        todo = [k for k in order if k not in self.joints]
+        if self.hosted:
+            got, why = follow(self, todo, box, first, self.hosted.look, chosen=self.hosted.chosen)
+            self.turns.update({k: None for k in got})       # its best turn says nothing about how ViTPose, which finds the toes, sees him best
+        else:
+            got, why = follow(self, todo, box, first, turns=self.turns)
         self.joints.update(got)
         if why:
             self.stops.setdefault("him %+d" % side, why)
+
+    def outwards(self, order):
+        """`people` both ways from contact. The hosted model is slow to answer but takes many calls at once: there the two ways go side by side."""
+        early, late = [k for k in reversed(order) if k <= 0], [k for k in order if k > 0]
+        if not self.hosted:
+            self.people(early), self.people(late)
+            return
+        self.people([k for k in early if k == 0])
+        with ThreadPoolExecutor(2) as run:
+            for w in [run.submit(self.people, [k for k in early if k < 0]), run.submit(self.people, late)]:
+                w.result()
 
     def settled(self):
         """The cameras after the anchors: pulled onto the lines where an anchor passed the chain's accept rule; cut off where good lines say otherwise."""
@@ -672,7 +741,15 @@ def refuse(why, views=(), **more):
     return dict(verdict="refused", why=[why], names=NAMES, times=[], joints=None, views=list(views), checks={}, **more)
 
 
-def build(video, views, body, pool, fps=None, true=None):
+def build(video, views, body, pool, fps=None, true=None, motion="vitpose"):
+    """`make`, with the joints from ViTPose or, with motion="ours", from our hosted model; then the event also says so, in `motion_pose`."""
+    if motion == "vitpose":
+        return make(video, views, body, pool, fps, true)
+    hosted = Hosted()
+    return dict(make(video, views, body, pool, fps, true, hosted), motion_pose=hosted.facts())
+
+
+def make(video, views, body, pool, fps=None, true=None, hosted=None):
     """views: [{shot, frame (contact), range [first, last], camera, score}]; body: the body3d event. Never raises for want of data.
     true: for scoring only, {shot: {offset: (camera, real time in pictures)}} to use instead of our own cameras and speeds."""
     t0, spent = time.time(), {}
@@ -693,7 +770,7 @@ def build(video, views, body, pool, fps=None, true=None):
     if len(chosen) < 2:
         return refuse("all views are from one camera", [dict(shot=v["shot"], used=False, why=dropped.get(v["shot"])) for v in views])
     apart_from = [dict(shot=n, used=False, why=w) for n, w in dropped.items()]
-    shots = [Shot(video, v, J0, fps, pool) for v in sorted(chosen, key=lambda v: v["shot"])]
+    shots = [Shot(video, v, J0, fps, pool, hosted) for v in sorted(chosen, key=lambda v: v["shot"])]
     back, ahead = -round(BEFORE * fps), round(AFTER * fps)
 
     def both(asked):            # {shot: (back, ahead)}: cameras and joints side by side
@@ -702,7 +779,7 @@ def build(video, views, body, pool, fps=None, true=None):
                 want = offsets(max(a, s.lo), min(b, s.hi))
                 s.done = False
                 run.submit(s.look, a, b, set(want))
-            waiting = [run.submit(lambda s=s, w=offsets(max(a, s.lo), min(b, s.hi)): (s.people([k for k in reversed(w) if k <= 0]), s.people([k for k in w if k > 0]))) for s, (a, b) in asked.items()]
+            waiting = [run.submit(s.outwards, offsets(max(a, s.lo), min(b, s.hi))) for s, (a, b) in asked.items()]
             for w in waiting:
                 w.result()
     try:
