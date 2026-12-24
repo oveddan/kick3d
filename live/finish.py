@@ -113,18 +113,23 @@ class Finish:
 
 
 def beside_foot(r, body, seq):
-    """Adds to contact: how far the ball's centre is from the kicking toe and ankle, cm, and which is nearer. Changes nothing else."""
+    """Adds to contact: how far the ball's centre is from the kicking toe and ankle, cm, and which is nearer. Changes nothing else.
+    The sequence often lacks the kicking toe at the very instant of contact (blur); then the foot of the one body at contact is put on that ankle."""
     c, foot = r.get("contact"), r.get("kicking_foot")
     if not c:
         return r
-    c.update(from_ankle_cm=round(100 * c["from_ankle_m"], 1), from_toe_cm=None, nearer=None)
+    c.update(from_ankle_cm=round(100 * c["from_ankle_m"], 1), from_toe_cm=None, nearer=None, toe_from=None)
     if foot:
-        toe = foot.replace("ankle", "toe")
+        q, source = None, "sequence"
         if seq and seq.get("joints"):
-            q = (seq.get(toe) or [None] * len(seq["times"]))[int(np.argmin(np.abs(seq["times"])))]
-        else:
-            q = (body or {}).get(toe)
-        if q:
+            q = (seq.get(foot.replace("ankle", "toe")) or [None] * len(seq["times"]))[int(np.argmin(np.abs(seq["times"])))]
+        if not q and body and body.get("joints"):
+            own = [(a, body.get(n)) for a, n in zip(body["joints"][15:17], joints.TOE_NAMES) if a]
+            a, tip = min(own, key=lambda x: np.linalg.norm(np.subtract(x[0], r["ankle"])), default=(None, None))      # by place: the two steps may name left and right differently
+            if tip and np.linalg.norm(np.subtract(a, r["ankle"])) < 0.15:
+                q, source = np.add(r["ankle"], np.subtract(tip, a)), "body at contact"
+        if q is not None:
+            c["toe_from"] = source
             c["from_toe_cm"] = round(100 * float(np.linalg.norm(np.subtract(c["position"], q))), 1)
             c["nearer"] = "toe" if c["from_toe_cm"] < c["from_ankle_cm"] else "ankle"
     return r
