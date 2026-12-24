@@ -1,8 +1,12 @@
 # kick-pose-v3: v2 again, starting from the stock pose model
 
-**No model was trained: Roboflow refused the stock pose model as a starting checkpoint, so whether the starting weights are the problem is still open.**
+**No hosted training has started from the stock pose weights yet. Naming the stock model is refused, and our own uploads of the same weights fail on Roboflow. The one approved training is unused.**
 
-## What was tried
+- **Upload route:** four uploads accepted, none usable. See `upload.md`.
+- **Preview started from the app:** starts from near zero, like v2, and is worse than stock on the unseen angle. See `app_run.md`.
+- **RF-DETR Pose started from the app:** learned fast, then failed at export, so there is no model. See `rfpose_run.md`.
+
+## First route: name the stock model (refused by Roboflow)
 
 One change from v2: the training call also named a starting checkpoint, `microsoft/coco-pose-detection-17-rfdetr-keypoint-preview-t1`. That is the stock model every score here is compared with.
 Everything else was v2's: the same Roboflow dataset version (`kick-pose-v2`, version 1), 203 / 21 / 22 pictures, 20 joints, 50 epochs, same recipe. Before the call, the labels on Roboflow were checked against v2's files and matched.
@@ -30,14 +34,14 @@ Median error in % of his height. A: 12 Pulisic front pictures, a person's marks.
 | B ankles | 14 | not trained | 19.8 | 22.7 | 7.0 |
 | Bunching, wrists and ankles (1 = right) | 76 | not trained | 0.69 | 0.69 | 0.97 |
 
-## Ways on, each needing a decision
+## Other ways on, each needing a decision
 
 1. **Start it in the Roboflow app.** The answer itself points there. Use `kick-pose-v2` version 1 and this checkpoint, with v2's settings.
 2. **Ask through the API with the short name** `rfdetr-keypoint-preview`, which the documentation gives for the public model. Not tried. It may be the same as the default, which would change nothing.
 3. **Ask Roboflow** which weights v1 and v2 started from. This costs no training.
 
-`plan.md` holds the scoring rules and what would count, fixed before the request. `evaluate.py` is ready for a v3 model but has not been run.
-There is no `results.json` or `fresh_clip.jpg`, because there is no model.
+`plan.md` holds the scoring rules and what would count. `evaluate.py` is ready for a v3 model but has not been run.
+There is no `results.json` for v3, because there is no model. `results_app.json` is the app run.
 
 ## For the RF-DETR team
 

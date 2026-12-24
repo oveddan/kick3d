@@ -3,6 +3,7 @@
     export KICK3D_KEYHELPER=http://127.0.0.1:8798 ; PY="training/exp_unlabelled/.venv/bin/python -B"
     $PY kick_pose_v3/evaluate.py ask       hosted inference with v3 on the held-out pictures; answers kept in work/answers, never asked twice
     $PY kick_pose_v3/evaluate.py score     no network -> results.json, fresh_clip.jpg
+    ... ask app | score app                 the same for the run started in the Roboflow app (epochs_app.json) -> results_app.json, fresh_clip_app.jpg
 
 The stock, v1 and v2 answers are the stored ones (kick_pose_v1/work, kick_pose_v2/work), on the same files. The rules are v2's, unchanged.
 """
@@ -10,12 +11,12 @@ import json, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 sys.dont_write_bytecode = True
-HERE = Path(__file__).resolve().parent; ROOT = HERE.parent; W = HERE / "work"; V1 = ROOT / "kick_pose_v1/work"; ANS = {"v3": W / "answers/new", "v2": ROOT / "kick_pose_v2/work/answers/new", "v1": V1 / "answers/new", "stock": V1 / "answers/stock"}
+HERE = Path(__file__).resolve().parent; ROOT = HERE.parent; W = HERE / "work"; V1 = ROOT / "kick_pose_v1/work"; NEW = "app" if "app" in sys.argv[2:] else "v3"; ANS = {"v3": W / "answers/new", "app": W / "answers/app", "v2": ROOT / "kick_pose_v2/work/answers/new", "v1": V1 / "answers/new", "stock": V1 / "answers/stock"}
 sys.path.insert(0, str(ROOT / "training/exp_unlabelled"))
 import cv2, numpy as np                                      # noqa: E402
 from shared import EDGES, NAMES, SPLITS, dump, load, sdk     # noqa: E402  (NAMES, EDGES: v1's 16 joints, which are what is scored)
 STOCK = "microsoft/coco-pose-detection-17-rfdetr-keypoint-preview-t1"
-HEAD = {"v3": "nose", "v2": "nose", "v1": "head", "stock": "nose"}         # what each model calls the point scored against the head centre. v2's and v3's nose slot was TRAINED on the head centre; stock's is a real nose.
+HEAD = {"app": "nose", "v3": "nose", "v2": "nose", "v1": "head", "stock": "nose"}         # what each model calls the point scored against the head centre. v2's and v3's nose slot was TRAINED on the head centre; stock's is a real nose.
 slot = lambda m, n: HEAD[m] if n == "head" else n
 CALLS = W / "calls.json"
 
@@ -38,9 +39,9 @@ def run(what, model, jobs):
 def ask():
     jobs = []
     for f in sorted((V1 / "data/front").glob("*.jpg")):
-        jobs += [(f.read_bytes(), ANS["v3"] / "front" / (f.stem + ".json")), (enc(cv2.rotate(cv2.imread(str(f)), cv2.ROTATE_90_CLOCKWISE)), ANS["v3"] / "turned" / (f.stem + ".json"))]
-    jobs += [(f.read_bytes(), ANS["v3"] / "fresh" / (f.stem + ".json")) for f in sorted((V1 / "fresh").glob("*.jpg"))]
-    run("v3_scoring", load(HERE / "run.json")["model_id"], jobs)
+        jobs += [(f.read_bytes(), ANS[NEW] / "front" / (f.stem + ".json")), (enc(cv2.rotate(cv2.imread(str(f)), cv2.ROTATE_90_CLOCKWISE)), ANS[NEW] / "turned" / (f.stem + ".json"))]
+    jobs += [(f.read_bytes(), ANS[NEW] / "fresh" / (f.stem + ".json")) for f in sorted((V1 / "fresh").glob("*.jpg"))]
+    run(NEW + "_scoring", load(HERE / "epochs_app.json")["models"][0]["modelId"] if NEW == "app" else load(HERE / "run.json")["model_id"], jobs)
 
 def iou(a, b):
     i = max(min(a[2], b[2]) - max(a[0], b[0]), 0) * max(min(a[3], b[3]) - max(a[1], b[1]), 0); return i / ((a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - i)
@@ -68,7 +69,7 @@ def paired(rows, a, b, seed=20261223):
 
 def measure(M):
     d = load(V1 / "data/front/_annotations.coco.json"); P = load(ROOT / "handmarks/score/predictions.json")["pictures"]; A, B, N = [], [], []; missed, swaps, conf = {}, {m: [] for m in M}, {m: [] for m in M}
-    pairs = [(a, b) for a, b in (("v3", "stock"), ("v3", "v2"), ("v3", "v1"), ("v2", "stock"), ("v1", "stock")) if a in M and b in M]
+    pairs = [(a, b) for a, b in ((NEW, "stock"), (NEW, "v2"), (NEW, "v1"), ("v2", "stock"), ("v1", "stock")) if a in M and b in M]
     block = lambda r: dict({m: stats([x[m] for x in r]) for m in M}, **{f"{a}_minus_{b}": paired(r, a, b) for a, b in pairs})
     for im, an in zip(d["images"], d["annotations"]):
         s = Path(im["file_name"]).stem; o = s.split("_")[-1]; hid = "front_" + o.replace("p", "+").replace("m", "-"); x, y, w, h = an["bbox"]; bx = [x, y, x + w, y + h]; H = im["player_height_px"]; c = np.array(im["crop_box"][:2]); R = {}
@@ -102,7 +103,7 @@ def measure(M):
     for g, js in dict(wrists_and_ankles=("wrist", "ankle"), wrists=("wrist",), ankles=("ankle",)).items():
         r = [r for r in N if r["joint"].split("_")[1] in js]; out["bunching"][g] = {m: dict(n=len(e), median=round(float(np.median(e)), 2), p10=round(float(np.percentile(e, 10)), 2), p90=round(float(np.percentile(e, 90)), 2)) for m in M for e in [[x[m] for x in r if x[m] is not None]]}
         out["bunching"][g]["pictures"] = len({x["id"] for x in r})
-    dump(W / "points.json", dict(A=A, B=B, bunching=N)); return out
+    dump(W / ("points_app.json" if NEW == "app" else "points.json"), dict(A=A, B=B, bunching=N)); return out
 
 def show(o):
     print({k: len(v) for k, v in o["missed"].items()}, o["picked_score_upright"], o["ankles_better_if_exchanged"])
@@ -127,10 +128,10 @@ def fresh(M):
         rows.append(np.hstack([*sides, np.zeros((S + 40, 14, 3), np.uint8)]))
     lines = [rows[i:i + 3] for i in range(0, len(rows), 3)]; wide = [max(l[c].shape[1] for l in lines) for c in range(3)]
     grid = np.vstack([np.hstack([np.pad(q, ((0, 0), (0, wide[c] - q.shape[1]), (0, 0))) for c, q in enumerate(l)]) for l in lines]); top = np.zeros((60, grid.shape[1], 3), np.uint8)
-    for i, (s, col) in enumerate((("Lamine Yamal clip: no labels, so nothing here is scored. Number = the model's confidence in the kicker.", (255, 255, 255)), ("STOCK RF-DETR (cyan) beside KICK-POSE-V3 (red). Columns: contact -10, contact, contact +10 frames", (255, 200, 0)))): cv2.putText(top, s, (8, 24 + 26 * i), 0, .55, col, 1, cv2.LINE_AA)
-    cv2.imwrite(str(HERE / "fresh_clip.jpg"), np.vstack([top, grid]), [cv2.IMWRITE_JPEG_QUALITY, 88]); return dict(crops=len(F), counts=C, per_crop=per)
+    for i, (s, col) in enumerate((("Lamine Yamal clip: no labels, so nothing here is scored. Number = the model's confidence in the kicker.", (255, 255, 255)), ("STOCK RF-DETR (cyan) beside " + ("THE APP-STARTED RUN" if NEW == "app" else "KICK-POSE-V3") + " (red). Columns: contact -10, contact, contact +10 frames", (255, 200, 0)))): cv2.putText(top, s, (8, 24 + 26 * i), 0, .55, col, 1, cv2.LINE_AA)
+    cv2.imwrite(str(HERE / ("fresh_clip_app.jpg" if NEW == "app" else "fresh_clip.jpg")), np.vstack([top, grid]), [cv2.IMWRITE_JPEG_QUALITY, 88]); return dict(crops=len(F), counts=C, per_crop=per)
 
 def score():
-    M = ("stock", "v3", "v2", "v1"); out = measure(M); out["C"] = fresh(M); dump(HERE / "results.json", out); show(out); print(out["C"]["counts"])
+    M = ("stock", NEW, "v2", "v1"); out = measure(M); out["C"] = fresh(M); dump(HERE / ("results_app.json" if NEW == "app" else "results.json"), out); show(out); print(out["C"]["counts"])
 
 if __name__ == "__main__": dict(ask=ask, score=score)[sys.argv[1]]()

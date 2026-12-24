@@ -65,6 +65,9 @@ SDK_CALLS = {
         ("POST", "/%s/%s/generate" % (_W, _P)),
         ("GET", "/%s/%s/%s" % (_W, _P, _V)),
         ("GET", "/%s/%s/%s/coco" % (_W, _P, _V)),                   # export
+        ("POST", "/3d-sports/models/prepareUpload"),                # upload model weights into our own workspace (approved 2026-12-23): answers with a signed address that needs no key
+        ("GET", "/%s/%s/models" % (_W, _P)),                        # the project's models, to read an uploaded model's id
+        ("GET", "/%s/%s/%s/uploadModel" % (_W, _P, _V)),            # upload model weights to one of our own dataset versions: answers with a signed address that needs no key
         ("GET", "/%s/%s/%s/v2/trainings(?:/get|/recipe)?" % (_W, _P, _V)),
         ("POST", "/%s/%s/%s/v2/trainings" % (_W, _P, _V)))),        # start a training: this spends credits
     "serverless.roboflow.com": tuple((method, re.compile(pattern)) for method, pattern in (
