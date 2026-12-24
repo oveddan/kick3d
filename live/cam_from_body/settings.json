@@ -1,0 +1,15 @@
+{
+ "note": "Fixed 2026-12-24, before any camera was solved from a body. Anything changed later is listed in README.md with both results.",
+ "body": "Test 1: made again without the held-out shot and without any shot whose camera stands within 3 m of it (a replay of the same pictures), with live/body3d.py at contact and live/sequence.py for the motion. Joints: ViTPose, asked again (the stored runs do not keep the motion's 2D joints). Test 2: the stored body of all views.",
+ "camera_model": "position, turn, focal; no lens bend (k1 = 0): a body near the middle of the picture cannot show it. Camera level: roll pulled to 0 with 1.5 degrees (paint solver: tries up to 3).",
+ "A": "one instant, contact: 7 unknowns, 12 body joints, nose and toes. Starts from 12 directions round him, 2 heights, 2 distances.",
+ "B": "the motion, background followed as in ptz_track.py: the picture-to-picture homography carries every joint back into the contact picture, where one still camera must see the body at all instants. 7 unknowns, and the view's speed and shift of clock. Full speed is taken if it fits within 5%.",
+ "C": "the motion without the background: one place and roll for the shot, pan, tilt and zoom free at each of at most 16 instants. Speed and shift as B.",
+ "used": "B if the background holds for 8 or more pictures with joints, else C, else (no motion) A",
+ "names": "four ways: as given, arms, legs, or both exchanged, for the whole shot (after making the names steady from picture to picture in B and C). The lowest cost is kept.",
+ "loss": "soft L1 on the miss in metres at the player, 0.04 m; weights: ViTPose confidence; joints under 0.2 not used",
+ "bounds": {"distance_m": [3, 220], "up_deg": [-10, 75], "shift_pictures": [-4, 4], "speed": [0.08, 1.6]},
+ "accept": {"fit_pct": 4.0, "sd_rel": 0.08, "other_direction_deg": 15, "other_direction_cost": 1.15, "sane": "cam/assign.py sane()",
+  "sd": "from the Jacobian and the spread of the misses; pictures of one motion count as at most 4 independent ones"},
+ "right": {"position_rel": 0.08, "markings_pct": 5.0, "ball_pct": 5.0, "note": "Test 1, against the paint camera: a right camera is within 8% of the distance (judge.py's own limit) and puts the markings in the picture within 5% of his height (middle miss). Good enough for the ball: its path within 5% of his height (9 cm; middle miss)."}
+}
