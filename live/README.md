@@ -12,7 +12,7 @@ One JSON object per line, on stdout and in the file. `t` = seconds since start. 
 - `cuts`: `partial` (true while scanning, one last false), `shots` [[start, end, start|cut|dissolve], ...], `frames_read`, `fps` (last one only)
 - `pick`: `shot, picked, kind, description, why`. Kick shots come first; the others wait for one whole-video question.
 - `contact`: `shot, frame` (null = not trusted), `confidence, method, why`
-- `camera`: `shot, frame, accepted, camera` {position (m), rotation, focal (px), k1, size} for a 1920x1080 picture, or null; `score, method, choice, from_contact` (0, or -8 for the retry frame), `why`, `tried`
+- `camera`: `shot, frame, accepted, camera` {position (m), rotation, focal (px), k1, size} for a 1920x1080 picture, or null; `score, method` (learned, classical, or carried: found on another frame of the shot, `solved_at` frames from contact), `choice, from_contact` (always 0 now), `why`, `tried`
 - `joints`: `pose, pose_name` (the model that answered), `pose_note` (why it is not the one asked for, or null), `shot, frame, xy` (17 COCO joints, pixels of the video, or null), `conf, score, turn` (how the crop was turned), `crop, people` (how many could be him), `why, seconds`
   - toes: `left_toe`, `right_toe` (pixels, or null), `toe_conf`, `toe_note` (why there are none), `toe_seconds`
 - `body3d`: one per run. `verdict` good, rough or refused, `why, joints` (17 x metres, or null), `names, doubtful` (joints not to trust), `joint_views, joint_shots, spread_cm, n_views, views` (per view: used or why not, miss in px, cm and % of his height, `naming`: as named, whole body, arms or legs swapped, the joints used), `pose, pose_name, naming` (how sure left and right are: for arms and for legs the `margin`, the `runner_up` views, the joints that are `unsure`), `checks` (each with ok, value, limit)
@@ -58,11 +58,11 @@ The decision model never missed the kick in the coarse pass (its jump came 0 to 
 ## Changed from the frozen settings
 - Cuts: ours only, one pass; picking starts on a shot 1 s of video after it ends. Picker: same prompts and rule, short thinking; a shot with a visible kick is picked without waiting for the whole-video question (the old rule always kept those).
 - Contact: one run, prompts say "the kick" instead of an overhead (bicycle) kick, the kicker is boxed in three frames and the crop follows him, answers under 0.85 confidence are not given.
-- Camera: learned start first; classical and a retry 8 frames earlier only if refused. Same maths, about 7 times less computing (batched solver, two-stage scoring, caps on net lines).
+- Camera: learned start first; if refused, the classical search and, at the same time, other frames of the same shot (`cam/elsewhere.py`, since 2026-12-24; measured in `cameras.md`). Before that: a retry 8 frames earlier, which never gave a camera in the seven stored runs. Same maths, about 7 times less computing (batched solver, two-stage scoring, caps on net lines).
 - Camera acceptance, same limits: if the best camera came from detected lines, look for paint under it instead of refusing it unread; then try the next best (score 0.5 or more). On 104 old frames x 2 methods: 102 accepted, was 85. Where a hand camera exists, 2 of 85 accepted were clearly wrong (33 and 38 px, both classical on one Pulisic view; the learned method, tried first, is right there).
 
 ## Still slow or failing
-- Cameras on close and low views (all 5 refused on 4ow3): too few lines in one picture. They also take the last 15 to 20 s.
+- Cameras on close and low views: too few lines in one picture. Other frames of the shot now rescue some (4 of 28 refused on seven clips, `cameras.md`); most stay refused. They also take the last 15 to 20 s.
 - Contact: silent on 2 low, close shots of 4ow3; the 60 px kicker behind the goal on 7fq5. Model answers take 3 to 10 s each and vary.
 - Building this cost $6.33 of outside models, over the $6 budget. Assumes a 105 x 68 m pitch, a 16:9 picture, and one main kick per shot.
 
@@ -147,7 +147,7 @@ This section was measured with RF-DETR and the step 6 before the new search.
 
 Score it again: `workflow/.venv/bin/python -B live/score3d.py --hand`, or give it a run's `events.jsonl`.
 
-To revisit: a camera accepted only on the retry frame (8 frames early) is not used for 3D; the kicking leg needs a better pose model or neighbouring frames; joints in the event are the best guess from one view, and the 3D step may choose another person or swap sides.
+To revisit: the kicking leg needs a better pose model or neighbouring frames; joints in the event are the best guess from one view, and the 3D step may choose another person or swap sides.
 
 ## A 3D sequence through the kick (step 7: `sequence.py`, `cam/ptz_track.py`; 2026-12-23)
 Off by default, because it adds 17 to 29 s on this shared machine (the limit set was 20 s). Turn it on with `--sequence` or `KICK3D_SEQUENCE=1`. It needs `vitpose_server.py`, whatever model step 5 uses. On a stored run: `live/run.py --from-run DIR --out NEWDIR --pose vitpose --sequence`.

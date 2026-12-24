@@ -59,7 +59,7 @@ def fit(ref, p, q, start):
     return turned(start, least_squares(res, np.zeros(4), x_scale=[1e-3] * 4, loss="soft_l1", f_scale=0.5, max_nfev=30).x)
 
 
-def follow(greys, start, box=None):
+def follow(greys, start, box=None, agree=AGREE, worst=WORST_FIT, share=SHARE):
     """greys: full pictures in grey, the contact frame first, then outwards. -> ([camera or None], [facts])"""
     cams, facts = [start], [dict(points=None, fit_px=0.0)]
     key, key_cam, p = greys[0], start, corners(greys[0], box)
@@ -75,18 +75,18 @@ def follow(greys, start, box=None):
             good = (ok[:, 0] > 0) & (ok2[:, 0] > 0) & (np.linalg.norm(back - p, axis=1) < 1.0) & (q > 3).all(1) & (q[:, 0] < g.shape[1] - 4) & (q[:, 1] < g.shape[0] - 4)
             h = inl = None
             if good.sum() >= LEAST:
-                h, inl = cv2.findHomography(p[good], q[good], cv2.RANSAC, AGREE)
+                h, inl = cv2.findHomography(p[good], q[good], cv2.RANSAC, agree)
             count = 0 if h is None else int(inl.sum())
             if (count >= LEAST and count >= RENEW * first) or again or key is last:
                 break
             key, key_cam, p, H = last, cams[-1], corners(last, box), np.eye(3)       # a new key picture: the one before this one
             first = len(p)
-        if count < max(LEAST, SHARE * good.sum()):
+        if count < max(LEAST, share * good.sum()):
             return cams, facts, "the background was lost %d frames from contact" % n
         a, b = p[good][inl[:, 0] > 0].astype(float), q[good][inl[:, 0] > 0].astype(float)
         cam = fit(key_cam, a, b, cams[-1])
         miss = float(np.median(np.linalg.norm(transfer(key_cam, cam, a) - b, axis=1)))
-        if miss > WORST_FIT:
+        if miss > worst:
             return cams, facts, "the picture moves in a way no turn and zoom explains (%.1f px)" % miss
         cams.append(cam)
         facts.append(dict(points=count, fit_px=round(miss, 2)))

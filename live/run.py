@@ -26,11 +26,11 @@ os.environ["VECLIB_MAXIMUM_THREADS"] = "1"          # the camera workers are one
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path[:0] = [str(HERE), str(HERE / "cam")]
+import elsewhere  # noqa: E402
 import nets  # noqa: E402  (light: torch is only loaded inside its process)
 import solve as cam  # noqa: E402
 
 CAMERA_WORKERS = 14
-RETRY_BACK = 8              # frames before the contact frame at which a refused camera is tried once more
 POSES = ("rfdetr", "vitpose", "ours")       # joints.py
 SETTLED = 1.0               # seconds behind the reading position after which a cut can no longer change
 
@@ -187,32 +187,42 @@ class Run:
             self.finish.joints(n, shot, self.video.fps, c["frame"], picture, trace, self.accepted[n])
 
     def camera(self, n, shot, frame):
-        """Learned start first (quick). If refused: the classical search and both methods on the retry frame, all at once; the first accepted
-        answer in that order wins. Returns the picture of the contact frame if a camera was accepted."""
-        again = max(shot[0], frame - RETRY_BACK)
-        pictures = self.video.grab([again, frame])
-        self.cv2.imwrite(str(self.out / ("contact_%d.jpg" % n)), pictures[frame], [self.cv2.IMWRITE_JPEG_QUALITY, 88])
+        """Learned start first (quick). If refused: the classical search on this frame and, meanwhile, the learned one on other frames of the shot, carried
+        here (cam/elsewhere.py). The classical answer wins if accepted. Returns the picture of the contact frame if a camera was accepted."""
+        picture = self.video.grab([frame])[frame]
+        self.cv2.imwrite(str(self.out / ("contact_%d.jpg" % n)), picture, [self.cv2.IMWRITE_JPEG_QUALITY, 88])
+        name = str(self.out / ("camera_%d_%d_%%s.jpg" % (n, frame)))
 
-        def one(kind, f):
-            rec = self.net.submit(nets.look, self.full(pictures[f])).result() if kind == "learned" else None
-            return self.cams.submit(cam.solve, kind, pictures[f], rec, str(self.out / ("camera_%d_%d_%s.jpg" % (n, f, kind))))
+        def look(im):
+            return self.net.submit(nets.look, self.full(im)).result()
 
-        tried = []
-        for group in ([("learned", frame)], [("classical", frame)] + [("learned", again), ("classical", again)] * (again != frame)):
-            jobs = [(f, one(kind, f)) for kind, f in group]
-            for f, job in jobs:
-                r = job.result()
-                tried.append({"frame": f, **{k: r[k] for k in ("kind", "score", "why", "seconds")}})
-                if r["accepted"]:
-                    for _, other in jobs:
-                        other.cancel()
-                    self.usable.append(n)
-                    self.accepted[n] = dict(frame=f, camera=r["camera"], score=r["score"])
-                    self.note("camera", shot=n, frame=f, accepted=True, camera=r["camera"], score=r["score"], method=r["kind"],
-                              from_contact=f - frame, choice=r["choice"], tried=tried)
-                    return pictures[frame]
-        best = max(tried, key=lambda x: x["score"] or 0)
-        self.note("camera", shot=n, frame=frame, accepted=False, camera=None, score=best["score"], why=best["why"], tried=tried)
+        def row(r):
+            return {"frame": frame, **{k: r[k] for k in ("kind", "score", "why", "seconds")}}
+
+        def accept(r, tried, **more):
+            self.usable.append(n)
+            self.accepted[n] = dict(frame=frame, camera=r["camera"], score=r["score"])
+            self.note("camera", shot=n, frame=frame, accepted=True, camera=r["camera"], score=r["score"], from_contact=0, tried=tried, **more)
+            return picture
+
+        own = self.cams.submit(cam.solve, "learned", picture, look(picture), name % "learned").result()
+        if own["accepted"]:
+            return accept(own, [row(own)], method="learned", choice=own["choice"])
+        job = self.cams.submit(cam.solve, "classical", picture, None, name % "classical")
+        try:
+            other = elsewhere.find(self.video, shot, frame, picture, own, look, lambda im, rec: self.cams.submit(cam.solve, "learned", im, rec),
+                                   lambda im, c: self.cams.submit(elsewhere.settle, im, c), stop=lambda: job.done() and job.result()["accepted"])
+        except Exception as error:  # noqa: BLE001            never at the cost of the classical answer
+            other = dict(accepted=False, score=None, why=["other frames failed: %s" % str(error)[:200]], tried=[])
+        r = job.result()
+        tried = [row(own), row(r)] + other["tried"]
+        if r["accepted"]:
+            return accept(r, tried, method="classical", choice=r["choice"])
+        if other["accepted"]:
+            self.cams.submit(cam.sketch, picture, other["camera"], name % "carried")
+            return accept(other, tried, method="carried", choice=other["place"], solved_at=other["solved_at"])
+        best = max((own, r), key=lambda x: x["score"] or 0)
+        self.note("camera", shot=n, frame=frame, accepted=False, camera=None, score=best["score"], why=best["why"] + other["why"], tried=tried)
 
     def full(self, im):
         return im if im.shape[:2] == (1080, 1920) else self.cv2.resize(im, (1920, 1080))
