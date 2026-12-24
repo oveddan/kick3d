@@ -75,7 +75,8 @@ class Hosted:
     failed twice, nobody found, or the time is up) goes to ViTPose instead. Counts everything, for the event."""
 
     def __init__(self, motion="ours"):
-        self.motion, (self.model, self.name) = motion, HOSTED_MODELS[motion]
+        self.motion = motion            # a name in HOSTED_MODELS, or the Roboflow id of any model with the same 17 joints
+        self.model, self.name = HOSTED_MODELS[motion] if motion in HOSTED_MODELS else (motion, "RF-DETR Pose, fine-tuned (%s)" % motion.split("/")[-1])
         self.until, self.gate, self.lock = time.time() + HOSTED_WAIT, threading.Semaphore(HOSTED_AT_ONCE), threading.Lock()
         self.n = dict(calls=0, calls_failed=0, pictures=0, from_vitpose=0)
         self.why, self.chosen = {}, []
@@ -755,7 +756,7 @@ def refuse(why, views=(), **more):
 
 
 def build(video, views, body, pool, fps=None, true=None, motion="vitpose", sides="view"):
-    """`make`, with the joints from ViTPose or, with a motion of HOSTED_MODELS, from our hosted model; then the event also says so, in `motion_pose`.
+    """`make`, with the joints from ViTPose or, with a motion of HOSTED_MODELS or a Roboflow model id, from that hosted model; then the event also says so, in `motion_pose`.
     sides: "view", left and right without jumps view by view; "window", from all views over the whole window (sides.py)."""
     if motion == "vitpose":
         return make(video, views, body, pool, fps, true, sides=sides)
