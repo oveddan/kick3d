@@ -1,0 +1,98 @@
+{
+ "trainingId": "d451c1177bc69b136498",
+ "versionId": "2",
+ "status": "running",
+ "start": 1798090261744,
+ "end": null,
+ "jobType": "fine-tune",
+ "modelType": "rfdetr-keypoint-preview",
+ "modelGroup": null,
+ "modelCount": 0,
+ "models": [],
+ "trainRecipe": {
+  "schema_version": 1,
+  "input": {
+   "width": 576,
+   "height": 576,
+   "resize": {
+    "enabled": false,
+    "format": "Stretch to",
+    "width": 576,
+    "height": 576
+   },
+   "resolution": 576,
+   "splits": [
+    "train",
+    "valid",
+    "test"
+   ]
+  },
+  "online_preprocessing": [],
+  "online_augmentation": {
+   "splits": [
+    "train"
+   ],
+   "steps": []
+  },
+  "source_version": {
+   "dataset_id": "sY1slcghsBiHR2fIlcp5",
+   "version_id": "2",
+   "baked_preprocessing": {
+    "auto-orient": {
+     "enabled": true
+    },
+    "resize": {
+     "enabled": true,
+     "width": 576,
+     "height": 576,
+     "format": "Stretch to"
+    }
+   },
+   "baked_augmentation": {},
+   "assertions": {
+    "resize_baked": true,
+    "augmentation_baked": false
+   }
+  },
+  "hyperparameters": {
+   "epochs": 50,
+   "lr": 0.0001,
+   "lr_encoder": 0.00015,
+   "early_stopping": false,
+   "early_stopping_patience": 15,
+   "early_stopping_min_delta": 0.0005,
+   "cls_loss_coef": 2,
+   "bbox_loss_coef": 5,
+   "giou_loss_coef": 2,
+   "set_cost_class": 2,
+   "set_cost_bbox": 5,
+   "set_cost_giou": 2,
+   "keypoint_l1_loss_coef": 0,
+   "keypoint_findable_loss_coef": 1,
+   "keypoint_visible_loss_coef": 1,
+   "keypoint_nll_loss_coef": 1
+  },
+  "compatibility": {},
+  "recipe_id": "0bd192dc692518efc0e6a9ae74ada675c80c8e5979d9510dd9ed2320357ae0ca"
+ },
+ "targetEpochs": 50,
+ "epochs": [
+  {
+   "epoch": 0,
+   "ts_ms": 1798090382681,
+   "map50": 42.64,
+   "map50_95": 16.6,
+   "precision": 43.9,
+   "recall": 62.5,
+   "nativeMetrics": {
+    "mAP": 0.42640797393362545,
+    "mAP_50_95": 0.1660047924539312,
+    "precision": 0.439,
+    "recall": 0.625,
+    "loss_bbox": 0.48332449793815613,
+    "loss_ce": 0.5198124647140503,
+    "loss_keypoints_nll": -4.349162673950195
+   }
+  }
+ ]
+}

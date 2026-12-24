@@ -12,6 +12,16 @@ Training `320c17520967c8ff6ecb`, project `kick-pose-v2`, version 1 (203 / 21 / 2
 - The best score was at epoch 22 and early stopping waits 15 epochs, so training had probably ended by itself. The message is about a check of the exported file.
 - This is on Roboflow's side. A hosted run does not depend on our laptop or its network.
 
+## Tried again: the same error
+
+| Training | Started | Keypoint head | Joints | Epochs | Best mAP50 / 50-95 | Export error (limit 0.001) |
+|---|---|---|---|---|---|---|
+| `320c17520967c8ff6ecb` | app | Large | 20 | 38 | 100 / 90.0 | 0.0107 |
+| `7a94e8bd5dc24ede4225` | API | Medium | 20 | 36 | 100 / 91.8 | 1.75 |
+| `c19a8a6624fb82a84042` | app | Large, same recipe | 20 | 44 | 100 / 90.2 | 0.0022, then 0.0043 |
+
+A fourth run, `97776fe8e69d95f7384f`, uses plain COCO-17 joints, to see whether the custom skeleton is the cause.
+
 ## The record
 
 - One parent (`rfdetr-keypoint-two-stage`, `fine-tune-multi-stage`) with two trainings of its own.

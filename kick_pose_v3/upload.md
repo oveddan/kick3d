@@ -1,27 +1,44 @@
 # Uploading our own pose weights to Roboflow
 
-**Four uploads were accepted and none became a usable model. Neither the upload route nor the class list was the fix. The two uploads tied to a version ended "failed" with `max() iterable argument is empty`. No training was started from any of them.**
+**It works when the file keeps an empty background class before the person, and is uploaded to a dataset version. Four uploads without that background class failed.** The working model is `3d-sports/kick-pose-v2-4-rfdetr-keypoint-preview-t1`. Hosted training accepts it as `checkpoint`.
 
-## Which change mattered? Neither (2026-12-23, same weights in all four)
+## Five uploads of the same weights (2026-12-23)
 
-| Route | Class list | Model | Training record | Hosted inference |
-|---|---|---|---|---|
-| Workspace | with `background_class83422` | `kick-pose-v3-start` | none | 404 |
-| Workspace | `player` only | `kick-pose-v3-start-b` | none | 404 |
-| Version (3) | with `background_class83422` | `kick-pose-v2-3-rfdetr-keypoint-preview-t1` | `external-upload`, failed after 2.8 minutes | 404 |
-| Version (2) | `player` only | `kick-pose-v2-2-rfdetr-keypoint-preview-t1` | `external-upload`, failed after 3.5 minutes | 404 |
+"Joints per class" is `num_keypoints_per_class` in the file. "Class list" is `class_names.txt`.
 
-- Last checked 20:46, two and a half hours or more after every upload. A network cut on the laptop stopped the checks in between.
-- The failure text is the same for both versions: `max() iterable argument is empty`.
-- **Uploading to a version is better for one reason: it gives a record with a reason.** The workspace route shows the model in the list and never says that anything went wrong.
-- Versions 2 and 3 were checked to be identical to version 1: pictures, split, joint order, positions, flags. Version 1's models are untouched.
-- As a checkpoint: only the first model was tried, and refused (400, "is not trained"). A failed one was not tried.
+| Route | Joints per class | Class list | What Roboflow did |
+|---|---|---|---|
+| Workspace | `[20]` | background, player | listed; no record, no error; inference 404; as checkpoint: 400 "is not trained" |
+| Workspace | `[20]` | player | listed; no record, no error; inference 404 |
+| Version 3 | `[20]` | background, player | failed after 2.8 minutes: `max() iterable argument is empty` |
+| Version 2 | `[20]` | player | failed after 3.5 minutes: the same message |
+| **Version 4** | **`[0, 20]`** | background, player | **works: answered 3 minutes after the file arrived** |
 
-## What may be behind the error (not proven)
+- **The fix is the layout.** Versions 3 and 4 used the same route and the same class list. Only the joints per class (and the matching tensors) differ.
+- `[0, 20]` means: background with no joints, then the person with 20. The stock weights are laid out the same way, `[0, 17]`.
+- The `rfdetr` package makes `[20]` by itself when it reads our dataset. So **a model fine-tuned on a laptop with this dataset would probably fail to upload in the same way**. Not tried.
+- Our reading of the error: the converter skips the first class, and with `[20]` nothing is left. We have not seen Roboflow's code.
+- The new layout was not tried on the workspace route.
+- All versions were checked to be identical to version 1. Version 1's models are untouched, and nothing was deleted. The four unusable models are still listed.
 
-- The file matches what the SDK packs for our own trained checkpoint: 736 tensors, same names and shapes, same settings. Only the class list differed, and that is now ruled out.
-- The stock weights keep an empty background slot before the person (0 and 17 joints). Ours, made by the package from our dataset, has one slot (20 joints). A converter that skips the first slot would be left with an empty list, which would give this message. **This is a guess**: the open-source package did not give this error when we built and ran it with an empty list.
-- A file in the stock layout (0 and 20 joints) is ready in `work/upload_bg/`. On this laptop it gives 6.4% joint error on the 31 Pulisic front pictures (n = 324), against 6.9% for ours. Not uploaded; that needs a decision.
+## Hosted against laptop
+
+5 training pictures, the same file: the median joint difference is 0.25% of his height (100 joints, 90% under 0.81%). The pass mark, set before, was 2%. One picture (`ronaldo_behind_1458`) has a joint 48% apart; its median is 0.47%.
+
+## To repeat
+
+Run from the project folder. `KP=kick_pose_local/.venv/bin/python`, `PY=training/exp_unlabelled/.venv/bin/python`. The key helper must allow `GET /{workspace}/{project}/{version}/uploadModel`.
+
+1. Build the file: `$KP -B kick_pose_v3/schema_check.py`. It loads the stock weights with `num_keypoints_per_class=[0, 20]` and `num_classes=1`, sets the class name `player`, and calls rfdetr's `export_for_roboflow`. It then scores the result on the laptop.
+2. Pack it: `$KP -B kick_pose_v3/layout.py pack`. This is the SDK's own packing (`rfdetr-keypoint-preview`).
+3. Make an identical dataset version, check it, upload: `$PY -B kick_pose_v3/layout.py upload`. The script is fixed to version 4 and refuses to run twice.
+   - `GET /3d-sports/kick-pose-v2/4/uploadModel?modelType=rfdetr-keypoint-preview` answers 200 with a signed address.
+   - `PUT` the zip there: 200. No key is sent.
+4. Wait: `$PY -B kick_pose_v3/layout.py watch 15`.
+5. Compare: `$PY -B kick_pose_v3/hosted_check.py 3 <model id> local_check_v4.json`.
+6. Train from it: `$PY -B kick_pose_v3/start.py`. It sends v2's request plus `checkpoint`. One training only.
+
+The failed ones: `bundle.py` and `upload.py` (first), `version2.py`, `ab.py a`, `ab.py b`.
 
 ## The first upload, step by step (Pacific time)
 
@@ -45,27 +62,5 @@ Page: https://docs.roboflow.com/models/model-weights/upload-custom-weights
 
 - `rfdetr-keypoint-preview` is in its list of uploadable types.
 - Uploads tied to a version are called "Ideal for using model as checkpoint for training other models". Nothing similar is said of uploads to the workspace, which is what we made.
-- Processing time and failed conversions are not described.
+- The page, as we read it, does not describe processing time, failed conversions, or the background class.
 
-## What the SDK accepts (roboflow 1.7.5, read from its source)
-
-- `rfdetr-keypoint-preview` is in its list of upload types, and counts as a pose model for a keypoint project.
-- File: a checkpoint with `model` (weights) and `args` (settings and class names). It is zipped as `weights.pt` and `class_names.txt`; the SDK adds the line `background_class83422` first.
-- Two routes. `workspace.deploy_model` makes a named model attached to a project, not to a version, so v2's model is not touched and no new version is needed. `version.deploy` puts the model on a version; the SDK has an error for versions that already have a trained one. We used the first.
-
-## The file
-
-- The stock pose weights in our 20-joint skeleton, not trained: the "E0" model of `kick_pose_local`.
-- Made with rfdetr's own `export_for_roboflow`. 736 tensors, zip 151 MB. No folder of this machine is in it.
-- Checked on this laptop: saved, loaded again, and scored on the 31 Pulisic front pictures. Joint error 6.9% of his height (n = 324), ankles 8.8% (n = 14), reach 0.97 (n = 76): the same as E0.
-
-## To repeat
-
-    kick_pose_local/.venv/bin/python -B kick_pose_v3/bundle.py       # build and check the file
-    export KICK3D_KEYHELPER=http://127.0.0.1:8798
-    kick_pose_local/.venv/bin/python -B kick_pose_v3/upload.py       # one upload; stops at the first error
-    training/exp_unlabelled/.venv/bin/python -B kick_pose_v3/hosted_check.py 10    # hosted against local, retried for 10 minutes
-
-Local answers on 5 training pictures are stored in `work/local_check.json`, for the comparison with the hosted model.
-
-The other three uploads: `version2.py generate`, `version2.py upload`, `ab.py a`, `ab.py b`. States over time: `ab.py watch`. The local checks: `schema_check.py`.
