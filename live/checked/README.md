@@ -45,3 +45,5 @@ Same day, Lamine Yamal clip, from the page, ViTPose as the pose step, sequence o
 - A 3D sequence of 46 instants from 0.5 s before contact to 0.25 s after, 4 views at every instant, verdict "rough" (limb lengths drift a few cm; two views' replay speed not clear-cut).
 - 126 s and about $0.62: cuts done at 13 s, contact at 38 s, cameras at 85 s, the body at 86 s, the sequence 40 s more. The machine was also running a local training job; not a clean timing.
 - Looked at on the page: the body plays in a loop with the kicking foot's trail, and drawn back on the wide view it sits on the kicker. No 3D truth for this clip.
+
+- `7fq5-toes-ball.events.jsonl`: Lamine Yamal clip, full live run from the page on 2026-12-23 22:39 with ViTPose, toes, the 3D sequence and the ball. 73.9 s, 60 cents, 46 outside calls. Contact found in 9 of 10 kick shots (shot 5 silent), 5 views, body and sequence "rough", toes in all 5 views, ball "good" from 4 views at 24.9 m/s (90 km/h). The ball event has no distance from the toe in this run (it did in the stored-run test): a wiring gap to fix.

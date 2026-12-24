@@ -9,14 +9,15 @@
 3. joints   Each joint on its own: the point most views agree on. Views further off than LIMIT are dropped for that joint, not averaged in.
             The rest are weighed by the model's confidence and by the camera's own score. Of the rough bodies, the one whose joints then have the
             most agreement and human limbs (length, left like right) is the answer.
-4. checks   Everything we can say without knowing the truth, and a verdict: good, rough or refused.
+4. toes     The tip of each boot, from the views that agree on its ankle: a toe has the side of the ankle it hangs on. See `toes`.
+5. checks   Everything we can say without knowing the truth, and a verdict: good, rough or refused.
 A miss is measured in metres at the player (pixels / pixels per metre there), so a wide view and a close one are held to the same limit.
 """
 import itertools
 
 import numpy as np
 
-from joints import NAMES
+from joints import NAMES, TOE_NAMES
 
 LIMIT = 0.15                # metres: a view further off than this does not count for a joint
 SAME = 6                    # joints of 12 that must agree for a view to be showing this person
@@ -29,6 +30,8 @@ TOUCH = 0.10                # metres: two limbs closer than this lie in the same
 UNEVEN = 0.25               # left and right limbs may differ by this much of the longer one
 TIE = 1.0                   # two namings are a near tie if their misses differ by less than this: 1 is one joint lost in one view
 PEOPLE_TRIED = 4            # choices of person for which the naming is worked out in full
+FOOT = (0.12, 0.30)         # metres from ankle to toe; outside this the toe is dropped
+UNDER = -0.10               # metres: a toe lower than this is dropped
 FOLDED = 25                 # degrees: no knee or elbow closes further than this
 PITCH = (105.0, 68.0)
 BONES = [(5, 7, .18, .42), (6, 8, .18, .42), (7, 9, .15, .38), (8, 10, .15, .38), (11, 13, .28, .58), (12, 14, .28, .58), (13, 15, .28, .58),
@@ -126,8 +129,8 @@ def person(views, swaps=SWAPS):
     return [dict(k) for k in sorted(found, key=lambda k: -found[k])[:TRY]]
 
 
-def joint(obs):
-    """obs: [(view, pixel, ray, weight)] -> (point, [those used]) or (None, [])."""
+def joint(obs, allow=None):
+    """obs: [(view, pixel, ray, weight)] -> (point, [those used]) or (None, []). allow: which of many points may be the answer."""
     if len(obs) < 2:
         return None, []
     pairs = np.array(list(itertools.combinations(range(len(obs)), 2)))
@@ -139,6 +142,8 @@ def joint(obs):
     Y = meet(pos[pairs[:, 0]], ray[pairs[:, 0]], pos[pairs[:, 1]], ray[pairs[:, 1]])
     e = off(Y)
     val = (w[:, None] * np.maximum(0, 1 - (e / LIMIT) ** 2) + (e < LIMIT)).sum(0) * ((e < LIMIT).sum(0) >= 2)
+    if allow is not None:
+        val = val * allow(Y)
     if not val.max() > 0:
         return None, []
     Y = Y[int(np.argmax(val))]
@@ -202,6 +207,50 @@ def sides(views, got, J):
     if bends:
         out["knees"] = float(np.mean(bends))
     return out
+
+
+def toe(obs, ankle):
+    """obs as for `joint` -> (point or None, views used, why there is none)"""
+    if ankle is None or len(obs) < 2:
+        return None, [], "no ankle" if ankle is None else "seen in %d view%s" % (len(obs), "" if len(obs) == 1 else "s")
+    def allow(P):
+        far = np.linalg.norm(P - ankle, axis=1)
+        return (far >= FOOT[0]) & (far <= FOOT[1]) & (P[:, 2] >= UNDER)
+    Y, use = joint(obs, allow)
+    if Y is None:
+        return None, [], "no point a foot away that two views agree on"
+    return (None, [], fits(Y, ankle)) if fits(Y, ankle) else (Y, use, None)
+
+
+def fits(Y, ankle):
+    """None if this can be the toe of that ankle, else why not."""
+    far = float(np.linalg.norm(Y - ankle))
+    return "%.2f m from the ankle" % far if not FOOT[0] <= far <= FOOT[1] else "%.2f m below the grass" % -Y[2] if Y[2] < UNDER else None
+
+
+def direction(ankle, Y):
+    """Which way a foot points, from ankle to toe: unit vector, degrees round (0 along x, 90 along y) and degrees up."""
+    d = (Y - ankle) / np.linalg.norm(Y - ankle)
+    return dict(vector=[round(float(x), 3) for x in d], heading_deg=round(float(np.degrees(np.arctan2(d[1], d[0]))), 1), up_deg=round(float(np.degrees(np.arcsin(np.clip(d[2], -1, 1)))), 1))
+
+
+def toes(views, got, J, used):
+    """The two toes for the finished body -> what the event says about them. A view counts for a toe only if it counted for that ankle."""
+    out, points = {}, []
+    for side, name in enumerate(("left", "right")):
+        obs = []
+        for v, (i, s) in got.items():
+            p, k = views[v].people[i], order(*s)[15 + side] - 15
+            if p.get("toes") is not None and views[v].shot in used[15 + side] and not np.isnan(p["toes"][k][0]):
+                q = np.asarray(p["toes"][k], float)
+                obs.append((views[v], q, views[v].ray(q), float(p["toe_conf"][k] * views[v].score)))
+        Y, use, why = toe(obs, J[15 + side])
+        points.append(Y)
+        off = [np.linalg.norm(o[0].px(Y) - o[1]) / o[0].ppm for o in use]
+        out[name] = dict(shots=[o[0].shot for o in use], seen_in=len(obs), spread_cm=round(100 * float(np.sqrt(np.mean(np.square(off)))), 1) if use else None,
+                         from_ankle_m=None if Y is None else round(float(np.linalg.norm(Y - J[15 + side])), 3), why=why)
+    return dict(**{n: None if Y is None else [round(float(x), 3) for x in Y] for n, Y in zip(TOE_NAMES, points)}, toes=out,
+                foot_direction={n: None if Y is None else direction(J[15 + k], Y) for k, (n, Y) in enumerate(zip(("left", "right"), points))})
 
 
 def faults(J):
@@ -298,7 +347,7 @@ def uneven(l, r):
 
 
 def refuse(why, views, **more):
-    return dict(verdict="refused", why=[why], joints=None, names=NAMES, doubtful=[], n_views=0, views=views, checks={}, **more)
+    return dict(verdict="refused", why=[why], joints=None, left_toe=None, right_toe=None, names=NAMES, doubtful=[], n_views=0, views=views, checks={}, **more)
 
 
 def solve(given, naming="search"):
@@ -347,6 +396,11 @@ def solve(given, naming="search"):
     return report(given, views, got, J, used, side, dict(method=naming, **(about or {})))
 
 
+def seen_toe(person, k):
+    q = person.get("toes")
+    return None if q is None or np.isnan(q[k][0]) else [round(float(x), 1) for x in q[k]]
+
+
 def report(given, views, got, J, used, side, about):
     ok = [j for j in range(17) if J[j] is not None]
     body = [j for j in ok if j >= 5]
@@ -365,7 +419,8 @@ def report(given, views, got, J, used, side, about):
         seen[V.shot] = dict(shot=V.shot, used=len(kept) >= 4, joints_used=len(kept), miss_px=round(px, 1) if every else None, miss_pct=round(100 * px / (1.8 * V.ppm), 1) if every else None,
                             miss_cm=round(100 * px / V.ppm, 1) if every else None, turn=V.people[i]["turn"], person=i, swapped=[n for n, x in zip(("arms", "legs"), s) if x],
                             naming={(0, 0): "as named", (1, 1): "whole body swapped", (1, 0): "arms swapped", (0, 1): "legs swapped"}[tuple(s)],
-                            why=None if len(kept) >= 4 else "disagrees with the other views", xy=[[round(float(a), 1) for a in q] for q in V.k[i][k]])
+                            why=None if len(kept) >= 4 else "disagrees with the other views",
+                            **{n: seen_toe(V.people[i], k[15 + m] - 15) for m, n in enumerate(TOE_NAMES)}, xy=[[round(float(a), 1) for a in q] for q in V.k[i][k]])
     for j in ok:
         spread[j] = round(100 * float(np.sqrt(np.mean(np.square(miss[j])))), 1) if miss[j] else None
     table = [seen.get(v["shot"]) or {"shot": v["shot"], "used": False, "why": "nobody found" if not v["people"] else "shows no person that agrees with the other views"} for v in given]
@@ -421,7 +476,10 @@ def report(given, views, got, J, used, side, about):
         why.append("left and right may be mirrored")
     bad = len(body) < 6 or n_views < 2 or checks["on the pitch"]["ok"] is False or (tall is not None and not 1.2 <= tall <= 2.4) or (lowest is not None and lowest < -0.5)
     verdict = "refused" if bad else "rough" if failed else "good"
-    return dict(verdict=verdict, why=why, names=NAMES, joints=None if bad else [None if p is None else [round(float(x), 3) for x in p] for p in J],
+    tips = toes(views, got, J, used) if not bad else dict(left_toe=None, right_toe=None)
+    for k, n in enumerate(("left", "right")) if not bad else ():
+        tips["toes"][n]["doubtful"] = 15 + k in doubt       # a toe is no surer than its ankle
+    return dict(**tips, verdict=verdict, why=why, names=NAMES, joints=None if bad else [None if p is None else [round(float(x), 3) for x in p] for p in J],
                 doubtful=[NAMES[j] for j in doubt], joint_views=[len(u) for u in used], joint_shots=used, spread_cm=spread, naming=about, n_views=n_views, views=table, checks=checks,
                 reference_shot=max((v for v in table if v["used"]), key=lambda v: v["joints_used"], default={}).get("shot"))
 

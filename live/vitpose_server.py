@@ -2,14 +2,20 @@
 
     vitpose/.venv/bin/python -B live/vitpose_server.py [--port 8782]        from the project folder; start it before the demo, stop it with Ctrl-C
 
-GET /   -> {"ready": true, "model", "device", "load_seconds"}
+GET /   -> {"ready": true, "model", "device", "load_seconds", "toes": true if it can also find toes}
 POST /  {"items": [{"image": base64 png or jpg, "box": [x0, y0, x1, y1]}, ...]}
         -> {"model", "seconds", "items": [{"people": [{"xy": 17 x 2, "conf": 17, "score", "turn"}, ...], "seconds"}, ...]}
+POST /toes  {"items": [{"image", "box", "turn": 0 or 180, or left out}, ...]}
+        -> {"model", "seconds", "items": [{"toes": [left, right], "toe_conf": 2, "ankles": [left, right], "turn"}, ...]}
 Each crop is tried upright and turned by 180 degrees. The answer the model is surer of comes first; the other is given only if it differs much.
+Toes are the big toe of the whole-body head (133 points) of ViTPose++ huge, run in batches on the same backbone. Left and right are that head's own
+names; its ankles are given so that the caller can tell which ankle each toe belongs to. With "turn" the crop is looked at that way only; without
+it both ways are tried and the surer one is given. No whole-body weights (vitpose_wholebody/sources.md): the rest still works, "toes" is false.
 xy are pixels of the crop sent. Joints are in COCO order. Weights come from vitpose/hf_cache; nothing is downloaded.
 """
 import argparse
 import base64
+import hashlib
 import json
 import os
 import sys
@@ -17,6 +23,7 @@ import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from types import SimpleNamespace
 
 HERE = Path(__file__).resolve().parent
 os.environ.update(HF_HOME=str(HERE.parent / "vitpose" / "hf_cache"), HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1")
@@ -27,10 +34,17 @@ import cv2  # noqa: E402
 import numpy as np  # noqa: E402
 import torch  # noqa: E402
 from huggingface_hub import snapshot_download  # noqa: E402
-from transformers import AutoProcessor, VitPoseForPoseEstimation  # noqa: E402
+from transformers import AutoProcessor, VitPoseConfig, VitPoseForPoseEstimation  # noqa: E402
 
 REPO, REVISION, NAME = "usyd-community/vitpose-plus-huge", "9f36d7aec1800d23e97f10c2e74393aee92aa53f", "ViTPose+ huge"
 COCO = 0                    # the head trained on COCO
+TOES = HERE.parent / "vitpose_wholebody" / "weights" / "vitpose+_huge.pth"
+TOES_SHA = "a714ae5f0b45f7a3f1a86624cf7382913454ee1d61a4ae5f06c40573d5b6a459"
+TOES_NAME = "ViTPose++ huge, whole body"
+WHOLE_BODY, WHOLE_BODY_HEAD, POINTS = 5, "associate_keypoint_heads.4.", 133         # as in vitpose_wholebody/run.py
+WANTED = [*range(17), 17, 20]       # of the 133: the body (it says how sure the model is), left and right big toe
+HEAD_NAMES = {"deconv_layers.0.": "deconv1.", "deconv_layers.1.": "batchnorm1.", "deconv_layers.3.": "deconv2.", "deconv_layers.4.": "batchnorm2.", "final_layer.": "conv."}
+BATCH = 16                  # crops at once
 DIFFERENT = 0.10            # of the box: the second answer is given if a body joint moved by more than this
 MOST_BYTES = 100_000_000
 DEVICE = "mps" if torch.backends.mps.is_available() else "cpu"
@@ -43,7 +57,64 @@ class Pose:
         self.model = VitPoseForPoseEstimation.from_pretrained(path).to(DEVICE).eval()
         for _ in range(3):          # the first answers are slow
             self.look(np.zeros((256, 192, 3), np.uint8), [40, 40, 150, 220])
+        self.toe_head, self.no_toes = None, None
+        try:
+            self.toe_head = self.load_toes(path)
+            for _ in range(2):
+                self.toes([(np.zeros((256, 192, 3), np.uint8), [40, 40, 150, 220], 0)] * BATCH)
+        except Exception as error:  # noqa: BLE001
+            self.toe_head, self.no_toes = None, "no toes: %s" % str(error)[:200]
         self.load_seconds = round(time.perf_counter() - START, 1)
+
+    def load_toes(self, path):
+        """The whole-body head alone. The backbone in that file equals the one already loaded, tensor for tensor (vitpose_wholebody/sources.md)."""
+        h = hashlib.sha256()
+        with open(TOES, "rb") as f:
+            while block := f.read(1 << 24):
+                h.update(block)
+        if h.hexdigest() != TOES_SHA:
+            raise ValueError("the whole-body weights are not the file that was checked")
+        weights = {}
+        for k, v in torch.load(TOES, map_location="cpu", weights_only=True, mmap=True)["state_dict"].items():
+            if k.startswith(WHOLE_BODY_HEAD):
+                k = k[len(WHOLE_BODY_HEAD):]
+                old = next(a for a in HEAD_NAMES if k.startswith(a))
+                weights[HEAD_NAMES[old] + k[len(old):]] = v
+        cfg = VitPoseConfig.from_pretrained(path)
+        cfg.id2label, cfg.label2id = {i: str(i) for i in range(POINTS)}, {str(i): i for i in range(POINTS)}
+        head = type(self.model.head)(cfg)
+        head.load_state_dict(weights, strict=True)
+        return head.to(DEVICE).eval()
+
+    def toes(self, items):
+        """items: [(rgb, box, turn: 0, 180 or None for the surer)] -> [{"toes", "toe_conf", "ankles", "turn"}]"""
+        looks = [(n, t) for n, (_, _, turn) in enumerate(items) for t in ((0, 180) if turn is None else (turn,))]
+        best = {}
+        for a in range(0, len(looks), BATCH):
+            some, pictures, boxes = looks[a:a + BATCH], [], []
+            for n, turn in some:
+                rgb, (x0, y0, x1, y1), _ = items[n]
+                h, w = rgb.shape[:2]
+                pictures.append(np.ascontiguousarray(rgb[::-1, ::-1]) if turn else rgb)
+                boxes.append([[w - x1, h - y1, x1 - x0, y1 - y0] if turn else [x0, y0, x1 - x0, y1 - y0]])
+            inp = self.proc(pictures, boxes=boxes, return_tensors="pt")
+            with self.lock, torch.no_grad():
+                out = self.model.backbone.forward_with_filtered_kwargs(inp["pixel_values"].to(DEVICE), dataset_index=torch.tensor([WHOLE_BODY] * len(some), device=DEVICE))
+                size = [self.model.config.backbone_config.image_size[k] // self.model.config.backbone_config.patch_size[k] for k in (0, 1)]
+                last = out.feature_maps[-1]
+                maps = self.toe_head(last.permute(0, 2, 1).reshape(len(some), -1, *size).contiguous())[:, WANTED].cpu()
+            found = self.proc.post_process_pose_estimation(SimpleNamespace(heatmaps=maps), boxes=boxes)
+            for (n, turn), (r,) in zip(some, found):
+                k = np.argsort(r["labels"].numpy())
+                xy, conf = r["keypoints"].numpy()[k].astype(float), r["scores"].numpy()[k].astype(float)
+                if len(k) != len(WANTED):
+                    raise ValueError("%d points, not %d" % (len(k), len(WANTED)))
+                if turn:
+                    xy = np.array(items[n][0].shape[1::-1]) - 1 - xy
+                sure = conf[:17].mean()
+                if n not in best or sure > best[n][0]:
+                    best[n] = sure, dict(toes=xy[17:].round(2).tolist(), toe_conf=conf[17:].round(4).tolist(), ankles=xy[15:17].round(2).tolist(), turn=turn)
+        return [best[n][1] for n in range(len(items))]
 
     def look(self, rgb, box):
         h, w = rgb.shape[:2]
@@ -68,6 +139,13 @@ class Pose:
         return people if far > DIFFERENT else people[:1]
 
 
+def picture(item):
+    im = cv2.imdecode(np.frombuffer(base64.b64decode(item["image"]), np.uint8), cv2.IMREAD_COLOR)
+    if im is None:
+        raise ValueError("not a picture")
+    return cv2.cvtColor(im, cv2.COLOR_BGR2RGB)
+
+
 class Handler(BaseHTTPRequestHandler):
     pose = None
 
@@ -80,7 +158,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        self.answer(200, dict(ready=True, model=NAME, device=DEVICE, load_seconds=self.pose.load_seconds))
+        self.answer(200, dict(ready=True, model=NAME, device=DEVICE, load_seconds=self.pose.load_seconds, toes=self.pose.toe_head is not None, note=self.pose.no_toes))
 
     def do_POST(self):
         t = time.perf_counter()
@@ -88,13 +166,17 @@ class Handler(BaseHTTPRequestHandler):
             n = int(self.headers.get("Content-Length") or 0)
             if not 0 < n <= MOST_BYTES:
                 raise ValueError("empty or too large")
-            out = []
-            for item in json.loads(self.rfile.read(n))["items"]:
+            out, items = [], json.loads(self.rfile.read(n))["items"]
+            if self.path == "/toes":
+                if self.pose.toe_head is None:
+                    raise ValueError(self.pose.no_toes)
+                if any(item.get("turn") not in (None, 0, 180) for item in items):
+                    raise ValueError("turn is 0 or 180")
+                out = self.pose.toes([(picture(item), [float(v) for v in item["box"]], item.get("turn")) for item in items])
+                return self.answer(200, dict(model=TOES_NAME, seconds=round(time.perf_counter() - t, 4), items=out))
+            for item in items:
                 t1 = time.perf_counter()
-                im = cv2.imdecode(np.frombuffer(base64.b64decode(item["image"]), np.uint8), cv2.IMREAD_COLOR)
-                if im is None:
-                    raise ValueError("not a picture")
-                people = self.pose.look(cv2.cvtColor(im, cv2.COLOR_BGR2RGB), [float(v) for v in item["box"]])
+                people = self.pose.look(picture(item), [float(v) for v in item["box"]])
                 out.append(dict(people=[dict(p, xy=p["xy"].round(2).tolist(), conf=p["conf"].round(4).tolist()) for p in people], seconds=round(time.perf_counter() - t1, 4)))
         except Exception as error:  # noqa: BLE001
             return self.answer(400, dict(error=str(error)[:300]))
@@ -112,6 +194,7 @@ if __name__ == "__main__":
     Handler.pose = Pose()
     server.RequestHandlerClass = Handler
     print("%s ready on http://127.0.0.1:%d (%s), loaded in %.1f s, process %d" % (NAME, port, DEVICE, Handler.pose.load_seconds, os.getpid()), flush=True)
+    print(Handler.pose.no_toes or "toes: %s" % TOES_NAME, flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

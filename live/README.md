@@ -14,7 +14,11 @@ One JSON object per line, on stdout and in the file. `t` = seconds since start. 
 - `contact`: `shot, frame` (null = not trusted), `confidence, method, why`
 - `camera`: `shot, frame, accepted, camera` {position (m), rotation, focal (px), k1, size} for a 1920x1080 picture, or null; `score, method, choice, from_contact` (0, or -8 for the retry frame), `why`, `tried`
 - `joints`: `pose, pose_name` (the model that answered), `pose_note` (why it is not the one asked for, or null), `shot, frame, xy` (17 COCO joints, pixels of the video, or null), `conf, score, turn` (how the crop was turned), `crop, people` (how many could be him), `why, seconds`
+  - toes: `left_toe`, `right_toe` (pixels, or null), `toe_conf`, `toe_note` (why there are none), `toe_seconds`
 - `body3d`: one per run. `verdict` good, rough or refused, `why, joints` (17 x metres, or null), `names, doubtful` (joints not to trust), `joint_views, joint_shots, spread_cm, n_views, views` (per view: used or why not, miss in px, cm and % of his height, `naming`: as named, whole body, arms or legs swapped, the joints used), `pose, pose_name, naming` (how sure left and right are: for arms and for legs the `margin`, the `runner_up` views, the joints that are `unsure`), `checks` (each with ok, value, limit)
+  - toes: `left_toe`, `right_toe` (metres, or null; in `views` pixels), `toes` (left, right: views used, spread, metres from the ankle, `doubtful` if its ankle is, why there is none), `foot_direction` (left, right: unit `vector` from ankle to toe, `heading_deg`, `up_deg`)
+- `body3d_seq`: see step 7. Toes: `left_toe`, `right_toe` (one per time), `toe_views`, `toe_note`, `kicking_foot_at_contact` (direction as above, `speed`, `leading_part`)
+- `ball`: after the sequence. `verdict, why, radius` (m), `contact` {position, from_ankle_cm, from_toe_cm (kicking foot), nearer, n_views, miss_cm} or null, `launch` {use (false: do not show it), speed_ms, speed_kmh, give_ms, start, velocity} or null, `track`, `views` (`xy` and `flight` in pixels of a 1920x1080 picture, whatever the video's size), `calls, seconds`
 - `done`: `seconds, cost_usd, calls, usable_shots` (contact frame and accepted camera), `last_event_of_step`; `error` if it broke
 ## Time on 7fq5 (104 s, 10 kick shots)
 | step | before | now: takes | now: last result at |
@@ -94,6 +98,29 @@ The decision model never missed the kick in the coarse pass (its jump came 0 to 
 Score again: `workflow/.venv/bin/python -B live/compare_pose.py` (with the service running). It keeps the models' answers in `out/pose_answers/`; delete them to ask again.
 
 To revisit: near ties could lean towards ViTPose's own names; quarter turns; the model's second answer only when he is tipped over; whether elbows bend the right way is not checked, only that they do not fold shut.
+
+## The ball (step 8: `ball.py`, method and accuracy in `ball.md`)
+On with `--sequence`; `--no-ball` or `KICK3D_BALL=0` turns it off, `--ball` or `KICK3D_BALL=1` on. It asks SAM 3 at Roboflow through the key helper (about 66 calls). It starts after `body3d_seq` is out. If it fails, or takes over 30 s, the event says refused and the run ends as usual. Without the sequence it gives the contact position only.
+Yamal, stored run: good, 4 of 5 views, 25.1 m/s, ball centre 16 cm from the kicking toe and 32 cm from the ankle. It added 5.0 s; joints, toes, sequence and ball together took 22.9 s.
+
+## Toes (2026-12-23)
+One point per foot, the tip of the boot: the big toe of ViTPose++ huge's 133-point head (`vitpose_wholebody/`), served by `vitpose_server.py` at `/toes`. It uses the backbone already in memory, so only a small head is added; start-up takes 8 s instead of 6. The 17 body joints are unchanged, to the last digit. A service started before this change, or no service, gives no toes and a `toe_note`.
+- **At contact** each crop is looked at upright and turned, and the surer look is kept. **In the sequence** the way ViTPose+ huge settled on is used, once, 16 crops at a time. On the 36 hand-marked pictures: 2.4% of his height and 8 clear misses of 60, against 2.5% and 8.
+- **A toe has the side of the ankle it hangs on**, in the picture and in 3D, whatever the model calls it.
+- **Dropped** if two views do not agree, if it is not 0.12 to 0.30 m from the ankle, or if it is over 0.10 m below the grass.
+- **`leading_part`** says which side of the kicking foot goes first at contact (toe, heel end, laces, sole, inside, outside), from the foot's own movement. It does not know where the ball is. Null if the foot is in line with the shin, or was not seen just before.
+
+| Pulisic | toes | ankles |
+|---|---|---|
+| one body at contact, cm from the hand-marked body: left, right (kicking) | 3, 11 | 5, 2 |
+| sequence, our cameras, middle cm: left, right | 4.7, 6.4 (worst 16, 30) | 1.7, 2.5 (worst 4, 5) |
+| sequence at contact, cm: left, right | 1.5, 14.7 | 1.3, 3.3 |
+| 3D drawn back on the hand marks, middle % of his height | 3.7 (6 of 48 over 10%) | 2.2 (none of 55) |
+
+- **Yamal**, no truth: at contact both toes in 5 of 5 views; in 3D left (kicking) at 41 of 46 instants, right at 46 of 46.
+- **The kicking foot is the weak one near contact**: blurred, with few views. On Pulisic it is missing at 3 instants just before contact, and its compass direction there is wrong (the foot points almost straight up; the upward angle is right).
+- The limits (confidence 0.20, 0.15 m between views) were chosen on Pulisic, the clip they are scored on.
+- **Time**: about 1 s more on the stored run (three pairs of runs: +1.0, -0.2, +2.7). The 120 sequence crops take 4 to 5 s, but while the speeds and the 3D are worked out.
 
 ## Joints and 3D (steps 5 and 6: `joints.py`, `body3d.py`, `finish.py`)
 This section was measured with RF-DETR and the step 6 before the new search.
