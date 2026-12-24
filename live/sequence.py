@@ -190,11 +190,19 @@ class Track:
     def aim(self):
         self.ray = np.array([c.ray(q) for c, q in zip(self.cam, self.xy)])
 
-    def swap(self, group, which):
-        """Exchange left and right of the arms (and face) or legs in the pictures marked in `which`."""
+    def swap(self, group, which, part=None):
+        """Exchange left and right of the arms (and face) or legs in the pictures marked in `which`. Anything kept per joint must be exchanged here.
+        part (sides.py): "inner", only the hips, or the shoulders and face; "outer", only the joints further out. Then `inner` tells of the first, `swapped` of the second."""
         k = body3d.order(group == "arms", group == "legs")
+        if part:
+            l, r = GROUPS[group][0]
+            mine = np.isin(np.arange(17), (l, r) if group == "legs" else (*range(5), l, r))
+            k = np.where(mine == (part == "inner"), k, np.arange(17))
         self.xy[which], self.conf[which] = self.xy[which][:, k], self.conf[which][:, k]
-        self.swapped[group] = self.swapped[group] ^ which
+        if part == "inner":
+            self.inner = {**getattr(self, "inner", {}), group: self.swapped[group] ^ which}
+        else:
+            self.swapped[group] = self.swapped[group] ^ which
         self.aim()
 
     def steady(self):
@@ -604,7 +612,8 @@ def name(T, at, times, fps, J):
                 for l, r in pairs:
                     if np.isnan(J[m, [l, r], 0]).any():
                         continue
-                    q, k = c.px(J[m, [l, r]]), [r, l] if t.swapped[g][n] else [l, r]          # the model's own names, before `steady`
+                    renamed = getattr(t, "inner", t.swapped)[g] if (l, r) == pairs[0] else t.swapped[g]        # `inner`: sides.py only
+                    q, k = c.px(J[m, [l, r]]), [r, l] if renamed[n] else [l, r]          # the model's own names, before `steady`
                     a, b = np.linalg.norm(q - t.xy[n][k], axis=1).sum(), np.linalg.norm(q - t.xy[n][k[::-1]], axis=1).sum()
                     w = float(t.conf[n][[l, r]].min()) * abs(a - b) / max(a + b, 1e-6)
                     yes, total = yes + w * np.sign(b - a), total + w
@@ -780,11 +789,12 @@ def make(video, views, body, pool, fps=None, true=None, hosted=None, sides="view
 
     def both(asked):            # {shot: (back, ahead)}: cameras and joints side by side
         with ThreadPoolExecutor(2 * len(shots)) as run:
+            # on a side where the background following has stopped before, `look` reads no more: only the pictures already there
+            wanted = {s: [k for k in offsets(max(a, s.lo), min(b, s.hi)) if int(np.sign(k)) not in s.stops or k in s.keep] for s, (a, b) in asked.items()}
             for s, (a, b) in asked.items():
-                want = offsets(max(a, s.lo), min(b, s.hi))
                 s.done = False
-                run.submit(s.look, a, b, set(want))
-            waiting = [run.submit(s.outwards, offsets(max(a, s.lo), min(b, s.hi))) for s, (a, b) in asked.items()]
+                run.submit(s.look, a, b, set(wanted[s]))
+            waiting = [run.submit(s.outwards, wanted[s]) for s in asked]
             for w in waiting:
                 w.result()
     try:
@@ -861,10 +871,18 @@ def make(video, views, body, pool, fps=None, true=None, hosted=None, sides="view
     r["toe_note"] = toe_note
     if sides == "window":
         doubt = {g: window.stretches(T, at, times, fps, J, GROUPS[g], g) for g in GROUPS}
-        r["sides"] = dict(how="window", **settled, doubtful=doubt)
+        shown = np.array([[[np.nan] * 3 if p is None else p for p in P] for P in r["joints"] or []], float).reshape(-1, 17, 3)
+        lost = {g: window.holes(np.array(r["times"][:len(shown)]), shown, GROUPS[g], settled[g]["turns"]) for g in settled}
+        r["sides"] = dict(how="window", **settled, doubtful=doubt, lost=lost)
         if any(doubt.values()):
             r["why"].append("left and right may be exchanged for a stretch: %s" % {g: x for g, x in doubt.items() if x})
             r["verdict"] = "rough" if r["verdict"] == "good" else r["verdict"]
+        if lost.get("legs"):
+            r["why"].append("knees or ankles are lost where a view changes left and right, the legs may change places there: %s" % lost["legs"])
+            r["verdict"] = "rough" if r["verdict"] == "good" else r["verdict"]
+        if r["verdict"] != "refused" and r["peak_foot_speed"] < window.STILL:
+            r.update({n: None if n in ("joints", "kicking_foot_at_contact") else [None] * len(r["times"]) for n in ("joints", "kicking_foot_at_contact", *pose.TOE_NAMES)},
+                     verdict="refused", why=["the kicking foot was not followed near contact: %.1f m/s at most" % r["peak_foot_speed"]] + r["why"])
     r["views"] = describe(shots, r.pop("rows"), dropped, dict(zip([t.shot for t in T], trust))) + apart_from
     r.update(seconds=round(time.time() - t0, 1), spent=spent, crops=sum(len(s.joints) for s in shots), fps=fps, contact_moved_cm=r["checks"].get("same body as at contact", {}).get("value"))
     return r

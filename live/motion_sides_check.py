@@ -87,6 +87,9 @@ def told(J, times):
     return settle
 
 
+HOWS = ("view", "window", "told")
+
+
 def runs():
     return [("vitpose", "1", None), ("ours", "1", M.OUT / "answers"), ("ours", "1-own-body", M.OUT / "answers"), *((*d.name.rsplit("-", 1), d) for d in sorted((OUT / "answers").iterdir()))]
 
@@ -109,7 +112,7 @@ def score(clips):
                     if clip != "yamal":
                         continue
                     body, views, _ = start(clip, "ours")
-                for how in ("view", "window", "told"):
+                for how in HOWS:
                     if how == "told" and not by["joints"]:
                         continue
                     if how == "told":

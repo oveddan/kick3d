@@ -245,12 +245,14 @@ def main():
     ap.add_argument("--cap", type=float, default=1.5, help="stop asking outside models after this many dollars")
     ap.add_argument("--pose", default=os.environ.get("KICK3D_POSE", "rfdetr"), choices=POSES, help="which model draws the joints (or set KICK3D_POSE)")
     ap.add_argument("--motion-pose", default="vitpose", choices=("vitpose", "ours", "ours-c"), help="step 7: which model draws the joints of the motion (ours: run C; ours-c: the later training c)")
-    ap.add_argument("--sides", default="view", choices=("view", "window"), help="step 7: left and right settled view by view, or from all views over the whole window (motion_sides.md)")
+    ap.add_argument("--sides", default=None, choices=("view", "window"), help="step 7: left and right settled view by view, or from all views over the whole window (motion_sides.md). Left out: view with ViTPose, window when our model draws the motion")
     ap.add_argument("--sequence", action=argparse.BooleanOptionalAction, default=os.environ.get("KICK3D_SEQUENCE", "") == "1", help="step 7: a 3D sequence through the kick (or set KICK3D_SEQUENCE=1)")
     ap.add_argument("--ball", action=argparse.BooleanOptionalAction, default=None, help="step 8: the ball at contact and how fast it leaves (or set KICK3D_BALL=1 or 0); on if --sequence is on")
     ap.add_argument("--ball-finder", default="sam3", choices=("sam3", "detector", "both"), help="step 8: who looks for the ball: SAM 3, our own detector, or the detector with SAM 3 as a backup")
     ap.add_argument("--ball-centre", default="centroid", choices=("centroid", "circle"), help="step 8: the ball's place in a picture: the middle of its mask, or of a circle on the mask's edge")
     args = ap.parse_args()
+    if args.sides is None:       # our model needs the window naming (14 of 46 instants exchanged on the unseen clip without it); ViTPose keeps the old way until the bar in motion_sides.md is met
+        args.sides = "view" if args.motion_pose == "vitpose" else "window"
     if args.ball is None:
         args.ball = os.environ["KICK3D_BALL"] == "1" if os.environ.get("KICK3D_BALL") else args.sequence
     if args.pose not in POSES:          # argparse does not check a default
