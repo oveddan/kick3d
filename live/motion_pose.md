@@ -1,5 +1,7 @@
 # The motion (step 7) on our own model instead of ViTPose (2026-12-24)
 
+*Everything here is with left and right settled view by view. What `--sides window` changes: `motion_sides.md`.*
+
 **Verdict: it works, but keep ViTPose for the motion, also with `--pose ours`.** The sequence handling does not reliably absorb our model's leg swaps. On Lamine Yamal, the only clip it never saw, the legs were exchanged for part of the kick in all three runs, and one run named the wrong kicking foot. ViTPose did neither in its two runs. On Pulisic, which it trained on, ours is as good as ViTPose. It is also slower on nearly every clip.
 
 - Switch: `--motion-pose vitpose|ours`, default `vitpose`, independent of `--pose`. "Ours" is run C (`kick_pose_v7`), hosted at Roboflow.

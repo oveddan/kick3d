@@ -27,6 +27,7 @@ sys.path.append(str(Path(__file__).resolve().parent / "cam"))
 import body3d
 import joints as pose
 import ptz_track as track  # noqa: E402
+import sides as window  # noqa: E402
 from joints import NAMES
 
 BEFORE, AFTER = 0.5, 0.25       # seconds aimed for
@@ -331,14 +332,14 @@ def sides_between(T, at, fps, depth):
 
 
 # ---- 5. the body at every instant
-def bodies(T, at, times, fps, near):
+def bodies(T, at, times, fps, near, named=NAMED):
     """`once`, and once more with every view weighed by how well it agreed with the others. -> as `once`, and the weights"""
-    _, _, _, miss = once(T, at, times, fps, near, [1.0] * len(T))
+    _, _, _, miss = once(T, at, times, fps, near, [1.0] * len(T), named)
     trust = [float(np.clip(TRUSTED / max(1e-3, np.median(m)), 0.2, 1)) if len(m) else 1.0 for m in miss]
-    return *once(T, at, times, fps, near, trust), trust
+    return *once(T, at, times, fps, near, trust, named), trust
 
 
-def once(T, at, times, fps, near, trust):
+def once(T, at, times, fps, near, trust, named=NAMED):
     """The two of every pair (ankles, knees, ...) are followed together through the whole window.
     At each instant every two views give points where the pair could be, whatever the views call left. The way through these points that fits the
     pictures best, jumps least and keeps the limbs' lengths is taken: a leg drawn on the other leg for a few pictures does not win.
@@ -361,7 +362,7 @@ def once(T, at, times, fps, near, trust):
     for pairs in GROUPS.values():
         above = None
         for l, r in pairs:
-            follow_pair(J, used, seen, times, l, r, above, lengths)
+            follow_pair(J, used, seen, times, l, r, above, lengths, named)
             above = (l, r)
     for n, row in enumerate(seen):
         for j in range(5):
@@ -403,7 +404,7 @@ def candidates(row, l, r, most=14):
     return P[keep]
 
 
-def follow_pair(J, used, seen, times, l, r, above, lengths):
+def follow_pair(J, used, seen, times, l, r, above, lengths, named=NAMED):
     parent = None
     if above:
         A, B = J[:, above[0]], J[:, above[1]]
@@ -417,7 +418,7 @@ def follow_pair(J, used, seen, times, l, r, above, lengths):
         cost = np.zeros(len(a)) + 0.6 * (np.linalg.norm(P[a] - P[b], axis=1) < 0.06)
         for _, c, q, _, w in row:
             e = {k: w[k] * np.minimum((np.linalg.norm(c.px(P) - q[k], axis=1) / c.ppm / body3d.LIMIT) ** 2, 1) for k in (l, r)}
-            cost += np.minimum(e[l][a] + e[r][b], e[r][a] + e[l][b] + NAMED * (w[l] + w[r]) / 2)
+            cost += np.minimum(e[l][a] + e[r][b], e[r][a] + e[l][b] + named * (w[l] + w[r]) / 2)
         if parent is not None:
             for x, k in ((parent[0][n], a), (parent[1][n], b)):
                 if not np.isnan(x[0]):
@@ -446,7 +447,7 @@ def follow_pair(J, used, seen, times, l, r, above, lengths):
         if (~np.isnan(d)).sum() >= 6:
             lengths[l] = float(np.nanmedian(d))
             J[:, [l, r]], used[:, [l, r]] = np.nan, 0
-            follow_pair(J, used, seen, times, l, r, above, lengths)
+            follow_pair(J, used, seen, times, l, r, above, lengths, named)
 
 
 def settle(J, used, row, n, l, r, A, B):
@@ -744,15 +745,16 @@ def refuse(why, views=(), **more):
     return dict(verdict="refused", why=[why], names=NAMES, times=[], joints=None, views=list(views), checks={}, **more)
 
 
-def build(video, views, body, pool, fps=None, true=None, motion="vitpose"):
-    """`make`, with the joints from ViTPose or, with a motion of HOSTED_MODELS, from our hosted model; then the event also says so, in `motion_pose`."""
+def build(video, views, body, pool, fps=None, true=None, motion="vitpose", sides="view"):
+    """`make`, with the joints from ViTPose or, with a motion of HOSTED_MODELS, from our hosted model; then the event also says so, in `motion_pose`.
+    sides: "view", left and right without jumps view by view; "window", from all views over the whole window (sides.py)."""
     if motion == "vitpose":
-        return make(video, views, body, pool, fps, true)
+        return make(video, views, body, pool, fps, true, sides=sides)
     hosted = Hosted(motion)
-    return dict(make(video, views, body, pool, fps, true, hosted), motion_pose=hosted.facts())
+    return dict(make(video, views, body, pool, fps, true, hosted, sides), motion_pose=hosted.facts())
 
 
-def make(video, views, body, pool, fps=None, true=None, hosted=None):
+def make(video, views, body, pool, fps=None, true=None, hosted=None, sides="view"):
     """views: [{shot, frame (contact), range [first, last], camera, score}]; body: the body3d event. Never raises for want of data.
     true: for scoring only, {shot: {offset: (camera, real time in pictures)}} to use instead of our own cameras and speeds."""
     t0, spent = time.time(), {}
@@ -831,7 +833,11 @@ def make(video, views, body, pool, fps=None, true=None, hosted=None):
                 T = tracks([t.owner for t in T])
                 continue
         times = np.arange(back, ahead + 1) / fps
-        J, used, have, miss, trust = bodies(T, at, times, fps, where)
+        if sides == "window":
+            settled = window.settle(T, at, times, fps, where, GROUPS, LIMB, camera_at, GAP)
+            J, used, have, miss, trust = bodies(T, at, times, fps, where, window.FIRM)
+        else:
+            J, used, have, miss, trust = bodies(T, at, times, fps, where)
         middle = [float(np.median(m)) if len(m) else 1.0 for m in miss]
         v = int(np.argmax(middle))
         rest = T[:v] + T[v + 1:]
@@ -853,6 +859,12 @@ def make(video, views, body, pool, fps=None, true=None, hosted=None):
     spent["toes, added"] = round(time.time() - t3, 2)
     r = report(T, at, how, times, fps, J, used, have, miss, trust, says, J0, tips)
     r["toe_note"] = toe_note
+    if sides == "window":
+        doubt = {g: window.stretches(T, at, times, fps, J, GROUPS[g], g) for g in GROUPS}
+        r["sides"] = dict(how="window", **settled, doubtful=doubt)
+        if any(doubt.values()):
+            r["why"].append("left and right may be exchanged for a stretch: %s" % {g: x for g, x in doubt.items() if x})
+            r["verdict"] = "rough" if r["verdict"] == "good" else r["verdict"]
     r["views"] = describe(shots, r.pop("rows"), dropped, dict(zip([t.shot for t in T], trust))) + apart_from
     r.update(seconds=round(time.time() - t0, 1), spent=spent, crops=sum(len(s.joints) for s in shots), fps=fps, contact_moved_cm=r["checks"].get("same body as at contact", {}).get("value"))
     return r
