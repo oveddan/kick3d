@@ -128,3 +128,71 @@ Pictures: 253 training and 40 validation, and the two copies Roboflow asks for.
 A new project was refused: the plan allows 20 and there are 20. So c's 295 pictures were added to `kick-pose-v10` under the tag `kick-pose-v10c`, and version 2 was limited to that tag (`filter-tags`). It came out as 253, 40 and 2, and all labels came back as sent. The project now holds each picture twice with two sets of labels, so **any later version must also filter by tag**. Version 1 is unchanged.
 
 c's files: `plan_c.md`, `manifest_c.json`, `sets_c.json`, `results_c.json`, `checked_his_c.json`, `checked_fixed_c.json`, `epochs_c.json`, `big_misses.json`. The files of a and b are as they were.
+
+# Training d: c's set plus pictures labelled from the multi-view 3D
+
+**The 129 extra pictures made no difference we can measure. All five deciding measures are inside the spread of run C, a, b and c, so by the plan (`plan_d.md`) the second training was not spent. Leaning poses are no better than with c.**
+
+Model: `3d-sports/kick-pose-v10-3-rfdetr-keypoint-two-stage-t1`. Median miss, % of his height. "Over 10" counts misses over 10%.
+
+| Never trained on (rows 3 to 6: two of the three views were in training) | n | stock | run C | a | b | c | d |
+|---|---|---|---|---|---|---|---|
+| Pulisic front, ankles by hand (decides) | 24 | 4.0 | 1.6 | 1.7 | 1.7 | 2.0 | 1.6 |
+| same, over 10 | 24 | 10 | 2 | 4 | 4 | 2 | 3 |
+| 36 hand-marked Pulisic, ankles (ViTPose 1.5) | 69 | 22.4 | 2.3 | 2.3 | 1.9 | 1.8 | 2.1 |
+| same, over 10 (decides; ViTPose 8) | 69 | 39 | 16 | 14 | 11 | 8 | 9 |
+| of these front / live / side, median | 24 / 22 / 23 | 8.4 / 19.2 / 45.8 | 1.9 / 2.8 / 2.5 | 1.9 / 2.7 / 1.6 | 1.5 / 2.4 / 1.9 | 2.1 / 1.3 / 1.5 | 2.1 / 1.8 / 2.3 |
+| of these front / live / side, over 10 | 24 / 22 / 23 | 11 / 12 / 16 | 2 / 8 / 6 | 2 / 7 / 5 | 1 / 5 / 5 | 1 / 3 / 4 | 1 / 3 / 5 |
+| Pulisic front, shoulders to ankles, our labels | 324 | 6.6 | 3.5 | 3.3 | 3.4 | 3.2 | 3.5 |
+| same, over 10 (decides) | 324 | 131 | 46 | 40 | 45 | 26 | 29 |
+| 25 Yamal, his labels, shoulders to ankles | 285 | 1.3 | 1.0 | 1.1 | 1.0 | 1.1 | 1.2 |
+| same, over 10 (decides) | 285 | 24 | 12 | 12 | 13 | 5 | 13 |
+| 25 Yamal, fixed labels, shoulders to ankles | 278 | 1.2 | 1.0 | 1.0 | 1.0 | 1.1 | 1.2 |
+| same, over 10 | 278 | 22 | 11 | 10 | 11 | 3 | 11 |
+| 25 Yamal, left and right exchanged (both labels) | 25 | 1 | 2 | 2 | 2 | 0 | 2 |
+| 44 Yamal, left and right exchanged (decides) | 44 | 0 | 1 | 1 | 1 | 0 | 2 |
+| 44 Yamal, shoulders to ankles, against ViTPose | 502 | 1.2 | 0.9 | 1.1 | 1.0 | 1.1 | 1.2 |
+
+- d's 2 swaps of 44 are one more than any other training. That counts as inside only by the allowance of one spread.
+- Outside on the worse side, not deciding: Yamal upper body 1.2 (others 0.9 to 1.0, n=138), Yamal against ViTPose at the 90th percentile 3.5 (others 2.7 to 2.8), the four joints he moved 4.9 (others 3.2 to 3.3).
+- Paired against run C, d is slightly worse on 44 Yamal (0.2, 90% interval 0.1 to 0.3), 25 Yamal (0.2, 0.0 to 0.3) and the front ankles (0.3, 0.0 to 0.4). Against c: cannot tell, every time.
+- d's swaps: `yamal_6_03083` and `yamal_8_03741` of the 25, the same two as run C, a and b; `yamal_6_03083` and `yamal_11_04713` of the 44. Big misses without the first two pictures: 4, 4, 5, 4 and 5.
+- 36 Pulisic: d has fewer big misses than run C in 6 pictures and more in none; than c in 1, and more in 2.
+
+**What this says about c (inferred).** d holds all of c's labels, yet c's gain on Yamal is gone. So that gain was probably chance, or easily lost. The drop in Pulisic big misses is there in both c and d. They share the checked labels and a joint stage of 22 epochs, so the cause cannot be told apart.
+
+## By pose: leaning over 40 degrees against the rest
+
+36 hand-marked Pulisic pictures, ankles. Lean is hips to head against straight up, from the fitted 3D body, either direction.
+
+| | Pictures | n | ViTPose | stock | run C | a | b | c | d |
+|---|---|---|---|---|---|---|---|---|---|
+| Over 40, median | 19 | 35 | 1.7 | 39.5 | 2.8 | 2.8 | 2.5 | 2.2 | 2.3 |
+| Over 40, over 10 | 19 | 35 | 4 | 31 | 11 | 9 | 7 | 4 | 4 |
+| Rest, median | 17 | 34 | 1.3 | 1.4 | 2.0 | 1.9 | 1.5 | 1.3 | 1.5 |
+| Rest, over 10 | 17 | 34 | 4 | 8 | 5 | 5 | 4 | 4 | 5 |
+
+d beats run C, a and b on leaning, but c does as well without the extra pictures. Paired, d against each: cannot tell. One kick.
+
+## What is in d's set
+
+382 training pictures (c's 253 and 129 new), c's 40 for validation, and the two copies Roboflow asks for. All labels came back as sent.
+
+- New: Bellingham 66, Serie A 45, De Bruyne 17, Pulisic 1. They are 34% of the training split. 30 Serie A pictures (instants 25 to 36) are left out.
+- 43 new pictures lean over 40 degrees, all Bellingham. The `lean` field has a sign: 19 lean over 40 one way and 24 the other. Counting `lean > 40` finds only the 19.
+- New joints: 1,488 labelled and 705 left unlabelled. Eyes and ears are all unlabelled, unlike run C's rule, which fills them from the stock model. The head did not suffer: 1.2 on 25 Yamal (others 1.0 to 1.3).
+- Never-train check on the joined set: 145 held-out frames, none shared, no Yamal and no Pulisic front picture. The nearest new picture is 3 frames from a hand-marked one (`mv_pulisic_v8_03183`). One picture of c, `ronaldo_high_wide_01169`, is 1 frame from a test picture of `labels/`; it was already in run C.
+- The joint stage stopped after 22 epochs, as for c (18 for run C, a and b). The detector: 66, c 58.
+
+**Leg names that do not agree** (c's labels are unchanged):
+- `seriea_6_02803` is in c with its legs as they were. They are opposite to the new pictures of about that moment, which are among the 30 left out, and to c's own `seriea_3_01797`, 4 frames earlier. c contradicts itself there.
+- `seriea_8_03586` is not in c. The pictures near it agree with each other in general.
+- New pictures against c's within 4 frames, a rough check: 105 agree, 4 are opposite, 9 are too close to tell, 13 cannot be compared. The 4 are 3 to 4 frames apart, where the legs cross.
+
+## Limits of d
+
+- One training. Yamal is the only kick no training saw from any view.
+- The new pictures are near copies of a few kicks, so they add little variety.
+- On the project, version 3 leaves out the tag `kick-pose-v10` (a and b). The new pictures have the tag `kick-pose-v10d`. Any later version must filter by tag.
+
+d's files: `plan_d.md`, `build_d.py`, `manifest_d.json`, `results_d.json`, `checked_his_d.json`, `checked_fixed_d.json`, `epochs_d.json`, `big_misses_d.json`, `fresh_clip_d.jpg`.

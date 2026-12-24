@@ -1,7 +1,7 @@
 """Part A: models against the joints a person checked (labels/corrections, status done), and against all 36 hand-marked Pulisic pictures.
     export KICK3D_KEYHELPER=http://127.0.0.1:8798 ; PY="training/exp_unlabelled/.venv/bin/python -B"
     $PY kick_pose_v10/checked.py ask vitpose | stock | runC | a | b | c   answers are kept in work/checked and never asked twice (vitpose: the local service)
-    $PY kick_pose_v10/checked.py score his | fixed [c]                     no network -> checked_his.json (his labels as he left them), checked_fixed.json (after a model's fixes, labels/corrections now)"""
+    $PY kick_pose_v10/checked.py score his | fixed [c | d]                     no network -> checked_his.json (his labels as he left them), checked_fixed.json (after a model's fixes, labels/corrections now)"""
 import base64, collections, importlib.util as U, json, shutil, sys, urllib.request
 from pathlib import Path
 sys.dont_write_bytecode = True
@@ -11,7 +11,7 @@ P = {p["id"]: p for p in load(ROOT / "labels/pictures.json")["pictures"]}; Q = {
 HM = {f["id"]: f for f in load(ROOT / "handmarks/frames.json")["frames"]}; HP = load(ROOT / "handmarks/score/predictions.json")["pictures"]
 J = [s + j for j in ("shoulder", "elbow", "wrist", "hip", "knee", "ankle") for s in ("left_", "right_")]; other = lambda n: n.replace("left", "X").replace("right", "left").replace("X", "right"); COCO = ["nose", "left_eye", "right_eye", "left_ear", "right_ear", *J]
 GROUPS = dict(ankles=("ankle",), toes=("toe",), knees_hips=("knee", "hip"), upper_body=("shoulder", "elbow", "wrist"), head=("nose", "eye", "ear"), shoulders_to_ankles=("shoulder", "elbow", "wrist", "hip", "knee", "ankle"))
-MODELS = ["vitpose", "stock", "runC", "a", "b"] + (["c"] if argv[-1] == "c" else []); crop = lambda i: cv2.imread(str(ROOT / "labels/crops" / (i + ".png"))); hcrop = lambda i: cv2.imread(str(ROOT / "handmarks/crops" / (i + ".png")))
+MODELS = ["vitpose", "stock", "runC", "a", "b"] + dict(c=["c"], d=["c", "d"] + ["d2"] * (W / "d2").exists(), d2=["c", "d", "d2"]).get(argv[-1], []); crop = lambda i: cv2.imread(str(ROOT / "labels/crops" / (i + ".png"))); hcrop = lambda i: cv2.imread(str(ROOT / "handmarks/crops" / (i + ".png")))
 
 
 def box(i): p = P[i]; return ((np.array(p["box"]).reshape(2, 2) - p["crop"][:2]) * p["scale"]).ravel()
@@ -68,7 +68,7 @@ def score():
     for clip in dict.fromkeys(P[i]["clip"] for i in DONE):
         r = [x for x in rows if x["clip"] == clip]; ids = [i for i in DONE if P[i]["clip"] == clip]; st = collections.Counter(COR[i]["joints"][n.replace("toe", "big_toe")]["state"] for i in ids for n in COLS)
         out["clips"][clip] = dict(pictures=len(ids), trained_on_by_run_C=clip != "yamal", joints=dict(st), moved=sum(x["moved"] for x in r), seen_all=table([x for x in r if x["state"] == "seen"], MM), seen_moved=table([x for x in r if x["state"] == "seen" and x["moved"]], MM), seen_not_moved=table([x for x in r if x["state"] == "seen" and not x["moved"]], MM), hidden=table([x for x in r if x["state"] == "hidden"], MM), hidden_moved=sum(x["moved"] and x["state"] == "hidden" for x in r), swapped={m: [i for i in swap[m] if i in ids] for m in MM}, not_found={m: [i for i in lost[m] if i in ids] for m in MM}, moves=[x for x in moves if x[0] in ids], moved_rows=[{k: round(v, 1) if isinstance(v, float) else v for k, v in x.items()} for x in r if x["moved"]])
-        pair = [x for x in r if x["state"] == "seen" and x["joint"] in J]; out["clips"][clip]["paired_shoulders_to_ankles_seen"] = {"%s_minus_%s" % (a, b): E.paired(pair, a, b) for a, b in (("runC", "stock"), ("a", "runC"), ("b", "runC"), ("a", "b"), ("c", "runC"), ("c", "a"), ("c", "b")) if a in M and b in M}
+        pair = [x for x in r if x["state"] == "seen" and x["joint"] in J]; out["clips"][clip]["paired_shoulders_to_ankles_seen"] = {"%s_minus_%s" % (a, b): E.paired(pair, a, b) for a, b in (("runC", "stock"), ("a", "runC"), ("b", "runC"), ("a", "b"), ("c", "runC"), ("c", "a"), ("c", "b"), *((x, y) for x in ("d", "d2") for y in ("runC", "a", "b", "c")), ("d", "d2")) if a in M and b in M}
     # the 36 pictures he marked from nothing (blind): no proposal was shown, so ViTPose has no advantage here
     R = []; hs = collections.defaultdict(list); hl = collections.defaultdict(list)
     for i, f in HM.items():
@@ -82,8 +82,11 @@ def score():
                 if x is None: x = dict(id=i, view=f["view"], joint=n); R.append(x)
                 x[m] = None if k is None or n not in k else float(np.linalg.norm(k[n] - t[n]) / H * 100)
     g = lambda r: dict({q: {m: E.stats([x[m] for x in r if x["joint"].split("_")[-1] in js]) for m in M} for q, js in (("ankles", ("ankle",)), ("toes", ("toe",)))})
-    out["hand_marked_36"] = dict(note="crop as shown to him, no turning; views other than front are in training at other frames", all=g(R), **{v: g([x for x in R if x["view"] == v]) for v in ("front", "live", "side")}, ankles_better_if_exchanged=dict(hs), not_found=dict(hl), paired_ankles={"%s_minus_%s" % (a, b): E.paired([x for x in R if x["joint"].endswith("ankle")], a, b) for a, b in (("runC", "stock"), ("vitpose", "runC"), ("a", "runC"), ("b", "runC"), ("a", "b"), ("c", "runC"), ("c", "a"), ("c", "b")) if a in M and b in M})
-    E.dump(HERE / ("checked_%s%s.json" % (WHICH, "_c" if "c" in MODELS else "")), out); f = lambda s: "%s (%d)" % (s.get("median"), s["n"])
+    out["hand_marked_36"] = dict(note="crop as shown to him, no turning; views other than front are in training at other frames", all=g(R), **{v: g([x for x in R if x["view"] == v]) for v in ("front", "live", "side")}, ankles_better_if_exchanged=dict(hs), not_found=dict(hl), paired_ankles={"%s_minus_%s" % (a, b): E.paired([x for x in R if x["joint"].endswith("ankle")], a, b) for a, b in (("runC", "stock"), ("vitpose", "runC"), ("a", "runC"), ("b", "runC"), ("a", "b"), ("c", "runC"), ("c", "a"), ("c", "b"), *((x, y) for x in ("d", "d2") for y in ("runC", "a", "b", "c")), ("d", "d2")) if a in M and b in M})
+    if "d" in MODELS:
+        def lean(i): b = HP[i]["body"]; h = np.add(b["left_hip"], b["right_hip"]) / 2; return float(abs(np.degrees(np.arctan2(b["head"][0] - h[0], h[1] - b["head"][1]))))      # vitpose/run.py's
+        out["hand_marked_36"]["lean"] = {i: round(lean(i)) for i in HM}; out["hand_marked_36"]["by_lean"] = {k: dict(pictures=len({x["id"] for x in q}), views=dict(collections.Counter(HM[i]["view"] for i in {x["id"] for x in q})), exchanged={m: sum(i in {x["id"] for x in q} for i in hs[m]) for m in M}, **g(q), paired_ankles={"d_minus_" + b: E.paired([x for x in q if x["joint"].endswith("ankle")], "d", b) for b in ("runC", "a", "b", "c") if "d" in M}) for k, f in (("over_40", lambda v: v > 40), ("rest", lambda v: v <= 40)) for q in [[x for x in R if f(lean(x["id"]))]]}
+    E.dump(HERE / ("checked_%s%s.json" % (WHICH, "_d" if "d" in MODELS else "_c" if "c" in MODELS else "")), out); f = lambda s: "%s (%d)" % (s.get("median"), s["n"])
     for clip, o in out["clips"].items():
         print("\n##", clip, o["pictures"], o["joints"], "moved", o["moved"], "hidden moved", o["hidden_moved"], "swapped", {m: len(v) for m, v in o["swapped"].items()}, "lost", {m: len(v) for m, v in o["not_found"].items()}, o["paired_shoulders_to_ankles_seen"])
         for s in ("seen_all", "seen_moved", "hidden"): [print(s, q, {m: f(x) for m, x in v.items()}, "over10", {m: x.get("over10") for m, x in v.items()}) for q, v in o[s].items()]
