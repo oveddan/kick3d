@@ -1,7 +1,7 @@
 # kick-pose-v3: plan, rewritten 2026-12-23 before any training
 
 **Question:** does a hosted training work if it really starts from the stock pose weights?
-The first route, naming the stock model as `checkpoint`, was refused (403, see `README.md`). This is the second route. **Status: stopped at step 2.** Four uploads were accepted but none became usable (`upload.md`), so steps 3 and 4 have not happened.
+The first route, naming the stock model as `checkpoint`, was refused (403, see `README.md`). This is the second route. **Status:** the fifth upload worked (`upload.md`), the check passed, and the training is running on version 4, which is identical to version 1. The rules below were set before it started.
 
 ## Route
 

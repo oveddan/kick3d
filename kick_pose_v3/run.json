@@ -297,5 +297,192 @@
    }
   },
   "version_exception": "max() iterable argument is empty"
+ },
+ "note_top": "fields above training_v4 describe the first, refused request",
+ "upload_v4": {
+  "project": "kick-pose-v2",
+  "version": "4",
+  "verified": {
+   "ok": true,
+   "flags": {
+    "v2->v2": 3694,
+    "v0->v0": 1019,
+    "v1->v1": 207
+   },
+   "moved": 0,
+   "missing": []
+  },
+  "upload": {
+   "at": "2026-12-24T04:54:01+00:00",
+   "method": "GET",
+   "path": "/3d-sports/kick-pose-v2/4/uploadModel",
+   "query": {
+    "modelType": "rfdetr-keypoint-preview",
+    "nocache": "true"
+   },
+   "status": 200,
+   "put_status": 200,
+   "put_at": "2026-12-24T04:57:34+00:00"
+  }
+ },
+ "training_v4": {
+  "request": [
+   {
+    "at": "2026-12-23T21:01:21-0800",
+    "method": "POST",
+    "path": "/3d-sports/kick-pose-v2/4/v2/trainings",
+    "body": {
+     "modelType": "rfdetr-keypoint-preview",
+     "checkpoint": "3d-sports/kick-pose-v2-4-rfdetr-keypoint-preview-t1",
+     "epochs": 50,
+     "trainRecipe": {
+      "schema_version": 1,
+      "input": {
+       "width": 576,
+       "height": 576,
+       "resize": {
+        "enabled": false,
+        "format": "Stretch to",
+        "width": 576,
+        "height": 576
+       },
+       "resolution": 576,
+       "splits": [
+        "train",
+        "valid",
+        "test"
+       ]
+      },
+      "online_preprocessing": [],
+      "online_augmentation": {
+       "splits": [
+        "train"
+       ],
+       "steps": []
+      },
+      "source_version": {
+       "dataset_id": "WfBw6AiYBumK5vUyl5KJ",
+       "version_id": "4",
+       "baked_preprocessing": {
+        "auto-orient": {
+         "enabled": true
+        },
+        "resize": {
+         "enabled": true,
+         "width": 576,
+         "height": 576,
+         "format": "Stretch to"
+        }
+       },
+       "baked_augmentation": {},
+       "assertions": {
+        "resize_baked": true,
+        "augmentation_baked": false
+       }
+      },
+      "hyperparameters": {
+       "early_stopping": false,
+       "epochs": 50
+      }
+     }
+    },
+    "status": 200,
+    "answer": {
+     "trainingId": "592061e52e59c83048a1",
+     "status": "running",
+     "jobId": "kick-pose-v2-4-cdbmy"
+    }
+   }
+  ],
+  "record": {
+   "trainingId": "592061e52e59c83048a1",
+   "versionId": "4",
+   "status": "finished",
+   "start": 1798088480431,
+   "end": 1798089784567,
+   "jobType": "fine-tune",
+   "modelType": "rfdetr-keypoint-preview",
+   "modelGroup": null,
+   "modelCount": 1,
+   "models": [
+    {
+     "modelId": "3d-sports/kick-pose-v2-4-rfdetr-keypoint-preview-t2",
+     "modelType": "rfdetr-keypoint-preview",
+     "status": "finished",
+     "metrics": {
+      "map50": 98.31,
+      "precision": 100,
+      "recall": 90.5
+     }
+    }
+   ],
+   "trainRecipe": {
+    "schema_version": 1,
+    "input": {
+     "width": 576,
+     "height": 576,
+     "resize": {
+      "enabled": false,
+      "format": "Stretch to",
+      "width": 576,
+      "height": 576
+     },
+     "resolution": 576,
+     "splits": [
+      "train",
+      "valid",
+      "test"
+     ]
+    },
+    "online_preprocessing": [],
+    "online_augmentation": {
+     "splits": [
+      "train"
+     ],
+     "steps": []
+    },
+    "source_version": {
+     "dataset_id": "WfBw6AiYBumK5vUyl5KJ",
+     "version_id": "4",
+     "baked_preprocessing": {
+      "auto-orient": {
+       "enabled": true
+      },
+      "resize": {
+       "enabled": true,
+       "width": 576,
+       "height": 576,
+       "format": "Stretch to"
+      }
+     },
+     "baked_augmentation": {},
+     "assertions": {
+      "resize_baked": true,
+      "augmentation_baked": false
+     }
+    },
+    "hyperparameters": {
+     "epochs": 50,
+     "lr": 0.0001,
+     "lr_encoder": 0.00015,
+     "early_stopping": false,
+     "early_stopping_patience": 15,
+     "early_stopping_min_delta": 0.0005,
+     "cls_loss_coef": 2,
+     "bbox_loss_coef": 5,
+     "giou_loss_coef": 2,
+     "set_cost_class": 2,
+     "set_cost_bbox": 5,
+     "set_cost_giou": 2,
+     "keypoint_l1_loss_coef": 0,
+     "keypoint_findable_loss_coef": 1,
+     "keypoint_visible_loss_coef": 1,
+     "keypoint_nll_loss_coef": 1
+    },
+    "compatibility": {},
+    "recipe_id": "97001c1813d2172051409905199e304ac818fc2ac88c3637eaeb33565043a5fa"
+   },
+   "targetEpochs": 50
+  }
  }
 }

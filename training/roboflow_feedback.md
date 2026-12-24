@@ -42,11 +42,22 @@ for this note. Links in `research.md`.
     - What the curves show: the same pictures, started through the API and from the app, both sit under 0.5% keypoint mAP50 for
       the first 7 epochs. The open-source package on a laptop, from the pose weights, was at 87% by epoch 3. So the hosted Preview
       runs behave as if they did not start with pose knowledge. We have not seen which weights they load.
+    - **It depends on the skeleton.** The same pictures with plain COCO-17 joints and no checkpoint named reached 19.6% at
+      epoch 1 and 76.7% at epoch 5. With our 20-joint skeleton the default stayed under 0.5% (one run of each).
+    - What fixed it for 20 joints: uploading the stock pose weights ourselves and naming that upload as `checkpoint`. 10.3% at
+      epoch 1, 70.1% at epoch 5, and on an unseen angle the errors fell to the stock model's level.
+    - What would help: a warning when a custom skeleton loses the pose weights, and a public checkpoint id for this model.
     - RF-DETR Pose, trained from the app on the same pictures, reached 89% by epoch 5. That run then failed at export
       (`ONNX verification failed for sigmas: max abs difference 0.0107421875 > 0.001`), so there was no model to use.
-15. **Uploading our own keypoint weights does not work, and the reason is hard to see (2026-12-23).** The docs list
-    `rfdetr-keypoint-preview` as uploadable. Four uploads of the stock pose weights in our 20-joint skeleton were accepted (200) and
-    none became usable.
-    - Tied to a version: the record says failed, `max() iterable argument is empty`. That does not say what to change in the file.
-    - Tied to the workspace: the model is listed, inference answers 404, and no error is shown anywhere we could find.
-    - Using it as a `checkpoint` gives a 400, "is not trained".
+      The same error stopped a run started through the API with the Medium head (1.75) and an identical repeat of the first
+      (0.0043). All three used our 20-joint skeleton.
+15. **Uploading our own keypoint weights fails without saying why (2026-12-23).** The docs list `rfdetr-keypoint-preview` as
+    uploadable. Four uploads were accepted (200) and never became usable. The fifth worked.
+    - Cause: the file must keep an empty background class before the person (`num_keypoints_per_class` `[0, 20]`, not `[20]`). The
+      open-source `rfdetr` package writes `[20]` by itself for our one-class dataset, and we did not find the rule in the docs.
+    - Uploaded to a version, the only message is `max() iterable argument is empty`.
+    - Uploaded to the workspace, there is no message at all: the model is listed, inference answers 404, and using it as a
+      `checkpoint` gives a 400, "is not trained".
+    - What would help: check the class layout at upload and name the problem, and show failed workspace uploads as failed.
+16. **RF-DETR Pose, the recommended keypoint model, can be started through the API, but its model type names are not in the API spec
+    (2026-12-23).** We found `rfdetr-keypoint-two-stage` and `rfpose-*` only in the error list for a wrong model type.

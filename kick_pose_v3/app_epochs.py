@@ -8,9 +8,9 @@ from shared import dump, sdk     # noqa: E402
 ID = "8437a6a89234ad5ae595"
 
 
-def fetch(rfapi, key, tid):
+def fetch(rfapi, key, tid, project="kick-pose-v2"):
     import requests
-    r = requests.get(rfapi.API_URL + "/3d-sports/kick-pose-v2/1/v2/trainings/get", params=dict(api_key=key, trainingId=tid, includeEpochs="true"), timeout=120)
+    r = requests.get(rfapi.API_URL + "/3d-sports/%s/1/v2/trainings/get" % project, params=dict(api_key=key, trainingId=tid, includeEpochs="true"), timeout=120)
     if r.status_code != 200: raise SystemExit("STOP %d %s" % (r.status_code, r.text[:500]))
     return r.json()
 
