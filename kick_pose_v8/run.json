@@ -1,0 +1,236 @@
+{
+ "run": "F",
+ "workspace": "3d-sports",
+ "state": {
+  "project": "kick-pose-v8",
+  "created": "2026-12-24T06:24:55+00:00",
+  "uploaded": 323,
+  "version": "1",
+  "verified": {
+   "ok": true,
+   "flags": {
+    "v2->v2": 4837,
+    "v0->v0": 8
+   },
+   "moved": 0,
+   "missing": []
+  },
+  "trainings": [
+   {
+    "id": "512bd9b89c93f93851aa",
+    "started": "2026-12-24T06:30:19+00:00"
+   }
+  ]
+ },
+ "request": {
+  "at": "2026-12-24T06:30:19+00:00",
+  "method": "POST",
+  "path": "/3d-sports/kick-pose-v8/1/v2/trainings",
+  "body": {
+   "modelType": "rfdetr-keypoint-preview",
+   "checkpoint": "3d-sports/kick-pose-v8-2-rfdetr-keypoint-preview-t1",
+   "epochs": 50,
+   "trainRecipe": {
+    "schema_version": 1,
+    "input": {
+     "width": 576,
+     "height": 576,
+     "resize": {
+      "enabled": false,
+      "format": "Stretch to",
+      "width": 576,
+      "height": 576
+     },
+     "resolution": 576,
+     "splits": [
+      "train",
+      "valid",
+      "test"
+     ]
+    },
+    "online_preprocessing": [],
+    "online_augmentation": {
+     "splits": [
+      "train"
+     ],
+     "steps": []
+    },
+    "source_version": {
+     "dataset_id": "EVtAYkiq6Y3ONYGETlka",
+     "version_id": "1",
+     "baked_preprocessing": {
+      "auto-orient": {
+       "enabled": true
+      },
+      "resize": {
+       "enabled": true,
+       "width": 576,
+       "height": 576,
+       "format": "Stretch to"
+      }
+     },
+     "baked_augmentation": {},
+     "assertions": {
+      "resize_baked": true,
+      "augmentation_baked": false
+     }
+    },
+    "hyperparameters": {
+     "early_stopping": false,
+     "epochs": 50
+    }
+   }
+  },
+  "status": 200,
+  "answer": {
+   "trainingId": "512bd9b89c93f93851aa",
+   "status": "running",
+   "jobId": "kick-pose-v8-1-kvrc9"
+  }
+ },
+ "record": {
+  "trainingId": "512bd9b89c93f93851aa",
+  "versionId": "1",
+  "status": "finished",
+  "start": 1798093818956,
+  "end": 1798095249421,
+  "jobType": "fine-tune",
+  "modelType": "rfdetr-keypoint-preview",
+  "modelGroup": null,
+  "modelCount": 1,
+  "models": [
+   {
+    "modelId": "3d-sports/kick-pose-v8-1-rfdetr-keypoint-preview-t1",
+    "modelType": "rfdetr-keypoint-preview",
+    "status": "finished",
+    "metrics": {
+     "map50": 84.3,
+     "precision": 69.4,
+     "recall": 85
+    }
+   }
+  ],
+  "trainRecipe": {
+   "schema_version": 1,
+   "input": {
+    "width": 576,
+    "height": 576,
+    "resize": {
+     "enabled": false,
+     "format": "Stretch to",
+     "width": 576,
+     "height": 576
+    },
+    "resolution": 576,
+    "splits": [
+     "train",
+     "valid",
+     "test"
+    ]
+   },
+   "online_preprocessing": [],
+   "online_augmentation": {
+    "splits": [
+     "train"
+    ],
+    "steps": []
+   },
+   "source_version": {
+    "dataset_id": "EVtAYkiq6Y3ONYGETlka",
+    "version_id": "1",
+    "baked_preprocessing": {
+     "auto-orient": {
+      "enabled": true
+     },
+     "resize": {
+      "enabled": true,
+      "width": 576,
+      "height": 576,
+      "format": "Stretch to"
+     }
+    },
+    "baked_augmentation": {},
+    "assertions": {
+     "resize_baked": true,
+     "augmentation_baked": false
+    }
+   },
+   "hyperparameters": {
+    "epochs": 50,
+    "lr": 0.0001,
+    "lr_encoder": 0.00015,
+    "early_stopping": false,
+    "early_stopping_patience": 15,
+    "early_stopping_min_delta": 0.0005,
+    "cls_loss_coef": 2,
+    "bbox_loss_coef": 5,
+    "giou_loss_coef": 2,
+    "set_cost_class": 2,
+    "set_cost_bbox": 5,
+    "set_cost_giou": 2,
+    "keypoint_l1_loss_coef": 0,
+    "keypoint_findable_loss_coef": 1,
+    "keypoint_visible_loss_coef": 1,
+    "keypoint_nll_loss_coef": 1
+   },
+   "compatibility": {},
+   "recipe_id": "ec9d1fd8f67b3d87277f8feed971d6cd84d1d65cc70ba27c80d2aa51bd8e8897"
+  },
+  "targetEpochs": 50
+ },
+ "starting_weights": {
+  "version": {
+   "project": "kick-pose-v8",
+   "version": "2",
+   "verified": {
+    "ok": true,
+    "flags": {
+     "v2->v2": 4837,
+     "v0->v0": 8
+    },
+    "moved": 0,
+    "missing": []
+   },
+   "upload": {
+    "at": "2026-12-24T06:26:14+00:00",
+    "method": "GET",
+    "path": "/3d-sports/kick-pose-v8/2/uploadModel",
+    "query": {
+     "modelType": "rfdetr-keypoint-preview",
+     "nocache": "true"
+    },
+    "status": 200,
+    "put_status": 200,
+    "put_at": "2026-12-24T06:27:09+00:00"
+   }
+  },
+  "check": {
+   "ok": true,
+   "pictures": [
+    "seriea_5_02311.jpg",
+    "yfb_9_02867.jpg",
+    "rnvd_3_00359.jpg",
+    "rnvd_7_00864.jpg",
+    "pulisic_side_03160.jpg"
+   ],
+   "our 13 against stock on the laptop": {
+    "n": 65,
+    "median": 0.6,
+    "p90": 4.28,
+    "max": 17.23
+   },
+   "toe against its own ankle": {
+    "n": 10,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0.0
+   },
+   "hosted against laptop, 15 joints": {
+    "n": 75,
+    "median": 0.14,
+    "p90": 0.39,
+    "max": 0.56
+   }
+  }
+ }
+}

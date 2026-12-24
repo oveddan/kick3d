@@ -1,0 +1,81 @@
+{
+ "run": "C",
+ "workspace": "3d-sports",
+ "state": {
+  "project": "kick-pose-v7",
+  "created": "2026-12-24T06:10:44+00:00",
+  "uploaded": 323,
+  "version": "1",
+  "verified": {
+   "ok": true,
+   "flags": {
+    "v2->v2": 4817,
+    "v0->v0": 674
+   },
+   "moved": 0,
+   "missing": []
+  },
+  "trainings": [
+   {
+    "id": "097bd8b25d4d2ab503c8",
+    "started": "2026-12-24T06:11:38+00:00"
+   }
+  ]
+ },
+ "request": {
+  "at": "2026-12-24T06:11:38+00:00",
+  "method": "POST",
+  "path": "/3d-sports/kick-pose-v7/1/v2/trainings",
+  "body": {
+   "modelType": "rfdetr-keypoint-two-stage",
+   "stages": {
+    "detector": {
+     "modelType": "rfdetr-small"
+    },
+    "keypointHead": {
+     "modelType": "rfpose-medium"
+    }
+   }
+  },
+  "status": 200,
+  "answer": {
+   "trainingId": "097bd8b25d4d2ab503c8",
+   "status": "running",
+   "jobId": "kick-pose-v7-1-rffly"
+  }
+ },
+ "record": {
+  "stages": {
+   "detector": {
+    "trainingId": "fbb52fd47beaa308ff4c",
+    "modelType": "rfdetr-small"
+   },
+   "keypointHead": {
+    "trainingId": "1ffc8298873d3dbc29ad",
+    "modelType": "rfpose-medium"
+   }
+  },
+  "trainingId": "097bd8b25d4d2ab503c8",
+  "versionId": "1",
+  "status": "finished",
+  "start": 1798092696734,
+  "end": 1798094420576,
+  "jobType": "fine-tune-multi-stage",
+  "modelType": "rfdetr-keypoint-two-stage",
+  "modelGroup": null,
+  "modelCount": 1,
+  "models": [
+   {
+    "modelId": "3d-sports/kick-pose-v7-1-rfdetr-keypoint-two-stage-t1",
+    "modelType": "rfdetr-keypoint-two-stage",
+    "status": "finished",
+    "metrics": {
+     "map50": 100,
+     "precision": 100,
+     "recall": 100
+    }
+   }
+  ],
+  "trainRecipe": null
+ }
+}

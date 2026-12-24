@@ -1,5 +1,5 @@
 """Why v5 is far off on Yamal: are left and right exchanged? Written AFTER seeing the results, to explain them; no score uses it.
-    sides.py ask      the stock model on the 143 upright training pictures (Serie A, De Bruyne), hosted
+    sides.py ask      the stock model on all 321 pictures of kick-pose-v5, hosted
     sides.py          no network -> sides.json"""
 import collections, json, sys
 from pathlib import Path
@@ -10,7 +10,8 @@ E, ROOT, YA, np = g["E"], g["ROOT"], g["YA"], g["np"]
 P = {p["id"]: p for p in E.load(ROOT / "labels/pictures.json")["pictures"]}; Q = {q["id"]: q for q in E.load(ROOT / "labels/proposals.json")["pictures"]}
 J = [s + "_" + j for j in ("shoulder", "elbow", "wrist", "hip", "knee", "ankle") for s in ("left", "right")]; other = lambda n: n.replace("left", "X").replace("right", "left").replace("X", "right")
 TR = [i for i in P if P[i]["clip"] in ("seriea", "rnvd") and P[i]["split"] == "train"]
-if what == "ask": E.run("sides_stock", E.STOCK, [((HERE / "work/data/train" / (i + ".jpg")).read_bytes(), HERE / "work/stock_train" / (i + ".json")) for i in TR]); raise SystemExit
+ALL = [i for i in P if P[i]["split"] == "train"]
+if what == "ask": E.run("sides_stock", E.STOCK, [((HERE / "work/export/train" / (i + ".jpg")).read_bytes(), HERE / "work/stock_train" / (i + ".json")) for i in ALL]); raise SystemExit
 
 def look(ids, folder):
     n, own, free, by = [], [], [], collections.defaultdict(lambda: [0, 0])

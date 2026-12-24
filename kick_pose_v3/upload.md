@@ -40,21 +40,7 @@ Run from the project folder. `KP=kick_pose_local/.venv/bin/python`, `PY=training
 
 The failed ones: `bundle.py` and `upload.py` (first), `version2.py`, `ab.py a`, `ab.py b`.
 
-## The first upload, step by step (Pacific time)
-
-| Time | Step | Answer |
-|---|---|---|
-| about 17:32 | `POST api.roboflow.com /3d-sports/models/prepareUpload` through our first key helper | 403 from the helper, not from Roboflow |
-| 17:46 | The same call, helper widened: `modelType=rfdetr-keypoint-preview`, `modelName=kick-pose-v3-start`, `projectIds=kick-pose-v2` | 200, one field: a signed address |
-| 17:46 | `PUT` of the 151 MB zip to that address | 200 |
-| 17:46 | `GET /3d-sports/kick-pose-v2/models` | listed as `3d-sports/kick-pose-v3-start`, with an empty `train` and no metrics |
-| 17:47 to 18:05 | hosted inference on one training picture, repeated | 404 "Requested Roboflow resource not found" every time, up to 19 minutes after the upload |
-| 18:06 | `POST /3d-sports/kick-pose-v2/1/v2/trainings` with `checkpoint=3d-sports/kick-pose-v3-start`, otherwise v2's request | 400 `Model "kick-pose-v3-start" is not trained. Please train the model first.` |
-
-- **The planned check of hosted against local joints did not pass before the training request.** It could not run at all: there was no hosted answer to compare.
-- For comparison, the app run's model was listed at 17:53:18 and answered at about 17:55.
-- No other id was tried: the 400 names our model, so the id was found.
-- `kick-pose-v3-start` is left in the workspace. It is unusable, and Roboflow gives no reason.
+The first failed upload, step by step: `upload_failed.md`.
 
 ## What the documentation says
 
@@ -64,3 +50,38 @@ Page: https://docs.roboflow.com/models/model-weights/upload-custom-weights
 - Uploads tied to a version are called "Ideal for using model as checkpoint for training other models". Nothing similar is said of uploads to the workspace, which is what we made.
 - The page, as we read it, does not describe processing time, failed conversions, or the background class.
 
+## A custom start: choosing what each joint begins as (2026-12-24)
+
+**It works, twice, with fewer or more joints than COCO's 17.** The weights hold one row per joint in only three tensors. Everything else is shared by all joints and is left alone.
+
+| Tensor | Shape |
+|---|---|
+| `transformer.decoder.keypoint_pos_embed` | joints x 256 |
+| `transformer.keypoint_query_initializer.queries` | joints x 256 |
+| `transformer.keypoint_query_initializer_enc.queries` | joints x 256 |
+
+Left to itself, the `rfdetr` package fills the rows by position: with 20 joints, the last three become copies of the first three (nose, left eye, right eye). So neck and toes started on the face.
+
+Steps, for `kick_pose_v8` (15 joints); `kick_pose_v9` (19 joints) is the same with its own folder and `rf.py G`:
+
+1. `$PY -B kick_pose_v8/build.py`: the labels with the wanted joints.
+2. `$KP -B kick_pose_v8/start.py pack`: loads the stock weights with `num_keypoints_per_class=[0, 15]`, then writes the three tensors row by row, by joint NAME. Each toe gets its ankle's row. It checks nothing else differs from stock, and packs the file as the SDK does.
+3. `$PY -B kick_pose_v6/rf.py F upload`, `generate`, `verify`: version 1, to train on.
+4. `$PY -B kick_pose_v8/start.py upload`: an identical version 2, and the weights uploaded to it.
+5. `$PY -B kick_pose_v8/start.py check`: waits until the model answers, then compares. Training is refused if this fails.
+6. `$PY -B kick_pose_v6/rf.py F train`: names `3d-sports/kick-pose-v8-2-rfdetr-keypoint-preview-t1` as `checkpoint`.
+
+| Check on 5 training pictures, median % of his height | 15 joints | 19 joints |
+|---|---|---|
+| Hosted against the laptop | 0.14 (n=75) | 0.12 (n=95) |
+| COCO joints against the unchanged stock model | 0.60 (n=65) | 0.16 (n=85) |
+| Toe against its own ankle | 0.0 (n=10) | 0.0 (n=10) |
+
+- Both models answered 2 to 3 minutes after the upload.
+- Taking the face joints out moves the other joints a little (worst 17%), because the joints look at each other inside the model.
+
+## How a blank joint (v = 0) is treated
+
+- **Roboflow's export** keeps it as `0, 0, 0`. Checked on `kick-pose-v9` version 1: all 617 blanks in the training split. None was moved or filled.
+- **The open-source loss** (`compute_l1_keypoint_loss`) leaves blanks out of the position loss, so they are not pulled to a corner. But they still count in the two yes/no losses: the model is taught that this joint cannot be found and is not visible. So a blank is not neutral.
+- We have not seen the code Roboflow's own trainer runs. This is the open-source package's.
