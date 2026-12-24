@@ -17,7 +17,7 @@
   "precision": 94.7,
   "recall": 85.7
  },
- "metrics_note": "person box scores, percent; not joint accuracy",
+ "metrics_note": "keypoint scores (OKS), percent, on the validation pictures. Corrected 2026-12-23: first described here as person box scores; the box_ field names are kept as they were",
  "box_scores_by_split": {
   "valid": [
    {

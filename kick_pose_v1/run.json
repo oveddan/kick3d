@@ -16,7 +16,7 @@
   "precision": 95,
   "recall": 90.5
  },
- "metrics_note": "person box scores, percent; not joint accuracy",
+ "metrics_note": "keypoint scores (OKS), percent, on the validation pictures. Corrected 2026-12-23: first described here as person box scores; the box_ field names are kept as they were",
  "credits": "not shown by the API",
  "recipe": {
   "schema_version": 1,

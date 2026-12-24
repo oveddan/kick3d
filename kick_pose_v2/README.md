@@ -14,7 +14,8 @@ Two side effects of that change:
 ## The run
 
 `3d-sports/kick-pose-v2-1-rfdetr-keypoint-preview-t1`. One run, 50 epochs, 21.6 minutes, no restart. All labels came back from Roboflow as sent, in the right order.
-Roboflow's box scores on 21 validation pictures: mAP50 89.6%, mAP50-95 40.9% (v1: 95.8% and 56.9%). They say how well it boxes the player, not how well it places joints.
+Roboflow's keypoint scores on 21 validation pictures: mAP50 89.6%, mAP50-95 40.9% (v1: 95.8% and 56.9%). They score joints on near-copies of the training pictures, not on a new angle.
+*Correction, 2026-12-23: this file first called these box scores. The API reference says they score keypoints.*
 
 Errors below are the median, in % of his height in the picture. Lower is better.
 

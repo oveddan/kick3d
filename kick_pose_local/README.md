@@ -61,3 +61,5 @@ Errors are medians in % of the player's height. Reach is how far wrists and ankl
 
 ## Files
 `e0_start.py`, `train.py`, `check_device.py`, `twins.py`, `hosted_twins.py`, `report.py`: one command each, at the top of the file. `results.json`, `curves.jpg`.
+
+**Correction, 2026-12-23 (later):** the hosted `map50` / `map5095` numbers this file calls "box scores" are keypoint (OKS) scores, per the API reference and a rescoring of v1's boxes (100 / 88). Any line above that reads a hosted score of 0 as "could not find the player", or advises stopping a run on a box score of 0, misreads a keypoint score. See `kick_pose_v3/epochs_v1.json`, `epochs_v2.json`.

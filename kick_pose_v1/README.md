@@ -8,7 +8,8 @@
 - Model: `3d-sports/kick-pose-v1-1-rfdetr-keypoint-preview-t1` (project `kick-pose-v1`, version 1, private).
 - 246 pictures: 62 of Pulisic (live and side angles) and 184 of Ronaldo. 203 train, 21 validation, 22 test. Every label came back from Roboflow as sent.
 - Never uploaded: all 31 Pulisic front pictures and the 25 Ronaldo test frames.
-- Roboflow's box scores on validation: mAP50 95.8%, mAP50-95 56.9%. **These say how well it boxes the player, not how well it places joints.** The API showed no credit figure.
+- Roboflow's keypoint scores on validation: mAP50 95.8%, mAP50-95 56.9%. **These score joints on near-copies of the training pictures, not on a new angle.** The API showed no credit figure.
+- *Correction, 2026-12-23: this file first called these box scores. The API reference says they score keypoints, and our own rescoring agrees.*
 
 Errors below are in % of his height in the picture (head centre to ankles). Lower is better. "Over 10%" counts clear misses.
 
@@ -66,4 +67,4 @@ The kicker was pointed out by eye and boxed by the stock model. In two crops a s
 1. Ask Roboflow whether this training starts from the stock pose weights. If not, use a route that does.
 2. Add many more kicks and players, plus ordinary people pictures. More epochs on these two clips is unlikely to help.
 3. Check the left/right flip pairs, then turn on flips and rotation.
-4. Judge by joint error on a held-out clip with hand marks. Roboflow's box score hid this failure.
+4. Judge by joint error on a held-out clip with hand marks. Roboflow's validation score hid this failure.
