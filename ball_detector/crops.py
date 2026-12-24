@@ -21,8 +21,8 @@ def cut(boxes, x, y, s):
         elif v > 0: return None
     return out
 
-def main():
-    L = {r["id"]: r for r in json.loads((W / "labels.json").read_text())}; M = json.loads((HERE / "manifest.json").read_text()); T = []
+def main(D=D, labels=W / "labels.json", manifest=HERE / "manifest.json", picture=W / "crops.jpg", quality=lambda fold: 93):
+    L = {r["id"]: r for r in json.loads(labels.read_text())}; M = json.loads(manifest.read_text()); T = []
     for fold, m in M["folds"].items():
         for s in ("train", "valid"):
             p = D / fold / s / "_annotations.coco.json"; d = json.loads(p.read_text()); names = [i["file_name"] for i in d["images"]]; k = dict(ball=0, recoloured=0, none=0)
@@ -38,13 +38,13 @@ def main():
                     else: continue
                     q = im[y:y + e, x:x + e].copy()
                     if j == "recoloured": q = recolour(q, c[0], g)
-                    f = "%s__%s.jpg" % (n[:-4], j); cv2.imwrite(str(D / fold / s / f), q, [cv2.IMWRITE_JPEG_QUALITY, 93]); i = len(d["images"]); d["images"].append(dict(id=i, file_name=f, width=e, height=e)); k[j] += 1
+                    f = "%s__%s.jpg" % (n[:-4], j); cv2.imwrite(str(D / fold / s / f), q, [cv2.IMWRITE_JPEG_QUALITY, quality(fold)]); i = len(d["images"]); d["images"].append(dict(id=i, file_name=f, width=e, height=e)); k[j] += 1
                     for b in c: d["annotations"].append(dict(id=len(d["annotations"]), image_id=i, category_id=0, bbox=[round(float(v), 1) for v in (b[0], b[1], b[2] - b[0], b[3] - b[1])], area=float((b[2] - b[0]) * (b[3] - b[1])), iscrowd=0, kind="crop"))
                     if fold == "all" and len(T) < 144 and g.random() < .12: T.append((str(D / fold / s / f), c))
             p.write_text(json.dumps(d)); m["files"][s] = sorted(i["file_name"] for i in d["images"]); m["sha256"][s] = hashlib.sha256(p.read_bytes()).hexdigest(); m["totals"][s]["crops"] = k; m["totals"][s]["pictures"] = len(d["images"]); print(fold, s, len(d["images"]), k)
-    (HERE / "manifest.json").write_text(json.dumps(M, indent=1)); tiles = []
+    manifest.write_text(json.dumps(M, indent=1)); tiles = []
     for f, c in T:
         q = cv2.imread(f); z = 160 / q.shape[0]; q = cv2.resize(q, (160, 160), interpolation=cv2.INTER_AREA); [cv2.rectangle(q, (int(b[0] * z) - 2, int(b[1] * z) - 2), (int(b[2] * z) + 2, int(b[3] * z) + 2), (0, 255, 0), 1) for b in c]; tiles.append(q)
-    tiles += [np.zeros((160, 160, 3), np.uint8)] * (-len(tiles) % 12); cv2.imwrite(str(W / "crops.jpg"), np.vstack([np.hstack(tiles[a:a + 12]) for a in range(0, len(tiles), 12)]))
+    tiles += [np.zeros((160, 160, 3), np.uint8)] * (-len(tiles) % 12); cv2.imwrite(str(picture), np.vstack([np.hstack(tiles[a:a + 12]) for a in range(0, len(tiles), 12)]))
 
 if __name__ == "__main__": main()

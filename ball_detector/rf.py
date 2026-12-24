@@ -1,14 +1,16 @@
 """The Roboflow side, one private project per fold. State and every request with its answer are kept in run.json. Nothing is deleted there. Polls are slow and
 few, because the key helper's call limit is shared.
     KICK3D_KEYHELPER=http://127.0.0.1:8797 training/exp_unlabelled/.venv/bin/python -B ball_detector/rf.py
-       upload FOLD | generate FOLD SIDE [augmentation json] | verify FOLD VERSION | recipe FOLD VERSION MODEL | train FOLD VERSION MODEL EPOCHS [mild] | watch [seconds between polls]"""
-import json, shutil, sys, tempfile, time
+       upload FOLD | generate FOLD SIDE [augmentation json] | verify FOLD VERSION | recipe FOLD VERSION MODEL | train FOLD VERSION MODEL EPOCHS [mild] | watch [seconds between polls]
+BALL_SET=v10 in front of it: the redrawn boxes (build_v2.py), in projects of their own, records in run_v10.json."""
+import json, os, shutil, sys, tempfile, time
 from datetime import datetime, timezone
 from pathlib import Path
 sys.dont_write_bytecode = True
-HERE = Path(__file__).resolve().parent; ROOT = HERE.parent; RUN = HERE / "run.json"; sys.path.insert(0, str(ROOT / "training/exp_unlabelled"))
+HERE = Path(__file__).resolve().parent; ROOT = HERE.parent; V10 = os.environ.get("BALL_SET") == "v10"; RUN = HERE / ("run_v10.json" if V10 else "run.json"); DATA, MANIFEST = HERE / "work" / ("data_v2" if V10 else "data"), HERE / ("manifest_v2.json" if V10 else "manifest.json"); sys.path.insert(0, str(ROOT / "training/exp_unlabelled"))
 from shared import SPLITS, dump, load, sdk, sha     # noqa: E402
 NAMES, WS, MOST = dict(f1="kick-pose-v9-ball-f1", f2="kick-pose-v9-ball-f2", all="kick-pose-v9-ball"), "3d-sports", 5
+if V10: NAMES, MOST = {k: v.replace("v9", "v10") for k, v in NAMES.items()}, 4
 ENDED = ("finished", "failed", "stopped", "cancelled", "canceled", "error")
 now = lambda: datetime.now(timezone.utc).isoformat(timespec="seconds")
 def stop(t): raise SystemExit("STOP: " + t)
@@ -17,7 +19,7 @@ def note(what, ask, status, answer): S["requests"].append(dict(at=now(), what=wh
 
 
 def upload(rfapi, key, ws, fold):
-    m, D, name = load(HERE / "manifest.json")["folds"][fold], HERE / "work/data" / fold, NAMES[fold]; f = S["folds"].setdefault(fold, dict(project=None, uploaded=[], versions={}))
+    m, D, name = load(MANIFEST)["folds"][fold], DATA / fold, NAMES[fold]; f = S["folds"].setdefault(fold, dict(project=None, uploaded=[], versions={}))
     P = load(ROOT / "labels/pictures.json")["pictures"]; test = {p["id"] + ".jpg" for p in P if p["split"] != "train"}
     for s in SPLITS:
         if sha(D / s / "_annotations.coco.json") != m["sha256"][s] or sorted(p.name for p in (D / s).glob("*.jpg")) != m["files"][s]: stop(s + " is not what build.py made")
@@ -62,7 +64,7 @@ def verify(rfapi, key, ws, fold, v):
     z = zipfile.ZipFile(io.BytesIO(requests.get(a["export"]["link"], timeout=600).content)); far = missing = n = 0
     for s in SPLITS:
         def boxes(d, name): I = {i["id"]: i for i in d["images"]}; o = {name(i): [] for i in I.values()}; [o[name(I[q["image_id"]])].append((q["bbox"][0] / I[q["image_id"]]["width"], q["bbox"][1] / I[q["image_id"]]["height"])) for q in d["annotations"]]; return o
-        got = boxes(json.loads(z.read(s + "/_annotations.coco.json")), lambda i: (i.get("extra") or {}).get("name") or re.sub(r"_jpg\.rf\..*$", ".jpg", i["file_name"])); sent = boxes(load(HERE / "work/data" / fold / s / "_annotations.coco.json"), lambda i: i["file_name"])
+        got = boxes(json.loads(z.read(s + "/_annotations.coco.json")), lambda i: (i.get("extra") or {}).get("name") or re.sub(r"_jpg\.rf\..*$", ".jpg", i["file_name"])); sent = boxes(load(DATA / fold / s / "_annotations.coco.json"), lambda i: i["file_name"])
         for k in sent: a, b = sorted(sent[k]), sorted(got.get(k, [(9, 9)] * 99)); n += len(a); missing += len(a) != len(b); far += sum(max(abs(p[0] - q[0]), abs(p[1] - q[1])) > .003 for p, q in zip(a, b))
     f["versions"][v]["check"] = dict(boxes=n, moved=far, pictures_with_another_count=missing); dump(RUN, S); print(fold, f["versions"][v]["check"])
     if far or missing: stop("labels did not come back as sent")
@@ -78,6 +80,7 @@ MILD = [dict(name="flip", params=dict(horizontal=True, vertical=False, probabili
 def train(rfapi, key, ws, fold, v, model, epochs, mild=""):
     import requests
     if len(S["trainings"]) >= MOST: stop("%d trainings were approved" % MOST)
+    if "check" not in S["folds"][fold]["versions"].get(v, {}): stop("verify the labels first")
     pr = S["folds"][fold]["project"]; r = rfapi.get_train_recipe(key, WS, pr, v, model_type=model)["template"]; r["hyperparameters"] = dict(r.get("hyperparameters") or {}, epochs=int(epochs))
     if mild: r["online_augmentation"] = dict(r.get("online_augmentation") or {}, splits=["train"], steps=MILD)
     path = "/%s/%s/%s/v2/trainings" % (WS, pr, v); body = dict(modelType=model, epochs=int(epochs), trainRecipe=r)

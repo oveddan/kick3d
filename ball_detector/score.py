@@ -1,13 +1,14 @@
 """The detector on clips it never saw.   KICK3D_KEYHELPER=... training/exp_unlabelled/.venv/bin/python -B ball_detector/score.py ask MODEL_ID TAG clip [clip ...]     (hosted; answers kept, never asked twice)
                                          workflow/.venv/bin/python -B ball_detector/score.py report TAG clip [clip ...]                              (no network)
 Truth: Pulisic, the 3D ball from its colour (ball_model's 123 pictures). Yamal, SAM 3's picks judged right by eye (ball_model's 206), the rest by eye on a sheet. Other clips,
-SAM 3's filtered masks: AGREEMENT, not truth. Found = the most confident ball is within 30 px, or 0.4 of a ball for a bigger ball."""
-import base64, json, sys, threading, time
+SAM 3's filtered masks: AGREEMENT, not truth. Found = the most confident ball is within 30 px, or 0.4 of a ball for a bigger ball.
+BALL_REF=v2 in front: against the redrawn boxes (labels_v2.json); the report is then report_TAG_ref2.json."""
+import base64, json, os, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 sys.dont_write_bytecode = True
 import cv2, numpy as np
-HERE = Path(__file__).resolve().parent; ROOT = HERE.parent; W = HERE / "work"; ANS = W / "answers"; load = lambda p: json.loads(Path(p).read_text()); CUT = 0.5
+HERE = Path(__file__).resolve().parent; ROOT = HERE.parent; W = HERE / "work"; ANS = W / "answers"; load = lambda p: json.loads(Path(p).read_text()); CUT = 0.5; REF2 = os.environ.get("BALL_REF") == "v2"
 FILES = dict(yamal="video/7fq5-PfVlCg/source.f299.mp4", pulisic="video/pulisic-bicycle-kick.mp4"); START = dict(live=273, side=3206, front=2664)
 
 
@@ -30,7 +31,7 @@ def stored(clip):
             s, o = str(r["shot"] + 1), r["offset"]; b = r["balls"][0] if o in E["yamal_full"][s] else r["crop_balls"][0] if o in E["yamal_crop"][s] and r.get("crop_balls") else None
             out.append(dict(id="yamal_%s_%+d" % (s, o), frame=r["frame"], group=s, offset=o, boxes=[(side(b) if b else None, "match")], contact=o == 0, near=abs(o) <= 6, sam=[dict(box=side(d), conf=d["conf"]) for d in r["balls"]]))
         return out
-    sam = {k: v for f in (W / "sam").glob("*.json") for k, v in load(f)["found"].items()}; L = {r["id"]: r for r in load(W / "labels.json")}; out = []; first = {}
+    sam = {k: v for f in (W / "sam").glob("*.json") for k, v in load(f)["found"].items()}; L = {r["id"]: r for r in load(W / ("labels_v2.json" if REF2 else "labels.json"))}; out = []; first = {}
     for r in load(W / "looks.json"):
         if r["clip"] == clip and r["t"] is not None and (r["shot"] not in first or abs(r["t"]) < abs(first[r["shot"]]["t"])): first[r["shot"]] = r
     keep = {r["id"] for r in first.values() if abs(r["t"]) <= .02}
@@ -133,8 +134,8 @@ def report(tag, clips):
                     q = b[0]["box"] if b else t or [900, 480, 1020, 600]; e = max(110, 4 * max(q[2] - q[0], q[3] - q[1])); p = W / "frames" / (r["id"] + ".jpg")
                     if r["frame"] in ims and not p.exists(): cv2.imwrite(str(p), ims[r["frame"]])          # test pictures: for the sheet only, never in labels.json
                     T.append((r["id"], [(q[0] + q[2] - e) / 2, (q[1] + q[3] - e) / 2, e], [(d["box"], (0, 165, 255), "%.2f" % d["conf"]) for d in b] + ([(t, (0, 255, 0), "true")] if t else [])))
-    if T: sheet.tiles(T, "misses_%s.jpg" % tag, 12, 165)
-    (W / ("report_%s.json" % tag)).write_text(json.dumps(out, indent=1)); return out
+    if T: sheet.tiles(T, "misses_%s%s.jpg" % (tag, "_ref2" if REF2 else ""), 12, 165)
+    (W / ("report_%s%s.json" % (tag, "_ref2" if REF2 else ""))).write_text(json.dumps(out, indent=1)); return out
 
 
 if __name__ == "__main__":
