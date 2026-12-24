@@ -5,6 +5,9 @@
     KICK3D_KEYHELPER=http://127.0.0.1:8797 workflow/.venv/bin/python live/ball.py RUN_DIR --out FILE
     KICK3D_KEYHELPER=http://127.0.0.1:8797 workflow/.venv/bin/python live/ball_check.py yamal pulisic seriea
 
+Who looks for the ball: `--finder sam3` (default), `detector` (our RF-DETR Small) or `both` (the detector, then SAM 3 where that is not good enough); in
+`run.py` it is `--ball-finder`. Compared on all seven clips in `ball_finder.md`. Everything below was measured with SAM 3.
+
 ## How
 1. In each view, 17 pictures (4 before to 12 after contact) are cropped round the kicking foot and sent to SAM 3 ("soccer ball").
 2. Masks that are not a ball's size at that distance go. So does anything that stays put after the kick, and anything on an ankle: **SAM 3 often

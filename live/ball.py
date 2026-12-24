@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Step 8: the ball round the kick, in 3D. One `ball` event out.
 
-    KICK3D_KEYHELPER=http://127.0.0.1:8797 workflow/.venv/bin/python live/ball.py RUN_DIR [--video FILE] [--out FILE] [--cache DIR]
+    KICK3D_KEYHELPER=http://127.0.0.1:8797 workflow/.venv/bin/python live/ball.py RUN_DIR [--finder sam3|detector|both] [--video FILE] [--out FILE] [--cache DIR]
 
-1. look      In every view with a camera, pictures from 4 before to 12 after contact: a crop round the kicking foot goes to SAM 3 ("soccer ball").
+1. look      In every view with a camera, pictures from 4 before to 12 after contact: a crop round the kicking foot goes to SAM 3 ("soccer ball"),
+             or to our own small ball detector, or to the detector first and to SAM 3 where that is not good enough (`back_up`).
 2. sort out  Masks of the wrong size for a ball there are dropped, and so is whatever stays in one place after the kick (a spare ball, the spot).
 3. contact   The point near the kicking foot that most views agree on.
 4. flight    One launch speed and direction that the most masks after contact agree with (gravity, no drag). SAM 3 misses most blurred balls, so
@@ -20,6 +21,8 @@ import json
 import sys
 import threading
 import time
+import urllib.error
+import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -44,11 +47,15 @@ BOOT = 0.32                     # metres: a mask this close to an ankle, from 2 
 STILL = 3                       # pictures after the kick with something in the same place: it is not the ball
 AT_ONCE = 32
 GRAVITY = np.array([0, 0, -9.81])
+DETECTOR, SURE_ENOUGH = "3d-sports/kick-pose-v9-ball-2-rfdetr-small-t1", 0.3      # our RF-DETR Small and its cut-off, from ball_detector/README.md
+FINDERS = ("sam3", "detector", "both")
+JUST_AFTER = 2                  # the backup looks at the picture at contact and this many after it (the 3D step uses no mask from before contact)
 
 
 # ---- SAM 3
 class Sam:
     """Calls through the key helper. `cache`: a folder for the answers, so a second run makes no calls."""
+    name, side = "SAM 3", 1008          # side: the crop is resized to this
 
     def __init__(self, cache=None):
         self.cache, self.calls, self.lock = Path(cache) if cache else None, 0, threading.Lock()
@@ -85,6 +92,58 @@ class Sam:
         if kept:
             kept.write_text(json.dumps(out))
         return out
+
+
+class Detector:
+    """Our fine-tuned RF-DETR in SAM 3's place: the same answer, with the four corners of each box as the outline. Gets the crop at its own size."""
+    name, side = "the detector", None
+
+    def __init__(self, cache=None, lenient=False):
+        """`lenient`, when there is a backup: a call that fails or takes over 10 s gives None and is counted in `failed`, instead of ending the step."""
+        self.cache, self.calls, self.failed, self.lenient, self.lock = Path(cache) if cache else None, 0, 0, lenient, threading.Lock()
+        if self.cache:
+            self.cache.mkdir(parents=True, exist_ok=True)
+
+    def masks(self, picture):
+        jpg = cv2.imencode(".jpg", picture, [cv2.IMWRITE_JPEG_QUALITY, 92])[1].tobytes()
+        kept = self.cache and self.cache / ("detector_%s.json" % hashlib.sha1(jpg).hexdigest()[:20])
+        if kept and kept.is_file():
+            return json.loads(kept.read_text())
+        try:
+            found = self.ask(base64.b64encode(jpg))
+        except RuntimeError:
+            if not self.lenient:
+                raise
+            with self.lock:
+                self.failed += 1
+            return None
+        out = []
+        for p in found:
+            x, y, w, h = p["x"], p["y"], p["width"] / 2, p["height"] / 2
+            out.append(([[x - w, y - h], [x + w, y - h], [x + w, y + h], [x - w, y + h]], float(p["confidence"])))
+        if kept:
+            kept.write_text(json.dumps(out))
+        return out
+
+    def ask(self, body):
+        """The helper's route for our own projects' models, as in joints.ask."""
+        base = client._base()
+        if base is None:
+            raise RuntimeError("no key helper: set KICK3D_KEYHELPER")
+        url = "%s/sdk/serverless.roboflow.com/%s?confidence=%d&overlap=50" % (base, DETECTOR, round(100 * SURE_ENOUGH))
+        for last in (True,) if self.lenient else (False, True):
+            with self.lock:
+                self.calls += 1
+            try:
+                with client._OPENER.open(urllib.request.Request(url, body, {"X-Keyhelper": "1", "Content-Type": "application/x-www-form-urlencoded"}), timeout=10 if self.lenient else 30) as r:
+                    return json.loads(r.read())["predictions"]
+            except urllib.error.HTTPError as error:
+                if last or error.code < 500 and error.code != 429:
+                    raise RuntimeError("the ball detector: HTTP %d %s" % (error.code, error.read()[:120].decode("utf-8", "replace")))
+            except (OSError, ValueError, KeyError) as error:
+                if last:
+                    raise RuntimeError("the ball detector: %s" % str(error)[:150])
+            time.sleep(1)
 
 
 # ---- views and pictures
@@ -126,21 +185,31 @@ def window(look, foot, size):
 
 
 def find(look, picture, foot, sam):
-    """Fills look["found"]: every mask that could be a ball by size, and look["seen"]: how many masks came back."""
+    """Fills look["found"]: every mask that could be a ball by size, and look["seen"]: how many masks came back. `sam`: a Sam or a Detector."""
     h, w = picture.shape[:2]
     grey = cv2.cvtColor(picture, cv2.COLOR_BGR2GRAY)
     look["grey"] = grey if (w, h) == (1920, 1080) else cv2.resize(grey, (1920, 1080))
-    look["found"], look["seen"], look["crop"] = [], 0, window(look, foot, (1920, 1080))
-    if not look["crop"]:
-        return
-    x0, y0, x1, y1 = look["crop"]
-    kx, ky = w / 1920, h / 1080
-    part = picture[int(y0 * ky):int(y1 * ky), int(x0 * kx):int(x1 * kx)]
-    grow = 1008 / max(part.shape[:2])
-    part = cv2.resize(part, None, fx=grow, fy=grow, interpolation=cv2.INTER_CUBIC if grow > 1 else cv2.INTER_AREA)
+    look["crop"], look["scale"], look["part"] = window(look, foot, (1920, 1080)), (w / 1920, h / 1080), None
+    if look["crop"]:
+        (x0, y0, x1, y1), (kx, ky) = look["crop"], look["scale"]
+        look["part"] = picture[int(y0 * ky):int(y1 * ky), int(x0 * kx):int(x1 * kx)].copy()
+    look["found"], look["seen"], look["by"] = *ask(look, sam), sam.name
+
+
+def ask(look, sam):
+    """-> (the masks in this look's crop that could be a ball by size, how many masks came back)"""
+    part, found, seen = look["part"], [], 0
+    if part is None:
+        return found, seen
+    (x0, y0, _, _), (kx, ky), grow = look["crop"], look["scale"], 1
+    if sam.side:
+        grow = sam.side / max(part.shape[:2])
+        part = cv2.resize(part, None, fx=grow, fy=grow, interpolation=cv2.INTER_CUBIC if grow > 1 else cv2.INTER_AREA)
     ppm, V = look["view"].ppm, look["view"]
-    for ring, conf in sam.masks(part):
-        look["seen"] += 1
+    answer = sam.masks(part)
+    look["unanswered"] = answer is None
+    for ring, conf in answer or []:
+        seen += 1
         ring = (np.array(ring, float) / grow + [int(x0 * kx), int(y0 * ky)]) / [kx, ky]
         m = cv2.moments(ring.astype(np.float32))
         if m["m00"] <= 0:
@@ -149,7 +218,8 @@ def find(look, picture, foot, sam):
         short, long = sorted(cv2.minAreaRect(ring.astype(np.float32))[1])
         streak = 0.7 if look["t"] > 0 else 0.15             # metres the ball may move while the shutter is open
         if SMALL * BALL * ppm <= short <= LARGE * BALL * ppm + 1 and long <= (LARGE * BALL + streak) * ppm + 1:
-            look["found"].append(dict(xy=xy, ray=V.ray(xy), conf=conf, short=short / (BALL * ppm), long=long / (BALL * ppm), still=False, look=look))
+            found.append(dict(xy=xy, ray=V.ray(xy), conf=conf, short=short / (BALL * ppm), long=long / (BALL * ppm), still=False, look=look))
+    return found, seen
 
 
 def mark_still(all_looks):
@@ -326,6 +396,40 @@ def flight(all_looks, start):
     return X0, v, chosen
 
 
+# ---- SAM 3 as a backup for the detector
+def back_up(todo, feet, seq, sam, pool):
+    """After the detector: SAM 3 is asked for the pictures the detector gave no answer for (a failed call), and then, round contact, in each view that
+    has no ball there or one that the other views do not agree with. Its masks are added to the detector's. If then fewer than two views agree, SAM 3
+    does it all, as if there were no detector.
+    -> {fired, views: those asked about because of their ball, everything, failed: why SAM 3 gave nothing, or None}"""
+    def agreeing():
+        mark_still(todo)
+        mark_boots(todo, seq)
+        return {c["look"]["shot"] for c in at_contact(todo, feet)[1]}
+
+    def ask_sam(looks):
+        new = [k for k in looks if "sam3" not in k]
+        for k, answer in zip(new, list(pool.map(lambda k: ask(k, sam), new))):
+            k["sam3"] = answer
+            k.update(found=k["found"] + answer[0], seen=k["seen"] + answer[1], by="the detector and SAM 3")
+    lost = [k for k in todo if k.get("unanswered")]
+    out = dict(fired=bool(lost), views=[], everything=False, failed=None)
+    try:
+        ask_sam(lost)
+        out["views"] = sorted({k["shot"] for k in todo if k["n"] == 0 and k["crop"]} - agreeing())
+        if out["views"]:
+            out["fired"] = True
+            ask_sam([k for k in todo if k["shot"] in out["views"] and 0 <= k["n"] <= JUST_AFTER])
+            if len(agreeing()) < 2:
+                ask_sam(todo)
+                for k in todo:
+                    k.update(found=k["sam3"][0], seen=k["sam3"][1], by=sam.name)
+                out["everything"] = True
+    except RuntimeError as error:           # what the detector found still stands
+        out["failed"] = str(error)[:200]
+    return out
+
+
 # ---- the whole step
 def rounded(x, n=3):
     return None if x is None else [round(float(a), n) for a in x]
@@ -335,18 +439,20 @@ def refused(why, **more):
     return dict(verdict="refused", why=[why], contact=None, launch=None, track=[], views=[], checks={}, **more)
 
 
-def place(grab, contact_views, body, seq, fps, cache=None):
-    """The `ball` event (plain dict). Never raises.
+def place(grab, contact_views, body, seq, fps, cache=None, finder="sam3"):
+    """The `ball` event (plain dict). Never raises. finder: "sam3", "detector", or "both" (the detector, then SAM 3 where that is not good enough).
     grab: frame numbers -> {frame: picture}. contact_views: [{shot, frame, camera, score}], the views with an accepted camera at their contact frame.
     body, seq: the body3d and body3d_seq events (seq may be None: then contact only)."""
     t0 = time.time()
-    sam = Sam(cache)
+    sam, detector = Sam(cache), Detector(cache, lenient=finder == "both")
     try:
-        r = work(grab, contact_views, body, seq, fps, sam)
+        r = work(grab, contact_views, body, seq, fps, sam if finder == "sam3" else detector, sam if finder == "both" else None)
     except Exception as error:  # noqa: BLE001
         r = refused("failed: %s" % str(error)[:200])
     r = json.loads(json.dumps(r, default=lambda x: x.item()))           # numpy numbers to plain ones
-    return dict(r, calls=sam.calls, seconds=round(time.time() - t0, 2))
+    if finder == "both":
+        r["backup"] = dict(r.get("backup") or dict(fired=False, views=[], everything=False, failed=None), detector_failed=detector.failed)
+    return dict(r, finder=finder, calls=sam.calls + detector.calls, detector_calls=detector.calls, sam3_calls=sam.calls, seconds=round(time.time() - t0, 2))
 
 
 def feet_of(body, seq):
@@ -362,7 +468,8 @@ def feet_of(body, seq):
     return None, []
 
 
-def work(grab, contact_views, body, seq, fps, sam):
+def work(grab, contact_views, body, seq, fps, sam, backup=None):
+    """sam: who is asked for every picture, a Sam or a Detector. backup: a Sam to ask where that is not good enough, or None."""
     name, feet = feet_of(body, seq)
     if not feet:
         return refused("no 3D foot to look round")
@@ -383,9 +490,13 @@ def work(grab, contact_views, body, seq, fps, sam):
             return [pool.submit(find, k, pictures[k["frame"]], foot, sam) for k in mine]
         for job in [j for jobs in readers.map(one_shot, shots) for j in jobs]:
             job.result()
-    t1 = time.time()
+        t1 = time.time()
+        spent = {"pictures read": max(read.values()), "pictures and %s" % sam.name: round(t1 - t0, 2)}
+        backed = back_up(todo, feet, seq, backup, pool) if backup else None
+        if backup:
+            spent["backup"], t1 = round(time.time() - t1, 2), time.time()
     r = solve(todo, contact_views, name, feet, seq)
-    return dict(r, spent={"pictures read": max(read.values()), "pictures and SAM 3": round(t1 - t0, 2), "3D": round(time.time() - t1, 2)})
+    return dict(r, spent=dict(spent, **{"3D": round(time.time() - t1, 2)}), **({"backup": backed} if backup else {}))
 
 
 def solve(todo, contact_views, name, feet, seq):
@@ -472,7 +583,7 @@ def report(todo, contact_views, name, foot, X, used, contact, X0, v, chosen, lau
         why = None
         if hit is None:
             could = [c for c in at0["found"] if not c["still"]] if at0 else []
-            why = ("no picture at contact" if at0 is None else "SAM 3 saw no ball" if not at0["seen"] else "nothing of a ball's size" if not at0["found"]
+            why = ("no picture at contact" if at0 is None else "%s saw no ball" % at0["by"] if not at0["seen"] else "nothing of a ball's size" if not at0["found"]
                    else "only things that stay put" if not could else "no other view agrees" if X is None else "%.0f cm from where the others put it" % (100 * min(off(c, X) for c in could)))
         table.append(dict(shot=shot, frame=at0["frame"] if at0 else None, at_contact=hit is not None, why=why, xy=rounded(hit["xy"], 1) if hit else None, conf=round(hit["conf"], 2) if hit else None,
                           size_in_balls=[round(hit["short"], 2), round(hit["long"], 2)] if hit else None, miss_px=round(float(np.linalg.norm(hit["look"]["view"].px(X) - hit["xy"])), 1) if hit else None,
@@ -546,9 +657,10 @@ def main():
     ap.add_argument("run", type=Path)
     ap.add_argument("--video", type=Path)
     ap.add_argument("--out", type=Path)
+    ap.add_argument("--finder", default="sam3", choices=FINDERS, help="who looks for the ball: SAM 3, our detector, or the detector with SAM 3 as a backup")
     ap.add_argument("--cache", type=Path, help="keep SAM 3's answers here; a rerun then makes no calls")
     args = ap.parse_args()
-    line = json.dumps({"step": "ball", **place(**stored(args.run, args.video), cache=args.cache)})
+    line = json.dumps({"step": "ball", **place(**stored(args.run, args.video), cache=args.cache, finder=args.finder)})
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(line + "\n")

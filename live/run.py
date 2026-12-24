@@ -5,6 +5,7 @@
     KICK3D_KEYHELPER=http://127.0.0.1:8798 workflow/.venv/bin/python live/run.py --from-run DIR --out NEWDIR      only joints and 3D, from a stored run
     ... --sequence              step 7 too: the 3D body through the kick (needs live/vitpose_server.py)
     ... --ball / --no-ball      step 8: the ball in 3D (SAM 3 at Roboflow, through the key helper); on with --sequence
+    ... --ball-finder both      who looks for the ball: sam3 (default), detector (ours, quicker), or both: the detector, then SAM 3 where it fails (ball_finder.md)
     ... --pose vitpose          joints from ViTPose+ huge; first start live/vitpose_server.py (see README.md)
     ... --pose ours             joints from our fine-tuned RF-DETR Pose, hosted at Roboflow (see pose_models.md); toes still need that service
 
@@ -111,7 +112,7 @@ class Run:
         self.finish.body()
         seq = self.finish.sequence(self.video, shots, self.cams) if self.args.sequence else None
         if self.args.ball:
-            self.finish.ball(self.video, seq)
+            self.finish.ball(self.video, seq, self.args.ball_finder)
         self.events.emit("done", seconds=round(time.time() - T0, 1), cost_usd=round(self.models.spent, 4), calls=self.models.calls,
                          usable_shots=sorted(self.usable), last_event_of_step=self.last)
 
@@ -242,6 +243,7 @@ def main():
     ap.add_argument("--pose", default=os.environ.get("KICK3D_POSE", "rfdetr"), choices=POSES, help="which model draws the joints (or set KICK3D_POSE)")
     ap.add_argument("--sequence", action=argparse.BooleanOptionalAction, default=os.environ.get("KICK3D_SEQUENCE", "") == "1", help="step 7: a 3D sequence through the kick (or set KICK3D_SEQUENCE=1)")
     ap.add_argument("--ball", action=argparse.BooleanOptionalAction, default=None, help="step 8: the ball at contact and how fast it leaves (or set KICK3D_BALL=1 or 0); on if --sequence is on")
+    ap.add_argument("--ball-finder", default="sam3", choices=("sam3", "detector", "both"), help="step 8: who looks for the ball: SAM 3, our own detector, or the detector with SAM 3 as a backup")
     args = ap.parse_args()
     if args.ball is None:
         args.ball = os.environ["KICK3D_BALL"] == "1" if os.environ.get("KICK3D_BALL") else args.sequence
@@ -249,7 +251,7 @@ def main():
         ap.error("KICK3D_POSE must be one of " + ", ".join(POSES))
     if args.from_run:
         import finish
-        finish.from_run(args.from_run, args.out or HERE / "out" / ("from_" + args.from_run.name), args.pose, args.sequence, args.video, args.ball)
+        finish.from_run(args.from_run, args.out or HERE / "out" / ("from_" + args.from_run.name), args.pose, args.sequence, args.video, args.ball, args.ball_finder)
         return
     if not args.video or not args.video.is_file():
         ap.error("no such video: %s" % args.video)
