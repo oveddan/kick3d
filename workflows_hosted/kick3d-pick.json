@@ -1,0 +1,239 @@
+{
+ "version": "1.0",
+ "inputs": [
+  {
+   "type": "WorkflowImage",
+   "name": "sheets"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "shots"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "fps"
+  }
+ ],
+ "dynamic_blocks_definitions": [
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "ReadLabel",
+    "description": "Reads and checks the model's description of one shot.",
+    "inputs": {
+     "answer": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     }
+    },
+    "outputs": {
+     "label": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "dictionary"
+      ]
+     },
+     "kick_seen": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "boolean"
+      ]
+     }
+    }
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "SHOT_KINDS = (\"live_play\", \"replay\", \"celebration\", \"crowd_bench\", \"graphic\", \"other\")\n\n\nENUMS = {\"kind\": SHOT_KINDS, \"framing\": (\"wide\", \"medium\", \"tight\"), \"pitch_lines_visible\": (\"none\", \"few\", \"many\")}\n\n\nimport json\n\n\nimport re\n\n\ndef _json(text):\n    try:\n        return json.loads(re.search(r\"\\{.*\\}\", str(text), re.S).group(0))\n    except (AttributeError, ValueError):\n        return {}\n\n\ndef run_label(self, answer):\n    \"\"\"What the model says one shot shows (the live picker's checks). An answer that breaks them is given back empty.\"\"\"\n    d = _json(answer)\n    tile = d.get(\"contact_tile\")\n    good = (all(d.get(k) in v for k, v in ENUMS.items()) and isinstance(d.get(\"kick_visible\"), bool) and isinstance(d.get(\"slow_motion\"), bool)\n            and isinstance(d.get(\"description\"), str) and (tile is None or tile in (1, 2, 3, 4, 5, 6)))\n    if not good:\n        return {\"label\": {}, \"kick_seen\": False}\n    return {\"label\": {k: d.get(k) for k in (\"description\", \"kind\", \"framing\", \"kick_visible\", \"contact_tile\", \"slow_motion\", \"confidence\")}, \"kick_seen\": bool(d[\"kick_visible\"] or tile is not None)}\n",
+    "run_function_name": "run_label",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "import supervision as sv"
+    ]
+   }
+  },
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "WholeVideo",
+    "description": "One picture and one question about all shots together.",
+    "inputs": {
+     "sheets": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ],
+      "is_dimensionality_reference": true
+     },
+     "labels": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "shots": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "fps": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     }
+    },
+    "outputs": {
+     "picture": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "image"
+      ]
+     },
+     "prompt": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "string"
+      ]
+     }
+    },
+    "output_dimensionality_offset": -1
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "CONSOLIDATE_PROMPT = \"\"\"You are looking at a whole football (soccer) highlight video, shot by shot.\nThe attached image has 3 frames of every shot, in time order, each marked S<shot number>. Below is a description of each shot, written by a viewer who saw ONLY that shot (6 frames of it) and knew nothing about the rest. The descriptions can be wrong, especially about where the ball went.\n\nHow highlight videos are usually cut: there is ONE main action (usually a goal or a spectacular kick), shown live once and then replayed several times from different angles, mixed with celebration and crowd shots. A replay may look very different from the live picture: filmed from the other side (so left and right are swapped), from behind or inside the goal, much closer, or in slow motion. Do not reject a replay because the ball seems to go another way or to end differently from one viewpoint. Match shots by kit colours, shirt numbers, the movement of the body (the same unusual kick), and the positions of the players. There may also be other attacks that are not the main action.\n\nShots:\n%s\n\nDo three things: group the shots that show the SAME action; pick the main action (the one replayed most, or the goal); judge every shot.\nReply with strict JSON only, no other text:\n{\"clusters\": [{\"id\": 1, \"shots\": [shot numbers], \"action\": \"at most 25 words\"}],\n \"main_cluster\": id of the main action's cluster,\n \"shots\": [{\"shot\": shot number, \"kind\": \"live\" | \"replay_main_action\" | \"other_action\" | \"celebration\" | \"crowd_bench\" | \"graphic\" | \"other\",\n            \"shows_main_action\": true if the main action itself (the build-up or the strike, not only its aftermath) is in the shot,\n            \"confidence\": number 0..1, \"reason\": \"at most 20 words\"}]}\nList every shot number exactly once in \"shots\". Clusters are only for shots showing play; leave crowd, celebration and graphic shots out of them. \"live\" is the original real-time broadcast of the main action, even if the same shot goes on into the celebration. When unsure whether a shot shows the main action, give a low confidence.\"\"\"\n\n\ndef span(shot):\n    return \"%d-%d\" % (shot[\"start\"], shot[\"end\"])\n\n\ndef shot_lines(shots, labels, fps):\n    out = []\n    for s in shots:\n        x = labels.get(span(s))\n        head = \"S%d | %.1fs long, starts at %.0fs\" % (s[\"n\"], s[\"seconds\"], s[\"start\"] / fps)\n        if not x:\n            out.append(head + \" | (no description)\")\n            continue\n        out.append('%s | %s, %s framing%s | kick visible: %s | \"%s\"' % (\n            head, x[\"kind\"], x[\"framing\"], \", slow motion\" if x[\"slow_motion\"] else \"\",\n            \"yes\" if x[\"kick_visible\"] else \"no\", x[\"description\"]))\n    return \"\\n\".join(out)\n\n\nimport json\n\n\nimport re\n\n\nVIDEO_TILES, THUMB_W, VIDEO_COLUMNS = (2, 4, 6), 240, 2\n\n\ndef run_whole(self, sheets, labels, shots, fps):\n    \"\"\"All shots together: one picture with three thumbnails a shot, and the text of the whole-video question.\"\"\"\n    blocks = []\n    for s, sheet in zip(shots, sheets):\n        sheet = sheet.numpy_image\n        th, tw = sheet.shape[0] // 3, sheet.shape[1] // 2\n        thumbs = []\n        for k in VIDEO_TILES:\n            row, col = divmod(k - 1, 2)\n            thumb = cv2.resize(sheet[row * th:(row + 1) * th, col * tw:(col + 1) * tw], (THUMB_W, round(th * THUMB_W / tw)), interpolation=cv2.INTER_AREA)\n            cv2.rectangle(thumb, (0, 0), (112, 24), (0, 0, 0), -1)\n            cv2.putText(thumb, \"S%d\" % s[\"n\"], (5, 19), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 255), 2, cv2.LINE_AA)\n            thumbs.append(thumb)\n        blocks.append(cv2.copyMakeBorder(np.hstack(thumbs), 4, 4, 4, 4, cv2.BORDER_CONSTANT, value=(255, 255, 255)))\n    blocks += [np.zeros_like(blocks[0])] * (-len(blocks) % VIDEO_COLUMNS)\n    picture = np.vstack([np.hstack(blocks[i:i + VIDEO_COLUMNS]) for i in range(0, len(blocks), VIDEO_COLUMNS)])\n    prompt = CONSOLIDATE_PROMPT % shot_lines(shots, {span(s): x for s, x in zip(shots, labels) if x}, fps)\n    return {\"picture\": WorkflowImageData.copy_and_replace(origin_image_data=sheets[0], numpy_image=picture), \"prompt\": prompt}\n",
+    "run_function_name": "run_whole",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "import supervision as sv"
+    ]
+   }
+  },
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "Picks",
+    "description": "The live picker's rule.",
+    "inputs": {
+     "labels": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ],
+      "is_dimensionality_reference": true
+     },
+     "kick_seen": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "answer": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "shots": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     }
+    },
+    "outputs": {
+     "picks": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "list_of_values"
+      ]
+     }
+    },
+    "output_dimensionality_offset": -1
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "KINDS = (\"live\", \"replay_main_action\", \"other_action\", \"celebration\", \"crowd_bench\", \"graphic\", \"other\")\n\n\nMAIN_KINDS = (\"live\", \"replay_main_action\")\n\n\nimport json\n\n\nimport re\n\n\nSURE, PICTURE_HIGH = 0.75, 0.7\n\n\ndef _json(text):\n    try:\n        return json.loads(re.search(r\"\\{.*\\}\", str(text), re.S).group(0))\n    except (AttributeError, ValueError):\n        return {}\n\n\ndef run_picks(self, labels, kick_seen, answer, shots):\n    \"\"\"The live picker's rule: a shot in which a kick is seen is picked; another is left out only on a confident no of the whole-video call.\"\"\"\n    d = _json(answer)\n    verdicts = {x.get(\"shot\"): x for x in d.get(\"shots\", []) if x.get(\"kind\") in KINDS and isinstance(x.get(\"shows_main_action\"), bool)}\n    main = next((set(c[\"shots\"]) for c in d.get(\"clusters\", []) if c.get(\"id\") == d.get(\"main_cluster\")), set())\n    out = []\n    for s, label, seen in zip(shots, labels, kick_seen):\n        v, why = verdicts.get(s[\"n\"]), \"a kick is seen in the shot\"\n        yes = bool(seen)\n        if not yes and not label:\n            why = \"no usable answer about the shot\"\n        elif not yes:\n            cheap = 0.55 * min(s[\"green\"] / 0.5, 1.0) + 0.25 * min(s[\"line_length\"], 1.0) + 0.20 * min(s[\"seconds\"] / 3.0, 1.0)\n            no = v is not None and not (v[\"shows_main_action\"] or s[\"n\"] in main) and v[\"kind\"] not in MAIN_KINDS and v.get(\"confidence\", 0) >= SURE \\\n                and not (cheap >= PICTURE_HIGH and label[\"kind\"] in (\"live_play\", \"replay\"))\n            yes, why = not no, v.get(\"reason\", \"\") if v else \"no answer from the whole-video call: kept\"\n        out.append({\"shot\": s[\"n\"], \"picked\": yes, \"why\": why, \"kind\": v[\"kind\"] if v else label.get(\"kind\"), \"description\": label.get(\"description\")})\n    return {\"picks\": out}\n",
+    "run_function_name": "run_picks",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "import supervision as sv"
+    ]
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": "roboflow_core/google_gemini@v8",
+   "name": "describe",
+   "images": "$inputs.sheets",
+   "task_type": "unconstrained",
+   "prompt": "This is a contact sheet of ONE shot from a football (soccer) highlight video: 6 frames evenly spaced in time, tiles numbered 1..6, left to right then top to bottom.\nDescribe only what this shot shows. You know nothing about the rest of the video; do not guess about it.\n\nReply with strict JSON only, no other text, with exactly these keys:\n{\"description\": \"factual, at most 40 words: who (kit colour, shirt number if readable) does what (type of kick or header, e.g. overhead kick, volley), where on the pitch, what happens to the ball\",\n \"kind\": \"live_play\" | \"replay\" | \"celebration\" | \"crowd_bench\" | \"graphic\" | \"other\",\n \"kick_visible\": true if a shot on goal, or a kick or header at the ball, happens in this shot, else false,\n \"framing\": \"wide\" | \"medium\" | \"tight\",\n \"pitch_lines_visible\": \"none\" | \"few\" | \"many\",\n \"main_player_visible_fraction\": number 0..1, the share of the 6 tiles showing the player this shot is mostly about (0 if nobody in particular),\n \"contact_tile\": the tile 1..6 nearest the moment the foot or head strikes the ball for the most important kick in this shot, or null if there is none,\n \"slow_motion\": true if it looks like slow motion (a guess), else false,\n \"confidence\": number 0..1 in the description}\nSay a goal was scored only if the frames show it.",
+   "model_version": "gemini-4-argon",
+   "thinking_level": "low",
+   "max_tokens": 6000,
+   "api_key": "rf_key:account"
+  },
+  {
+   "type": "ReadLabel",
+   "name": "label",
+   "answer": "$steps.describe.output"
+  },
+  {
+   "type": "WholeVideo",
+   "name": "whole",
+   "sheets": "$inputs.sheets",
+   "labels": "$steps.label.label",
+   "shots": "$inputs.shots",
+   "fps": "$inputs.fps"
+  },
+  {
+   "type": "roboflow_core/google_gemini@v8",
+   "name": "judge",
+   "images": "$steps.whole.picture",
+   "task_type": "unconstrained",
+   "prompt": "$steps.whole.prompt",
+   "model_version": "gemini-4-argon",
+   "thinking_level": "low",
+   "max_tokens": 16000,
+   "api_key": "rf_key:account"
+  },
+  {
+   "type": "Picks",
+   "name": "picks",
+   "labels": "$steps.label.label",
+   "kick_seen": "$steps.label.kick_seen",
+   "answer": "$steps.judge.output",
+   "shots": "$inputs.shots"
+  }
+ ],
+ "outputs": [
+  {
+   "type": "JsonField",
+   "name": "labels",
+   "selector": "$steps.label.label"
+  },
+  {
+   "type": "JsonField",
+   "name": "picks",
+   "selector": "$steps.picks.picks"
+  }
+ ]
+}
