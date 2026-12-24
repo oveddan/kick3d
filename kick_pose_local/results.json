@@ -1,0 +1,7179 @@
+{
+ "units": "errors: median, % of his height; reach and slopes: 1 = right",
+ "E0": {
+  "rfdetr": "1.13.2",
+  "torch": "2.16.0",
+  "device": "mps",
+  "checkpoint": "rf-detr-keypoint-preview-xlarge.pth",
+  "sha256": "2b70ddf51d2b9e026b340030c7d9bd2cdca2532d081ec16fce8d1695b0ce6d98",
+  "hosted_stock": {
+   "pictures": 31,
+   "found": 31,
+   "confidence": 0.4,
+   "n": 324,
+   "error": 6.6,
+   "ankle_n": 14,
+   "ankle": 7.0,
+   "wrist": 4.9,
+   "toe": null,
+   "toe_n": 0,
+   "reach_n": 76,
+   "reach": 0.97,
+   "slope_x": 0.67,
+   "slope_y": 0.7
+  },
+  "local_stock": {
+   "pictures": 31,
+   "found": 31,
+   "confidence": 0.4,
+   "n": 324,
+   "error": 6.7,
+   "ankle_n": 14,
+   "ankle": 7.6,
+   "wrist": 4.4,
+   "toe": null,
+   "toe_n": 0,
+   "reach_n": 76,
+   "reach": 0.98,
+   "slope_x": 0.66,
+   "slope_y": 0.72
+  },
+  "local_stock_against_hosted_stock_pct_height": {
+   "n": 527,
+   "median": 0.24,
+   "p90": 0.67,
+   "over10": 18
+  },
+  "v2_20_joints": {
+   "tensors_in_checkpoint": 740,
+   "tensors_in_model": 736,
+   "missing_from_checkpoint": [],
+   "unused_from_checkpoint": [
+    "keypoint_head.keypoint_proj.0.bias",
+    "keypoint_head.keypoint_proj.0.weight",
+    "keypoint_head.keypoint_proj.2.bias",
+    "keypoint_head.keypoint_proj.2.weight"
+   ],
+   "identical": 675,
+   "resized": {
+    "_kp_active_mask": {
+     "checkpoint": [
+      2,
+      17
+     ],
+     "model": [
+      1,
+      20
+     ],
+     "first_rows_equal": false,
+     "extra_rows_copy_rows": null
+    },
+    "transformer.decoder.keypoint_pos_embed": {
+     "checkpoint": [
+      17,
+      256
+     ],
+     "model": [
+      20,
+      256
+     ],
+     "first_rows_equal": true,
+     "extra_rows_copy_rows": [
+      0,
+      1,
+      2
+     ]
+    },
+    "transformer.decoder.keypoint_class_mask": {
+     "checkpoint": [
+      18,
+      18
+     ],
+     "model": [
+      21,
+      21
+     ],
+     "first_rows_equal": false,
+     "extra_rows_copy_rows": null
+    },
+    "transformer.keypoint_query_initializer.queries": {
+     "checkpoint": [
+      17,
+      256
+     ],
+     "model": [
+      20,
+      256
+     ],
+     "first_rows_equal": true,
+     "extra_rows_copy_rows": [
+      0,
+      1,
+      2
+     ]
+    },
+    "transformer.keypoint_query_initializer_enc.queries": {
+     "checkpoint": [
+      17,
+      256
+     ],
+     "model": [
+      20,
+      256
+     ],
+     "first_rows_equal": true,
+     "extra_rows_copy_rows": [
+      0,
+      1,
+      2
+     ]
+    }
+   },
+   "same_shape_but_changed": {
+    "count": 56,
+    "what": "class rows moved to the new class slot; the three uncertainty rows of each joint output set to zero"
+   },
+   "schema": [
+    20
+   ],
+   "flip_pairs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    18,
+    19
+   ],
+   "B_before_any_step": {
+    "pictures": 31,
+    "found": 31,
+    "confidence": 0.21,
+    "n": 324,
+    "error": 6.9,
+    "ankle_n": 14,
+    "ankle": 8.8,
+    "wrist": 4.9,
+    "toe": 54.2,
+    "toe_n": 11,
+    "reach_n": 76,
+    "reach": 0.97,
+    "slope_x": 0.65,
+    "slope_y": 0.7
+   },
+   "joints_0_16_against_local_stock_pct_height": {
+    "n": 527,
+    "median": 0.32,
+    "p90": 1.51,
+    "over10": 5
+   },
+   "each_joint_starts_as": {
+    "nose": "nose",
+    "left_eye": "left_eye",
+    "right_eye": "right_eye",
+    "left_ear": "left_ear",
+    "right_ear": "right_ear",
+    "left_shoulder": "left_shoulder",
+    "right_shoulder": "right_shoulder",
+    "left_elbow": "left_elbow",
+    "right_elbow": "right_elbow",
+    "left_wrist": "left_wrist",
+    "right_wrist": "right_wrist",
+    "left_hip": "left_hip",
+    "right_hip": "right_hip",
+    "left_knee": "left_knee",
+    "right_knee": "right_knee",
+    "left_ankle": "left_ankle",
+    "right_ankle": "right_ankle",
+    "neck": "nose",
+    "left_toe": "left_eye",
+    "right_toe": "right_eye"
+   }
+  },
+  "v1_16_joints": {
+   "tensors_in_checkpoint": 740,
+   "tensors_in_model": 736,
+   "missing_from_checkpoint": [],
+   "unused_from_checkpoint": [
+    "keypoint_head.keypoint_proj.0.bias",
+    "keypoint_head.keypoint_proj.0.weight",
+    "keypoint_head.keypoint_proj.2.bias",
+    "keypoint_head.keypoint_proj.2.weight"
+   ],
+   "identical": 675,
+   "resized": {
+    "_kp_active_mask": {
+     "checkpoint": [
+      2,
+      17
+     ],
+     "model": [
+      1,
+      16
+     ],
+     "first_rows_equal": false,
+     "extra_rows_copy_rows": null
+    },
+    "transformer.decoder.keypoint_pos_embed": {
+     "checkpoint": [
+      17,
+      256
+     ],
+     "model": [
+      16,
+      256
+     ],
+     "first_rows_equal": true,
+     "extra_rows_copy_rows": []
+    },
+    "transformer.decoder.keypoint_class_mask": {
+     "checkpoint": [
+      18,
+      18
+     ],
+     "model": [
+      17,
+      17
+     ],
+     "first_rows_equal": false,
+     "extra_rows_copy_rows": null
+    },
+    "transformer.keypoint_query_initializer.queries": {
+     "checkpoint": [
+      17,
+      256
+     ],
+     "model": [
+      16,
+      256
+     ],
+     "first_rows_equal": true,
+     "extra_rows_copy_rows": []
+    },
+    "transformer.keypoint_query_initializer_enc.queries": {
+     "checkpoint": [
+      17,
+      256
+     ],
+     "model": [
+      16,
+      256
+     ],
+     "first_rows_equal": true,
+     "extra_rows_copy_rows": []
+    }
+   },
+   "same_shape_but_changed": {
+    "count": 56,
+    "what": "class rows moved to the new class slot; the three uncertainty rows of each joint output set to zero"
+   },
+   "schema": [
+    16
+   ],
+   "flip_pairs": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "B_before_any_step": {
+    "pictures": 31,
+    "found": 31,
+    "confidence": 0.18,
+    "n": 324,
+    "error": 36.4,
+    "ankle_n": 14,
+    "ankle": 47.7,
+    "wrist": 48.9,
+    "toe": 59.7,
+    "toe_n": 11,
+    "reach_n": 76,
+    "reach": 0.52,
+    "slope_x": -0.27,
+    "slope_y": 0.12
+   },
+   "by_slot_against_local_stock_pct_height": {
+    "n": 496,
+    "median": 0.18,
+    "p90": 2.4,
+    "over10": 12
+   },
+   "each_joint_starts_as": {
+    "head": "nose",
+    "neck": "left_eye",
+    "left_shoulder": "right_eye",
+    "right_shoulder": "left_ear",
+    "left_elbow": "right_ear",
+    "right_elbow": "left_shoulder",
+    "left_wrist": "right_shoulder",
+    "right_wrist": "left_elbow",
+    "left_hip": "right_elbow",
+    "right_hip": "left_wrist",
+    "left_knee": "right_wrist",
+    "right_knee": "left_hip",
+    "left_ankle": "right_hip",
+    "right_ankle": "left_knee",
+    "left_toe": "right_knee",
+    "right_toe": "left_ankle"
+   }
+  }
+ },
+ "runs": {
+  "e1": {
+   "device": "mps",
+   "seconds_per_step": {
+    "median": 1.597,
+    "n": 295
+   },
+   "groups": [
+    {
+     "lr": 0.0001,
+     "tensors": 316
+    },
+    {
+     "lr": 3.232564185661442e-06,
+     "tensors": 5
+    },
+    {
+     "lr": 4.040705232076802e-06,
+     "tensors": 10
+    },
+    {
+     "lr": 4.040705232076802e-06,
+     "tensors": 8
+    },
+    {
+     "lr": 5.050881540096002e-06,
+     "tensors": 10
+    },
+    {
+     "lr": 5.050881540096002e-06,
+     "tensors": 8
+    },
+    {
+     "lr": 6.313601925120002e-06,
+     "tensors": 10
+    },
+    {
+     "lr": 6.313601925120002e-06,
+     "tensors": 8
+    },
+    {
+     "lr": 7.892002406400002e-06,
+     "tensors": 10
+    },
+    {
+     "lr": 7.892002406400002e-06,
+     "tensors": 8
+    },
+    {
+     "lr": 9.865003008000004e-06,
+     "tensors": 10
+    },
+    {
+     "lr": 9.865003008000004e-06,
+     "tensors": 8
+    },
+    {
+     "lr": 1.2331253760000003e-05,
+     "tensors": 10
+    },
+    {
+     "lr": 1.2331253760000003e-05,
+     "tensors": 8
+    },
+    {
+     "lr": 1.54140672e-05,
+     "tensors": 10
+    },
+    {
+     "lr": 1.54140672e-05,
+     "tensors": 8
+    },
+    {
+     "lr": 1.9267584000000005e-05,
+     "tensors": 10
+    },
+    {
+     "lr": 1.9267584000000005e-05,
+     "tensors": 8
+    },
+    {
+     "lr": 2.408448e-05,
+     "tensors": 10
+    },
+    {
+     "lr": 2.408448e-05,
+     "tensors": 8
+    },
+    {
+     "lr": 3.01056e-05,
+     "tensors": 10
+    },
+    {
+     "lr": 3.01056e-05,
+     "tensors": 8
+    },
+    {
+     "lr": 3.7632e-05,
+     "tensors": 10
+    },
+    {
+     "lr": 3.7632e-05,
+     "tensors": 8
+    },
+    {
+     "lr": 4.7040000000000004e-05,
+     "tensors": 10
+    },
+    {
+     "lr": 4.7040000000000004e-05,
+     "tensors": 8
+    },
+    {
+     "lr": 7.349999999999998e-05,
+     "tensors": 2
+    },
+    {
+     "lr": 7e-05,
+     "tensors": 195
+    }
+   ],
+   "epochs": [
+    {
+     "epoch": 0,
+     "steps": 0,
+     "loss": {},
+     "val": {},
+     "raw": {
+      "train20": {
+       "pictures": 20,
+       "found": 19,
+       "confidence": 0.26,
+       "n": 215,
+       "error": 7.3,
+       "ankle_n": 25,
+       "ankle": 10.8,
+       "wrist": 10.6,
+       "toe": 61.8,
+       "toe_n": 17,
+       "reach_n": 63,
+       "reach": 1.02,
+       "slope_x": 0.71,
+       "slope_y": 0.75
+      }
+     },
+     "ema": {
+      "train20": {
+       "pictures": 20,
+       "found": 19,
+       "confidence": 0.26,
+       "n": 215,
+       "error": 7.3,
+       "ankle_n": 25,
+       "ankle": 10.8,
+       "wrist": 10.6,
+       "toe": 61.8,
+       "toe_n": 17,
+       "reach_n": 63,
+       "reach": 1.02,
+       "slope_x": 0.71,
+       "slope_y": 0.75
+      }
+     }
+    },
+    {
+     "epoch": 1,
+     "steps": 5,
+     "loss": {
+      "loss_ce": 1.2365,
+      "class_error": 0.0,
+      "loss_bbox": 0.2136,
+      "loss_giou": 0.254,
+      "cardinality_error": 3.65,
+      "loss_keypoints_l1": 0.2411,
+      "loss_keypoints_findable": 0.39,
+      "loss_keypoints_visible": 0.3986,
+      "loss_keypoints_nll": 0.0284,
+      "cardinality_error_0": 1.8,
+      "cardinality_error_1": 2.5,
+      "cardinality_error_2": 3.5,
+      "cardinality_error_enc": 7.35,
+      "loss_ce_aux": 5.0302,
+      "loss_bbox_aux": 0.787,
+      "loss_giou_aux": 0.8782,
+      "loss_keypoints_l1_aux": 1.0467,
+      "loss_keypoints_findable_aux": 1.6223,
+      "loss_keypoints_visible_aux": 1.6358,
+      "loss_keypoints_nll_aux": 0.1248,
+      "loss": 24.0007
+     },
+     "val": {
+      "ema_mAP_50_95": 0.277,
+      "ema_mAP_50": 0.5764,
+      "ema_keypoint_map_50_95": 0.1258,
+      "ema_keypoint_map_50": 0.2278,
+      "mAP_50_95": 0.277,
+      "mAP_50": 0.5764,
+      "keypoint_map_50_95": 0.1258,
+      "keypoint_map_50": 0.2278
+     },
+     "raw": {
+      "train20": {
+       "pictures": 20,
+       "found": 20,
+       "confidence": 0.2,
+       "n": 226,
+       "error": 15.0,
+       "ankle_n": 26,
+       "ankle": 11.9,
+       "wrist": 33.3,
+       "toe": 65.7,
+       "toe_n": 18,
+       "reach_n": 66,
+       "reach": 1.03,
+       "slope_x": 0.57,
+       "slope_y": 0.79
+      }
+     },
+     "ema": {
+      "train20": {
+       "pictures": 20,
+       "found": 20,
+       "confidence": 0.2,
+       "n": 226,
+       "error": 15.0,
+       "ankle_n": 26,
+       "ankle": 11.8,
+       "wrist": 26.2,
+       "toe": 63.8,
+       "toe_n": 18,
+       "reach_n": 66,
+       "reach": 1.03,
+       "slope_x": 0.59,
+       "slope_y": 0.77
+      }
+     }
+    },
+    {
+     "epoch": 2,
+     "steps": 10,
+     "loss": {
+      "loss_ce": 1.1505,
+      "class_error": 0.0,
+      "loss_bbox": 0.1553,
+      "loss_giou": 0.1833,
+      "cardinality_error": 1.0,
+      "loss_keypoints_l1": 0.2616,
+      "loss_keypoints_findable": 0.279,
+      "loss_keypoints_visible": 0.2774,
+      "loss_keypoints_nll": 0.0089,
+      "cardinality_error_0": 1.1,
+      "cardinality_error_1": 1.3,
+      "cardinality_error_2": 1.05,
+      "cardinality_error_enc": 4.75,
+      "loss_ce_aux": 4.4698,
+      "loss_bbox_aux": 0.6983,
+      "loss_giou_aux": 0.7036,
+      "loss_keypoints_l1_aux": 1.1102,
+      "loss_keypoints_findable_aux": 1.168,
+      "loss_keypoints_visible_aux": 1.2011,
+      "loss_keypoints_nll_aux": 0.0413,
+      "loss": 20.258
+     },
+     "val": {
+      "ema_mAP_50_95": 0.4898,
+      "ema_mAP_50": 0.8866,
+      "ema_keypoint_map_50_95": 0.2695,
+      "ema_keypoint_map_50": 0.5007,
+      "mAP_50_95": 0.4898,
+      "mAP_50": 0.8866,
+      "keypoint_map_50_95": 0.2695,
+      "keypoint_map_50": 0.5007
+     },
+     "raw": {
+      "train20": {
+       "pictures": 20,
+       "found": 20,
+       "confidence": 0.23,
+       "n": 226,
+       "error": 7.7,
+       "ankle_n": 26,
+       "ankle": 10.1,
+       "wrist": 10.6,
+       "toe": 67.0,
+       "toe_n": 18,
+       "reach_n": 66,
+       "reach": 1.02,
+       "slope_x": 0.67,
+       "slope_y": 0.73
+      }
+     },
+     "ema": {
+      "train20": {
+       "pictures": 20,
+       "found": 20,
+       "confidence": 0.24,
+       "n": 226,
+       "error": 8.1,
+       "ankle_n": 26,
+       "ankle": 10.1,
+       "wrist": 12.7,
+       "toe": 67.6,
+       "toe_n": 18,
+       "reach_n": 66,
+       "reach": 1.02,
+       "slope_x": 0.68,
+       "slope_y": 0.74
+      }
+     }
+    },
+    {
+     "epoch": 3,
+     "steps": 15,
+     "loss": {
+      "loss_ce": 1.1223,
+      "class_error": 0.0,
+      "loss_bbox": 0.1264,
+      "loss_giou": 0.1432,
+      "cardinality_error": 1.15,
+      "loss_keypoints_l1": 0.2396,
+      "loss_keypoints_findable": 0.2223,
+      "loss_keypoints_visible": 0.2176,
+      "loss_keypoints_nll": -0.0222,
+      "cardinality_error_0": 1.6,
+      "cardinality_error_1": 1.8,
+      "cardinality_error_2": 1.75,
+      "cardinality_error_enc": 7.75,
+      "loss_ce_aux": 4.3354,
+      "loss_bbox_aux": 0.4964,
+      "loss_giou_aux": 0.5395,
+      "loss_keypoints_l1_aux": 0.9875,
+      "loss_keypoints_findable_aux": 0.8939,
+      "loss_keypoints_visible_aux": 0.9179,
+      "loss_keypoints_nll_aux": -0.0921,
+      "loss": 17.5324
+     },
+     "val": {
+      "ema_mAP_50_95": 0.7116,
+      "ema_mAP_50": 0.9187,
+      "ema_keypoint_map_50_95": 0.2919,
+      "ema_keypoint_map_50": 0.5739,
+      "mAP_50_95": 0.7116,
+      "mAP_50": 0.9187,
+      "keypoint_map_50_95": 0.2919,
+      "keypoint_map_50": 0.5739
+     },
+     "raw": {
+      "train20": {
+       "pictures": 20,
+       "found": 20,
+       "confidence": 0.25,
+       "n": 226,
+       "error": 8.1,
+       "ankle_n": 26,
+       "ankle": 8.4,
+       "wrist": 17.3,
+       "toe": 58.9,
+       "toe_n": 18,
+       "reach_n": 66,
+       "reach": 0.99,
+       "slope_x": 0.67,
+       "slope_y": 0.71
+      }
+     },
+     "ema": {
+      "train20": {
+       "pictures": 20,
+       "found": 20,
+       "confidence": 0.25,
+       "n": 226,
+       "error": 8.0,
+       "ankle_n": 26,
+       "ankle": 8.5,
+       "wrist": 17.2,
+       "toe": 59.3,
+       "toe_n": 18,
+       "reach_n": 66,
+       "reach": 0.98,
+       "slope_x": 0.67,
+       "slope_y": 0.7
+      }
+     }
+    },
+    {
+     "epoch": 4,
+     "steps": 20,
+     "loss": {
+      "loss_ce": 0.9703,
+      "class_error": 0.0,
+      "loss_bbox": 0.1062,
+      "loss_giou": 0.1146,
+      "cardinality_error": 4.2,
+      "loss_keypoints_l1": 0.2324,
+      "loss_keypoints_findable": 0.1923,
+      "loss_keypoints_visible": 0.18,
+      "loss_keypoints_nll": -0.0543,
+      "cardinality_error_0": 2.65,
+      "cardinality_error_1": 4.05,
+      "cardinality_error_2": 4.35,
+      "cardinality_error_enc": 10.35,
+      "loss_ce_aux": 3.5732,
+      "loss_bbox_aux": 0.439,
+      "loss_giou_aux": 0.4599,
+      "loss_keypoints_l1_aux": 0.9866,
+      "loss_keypoints_findable_aux": 0.8059,
+      "loss_keypoints_visible_aux": 0.7768,
+      "loss_keypoints_nll_aux": -0.2138,
+      "loss": 14.6489
+     },
+     "val": {
+      "ema_mAP_50_95": 0.8218,
+      "ema_mAP_50": 0.9953,
+      "ema_keypoint_map_50_95": 0.283,
+      "ema_keypoint_map_50": 0.5745,
+      "mAP_50_95": 0.8218,
+      "mAP_50": 0.9953,
+      "keypoint_map_50_95": 0.283,
+      "keypoint_map_50": 0.5745
+     }
+    },
+    {
+     "epoch": 5,
+     "steps": 25,
+     "loss": {
+      "loss_ce": 0.6614,
+      "class_error": 0.0,
+      "loss_bbox": 0.0883,
+      "loss_giou": 0.0963,
+      "cardinality_error": 9.65,
+      "loss_keypoints_l1": 0.2352,
+      "loss_keypoints_findable": 0.1821,
+      "loss_keypoints_visible": 0.1764,
+      "loss_keypoints_nll": -0.0902,
+      "cardinality_error_0": 4.9,
+      "cardinality_error_1": 9.75,
+      "cardinality_error_2": 10.45,
+      "cardinality_error_enc": 12.05,
+      "loss_ce_aux": 2.9322,
+      "loss_bbox_aux": 0.3737,
+      "loss_giou_aux": 0.3997,
+      "loss_keypoints_l1_aux": 0.9957,
+      "loss_keypoints_findable_aux": 0.715,
+      "loss_keypoints_visible_aux": 0.6978,
+      "loss_keypoints_nll_aux": -0.3492,
+      "loss": 11.8212
+     },
+     "val": {
+      "ema_mAP_50_95": 0.8539,
+      "ema_mAP_50": 0.9953,
+      "ema_keypoint_map_50_95": 0.2565,
+      "ema_keypoint_map_50": 0.578,
+      "mAP_50_95": 0.8539,
+      "mAP_50": 0.9953,
+      "keypoint_map_50_95": 0.2565,
+      "keypoint_map_50": 0.578
+     },
+     "raw": {
+      "train20": {
+       "pictures": 20,
+       "found": 20,
+       "confidence": 0.42,
+       "n": 226,
+       "error": 8.3,
+       "ankle_n": 26,
+       "ankle": 6.1,
+       "wrist": 14.7,
+       "toe": 58.3,
+       "toe_n": 18,
+       "reach_n": 66,
+       "reach": 0.98,
+       "slope_x": 0.63,
+       "slope_y": 0.73
+      }
+     },
+     "ema": {
+      "train20": {
+       "pictures": 20,
+       "found": 20,
+       "confidence": 0.42,
+       "n": 226,
+       "error": 8.2,
+       "ankle_n": 26,
+       "ankle": 6.0,
+       "wrist": 20.8,
+       "toe": 58.3,
+       "toe_n": 18,
+       "reach_n": 66,
+       "reach": 0.98,
+       "slope_x": 0.63,
+       "slope_y": 0.72
+      }
+     }
+    },
+    {
+     "epoch": 6,
+     "steps": 30,
+     "loss": {
+      "loss_ce": 0.4676,
+      "class_error": 0.0,
+      "loss_bbox": 0.0799,
+      "loss_giou": 0.0854,
+      "cardinality_error": 11.5,
+      "loss_keypoints_l1": 0.2377,
+      "loss_keypoints_findable": 0.1459,
+      "loss_keypoints_visible": 0.1436,
+      "loss_keypoints_nll": -0.1227,
+      "cardinality_error_0": 4.95,
+      "cardinality_error_1": 10.75,
+      "cardinality_error_2": 11.9,
+      "cardinality_error_enc": 11.9,
+      "loss_ce_aux": 2.481,
+      "loss_bbox_aux": 0.3501,
+      "loss_giou_aux": 0.3708,
+      "loss_keypoints_l1_aux": 1.0097,
+      "loss_keypoints_findable_aux": 0.6284,
+      "loss_keypoints_visible_aux": 0.6285,
+      "loss_keypoints_nll_aux": -0.479,
+      "loss": 9.9045
+     },
+     "val": {
+      "ema_mAP_50_95": 0.9273,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.2459,
+      "ema_keypoint_map_50": 0.6327,
+      "mAP_50_95": 0.9273,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.2459,
+      "keypoint_map_50": 0.6327
+     }
+    },
+    {
+     "epoch": 7,
+     "steps": 35,
+     "loss": {
+      "loss_ce": 0.3603,
+      "class_error": 0.0,
+      "loss_bbox": 0.0659,
+      "loss_giou": 0.0745,
+      "cardinality_error": 11.95,
+      "loss_keypoints_l1": 0.2359,
+      "loss_keypoints_findable": 0.1433,
+      "loss_keypoints_visible": 0.1237,
+      "loss_keypoints_nll": -0.1567,
+      "cardinality_error_0": 5.25,
+      "cardinality_error_1": 11.75,
+      "cardinality_error_2": 12.65,
+      "cardinality_error_enc": 12.7,
+      "loss_ce_aux": 2.1934,
+      "loss_bbox_aux": 0.3027,
+      "loss_giou_aux": 0.3265,
+      "loss_keypoints_l1_aux": 1.0011,
+      "loss_keypoints_findable_aux": 0.5869,
+      "loss_keypoints_visible_aux": 0.5658,
+      "loss_keypoints_nll_aux": -0.6134,
+      "loss": 8.402
+     },
+     "val": {
+      "ema_mAP_50_95": 0.9162,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.2535,
+      "ema_keypoint_map_50": 0.6438,
+      "mAP_50_95": 0.9162,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.2535,
+      "keypoint_map_50": 0.6438
+     }
+    },
+    {
+     "epoch": 8,
+     "steps": 40,
+     "loss": {
+      "loss_ce": 0.2993,
+      "class_error": 0.0,
+      "loss_bbox": 0.0675,
+      "loss_giou": 0.0689,
+      "cardinality_error": 12.3,
+      "loss_keypoints_l1": 0.2263,
+      "loss_keypoints_findable": 0.1309,
+      "loss_keypoints_visible": 0.1123,
+      "loss_keypoints_nll": -0.2045,
+      "cardinality_error_0": 7.65,
+      "cardinality_error_1": 13.9,
+      "cardinality_error_2": 13.5,
+      "cardinality_error_enc": 12.0,
+      "loss_ce_aux": 2.1541,
+      "loss_bbox_aux": 0.2826,
+      "loss_giou_aux": 0.3007,
+      "loss_keypoints_l1_aux": 0.9672,
+      "loss_keypoints_findable_aux": 0.5457,
+      "loss_keypoints_visible_aux": 0.5116,
+      "loss_keypoints_nll_aux": -0.779,
+      "loss": 7.7137
+     },
+     "val": {
+      "ema_mAP_50_95": 0.9106,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.2519,
+      "ema_keypoint_map_50": 0.6194,
+      "mAP_50_95": 0.9106,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.2519,
+      "keypoint_map_50": 0.6194
+     }
+    },
+    {
+     "epoch": 9,
+     "steps": 45,
+     "loss": {
+      "loss_ce": 0.2652,
+      "class_error": 0.0,
+      "loss_bbox": 0.0608,
+      "loss_giou": 0.0644,
+      "cardinality_error": 12.1,
+      "loss_keypoints_l1": 0.2291,
+      "loss_keypoints_findable": 0.1144,
+      "loss_keypoints_visible": 0.1095,
+      "loss_keypoints_nll": -0.2469,
+      "cardinality_error_0": 7.2,
+      "cardinality_error_1": 10.4,
+      "cardinality_error_2": 12.55,
+      "cardinality_error_enc": 12.0,
+      "loss_ce_aux": 2.1532,
+      "loss_bbox_aux": 0.2777,
+      "loss_giou_aux": 0.2978,
+      "loss_keypoints_l1_aux": 0.9766,
+      "loss_keypoints_findable_aux": 0.5124,
+      "loss_keypoints_visible_aux": 0.4935,
+      "loss_keypoints_nll_aux": -0.9226,
+      "loss": 7.3139
+     },
+     "val": {
+      "ema_mAP_50_95": 0.9134,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.2139,
+      "ema_keypoint_map_50": 0.5875,
+      "mAP_50_95": 0.9134,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.2139,
+      "keypoint_map_50": 0.5875
+     }
+    },
+    {
+     "epoch": 10,
+     "steps": 50,
+     "loss": {
+      "loss_ce": 0.2782,
+      "class_error": 0.0,
+      "loss_bbox": 0.057,
+      "loss_giou": 0.0654,
+      "cardinality_error": 12.3,
+      "loss_keypoints_l1": 0.2303,
+      "loss_keypoints_findable": 0.1086,
+      "loss_keypoints_visible": 0.0947,
+      "loss_keypoints_nll": -0.2936,
+      "cardinality_error_0": 5.05,
+      "cardinality_error_1": 10.2,
+      "cardinality_error_2": 12.05,
+      "cardinality_error_enc": 12.0,
+      "loss_ce_aux": 2.0452,
+      "loss_bbox_aux": 0.2636,
+      "loss_giou_aux": 0.3028,
+      "loss_keypoints_l1_aux": 0.968,
+      "loss_keypoints_findable_aux": 0.469,
+      "loss_keypoints_visible_aux": 0.4277,
+      "loss_keypoints_nll_aux": -1.0846,
+      "loss": 6.7079
+     },
+     "val": {
+      "ema_mAP_50_95": 0.9454,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.2028,
+      "ema_keypoint_map_50": 0.5832,
+      "mAP_50_95": 0.9454,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.2028,
+      "keypoint_map_50": 0.5832
+     },
+     "raw": {
+      "train20": {
+       "pictures": 20,
+       "found": 20,
+       "confidence": 0.47,
+       "n": 226,
+       "error": 8.2,
+       "ankle_n": 26,
+       "ankle": 5.6,
+       "wrist": 10.2,
+       "toe": 57.9,
+       "toe_n": 18,
+       "reach_n": 66,
+       "reach": 0.93,
+       "slope_x": 0.56,
+       "slope_y": 0.79
+      }
+     },
+     "ema": {
+      "train20": {
+       "pictures": 20,
+       "found": 20,
+       "confidence": 0.47,
+       "n": 226,
+       "error": 8.3,
+       "ankle_n": 26,
+       "ankle": 5.6,
+       "wrist": 11.7,
+       "toe": 57.9,
+       "toe_n": 18,
+       "reach_n": 66,
+       "reach": 0.95,
+       "slope_x": 0.56,
+       "slope_y": 0.79
+      }
+     }
+    },
+    {
+     "epoch": 11,
+     "steps": 55,
+     "loss": {
+      "loss_ce": 0.2335,
+      "class_error": 0.0,
+      "loss_bbox": 0.0497,
+      "loss_giou": 0.0549,
+      "cardinality_error": 12.3,
+      "loss_keypoints_l1": 0.2258,
+      "loss_keypoints_findable": 0.0914,
+      "loss_keypoints_visible": 0.0777,
+      "loss_keypoints_nll": -0.3564,
+      "cardinality_error_0": 5.4,
+      "cardinality_error_1": 14.05,
+      "cardinality_error_2": 12.75,
+      "cardinality_error_enc": 12.65,
+      "loss_ce_aux": 1.9906,
+      "loss_bbox_aux": 0.2524,
+      "loss_giou_aux": 0.2837,
+      "loss_keypoints_l1_aux": 0.9476,
+      "loss_keypoints_findable_aux": 0.4349,
+      "loss_keypoints_visible_aux": 0.3927,
+      "loss_keypoints_nll_aux": -1.2977,
+      "loss": 5.9789
+     },
+     "val": {
+      "ema_mAP_50_95": 0.9636,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.2068,
+      "ema_keypoint_map_50": 0.5708,
+      "mAP_50_95": 0.9636,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.2068,
+      "keypoint_map_50": 0.5708
+     }
+    },
+    {
+     "epoch": 12,
+     "steps": 60,
+     "loss": {
+      "loss_ce": 0.2434,
+      "class_error": 0.0,
+      "loss_bbox": 0.0532,
+      "loss_giou": 0.0598,
+      "cardinality_error": 12.2,
+      "loss_keypoints_l1": 0.2262,
+      "loss_keypoints_findable": 0.0894,
+      "loss_keypoints_visible": 0.0723,
+      "loss_keypoints_nll": -0.4239,
+      "cardinality_error_0": 6.15,
+      "cardinality_error_1": 13.45,
+      "cardinality_error_2": 12.65,
+      "cardinality_error_enc": 12.0,
+      "loss_ce_aux": 1.9002,
+      "loss_bbox_aux": 0.2502,
+      "loss_giou_aux": 0.2791,
+      "loss_keypoints_l1_aux": 0.9474,
+      "loss_keypoints_findable_aux": 0.4106,
+      "loss_keypoints_visible_aux": 0.3676,
+      "loss_keypoints_nll_aux": -1.5253,
+      "loss": 5.4729
+     },
+     "val": {
+      "ema_mAP_50_95": 0.9262,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.2209,
+      "ema_keypoint_map_50": 0.5758,
+      "mAP_50_95": 0.9262,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.2209,
+      "keypoint_map_50": 0.5758
+     }
+    },
+    {
+     "epoch": 13,
+     "steps": 65,
+     "loss": {
+      "loss_ce": 0.2224,
+      "class_error": 0.0,
+      "loss_bbox": 0.0478,
+      "loss_giou": 0.0522,
+      "cardinality_error": 12.15,
+      "loss_keypoints_l1": 0.2263,
+      "loss_keypoints_findable": 0.0877,
+      "loss_keypoints_visible": 0.0722,
+      "loss_keypoints_nll": -0.5173,
+      "cardinality_error_0": 7.5,
+      "cardinality_error_1": 11.4,
+      "cardinality_error_2": 12.7,
+      "cardinality_error_enc": 12.0,
+      "loss_ce_aux": 1.8244,
+      "loss_bbox_aux": 0.2288,
+      "loss_giou_aux": 0.2512,
+      "loss_keypoints_l1_aux": 0.9492,
+      "loss_keypoints_findable_aux": 0.3854,
+      "loss_keypoints_visible_aux": 0.3562,
+      "loss_keypoints_nll_aux": -1.7938,
+      "loss": 4.6736
+     },
+     "val": {
+      "ema_mAP_50_95": 0.9744,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.1746,
+      "ema_keypoint_map_50": 0.5685,
+      "mAP_50_95": 0.9744,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.1746,
+      "keypoint_map_50": 0.5685
+     }
+    },
+    {
+     "epoch": 14,
+     "steps": 70,
+     "loss": {
+      "loss_ce": 0.186,
+      "class_error": 0.0,
+      "loss_bbox": 0.0402,
+      "loss_giou": 0.0432,
+      "cardinality_error": 12.1,
+      "loss_keypoints_l1": 0.2223,
+      "loss_keypoints_findable": 0.086,
+      "loss_keypoints_visible": 0.0698,
+      "loss_keypoints_nll": -0.6803,
+      "cardinality_error_0": 7.1,
+      "cardinality_error_1": 11.7,
+      "cardinality_error_2": 12.65,
+      "cardinality_error_enc": 13.3,
+      "loss_ce_aux": 1.7656,
+      "loss_bbox_aux": 0.2091,
+      "loss_giou_aux": 0.2267,
+      "loss_keypoints_l1_aux": 0.9319,
+      "loss_keypoints_findable_aux": 0.379,
+      "loss_keypoints_visible_aux": 0.3615,
+      "loss_keypoints_nll_aux": -2.2012,
+      "loss": 3.7043
+     },
+     "val": {
+      "ema_mAP_50_95": 0.9691,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.1504,
+      "ema_keypoint_map_50": 0.5293,
+      "mAP_50_95": 0.9691,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.1504,
+      "keypoint_map_50": 0.5293
+     }
+    },
+    {
+     "epoch": 15,
+     "steps": 75,
+     "loss": {
+      "loss_ce": 0.1962,
+      "class_error": 0.0,
+      "loss_bbox": 0.0388,
+      "loss_giou": 0.0427,
+      "cardinality_error": 12.2,
+      "loss_keypoints_l1": 0.2286,
+      "loss_keypoints_findable": 0.078,
+      "loss_keypoints_visible": 0.0849,
+      "loss_keypoints_nll": -0.9142,
+      "cardinality_error_0": 6.6,
+      "cardinality_error_1": 12.3,
+      "cardinality_error_2": 12.45,
+      "cardinality_error_enc": 12.0,
+      "loss_ce_aux": 1.6232,
+      "loss_bbox_aux": 0.2055,
+      "loss_giou_aux": 0.2239,
+      "loss_keypoints_l1_aux": 0.9533,
+      "loss_keypoints_findable_aux": 0.3508,
+      "loss_keypoints_visible_aux": 0.3766,
+      "loss_keypoints_nll_aux": -2.7491,
+      "loss": 2.6205
+     },
+     "val": {
+      "ema_mAP_50_95": 0.9823,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.1264,
+      "ema_keypoint_map_50": 0.3575,
+      "mAP_50_95": 0.9823,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.1264,
+      "keypoint_map_50": 0.3575
+     },
+     "raw": {
+      "train20": {
+       "pictures": 20,
+       "found": 20,
+       "confidence": 0.52,
+       "n": 226,
+       "error": 8.0,
+       "ankle_n": 26,
+       "ankle": 8.6,
+       "wrist": 10.0,
+       "toe": 57.7,
+       "toe_n": 18,
+       "reach_n": 66,
+       "reach": 0.95,
+       "slope_x": 0.57,
+       "slope_y": 0.83
+      }
+     },
+     "ema": {
+      "train20": {
+       "pictures": 20,
+       "found": 20,
+       "confidence": 0.51,
+       "n": 226,
+       "error": 7.9,
+       "ankle_n": 26,
+       "ankle": 7.6,
+       "wrist": 9.8,
+       "toe": 58.2,
+       "toe_n": 18,
+       "reach_n": 66,
+       "reach": 0.95,
+       "slope_x": 0.55,
+       "slope_y": 0.83
+      }
+     }
+    },
+    {
+     "epoch": 16,
+     "steps": 80,
+     "loss": {
+      "loss_ce": 0.2043,
+      "class_error": 0.0,
+      "loss_bbox": 0.0343,
+      "loss_giou": 0.0386,
+      "cardinality_error": 12.15,
+      "loss_keypoints_l1": 0.2341,
+      "loss_keypoints_findable": 0.079,
+      "loss_keypoints_visible": 0.0812,
+      "loss_keypoints_nll": -1.2889,
+      "cardinality_error_0": 9.35,
+      "cardinality_error_1": 14.05,
+      "cardinality_error_2": 12.6,
+      "cardinality_error_enc": 12.0,
+      "loss_ce_aux": 1.6124,
+      "loss_bbox_aux": 0.1882,
+      "loss_giou_aux": 0.2146,
+      "loss_keypoints_l1_aux": 0.9634,
+      "loss_keypoints_findable_aux": 0.3684,
+      "loss_keypoints_visible_aux": 0.3492,
+      "loss_keypoints_nll_aux": -3.6143,
+      "loss": 1.2269
+     },
+     "val": {
+      "ema_mAP_50_95": 0.9851,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.0975,
+      "ema_keypoint_map_50": 0.3495,
+      "mAP_50_95": 0.9851,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.0975,
+      "keypoint_map_50": 0.3495
+     }
+    },
+    {
+     "epoch": 17,
+     "steps": 85,
+     "loss": {
+      "loss_ce": 0.2588,
+      "class_error": 0.0,
+      "loss_bbox": 0.0348,
+      "loss_giou": 0.0395,
+      "cardinality_error": 11.65,
+      "loss_keypoints_l1": 0.2384,
+      "loss_keypoints_findable": 0.1408,
+      "loss_keypoints_visible": 0.0817,
+      "loss_keypoints_nll": -1.7931,
+      "cardinality_error_0": 8.85,
+      "cardinality_error_1": 11.9,
+      "cardinality_error_2": 11.75,
+      "cardinality_error_enc": 12.0,
+      "loss_ce_aux": 1.6858,
+      "loss_bbox_aux": 0.174,
+      "loss_giou_aux": 0.1987,
+      "loss_keypoints_l1_aux": 0.975,
+      "loss_keypoints_findable_aux": 0.3938,
+      "loss_keypoints_visible_aux": 0.3226,
+      "loss_keypoints_nll_aux": -4.788,
+      "loss": -0.2321
+     },
+     "val": {
+      "ema_mAP_50_95": 0.9767,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.0224,
+      "ema_keypoint_map_50": 0.1228,
+      "mAP_50_95": 0.9767,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.0224,
+      "keypoint_map_50": 0.1228
+     }
+    },
+    {
+     "epoch": 18,
+     "steps": 90,
+     "loss": {
+      "loss_ce": 0.1799,
+      "class_error": 0.0,
+      "loss_bbox": 0.0306,
+      "loss_giou": 0.0369,
+      "cardinality_error": 12.25,
+      "loss_keypoints_l1": 0.2479,
+      "loss_keypoints_findable": 0.087,
+      "loss_keypoints_visible": 0.1349,
+      "loss_keypoints_nll": -2.2244,
+      "cardinality_error_0": 8.45,
+      "cardinality_error_1": 12.2,
+      "cardinality_error_2": 12.6,
+      "cardinality_error_enc": 12.0,
+      "loss_ce_aux": 1.5259,
+      "loss_bbox_aux": 0.1739,
+      "loss_giou_aux": 0.202,
+      "loss_keypoints_l1_aux": 0.994,
+      "loss_keypoints_findable_aux": 0.3918,
+      "loss_keypoints_visible_aux": 0.3935,
+      "loss_keypoints_nll_aux": -6.2194,
+      "loss": -2.5249
+     },
+     "val": {
+      "ema_mAP_50_95": 0.9821,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.007,
+      "ema_keypoint_map_50": 0.0461,
+      "mAP_50_95": 0.9821,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.007,
+      "keypoint_map_50": 0.0461
+     }
+    },
+    {
+     "epoch": 19,
+     "steps": 95,
+     "loss": {
+      "loss_ce": 0.1775,
+      "class_error": 0.0,
+      "loss_bbox": 0.0328,
+      "loss_giou": 0.0371,
+      "cardinality_error": 12.0,
+      "loss_keypoints_l1": 0.2534,
+      "loss_keypoints_findable": 0.0817,
+      "loss_keypoints_visible": 0.1119,
+      "loss_keypoints_nll": -2.5668,
+      "cardinality_error_0": 9.1,
+      "cardinality_error_1": 12.4,
+      "cardinality_error_2": 12.25,
+      "cardinality_error_enc": 12.0,
+      "loss_ce_aux": 1.4456,
+      "loss_bbox_aux": 0.1735,
+      "loss_giou_aux": 0.1941,
+      "loss_keypoints_l1_aux": 0.994,
+      "loss_keypoints_findable_aux": 0.4222,
+      "loss_keypoints_visible_aux": 0.3801,
+      "loss_keypoints_nll_aux": -7.8004,
+      "loss": -4.6316
+     },
+     "val": {
+      "ema_mAP_50_95": 0.972,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.001,
+      "ema_keypoint_map_50": 0.0045,
+      "mAP_50_95": 0.972,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.001,
+      "keypoint_map_50": 0.0045
+     }
+    },
+    {
+     "epoch": 20,
+     "steps": 100,
+     "loss": {
+      "loss_ce": 0.1974,
+      "class_error": 0.0,
+      "loss_bbox": 0.033,
+      "loss_giou": 0.0389,
+      "cardinality_error": 12.05,
+      "loss_keypoints_l1": 0.2579,
+      "loss_keypoints_findable": 0.1427,
+      "loss_keypoints_visible": 0.0952,
+      "loss_keypoints_nll": -2.5931,
+      "cardinality_error_0": 10.2,
+      "cardinality_error_1": 11.55,
+      "cardinality_error_2": 12.1,
+      "cardinality_error_enc": 12.6,
+      "loss_ce_aux": 1.5568,
+      "loss_bbox_aux": 0.1824,
+      "loss_giou_aux": 0.2057,
+      "loss_keypoints_l1_aux": 0.984,
+      "loss_keypoints_findable_aux": 0.4082,
+      "loss_keypoints_visible_aux": 0.3779,
+      "loss_keypoints_nll_aux": -9.0448,
+      "loss": -5.5395
+     },
+     "val": {
+      "ema_mAP_50_95": 0.977,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.0003,
+      "ema_keypoint_map_50": 0.0013,
+      "mAP_50_95": 0.977,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.0003,
+      "keypoint_map_50": 0.0013
+     },
+     "raw": {
+      "train20": {
+       "pictures": 20,
+       "found": 20,
+       "confidence": 0.66,
+       "n": 226,
+       "error": 16.8,
+       "ankle_n": 26,
+       "ankle": 15.4,
+       "wrist": 23.8,
+       "toe": 55.4,
+       "toe_n": 18,
+       "reach_n": 66,
+       "reach": 0.53,
+       "slope_x": 0.26,
+       "slope_y": 0.46
+      }
+     },
+     "ema": {
+      "train20": {
+       "pictures": 20,
+       "found": 20,
+       "confidence": 0.65,
+       "n": 226,
+       "error": 17.1,
+       "ankle_n": 26,
+       "ankle": 14.9,
+       "wrist": 23.6,
+       "toe": 55.7,
+       "toe_n": 18,
+       "reach_n": 66,
+       "reach": 0.53,
+       "slope_x": 0.25,
+       "slope_y": 0.45
+      }
+     }
+    },
+    {
+     "epoch": 21,
+     "steps": 105,
+     "loss": {
+      "loss_ce": 0.189,
+      "class_error": 0.0,
+      "loss_bbox": 0.0347,
+      "loss_giou": 0.0409,
+      "cardinality_error": 12.2,
+      "loss_keypoints_l1": 0.2439,
+      "loss_keypoints_findable": 0.0905,
+      "loss_keypoints_visible": 0.096,
+      "loss_keypoints_nll": -2.6268,
+      "cardinality_error_0": 12.3,
+      "cardinality_error_1": 12.15,
+      "cardinality_error_2": 12.4,
+      "cardinality_error_enc": 12.0,
+      "loss_ce_aux": 1.653,
+      "loss_bbox_aux": 0.2088,
+      "loss_giou_aux": 0.2402,
+      "loss_keypoints_l1_aux": 0.9463,
+      "loss_keypoints_findable_aux": 0.3696,
+      "loss_keypoints_visible_aux": 0.4283,
+      "loss_keypoints_nll_aux": -9.7971,
+      "loss": -5.9756
+     },
+     "val": {
+      "ema_mAP_50_95": 0.978,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.0036,
+      "ema_keypoint_map_50": 0.0303,
+      "mAP_50_95": 0.978,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.0036,
+      "keypoint_map_50": 0.0303
+     }
+    },
+    {
+     "epoch": 22,
+     "steps": 110,
+     "loss": {
+      "loss_ce": 0.16,
+      "class_error": 0.0,
+      "loss_bbox": 0.0312,
+      "loss_giou": 0.0367,
+      "cardinality_error": 12.05,
+      "loss_keypoints_l1": 0.2296,
+      "loss_keypoints_findable": 0.0645,
+      "loss_keypoints_visible": 0.0983,
+      "loss_keypoints_nll": -2.8248,
+      "cardinality_error_0": 10.4,
+      "cardinality_error_1": 12.5,
+      "cardinality_error_2": 12.35,
+      "cardinality_error_enc": 12.0,
+      "loss_ce_aux": 1.513,
+      "loss_bbox_aux": 0.1946,
+      "loss_giou_aux": 0.2263,
+      "loss_keypoints_l1_aux": 0.9059,
+      "loss_keypoints_findable_aux": 0.3636,
+      "loss_keypoints_visible_aux": 0.4129,
+      "loss_keypoints_nll_aux": -10.3577,
+      "loss": -7.2418
+     },
+     "val": {
+      "ema_mAP_50_95": 0.9807,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.0169,
+      "ema_keypoint_map_50": 0.0988,
+      "mAP_50_95": 0.9807,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.0169,
+      "keypoint_map_50": 0.0988
+     }
+    },
+    {
+     "epoch": 23,
+     "steps": 115,
+     "loss": {
+      "loss_ce": 0.1611,
+      "class_error": 0.0,
+      "loss_bbox": 0.0307,
+      "loss_giou": 0.0377,
+      "cardinality_error": 12.05,
+      "loss_keypoints_l1": 0.2018,
+      "loss_keypoints_findable": 0.063,
+      "loss_keypoints_visible": 0.0768,
+      "loss_keypoints_nll": -3.1216,
+      "cardinality_error_0": 9.45,
+      "cardinality_error_1": 12.75,
+      "cardinality_error_2": 12.25,
+      "cardinality_error_enc": 12.0,
+      "loss_ce_aux": 1.4817,
+      "loss_bbox_aux": 0.174,
+      "loss_giou_aux": 0.2001,
+      "loss_keypoints_l1_aux": 0.8449,
+      "loss_keypoints_findable_aux": 0.3308,
+      "loss_keypoints_visible_aux": 0.3355,
+      "loss_keypoints_nll_aux": -11.0309,
+      "loss": -8.5618
+     },
+     "val": {
+      "ema_mAP_50_95": 0.995,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.0413,
+      "ema_keypoint_map_50": 0.1912,
+      "mAP_50_95": 0.995,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.0413,
+      "keypoint_map_50": 0.1912
+     }
+    },
+    {
+     "epoch": 24,
+     "steps": 120,
+     "loss": {
+      "loss_ce": 0.1514,
+      "class_error": 0.0,
+      "loss_bbox": 0.0278,
+      "loss_giou": 0.0322,
+      "cardinality_error": 12.15,
+      "loss_keypoints_l1": 0.1861,
+      "loss_keypoints_findable": 0.0651,
+      "loss_keypoints_visible": 0.0642,
+      "loss_keypoints_nll": -3.2869,
+      "cardinality_error_0": 10.85,
+      "cardinality_error_1": 13.2,
+      "cardinality_error_2": 12.65,
+      "cardinality_error_enc": 12.0,
+      "loss_ce_aux": 1.4933,
+      "loss_bbox_aux": 0.1722,
+      "loss_giou_aux": 0.202,
+      "loss_keypoints_l1_aux": 0.8177,
+      "loss_keypoints_findable_aux": 0.3056,
+      "loss_keypoints_visible_aux": 0.3069,
+      "loss_keypoints_nll_aux": -11.6053,
+      "loss": -9.3929
+     },
+     "val": {
+      "ema_mAP_50_95": 0.995,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.0766,
+      "ema_keypoint_map_50": 0.4278,
+      "mAP_50_95": 0.995,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.0766,
+      "keypoint_map_50": 0.4278
+     }
+    },
+    {
+     "epoch": 25,
+     "steps": 125,
+     "loss": {
+      "loss_ce": 0.1486,
+      "class_error": 0.0,
+      "loss_bbox": 0.0222,
+      "loss_giou": 0.0262,
+      "cardinality_error": 12.1,
+      "loss_keypoints_l1": 0.1798,
+      "loss_keypoints_findable": 0.0676,
+      "loss_keypoints_visible": 0.061,
+      "loss_keypoints_nll": -3.3742,
+      "cardinality_error_0": 11.05,
+      "cardinality_error_1": 12.25,
+      "cardinality_error_2": 12.35,
+      "cardinality_error_enc": 12.0,
+      "loss_ce_aux": 1.4585,
+      "loss_bbox_aux": 0.1501,
+      "loss_giou_aux": 0.1735,
+      "loss_keypoints_l1_aux": 0.7833,
+      "loss_keypoints_findable_aux": 0.3125,
+      "loss_keypoints_visible_aux": 0.3105,
+      "loss_keypoints_nll_aux": -12.2347,
+      "loss": -10.3823
+     },
+     "val": {
+      "ema_mAP_50_95": 0.995,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.1771,
+      "ema_keypoint_map_50": 0.8155,
+      "mAP_50_95": 0.995,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.1771,
+      "keypoint_map_50": 0.8155
+     },
+     "raw": {
+      "train20": {
+       "pictures": 20,
+       "found": 20,
+       "confidence": 0.65,
+       "n": 226,
+       "error": 10.0,
+       "ankle_n": 26,
+       "ankle": 9.9,
+       "wrist": 13.3,
+       "toe": 52.9,
+       "toe_n": 18,
+       "reach_n": 66,
+       "reach": 0.8,
+       "slope_x": 0.53,
+       "slope_y": 0.82
+      }
+     },
+     "ema": {
+      "train20": {
+       "pictures": 20,
+       "found": 20,
+       "confidence": 0.65,
+       "n": 226,
+       "error": 9.5,
+       "ankle_n": 26,
+       "ankle": 10.0,
+       "wrist": 14.8,
+       "toe": 52.4,
+       "toe_n": 18,
+       "reach_n": 66,
+       "reach": 0.79,
+       "slope_x": 0.5,
+       "slope_y": 0.8
+      }
+     }
+    },
+    {
+     "epoch": 26,
+     "steps": 130,
+     "loss": {
+      "loss_ce": 0.1465,
+      "class_error": 0.0,
+      "loss_bbox": 0.0254,
+      "loss_giou": 0.0283,
+      "cardinality_error": 12.0,
+      "loss_keypoints_l1": 0.1755,
+      "loss_keypoints_findable": 0.0691,
+      "loss_keypoints_visible": 0.0588,
+      "loss_keypoints_nll": -3.4733,
+      "cardinality_error_0": 11.7,
+      "cardinality_error_1": 12.95,
+      "cardinality_error_2": 12.25,
+      "cardinality_error_enc": 10.95,
+      "loss_ce_aux": 1.4697,
+      "loss_bbox_aux": 0.1566,
+      "loss_giou_aux": 0.181,
+      "loss_keypoints_l1_aux": 0.7695,
+      "loss_keypoints_findable_aux": 0.337,
+      "loss_keypoints_visible_aux": 0.3008,
+      "loss_keypoints_nll_aux": -12.7113,
+      "loss": -10.8579
+     },
+     "val": {
+      "ema_mAP_50_95": 0.995,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.2337,
+      "ema_keypoint_map_50": 0.8296,
+      "mAP_50_95": 0.995,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.2337,
+      "keypoint_map_50": 0.8296
+     }
+    },
+    {
+     "epoch": 27,
+     "steps": 135,
+     "loss": {
+      "loss_ce": 0.1508,
+      "class_error": 0.0,
+      "loss_bbox": 0.0249,
+      "loss_giou": 0.0274,
+      "cardinality_error": 12.15,
+      "loss_keypoints_l1": 0.1632,
+      "loss_keypoints_findable": 0.0676,
+      "loss_keypoints_visible": 0.067,
+      "loss_keypoints_nll": -3.6201,
+      "cardinality_error_0": 9.6,
+      "cardinality_error_1": 12.6,
+      "cardinality_error_2": 12.5,
+      "cardinality_error_enc": 12.1,
+      "loss_ce_aux": 1.4126,
+      "loss_bbox_aux": 0.1615,
+      "loss_giou_aux": 0.1879,
+      "loss_keypoints_l1_aux": 0.761,
+      "loss_keypoints_findable_aux": 0.3422,
+      "loss_keypoints_visible_aux": 0.3273,
+      "loss_keypoints_nll_aux": -12.9697,
+      "loss": -11.2962
+     },
+     "val": {
+      "ema_mAP_50_95": 0.995,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.2803,
+      "ema_keypoint_map_50": 0.8936,
+      "mAP_50_95": 0.995,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.2803,
+      "keypoint_map_50": 0.8936
+     }
+    },
+    {
+     "epoch": 28,
+     "steps": 140,
+     "loss": {
+      "loss_ce": 0.1431,
+      "class_error": 0.0,
+      "loss_bbox": 0.0225,
+      "loss_giou": 0.026,
+      "cardinality_error": 12.2,
+      "loss_keypoints_l1": 0.1517,
+      "loss_keypoints_findable": 0.0654,
+      "loss_keypoints_visible": 0.0691,
+      "loss_keypoints_nll": -3.8005,
+      "cardinality_error_0": 11.7,
+      "cardinality_error_1": 14.1,
+      "cardinality_error_2": 12.5,
+      "cardinality_error_enc": 11.45,
+      "loss_ce_aux": 1.4741,
+      "loss_bbox_aux": 0.1593,
+      "loss_giou_aux": 0.1822,
+      "loss_keypoints_l1_aux": 0.7186,
+      "loss_keypoints_findable_aux": 0.3207,
+      "loss_keypoints_visible_aux": 0.3182,
+      "loss_keypoints_nll_aux": -13.576,
+      "loss": -12.0434
+     },
+     "val": {
+      "ema_mAP_50_95": 0.995,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.2874,
+      "ema_keypoint_map_50": 0.8936,
+      "mAP_50_95": 0.995,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.2874,
+      "keypoint_map_50": 0.8936
+     }
+    },
+    {
+     "epoch": 29,
+     "steps": 145,
+     "loss": {
+      "loss_ce": 0.1326,
+      "class_error": 0.0,
+      "loss_bbox": 0.0219,
+      "loss_giou": 0.0248,
+      "cardinality_error": 12.05,
+      "loss_keypoints_l1": 0.1525,
+      "loss_keypoints_findable": 0.0678,
+      "loss_keypoints_visible": 0.0647,
+      "loss_keypoints_nll": -3.8108,
+      "cardinality_error_0": 9.35,
+      "cardinality_error_1": 13.0,
+      "cardinality_error_2": 12.25,
+      "cardinality_error_enc": 11.9,
+      "loss_ce_aux": 1.3617,
+      "loss_bbox_aux": 0.1529,
+      "loss_giou_aux": 0.1759,
+      "loss_keypoints_l1_aux": 0.6869,
+      "loss_keypoints_findable_aux": 0.3099,
+      "loss_keypoints_visible_aux": 0.3057,
+      "loss_keypoints_nll_aux": -13.9894,
+      "loss": -12.7878
+     },
+     "val": {
+      "ema_mAP_50_95": 0.995,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.3574,
+      "ema_keypoint_map_50": 0.8936,
+      "mAP_50_95": 0.995,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.3574,
+      "keypoint_map_50": 0.8936
+     }
+    },
+    {
+     "epoch": 30,
+     "steps": 150,
+     "loss": {
+      "loss_ce": 0.1306,
+      "class_error": 0.0,
+      "loss_bbox": 0.0213,
+      "loss_giou": 0.0245,
+      "cardinality_error": 12.05,
+      "loss_keypoints_l1": 0.1472,
+      "loss_keypoints_findable": 0.0632,
+      "loss_keypoints_visible": 0.0579,
+      "loss_keypoints_nll": -3.9648,
+      "cardinality_error_0": 9.3,
+      "cardinality_error_1": 13.0,
+      "cardinality_error_2": 12.4,
+      "cardinality_error_enc": 12.0,
+      "loss_ce_aux": 1.4305,
+      "loss_bbox_aux": 0.1498,
+      "loss_giou_aux": 0.1741,
+      "loss_keypoints_l1_aux": 0.6675,
+      "loss_keypoints_findable_aux": 0.3243,
+      "loss_keypoints_visible_aux": 0.2864,
+      "loss_keypoints_nll_aux": -14.4421,
+      "loss": -13.3001
+     },
+     "val": {
+      "ema_mAP_50_95": 1.0,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.4119,
+      "ema_keypoint_map_50": 0.8936,
+      "mAP_50_95": 1.0,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.4119,
+      "keypoint_map_50": 0.8936
+     },
+     "raw": {
+      "train20": {
+       "pictures": 20,
+       "found": 20,
+       "confidence": 0.67,
+       "n": 226,
+       "error": 6.5,
+       "ankle_n": 26,
+       "ankle": 6.2,
+       "wrist": 8.6,
+       "toe": 56.1,
+       "toe_n": 18,
+       "reach_n": 66,
+       "reach": 0.85,
+       "slope_x": 0.77,
+       "slope_y": 0.9
+      }
+     },
+     "ema": {
+      "train20": {
+       "pictures": 20,
+       "found": 20,
+       "confidence": 0.67,
+       "n": 226,
+       "error": 6.2,
+       "ankle_n": 26,
+       "ankle": 5.2,
+       "wrist": 9.5,
+       "toe": 54.6,
+       "toe_n": 18,
+       "reach_n": 66,
+       "reach": 0.85,
+       "slope_x": 0.75,
+       "slope_y": 0.9
+      }
+     }
+    },
+    {
+     "epoch": 31,
+     "steps": 155,
+     "loss": {
+      "loss_ce": 0.1222,
+      "class_error": 0.0,
+      "loss_bbox": 0.0195,
+      "loss_giou": 0.0221,
+      "cardinality_error": 12.05,
+      "loss_keypoints_l1": 0.1234,
+      "loss_keypoints_findable": 0.0597,
+      "loss_keypoints_visible": 0.0532,
+      "loss_keypoints_nll": -4.3316,
+      "cardinality_error_0": 9.35,
+      "cardinality_error_1": 12.3,
+      "cardinality_error_2": 12.25,
+      "cardinality_error_enc": 12.0,
+      "loss_ce_aux": 1.3014,
+      "loss_bbox_aux": 0.1357,
+      "loss_giou_aux": 0.1592,
+      "loss_keypoints_l1_aux": 0.6228,
+      "loss_keypoints_findable_aux": 0.2982,
+      "loss_keypoints_visible_aux": 0.2756,
+      "loss_keypoints_nll_aux": -15.1752,
+      "loss": -14.8344
+     },
+     "val": {
+      "ema_mAP_50_95": 1.0,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.4733,
+      "ema_keypoint_map_50": 0.8936,
+      "mAP_50_95": 1.0,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.4733,
+      "keypoint_map_50": 0.8936
+     }
+    },
+    {
+     "epoch": 32,
+     "steps": 160,
+     "loss": {
+      "loss_ce": 0.1168,
+      "class_error": 0.0,
+      "loss_bbox": 0.0179,
+      "loss_giou": 0.0205,
+      "cardinality_error": 12.05,
+      "loss_keypoints_l1": 0.1185,
+      "loss_keypoints_findable": 0.0611,
+      "loss_keypoints_visible": 0.0554,
+      "loss_keypoints_nll": -4.4547,
+      "cardinality_error_0": 9.5,
+      "cardinality_error_1": 12.85,
+      "cardinality_error_2": 12.3,
+      "cardinality_error_enc": 12.0,
+      "loss_ce_aux": 1.2624,
+      "loss_bbox_aux": 0.132,
+      "loss_giou_aux": 0.15,
+      "loss_keypoints_l1_aux": 0.6013,
+      "loss_keypoints_findable_aux": 0.2948,
+      "loss_keypoints_visible_aux": 0.2932,
+      "loss_keypoints_nll_aux": -15.6128,
+      "loss": -15.5138
+     },
+     "val": {
+      "ema_mAP_50_95": 1.0,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.5718,
+      "ema_keypoint_map_50": 1.0,
+      "mAP_50_95": 1.0,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.5718,
+      "keypoint_map_50": 1.0
+     }
+    },
+    {
+     "epoch": 33,
+     "steps": 165,
+     "loss": {
+      "loss_ce": 0.1123,
+      "class_error": 0.0,
+      "loss_bbox": 0.0159,
+      "loss_giou": 0.0191,
+      "cardinality_error": 12.1,
+      "loss_keypoints_l1": 0.1136,
+      "loss_keypoints_findable": 0.0545,
+      "loss_keypoints_visible": 0.0509,
+      "loss_keypoints_nll": -4.5993,
+      "cardinality_error_0": 11.1,
+      "cardinality_error_1": 13.15,
+      "cardinality_error_2": 12.35,
+      "cardinality_error_enc": 12.0,
+      "loss_ce_aux": 1.1899,
+      "loss_bbox_aux": 0.1271,
+      "loss_giou_aux": 0.1442,
+      "loss_keypoints_l1_aux": 0.5924,
+      "loss_keypoints_findable_aux": 0.2838,
+      "loss_keypoints_visible_aux": 0.2767,
+      "loss_keypoints_nll_aux": -15.8257,
+      "loss": -16.1127
+     },
+     "val": {
+      "ema_mAP_50_95": 1.0,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.6057,
+      "ema_keypoint_map_50": 1.0,
+      "mAP_50_95": 1.0,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.6057,
+      "keypoint_map_50": 1.0
+     }
+    },
+    {
+     "epoch": 34,
+     "steps": 170,
+     "loss": {
+      "loss_ce": 0.1175,
+      "class_error": 0.0,
+      "loss_bbox": 0.016,
+      "loss_giou": 0.0188,
+      "cardinality_error": 12.05,
+      "loss_keypoints_l1": 0.1086,
+      "loss_keypoints_findable": 0.0518,
+      "loss_keypoints_visible": 0.0508,
+      "loss_keypoints_nll": -4.7754,
+      "cardinality_error_0": 11.25,
+      "cardinality_error_1": 12.65,
+      "cardinality_error_2": 12.15,
+      "cardinality_error_enc": 12.65,
+      "loss_ce_aux": 1.2828,
+      "loss_bbox_aux": 0.1244,
+      "loss_giou_aux": 0.1453,
+      "loss_keypoints_l1_aux": 0.5653,
+      "loss_keypoints_findable_aux": 0.262,
+      "loss_keypoints_visible_aux": 0.2677,
+      "loss_keypoints_nll_aux": -16.4031,
+      "loss": -16.7153
+     },
+     "val": {
+      "ema_mAP_50_95": 1.0,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.6411,
+      "ema_keypoint_map_50": 1.0,
+      "mAP_50_95": 1.0,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.6411,
+      "keypoint_map_50": 1.0
+     }
+    },
+    {
+     "epoch": 35,
+     "steps": 175,
+     "loss": {
+      "loss_ce": 0.1135,
+      "class_error": 0.0,
+      "loss_bbox": 0.0169,
+      "loss_giou": 0.0196,
+      "cardinality_error": 12.05,
+      "loss_keypoints_l1": 0.1042,
+      "loss_keypoints_findable": 0.051,
+      "loss_keypoints_visible": 0.0505,
+      "loss_keypoints_nll": -4.8777,
+      "cardinality_error_0": 10.4,
+      "cardinality_error_1": 12.85,
+      "cardinality_error_2": 12.15,
+      "cardinality_error_enc": 12.0,
+      "loss_ce_aux": 1.2706,
+      "loss_bbox_aux": 0.1319,
+      "loss_giou_aux": 0.1574,
+      "loss_keypoints_l1_aux": 0.5447,
+      "loss_keypoints_findable_aux": 0.2464,
+      "loss_keypoints_visible_aux": 0.2595,
+      "loss_keypoints_nll_aux": -16.8591,
+      "loss": -17.2631
+     },
+     "val": {
+      "ema_mAP_50_95": 0.9953,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.7016,
+      "ema_keypoint_map_50": 1.0,
+      "mAP_50_95": 0.9953,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.7016,
+      "keypoint_map_50": 1.0
+     },
+     "raw": {
+      "train20": {
+       "pictures": 20,
+       "found": 20,
+       "confidence": 0.68,
+       "n": 226,
+       "error": 3.8,
+       "ankle_n": 26,
+       "ankle": 4.2,
+       "wrist": 4.0,
+       "toe": 52.7,
+       "toe_n": 18,
+       "reach_n": 66,
+       "reach": 0.97,
+       "slope_x": 0.93,
+       "slope_y": 0.95
+      }
+     },
+     "ema": {
+      "train20": {
+       "pictures": 20,
+       "found": 20,
+       "confidence": 0.69,
+       "n": 226,
+       "error": 3.8,
+       "ankle_n": 26,
+       "ankle": 4.0,
+       "wrist": 4.0,
+       "toe": 53.4,
+       "toe_n": 18,
+       "reach_n": 66,
+       "reach": 0.98,
+       "slope_x": 0.92,
+       "slope_y": 0.95
+      }
+     }
+    },
+    {
+     "epoch": 36,
+     "steps": 180,
+     "loss": {
+      "loss_ce": 0.1155,
+      "class_error": 0.0,
+      "loss_bbox": 0.0161,
+      "loss_giou": 0.0184,
+      "cardinality_error": 12.1,
+      "loss_keypoints_l1": 0.0977,
+      "loss_keypoints_findable": 0.0538,
+      "loss_keypoints_visible": 0.0522,
+      "loss_keypoints_nll": -5.0797,
+      "cardinality_error_0": 10.05,
+      "cardinality_error_1": 12.85,
+      "cardinality_error_2": 12.35,
+      "cardinality_error_enc": 12.0,
+      "loss_ce_aux": 1.2696,
+      "loss_bbox_aux": 0.1252,
+      "loss_giou_aux": 0.146,
+      "loss_keypoints_l1_aux": 0.5251,
+      "loss_keypoints_findable_aux": 0.2473,
+      "loss_keypoints_visible_aux": 0.2546,
+      "loss_keypoints_nll_aux": -17.3944,
+      "loss": -18.0603
+     },
+     "val": {
+      "ema_mAP_50_95": 0.9941,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.7288,
+      "ema_keypoint_map_50": 1.0,
+      "mAP_50_95": 0.9941,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.7288,
+      "keypoint_map_50": 1.0
+     }
+    },
+    {
+     "epoch": 37,
+     "steps": 185,
+     "loss": {
+      "loss_ce": 0.1248,
+      "class_error": 0.0,
+      "loss_bbox": 0.0165,
+      "loss_giou": 0.02,
+      "cardinality_error": 12.05,
+      "loss_keypoints_l1": 0.1012,
+      "loss_keypoints_findable": 0.0564,
+      "loss_keypoints_visible": 0.0517,
+      "loss_keypoints_nll": -4.9797,
+      "cardinality_error_0": 11.3,
+      "cardinality_error_1": 12.8,
+      "cardinality_error_2": 12.2,
+      "cardinality_error_enc": 12.05,
+      "loss_ce_aux": 1.2328,
+      "loss_bbox_aux": 0.1303,
+      "loss_giou_aux": 0.1507,
+      "loss_keypoints_l1_aux": 0.5273,
+      "loss_keypoints_findable_aux": 0.2605,
+      "loss_keypoints_visible_aux": 0.2533,
+      "loss_keypoints_nll_aux": -17.4317,
+      "loss": -17.999
+     },
+     "val": {
+      "ema_mAP_50_95": 0.9941,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.7367,
+      "ema_keypoint_map_50": 1.0,
+      "mAP_50_95": 0.9941,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.7367,
+      "keypoint_map_50": 1.0
+     }
+    },
+    {
+     "epoch": 38,
+     "steps": 190,
+     "loss": {
+      "loss_ce": 0.1112,
+      "class_error": 0.0,
+      "loss_bbox": 0.0171,
+      "loss_giou": 0.0204,
+      "cardinality_error": 12.05,
+      "loss_keypoints_l1": 0.1009,
+      "loss_keypoints_findable": 0.0553,
+      "loss_keypoints_visible": 0.0529,
+      "loss_keypoints_nll": -5.0384,
+      "cardinality_error_0": 10.0,
+      "cardinality_error_1": 12.9,
+      "cardinality_error_2": 12.4,
+      "cardinality_error_enc": 12.0,
+      "loss_ce_aux": 1.3023,
+      "loss_bbox_aux": 0.1408,
+      "loss_giou_aux": 0.1684,
+      "loss_keypoints_l1_aux": 0.5304,
+      "loss_keypoints_findable_aux": 0.2855,
+      "loss_keypoints_visible_aux": 0.3158,
+      "loss_keypoints_nll_aux": -17.4555,
+      "loss": -17.7903
+     },
+     "val": {
+      "ema_mAP_50_95": 0.9941,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.7455,
+      "ema_keypoint_map_50": 1.0,
+      "mAP_50_95": 0.9941,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.7455,
+      "keypoint_map_50": 1.0
+     }
+    },
+    {
+     "epoch": 39,
+     "steps": 195,
+     "loss": {
+      "loss_ce": 0.1263,
+      "class_error": 0.0,
+      "loss_bbox": 0.0173,
+      "loss_giou": 0.0203,
+      "cardinality_error": 12.05,
+      "loss_keypoints_l1": 0.1079,
+      "loss_keypoints_findable": 0.052,
+      "loss_keypoints_visible": 0.0558,
+      "loss_keypoints_nll": -4.7449,
+      "cardinality_error_0": 9.0,
+      "cardinality_error_1": 12.25,
+      "cardinality_error_2": 12.1,
+      "cardinality_error_enc": 12.0,
+      "loss_ce_aux": 1.3401,
+      "loss_bbox_aux": 0.1396,
+      "loss_giou_aux": 0.1681,
+      "loss_keypoints_l1_aux": 0.5326,
+      "loss_keypoints_findable_aux": 0.2869,
+      "loss_keypoints_visible_aux": 0.3234,
+      "loss_keypoints_nll_aux": -17.2054,
+      "loss": -17.1383
+     },
+     "val": {
+      "ema_mAP_50_95": 0.9938,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.7503,
+      "ema_keypoint_map_50": 1.0,
+      "mAP_50_95": 0.9938,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.7503,
+      "keypoint_map_50": 1.0
+     }
+    },
+    {
+     "epoch": 40,
+     "steps": 200,
+     "loss": {
+      "loss_ce": 0.1236,
+      "class_error": 0.0,
+      "loss_bbox": 0.02,
+      "loss_giou": 0.0228,
+      "cardinality_error": 12.25,
+      "loss_keypoints_l1": 0.115,
+      "loss_keypoints_findable": 0.0542,
+      "loss_keypoints_visible": 0.0562,
+      "loss_keypoints_nll": -4.5284,
+      "cardinality_error_0": 11.55,
+      "cardinality_error_1": 13.15,
+      "cardinality_error_2": 12.6,
+      "cardinality_error_enc": 11.45,
+      "loss_ce_aux": 1.4182,
+      "loss_bbox_aux": 0.1426,
+      "loss_giou_aux": 0.1682,
+      "loss_keypoints_l1_aux": 0.5278,
+      "loss_keypoints_findable_aux": 0.2966,
+      "loss_keypoints_visible_aux": 0.3292,
+      "loss_keypoints_nll_aux": -17.4337,
+      "loss": -16.9474
+     },
+     "val": {
+      "ema_mAP_50_95": 0.9935,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.7365,
+      "ema_keypoint_map_50": 1.0,
+      "mAP_50_95": 0.9935,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.7365,
+      "keypoint_map_50": 1.0
+     },
+     "raw": {
+      "train20": {
+       "pictures": 20,
+       "found": 20,
+       "confidence": 0.7,
+       "n": 226,
+       "error": 6.9,
+       "ankle_n": 26,
+       "ankle": 6.7,
+       "wrist": 6.5,
+       "toe": 52.5,
+       "toe_n": 18,
+       "reach_n": 66,
+       "reach": 0.95,
+       "slope_x": 0.91,
+       "slope_y": 0.95
+      }
+     },
+     "ema": {
+      "train20": {
+       "pictures": 20,
+       "found": 20,
+       "confidence": 0.69,
+       "n": 226,
+       "error": 3.7,
+       "ankle_n": 26,
+       "ankle": 4.7,
+       "wrist": 3.9,
+       "toe": 52.6,
+       "toe_n": 18,
+       "reach_n": 66,
+       "reach": 0.96,
+       "slope_x": 0.92,
+       "slope_y": 0.94
+      }
+     }
+    },
+    {
+     "epoch": 41,
+     "steps": 205,
+     "loss": {
+      "loss_ce": 0.108,
+      "class_error": 0.0,
+      "loss_bbox": 0.0174,
+      "loss_giou": 0.0217,
+      "cardinality_error": 12.1,
+      "loss_keypoints_l1": 0.113,
+      "loss_keypoints_findable": 0.0542,
+      "loss_keypoints_visible": 0.0547,
+      "loss_keypoints_nll": -4.6443,
+      "cardinality_error_0": 12.8,
+      "cardinality_error_1": 12.95,
+      "cardinality_error_2": 12.4,
+      "cardinality_error_enc": 12.0,
+      "loss_ce_aux": 1.3301,
+      "loss_bbox_aux": 0.1367,
+      "loss_giou_aux": 0.169,
+      "loss_keypoints_l1_aux": 0.5293,
+      "loss_keypoints_findable_aux": 0.2691,
+      "loss_keypoints_visible_aux": 0.2839,
+      "loss_keypoints_nll_aux": -17.384,
+      "loss": -17.3384
+     },
+     "val": {
+      "ema_mAP_50_95": 0.9935,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.7668,
+      "ema_keypoint_map_50": 1.0,
+      "mAP_50_95": 0.9935,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.7668,
+      "keypoint_map_50": 1.0
+     }
+    },
+    {
+     "epoch": 42,
+     "steps": 210,
+     "loss": {
+      "loss_ce": 0.1165,
+      "class_error": 0.0,
+      "loss_bbox": 0.0188,
+      "loss_giou": 0.0232,
+      "cardinality_error": 12.05,
+      "loss_keypoints_l1": 0.1004,
+      "loss_keypoints_findable": 0.0518,
+      "loss_keypoints_visible": 0.0552,
+      "loss_keypoints_nll": -5.0596,
+      "cardinality_error_0": 9.5,
+      "cardinality_error_1": 11.9,
+      "cardinality_error_2": 12.15,
+      "cardinality_error_enc": 12.0,
+      "loss_ce_aux": 1.2789,
+      "loss_bbox_aux": 0.1395,
+      "loss_giou_aux": 0.1718,
+      "loss_keypoints_l1_aux": 0.5072,
+      "loss_keypoints_findable_aux": 0.2599,
+      "loss_keypoints_visible_aux": 0.2845,
+      "loss_keypoints_nll_aux": -17.8913,
+      "loss": -18.327
+     },
+     "val": {
+      "ema_mAP_50_95": 0.9938,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.782,
+      "ema_keypoint_map_50": 1.0,
+      "mAP_50_95": 0.9938,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.782,
+      "keypoint_map_50": 1.0
+     }
+    },
+    {
+     "epoch": 43,
+     "steps": 215,
+     "loss": {
+      "loss_ce": 0.1225,
+      "class_error": 0.0,
+      "loss_bbox": 0.0194,
+      "loss_giou": 0.0238,
+      "cardinality_error": 12.1,
+      "loss_keypoints_l1": 0.0933,
+      "loss_keypoints_findable": 0.0518,
+      "loss_keypoints_visible": 0.0533,
+      "loss_keypoints_nll": -5.2319,
+      "cardinality_error_0": 10.35,
+      "cardinality_error_1": 12.35,
+      "cardinality_error_2": 12.35,
+      "cardinality_error_enc": 11.45,
+      "loss_ce_aux": 1.2858,
+      "loss_bbox_aux": 0.1475,
+      "loss_giou_aux": 0.1761,
+      "loss_keypoints_l1_aux": 0.493,
+      "loss_keypoints_findable_aux": 0.283,
+      "loss_keypoints_visible_aux": 0.2815,
+      "loss_keypoints_nll_aux": -18.1978,
+      "loss": -18.7092
+     },
+     "val": {
+      "ema_mAP_50_95": 0.9943,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.784,
+      "ema_keypoint_map_50": 1.0,
+      "mAP_50_95": 0.9943,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.784,
+      "keypoint_map_50": 1.0
+     }
+    },
+    {
+     "epoch": 44,
+     "steps": 220,
+     "loss": {
+      "loss_ce": 0.1249,
+      "class_error": 0.0,
+      "loss_bbox": 0.0184,
+      "loss_giou": 0.0222,
+      "cardinality_error": 12.05,
+      "loss_keypoints_l1": 0.0939,
+      "loss_keypoints_findable": 0.0512,
+      "loss_keypoints_visible": 0.0522,
+      "loss_keypoints_nll": -5.2781,
+      "cardinality_error_0": 12.9,
+      "cardinality_error_1": 12.85,
+      "cardinality_error_2": 12.25,
+      "cardinality_error_enc": 12.0,
+      "loss_ce_aux": 1.3336,
+      "loss_bbox_aux": 0.1445,
+      "loss_giou_aux": 0.1748,
+      "loss_keypoints_l1_aux": 0.4835,
+      "loss_keypoints_findable_aux": 0.2808,
+      "loss_keypoints_visible_aux": 0.2752,
+      "loss_keypoints_nll_aux": -18.5723,
+      "loss": -19.0657
+     },
+     "val": {
+      "ema_mAP_50_95": 0.9941,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.7898,
+      "ema_keypoint_map_50": 1.0,
+      "mAP_50_95": 0.9941,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.7898,
+      "keypoint_map_50": 1.0
+     }
+    },
+    {
+     "epoch": 45,
+     "steps": 225,
+     "loss": {
+      "loss_ce": 0.1408,
+      "class_error": 0.0,
+      "loss_bbox": 0.0202,
+      "loss_giou": 0.023,
+      "cardinality_error": 12.1,
+      "loss_keypoints_l1": 0.0856,
+      "loss_keypoints_findable": 0.0545,
+      "loss_keypoints_visible": 0.0557,
+      "loss_keypoints_nll": -5.5036,
+      "cardinality_error_0": 9.3,
+      "cardinality_error_1": 12.45,
+      "cardinality_error_2": 12.4,
+      "cardinality_error_enc": 11.45,
+      "loss_ce_aux": 1.456,
+      "loss_bbox_aux": 0.1414,
+      "loss_giou_aux": 0.174,
+      "loss_keypoints_l1_aux": 0.4694,
+      "loss_keypoints_findable_aux": 0.2732,
+      "loss_keypoints_visible_aux": 0.2796,
+      "loss_keypoints_nll_aux": -18.9481,
+      "loss": -19.3934
+     },
+     "val": {
+      "ema_mAP_50_95": 1.0,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.7742,
+      "ema_keypoint_map_50": 1.0,
+      "mAP_50_95": 1.0,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.7742,
+      "keypoint_map_50": 1.0
+     },
+     "raw": {
+      "train20": {
+       "pictures": 20,
+       "found": 20,
+       "confidence": 0.7,
+       "n": 226,
+       "error": 2.6,
+       "ankle_n": 26,
+       "ankle": 3.4,
+       "wrist": 3.0,
+       "toe": 52.8,
+       "toe_n": 18,
+       "reach_n": 66,
+       "reach": 0.98,
+       "slope_x": 0.93,
+       "slope_y": 0.95
+      }
+     },
+     "ema": {
+      "train20": {
+       "pictures": 20,
+       "found": 20,
+       "confidence": 0.69,
+       "n": 226,
+       "error": 2.6,
+       "ankle_n": 26,
+       "ankle": 3.3,
+       "wrist": 3.4,
+       "toe": 52.6,
+       "toe_n": 18,
+       "reach_n": 66,
+       "reach": 0.98,
+       "slope_x": 0.93,
+       "slope_y": 0.96
+      }
+     }
+    },
+    {
+     "epoch": 46,
+     "steps": 230,
+     "loss": {
+      "loss_ce": 0.1186,
+      "class_error": 0.0,
+      "loss_bbox": 0.0174,
+      "loss_giou": 0.0195,
+      "cardinality_error": 12.2,
+      "loss_keypoints_l1": 0.0806,
+      "loss_keypoints_findable": 0.0502,
+      "loss_keypoints_visible": 0.0521,
+      "loss_keypoints_nll": -5.7113,
+      "cardinality_error_0": 11.25,
+      "cardinality_error_1": 12.9,
+      "cardinality_error_2": 12.45,
+      "cardinality_error_enc": 12.2,
+      "loss_ce_aux": 1.2427,
+      "loss_bbox_aux": 0.135,
+      "loss_giou_aux": 0.1625,
+      "loss_keypoints_l1_aux": 0.4604,
+      "loss_keypoints_findable_aux": 0.2474,
+      "loss_keypoints_visible_aux": 0.2628,
+      "loss_keypoints_nll_aux": -19.1923,
+      "loss": -20.4426
+     },
+     "val": {
+      "ema_mAP_50_95": 1.0,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.8153,
+      "ema_keypoint_map_50": 1.0,
+      "mAP_50_95": 1.0,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.8153,
+      "keypoint_map_50": 1.0
+     }
+    },
+    {
+     "epoch": 47,
+     "steps": 235,
+     "loss": {
+      "loss_ce": 0.1091,
+      "class_error": 0.0,
+      "loss_bbox": 0.0172,
+      "loss_giou": 0.0198,
+      "cardinality_error": 12.0,
+      "loss_keypoints_l1": 0.0825,
+      "loss_keypoints_findable": 0.0493,
+      "loss_keypoints_visible": 0.0488,
+      "loss_keypoints_nll": -5.6698,
+      "cardinality_error_0": 10.9,
+      "cardinality_error_1": 12.75,
+      "cardinality_error_2": 12.25,
+      "cardinality_error_enc": 12.0,
+      "loss_ce_aux": 1.1924,
+      "loss_bbox_aux": 0.1311,
+      "loss_giou_aux": 0.1559,
+      "loss_keypoints_l1_aux": 0.4469,
+      "loss_keypoints_findable_aux": 0.2499,
+      "loss_keypoints_visible_aux": 0.2496,
+      "loss_keypoints_nll_aux": -19.5305,
+      "loss": -20.9068
+     },
+     "val": {
+      "ema_mAP_50_95": 1.0,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.8299,
+      "ema_keypoint_map_50": 1.0,
+      "mAP_50_95": 1.0,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.8299,
+      "keypoint_map_50": 1.0
+     }
+    },
+    {
+     "epoch": 48,
+     "steps": 240,
+     "loss": {
+      "loss_ce": 0.1211,
+      "class_error": 0.0,
+      "loss_bbox": 0.0175,
+      "loss_giou": 0.0197,
+      "cardinality_error": 12.05,
+      "loss_keypoints_l1": 0.079,
+      "loss_keypoints_findable": 0.0509,
+      "loss_keypoints_visible": 0.0497,
+      "loss_keypoints_nll": -5.7972,
+      "cardinality_error_0": 10.75,
+      "cardinality_error_1": 13.0,
+      "cardinality_error_2": 12.3,
+      "cardinality_error_enc": 12.0,
+      "loss_ce_aux": 1.217,
+      "loss_bbox_aux": 0.1279,
+      "loss_giou_aux": 0.1515,
+      "loss_keypoints_l1_aux": 0.4438,
+      "loss_keypoints_findable_aux": 0.2489,
+      "loss_keypoints_visible_aux": 0.2435,
+      "loss_keypoints_nll_aux": -19.7419,
+      "loss": -21.2006
+     },
+     "val": {
+      "ema_mAP_50_95": 1.0,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.8348,
+      "ema_keypoint_map_50": 1.0,
+      "mAP_50_95": 1.0,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.8348,
+      "keypoint_map_50": 1.0
+     }
+    },
+    {
+     "epoch": 49,
+     "steps": 245,
+     "loss": {
+      "loss_ce": 0.1178,
+      "class_error": 0.0,
+      "loss_bbox": 0.0168,
+      "loss_giou": 0.0193,
+      "cardinality_error": 12.1,
+      "loss_keypoints_l1": 0.0833,
+      "loss_keypoints_findable": 0.0524,
+      "loss_keypoints_visible": 0.0518,
+      "loss_keypoints_nll": -5.6463,
+      "cardinality_error_0": 11.55,
+      "cardinality_error_1": 12.5,
+      "cardinality_error_2": 12.3,
+      "cardinality_error_enc": 12.0,
+      "loss_ce_aux": 1.2026,
+      "loss_bbox_aux": 0.1234,
+      "loss_giou_aux": 0.148,
+      "loss_keypoints_l1_aux": 0.4388,
+      "loss_keypoints_findable_aux": 0.252,
+      "loss_keypoints_visible_aux": 0.2437,
+      "loss_keypoints_nll_aux": -19.8642,
+      "loss": -21.2344
+     },
+     "val": {
+      "ema_mAP_50_95": 1.0,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.8452,
+      "ema_keypoint_map_50": 1.0,
+      "mAP_50_95": 1.0,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.8452,
+      "keypoint_map_50": 1.0
+     }
+    },
+    {
+     "epoch": 50,
+     "steps": 250,
+     "loss": {
+      "loss_ce": 0.1076,
+      "class_error": 0.0,
+      "loss_bbox": 0.0156,
+      "loss_giou": 0.0184,
+      "cardinality_error": 12.05,
+      "loss_keypoints_l1": 0.0755,
+      "loss_keypoints_findable": 0.0493,
+      "loss_keypoints_visible": 0.0514,
+      "loss_keypoints_nll": -5.9803,
+      "cardinality_error_0": 12.5,
+      "cardinality_error_1": 13.15,
+      "cardinality_error_2": 12.45,
+      "cardinality_error_enc": 12.5,
+      "loss_ce_aux": 1.2526,
+      "loss_bbox_aux": 0.1178,
+      "loss_giou_aux": 0.1434,
+      "loss_keypoints_l1_aux": 0.4256,
+      "loss_keypoints_findable_aux": 0.2451,
+      "loss_keypoints_visible_aux": 0.2418,
+      "loss_keypoints_nll_aux": -20.3229,
+      "loss": -22.0046
+     },
+     "val": {
+      "ema_mAP_50_95": 1.0,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.8455,
+      "ema_keypoint_map_50": 1.0,
+      "mAP_50_95": 1.0,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.8455,
+      "keypoint_map_50": 1.0
+     },
+     "raw": {
+      "train20": {
+       "pictures": 20,
+       "found": 20,
+       "confidence": 0.69,
+       "n": 226,
+       "error": 2.2,
+       "ankle_n": 26,
+       "ankle": 2.8,
+       "wrist": 2.1,
+       "toe": 53.5,
+       "toe_n": 18,
+       "reach_n": 66,
+       "reach": 0.97,
+       "slope_x": 0.98,
+       "slope_y": 0.97
+      }
+     },
+     "ema": {
+      "train20": {
+       "pictures": 20,
+       "found": 20,
+       "confidence": 0.7,
+       "n": 226,
+       "error": 2.1,
+       "ankle_n": 26,
+       "ankle": 2.8,
+       "wrist": 2.2,
+       "toe": 53.6,
+       "toe_n": 18,
+       "reach_n": 66,
+       "reach": 0.99,
+       "slope_x": 0.97,
+       "slope_y": 0.98
+      }
+     }
+    },
+    {
+     "epoch": 51,
+     "steps": 255,
+     "loss": {
+      "loss_ce": 0.1128,
+      "class_error": 0.0,
+      "loss_bbox": 0.0151,
+      "loss_giou": 0.0174,
+      "cardinality_error": 12.0,
+      "loss_keypoints_l1": 0.073,
+      "loss_keypoints_findable": 0.0473,
+      "loss_keypoints_visible": 0.0488,
+      "loss_keypoints_nll": -6.1064,
+      "cardinality_error_0": 10.5,
+      "cardinality_error_1": 12.3,
+      "cardinality_error_2": 12.1,
+      "cardinality_error_enc": 12.0,
+      "loss_ce_aux": 1.2647,
+      "loss_bbox_aux": 0.1151,
+      "loss_giou_aux": 0.1364,
+      "loss_keypoints_l1_aux": 0.4186,
+      "loss_keypoints_findable_aux": 0.2362,
+      "loss_keypoints_visible_aux": 0.2414,
+      "loss_keypoints_nll_aux": -20.6142,
+      "loss": -22.4336
+     },
+     "val": {
+      "ema_mAP_50_95": 1.0,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.8549,
+      "ema_keypoint_map_50": 1.0,
+      "mAP_50_95": 1.0,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.8549,
+      "keypoint_map_50": 1.0
+     }
+    },
+    {
+     "epoch": 52,
+     "steps": 260,
+     "loss": {
+      "loss_ce": 0.0978,
+      "class_error": 0.0,
+      "loss_bbox": 0.0141,
+      "loss_giou": 0.0162,
+      "cardinality_error": 12.05,
+      "loss_keypoints_l1": 0.0749,
+      "loss_keypoints_findable": 0.0476,
+      "loss_keypoints_visible": 0.048,
+      "loss_keypoints_nll": -6.0075,
+      "cardinality_error_0": 11.7,
+      "cardinality_error_1": 12.4,
+      "cardinality_error_2": 12.3,
+      "cardinality_error_enc": 12.0,
+      "loss_ce_aux": 1.1651,
+      "loss_bbox_aux": 0.1179,
+      "loss_giou_aux": 0.1326,
+      "loss_keypoints_l1_aux": 0.4184,
+      "loss_keypoints_findable_aux": 0.2369,
+      "loss_keypoints_visible_aux": 0.2298,
+      "loss_keypoints_nll_aux": -20.5347,
+      "loss": -22.4968
+     },
+     "val": {
+      "ema_mAP_50_95": 1.0,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.8666,
+      "ema_keypoint_map_50": 1.0,
+      "mAP_50_95": 1.0,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.8666,
+      "keypoint_map_50": 1.0
+     }
+    },
+    {
+     "epoch": 53,
+     "steps": 265,
+     "loss": {
+      "loss_ce": 0.1006,
+      "class_error": 0.0,
+      "loss_bbox": 0.0148,
+      "loss_giou": 0.0168,
+      "cardinality_error": 12.1,
+      "loss_keypoints_l1": 0.076,
+      "loss_keypoints_findable": 0.0525,
+      "loss_keypoints_visible": 0.05,
+      "loss_keypoints_nll": -6.0354,
+      "cardinality_error_0": 12.4,
+      "cardinality_error_1": 13.05,
+      "cardinality_error_2": 12.45,
+      "cardinality_error_enc": 12.05,
+      "loss_ce_aux": 1.1616,
+      "loss_bbox_aux": 0.1185,
+      "loss_giou_aux": 0.1337,
+      "loss_keypoints_l1_aux": 0.4102,
+      "loss_keypoints_findable_aux": 0.2442,
+      "loss_keypoints_visible_aux": 0.2406,
+      "loss_keypoints_nll_aux": -20.8795,
+      "loss": -22.836
+     },
+     "val": {
+      "ema_mAP_50_95": 1.0,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.8656,
+      "ema_keypoint_map_50": 1.0,
+      "mAP_50_95": 1.0,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.8656,
+      "keypoint_map_50": 1.0
+     }
+    },
+    {
+     "epoch": 54,
+     "steps": 270,
+     "loss": {
+      "loss_ce": 0.0923,
+      "class_error": 0.0,
+      "loss_bbox": 0.0144,
+      "loss_giou": 0.0162,
+      "cardinality_error": 12.05,
+      "loss_keypoints_l1": 0.0777,
+      "loss_keypoints_findable": 0.0498,
+      "loss_keypoints_visible": 0.0502,
+      "loss_keypoints_nll": -5.9596,
+      "cardinality_error_0": 12.3,
+      "cardinality_error_1": 12.75,
+      "cardinality_error_2": 12.45,
+      "cardinality_error_enc": 12.0,
+      "loss_ce_aux": 1.1939,
+      "loss_bbox_aux": 0.1199,
+      "loss_giou_aux": 0.1335,
+      "loss_keypoints_l1_aux": 0.4084,
+      "loss_keypoints_findable_aux": 0.2375,
+      "loss_keypoints_visible_aux": 0.238,
+      "loss_keypoints_nll_aux": -20.8098,
+      "loss": -22.6503
+     },
+     "val": {
+      "ema_mAP_50_95": 1.0,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.8797,
+      "ema_keypoint_map_50": 1.0,
+      "mAP_50_95": 1.0,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.8797,
+      "keypoint_map_50": 1.0
+     }
+    },
+    {
+     "epoch": 55,
+     "steps": 275,
+     "loss": {
+      "loss_ce": 0.1002,
+      "class_error": 0.0,
+      "loss_bbox": 0.018,
+      "loss_giou": 0.0199,
+      "cardinality_error": 12.1,
+      "loss_keypoints_l1": 0.0719,
+      "loss_keypoints_findable": 0.0529,
+      "loss_keypoints_visible": 0.0519,
+      "loss_keypoints_nll": -6.2187,
+      "cardinality_error_0": 11.25,
+      "cardinality_error_1": 13.1,
+      "cardinality_error_2": 12.45,
+      "cardinality_error_enc": 12.65,
+      "loss_ce_aux": 1.2307,
+      "loss_bbox_aux": 0.1417,
+      "loss_giou_aux": 0.1517,
+      "loss_keypoints_l1_aux": 0.4002,
+      "loss_keypoints_findable_aux": 0.2431,
+      "loss_keypoints_visible_aux": 0.2359,
+      "loss_keypoints_nll_aux": -21.0173,
+      "loss": -22.8489
+     },
+     "val": {
+      "ema_mAP_50_95": 1.0,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.8761,
+      "ema_keypoint_map_50": 1.0,
+      "mAP_50_95": 1.0,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.8761,
+      "keypoint_map_50": 1.0
+     },
+     "raw": {
+      "train20": {
+       "pictures": 20,
+       "found": 20,
+       "confidence": 0.69,
+       "n": 226,
+       "error": 2.0,
+       "ankle_n": 26,
+       "ankle": 2.1,
+       "wrist": 1.7,
+       "toe": 53.4,
+       "toe_n": 18,
+       "reach_n": 66,
+       "reach": 0.99,
+       "slope_x": 0.99,
+       "slope_y": 0.99
+      }
+     },
+     "ema": {
+      "train20": {
+       "pictures": 20,
+       "found": 20,
+       "confidence": 0.69,
+       "n": 226,
+       "error": 1.7,
+       "ankle_n": 26,
+       "ankle": 2.1,
+       "wrist": 1.9,
+       "toe": 53.1,
+       "toe_n": 18,
+       "reach_n": 66,
+       "reach": 0.99,
+       "slope_x": 0.98,
+       "slope_y": 0.99
+      }
+     }
+    },
+    {
+     "epoch": 56,
+     "steps": 280,
+     "loss": {
+      "loss_ce": 0.0971,
+      "class_error": 0.0,
+      "loss_bbox": 0.0172,
+      "loss_giou": 0.0183,
+      "cardinality_error": 12.0,
+      "loss_keypoints_l1": 0.0705,
+      "loss_keypoints_findable": 0.0494,
+      "loss_keypoints_visible": 0.0483,
+      "loss_keypoints_nll": -6.2892,
+      "cardinality_error_0": 10.45,
+      "cardinality_error_1": 12.85,
+      "cardinality_error_2": 12.25,
+      "cardinality_error_enc": 12.0,
+      "loss_ce_aux": 1.1798,
+      "loss_bbox_aux": 0.1335,
+      "loss_giou_aux": 0.1484,
+      "loss_keypoints_l1_aux": 0.3897,
+      "loss_keypoints_findable_aux": 0.2432,
+      "loss_keypoints_visible_aux": 0.2384,
+      "loss_keypoints_nll_aux": -21.4752,
+      "loss": -23.5444
+     },
+     "val": {
+      "ema_mAP_50_95": 1.0,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.8749,
+      "ema_keypoint_map_50": 1.0,
+      "mAP_50_95": 1.0,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.8749,
+      "keypoint_map_50": 1.0
+     }
+    },
+    {
+     "epoch": 57,
+     "steps": 285,
+     "loss": {
+      "loss_ce": 0.1117,
+      "class_error": 0.0,
+      "loss_bbox": 0.0202,
+      "loss_giou": 0.0212,
+      "cardinality_error": 12.1,
+      "loss_keypoints_l1": 0.0702,
+      "loss_keypoints_findable": 0.0492,
+      "loss_keypoints_visible": 0.0512,
+      "loss_keypoints_nll": -6.2993,
+      "cardinality_error_0": 11.35,
+      "cardinality_error_1": 12.75,
+      "cardinality_error_2": 12.25,
+      "cardinality_error_enc": 12.0,
+      "loss_ce_aux": 1.1749,
+      "loss_bbox_aux": 0.1336,
+      "loss_giou_aux": 0.1499,
+      "loss_keypoints_l1_aux": 0.3884,
+      "loss_keypoints_findable_aux": 0.2368,
+      "loss_keypoints_visible_aux": 0.2611,
+      "loss_keypoints_nll_aux": -21.3988,
+      "loss": -23.4154
+     },
+     "val": {
+      "ema_mAP_50_95": 1.0,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.8848,
+      "ema_keypoint_map_50": 1.0,
+      "mAP_50_95": 1.0,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.8848,
+      "keypoint_map_50": 1.0
+     }
+    },
+    {
+     "epoch": 58,
+     "steps": 290,
+     "loss": {
+      "loss_ce": 0.111,
+      "class_error": 0.0,
+      "loss_bbox": 0.021,
+      "loss_giou": 0.0219,
+      "cardinality_error": 12.05,
+      "loss_keypoints_l1": 0.08,
+      "loss_keypoints_findable": 0.0435,
+      "loss_keypoints_visible": 0.0475,
+      "loss_keypoints_nll": -5.736,
+      "cardinality_error_0": 10.7,
+      "cardinality_error_1": 12.4,
+      "cardinality_error_2": 12.2,
+      "cardinality_error_enc": 12.0,
+      "loss_ce_aux": 1.1259,
+      "loss_bbox_aux": 0.1313,
+      "loss_giou_aux": 0.148,
+      "loss_keypoints_l1_aux": 0.3947,
+      "loss_keypoints_findable_aux": 0.2236,
+      "loss_keypoints_visible_aux": 0.2556,
+      "loss_keypoints_nll_aux": -21.0249,
+      "loss": -22.6161
+     },
+     "val": {
+      "ema_mAP_50_95": 1.0,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.8875,
+      "ema_keypoint_map_50": 1.0,
+      "mAP_50_95": 1.0,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.8875,
+      "keypoint_map_50": 1.0
+     }
+    },
+    {
+     "epoch": 59,
+     "steps": 295,
+     "loss": {
+      "loss_ce": 0.0995,
+      "class_error": 0.0,
+      "loss_bbox": 0.0188,
+      "loss_giou": 0.0196,
+      "cardinality_error": 12.0,
+      "loss_keypoints_l1": 0.0819,
+      "loss_keypoints_findable": 0.0459,
+      "loss_keypoints_visible": 0.0475,
+      "loss_keypoints_nll": -5.6914,
+      "cardinality_error_0": 10.9,
+      "cardinality_error_1": 12.5,
+      "cardinality_error_2": 12.1,
+      "cardinality_error_enc": 12.0,
+      "loss_ce_aux": 1.1285,
+      "loss_bbox_aux": 0.1201,
+      "loss_giou_aux": 0.1383,
+      "loss_keypoints_l1_aux": 0.3939,
+      "loss_keypoints_findable_aux": 0.2341,
+      "loss_keypoints_visible_aux": 0.2544,
+      "loss_keypoints_nll_aux": -21.0118,
+      "loss": -22.655
+     },
+     "val": {
+      "ema_mAP_50_95": 1.0,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.8861,
+      "ema_keypoint_map_50": 1.0,
+      "mAP_50_95": 1.0,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.8861,
+      "keypoint_map_50": 1.0
+     }
+    },
+    {
+     "epoch": 60,
+     "steps": 300,
+     "loss": {
+      "loss_ce": 0.0852,
+      "class_error": 0.0,
+      "loss_bbox": 0.0146,
+      "loss_giou": 0.0159,
+      "cardinality_error": 12.0,
+      "loss_keypoints_l1": 0.077,
+      "loss_keypoints_findable": 0.045,
+      "loss_keypoints_visible": 0.0472,
+      "loss_keypoints_nll": -5.9648,
+      "cardinality_error_0": 11.45,
+      "cardinality_error_1": 12.85,
+      "cardinality_error_2": 12.05,
+      "cardinality_error_enc": 12.0,
+      "loss_ce_aux": 1.0918,
+      "loss_bbox_aux": 0.1099,
+      "loss_giou_aux": 0.1273,
+      "loss_keypoints_l1_aux": 0.3901,
+      "loss_keypoints_findable_aux": 0.2261,
+      "loss_keypoints_visible_aux": 0.24,
+      "loss_keypoints_nll_aux": -21.0912,
+      "loss": -23.2346
+     },
+     "val": {
+      "ema_mAP_50_95": 1.0,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.8804,
+      "ema_keypoint_map_50": 1.0,
+      "mAP_50_95": 1.0,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.8804,
+      "keypoint_map_50": 1.0
+     },
+     "raw": {
+      "train20": {
+       "pictures": 20,
+       "found": 20,
+       "confidence": 0.69,
+       "n": 226,
+       "error": 2.4,
+       "ankle_n": 26,
+       "ankle": 2.8,
+       "wrist": 2.5,
+       "toe": 52.2,
+       "toe_n": 18,
+       "reach_n": 66,
+       "reach": 0.98,
+       "slope_x": 0.95,
+       "slope_y": 0.96
+      }
+     },
+     "ema": {
+      "train20": {
+       "pictures": 20,
+       "found": 20,
+       "confidence": 0.69,
+       "n": 226,
+       "error": 1.4,
+       "ankle_n": 26,
+       "ankle": 1.9,
+       "wrist": 1.5,
+       "toe": 52.9,
+       "toe_n": 18,
+       "reach_n": 66,
+       "reach": 1.0,
+       "slope_x": 0.99,
+       "slope_y": 1.0
+      }
+     }
+    }
+   ],
+   "settings": {
+    "lr": 0.0001,
+    "lr_encoder": 0.00015,
+    "cls_loss_coef": 2,
+    "keypoint_l1_loss_coef": 0,
+    "keypoint_findable_loss_coef": 1,
+    "keypoint_visible_loss_coef": 1,
+    "keypoint_nll_loss_coef": 1,
+    "batch_size": 4,
+    "grad_accum_steps": 1,
+    "aug_config": {},
+    "scale_jitter": false,
+    "multi_scale": false,
+    "amp_dtype": null,
+    "num_workers": 0,
+    "early_stopping": false,
+    "tensorboard": false,
+    "run_test": false,
+    "checkpoint_interval": 1000,
+    "progress_bar": null,
+    "epochs": 60
+   },
+   "seed": 0,
+   "scratch": false,
+   "pictures": 20,
+   "minutes": 16.0
+  },
+  "e2": {
+   "device": "mps",
+   "seconds_per_step": {
+    "median": 1.553,
+    "n": 1219
+   },
+   "groups": [
+    {
+     "lr": 0.0001,
+     "tensors": 316
+    },
+    {
+     "lr": 3.232564185661442e-06,
+     "tensors": 5
+    },
+    {
+     "lr": 4.040705232076802e-06,
+     "tensors": 10
+    },
+    {
+     "lr": 4.040705232076802e-06,
+     "tensors": 8
+    },
+    {
+     "lr": 5.050881540096002e-06,
+     "tensors": 10
+    },
+    {
+     "lr": 5.050881540096002e-06,
+     "tensors": 8
+    },
+    {
+     "lr": 6.313601925120002e-06,
+     "tensors": 10
+    },
+    {
+     "lr": 6.313601925120002e-06,
+     "tensors": 8
+    },
+    {
+     "lr": 7.892002406400002e-06,
+     "tensors": 10
+    },
+    {
+     "lr": 7.892002406400002e-06,
+     "tensors": 8
+    },
+    {
+     "lr": 9.865003008000004e-06,
+     "tensors": 10
+    },
+    {
+     "lr": 9.865003008000004e-06,
+     "tensors": 8
+    },
+    {
+     "lr": 1.2331253760000003e-05,
+     "tensors": 10
+    },
+    {
+     "lr": 1.2331253760000003e-05,
+     "tensors": 8
+    },
+    {
+     "lr": 1.54140672e-05,
+     "tensors": 10
+    },
+    {
+     "lr": 1.54140672e-05,
+     "tensors": 8
+    },
+    {
+     "lr": 1.9267584000000005e-05,
+     "tensors": 10
+    },
+    {
+     "lr": 1.9267584000000005e-05,
+     "tensors": 8
+    },
+    {
+     "lr": 2.408448e-05,
+     "tensors": 10
+    },
+    {
+     "lr": 2.408448e-05,
+     "tensors": 8
+    },
+    {
+     "lr": 3.01056e-05,
+     "tensors": 10
+    },
+    {
+     "lr": 3.01056e-05,
+     "tensors": 8
+    },
+    {
+     "lr": 3.7632e-05,
+     "tensors": 10
+    },
+    {
+     "lr": 3.7632e-05,
+     "tensors": 8
+    },
+    {
+     "lr": 4.7040000000000004e-05,
+     "tensors": 10
+    },
+    {
+     "lr": 4.7040000000000004e-05,
+     "tensors": 8
+    },
+    {
+     "lr": 7.349999999999998e-05,
+     "tensors": 2
+    },
+    {
+     "lr": 7e-05,
+     "tensors": 195
+    }
+   ],
+   "epochs": [
+    {
+     "epoch": 0,
+     "steps": 0,
+     "loss": {},
+     "val": {},
+     "raw": {
+      "B": {
+       "pictures": 31,
+       "found": 31,
+       "confidence": 0.21,
+       "n": 324,
+       "error": 6.9,
+       "ankle_n": 14,
+       "ankle": 8.8,
+       "wrist": 4.9,
+       "toe": 54.2,
+       "toe_n": 11,
+       "reach_n": 76,
+       "reach": 0.97,
+       "slope_x": 0.65,
+       "slope_y": 0.7
+      },
+      "train": {
+       "pictures": 41,
+       "found": 41,
+       "confidence": 0.29,
+       "n": 465,
+       "error": 6.3,
+       "ankle_n": 55,
+       "ankle": 12.9,
+       "wrist": 8.3,
+       "toe": 69.9,
+       "toe_n": 41,
+       "reach_n": 137,
+       "reach": 0.99,
+       "slope_x": 0.8,
+       "slope_y": 0.67
+      }
+     },
+     "ema": {
+      "B": {
+       "pictures": 31,
+       "found": 31,
+       "confidence": 0.21,
+       "n": 324,
+       "error": 6.9,
+       "ankle_n": 14,
+       "ankle": 8.8,
+       "wrist": 4.9,
+       "toe": 54.2,
+       "toe_n": 11,
+       "reach_n": 76,
+       "reach": 0.97,
+       "slope_x": 0.65,
+       "slope_y": 0.7
+      },
+      "train": {
+       "pictures": 41,
+       "found": 41,
+       "confidence": 0.29,
+       "n": 465,
+       "error": 6.3,
+       "ankle_n": 55,
+       "ankle": 12.9,
+       "wrist": 8.3,
+       "toe": 69.9,
+       "toe_n": 41,
+       "reach_n": 137,
+       "reach": 0.99,
+       "slope_x": 0.8,
+       "slope_y": 0.67
+      }
+     }
+    },
+    {
+     "epoch": 1,
+     "steps": 51,
+     "loss": {
+      "loss_ce": 1.023,
+      "class_error": 0.0,
+      "loss_bbox": 0.1321,
+      "loss_giou": 0.1429,
+      "cardinality_error": 4.2108,
+      "loss_keypoints_l1": 0.2103,
+      "loss_keypoints_findable": 0.2481,
+      "loss_keypoints_visible": 0.3042,
+      "loss_keypoints_nll": -0.1064,
+      "cardinality_error_0": 1.4902,
+      "cardinality_error_1": 2.7304,
+      "cardinality_error_2": 3.7108,
+      "cardinality_error_enc": 3.9902,
+      "loss_ce_aux": 4.5795,
+      "loss_bbox_aux": 0.4792,
+      "loss_giou_aux": 0.5211,
+      "loss_keypoints_l1_aux": 0.9106,
+      "loss_keypoints_findable_aux": 0.9888,
+      "loss_keypoints_visible_aux": 1.2386,
+      "loss_keypoints_nll_aux": -0.3972,
+      "loss": 17.866
+     },
+     "val": {
+      "ema_mAP_50_95": 0.725,
+      "ema_mAP_50": 0.9749,
+      "ema_keypoint_map_50_95": 0.1278,
+      "ema_keypoint_map_50": 0.365,
+      "mAP_50_95": 0.725,
+      "mAP_50": 0.9749,
+      "keypoint_map_50_95": 0.1278,
+      "keypoint_map_50": 0.365
+     },
+     "raw": {
+      "B": {
+       "pictures": 31,
+       "found": 31,
+       "confidence": 0.42,
+       "n": 324,
+       "error": 9.6,
+       "ankle_n": 14,
+       "ankle": 18.8,
+       "wrist": 11.4,
+       "toe": 52.2,
+       "toe_n": 11,
+       "reach_n": 76,
+       "reach": 0.88,
+       "slope_x": 0.47,
+       "slope_y": 0.62
+      },
+      "train": {
+       "pictures": 41,
+       "found": 41,
+       "confidence": 0.44,
+       "n": 465,
+       "error": 7.0,
+       "ankle_n": 55,
+       "ankle": 6.5,
+       "wrist": 9.9,
+       "toe": 66.7,
+       "toe_n": 41,
+       "reach_n": 137,
+       "reach": 0.92,
+       "slope_x": 0.73,
+       "slope_y": 0.64
+      }
+     },
+     "ema": {
+      "B": {
+       "pictures": 31,
+       "found": 31,
+       "confidence": 0.41,
+       "n": 324,
+       "error": 9.5,
+       "ankle_n": 14,
+       "ankle": 21.9,
+       "wrist": 10.9,
+       "toe": 52.6,
+       "toe_n": 11,
+       "reach_n": 76,
+       "reach": 0.87,
+       "slope_x": 0.49,
+       "slope_y": 0.61
+      },
+      "train": {
+       "pictures": 41,
+       "found": 41,
+       "confidence": 0.43,
+       "n": 465,
+       "error": 7.0,
+       "ankle_n": 55,
+       "ankle": 6.0,
+       "wrist": 9.8,
+       "toe": 66.7,
+       "toe_n": 41,
+       "reach_n": 137,
+       "reach": 0.92,
+       "slope_x": 0.73,
+       "slope_y": 0.64
+      }
+     }
+    },
+    {
+     "epoch": 2,
+     "steps": 102,
+     "loss": {
+      "loss_ce": 0.3711,
+      "class_error": 0.0,
+      "loss_bbox": 0.0867,
+      "loss_giou": 0.0874,
+      "cardinality_error": 12.2696,
+      "loss_keypoints_l1": 0.2003,
+      "loss_keypoints_findable": 0.2088,
+      "loss_keypoints_visible": 0.2523,
+      "loss_keypoints_nll": -1.0904,
+      "cardinality_error_0": 5.1667,
+      "cardinality_error_1": 11.8235,
+      "cardinality_error_2": 12.6275,
+      "cardinality_error_enc": 10.5147,
+      "loss_ce_aux": 2.7333,
+      "loss_bbox_aux": 0.3818,
+      "loss_giou_aux": 0.3943,
+      "loss_keypoints_l1_aux": 0.8473,
+      "loss_keypoints_findable_aux": 0.7945,
+      "loss_keypoints_visible_aux": 1.0177,
+      "loss_keypoints_nll_aux": -2.9025,
+      "loss": 7.7949
+     },
+     "val": {
+      "ema_mAP_50_95": 0.8843,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.0107,
+      "ema_keypoint_map_50": 0.0881,
+      "mAP_50_95": 0.8843,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.0107,
+      "keypoint_map_50": 0.0881
+     },
+     "raw": {
+      "B": {
+       "pictures": 31,
+       "found": 31,
+       "confidence": 0.57,
+       "n": 324,
+       "error": 15.7,
+       "ankle_n": 14,
+       "ankle": 22.3,
+       "wrist": 26.4,
+       "toe": 69.4,
+       "toe_n": 11,
+       "reach_n": 76,
+       "reach": 0.68,
+       "slope_x": 0.26,
+       "slope_y": 0.31
+      },
+      "train": {
+       "pictures": 41,
+       "found": 41,
+       "confidence": 0.59,
+       "n": 465,
+       "error": 11.0,
+       "ankle_n": 55,
+       "ankle": 13.6,
+       "wrist": 15.3,
+       "toe": 63.6,
+       "toe_n": 41,
+       "reach_n": 137,
+       "reach": 0.76,
+       "slope_x": 0.56,
+       "slope_y": 0.59
+      }
+     },
+     "ema": {
+      "B": {
+       "pictures": 31,
+       "found": 31,
+       "confidence": 0.58,
+       "n": 324,
+       "error": 14.2,
+       "ankle_n": 14,
+       "ankle": 24.1,
+       "wrist": 26.4,
+       "toe": 69.0,
+       "toe_n": 11,
+       "reach_n": 76,
+       "reach": 0.72,
+       "slope_x": 0.31,
+       "slope_y": 0.35
+      },
+      "train": {
+       "pictures": 41,
+       "found": 41,
+       "confidence": 0.6,
+       "n": 465,
+       "error": 10.3,
+       "ankle_n": 55,
+       "ankle": 12.7,
+       "wrist": 15.1,
+       "toe": 64.3,
+       "toe_n": 41,
+       "reach_n": 137,
+       "reach": 0.79,
+       "slope_x": 0.59,
+       "slope_y": 0.6
+      }
+     }
+    },
+    {
+     "epoch": 3,
+     "steps": 153,
+     "loss": {
+      "loss_ce": 0.3133,
+      "class_error": 0.0,
+      "loss_bbox": 0.0685,
+      "loss_giou": 0.07,
+      "cardinality_error": 11.9559,
+      "loss_keypoints_l1": 0.1992,
+      "loss_keypoints_findable": 0.2393,
+      "loss_keypoints_visible": 0.2863,
+      "loss_keypoints_nll": -3.1598,
+      "cardinality_error_0": 4.9902,
+      "cardinality_error_1": 10.8529,
+      "cardinality_error_2": 11.8775,
+      "cardinality_error_enc": 10.5098,
+      "loss_ce_aux": 2.5083,
+      "loss_bbox_aux": 0.3376,
+      "loss_giou_aux": 0.3541,
+      "loss_keypoints_l1_aux": 0.8067,
+      "loss_keypoints_findable_aux": 0.8001,
+      "loss_keypoints_visible_aux": 1.0398,
+      "loss_keypoints_nll_aux": -10.5588,
+      "loss": -2.8314
+     },
+     "val": {
+      "ema_mAP_50_95": 0.8557,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.1895,
+      "ema_keypoint_map_50": 0.8671,
+      "mAP_50_95": 0.8557,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.1895,
+      "keypoint_map_50": 0.8671
+     },
+     "raw": {
+      "B": {
+       "pictures": 31,
+       "found": 31,
+       "confidence": 0.65,
+       "n": 324,
+       "error": 15.3,
+       "ankle_n": 14,
+       "ankle": 19.8,
+       "wrist": 30.1,
+       "toe": 62.1,
+       "toe_n": 11,
+       "reach_n": 76,
+       "reach": 0.57,
+       "slope_x": 0.07,
+       "slope_y": 0.68
+      },
+      "train": {
+       "pictures": 41,
+       "found": 41,
+       "confidence": 0.65,
+       "n": 465,
+       "error": 9.1,
+       "ankle_n": 55,
+       "ankle": 9.9,
+       "wrist": 16.3,
+       "toe": 63.9,
+       "toe_n": 41,
+       "reach_n": 137,
+       "reach": 0.84,
+       "slope_x": 0.64,
+       "slope_y": 0.8
+      }
+     },
+     "ema": {
+      "B": {
+       "pictures": 31,
+       "found": 31,
+       "confidence": 0.64,
+       "n": 324,
+       "error": 16.0,
+       "ankle_n": 14,
+       "ankle": 21.7,
+       "wrist": 27.3,
+       "toe": 60.0,
+       "toe_n": 11,
+       "reach_n": 76,
+       "reach": 0.52,
+       "slope_x": 0.06,
+       "slope_y": 0.65
+      },
+      "train": {
+       "pictures": 41,
+       "found": 41,
+       "confidence": 0.65,
+       "n": 465,
+       "error": 8.5,
+       "ankle_n": 55,
+       "ankle": 8.7,
+       "wrist": 15.7,
+       "toe": 61.8,
+       "toe_n": 41,
+       "reach_n": 137,
+       "reach": 0.8,
+       "slope_x": 0.63,
+       "slope_y": 0.77
+      }
+     }
+    },
+    {
+     "epoch": 4,
+     "steps": 204,
+     "loss": {
+      "loss_ce": 0.2434,
+      "class_error": 0.0,
+      "loss_bbox": 0.0584,
+      "loss_giou": 0.0603,
+      "cardinality_error": 12.0637,
+      "loss_keypoints_l1": 0.1607,
+      "loss_keypoints_findable": 0.1861,
+      "loss_keypoints_visible": 0.2242,
+      "loss_keypoints_nll": -3.862,
+      "cardinality_error_0": 5.5343,
+      "cardinality_error_1": 11.8382,
+      "cardinality_error_2": 12.3922,
+      "cardinality_error_enc": 11.2941,
+      "loss_ce_aux": 2.1788,
+      "loss_bbox_aux": 0.307,
+      "loss_giou_aux": 0.3255,
+      "loss_keypoints_l1_aux": 0.6931,
+      "loss_keypoints_findable_aux": 0.7539,
+      "loss_keypoints_visible_aux": 0.9225,
+      "loss_keypoints_nll_aux": -14.0575,
+      "loss": -8.3897
+     },
+     "val": {
+      "ema_mAP_50_95": 0.8586,
+      "ema_mAP_50": 0.9897,
+      "ema_keypoint_map_50_95": 0.4053,
+      "ema_keypoint_map_50": 0.9387,
+      "mAP_50_95": 0.8586,
+      "mAP_50": 0.9897,
+      "keypoint_map_50_95": 0.4053,
+      "keypoint_map_50": 0.9387
+     },
+     "raw": {
+      "B": {
+       "pictures": 31,
+       "found": 31,
+       "confidence": 0.66,
+       "n": 324,
+       "error": 10.0,
+       "ankle_n": 14,
+       "ankle": 12.6,
+       "wrist": 10.1,
+       "toe": 62.4,
+       "toe_n": 11,
+       "reach_n": 76,
+       "reach": 0.81,
+       "slope_x": 0.34,
+       "slope_y": 0.77
+      },
+      "train": {
+       "pictures": 41,
+       "found": 41,
+       "confidence": 0.67,
+       "n": 465,
+       "error": 4.8,
+       "ankle_n": 55,
+       "ankle": 5.9,
+       "wrist": 5.5,
+       "toe": 64.4,
+       "toe_n": 41,
+       "reach_n": 137,
+       "reach": 0.96,
+       "slope_x": 0.88,
+       "slope_y": 0.92
+      }
+     },
+     "ema": {
+      "B": {
+       "pictures": 31,
+       "found": 31,
+       "confidence": 0.66,
+       "n": 324,
+       "error": 10.6,
+       "ankle_n": 14,
+       "ankle": 16.3,
+       "wrist": 11.8,
+       "toe": 60.3,
+       "toe_n": 11,
+       "reach_n": 76,
+       "reach": 0.77,
+       "slope_x": 0.31,
+       "slope_y": 0.74
+      },
+      "train": {
+       "pictures": 41,
+       "found": 41,
+       "confidence": 0.66,
+       "n": 465,
+       "error": 4.7,
+       "ankle_n": 55,
+       "ankle": 5.5,
+       "wrist": 5.7,
+       "toe": 64.5,
+       "toe_n": 41,
+       "reach_n": 137,
+       "reach": 0.95,
+       "slope_x": 0.86,
+       "slope_y": 0.91
+      }
+     }
+    },
+    {
+     "epoch": 5,
+     "steps": 255,
+     "loss": {
+      "loss_ce": 0.2392,
+      "class_error": 0.0,
+      "loss_bbox": 0.0542,
+      "loss_giou": 0.0571,
+      "cardinality_error": 11.9804,
+      "loss_keypoints_l1": 0.1259,
+      "loss_keypoints_findable": 0.175,
+      "loss_keypoints_visible": 0.2083,
+      "loss_keypoints_nll": -4.5512,
+      "cardinality_error_0": 5.5049,
+      "cardinality_error_1": 12.1422,
+      "cardinality_error_2": 12.2206,
+      "cardinality_error_enc": 12.1078,
+      "loss_ce_aux": 2.1361,
+      "loss_bbox_aux": 0.3066,
+      "loss_giou_aux": 0.3254,
+      "loss_keypoints_l1_aux": 0.5897,
+      "loss_keypoints_findable_aux": 0.7014,
+      "loss_keypoints_visible_aux": 0.8666,
+      "loss_keypoints_nll_aux": -16.3224,
+      "loss": -11.6029
+     },
+     "val": {
+      "ema_mAP_50_95": 0.8788,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.487,
+      "ema_keypoint_map_50": 0.9373,
+      "mAP_50_95": 0.8788,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.487,
+      "keypoint_map_50": 0.9373
+     }
+    },
+    {
+     "epoch": 6,
+     "steps": 306,
+     "loss": {
+      "loss_ce": 0.2333,
+      "class_error": 0.0,
+      "loss_bbox": 0.0516,
+      "loss_giou": 0.0546,
+      "cardinality_error": 12.0343,
+      "loss_keypoints_l1": 0.1104,
+      "loss_keypoints_findable": 0.1712,
+      "loss_keypoints_visible": 0.1957,
+      "loss_keypoints_nll": -4.9731,
+      "cardinality_error_0": 5.2451,
+      "cardinality_error_1": 12.4608,
+      "cardinality_error_2": 12.3578,
+      "cardinality_error_enc": 12.1029,
+      "loss_ce_aux": 2.188,
+      "loss_bbox_aux": 0.2947,
+      "loss_giou_aux": 0.3138,
+      "loss_keypoints_l1_aux": 0.5295,
+      "loss_keypoints_findable_aux": 0.6889,
+      "loss_keypoints_visible_aux": 0.847,
+      "loss_keypoints_nll_aux": -17.8457,
+      "loss": -13.6049
+     },
+     "val": {
+      "ema_mAP_50_95": 0.9146,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.5056,
+      "ema_keypoint_map_50": 1.0,
+      "mAP_50_95": 0.9146,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.5056,
+      "keypoint_map_50": 1.0
+     },
+     "raw": {
+      "B": {
+       "pictures": 31,
+       "found": 31,
+       "confidence": 0.66,
+       "n": 324,
+       "error": 8.9,
+       "ankle_n": 14,
+       "ankle": 9.9,
+       "wrist": 9.8,
+       "toe": 59.1,
+       "toe_n": 11,
+       "reach_n": 76,
+       "reach": 0.85,
+       "slope_x": 0.55,
+       "slope_y": 0.8
+      },
+      "train": {
+       "pictures": 41,
+       "found": 41,
+       "confidence": 0.67,
+       "n": 465,
+       "error": 4.0,
+       "ankle_n": 55,
+       "ankle": 3.2,
+       "wrist": 4.6,
+       "toe": 62.0,
+       "toe_n": 41,
+       "reach_n": 137,
+       "reach": 0.98,
+       "slope_x": 0.96,
+       "slope_y": 1.0
+      }
+     },
+     "ema": {
+      "B": {
+       "pictures": 31,
+       "found": 31,
+       "confidence": 0.66,
+       "n": 324,
+       "error": 9.6,
+       "ankle_n": 14,
+       "ankle": 11.0,
+       "wrist": 9.7,
+       "toe": 59.1,
+       "toe_n": 11,
+       "reach_n": 76,
+       "reach": 0.82,
+       "slope_x": 0.5,
+       "slope_y": 0.76
+      },
+      "train": {
+       "pictures": 41,
+       "found": 41,
+       "confidence": 0.68,
+       "n": 465,
+       "error": 2.6,
+       "ankle_n": 55,
+       "ankle": 3.6,
+       "wrist": 3.0,
+       "toe": 62.9,
+       "toe_n": 41,
+       "reach_n": 137,
+       "reach": 0.99,
+       "slope_x": 0.95,
+       "slope_y": 0.99
+      }
+     }
+    },
+    {
+     "epoch": 7,
+     "steps": 357,
+     "loss": {
+      "loss_ce": 0.2154,
+      "class_error": 0.0,
+      "loss_bbox": 0.0471,
+      "loss_giou": 0.0501,
+      "cardinality_error": 12.1029,
+      "loss_keypoints_l1": 0.0993,
+      "loss_keypoints_findable": 0.157,
+      "loss_keypoints_visible": 0.1816,
+      "loss_keypoints_nll": -5.3662,
+      "cardinality_error_0": 5.1324,
+      "cardinality_error_1": 12.5245,
+      "cardinality_error_2": 12.4412,
+      "cardinality_error_enc": 12.1618,
+      "loss_ce_aux": 2.0496,
+      "loss_bbox_aux": 0.2704,
+      "loss_giou_aux": 0.2891,
+      "loss_keypoints_l1_aux": 0.482,
+      "loss_keypoints_findable_aux": 0.6549,
+      "loss_keypoints_visible_aux": 0.8114,
+      "loss_keypoints_nll_aux": -19.1864,
+      "loss": -15.9519
+     },
+     "val": {
+      "ema_mAP_50_95": 0.8814,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.5593,
+      "ema_keypoint_map_50": 1.0,
+      "mAP_50_95": 0.8814,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.5593,
+      "keypoint_map_50": 1.0
+     }
+    },
+    {
+     "epoch": 8,
+     "steps": 408,
+     "loss": {
+      "loss_ce": 0.2019,
+      "class_error": 0.0,
+      "loss_bbox": 0.0436,
+      "loss_giou": 0.047,
+      "cardinality_error": 12.0343,
+      "loss_keypoints_l1": 0.0915,
+      "loss_keypoints_findable": 0.151,
+      "loss_keypoints_visible": 0.1788,
+      "loss_keypoints_nll": -5.6923,
+      "cardinality_error_0": 5.1275,
+      "cardinality_error_1": 12.4314,
+      "cardinality_error_2": 12.3775,
+      "cardinality_error_enc": 12.1078,
+      "loss_ce_aux": 1.9927,
+      "loss_bbox_aux": 0.2597,
+      "loss_giou_aux": 0.2792,
+      "loss_keypoints_l1_aux": 0.4491,
+      "loss_keypoints_findable_aux": 0.6365,
+      "loss_keypoints_visible_aux": 0.8031,
+      "loss_keypoints_nll_aux": -20.2597,
+      "loss": -17.6244
+     },
+     "val": {
+      "ema_mAP_50_95": 0.8922,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.5691,
+      "ema_keypoint_map_50": 1.0,
+      "mAP_50_95": 0.8922,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.5691,
+      "keypoint_map_50": 1.0
+     },
+     "raw": {
+      "B": {
+       "pictures": 31,
+       "found": 31,
+       "confidence": 0.67,
+       "n": 324,
+       "error": 6.8,
+       "ankle_n": 14,
+       "ankle": 11.4,
+       "wrist": 7.3,
+       "toe": 52.3,
+       "toe_n": 11,
+       "reach_n": 76,
+       "reach": 0.88,
+       "slope_x": 0.59,
+       "slope_y": 0.81
+      },
+      "train": {
+       "pictures": 41,
+       "found": 41,
+       "confidence": 0.67,
+       "n": 465,
+       "error": 2.0,
+       "ankle_n": 55,
+       "ankle": 2.3,
+       "wrist": 2.7,
+       "toe": 61.8,
+       "toe_n": 41,
+       "reach_n": 137,
+       "reach": 0.99,
+       "slope_x": 0.97,
+       "slope_y": 0.99
+      }
+     },
+     "ema": {
+      "B": {
+       "pictures": 31,
+       "found": 31,
+       "confidence": 0.67,
+       "n": 324,
+       "error": 7.6,
+       "ankle_n": 14,
+       "ankle": 8.1,
+       "wrist": 7.1,
+       "toe": 54.4,
+       "toe_n": 11,
+       "reach_n": 76,
+       "reach": 0.86,
+       "slope_x": 0.52,
+       "slope_y": 0.79
+      },
+      "train": {
+       "pictures": 41,
+       "found": 41,
+       "confidence": 0.68,
+       "n": 465,
+       "error": 2.0,
+       "ankle_n": 55,
+       "ankle": 2.4,
+       "wrist": 2.8,
+       "toe": 61.5,
+       "toe_n": 41,
+       "reach_n": 137,
+       "reach": 0.99,
+       "slope_x": 0.96,
+       "slope_y": 0.99
+      }
+     }
+    },
+    {
+     "epoch": 9,
+     "steps": 459,
+     "loss": {
+      "loss_ce": 0.2076,
+      "class_error": 0.0,
+      "loss_bbox": 0.0425,
+      "loss_giou": 0.0452,
+      "cardinality_error": 12.0735,
+      "loss_keypoints_l1": 0.0869,
+      "loss_keypoints_findable": 0.1535,
+      "loss_keypoints_visible": 0.181,
+      "loss_keypoints_nll": -5.9085,
+      "cardinality_error_0": 5.2549,
+      "cardinality_error_1": 12.7255,
+      "cardinality_error_2": 12.402,
+      "cardinality_error_enc": 11.9755,
+      "loss_ce_aux": 2.0044,
+      "loss_bbox_aux": 0.2601,
+      "loss_giou_aux": 0.2789,
+      "loss_keypoints_l1_aux": 0.4349,
+      "loss_keypoints_findable_aux": 0.6452,
+      "loss_keypoints_visible_aux": 0.8007,
+      "loss_keypoints_nll_aux": -20.8459,
+      "loss": -18.389
+     },
+     "val": {
+      "ema_mAP_50_95": 0.8876,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.6033,
+      "ema_keypoint_map_50": 1.0,
+      "mAP_50_95": 0.8876,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.6033,
+      "keypoint_map_50": 1.0
+     }
+    },
+    {
+     "epoch": 10,
+     "steps": 510,
+     "loss": {
+      "loss_ce": 0.2283,
+      "class_error": 0.0,
+      "loss_bbox": 0.0457,
+      "loss_giou": 0.0492,
+      "cardinality_error": 12.0637,
+      "loss_keypoints_l1": 0.0899,
+      "loss_keypoints_findable": 0.1629,
+      "loss_keypoints_visible": 0.188,
+      "loss_keypoints_nll": -5.7376,
+      "cardinality_error_0": 5.3235,
+      "cardinality_error_1": 12.0441,
+      "cardinality_error_2": 12.2206,
+      "cardinality_error_enc": 12.1078,
+      "loss_ce_aux": 2.1239,
+      "loss_bbox_aux": 0.2794,
+      "loss_giou_aux": 0.2965,
+      "loss_keypoints_l1_aux": 0.4465,
+      "loss_keypoints_findable_aux": 0.6799,
+      "loss_keypoints_visible_aux": 0.8322,
+      "loss_keypoints_nll_aux": -20.3928,
+      "loss": -17.2463
+     },
+     "val": {
+      "ema_mAP_50_95": 0.8853,
+      "ema_mAP_50": 0.9905,
+      "ema_keypoint_map_50_95": 0.6028,
+      "ema_keypoint_map_50": 0.9602,
+      "mAP_50_95": 0.8853,
+      "mAP_50": 0.9905,
+      "keypoint_map_50_95": 0.6028,
+      "keypoint_map_50": 0.9602
+     },
+     "raw": {
+      "B": {
+       "pictures": 31,
+       "found": 31,
+       "confidence": 0.67,
+       "n": 324,
+       "error": 7.4,
+       "ankle_n": 14,
+       "ankle": 8.5,
+       "wrist": 12.0,
+       "toe": 49.8,
+       "toe_n": 11,
+       "reach_n": 76,
+       "reach": 0.86,
+       "slope_x": 0.65,
+       "slope_y": 0.77
+      },
+      "train": {
+       "pictures": 41,
+       "found": 41,
+       "confidence": 0.68,
+       "n": 465,
+       "error": 2.2,
+       "ankle_n": 55,
+       "ankle": 2.6,
+       "wrist": 2.8,
+       "toe": 61.3,
+       "toe_n": 41,
+       "reach_n": 137,
+       "reach": 0.99,
+       "slope_x": 0.99,
+       "slope_y": 0.98
+      }
+     },
+     "ema": {
+      "B": {
+       "pictures": 31,
+       "found": 31,
+       "confidence": 0.67,
+       "n": 324,
+       "error": 7.9,
+       "ankle_n": 14,
+       "ankle": 6.6,
+       "wrist": 5.7,
+       "toe": 49.6,
+       "toe_n": 11,
+       "reach_n": 76,
+       "reach": 0.89,
+       "slope_x": 0.57,
+       "slope_y": 0.78
+      },
+      "train": {
+       "pictures": 41,
+       "found": 41,
+       "confidence": 0.67,
+       "n": 465,
+       "error": 1.8,
+       "ankle_n": 55,
+       "ankle": 2.4,
+       "wrist": 2.4,
+       "toe": 61.1,
+       "toe_n": 41,
+       "reach_n": 137,
+       "reach": 0.99,
+       "slope_x": 0.97,
+       "slope_y": 1.0
+      }
+     }
+    },
+    {
+     "epoch": 11,
+     "steps": 561,
+     "loss": {
+      "loss_ce": 0.1867,
+      "class_error": 0.0,
+      "loss_bbox": 0.0403,
+      "loss_giou": 0.0433,
+      "cardinality_error": 12.0539,
+      "loss_keypoints_l1": 0.0859,
+      "loss_keypoints_findable": 0.1519,
+      "loss_keypoints_visible": 0.1787,
+      "loss_keypoints_nll": -5.8936,
+      "cardinality_error_0": 4.7745,
+      "cardinality_error_1": 12.5294,
+      "cardinality_error_2": 12.3529,
+      "cardinality_error_enc": 12.5833,
+      "loss_ce_aux": 1.996,
+      "loss_bbox_aux": 0.2431,
+      "loss_giou_aux": 0.2614,
+      "loss_keypoints_l1_aux": 0.4203,
+      "loss_keypoints_findable_aux": 0.631,
+      "loss_keypoints_visible_aux": 0.7841,
+      "loss_keypoints_nll_aux": -21.1364,
+      "loss": -18.8926
+     },
+     "val": {
+      "ema_mAP_50_95": 0.8652,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.5982,
+      "ema_keypoint_map_50": 0.9613,
+      "mAP_50_95": 0.8652,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.5982,
+      "keypoint_map_50": 0.9613
+     }
+    },
+    {
+     "epoch": 12,
+     "steps": 612,
+     "loss": {
+      "loss_ce": 0.1761,
+      "class_error": 0.0,
+      "loss_bbox": 0.0372,
+      "loss_giou": 0.0401,
+      "cardinality_error": 12.0441,
+      "loss_keypoints_l1": 0.0835,
+      "loss_keypoints_findable": 0.1353,
+      "loss_keypoints_visible": 0.1622,
+      "loss_keypoints_nll": -5.9875,
+      "cardinality_error_0": 4.8873,
+      "cardinality_error_1": 12.5,
+      "cardinality_error_2": 12.3971,
+      "cardinality_error_enc": 12.2647,
+      "loss_ce_aux": 1.9159,
+      "loss_bbox_aux": 0.2293,
+      "loss_giou_aux": 0.2481,
+      "loss_keypoints_l1_aux": 0.4074,
+      "loss_keypoints_findable_aux": 0.5881,
+      "loss_keypoints_visible_aux": 0.7405,
+      "loss_keypoints_nll_aux": -21.6379,
+      "loss": -19.9067
+     },
+     "val": {
+      "ema_mAP_50_95": 0.8778,
+      "ema_mAP_50": 0.9977,
+      "ema_keypoint_map_50_95": 0.6368,
+      "ema_keypoint_map_50": 0.9587,
+      "mAP_50_95": 0.8778,
+      "mAP_50": 0.9977,
+      "keypoint_map_50_95": 0.6368,
+      "keypoint_map_50": 0.9587
+     },
+     "raw": {
+      "B": {
+       "pictures": 31,
+       "found": 31,
+       "confidence": 0.68,
+       "n": 324,
+       "error": 8.2,
+       "ankle_n": 14,
+       "ankle": 9.6,
+       "wrist": 10.4,
+       "toe": 50.5,
+       "toe_n": 11,
+       "reach_n": 76,
+       "reach": 0.88,
+       "slope_x": 0.58,
+       "slope_y": 0.71
+      },
+      "train": {
+       "pictures": 41,
+       "found": 41,
+       "confidence": 0.69,
+       "n": 465,
+       "error": 2.0,
+       "ankle_n": 55,
+       "ankle": 2.2,
+       "wrist": 2.6,
+       "toe": 60.2,
+       "toe_n": 41,
+       "reach_n": 137,
+       "reach": 0.97,
+       "slope_x": 0.95,
+       "slope_y": 0.98
+      }
+     },
+     "ema": {
+      "B": {
+       "pictures": 31,
+       "found": 31,
+       "confidence": 0.68,
+       "n": 324,
+       "error": 7.2,
+       "ankle_n": 14,
+       "ankle": 5.9,
+       "wrist": 7.8,
+       "toe": 50.2,
+       "toe_n": 11,
+       "reach_n": 76,
+       "reach": 0.89,
+       "slope_x": 0.63,
+       "slope_y": 0.74
+      },
+      "train": {
+       "pictures": 41,
+       "found": 41,
+       "confidence": 0.68,
+       "n": 465,
+       "error": 1.6,
+       "ankle_n": 55,
+       "ankle": 1.9,
+       "wrist": 2.0,
+       "toe": 61.3,
+       "toe_n": 41,
+       "reach_n": 137,
+       "reach": 0.99,
+       "slope_x": 0.97,
+       "slope_y": 0.99
+      }
+     }
+    },
+    {
+     "epoch": 13,
+     "steps": 663,
+     "loss": {
+      "loss_ce": 0.1634,
+      "class_error": 0.0,
+      "loss_bbox": 0.0336,
+      "loss_giou": 0.0367,
+      "cardinality_error": 12.0245,
+      "loss_keypoints_l1": 0.0796,
+      "loss_keypoints_findable": 0.1338,
+      "loss_keypoints_visible": 0.1599,
+      "loss_keypoints_nll": -6.2461,
+      "cardinality_error_0": 4.9314,
+      "cardinality_error_1": 12.7451,
+      "cardinality_error_2": 12.3627,
+      "cardinality_error_enc": 12.2255,
+      "loss_ce_aux": 1.8431,
+      "loss_bbox_aux": 0.2174,
+      "loss_giou_aux": 0.2379,
+      "loss_keypoints_l1_aux": 0.391,
+      "loss_keypoints_findable_aux": 0.5908,
+      "loss_keypoints_visible_aux": 0.7415,
+      "loss_keypoints_nll_aux": -22.4365,
+      "loss": -21.239
+     },
+     "val": {
+      "ema_mAP_50_95": 0.8904,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.6552,
+      "ema_keypoint_map_50": 0.964,
+      "mAP_50_95": 0.8904,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.6552,
+      "keypoint_map_50": 0.964
+     }
+    },
+    {
+     "epoch": 14,
+     "steps": 714,
+     "loss": {
+      "loss_ce": 0.1616,
+      "class_error": 0.0,
+      "loss_bbox": 0.0347,
+      "loss_giou": 0.0375,
+      "cardinality_error": 12.0245,
+      "loss_keypoints_l1": 0.0759,
+      "loss_keypoints_findable": 0.1258,
+      "loss_keypoints_visible": 0.1526,
+      "loss_keypoints_nll": -6.4158,
+      "cardinality_error_0": 5.3088,
+      "cardinality_error_1": 12.8039,
+      "cardinality_error_2": 12.3627,
+      "cardinality_error_enc": 12.1373,
+      "loss_ce_aux": 1.7879,
+      "loss_bbox_aux": 0.2129,
+      "loss_giou_aux": 0.2326,
+      "loss_keypoints_l1_aux": 0.3732,
+      "loss_keypoints_findable_aux": 0.5607,
+      "loss_keypoints_visible_aux": 0.712,
+      "loss_keypoints_nll_aux": -23.0868,
+      "loss": -22.2746
+     },
+     "val": {
+      "ema_mAP_50_95": 0.909,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.6581,
+      "ema_keypoint_map_50": 0.9665,
+      "mAP_50_95": 0.909,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.6581,
+      "keypoint_map_50": 0.9665
+     },
+     "raw": {
+      "B": {
+       "pictures": 31,
+       "found": 31,
+       "confidence": 0.68,
+       "n": 324,
+       "error": 7.2,
+       "ankle_n": 14,
+       "ankle": 12.6,
+       "wrist": 8.8,
+       "toe": 50.4,
+       "toe_n": 11,
+       "reach_n": 76,
+       "reach": 0.87,
+       "slope_x": 0.67,
+       "slope_y": 0.78
+      },
+      "train": {
+       "pictures": 41,
+       "found": 41,
+       "confidence": 0.68,
+       "n": 465,
+       "error": 1.7,
+       "ankle_n": 55,
+       "ankle": 1.7,
+       "wrist": 2.0,
+       "toe": 59.5,
+       "toe_n": 41,
+       "reach_n": 137,
+       "reach": 1.0,
+       "slope_x": 0.99,
+       "slope_y": 0.99
+      }
+     },
+     "ema": {
+      "B": {
+       "pictures": 31,
+       "found": 31,
+       "confidence": 0.68,
+       "n": 324,
+       "error": 6.9,
+       "ankle_n": 14,
+       "ankle": 7.7,
+       "wrist": 9.9,
+       "toe": 50.6,
+       "toe_n": 11,
+       "reach_n": 76,
+       "reach": 0.9,
+       "slope_x": 0.63,
+       "slope_y": 0.74
+      },
+      "train": {
+       "pictures": 41,
+       "found": 41,
+       "confidence": 0.68,
+       "n": 465,
+       "error": 1.4,
+       "ankle_n": 55,
+       "ankle": 1.7,
+       "wrist": 1.9,
+       "toe": 60.7,
+       "toe_n": 41,
+       "reach_n": 137,
+       "reach": 0.99,
+       "slope_x": 0.98,
+       "slope_y": 0.99
+      }
+     }
+    },
+    {
+     "epoch": 15,
+     "steps": 765,
+     "loss": {
+      "loss_ce": 0.1618,
+      "class_error": 0.0,
+      "loss_bbox": 0.0347,
+      "loss_giou": 0.0377,
+      "cardinality_error": 12.0245,
+      "loss_keypoints_l1": 0.072,
+      "loss_keypoints_findable": 0.1262,
+      "loss_keypoints_visible": 0.1521,
+      "loss_keypoints_nll": -6.7028,
+      "cardinality_error_0": 5.0539,
+      "cardinality_error_1": 12.9461,
+      "cardinality_error_2": 12.3333,
+      "cardinality_error_enc": 12.2745,
+      "loss_ce_aux": 1.7746,
+      "loss_bbox_aux": 0.2119,
+      "loss_giou_aux": 0.2313,
+      "loss_keypoints_l1_aux": 0.3606,
+      "loss_keypoints_findable_aux": 0.5567,
+      "loss_keypoints_visible_aux": 0.7031,
+      "loss_keypoints_nll_aux": -23.8077,
+      "loss": -23.3285
+     },
+     "val": {
+      "ema_mAP_50_95": 0.9098,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.6619,
+      "ema_keypoint_map_50": 0.9679,
+      "mAP_50_95": 0.9098,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.6619,
+      "keypoint_map_50": 0.9679
+     }
+    },
+    {
+     "epoch": 16,
+     "steps": 816,
+     "loss": {
+      "loss_ce": 0.1805,
+      "class_error": 0.0,
+      "loss_bbox": 0.0398,
+      "loss_giou": 0.0425,
+      "cardinality_error": 12.0441,
+      "loss_keypoints_l1": 0.0727,
+      "loss_keypoints_findable": 0.1247,
+      "loss_keypoints_visible": 0.1501,
+      "loss_keypoints_nll": -6.6214,
+      "cardinality_error_0": 5.1765,
+      "cardinality_error_1": 12.9608,
+      "cardinality_error_2": 12.2794,
+      "cardinality_error_enc": 11.8333,
+      "loss_ce_aux": 1.9211,
+      "loss_bbox_aux": 0.2371,
+      "loss_giou_aux": 0.2553,
+      "loss_keypoints_l1_aux": 0.3603,
+      "loss_keypoints_findable_aux": 0.5623,
+      "loss_keypoints_visible_aux": 0.7141,
+      "loss_keypoints_nll_aux": -23.6658,
+      "loss": -22.5529
+     },
+     "val": {
+      "ema_mAP_50_95": 0.9082,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.6456,
+      "ema_keypoint_map_50": 0.9724,
+      "mAP_50_95": 0.9082,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.6456,
+      "keypoint_map_50": 0.9724
+     },
+     "raw": {
+      "B": {
+       "pictures": 31,
+       "found": 31,
+       "confidence": 0.69,
+       "n": 324,
+       "error": 7.4,
+       "ankle_n": 14,
+       "ankle": 6.3,
+       "wrist": 6.9,
+       "toe": 45.8,
+       "toe_n": 11,
+       "reach_n": 76,
+       "reach": 0.89,
+       "slope_x": 0.54,
+       "slope_y": 0.81
+      },
+      "train": {
+       "pictures": 41,
+       "found": 41,
+       "confidence": 0.69,
+       "n": 465,
+       "error": 1.6,
+       "ankle_n": 55,
+       "ankle": 2.0,
+       "wrist": 2.0,
+       "toe": 59.6,
+       "toe_n": 41,
+       "reach_n": 137,
+       "reach": 1.0,
+       "slope_x": 1.0,
+       "slope_y": 1.01
+      }
+     },
+     "ema": {
+      "B": {
+       "pictures": 31,
+       "found": 31,
+       "confidence": 0.69,
+       "n": 324,
+       "error": 7.5,
+       "ankle_n": 14,
+       "ankle": 11.6,
+       "wrist": 7.4,
+       "toe": 50.1,
+       "toe_n": 11,
+       "reach_n": 76,
+       "reach": 0.87,
+       "slope_x": 0.6,
+       "slope_y": 0.78
+      },
+      "train": {
+       "pictures": 41,
+       "found": 41,
+       "confidence": 0.69,
+       "n": 465,
+       "error": 1.3,
+       "ankle_n": 55,
+       "ankle": 1.5,
+       "wrist": 1.7,
+       "toe": 59.7,
+       "toe_n": 41,
+       "reach_n": 137,
+       "reach": 0.99,
+       "slope_x": 0.98,
+       "slope_y": 0.99
+      }
+     }
+    },
+    {
+     "epoch": 17,
+     "steps": 867,
+     "loss": {
+      "loss_ce": 0.1707,
+      "class_error": 0.0,
+      "loss_bbox": 0.034,
+      "loss_giou": 0.0377,
+      "cardinality_error": 11.9755,
+      "loss_keypoints_l1": 0.0702,
+      "loss_keypoints_findable": 0.1225,
+      "loss_keypoints_visible": 0.1491,
+      "loss_keypoints_nll": -6.785,
+      "cardinality_error_0": 5.2696,
+      "cardinality_error_1": 12.6324,
+      "cardinality_error_2": 12.201,
+      "cardinality_error_enc": 12.1667,
+      "loss_ce_aux": 1.8054,
+      "loss_bbox_aux": 0.2183,
+      "loss_giou_aux": 0.2373,
+      "loss_keypoints_l1_aux": 0.3487,
+      "loss_keypoints_findable_aux": 0.552,
+      "loss_keypoints_visible_aux": 0.6994,
+      "loss_keypoints_nll_aux": -24.3045,
+      "loss": -23.8032
+     },
+     "val": {
+      "ema_mAP_50_95": 0.9079,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.6539,
+      "ema_keypoint_map_50": 0.9705,
+      "mAP_50_95": 0.9079,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.6539,
+      "keypoint_map_50": 0.9705
+     }
+    },
+    {
+     "epoch": 18,
+     "steps": 918,
+     "loss": {
+      "loss_ce": 0.1703,
+      "class_error": 0.0,
+      "loss_bbox": 0.0362,
+      "loss_giou": 0.0395,
+      "cardinality_error": 12.0539,
+      "loss_keypoints_l1": 0.0716,
+      "loss_keypoints_findable": 0.1203,
+      "loss_keypoints_visible": 0.1445,
+      "loss_keypoints_nll": -6.6489,
+      "cardinality_error_0": 5.7843,
+      "cardinality_error_1": 12.4167,
+      "cardinality_error_2": 12.201,
+      "cardinality_error_enc": 12.1765,
+      "loss_ce_aux": 1.7778,
+      "loss_bbox_aux": 0.2318,
+      "loss_giou_aux": 0.2485,
+      "loss_keypoints_l1_aux": 0.3499,
+      "loss_keypoints_findable_aux": 0.5418,
+      "loss_keypoints_visible_aux": 0.6861,
+      "loss_keypoints_nll_aux": -24.0892,
+      "loss": -23.4333
+     },
+     "val": {
+      "ema_mAP_50_95": 0.8939,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.6477,
+      "ema_keypoint_map_50": 0.9741,
+      "mAP_50_95": 0.8939,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.6477,
+      "keypoint_map_50": 0.9741
+     },
+     "raw": {
+      "B": {
+       "pictures": 31,
+       "found": 31,
+       "confidence": 0.68,
+       "n": 324,
+       "error": 7.4,
+       "ankle_n": 14,
+       "ankle": 9.9,
+       "wrist": 6.2,
+       "toe": 47.9,
+       "toe_n": 11,
+       "reach_n": 76,
+       "reach": 0.85,
+       "slope_x": 0.55,
+       "slope_y": 0.79
+      },
+      "train": {
+       "pictures": 41,
+       "found": 41,
+       "confidence": 0.69,
+       "n": 465,
+       "error": 1.3,
+       "ankle_n": 55,
+       "ankle": 1.5,
+       "wrist": 1.8,
+       "toe": 57.8,
+       "toe_n": 41,
+       "reach_n": 137,
+       "reach": 1.01,
+       "slope_x": 1.0,
+       "slope_y": 1.0
+      }
+     },
+     "ema": {
+      "B": {
+       "pictures": 31,
+       "found": 31,
+       "confidence": 0.69,
+       "n": 324,
+       "error": 7.1,
+       "ankle_n": 14,
+       "ankle": 9.8,
+       "wrist": 6.9,
+       "toe": 48.5,
+       "toe_n": 11,
+       "reach_n": 76,
+       "reach": 0.87,
+       "slope_x": 0.58,
+       "slope_y": 0.8
+      },
+      "train": {
+       "pictures": 41,
+       "found": 41,
+       "confidence": 0.69,
+       "n": 465,
+       "error": 1.2,
+       "ankle_n": 55,
+       "ankle": 1.4,
+       "wrist": 1.5,
+       "toe": 59.1,
+       "toe_n": 41,
+       "reach_n": 137,
+       "reach": 1.0,
+       "slope_x": 0.99,
+       "slope_y": 0.99
+      }
+     }
+    },
+    {
+     "epoch": 19,
+     "steps": 969,
+     "loss": {
+      "loss_ce": 0.1859,
+      "class_error": 0.0,
+      "loss_bbox": 0.0381,
+      "loss_giou": 0.0425,
+      "cardinality_error": 12.0049,
+      "loss_keypoints_l1": 0.0717,
+      "loss_keypoints_findable": 0.1286,
+      "loss_keypoints_visible": 0.1521,
+      "loss_keypoints_nll": -6.583,
+      "cardinality_error_0": 5.9657,
+      "cardinality_error_1": 12.7157,
+      "cardinality_error_2": 12.1618,
+      "cardinality_error_enc": 12.2059,
+      "loss_ce_aux": 1.8609,
+      "loss_bbox_aux": 0.2499,
+      "loss_giou_aux": 0.2731,
+      "loss_keypoints_l1_aux": 0.3608,
+      "loss_keypoints_findable_aux": 0.5638,
+      "loss_keypoints_visible_aux": 0.7051,
+      "loss_keypoints_nll_aux": -23.5232,
+      "loss": -22.3919
+     },
+     "val": {
+      "ema_mAP_50_95": 0.9001,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.6831,
+      "ema_keypoint_map_50": 0.955,
+      "mAP_50_95": 0.9001,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.6831,
+      "keypoint_map_50": 0.955
+     }
+    },
+    {
+     "epoch": 20,
+     "steps": 1020,
+     "loss": {
+      "loss_ce": 0.1695,
+      "class_error": 0.0,
+      "loss_bbox": 0.0347,
+      "loss_giou": 0.0387,
+      "cardinality_error": 12.0294,
+      "loss_keypoints_l1": 0.069,
+      "loss_keypoints_findable": 0.1183,
+      "loss_keypoints_visible": 0.1452,
+      "loss_keypoints_nll": -6.7807,
+      "cardinality_error_0": 5.7647,
+      "cardinality_error_1": 12.2843,
+      "cardinality_error_2": 12.3039,
+      "cardinality_error_enc": 12.0245,
+      "loss_ce_aux": 1.7768,
+      "loss_bbox_aux": 0.2204,
+      "loss_giou_aux": 0.2433,
+      "loss_keypoints_l1_aux": 0.3377,
+      "loss_keypoints_findable_aux": 0.5304,
+      "loss_keypoints_visible_aux": 0.679,
+      "loss_keypoints_nll_aux": -24.4395,
+      "loss": -24.015
+     },
+     "val": {
+      "ema_mAP_50_95": 0.9308,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.6465,
+      "ema_keypoint_map_50": 0.9608,
+      "mAP_50_95": 0.9308,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.6465,
+      "keypoint_map_50": 0.9608
+     },
+     "raw": {
+      "B": {
+       "pictures": 31,
+       "found": 31,
+       "confidence": 0.69,
+       "n": 324,
+       "error": 7.8,
+       "ankle_n": 14,
+       "ankle": 4.6,
+       "wrist": 8.5,
+       "toe": 45.5,
+       "toe_n": 11,
+       "reach_n": 76,
+       "reach": 0.9,
+       "slope_x": 0.53,
+       "slope_y": 0.77
+      },
+      "train": {
+       "pictures": 41,
+       "found": 41,
+       "confidence": 0.69,
+       "n": 465,
+       "error": 1.2,
+       "ankle_n": 55,
+       "ankle": 1.3,
+       "wrist": 1.5,
+       "toe": 57.0,
+       "toe_n": 41,
+       "reach_n": 137,
+       "reach": 1.0,
+       "slope_x": 0.99,
+       "slope_y": 1.0
+      }
+     },
+     "ema": {
+      "B": {
+       "pictures": 31,
+       "found": 31,
+       "confidence": 0.68,
+       "n": 324,
+       "error": 7.6,
+       "ankle_n": 14,
+       "ankle": 5.8,
+       "wrist": 6.9,
+       "toe": 46.9,
+       "toe_n": 11,
+       "reach_n": 76,
+       "reach": 0.9,
+       "slope_x": 0.56,
+       "slope_y": 0.77
+      },
+      "train": {
+       "pictures": 41,
+       "found": 41,
+       "confidence": 0.69,
+       "n": 465,
+       "error": 1.1,
+       "ankle_n": 55,
+       "ankle": 1.3,
+       "wrist": 1.4,
+       "toe": 58.2,
+       "toe_n": 41,
+       "reach_n": 137,
+       "reach": 1.0,
+       "slope_x": 0.99,
+       "slope_y": 0.99
+      }
+     }
+    },
+    {
+     "epoch": 21,
+     "steps": 1071,
+     "loss": {
+      "loss_ce": 0.1613,
+      "class_error": 0.0,
+      "loss_bbox": 0.0334,
+      "loss_giou": 0.0369,
+      "cardinality_error": 12.0245,
+      "loss_keypoints_l1": 0.0661,
+      "loss_keypoints_findable": 0.1115,
+      "loss_keypoints_visible": 0.1384,
+      "loss_keypoints_nll": -6.9877,
+      "cardinality_error_0": 5.402,
+      "cardinality_error_1": 12.9167,
+      "cardinality_error_2": 12.2451,
+      "cardinality_error_enc": 12.0735,
+      "loss_ce_aux": 1.7207,
+      "loss_bbox_aux": 0.2178,
+      "loss_giou_aux": 0.2408,
+      "loss_keypoints_l1_aux": 0.326,
+      "loss_keypoints_findable_aux": 0.5074,
+      "loss_keypoints_visible_aux": 0.6618,
+      "loss_keypoints_nll_aux": -25.1334,
+      "loss": -25.1267
+     },
+     "val": {
+      "ema_mAP_50_95": 0.931,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.6657,
+      "ema_keypoint_map_50": 0.962,
+      "mAP_50_95": 0.931,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.6657,
+      "keypoint_map_50": 0.962
+     }
+    },
+    {
+     "epoch": 22,
+     "steps": 1122,
+     "loss": {
+      "loss_ce": 0.1527,
+      "class_error": 0.0,
+      "loss_bbox": 0.0324,
+      "loss_giou": 0.0355,
+      "cardinality_error": 12.0049,
+      "loss_keypoints_l1": 0.0668,
+      "loss_keypoints_findable": 0.1091,
+      "loss_keypoints_visible": 0.1344,
+      "loss_keypoints_nll": -6.9412,
+      "cardinality_error_0": 5.7941,
+      "cardinality_error_1": 12.4755,
+      "cardinality_error_2": 12.201,
+      "cardinality_error_enc": 12.2745,
+      "loss_ce_aux": 1.7066,
+      "loss_bbox_aux": 0.2144,
+      "loss_giou_aux": 0.2324,
+      "loss_keypoints_l1_aux": 0.3226,
+      "loss_keypoints_findable_aux": 0.5051,
+      "loss_keypoints_visible_aux": 0.647,
+      "loss_keypoints_nll_aux": -25.1867,
+      "loss": -25.2443
+     },
+     "val": {
+      "ema_mAP_50_95": 0.9312,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.6779,
+      "ema_keypoint_map_50": 0.9689,
+      "mAP_50_95": 0.9312,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.6779,
+      "keypoint_map_50": 0.9689
+     },
+     "raw": {
+      "B": {
+       "pictures": 31,
+       "found": 31,
+       "confidence": 0.69,
+       "n": 324,
+       "error": 8.0,
+       "ankle_n": 14,
+       "ankle": 10.0,
+       "wrist": 8.0,
+       "toe": 47.4,
+       "toe_n": 11,
+       "reach_n": 76,
+       "reach": 0.85,
+       "slope_x": 0.52,
+       "slope_y": 0.76
+      },
+      "train": {
+       "pictures": 41,
+       "found": 41,
+       "confidence": 0.7,
+       "n": 465,
+       "error": 1.5,
+       "ankle_n": 55,
+       "ankle": 1.4,
+       "wrist": 1.7,
+       "toe": 55.9,
+       "toe_n": 41,
+       "reach_n": 137,
+       "reach": 1.01,
+       "slope_x": 1.0,
+       "slope_y": 1.0
+      }
+     },
+     "ema": {
+      "B": {
+       "pictures": 31,
+       "found": 31,
+       "confidence": 0.69,
+       "n": 324,
+       "error": 7.7,
+       "ankle_n": 14,
+       "ankle": 4.9,
+       "wrist": 8.3,
+       "toe": 48.0,
+       "toe_n": 11,
+       "reach_n": 76,
+       "reach": 0.83,
+       "slope_x": 0.56,
+       "slope_y": 0.77
+      },
+      "train": {
+       "pictures": 41,
+       "found": 41,
+       "confidence": 0.69,
+       "n": 465,
+       "error": 1.0,
+       "ankle_n": 55,
+       "ankle": 1.2,
+       "wrist": 1.3,
+       "toe": 56.9,
+       "toe_n": 41,
+       "reach_n": 137,
+       "reach": 1.0,
+       "slope_x": 0.99,
+       "slope_y": 0.99
+      }
+     }
+    },
+    {
+     "epoch": 23,
+     "steps": 1173,
+     "loss": {
+      "loss_ce": 0.1511,
+      "class_error": 0.0,
+      "loss_bbox": 0.0313,
+      "loss_giou": 0.0345,
+      "cardinality_error": 12.0294,
+      "loss_keypoints_l1": 0.0652,
+      "loss_keypoints_findable": 0.1055,
+      "loss_keypoints_visible": 0.1349,
+      "loss_keypoints_nll": -6.9761,
+      "cardinality_error_0": 5.6667,
+      "cardinality_error_1": 13.0098,
+      "cardinality_error_2": 12.2549,
+      "cardinality_error_enc": 12.152,
+      "loss_ce_aux": 1.6532,
+      "loss_bbox_aux": 0.2002,
+      "loss_giou_aux": 0.2169,
+      "loss_keypoints_l1_aux": 0.3216,
+      "loss_keypoints_findable_aux": 0.4956,
+      "loss_keypoints_visible_aux": 0.6452,
+      "loss_keypoints_nll_aux": -25.0868,
+      "loss": -25.4122
+     },
+     "val": {
+      "ema_mAP_50_95": 0.9315,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.6782,
+      "ema_keypoint_map_50": 0.9712,
+      "mAP_50_95": 0.9315,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.6782,
+      "keypoint_map_50": 0.9712
+     }
+    },
+    {
+     "epoch": 24,
+     "steps": 1224,
+     "loss": {
+      "loss_ce": 0.1599,
+      "class_error": 0.0,
+      "loss_bbox": 0.0352,
+      "loss_giou": 0.038,
+      "cardinality_error": 12.0147,
+      "loss_keypoints_l1": 0.0656,
+      "loss_keypoints_findable": 0.106,
+      "loss_keypoints_visible": 0.1327,
+      "loss_keypoints_nll": -6.9981,
+      "cardinality_error_0": 6.3235,
+      "cardinality_error_1": 12.2647,
+      "cardinality_error_2": 12.1912,
+      "cardinality_error_enc": 12.1275,
+      "loss_ce_aux": 1.7242,
+      "loss_bbox_aux": 0.2225,
+      "loss_giou_aux": 0.2388,
+      "loss_keypoints_l1_aux": 0.3196,
+      "loss_keypoints_findable_aux": 0.4921,
+      "loss_keypoints_visible_aux": 0.6408,
+      "loss_keypoints_nll_aux": -25.318,
+      "loss": -25.3341
+     },
+     "val": {
+      "ema_mAP_50_95": 0.9235,
+      "ema_mAP_50": 1.0,
+      "ema_keypoint_map_50_95": 0.6858,
+      "ema_keypoint_map_50": 0.9755,
+      "mAP_50_95": 0.9235,
+      "mAP_50": 1.0,
+      "keypoint_map_50_95": 0.6858,
+      "keypoint_map_50": 0.9755
+     },
+     "raw": {
+      "B": {
+       "pictures": 31,
+       "found": 31,
+       "confidence": 0.71,
+       "n": 324,
+       "error": 8.2,
+       "ankle_n": 14,
+       "ankle": 10.4,
+       "wrist": 8.0,
+       "toe": 47.2,
+       "toe_n": 11,
+       "reach_n": 76,
+       "reach": 0.86,
+       "slope_x": 0.52,
+       "slope_y": 0.81
+      },
+      "train": {
+       "pictures": 41,
+       "found": 41,
+       "confidence": 0.7,
+       "n": 465,
+       "error": 1.2,
+       "ankle_n": 55,
+       "ankle": 1.3,
+       "wrist": 1.4,
+       "toe": 54.7,
+       "toe_n": 41,
+       "reach_n": 137,
+       "reach": 1.0,
+       "slope_x": 0.99,
+       "slope_y": 1.01
+      }
+     },
+     "ema": {
+      "B": {
+       "pictures": 31,
+       "found": 31,
+       "confidence": 0.69,
+       "n": 324,
+       "error": 7.7,
+       "ankle_n": 14,
+       "ankle": 9.0,
+       "wrist": 8.3,
+       "toe": 47.6,
+       "toe_n": 11,
+       "reach_n": 76,
+       "reach": 0.83,
+       "slope_x": 0.53,
+       "slope_y": 0.77
+      },
+      "train": {
+       "pictures": 41,
+       "found": 41,
+       "confidence": 0.7,
+       "n": 465,
+       "error": 1.0,
+       "ankle_n": 55,
+       "ankle": 1.1,
+       "wrist": 1.2,
+       "toe": 56.2,
+       "toe_n": 41,
+       "reach_n": 137,
+       "reach": 1.0,
+       "slope_x": 0.99,
+       "slope_y": 1.0
+      }
+     }
+    }
+   ],
+   "settings": {
+    "lr": 0.0001,
+    "lr_encoder": 0.00015,
+    "cls_loss_coef": 2,
+    "keypoint_l1_loss_coef": 0,
+    "keypoint_findable_loss_coef": 1,
+    "keypoint_visible_loss_coef": 1,
+    "keypoint_nll_loss_coef": 1,
+    "batch_size": 4,
+    "grad_accum_steps": 1,
+    "aug_config": {},
+    "scale_jitter": false,
+    "multi_scale": false,
+    "amp_dtype": null,
+    "num_workers": 0,
+    "early_stopping": false,
+    "tensorboard": false,
+    "run_test": false,
+    "checkpoint_interval": 1000,
+    "progress_bar": null,
+    "epochs": 24
+   },
+   "slow": null,
+   "seed": 0,
+   "scratch": false,
+   "pictures": 203,
+   "minutes": 35.9
+  },
+  "e2_scratch": {
+   "device": "mps",
+   "seconds_per_step": {
+    "median": 1.485,
+    "n": 148
+   },
+   "groups": [
+    {
+     "lr": 0.0001,
+     "tensors": 316
+    },
+    {
+     "lr": 3.232564185661442e-06,
+     "tensors": 5
+    },
+    {
+     "lr": 4.040705232076802e-06,
+     "tensors": 10
+    },
+    {
+     "lr": 4.040705232076802e-06,
+     "tensors": 8
+    },
+    {
+     "lr": 5.050881540096002e-06,
+     "tensors": 10
+    },
+    {
+     "lr": 5.050881540096002e-06,
+     "tensors": 8
+    },
+    {
+     "lr": 6.313601925120002e-06,
+     "tensors": 10
+    },
+    {
+     "lr": 6.313601925120002e-06,
+     "tensors": 8
+    },
+    {
+     "lr": 7.892002406400002e-06,
+     "tensors": 10
+    },
+    {
+     "lr": 7.892002406400002e-06,
+     "tensors": 8
+    },
+    {
+     "lr": 9.865003008000004e-06,
+     "tensors": 10
+    },
+    {
+     "lr": 9.865003008000004e-06,
+     "tensors": 8
+    },
+    {
+     "lr": 1.2331253760000003e-05,
+     "tensors": 10
+    },
+    {
+     "lr": 1.2331253760000003e-05,
+     "tensors": 8
+    },
+    {
+     "lr": 1.54140672e-05,
+     "tensors": 10
+    },
+    {
+     "lr": 1.54140672e-05,
+     "tensors": 8
+    },
+    {
+     "lr": 1.9267584000000005e-05,
+     "tensors": 10
+    },
+    {
+     "lr": 1.9267584000000005e-05,
+     "tensors": 8
+    },
+    {
+     "lr": 2.408448e-05,
+     "tensors": 10
+    },
+    {
+     "lr": 2.408448e-05,
+     "tensors": 8
+    },
+    {
+     "lr": 3.01056e-05,
+     "tensors": 10
+    },
+    {
+     "lr": 3.01056e-05,
+     "tensors": 8
+    },
+    {
+     "lr": 3.7632e-05,
+     "tensors": 10
+    },
+    {
+     "lr": 3.7632e-05,
+     "tensors": 8
+    },
+    {
+     "lr": 4.7040000000000004e-05,
+     "tensors": 10
+    },
+    {
+     "lr": 4.7040000000000004e-05,
+     "tensors": 8
+    },
+    {
+     "lr": 7.349999999999998e-05,
+     "tensors": 2
+    },
+    {
+     "lr": 7e-05,
+     "tensors": 195
+    }
+   ],
+   "epochs": [
+    {
+     "epoch": 0,
+     "steps": 0,
+     "loss": {},
+     "val": {},
+     "raw": {
+      "B": {
+       "pictures": 31,
+       "found": 0,
+       "confidence": null,
+       "n": 0,
+       "error": null,
+       "ankle_n": 0,
+       "ankle": null,
+       "wrist": null,
+       "toe": null,
+       "toe_n": 0,
+       "reach_n": 0,
+       "reach": null,
+       "slope_x": null,
+       "slope_y": null
+      },
+      "train": {
+       "pictures": 41,
+       "found": 0,
+       "confidence": null,
+       "n": 0,
+       "error": null,
+       "ankle_n": 0,
+       "ankle": null,
+       "wrist": null,
+       "toe": null,
+       "toe_n": 0,
+       "reach_n": 0,
+       "reach": null,
+       "slope_x": null,
+       "slope_y": null
+      }
+     },
+     "ema": {
+      "B": {
+       "pictures": 31,
+       "found": 0,
+       "confidence": null,
+       "n": 0,
+       "error": null,
+       "ankle_n": 0,
+       "ankle": null,
+       "wrist": null,
+       "toe": null,
+       "toe_n": 0,
+       "reach_n": 0,
+       "reach": null,
+       "slope_x": null,
+       "slope_y": null
+      },
+      "train": {
+       "pictures": 41,
+       "found": 0,
+       "confidence": null,
+       "n": 0,
+       "error": null,
+       "ankle_n": 0,
+       "ankle": null,
+       "wrist": null,
+       "toe": null,
+       "toe_n": 0,
+       "reach_n": 0,
+       "reach": null,
+       "slope_x": null,
+       "slope_y": null
+      }
+     }
+    },
+    {
+     "epoch": 1,
+     "steps": 51,
+     "loss": {
+      "loss_ce": 0.2412,
+      "class_error": 10.2941,
+      "loss_bbox": 1.3617,
+      "loss_giou": 0.8979,
+      "cardinality_error": 1.0,
+      "loss_keypoints_l1": 0.367,
+      "loss_keypoints_findable": 0.5886,
+      "loss_keypoints_visible": 0.6166,
+      "loss_keypoints_nll": -0.9094,
+      "cardinality_error_0": 1.0,
+      "cardinality_error_1": 1.0,
+      "cardinality_error_2": 1.0,
+      "cardinality_error_enc": 1.0,
+      "loss_ce_aux": 0.7647,
+      "loss_bbox_aux": 5.7017,
+      "loss_giou_aux": 3.6964,
+      "loss_keypoints_l1_aux": 1.468,
+      "loss_keypoints_findable_aux": 2.358,
+      "loss_keypoints_visible_aux": 2.4709,
+      "loss_keypoints_nll_aux": -3.4762,
+      "loss": 48.1661
+     },
+     "val": {
+      "ema_mAP_50_95": 0.1952,
+      "ema_mAP_50": 0.5385,
+      "ema_keypoint_map_50_95": 0.0,
+      "ema_keypoint_map_50": 0.0,
+      "mAP_50_95": 0.1952,
+      "mAP_50": 0.5385,
+      "keypoint_map_50_95": 0.0,
+      "keypoint_map_50": 0.0
+     },
+     "raw": {
+      "B": {
+       "pictures": 31,
+       "found": 31,
+       "confidence": 0.15,
+       "n": 324,
+       "error": 34.4,
+       "ankle_n": 14,
+       "ankle": 38.7,
+       "wrist": 48.8,
+       "toe": 62.0,
+       "toe_n": 11,
+       "reach_n": 76,
+       "reach": 0.0,
+       "slope_x": -0.0,
+       "slope_y": 0.0
+      },
+      "train": {
+       "pictures": 41,
+       "found": 41,
+       "confidence": 0.16,
+       "n": 465,
+       "error": 31.2,
+       "ankle_n": 55,
+       "ankle": 36.8,
+       "wrist": 41.8,
+       "toe": 40.4,
+       "toe_n": 41,
+       "reach_n": 137,
+       "reach": 0.0,
+       "slope_x": -0.0,
+       "slope_y": 0.0
+      }
+     },
+     "ema": {
+      "B": {
+       "pictures": 31,
+       "found": 31,
+       "confidence": 0.15,
+       "n": 324,
+       "error": 34.8,
+       "ankle_n": 14,
+       "ankle": 35.0,
+       "wrist": 51.0,
+       "toe": 69.7,
+       "toe_n": 11,
+       "reach_n": 76,
+       "reach": 0.0,
+       "slope_x": -0.0,
+       "slope_y": -0.0
+      },
+      "train": {
+       "pictures": 41,
+       "found": 41,
+       "confidence": 0.15,
+       "n": 465,
+       "error": 31.1,
+       "ankle_n": 55,
+       "ankle": 31.7,
+       "wrist": 41.7,
+       "toe": 40.2,
+       "toe_n": 41,
+       "reach_n": 137,
+       "reach": 0.0,
+       "slope_x": -0.0,
+       "slope_y": 0.0
+      }
+     }
+    },
+    {
+     "epoch": 2,
+     "steps": 102,
+     "loss": {
+      "loss_ce": 1.0184,
+      "class_error": 0.0,
+      "loss_bbox": 0.4715,
+      "loss_giou": 0.43,
+      "cardinality_error": 1.0,
+      "loss_keypoints_l1": 0.4131,
+      "loss_keypoints_findable": 0.509,
+      "loss_keypoints_visible": 0.5613,
+      "loss_keypoints_nll": -1.7205,
+      "cardinality_error_0": 1.0,
+      "cardinality_error_1": 1.0,
+      "cardinality_error_2": 1.0,
+      "cardinality_error_enc": 1.0,
+      "loss_ce_aux": 3.5989,
+      "loss_bbox_aux": 2.4064,
+      "loss_giou_aux": 2.0219,
+      "loss_keypoints_l1_aux": 1.6202,
+      "loss_keypoints_findable_aux": 1.9639,
+      "loss_keypoints_visible_aux": 2.1842,
+      "loss_keypoints_nll_aux": -7.0644,
+      "loss": 24.9615
+     },
+     "val": {
+      "ema_mAP_50_95": 0.1932,
+      "ema_mAP_50": 0.3186,
+      "ema_keypoint_map_50_95": 0.0,
+      "ema_keypoint_map_50": 0.0002,
+      "mAP_50_95": 0.1932,
+      "mAP_50": 0.3186,
+      "keypoint_map_50_95": 0.0,
+      "keypoint_map_50": 0.0002
+     },
+     "raw": {
+      "B": {
+       "pictures": 31,
+       "found": 31,
+       "confidence": 0.14,
+       "n": 324,
+       "error": 29.4,
+       "ankle_n": 14,
+       "ankle": 35.5,
+       "wrist": 41.9,
+       "toe": 43.4,
+       "toe_n": 11,
+       "reach_n": 76,
+       "reach": 0.0,
+       "slope_x": 0.0,
+       "slope_y": 0.0
+      },
+      "train": {
+       "pictures": 41,
+       "found": 41,
+       "confidence": 0.14,
+       "n": 465,
+       "error": 26.8,
+       "ankle_n": 55,
+       "ankle": 39.8,
+       "wrist": 29.7,
+       "toe": 45.7,
+       "toe_n": 41,
+       "reach_n": 137,
+       "reach": 0.0,
+       "slope_x": 0.0,
+       "slope_y": 0.0
+      }
+     },
+     "ema": {
+      "B": {
+       "pictures": 31,
+       "found": 31,
+       "confidence": 0.15,
+       "n": 324,
+       "error": 29.3,
+       "ankle_n": 14,
+       "ankle": 35.9,
+       "wrist": 38.8,
+       "toe": 40.1,
+       "toe_n": 11,
+       "reach_n": 76,
+       "reach": 0.0,
+       "slope_x": 0.0,
+       "slope_y": 0.0
+      },
+      "train": {
+       "pictures": 41,
+       "found": 41,
+       "confidence": 0.15,
+       "n": 465,
+       "error": 25.7,
+       "ankle_n": 55,
+       "ankle": 40.2,
+       "wrist": 30.0,
+       "toe": 49.9,
+       "toe_n": 41,
+       "reach_n": 137,
+       "reach": 0.0,
+       "slope_x": -0.0,
+       "slope_y": 0.0
+      }
+     }
+    },
+    {
+     "epoch": 3,
+     "steps": 153,
+     "loss": {
+      "loss_ce": 1.0905,
+      "class_error": 0.0,
+      "loss_bbox": 0.282,
+      "loss_giou": 0.338,
+      "cardinality_error": 1.0,
+      "loss_keypoints_l1": 0.4035,
+      "loss_keypoints_findable": 0.495,
+      "loss_keypoints_visible": 0.5482,
+      "loss_keypoints_nll": -1.8705,
+      "cardinality_error_0": 1.0,
+      "cardinality_error_1": 1.0,
+      "cardinality_error_2": 1.0,
+      "cardinality_error_enc": 0.9902,
+      "loss_ce_aux": 4.3846,
+      "loss_bbox_aux": 1.1422,
+      "loss_giou_aux": 1.3735,
+      "loss_keypoints_l1_aux": 1.5608,
+      "loss_keypoints_findable_aux": 1.8275,
+      "loss_keypoints_visible_aux": 2.0592,
+      "loss_keypoints_nll_aux": -7.7684,
+      "loss": 16.785
+     },
+     "val": {
+      "ema_mAP_50_95": 0.238,
+      "ema_mAP_50": 0.4777,
+      "ema_keypoint_map_50_95": 0.0,
+      "ema_keypoint_map_50": 0.0,
+      "mAP_50_95": 0.238,
+      "mAP_50": 0.4777,
+      "keypoint_map_50_95": 0.0,
+      "keypoint_map_50": 0.0
+     },
+     "raw": {
+      "B": {
+       "pictures": 31,
+       "found": 31,
+       "confidence": 0.35,
+       "n": 324,
+       "error": 25.6,
+       "ankle_n": 14,
+       "ankle": 43.0,
+       "wrist": 35.7,
+       "toe": 54.5,
+       "toe_n": 11,
+       "reach_n": 76,
+       "reach": 0.01,
+       "slope_x": 0.0,
+       "slope_y": -0.0
+      },
+      "train": {
+       "pictures": 41,
+       "found": 41,
+       "confidence": 0.29,
+       "n": 465,
+       "error": 25.6,
+       "ankle_n": 55,
+       "ankle": 42.4,
+       "wrist": 31.5,
+       "toe": 48.6,
+       "toe_n": 41,
+       "reach_n": 137,
+       "reach": 0.02,
+       "slope_x": -0.0,
+       "slope_y": 0.0
+      }
+     },
+     "ema": {
+      "B": {
+       "pictures": 31,
+       "found": 31,
+       "confidence": 0.32,
+       "n": 324,
+       "error": 25.5,
+       "ankle_n": 14,
+       "ankle": 43.3,
+       "wrist": 36.0,
+       "toe": 55.0,
+       "toe_n": 11,
+       "reach_n": 76,
+       "reach": 0.01,
+       "slope_x": 0.0,
+       "slope_y": -0.0
+      },
+      "train": {
+       "pictures": 41,
+       "found": 41,
+       "confidence": 0.25,
+       "n": 465,
+       "error": 25.8,
+       "ankle_n": 55,
+       "ankle": 38.6,
+       "wrist": 31.7,
+       "toe": 46.5,
+       "toe_n": 41,
+       "reach_n": 137,
+       "reach": 0.03,
+       "slope_x": -0.0,
+       "slope_y": 0.0
+      }
+     }
+    }
+   ]
+  }
+ },
+ "finished_models": {
+  "stock": {
+   "A_ankles": {
+    "n": 24,
+    "median": 4.0,
+    "p90": 72.4,
+    "over10": 10
+   },
+   "A_ankles_near_contact": {
+    "n": 6,
+    "median": 25.5,
+    "p90": 87.4,
+    "over10": 4
+   },
+   "A_toes": {
+    "n": 0
+   },
+   "B": {
+    "arms": {
+     "n": 186,
+     "median": 5.0,
+     "p90": 46.2,
+     "over10": 71
+    },
+    "hips": {
+     "n": 62,
+     "median": 7.0,
+     "p90": 16.4,
+     "over10": 20
+    },
+    "knees": {
+     "n": 62,
+     "median": 12.4,
+     "p90": 38.4,
+     "over10": 34
+    },
+    "ankles": {
+     "n": 14,
+     "median": 7.0,
+     "p90": 65.1,
+     "over10": 6
+    },
+    "shoulders_to_ankles": {
+     "n": 324,
+     "median": 6.6,
+     "p90": 38.9,
+     "over10": 131
+    }
+   },
+   "reach": {
+    "n": 76,
+    "median": 0.97,
+    "p10": 0.53,
+    "p90": 1.39
+   }
+  },
+  "v1": {
+   "A_ankles": {
+    "n": 24,
+    "median": 24.5,
+    "p90": 51.4,
+    "over10": 22
+   },
+   "A_ankles_near_contact": {
+    "n": 6,
+    "median": 32.6,
+    "p90": 53.9,
+    "over10": 6
+   },
+   "A_toes": {
+    "n": 21,
+    "median": 38.4,
+    "p90": 80.8,
+    "over10": 21
+   },
+   "B": {
+    "arms": {
+     "n": 186,
+     "median": 13.1,
+     "p90": 32.0,
+     "over10": 127
+    },
+    "hips": {
+     "n": 62,
+     "median": 7.1,
+     "p90": 16.2,
+     "over10": 20
+    },
+    "knees": {
+     "n": 62,
+     "median": 14.9,
+     "p90": 27.0,
+     "over10": 41
+    },
+    "ankles": {
+     "n": 14,
+     "median": 22.7,
+     "p90": 49.7,
+     "over10": 13
+    },
+    "shoulders_to_ankles": {
+     "n": 324,
+     "median": 12.5,
+     "p90": 30.3,
+     "over10": 201
+    }
+   },
+   "reach": {
+    "n": 76,
+    "median": 0.69,
+    "p10": 0.33,
+    "p90": 1.11
+   }
+  },
+  "v2": {
+   "A_ankles": {
+    "n": 24,
+    "median": 29.6,
+    "p90": 41.0,
+    "over10": 24
+   },
+   "A_ankles_near_contact": {
+    "n": 6,
+    "median": 33.2,
+    "p90": 51.9,
+    "over10": 6
+   },
+   "A_toes": {
+    "n": 21,
+    "median": 37.5,
+    "p90": 61.3,
+    "over10": 21
+   },
+   "B": {
+    "arms": {
+     "n": 186,
+     "median": 17.4,
+     "p90": 34.9,
+     "over10": 143
+    },
+    "hips": {
+     "n": 62,
+     "median": 10.9,
+     "p90": 17.7,
+     "over10": 35
+    },
+    "knees": {
+     "n": 62,
+     "median": 17.0,
+     "p90": 24.4,
+     "over10": 41
+    },
+    "ankles": {
+     "n": 14,
+     "median": 19.8,
+     "p90": 51.8,
+     "over10": 13
+    },
+    "shoulders_to_ankles": {
+     "n": 324,
+     "median": 15.7,
+     "p90": 31.3,
+     "over10": 232
+    }
+   },
+   "reach": {
+    "n": 76,
+    "median": 0.69,
+    "p10": 0.28,
+    "p90": 1.12
+   }
+  },
+  "e2_last": {
+   "A_ankles": {
+    "n": 24,
+    "median": 13.9,
+    "p90": 50.1,
+    "over10": 13
+   },
+   "A_ankles_near_contact": {
+    "n": 6,
+    "median": 33.1,
+    "p90": 54.4,
+    "over10": 6
+   },
+   "A_toes": {
+    "n": 21,
+    "median": 66.7,
+    "p90": 97.2,
+    "over10": 21
+   },
+   "B": {
+    "arms": {
+     "n": 186,
+     "median": 7.3,
+     "p90": 33.1,
+     "over10": 79
+    },
+    "hips": {
+     "n": 62,
+     "median": 9.8,
+     "p90": 17.1,
+     "over10": 30
+    },
+    "knees": {
+     "n": 62,
+     "median": 7.5,
+     "p90": 27.3,
+     "over10": 28
+    },
+    "ankles": {
+     "n": 14,
+     "median": 9.0,
+     "p90": 38.1,
+     "over10": 7
+    },
+    "shoulders_to_ankles": {
+     "n": 324,
+     "median": 7.7,
+     "p90": 27.8,
+     "over10": 144
+    }
+   },
+   "reach": {
+    "n": 76,
+    "median": 0.83,
+    "p10": 0.45,
+    "p90": 1.06
+   }
+  },
+  "e2_shipped": {
+   "A_ankles": {
+    "n": 24,
+    "median": 13.9,
+    "p90": 50.1,
+    "over10": 13
+   },
+   "A_ankles_near_contact": {
+    "n": 6,
+    "median": 33.1,
+    "p90": 54.4,
+    "over10": 6
+   },
+   "A_toes": {
+    "n": 21,
+    "median": 66.7,
+    "p90": 97.2,
+    "over10": 21
+   },
+   "B": {
+    "arms": {
+     "n": 186,
+     "median": 7.3,
+     "p90": 33.1,
+     "over10": 79
+    },
+    "hips": {
+     "n": 62,
+     "median": 9.8,
+     "p90": 17.1,
+     "over10": 30
+    },
+    "knees": {
+     "n": 62,
+     "median": 7.5,
+     "p90": 27.3,
+     "over10": 28
+    },
+    "ankles": {
+     "n": 14,
+     "median": 9.0,
+     "p90": 38.1,
+     "over10": 7
+    },
+    "shoulders_to_ankles": {
+     "n": 324,
+     "median": 7.7,
+     "p90": 27.8,
+     "over10": 144
+    }
+   },
+   "reach": {
+    "n": 76,
+    "median": 0.83,
+    "p10": 0.45,
+    "p90": 1.06
+   }
+  }
+ },
+ "hosted_earlier_runs": {
+  "a_1": {
+   "map50": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "loss_bbox": [
+    0.821,
+    0.663,
+    0.758,
+    0.52,
+    0.618,
+    0.537,
+    0.5,
+    0.458,
+    0.434,
+    0.475,
+    0.401,
+    0.39,
+    0.466,
+    0.449,
+    0.495,
+    8.2,
+    8.298,
+    8.189,
+    8.115,
+    8.104,
+    8.08,
+    8.116,
+    8.137,
+    8.147,
+    8.146
+   ],
+   "loss_keypoints_nll": [
+    -0.009,
+    -0.076,
+    -0.249,
+    -0.829,
+    -1.665,
+    -2.222,
+    -2.248,
+    -2.283,
+    -2.331,
+    -2.368,
+    -2.509,
+    -2.545,
+    -2.785,
+    -2.832,
+    -3.002,
+    0.042,
+    0.039,
+    0.028,
+    0.007,
+    -0.012,
+    -0.034,
+    -0.056,
+    -0.079,
+    -0.108,
+    -0.139
+   ]
+  },
+  "a_2": {
+   "map50": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.13,
+    0.06,
+    0,
+    0,
+    0.22,
+    6.93,
+    4.91,
+    9.67,
+    66.37,
+    68.72,
+    81.01,
+    83.16,
+    83.1,
+    83.1,
+    82.19,
+    82.45,
+    83.84,
+    83.86,
+    91.29,
+    83.95,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "loss_bbox": [
+    0.722,
+    0.665,
+    0.637,
+    0.531,
+    0.461,
+    0.462,
+    0.44,
+    0.478,
+    0.45,
+    0.532,
+    0.406,
+    0.477,
+    0.413,
+    0.378,
+    0.382,
+    0.502,
+    0.431,
+    0.353,
+    0.383,
+    0.335,
+    0.515,
+    0.441,
+    0.421,
+    0.394,
+    0.465,
+    0.392,
+    0.328,
+    0.377,
+    0.427,
+    0.429,
+    0.54,
+    0.358,
+    0.344,
+    0.345,
+    0.33,
+    0.451,
+    0.481,
+    0.363,
+    0.355,
+    0.47,
+    0.373,
+    0.444,
+    0.529,
+    0.434,
+    0.577,
+    0.298,
+    0.571,
+    0.312,
+    0.348,
+    0.331
+   ],
+   "loss_keypoints_nll": [
+    -0.011,
+    -0.075,
+    -0.219,
+    -0.824,
+    -1.693,
+    -2.297,
+    -2.29,
+    -2.305,
+    -2.287,
+    -2.358,
+    -2.453,
+    -2.422,
+    -2.625,
+    -2.753,
+    -2.951,
+    -2.821,
+    -2.654,
+    -3.034,
+    -3.211,
+    -3.272,
+    -3.268,
+    -3.342,
+    -3.545,
+    -3.102,
+    -3.648,
+    -3.87,
+    -3.897,
+    -3.831,
+    -3.909,
+    -4.023,
+    -4.146,
+    -3.882,
+    -4.167,
+    -4.027,
+    -4.037,
+    -4.255,
+    -3.989,
+    -3.992,
+    -3.714,
+    -4.218,
+    -4.311,
+    -4.324,
+    -3.845,
+    -4.238,
+    -4.268,
+    -3.128,
+    -3.924,
+    -3.679,
+    -4.168,
+    -2.26
+   ]
+  },
+  "b_1": {
+   "map50": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.73,
+    1.73,
+    16.31,
+    15.49,
+    37.02,
+    28.79,
+    95.56,
+    91.75,
+    93.35,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "loss_bbox": [
+    0.696,
+    0.615,
+    0.576,
+    0.565,
+    0.497,
+    0.455,
+    0.428,
+    0.369,
+    0.348,
+    0.397,
+    0.359,
+    0.34,
+    0.34,
+    0.333,
+    0.325,
+    0.314,
+    0.362,
+    0.362,
+    0.423,
+    0.393,
+    0.368,
+    0.388,
+    0.421,
+    0.382,
+    0.411,
+    0.446,
+    0.41,
+    0.411,
+    0.425,
+    0.413,
+    0.403,
+    0.351,
+    0.379,
+    0.372,
+    0.313,
+    0.347,
+    0.351,
+    0.293,
+    0.288,
+    0.308,
+    0.361,
+    0.341,
+    0.322,
+    0.336,
+    0.317,
+    0.287,
+    0.348,
+    0.327,
+    0.287,
+    0.341
+   ],
+   "loss_keypoints_nll": [
+    -0.009,
+    -0.079,
+    -0.309,
+    -0.946,
+    -1.818,
+    -2.247,
+    -2.248,
+    -2.305,
+    -2.367,
+    -2.485,
+    -2.473,
+    -2.635,
+    -2.794,
+    -2.832,
+    -2.948,
+    -3.094,
+    -3.182,
+    -3.413,
+    -3.254,
+    -3.615,
+    -3.461,
+    -3.705,
+    -3.83,
+    -3.851,
+    -4.162,
+    -3.824,
+    -3.79,
+    -3.755,
+    -2.977,
+    -3.969,
+    -3.779,
+    -3.923,
+    -3.607,
+    -4.026,
+    -4.166,
+    -3.857,
+    -3.429,
+    -3.988,
+    -3.666,
+    -4.39,
+    -4.36,
+    -3.965,
+    -4.61,
+    -4.147,
+    -4.147,
+    -4.286,
+    -4.664,
+    -4.736,
+    -4.629,
+    -3.831
+   ]
+  },
+  "b_2": {
+   "map50": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1.63,
+    1.73,
+    33.37,
+    76.71,
+    57.79,
+    84.2,
+    93.86,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "loss_bbox": [
+    0.752,
+    0.624,
+    0.602,
+    0.546,
+    0.535,
+    0.475,
+    0.44,
+    0.48,
+    0.49,
+    0.41,
+    0.329,
+    0.376,
+    0.358,
+    0.369,
+    0.416,
+    0.371,
+    0.353,
+    0.347,
+    0.319,
+    0.357,
+    0.338,
+    0.357,
+    0.327,
+    0.357,
+    0.361,
+    0.339,
+    0.32,
+    0.346,
+    0.336,
+    0.355,
+    0.392,
+    0.399,
+    0.331,
+    0.354,
+    0.369,
+    0.345,
+    0.332,
+    0.32,
+    0.326,
+    0.326,
+    0.371,
+    0.349,
+    0.377,
+    0.359,
+    0.397,
+    0.373,
+    0.387,
+    0.333,
+    0.35,
+    0.416
+   ],
+   "loss_keypoints_nll": [
+    -0.009,
+    -0.072,
+    -0.221,
+    -0.782,
+    -1.627,
+    -2.286,
+    -2.28,
+    -2.282,
+    -2.331,
+    -2.446,
+    -2.504,
+    -2.593,
+    -2.733,
+    -2.85,
+    -3.178,
+    -2.967,
+    -3.453,
+    -3.386,
+    -3.425,
+    -3.326,
+    -3.656,
+    -3.639,
+    -3.618,
+    -3.573,
+    -3.974,
+    -4.203,
+    -3.979,
+    -4.266,
+    -4.292,
+    -3.886,
+    -4.402,
+    -4.35,
+    -4.072,
+    -4.143,
+    -4.173,
+    -3.599,
+    -4.649,
+    -4.307,
+    -4.562,
+    -4.658,
+    -4.355,
+    -4.639,
+    -4.668,
+    -4.657,
+    -4.465,
+    -4.768,
+    -4.213,
+    -4.809,
+    -4.667,
+    -4.62
+   ]
+  },
+  "c_2": {
+   "map50": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.06,
+    0.22,
+    0,
+    0,
+    0,
+    0.13,
+    0.46,
+    0,
+    0.19,
+    0.59,
+    0.5,
+    0.46,
+    0.5,
+    0.5,
+    0.41,
+    0.39,
+    0.24,
+    0.46,
+    0.46,
+    1.21,
+    2.75,
+    4.86,
+    4.89,
+    5.19,
+    55.54,
+    33.48,
+    63.6,
+    80.12,
+    83.5,
+    82.33,
+    81.73,
+    82.38,
+    81.01,
+    81.32,
+    83.86,
+    83.5
+   ],
+   "loss_bbox": [
+    0.881,
+    0.716,
+    0.72,
+    0.556,
+    0.444,
+    0.437,
+    0.504,
+    0.484,
+    0.44,
+    0.453,
+    0.417,
+    0.415,
+    0.388,
+    0.446,
+    0.458,
+    0.464,
+    0.5,
+    0.369,
+    0.388,
+    0.424,
+    0.383,
+    0.373,
+    0.417,
+    0.404,
+    0.381,
+    0.397,
+    0.38,
+    0.45,
+    0.379,
+    0.418,
+    0.428,
+    0.403,
+    0.331,
+    0.347,
+    0.359,
+    0.399,
+    0.413,
+    0.435,
+    0.392,
+    0.404,
+    0.437,
+    0.387,
+    0.389,
+    0.375,
+    0.456,
+    0.378,
+    0.415,
+    0.43,
+    0.36,
+    0.354
+   ],
+   "loss_keypoints_nll": [
+    0.017,
+    -0.031,
+    -0.075,
+    -0.15,
+    -0.394,
+    -0.768,
+    -1.225,
+    -1.816,
+    -2.238,
+    -2.088,
+    -2.248,
+    -2.263,
+    -2.281,
+    -2.411,
+    -2.353,
+    -2.347,
+    -2.441,
+    -2.51,
+    -2.573,
+    -2.654,
+    -2.41,
+    -2.693,
+    -2.785,
+    -2.833,
+    -2.787,
+    -2.392,
+    -2.547,
+    -2.775,
+    -2.932,
+    -2.829,
+    -2.991,
+    -2.728,
+    -2.554,
+    -3.08,
+    -3.173,
+    -2.961,
+    -3.08,
+    -3.02,
+    -3.339,
+    -2.924,
+    -3.297,
+    -3.293,
+    -2.365,
+    -3.357,
+    -3.923,
+    -3.809,
+    -3.791,
+    -3.74,
+    -3.553,
+    -3.391
+   ]
+  }
+ },
+ "added_joints": {
+  "hosted_twins": {
+   "hosted_v2_front": {
+    "neck to nose": {
+     "n": 31,
+     "median": 8.5,
+     "smallest": 5.5,
+     "under_2": 0
+    },
+    "left_toe to left_eye": {
+     "n": 31,
+     "median": 35.7,
+     "smallest": 10.7,
+     "under_2": 0
+    },
+    "right_toe to right_eye": {
+     "n": 31,
+     "median": 45.0,
+     "smallest": 13.2,
+     "under_2": 0
+    }
+   },
+   "hosted_v2_own_training_pictures": {
+    "neck to nose": {
+     "n": 40,
+     "median": 7.1,
+     "smallest": 4.3,
+     "under_2": 0
+    },
+    "left_toe to left_eye": {
+     "n": 40,
+     "median": 29.2,
+     "smallest": 3.3,
+     "under_2": 0
+    },
+    "right_toe to right_eye": {
+     "n": 40,
+     "median": 52.5,
+     "smallest": 7.1,
+     "under_2": 0
+    }
+   }
+  },
+  "twins_e1": {
+   "run": "e1",
+   "tokens": {
+    "transformer.decoder.keypoint_pos_embed": {
+     "typical_size": 1.692,
+     "typical_gap_between_other_joints": 2.39,
+     "gap_to_the_joint_it_was_copied_from": {
+      "neck": 0.3215,
+      "left_toe": 0.1359,
+      "right_toe": 0.1553
+     },
+     "moved_since_start": {
+      "neck": 0.1758,
+      "left_toe": 0.0659,
+      "right_toe": 0.0692
+     }
+    },
+    "transformer.keypoint_query_initializer.queries": {
+     "typical_size": 15.959,
+     "typical_gap_between_other_joints": 22.122,
+     "gap_to_the_joint_it_was_copied_from": {
+      "neck": 0.4198,
+      "left_toe": 0.2324,
+      "right_toe": 0.1953
+     },
+     "moved_since_start": {
+      "neck": 0.2476,
+      "left_toe": 0.1103,
+      "right_toe": 0.0842
+     }
+    }
+   },
+   "places": {
+    "neck": {
+     "n": 20,
+     "copied_from": "nose",
+     "predicted_gap_to_it": 5.2,
+     "true_gap_to_the_head": 8.1,
+     "error": 2.5
+    },
+    "left_toe": {
+     "n": 8,
+     "copied_from": "left_eye",
+     "predicted_gap_to_it": 0.2,
+     "true_gap_to_the_head": 69.1,
+     "error": 44.9
+    },
+    "right_toe": {
+     "n": 10,
+     "copied_from": "right_eye",
+     "predicted_gap_to_it": 0.2,
+     "true_gap_to_the_head": 73.1,
+     "error": 61.1
+    }
+   }
+  },
+  "twins_e2": {
+   "run": "e2",
+   "tokens": {
+    "transformer.decoder.keypoint_pos_embed": {
+     "typical_size": 1.697,
+     "typical_gap_between_other_joints": 2.398,
+     "gap_to_the_joint_it_was_copied_from": {
+      "neck": 0.6932,
+      "left_toe": 0.3297,
+      "right_toe": 0.4711
+     },
+     "moved_since_start": {
+      "neck": 0.374,
+      "left_toe": 0.1715,
+      "right_toe": 0.2394
+     }
+    },
+    "transformer.keypoint_query_initializer.queries": {
+     "typical_size": 15.949,
+     "typical_gap_between_other_joints": 22.11,
+     "gap_to_the_joint_it_was_copied_from": {
+      "neck": 1.0202,
+      "left_toe": 0.5042,
+      "right_toe": 0.4827
+     },
+     "moved_since_start": {
+      "neck": 0.5699,
+      "left_toe": 0.2531,
+      "right_toe": 0.2504
+     }
+    }
+   },
+   "places": {
+    "neck": {
+     "n": 203,
+     "copied_from": "nose",
+     "predicted_gap_to_it": 8.0,
+     "true_gap_to_the_head": 7.7,
+     "error": 0.9
+    },
+    "left_toe": {
+     "n": 99,
+     "copied_from": "left_eye",
+     "predicted_gap_to_it": 1.6,
+     "true_gap_to_the_head": 68.7,
+     "error": 52.6
+    },
+    "right_toe": {
+     "n": 103,
+     "copied_from": "right_eye",
+     "predicted_gap_to_it": 3.4,
+     "true_gap_to_the_head": 67.9,
+     "error": 52.6
+    }
+   }
+  }
+ },
+ "gpu_against_cpu": {
+  "start": {
+   "cpu": [
+    {
+     "loss_ce": 1.45395,
+     "loss_bbox": 0.31269,
+     "loss_keypoints_l1": 0.21157,
+     "loss_keypoints_nll": 0.03972,
+     "total": 30.4883
+    },
+    {
+     "loss_ce": 1.14799,
+     "loss_bbox": 0.19259,
+     "loss_keypoints_l1": 0.32125,
+     "loss_keypoints_nll": 0.06002,
+     "total": 22.0294
+    },
+    {
+     "loss_ce": 1.15252,
+     "loss_bbox": 0.19899,
+     "loss_keypoints_l1": 0.30979,
+     "loss_keypoints_nll": 0.05229,
+     "total": 20.6977
+    }
+   ],
+   "mps": [
+    {
+     "loss_ce": 1.45393,
+     "loss_bbox": 0.31269,
+     "loss_keypoints_l1": 0.21158,
+     "loss_keypoints_nll": 0.03973,
+     "total": 30.4884
+    },
+    {
+     "loss_ce": 1.13707,
+     "loss_bbox": 0.20251,
+     "loss_keypoints_l1": 0.31615,
+     "loss_keypoints_nll": 0.05853,
+     "total": 22.0739
+    },
+    {
+     "loss_ce": 1.10874,
+     "loss_bbox": 0.18981,
+     "loss_keypoints_l1": 0.29122,
+     "loss_keypoints_nll": 0.04877,
+     "total": 19.7685
+    }
+   ],
+   "gradient_cosine": 1.0,
+   "gradient_norm_ratio": 1.0003,
+   "least_alike": [
+    [
+     0.9999237060546875,
+     "transformer.keypoint_query_initializer.out_proj.weight"
+    ],
+    [
+     0.9999316930770874,
+     "transformer.keypoint_query_initializer.adaLN_modulation.2.weight"
+    ],
+    [
+     0.9999377131462097,
+     "transformer.keypoint_query_initializer.adaLN_modulation.0.weight"
+    ],
+    [
+     0.9999592304229736,
+     "transformer.keypoint_query_initializer.adaLN_modulation.0.bias"
+    ]
+   ]
+  },
+  "confident": {
+   "cpu": [
+    {
+     "loss_ce": 1.52891,
+     "loss_bbox": 0.3167,
+     "loss_keypoints_l1": 0.16554,
+     "loss_keypoints_nll": -1.47955,
+     "total": 26.5939
+    },
+    {
+     "loss_ce": 1.0989,
+     "loss_bbox": 0.29053,
+     "loss_keypoints_l1": 0.16654,
+     "loss_keypoints_nll": -1.62569,
+     "total": 17.8163
+    },
+    {
+     "loss_ce": 1.09652,
+     "loss_bbox": 0.24189,
+     "loss_keypoints_l1": 0.16919,
+     "loss_keypoints_nll": -1.72095,
+     "total": 16.0051
+    }
+   ],
+   "mps": [
+    {
+     "loss_ce": 1.52885,
+     "loss_bbox": 0.3167,
+     "loss_keypoints_l1": 0.16555,
+     "loss_keypoints_nll": -1.47934,
+     "total": 26.594
+    },
+    {
+     "loss_ce": 1.11705,
+     "loss_bbox": 0.28971,
+     "loss_keypoints_l1": 0.16759,
+     "loss_keypoints_nll": -1.62243,
+     "total": 17.8387
+    },
+    {
+     "loss_ce": 1.0553,
+     "loss_bbox": 0.25811,
+     "loss_keypoints_l1": 0.16714,
+     "loss_keypoints_nll": -1.72752,
+     "total": 16.5382
+    }
+   ],
+   "gradient_cosine": 0.99999,
+   "gradient_norm_ratio": 1.004,
+   "least_alike": [
+    [
+     0.9999071359634399,
+     "transformer.decoder.layers.0.kp_cross_attn.sampling_offsets.bias"
+    ],
+    [
+     0.9999082088470459,
+     "transformer.decoder.layers.0.kp_cross_attn.sampling_offsets.weight"
+    ],
+    [
+     0.9999090433120728,
+     "transformer.decoder.layers.1.kp_cross_attn.sampling_offsets.weight"
+    ],
+    [
+     0.9999099969863892,
+     "transformer.decoder.layers.1.kp_cross_attn.sampling_offsets.bias"
+    ]
+   ]
+  }
+ },
+ "status": {
+  "e0": "done",
+  "e1": "done",
+  "e2": "done, 24 epochs not 50",
+  "e2_scratch": "stopped by request after 3 of 6 epochs",
+  "e3": "not run",
+  "e3_low": "not run"
+ }
+}
