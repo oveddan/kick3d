@@ -1,0 +1,5681 @@
+{
+ "a": {
+  "measure": {
+   "units": "% of his height (head centre to ankles); bunching: fraction of the labelled distance from the hip centre, 1 = right",
+   "rule": "detection picked by its own box, IoU >= 0.3 with his box, highest score",
+   "A": {
+    "upright/ankle/all": {
+     "stock": {
+      "n": 24,
+      "median": 4.0,
+      "p90": 72.4,
+      "over10": 10
+     },
+     "v7": {
+      "n": 24,
+      "median": 1.6,
+      "p90": 7.8,
+      "over10": 2
+     },
+     "a": {
+      "n": 24,
+      "median": 1.7,
+      "p90": 25.0,
+      "over10": 4
+     },
+     "b": {
+      "n": 24,
+      "median": 1.7,
+      "p90": 26.2,
+      "over10": 4
+     },
+     "c": {
+      "n": 24,
+      "median": 2.0,
+      "p90": 6.4,
+      "over10": 2
+     },
+     "v5": {
+      "n": 24,
+      "median": 8.5,
+      "p90": 45.9,
+      "over10": 10
+     },
+     "a_minus_stock": {
+      "points": 24,
+      "pictures": 12,
+      "median": -1.6,
+      "ci90": [
+       -7.7,
+       0.0
+      ],
+      "verdict": "cannot tell"
+     }
+    },
+    "upright/ankle/near": {
+     "stock": {
+      "n": 6,
+      "median": 25.5,
+      "p90": 87.4,
+      "over10": 4
+     },
+     "v7": {
+      "n": 6,
+      "median": 5.6,
+      "p90": 20.6,
+      "over10": 2
+     },
+     "a": {
+      "n": 6,
+      "median": 4.2,
+      "p90": 20.9,
+      "over10": 2
+     },
+     "b": {
+      "n": 6,
+      "median": 4.7,
+      "p90": 23.4,
+      "over10": 2
+     },
+     "c": {
+      "n": 6,
+      "median": 3.1,
+      "p90": 8.4,
+      "over10": 1
+     },
+     "v5": {
+      "n": 6,
+      "median": 27.3,
+      "p90": 65.8,
+      "over10": 5
+     },
+     "a_minus_stock": {
+      "points": 6,
+      "pictures": 3,
+      "median": -6.7,
+      "ci90": [
+       -34.0,
+       -6.7
+      ],
+      "verdict": "better"
+     }
+    },
+    "upright/ankle/rest": {
+     "stock": {
+      "n": 18,
+      "median": 2.1,
+      "p90": 54.0,
+      "over10": 6
+     },
+     "v7": {
+      "n": 18,
+      "median": 1.4,
+      "p90": 3.0,
+      "over10": 0
+     },
+     "a": {
+      "n": 18,
+      "median": 1.5,
+      "p90": 15.7,
+      "over10": 2
+     },
+     "b": {
+      "n": 18,
+      "median": 1.5,
+      "p90": 16.2,
+      "over10": 2
+     },
+     "c": {
+      "n": 18,
+      "median": 1.6,
+      "p90": 4.8,
+      "over10": 1
+     },
+     "v5": {
+      "n": 18,
+      "median": 3.8,
+      "p90": 44.9,
+      "over10": 5
+     },
+     "a_minus_stock": {
+      "points": 18,
+      "pictures": 9,
+      "median": -0.7,
+      "ci90": [
+       -8.2,
+       0.3
+      ],
+      "verdict": "cannot tell"
+     }
+    },
+    "upright/toe/all": {
+     "stock": {
+      "n": 0
+     },
+     "v7": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     },
+     "c": {
+      "n": 0
+     },
+     "v5": {
+      "n": 21,
+      "median": 16.8,
+      "p90": 53.5,
+      "over10": 14
+     },
+     "a_minus_stock": null
+    },
+    "upright/toe/near": {
+     "stock": {
+      "n": 0
+     },
+     "v7": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     },
+     "c": {
+      "n": 0
+     },
+     "v5": {
+      "n": 4,
+      "median": 23.8,
+      "p90": 42.2,
+      "over10": 3
+     },
+     "a_minus_stock": null
+    },
+    "upright/toe/rest": {
+     "stock": {
+      "n": 0
+     },
+     "v7": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     },
+     "c": {
+      "n": 0
+     },
+     "v5": {
+      "n": 17,
+      "median": 13.6,
+      "p90": 54.6,
+      "over10": 11
+     },
+     "a_minus_stock": null
+    },
+    "best/ankle/all": {
+     "stock": {
+      "n": 24,
+      "median": 6.0,
+      "p90": 72.4,
+      "over10": 10
+     },
+     "v7": {
+      "n": 24,
+      "median": 2.1,
+      "p90": 24.8,
+      "over10": 4
+     },
+     "a": {
+      "n": 24,
+      "median": 1.9,
+      "p90": 25.0,
+      "over10": 4
+     },
+     "b": {
+      "n": 24,
+      "median": 1.7,
+      "p90": 36.1,
+      "over10": 5
+     },
+     "c": {
+      "n": 24,
+      "median": 2.0,
+      "p90": 6.4,
+      "over10": 2
+     },
+     "v5": {
+      "n": 24,
+      "median": 6.9,
+      "p90": 71.6,
+      "over10": 10
+     },
+     "a_minus_stock": {
+      "points": 24,
+      "pictures": 12,
+      "median": -1.5,
+      "ci90": [
+       -9.9,
+       0.0
+      ],
+      "verdict": "cannot tell"
+     }
+    },
+    "best/ankle/near": {
+     "stock": {
+      "n": 6,
+      "median": 25.5,
+      "p90": 87.4,
+      "over10": 4
+     },
+     "v7": {
+      "n": 6,
+      "median": 5.6,
+      "p90": 20.6,
+      "over10": 2
+     },
+     "a": {
+      "n": 6,
+      "median": 4.2,
+      "p90": 20.9,
+      "over10": 2
+     },
+     "b": {
+      "n": 6,
+      "median": 4.7,
+      "p90": 23.4,
+      "over10": 2
+     },
+     "c": {
+      "n": 6,
+      "median": 3.1,
+      "p90": 8.4,
+      "over10": 1
+     },
+     "v5": {
+      "n": 6,
+      "median": 35.0,
+      "p90": 94.0,
+      "over10": 6
+     },
+     "a_minus_stock": {
+      "points": 6,
+      "pictures": 3,
+      "median": -6.7,
+      "ci90": [
+       -34.0,
+       -6.7
+      ],
+      "verdict": "better"
+     }
+    },
+    "best/ankle/rest": {
+     "stock": {
+      "n": 18,
+      "median": 2.1,
+      "p90": 48.8,
+      "over10": 6
+     },
+     "v7": {
+      "n": 18,
+      "median": 2.0,
+      "p90": 18.2,
+      "over10": 2
+     },
+     "a": {
+      "n": 18,
+      "median": 1.9,
+      "p90": 15.9,
+      "over10": 2
+     },
+     "b": {
+      "n": 18,
+      "median": 1.5,
+      "p90": 38.7,
+      "over10": 3
+     },
+     "c": {
+      "n": 18,
+      "median": 1.6,
+      "p90": 4.8,
+      "over10": 1
+     },
+     "v5": {
+      "n": 18,
+      "median": 3.6,
+      "p90": 33.4,
+      "over10": 4
+     },
+     "a_minus_stock": {
+      "points": 18,
+      "pictures": 9,
+      "median": 0.0,
+      "ci90": [
+       -9.9,
+       0.6
+      ],
+      "verdict": "cannot tell"
+     }
+    },
+    "best/toe/all": {
+     "stock": {
+      "n": 0
+     },
+     "v7": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     },
+     "c": {
+      "n": 0
+     },
+     "v5": {
+      "n": 21,
+      "median": 21.9,
+      "p90": 42.4,
+      "over10": 16
+     },
+     "a_minus_stock": null
+    },
+    "best/toe/near": {
+     "stock": {
+      "n": 0
+     },
+     "v7": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     },
+     "c": {
+      "n": 0
+     },
+     "v5": {
+      "n": 4,
+      "median": 28.4,
+      "p90": 43.8,
+      "over10": 4
+     },
+     "a_minus_stock": null
+    },
+    "best/toe/rest": {
+     "stock": {
+      "n": 0
+     },
+     "v7": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     },
+     "c": {
+      "n": 0
+     },
+     "v5": {
+      "n": 17,
+      "median": 16.5,
+      "p90": 35.3,
+      "over10": 12
+     },
+     "a_minus_stock": null
+    }
+   },
+   "B": {
+    "head": {
+     "stock": {
+      "n": 31,
+      "median": 7.8,
+      "p90": 26.1,
+      "over10": 7
+     },
+     "v7": {
+      "n": 31,
+      "median": 6.3,
+      "p90": 9.2,
+      "over10": 2
+     },
+     "a": {
+      "n": 31,
+      "median": 7.3,
+      "p90": 9.2,
+      "over10": 2
+     },
+     "b": {
+      "n": 31,
+      "median": 6.7,
+      "p90": 9.3,
+      "over10": 3
+     },
+     "c": {
+      "n": 31,
+      "median": 6.3,
+      "p90": 9.5,
+      "over10": 2
+     },
+     "v5": {
+      "n": 31,
+      "median": 7.8,
+      "p90": 12.5,
+      "over10": 6
+     },
+     "a_minus_stock": {
+      "points": 31,
+      "pictures": 31,
+      "median": -0.8,
+      "ci90": [
+       -1.5,
+       -0.5
+      ],
+      "verdict": "better"
+     }
+    },
+    "neck": {
+     "stock": {
+      "n": 0
+     },
+     "v7": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     },
+     "c": {
+      "n": 0
+     },
+     "v5": {
+      "n": 31,
+      "median": 4.7,
+      "p90": 11.3,
+      "over10": 6
+     },
+     "a_minus_stock": null
+    },
+    "arms": {
+     "stock": {
+      "n": 186,
+      "median": 5.0,
+      "p90": 46.2,
+      "over10": 71
+     },
+     "v7": {
+      "n": 186,
+      "median": 2.9,
+      "p90": 24.7,
+      "over10": 31
+     },
+     "a": {
+      "n": 186,
+      "median": 2.8,
+      "p90": 15.3,
+      "over10": 25
+     },
+     "b": {
+      "n": 186,
+      "median": 2.9,
+      "p90": 18.2,
+      "over10": 29
+     },
+     "c": {
+      "n": 186,
+      "median": 2.8,
+      "p90": 9.1,
+      "over10": 17
+     },
+     "v5": {
+      "n": 186,
+      "median": 4.4,
+      "p90": 46.1,
+      "over10": 64
+     },
+     "a_minus_stock": {
+      "points": 186,
+      "pictures": 31,
+      "median": -0.7,
+      "ci90": [
+       -1.8,
+       -0.2
+      ],
+      "verdict": "better"
+     }
+    },
+    "hips": {
+     "stock": {
+      "n": 62,
+      "median": 7.0,
+      "p90": 16.4,
+      "over10": 20
+     },
+     "v7": {
+      "n": 62,
+      "median": 4.5,
+      "p90": 10.8,
+      "over10": 11
+     },
+     "a": {
+      "n": 62,
+      "median": 4.9,
+      "p90": 10.8,
+      "over10": 7
+     },
+     "b": {
+      "n": 62,
+      "median": 4.9,
+      "p90": 11.0,
+      "over10": 8
+     },
+     "c": {
+      "n": 62,
+      "median": 4.6,
+      "p90": 8.7,
+      "over10": 5
+     },
+     "v5": {
+      "n": 62,
+      "median": 5.1,
+      "p90": 13.1,
+      "over10": 11
+     },
+     "a_minus_stock": {
+      "points": 62,
+      "pictures": 31,
+      "median": -0.6,
+      "ci90": [
+       -1.9,
+       0.1
+      ],
+      "verdict": "cannot tell"
+     }
+    },
+    "knees": {
+     "stock": {
+      "n": 62,
+      "median": 12.4,
+      "p90": 38.4,
+      "over10": 34
+     },
+     "v7": {
+      "n": 62,
+      "median": 3.0,
+      "p90": 8.0,
+      "over10": 3
+     },
+     "a": {
+      "n": 62,
+      "median": 3.5,
+      "p90": 9.5,
+      "over10": 6
+     },
+     "b": {
+      "n": 62,
+      "median": 3.5,
+      "p90": 9.8,
+      "over10": 6
+     },
+     "c": {
+      "n": 62,
+      "median": 2.8,
+      "p90": 7.0,
+      "over10": 2
+     },
+     "v5": {
+      "n": 62,
+      "median": 4.8,
+      "p90": 30.0,
+      "over10": 21
+     },
+     "a_minus_stock": {
+      "points": 62,
+      "pictures": 31,
+      "median": -5.7,
+      "ci90": [
+       -10.1,
+       -1.6
+      ],
+      "verdict": "better"
+     }
+    },
+    "ankles": {
+     "stock": {
+      "n": 14,
+      "median": 7.0,
+      "p90": 65.1,
+      "over10": 6
+     },
+     "v7": {
+      "n": 14,
+      "median": 3.5,
+      "p90": 9.6,
+      "over10": 1
+     },
+     "a": {
+      "n": 14,
+      "median": 3.8,
+      "p90": 31.2,
+      "over10": 2
+     },
+     "b": {
+      "n": 14,
+      "median": 4.1,
+      "p90": 30.7,
+      "over10": 2
+     },
+     "c": {
+      "n": 14,
+      "median": 5.0,
+      "p90": 30.4,
+      "over10": 2
+     },
+     "v5": {
+      "n": 14,
+      "median": 15.6,
+      "p90": 38.5,
+      "over10": 8
+     },
+     "a_minus_stock": {
+      "points": 14,
+      "pictures": 13,
+      "median": -4.1,
+      "ci90": [
+       -16.1,
+       0.2
+      ],
+      "verdict": "cannot tell"
+     }
+    },
+    "toes": {
+     "stock": {
+      "n": 0
+     },
+     "v7": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     },
+     "c": {
+      "n": 0
+     },
+     "v5": {
+      "n": 11,
+      "median": 15.4,
+      "p90": 38.2,
+      "over10": 8
+     },
+     "a_minus_stock": null
+    },
+    "shoulders_to_ankles": {
+     "stock": {
+      "n": 324,
+      "median": 6.6,
+      "p90": 38.9,
+      "over10": 131
+     },
+     "v7": {
+      "n": 324,
+      "median": 3.5,
+      "p90": 15.0,
+      "over10": 46
+     },
+     "a": {
+      "n": 324,
+      "median": 3.3,
+      "p90": 11.7,
+      "over10": 40
+     },
+     "b": {
+      "n": 324,
+      "median": 3.4,
+      "p90": 14.3,
+      "over10": 45
+     },
+     "c": {
+      "n": 324,
+      "median": 3.2,
+      "p90": 8.6,
+      "over10": 26
+     },
+     "v5": {
+      "n": 324,
+      "median": 4.7,
+      "p90": 32.3,
+      "over10": 104
+     },
+     "a_minus_stock": {
+      "points": 324,
+      "pictures": 31,
+      "median": -1.3,
+      "ci90": [
+       -2.3,
+       -0.5
+      ],
+      "verdict": "better"
+     }
+    }
+   },
+   "bunching": {
+    "wrists_and_ankles": {
+     "stock": {
+      "n": 76,
+      "median": 0.97,
+      "p10": 0.53,
+      "p90": 1.39
+     },
+     "v7": {
+      "n": 76,
+      "median": 0.98,
+      "p10": 0.9,
+      "p90": 1.23
+     },
+     "a": {
+      "n": 76,
+      "median": 0.99,
+      "p10": 0.79,
+      "p90": 1.3
+     },
+     "b": {
+      "n": 76,
+      "median": 0.99,
+      "p10": 0.76,
+      "p90": 1.22
+     },
+     "c": {
+      "n": 76,
+      "median": 1.01,
+      "p10": 0.87,
+      "p90": 1.18
+     },
+     "v5": {
+      "n": 76,
+      "median": 0.97,
+      "p10": 0.55,
+      "p90": 1.44
+     },
+     "pictures": 31
+    },
+    "wrists": {
+     "stock": {
+      "n": 62,
+      "median": 0.97,
+      "p10": 0.67,
+      "p90": 1.29
+     },
+     "v7": {
+      "n": 62,
+      "median": 0.98,
+      "p10": 0.9,
+      "p90": 1.26
+     },
+     "a": {
+      "n": 62,
+      "median": 0.97,
+      "p10": 0.85,
+      "p90": 1.3
+     },
+     "b": {
+      "n": 62,
+      "median": 0.98,
+      "p10": 0.77,
+      "p90": 1.21
+     },
+     "c": {
+      "n": 62,
+      "median": 1.0,
+      "p10": 0.89,
+      "p90": 1.22
+     },
+     "v5": {
+      "n": 62,
+      "median": 0.97,
+      "p10": 0.63,
+      "p90": 1.39
+     },
+     "pictures": 31
+    },
+    "ankles": {
+     "stock": {
+      "n": 14,
+      "median": 1.01,
+      "p10": 0.5,
+      "p90": 1.41
+     },
+     "v7": {
+      "n": 14,
+      "median": 1.09,
+      "p10": 0.93,
+      "p90": 1.2
+     },
+     "a": {
+      "n": 14,
+      "median": 1.1,
+      "p10": 0.68,
+      "p90": 1.25
+     },
+     "b": {
+      "n": 14,
+      "median": 1.08,
+      "p10": 0.67,
+      "p90": 1.21
+     },
+     "c": {
+      "n": 14,
+      "median": 1.09,
+      "p10": 0.69,
+      "p90": 1.13
+     },
+     "v5": {
+      "n": 14,
+      "median": 0.91,
+      "p10": 0.51,
+      "p90": 1.91
+     },
+     "pictures": 13
+    }
+   },
+   "missed": {
+    "stock/upright": [],
+    "stock/best": [],
+    "v7/upright": [],
+    "v7/best": [],
+    "a/upright": [],
+    "a/best": [],
+    "b/upright": [],
+    "b/best": [],
+    "c/upright": [],
+    "c/best": [],
+    "v5/upright": [],
+    "v5/best": []
+   },
+   "ankles_better_if_exchanged": {
+    "stock": [
+     "front_+008",
+     "front_+026"
+    ],
+    "v7": [],
+    "a": [],
+    "b": [],
+    "c": [],
+    "v5": [
+     "front_-020",
+     "front_-006",
+     "front_+004"
+    ]
+   },
+   "picked_score_upright": {
+    "stock": {
+     "median": 0.4,
+     "over_05": 12,
+     "n": 31
+    },
+    "v7": {
+     "median": 0.73,
+     "over_05": 30,
+     "n": 31
+    },
+    "a": {
+     "median": 0.69,
+     "over_05": 28,
+     "n": 31
+    },
+    "b": {
+     "median": 0.67,
+     "over_05": 28,
+     "n": 31
+    },
+    "c": {
+     "median": 0.62,
+     "over_05": 25,
+     "n": 31
+    },
+    "v5": {
+     "median": 0.6,
+     "over_05": 19,
+     "n": 31
+    }
+   }
+  },
+  "yamal": {
+   "what": "agreement with ViTPose, NOT truth; it favours every seven-clip run, whose labels came from the same model",
+   "pictures": 44,
+   "found": {
+    "stock": 44,
+    "v7": 44,
+    "a": 44,
+    "b": 44,
+    "c": 44,
+    "v5": 44
+   },
+   "kicker_over_05": {
+    "stock": 43,
+    "v7": 44,
+    "a": 44,
+    "b": 44,
+    "c": 44,
+    "v5": 36
+   },
+   "exchanged": {
+    "stock": 0,
+    "v7": 1,
+    "a": 1,
+    "b": 1,
+    "c": 0,
+    "v5": 22
+   },
+   "exchanged_by_view": {
+    "stock": {
+     "behind": "0 of 32",
+     "front": "0 of 12"
+    },
+    "v7": {
+     "behind": "1 of 32",
+     "front": "0 of 12"
+    },
+    "a": {
+     "behind": "1 of 32",
+     "front": "0 of 12"
+    },
+    "b": {
+     "behind": "1 of 32",
+     "front": "0 of 12"
+    },
+    "c": {
+     "behind": "0 of 32",
+     "front": "0 of 12"
+    },
+    "v5": {
+     "behind": "20 of 32",
+     "front": "2 of 12"
+    }
+   },
+   "exchanged_which": {
+    "v5": [
+     "yamal_1_00688",
+     "yamal_1_00734",
+     "yamal_1_00742",
+     "yamal_1_00762",
+     "yamal_3_01706",
+     "yamal_3_01778",
+     "yamal_3_01832",
+     "yamal_3_01882",
+     "yamal_4_02323",
+     "yamal_4_02343",
+     "yamal_6_02989",
+     "yamal_6_03055",
+     "yamal_6_03083",
+     "yamal_8_03659",
+     "yamal_8_03719",
+     "yamal_8_03737",
+     "yamal_8_03741",
+     "yamal_10_04218",
+     "yamal_10_04228",
+     "yamal_10_04276",
+     "yamal_11_04713",
+     "yamal_11_04747"
+    ],
+    "v7": [
+     "yamal_6_03083"
+    ],
+    "a": [
+     "yamal_6_03083"
+    ],
+    "b": [
+     "yamal_6_03083"
+    ]
+   },
+   "feet": {
+    "stock": {
+     "ankle_named": {
+      "n": 88,
+      "median": 1.2,
+      "p90": 24.5,
+      "over10": 13
+     },
+     "ankle_forgiven": {
+      "n": 88,
+      "median": 1.2,
+      "p90": 24.5,
+      "over10": 13
+     },
+     "ankle_best_of_both": {
+      "n": 88,
+      "median": 1.2,
+      "p90": 4.1,
+      "over10": 7
+     },
+     "toe_named": {
+      "n": 0
+     },
+     "toe_forgiven": {
+      "n": 0
+     },
+     "toe_best_of_both": {
+      "n": 0
+     }
+    },
+    "v7": {
+     "ankle_named": {
+      "n": 88,
+      "median": 0.8,
+      "p90": 5.0,
+      "over10": 8
+     },
+     "ankle_forgiven": {
+      "n": 88,
+      "median": 0.8,
+      "p90": 3.7,
+      "over10": 6
+     },
+     "ankle_best_of_both": {
+      "n": 88,
+      "median": 0.8,
+      "p90": 2.5,
+      "over10": 2
+     },
+     "toe_named": {
+      "n": 0
+     },
+     "toe_forgiven": {
+      "n": 0
+     },
+     "toe_best_of_both": {
+      "n": 0
+     }
+    },
+    "a": {
+     "ankle_named": {
+      "n": 88,
+      "median": 1.1,
+      "p90": 10.9,
+      "over10": 9
+     },
+     "ankle_forgiven": {
+      "n": 88,
+      "median": 1.1,
+      "p90": 4.0,
+      "over10": 7
+     },
+     "ankle_best_of_both": {
+      "n": 88,
+      "median": 1.0,
+      "p90": 3.4,
+      "over10": 4
+     },
+     "toe_named": {
+      "n": 0
+     },
+     "toe_forgiven": {
+      "n": 0
+     },
+     "toe_best_of_both": {
+      "n": 0
+     }
+    },
+    "b": {
+     "ankle_named": {
+      "n": 88,
+      "median": 1.0,
+      "p90": 26.8,
+      "over10": 11
+     },
+     "ankle_forgiven": {
+      "n": 88,
+      "median": 1.0,
+      "p90": 11.2,
+      "over10": 9
+     },
+     "ankle_best_of_both": {
+      "n": 88,
+      "median": 0.9,
+      "p90": 2.7,
+      "over10": 3
+     },
+     "toe_named": {
+      "n": 0
+     },
+     "toe_forgiven": {
+      "n": 0
+     },
+     "toe_best_of_both": {
+      "n": 0
+     }
+    },
+    "c": {
+     "ankle_named": {
+      "n": 88,
+      "median": 0.8,
+      "p90": 3.5,
+      "over10": 4
+     },
+     "ankle_forgiven": {
+      "n": 88,
+      "median": 0.8,
+      "p90": 3.5,
+      "over10": 4
+     },
+     "ankle_best_of_both": {
+      "n": 88,
+      "median": 0.8,
+      "p90": 2.8,
+      "over10": 2
+     },
+     "toe_named": {
+      "n": 0
+     },
+     "toe_forgiven": {
+      "n": 0
+     },
+     "toe_best_of_both": {
+      "n": 0
+     }
+    },
+    "v5": {
+     "ankle_named": {
+      "n": 88,
+      "median": 10.9,
+      "p90": 45.0,
+      "over10": 45
+     },
+     "ankle_forgiven": {
+      "n": 88,
+      "median": 1.4,
+      "p90": 20.2,
+      "over10": 18
+     },
+     "ankle_best_of_both": {
+      "n": 88,
+      "median": 1.2,
+      "p90": 8.9,
+      "over10": 9
+     },
+     "toe_named": {
+      "n": 80,
+      "median": 11.7,
+      "p90": 51.9,
+      "over10": 48
+     },
+     "toe_forgiven": {
+      "n": 80,
+      "median": 8.1,
+      "p90": 26.9,
+      "over10": 30
+     },
+     "toe_best_of_both": {
+      "n": 80,
+      "median": 7.1,
+      "p90": 15.2,
+      "over10": 24
+     }
+    }
+   },
+   "shoulders_to_ankles_forgiven": {
+    "stock": {
+     "n": 502,
+     "median": 1.2,
+     "p90": 6.2,
+     "over10": 35
+    },
+    "v7": {
+     "n": 502,
+     "median": 0.9,
+     "p90": 3.3,
+     "over10": 21
+    },
+    "a": {
+     "n": 502,
+     "median": 1.1,
+     "p90": 3.0,
+     "over10": 22
+    },
+    "b": {
+     "n": 502,
+     "median": 1.0,
+     "p90": 2.8,
+     "over10": 25
+    },
+    "c": {
+     "n": 502,
+     "median": 1.1,
+     "p90": 2.7,
+     "over10": 14
+    },
+    "v5": {
+     "n": 502,
+     "median": 1.4,
+     "p90": 7.9,
+     "over10": 43
+    }
+   },
+   "arms": {
+    "stock": {
+     "n": 238,
+     "median": 1.1,
+     "p90": 6.0,
+     "over10": 14
+    },
+    "v7": {
+     "n": 238,
+     "median": 0.9,
+     "p90": 2.2,
+     "over10": 2
+    },
+    "a": {
+     "n": 238,
+     "median": 1.0,
+     "p90": 2.5,
+     "over10": 4
+    },
+    "b": {
+     "n": 238,
+     "median": 0.9,
+     "p90": 2.4,
+     "over10": 2
+    },
+    "c": {
+     "n": 238,
+     "median": 1.0,
+     "p90": 2.6,
+     "over10": 4
+    },
+    "v5": {
+     "n": 238,
+     "median": 13.5,
+     "p90": 60.6,
+     "over10": 122
+    },
+    "a_minus_stock": {
+     "points": 238,
+     "pictures": 44,
+     "median": -0.2,
+     "ci90": [
+      -0.3,
+      -0.1
+     ],
+     "verdict": "better"
+    },
+    "a_minus_v7": {
+     "points": 238,
+     "pictures": 44,
+     "median": 0.0,
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "a_minus_b": {
+     "points": 238,
+     "pictures": 44,
+     "median": 0.0,
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "a_minus_c": {
+     "points": 238,
+     "pictures": 44,
+     "median": -0.0,
+     "ci90": [
+      -0.1,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "a_minus_v5": {
+     "points": 238,
+     "pictures": 44,
+     "median": -10.0,
+     "ci90": [
+      -19.9,
+      -1.2
+     ],
+     "verdict": "better"
+    }
+   },
+   "hips": {
+    "stock": {
+     "n": 88,
+     "median": 1.6,
+     "p90": 3.4,
+     "over10": 0
+    },
+    "v7": {
+     "n": 88,
+     "median": 1.1,
+     "p90": 2.8,
+     "over10": 1
+    },
+    "a": {
+     "n": 88,
+     "median": 1.1,
+     "p90": 2.4,
+     "over10": 1
+    },
+    "b": {
+     "n": 88,
+     "median": 1.1,
+     "p90": 2.4,
+     "over10": 1
+    },
+    "c": {
+     "n": 88,
+     "median": 1.4,
+     "p90": 2.2,
+     "over10": 0
+    },
+    "v5": {
+     "n": 88,
+     "median": 7.1,
+     "p90": 14.6,
+     "over10": 37
+    },
+    "a_minus_stock": {
+     "points": 88,
+     "pictures": 44,
+     "median": -0.5,
+     "ci90": [
+      -0.7,
+      -0.1
+     ],
+     "verdict": "better"
+    },
+    "a_minus_v7": {
+     "points": 88,
+     "pictures": 44,
+     "median": 0.0,
+     "ci90": [
+      0.0,
+      0.3
+     ],
+     "verdict": "cannot tell"
+    },
+    "a_minus_b": {
+     "points": 88,
+     "pictures": 44,
+     "median": 0.0,
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "a_minus_c": {
+     "points": 88,
+     "pictures": 44,
+     "median": -0.1,
+     "ci90": [
+      -0.3,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "a_minus_v5": {
+     "points": 88,
+     "pictures": 44,
+     "median": -5.9,
+     "ci90": [
+      -9.8,
+      -1.0
+     ],
+     "verdict": "better"
+    }
+   },
+   "knees": {
+    "stock": {
+     "n": 88,
+     "median": 1.6,
+     "p90": 9.2,
+     "over10": 8
+    },
+    "v7": {
+     "n": 88,
+     "median": 1.0,
+     "p90": 10.7,
+     "over10": 10
+    },
+    "a": {
+     "n": 88,
+     "median": 1.2,
+     "p90": 6.0,
+     "over10": 7
+    },
+    "b": {
+     "n": 88,
+     "median": 1.1,
+     "p90": 11.7,
+     "over10": 10
+    },
+    "c": {
+     "n": 88,
+     "median": 1.2,
+     "p90": 4.6,
+     "over10": 6
+    },
+    "v5": {
+     "n": 88,
+     "median": 6.9,
+     "p90": 29.6,
+     "over10": 38
+    },
+    "a_minus_stock": {
+     "points": 88,
+     "pictures": 44,
+     "median": -0.2,
+     "ci90": [
+      -0.5,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "a_minus_v7": {
+     "points": 88,
+     "pictures": 44,
+     "median": 0.0,
+     "ci90": [
+      -0.1,
+      0.1
+     ],
+     "verdict": "cannot tell"
+    },
+    "a_minus_b": {
+     "points": 88,
+     "pictures": 44,
+     "median": 0.0,
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "a_minus_c": {
+     "points": 88,
+     "pictures": 44,
+     "median": 0.0,
+     "ci90": [
+      0.0,
+      0.1
+     ],
+     "verdict": "cannot tell"
+    },
+    "a_minus_v5": {
+     "points": 88,
+     "pictures": 44,
+     "median": -3.2,
+     "ci90": [
+      -9.3,
+      -0.9
+     ],
+     "verdict": "better"
+    }
+   },
+   "ankles": {
+    "stock": {
+     "n": 88,
+     "median": 1.2,
+     "p90": 24.5,
+     "over10": 13
+    },
+    "v7": {
+     "n": 88,
+     "median": 0.8,
+     "p90": 5.0,
+     "over10": 8
+    },
+    "a": {
+     "n": 88,
+     "median": 1.1,
+     "p90": 10.9,
+     "over10": 9
+    },
+    "b": {
+     "n": 88,
+     "median": 1.0,
+     "p90": 26.8,
+     "over10": 11
+    },
+    "c": {
+     "n": 88,
+     "median": 0.8,
+     "p90": 3.5,
+     "over10": 4
+    },
+    "v5": {
+     "n": 88,
+     "median": 10.9,
+     "p90": 45.0,
+     "over10": 45
+    },
+    "a_minus_stock": {
+     "points": 88,
+     "pictures": 44,
+     "median": -0.2,
+     "ci90": [
+      -0.4,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "a_minus_v7": {
+     "points": 88,
+     "pictures": 44,
+     "median": 0.0,
+     "ci90": [
+      0.0,
+      0.2
+     ],
+     "verdict": "cannot tell"
+    },
+    "a_minus_b": {
+     "points": 88,
+     "pictures": 44,
+     "median": 0.0,
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "a_minus_c": {
+     "points": 88,
+     "pictures": 44,
+     "median": 0.0,
+     "ci90": [
+      0.0,
+      0.2
+     ],
+     "verdict": "cannot tell"
+    },
+    "a_minus_v5": {
+     "points": 88,
+     "pictures": 44,
+     "median": -2.7,
+     "ci90": [
+      -11.3,
+      -0.8
+     ],
+     "verdict": "better"
+    }
+   },
+   "toes": {
+    "stock": {
+     "n": 0
+    },
+    "v7": {
+     "n": 0
+    },
+    "a": {
+     "n": 0
+    },
+    "b": {
+     "n": 0
+    },
+    "c": {
+     "n": 0
+    },
+    "v5": {
+     "n": 80,
+     "median": 11.7,
+     "p90": 51.9,
+     "over10": 48
+    },
+    "a_minus_stock": null,
+    "a_minus_v7": null,
+    "a_minus_b": null,
+    "a_minus_c": null,
+    "a_minus_v5": null
+   },
+   "shoulders_to_ankles": {
+    "stock": {
+     "n": 502,
+     "median": 1.2,
+     "p90": 6.2,
+     "over10": 35
+    },
+    "v7": {
+     "n": 502,
+     "median": 0.9,
+     "p90": 2.8,
+     "over10": 21
+    },
+    "a": {
+     "n": 502,
+     "median": 1.1,
+     "p90": 2.8,
+     "over10": 21
+    },
+    "b": {
+     "n": 502,
+     "median": 1.0,
+     "p90": 2.8,
+     "over10": 24
+    },
+    "c": {
+     "n": 502,
+     "median": 1.1,
+     "p90": 2.7,
+     "over10": 14
+    },
+    "v5": {
+     "n": 502,
+     "median": 8.2,
+     "p90": 54.4,
+     "over10": 242
+    },
+    "a_minus_stock": {
+     "points": 502,
+     "pictures": 44,
+     "median": -0.2,
+     "ci90": [
+      -0.3,
+      -0.1
+     ],
+     "verdict": "better"
+    },
+    "a_minus_v7": {
+     "points": 502,
+     "pictures": 44,
+     "median": 0.0,
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "a_minus_b": {
+     "points": 502,
+     "pictures": 44,
+     "median": 0.0,
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "a_minus_c": {
+     "points": 502,
+     "pictures": 44,
+     "median": 0.0,
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "a_minus_v5": {
+     "points": 502,
+     "pictures": 44,
+     "median": -5.6,
+     "ci90": [
+      -11.8,
+      -1.0
+     ],
+     "verdict": "better"
+    }
+   }
+  },
+  "found": {
+   "stock": {
+    "any_person_over_05": 27,
+    "kicker_over_05": 25,
+    "kicker_found_over_005": 29
+   },
+   "v7": {
+    "any_person_over_05": 29,
+    "kicker_over_05": 29,
+    "kicker_found_over_005": 30
+   },
+   "a": {
+    "any_person_over_05": 29,
+    "kicker_over_05": 29,
+    "kicker_found_over_005": 30
+   },
+   "b": {
+    "any_person_over_05": 29,
+    "kicker_over_05": 29,
+    "kicker_found_over_005": 30
+   },
+   "c": {
+    "any_person_over_05": 27,
+    "kicker_over_05": 27,
+    "kicker_found_over_005": 30
+   },
+   "v5": {
+    "any_person_over_05": 25,
+    "kicker_over_05": 25,
+    "kicker_found_over_005": 30
+   }
+  },
+  "against_run_C": {
+   "pulisic_ankles_hand": {
+    "v7": {
+     "points": 24,
+     "pictures": 12,
+     "median": 0.0,
+     "ci90": [
+      0.0,
+      0.2
+     ],
+     "verdict": "cannot tell"
+    },
+    "b": {
+     "points": 24,
+     "pictures": 12,
+     "median": 0.0,
+     "ci90": [
+      -0.4,
+      0.1
+     ],
+     "verdict": "cannot tell"
+    }
+   },
+   "pulisic_shoulders_to_ankles": {
+    "v7": {
+     "points": 324,
+     "pictures": 31,
+     "median": 0.0,
+     "ci90": [
+      -0.0,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "b": {
+     "points": 324,
+     "pictures": 31,
+     "median": 0.0,
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    }
+   }
+  }
+ },
+ "b": {
+  "measure": {
+   "units": "% of his height (head centre to ankles); bunching: fraction of the labelled distance from the hip centre, 1 = right",
+   "rule": "detection picked by its own box, IoU >= 0.3 with his box, highest score",
+   "A": {
+    "upright/ankle/all": {
+     "stock": {
+      "n": 24,
+      "median": 4.0,
+      "p90": 72.4,
+      "over10": 10
+     },
+     "v7": {
+      "n": 24,
+      "median": 1.6,
+      "p90": 7.8,
+      "over10": 2
+     },
+     "a": {
+      "n": 24,
+      "median": 1.7,
+      "p90": 25.0,
+      "over10": 4
+     },
+     "b": {
+      "n": 24,
+      "median": 1.7,
+      "p90": 26.2,
+      "over10": 4
+     },
+     "c": {
+      "n": 24,
+      "median": 2.0,
+      "p90": 6.4,
+      "over10": 2
+     },
+     "v5": {
+      "n": 24,
+      "median": 8.5,
+      "p90": 45.9,
+      "over10": 10
+     },
+     "b_minus_stock": {
+      "points": 24,
+      "pictures": 12,
+      "median": -1.5,
+      "ci90": [
+       -12.2,
+       0.5
+      ],
+      "verdict": "cannot tell"
+     }
+    },
+    "upright/ankle/near": {
+     "stock": {
+      "n": 6,
+      "median": 25.5,
+      "p90": 87.4,
+      "over10": 4
+     },
+     "v7": {
+      "n": 6,
+      "median": 5.6,
+      "p90": 20.6,
+      "over10": 2
+     },
+     "a": {
+      "n": 6,
+      "median": 4.2,
+      "p90": 20.9,
+      "over10": 2
+     },
+     "b": {
+      "n": 6,
+      "median": 4.7,
+      "p90": 23.4,
+      "over10": 2
+     },
+     "c": {
+      "n": 6,
+      "median": 3.1,
+      "p90": 8.4,
+      "over10": 1
+     },
+     "v5": {
+      "n": 6,
+      "median": 27.3,
+      "p90": 65.8,
+      "over10": 5
+     },
+     "b_minus_stock": {
+      "points": 6,
+      "pictures": 3,
+      "median": -6.5,
+      "ci90": [
+       -31.0,
+       -6.5
+      ],
+      "verdict": "better"
+     }
+    },
+    "upright/ankle/rest": {
+     "stock": {
+      "n": 18,
+      "median": 2.1,
+      "p90": 54.0,
+      "over10": 6
+     },
+     "v7": {
+      "n": 18,
+      "median": 1.4,
+      "p90": 3.0,
+      "over10": 0
+     },
+     "a": {
+      "n": 18,
+      "median": 1.5,
+      "p90": 15.7,
+      "over10": 2
+     },
+     "b": {
+      "n": 18,
+      "median": 1.5,
+      "p90": 16.2,
+      "over10": 2
+     },
+     "c": {
+      "n": 18,
+      "median": 1.6,
+      "p90": 4.8,
+      "over10": 1
+     },
+     "v5": {
+      "n": 18,
+      "median": 3.8,
+      "p90": 44.9,
+      "over10": 5
+     },
+     "b_minus_stock": {
+      "points": 18,
+      "pictures": 9,
+      "median": 0.2,
+      "ci90": [
+       -16.2,
+       0.5
+      ],
+      "verdict": "cannot tell"
+     }
+    },
+    "upright/toe/all": {
+     "stock": {
+      "n": 0
+     },
+     "v7": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     },
+     "c": {
+      "n": 0
+     },
+     "v5": {
+      "n": 21,
+      "median": 16.8,
+      "p90": 53.5,
+      "over10": 14
+     },
+     "b_minus_stock": null
+    },
+    "upright/toe/near": {
+     "stock": {
+      "n": 0
+     },
+     "v7": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     },
+     "c": {
+      "n": 0
+     },
+     "v5": {
+      "n": 4,
+      "median": 23.8,
+      "p90": 42.2,
+      "over10": 3
+     },
+     "b_minus_stock": null
+    },
+    "upright/toe/rest": {
+     "stock": {
+      "n": 0
+     },
+     "v7": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     },
+     "c": {
+      "n": 0
+     },
+     "v5": {
+      "n": 17,
+      "median": 13.6,
+      "p90": 54.6,
+      "over10": 11
+     },
+     "b_minus_stock": null
+    },
+    "best/ankle/all": {
+     "stock": {
+      "n": 24,
+      "median": 6.0,
+      "p90": 72.4,
+      "over10": 10
+     },
+     "v7": {
+      "n": 24,
+      "median": 2.1,
+      "p90": 24.8,
+      "over10": 4
+     },
+     "a": {
+      "n": 24,
+      "median": 1.9,
+      "p90": 25.0,
+      "over10": 4
+     },
+     "b": {
+      "n": 24,
+      "median": 1.7,
+      "p90": 36.1,
+      "over10": 5
+     },
+     "c": {
+      "n": 24,
+      "median": 2.0,
+      "p90": 6.4,
+      "over10": 2
+     },
+     "v5": {
+      "n": 24,
+      "median": 6.9,
+      "p90": 71.6,
+      "over10": 10
+     },
+     "b_minus_stock": {
+      "points": 24,
+      "pictures": 12,
+      "median": -1.5,
+      "ci90": [
+       -8.0,
+       0.5
+      ],
+      "verdict": "cannot tell"
+     }
+    },
+    "best/ankle/near": {
+     "stock": {
+      "n": 6,
+      "median": 25.5,
+      "p90": 87.4,
+      "over10": 4
+     },
+     "v7": {
+      "n": 6,
+      "median": 5.6,
+      "p90": 20.6,
+      "over10": 2
+     },
+     "a": {
+      "n": 6,
+      "median": 4.2,
+      "p90": 20.9,
+      "over10": 2
+     },
+     "b": {
+      "n": 6,
+      "median": 4.7,
+      "p90": 23.4,
+      "over10": 2
+     },
+     "c": {
+      "n": 6,
+      "median": 3.1,
+      "p90": 8.4,
+      "over10": 1
+     },
+     "v5": {
+      "n": 6,
+      "median": 35.0,
+      "p90": 94.0,
+      "over10": 6
+     },
+     "b_minus_stock": {
+      "points": 6,
+      "pictures": 3,
+      "median": -6.5,
+      "ci90": [
+       -31.0,
+       -6.5
+      ],
+      "verdict": "better"
+     }
+    },
+    "best/ankle/rest": {
+     "stock": {
+      "n": 18,
+      "median": 2.1,
+      "p90": 48.8,
+      "over10": 6
+     },
+     "v7": {
+      "n": 18,
+      "median": 2.0,
+      "p90": 18.2,
+      "over10": 2
+     },
+     "a": {
+      "n": 18,
+      "median": 1.9,
+      "p90": 15.9,
+      "over10": 2
+     },
+     "b": {
+      "n": 18,
+      "median": 1.5,
+      "p90": 38.7,
+      "over10": 3
+     },
+     "c": {
+      "n": 18,
+      "median": 1.6,
+      "p90": 4.8,
+      "over10": 1
+     },
+     "v5": {
+      "n": 18,
+      "median": 3.6,
+      "p90": 33.4,
+      "over10": 4
+     },
+     "b_minus_stock": {
+      "points": 18,
+      "pictures": 9,
+      "median": 0.2,
+      "ci90": [
+       -8.0,
+       0.5
+      ],
+      "verdict": "cannot tell"
+     }
+    },
+    "best/toe/all": {
+     "stock": {
+      "n": 0
+     },
+     "v7": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     },
+     "c": {
+      "n": 0
+     },
+     "v5": {
+      "n": 21,
+      "median": 21.9,
+      "p90": 42.4,
+      "over10": 16
+     },
+     "b_minus_stock": null
+    },
+    "best/toe/near": {
+     "stock": {
+      "n": 0
+     },
+     "v7": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     },
+     "c": {
+      "n": 0
+     },
+     "v5": {
+      "n": 4,
+      "median": 28.4,
+      "p90": 43.8,
+      "over10": 4
+     },
+     "b_minus_stock": null
+    },
+    "best/toe/rest": {
+     "stock": {
+      "n": 0
+     },
+     "v7": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     },
+     "c": {
+      "n": 0
+     },
+     "v5": {
+      "n": 17,
+      "median": 16.5,
+      "p90": 35.3,
+      "over10": 12
+     },
+     "b_minus_stock": null
+    }
+   },
+   "B": {
+    "head": {
+     "stock": {
+      "n": 31,
+      "median": 7.8,
+      "p90": 26.1,
+      "over10": 7
+     },
+     "v7": {
+      "n": 31,
+      "median": 6.3,
+      "p90": 9.2,
+      "over10": 2
+     },
+     "a": {
+      "n": 31,
+      "median": 7.3,
+      "p90": 9.2,
+      "over10": 2
+     },
+     "b": {
+      "n": 31,
+      "median": 6.7,
+      "p90": 9.3,
+      "over10": 3
+     },
+     "c": {
+      "n": 31,
+      "median": 6.3,
+      "p90": 9.5,
+      "over10": 2
+     },
+     "v5": {
+      "n": 31,
+      "median": 7.8,
+      "p90": 12.5,
+      "over10": 6
+     },
+     "b_minus_stock": {
+      "points": 31,
+      "pictures": 31,
+      "median": -1.0,
+      "ci90": [
+       -1.2,
+       -0.3
+      ],
+      "verdict": "better"
+     }
+    },
+    "neck": {
+     "stock": {
+      "n": 0
+     },
+     "v7": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     },
+     "c": {
+      "n": 0
+     },
+     "v5": {
+      "n": 31,
+      "median": 4.7,
+      "p90": 11.3,
+      "over10": 6
+     },
+     "b_minus_stock": null
+    },
+    "arms": {
+     "stock": {
+      "n": 186,
+      "median": 5.0,
+      "p90": 46.2,
+      "over10": 71
+     },
+     "v7": {
+      "n": 186,
+      "median": 2.9,
+      "p90": 24.7,
+      "over10": 31
+     },
+     "a": {
+      "n": 186,
+      "median": 2.8,
+      "p90": 15.3,
+      "over10": 25
+     },
+     "b": {
+      "n": 186,
+      "median": 2.9,
+      "p90": 18.2,
+      "over10": 29
+     },
+     "c": {
+      "n": 186,
+      "median": 2.8,
+      "p90": 9.1,
+      "over10": 17
+     },
+     "v5": {
+      "n": 186,
+      "median": 4.4,
+      "p90": 46.1,
+      "over10": 64
+     },
+     "b_minus_stock": {
+      "points": 186,
+      "pictures": 31,
+      "median": -0.7,
+      "ci90": [
+       -1.2,
+       -0.1
+      ],
+      "verdict": "better"
+     }
+    },
+    "hips": {
+     "stock": {
+      "n": 62,
+      "median": 7.0,
+      "p90": 16.4,
+      "over10": 20
+     },
+     "v7": {
+      "n": 62,
+      "median": 4.5,
+      "p90": 10.8,
+      "over10": 11
+     },
+     "a": {
+      "n": 62,
+      "median": 4.9,
+      "p90": 10.8,
+      "over10": 7
+     },
+     "b": {
+      "n": 62,
+      "median": 4.9,
+      "p90": 11.0,
+      "over10": 8
+     },
+     "c": {
+      "n": 62,
+      "median": 4.6,
+      "p90": 8.7,
+      "over10": 5
+     },
+     "v5": {
+      "n": 62,
+      "median": 5.1,
+      "p90": 13.1,
+      "over10": 11
+     },
+     "b_minus_stock": {
+      "points": 62,
+      "pictures": 31,
+      "median": -0.7,
+      "ci90": [
+       -2.1,
+       0.3
+      ],
+      "verdict": "cannot tell"
+     }
+    },
+    "knees": {
+     "stock": {
+      "n": 62,
+      "median": 12.4,
+      "p90": 38.4,
+      "over10": 34
+     },
+     "v7": {
+      "n": 62,
+      "median": 3.0,
+      "p90": 8.0,
+      "over10": 3
+     },
+     "a": {
+      "n": 62,
+      "median": 3.5,
+      "p90": 9.5,
+      "over10": 6
+     },
+     "b": {
+      "n": 62,
+      "median": 3.5,
+      "p90": 9.8,
+      "over10": 6
+     },
+     "c": {
+      "n": 62,
+      "median": 2.8,
+      "p90": 7.0,
+      "over10": 2
+     },
+     "v5": {
+      "n": 62,
+      "median": 4.8,
+      "p90": 30.0,
+      "over10": 21
+     },
+     "b_minus_stock": {
+      "points": 62,
+      "pictures": 31,
+      "median": -5.0,
+      "ci90": [
+       -8.5,
+       -1.9
+      ],
+      "verdict": "better"
+     }
+    },
+    "ankles": {
+     "stock": {
+      "n": 14,
+      "median": 7.0,
+      "p90": 65.1,
+      "over10": 6
+     },
+     "v7": {
+      "n": 14,
+      "median": 3.5,
+      "p90": 9.6,
+      "over10": 1
+     },
+     "a": {
+      "n": 14,
+      "median": 3.8,
+      "p90": 31.2,
+      "over10": 2
+     },
+     "b": {
+      "n": 14,
+      "median": 4.1,
+      "p90": 30.7,
+      "over10": 2
+     },
+     "c": {
+      "n": 14,
+      "median": 5.0,
+      "p90": 30.4,
+      "over10": 2
+     },
+     "v5": {
+      "n": 14,
+      "median": 15.6,
+      "p90": 38.5,
+      "over10": 8
+     },
+     "b_minus_stock": {
+      "points": 14,
+      "pictures": 13,
+      "median": -4.5,
+      "ci90": [
+       -15.5,
+       0.2
+      ],
+      "verdict": "cannot tell"
+     }
+    },
+    "toes": {
+     "stock": {
+      "n": 0
+     },
+     "v7": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     },
+     "c": {
+      "n": 0
+     },
+     "v5": {
+      "n": 11,
+      "median": 15.4,
+      "p90": 38.2,
+      "over10": 8
+     },
+     "b_minus_stock": null
+    },
+    "shoulders_to_ankles": {
+     "stock": {
+      "n": 324,
+      "median": 6.6,
+      "p90": 38.9,
+      "over10": 131
+     },
+     "v7": {
+      "n": 324,
+      "median": 3.5,
+      "p90": 15.0,
+      "over10": 46
+     },
+     "a": {
+      "n": 324,
+      "median": 3.3,
+      "p90": 11.7,
+      "over10": 40
+     },
+     "b": {
+      "n": 324,
+      "median": 3.4,
+      "p90": 14.3,
+      "over10": 45
+     },
+     "c": {
+      "n": 324,
+      "median": 3.2,
+      "p90": 8.6,
+      "over10": 26
+     },
+     "v5": {
+      "n": 324,
+      "median": 4.7,
+      "p90": 32.3,
+      "over10": 104
+     },
+     "b_minus_stock": {
+      "points": 324,
+      "pictures": 31,
+      "median": -1.1,
+      "ci90": [
+       -2.3,
+       -0.5
+      ],
+      "verdict": "better"
+     }
+    }
+   },
+   "bunching": {
+    "wrists_and_ankles": {
+     "stock": {
+      "n": 76,
+      "median": 0.97,
+      "p10": 0.53,
+      "p90": 1.39
+     },
+     "v7": {
+      "n": 76,
+      "median": 0.98,
+      "p10": 0.9,
+      "p90": 1.23
+     },
+     "a": {
+      "n": 76,
+      "median": 0.99,
+      "p10": 0.79,
+      "p90": 1.3
+     },
+     "b": {
+      "n": 76,
+      "median": 0.99,
+      "p10": 0.76,
+      "p90": 1.22
+     },
+     "c": {
+      "n": 76,
+      "median": 1.01,
+      "p10": 0.87,
+      "p90": 1.18
+     },
+     "v5": {
+      "n": 76,
+      "median": 0.97,
+      "p10": 0.55,
+      "p90": 1.44
+     },
+     "pictures": 31
+    },
+    "wrists": {
+     "stock": {
+      "n": 62,
+      "median": 0.97,
+      "p10": 0.67,
+      "p90": 1.29
+     },
+     "v7": {
+      "n": 62,
+      "median": 0.98,
+      "p10": 0.9,
+      "p90": 1.26
+     },
+     "a": {
+      "n": 62,
+      "median": 0.97,
+      "p10": 0.85,
+      "p90": 1.3
+     },
+     "b": {
+      "n": 62,
+      "median": 0.98,
+      "p10": 0.77,
+      "p90": 1.21
+     },
+     "c": {
+      "n": 62,
+      "median": 1.0,
+      "p10": 0.89,
+      "p90": 1.22
+     },
+     "v5": {
+      "n": 62,
+      "median": 0.97,
+      "p10": 0.63,
+      "p90": 1.39
+     },
+     "pictures": 31
+    },
+    "ankles": {
+     "stock": {
+      "n": 14,
+      "median": 1.01,
+      "p10": 0.5,
+      "p90": 1.41
+     },
+     "v7": {
+      "n": 14,
+      "median": 1.09,
+      "p10": 0.93,
+      "p90": 1.2
+     },
+     "a": {
+      "n": 14,
+      "median": 1.1,
+      "p10": 0.68,
+      "p90": 1.25
+     },
+     "b": {
+      "n": 14,
+      "median": 1.08,
+      "p10": 0.67,
+      "p90": 1.21
+     },
+     "c": {
+      "n": 14,
+      "median": 1.09,
+      "p10": 0.69,
+      "p90": 1.13
+     },
+     "v5": {
+      "n": 14,
+      "median": 0.91,
+      "p10": 0.51,
+      "p90": 1.91
+     },
+     "pictures": 13
+    }
+   },
+   "missed": {
+    "stock/upright": [],
+    "stock/best": [],
+    "v7/upright": [],
+    "v7/best": [],
+    "a/upright": [],
+    "a/best": [],
+    "b/upright": [],
+    "b/best": [],
+    "c/upright": [],
+    "c/best": [],
+    "v5/upright": [],
+    "v5/best": []
+   },
+   "ankles_better_if_exchanged": {
+    "stock": [
+     "front_+008",
+     "front_+026"
+    ],
+    "v7": [],
+    "a": [],
+    "b": [],
+    "c": [],
+    "v5": [
+     "front_-020",
+     "front_-006",
+     "front_+004"
+    ]
+   },
+   "picked_score_upright": {
+    "stock": {
+     "median": 0.4,
+     "over_05": 12,
+     "n": 31
+    },
+    "v7": {
+     "median": 0.73,
+     "over_05": 30,
+     "n": 31
+    },
+    "a": {
+     "median": 0.69,
+     "over_05": 28,
+     "n": 31
+    },
+    "b": {
+     "median": 0.67,
+     "over_05": 28,
+     "n": 31
+    },
+    "c": {
+     "median": 0.62,
+     "over_05": 25,
+     "n": 31
+    },
+    "v5": {
+     "median": 0.6,
+     "over_05": 19,
+     "n": 31
+    }
+   }
+  },
+  "yamal": {
+   "what": "agreement with ViTPose, NOT truth; it favours every seven-clip run, whose labels came from the same model",
+   "pictures": 44,
+   "found": {
+    "stock": 44,
+    "v7": 44,
+    "a": 44,
+    "b": 44,
+    "c": 44,
+    "v5": 44
+   },
+   "kicker_over_05": {
+    "stock": 43,
+    "v7": 44,
+    "a": 44,
+    "b": 44,
+    "c": 44,
+    "v5": 36
+   },
+   "exchanged": {
+    "stock": 0,
+    "v7": 1,
+    "a": 1,
+    "b": 1,
+    "c": 0,
+    "v5": 22
+   },
+   "exchanged_by_view": {
+    "stock": {
+     "behind": "0 of 32",
+     "front": "0 of 12"
+    },
+    "v7": {
+     "behind": "1 of 32",
+     "front": "0 of 12"
+    },
+    "a": {
+     "behind": "1 of 32",
+     "front": "0 of 12"
+    },
+    "b": {
+     "behind": "1 of 32",
+     "front": "0 of 12"
+    },
+    "c": {
+     "behind": "0 of 32",
+     "front": "0 of 12"
+    },
+    "v5": {
+     "behind": "20 of 32",
+     "front": "2 of 12"
+    }
+   },
+   "exchanged_which": {
+    "v5": [
+     "yamal_1_00688",
+     "yamal_1_00734",
+     "yamal_1_00742",
+     "yamal_1_00762",
+     "yamal_3_01706",
+     "yamal_3_01778",
+     "yamal_3_01832",
+     "yamal_3_01882",
+     "yamal_4_02323",
+     "yamal_4_02343",
+     "yamal_6_02989",
+     "yamal_6_03055",
+     "yamal_6_03083",
+     "yamal_8_03659",
+     "yamal_8_03719",
+     "yamal_8_03737",
+     "yamal_8_03741",
+     "yamal_10_04218",
+     "yamal_10_04228",
+     "yamal_10_04276",
+     "yamal_11_04713",
+     "yamal_11_04747"
+    ],
+    "v7": [
+     "yamal_6_03083"
+    ],
+    "a": [
+     "yamal_6_03083"
+    ],
+    "b": [
+     "yamal_6_03083"
+    ]
+   },
+   "feet": {
+    "stock": {
+     "ankle_named": {
+      "n": 88,
+      "median": 1.2,
+      "p90": 24.5,
+      "over10": 13
+     },
+     "ankle_forgiven": {
+      "n": 88,
+      "median": 1.2,
+      "p90": 24.5,
+      "over10": 13
+     },
+     "ankle_best_of_both": {
+      "n": 88,
+      "median": 1.2,
+      "p90": 4.1,
+      "over10": 7
+     },
+     "toe_named": {
+      "n": 0
+     },
+     "toe_forgiven": {
+      "n": 0
+     },
+     "toe_best_of_both": {
+      "n": 0
+     }
+    },
+    "v7": {
+     "ankle_named": {
+      "n": 88,
+      "median": 0.8,
+      "p90": 5.0,
+      "over10": 8
+     },
+     "ankle_forgiven": {
+      "n": 88,
+      "median": 0.8,
+      "p90": 3.7,
+      "over10": 6
+     },
+     "ankle_best_of_both": {
+      "n": 88,
+      "median": 0.8,
+      "p90": 2.5,
+      "over10": 2
+     },
+     "toe_named": {
+      "n": 0
+     },
+     "toe_forgiven": {
+      "n": 0
+     },
+     "toe_best_of_both": {
+      "n": 0
+     }
+    },
+    "a": {
+     "ankle_named": {
+      "n": 88,
+      "median": 1.1,
+      "p90": 10.9,
+      "over10": 9
+     },
+     "ankle_forgiven": {
+      "n": 88,
+      "median": 1.1,
+      "p90": 4.0,
+      "over10": 7
+     },
+     "ankle_best_of_both": {
+      "n": 88,
+      "median": 1.0,
+      "p90": 3.4,
+      "over10": 4
+     },
+     "toe_named": {
+      "n": 0
+     },
+     "toe_forgiven": {
+      "n": 0
+     },
+     "toe_best_of_both": {
+      "n": 0
+     }
+    },
+    "b": {
+     "ankle_named": {
+      "n": 88,
+      "median": 1.0,
+      "p90": 26.8,
+      "over10": 11
+     },
+     "ankle_forgiven": {
+      "n": 88,
+      "median": 1.0,
+      "p90": 11.2,
+      "over10": 9
+     },
+     "ankle_best_of_both": {
+      "n": 88,
+      "median": 0.9,
+      "p90": 2.7,
+      "over10": 3
+     },
+     "toe_named": {
+      "n": 0
+     },
+     "toe_forgiven": {
+      "n": 0
+     },
+     "toe_best_of_both": {
+      "n": 0
+     }
+    },
+    "c": {
+     "ankle_named": {
+      "n": 88,
+      "median": 0.8,
+      "p90": 3.5,
+      "over10": 4
+     },
+     "ankle_forgiven": {
+      "n": 88,
+      "median": 0.8,
+      "p90": 3.5,
+      "over10": 4
+     },
+     "ankle_best_of_both": {
+      "n": 88,
+      "median": 0.8,
+      "p90": 2.8,
+      "over10": 2
+     },
+     "toe_named": {
+      "n": 0
+     },
+     "toe_forgiven": {
+      "n": 0
+     },
+     "toe_best_of_both": {
+      "n": 0
+     }
+    },
+    "v5": {
+     "ankle_named": {
+      "n": 88,
+      "median": 10.9,
+      "p90": 45.0,
+      "over10": 45
+     },
+     "ankle_forgiven": {
+      "n": 88,
+      "median": 1.4,
+      "p90": 20.2,
+      "over10": 18
+     },
+     "ankle_best_of_both": {
+      "n": 88,
+      "median": 1.2,
+      "p90": 8.9,
+      "over10": 9
+     },
+     "toe_named": {
+      "n": 80,
+      "median": 11.7,
+      "p90": 51.9,
+      "over10": 48
+     },
+     "toe_forgiven": {
+      "n": 80,
+      "median": 8.1,
+      "p90": 26.9,
+      "over10": 30
+     },
+     "toe_best_of_both": {
+      "n": 80,
+      "median": 7.1,
+      "p90": 15.2,
+      "over10": 24
+     }
+    }
+   },
+   "shoulders_to_ankles_forgiven": {
+    "stock": {
+     "n": 502,
+     "median": 1.2,
+     "p90": 6.2,
+     "over10": 35
+    },
+    "v7": {
+     "n": 502,
+     "median": 0.9,
+     "p90": 3.3,
+     "over10": 21
+    },
+    "a": {
+     "n": 502,
+     "median": 1.1,
+     "p90": 3.0,
+     "over10": 22
+    },
+    "b": {
+     "n": 502,
+     "median": 1.0,
+     "p90": 2.8,
+     "over10": 25
+    },
+    "c": {
+     "n": 502,
+     "median": 1.1,
+     "p90": 2.7,
+     "over10": 14
+    },
+    "v5": {
+     "n": 502,
+     "median": 1.4,
+     "p90": 7.9,
+     "over10": 43
+    }
+   },
+   "arms": {
+    "stock": {
+     "n": 238,
+     "median": 1.1,
+     "p90": 6.0,
+     "over10": 14
+    },
+    "v7": {
+     "n": 238,
+     "median": 0.9,
+     "p90": 2.2,
+     "over10": 2
+    },
+    "a": {
+     "n": 238,
+     "median": 1.0,
+     "p90": 2.5,
+     "over10": 4
+    },
+    "b": {
+     "n": 238,
+     "median": 0.9,
+     "p90": 2.4,
+     "over10": 2
+    },
+    "c": {
+     "n": 238,
+     "median": 1.0,
+     "p90": 2.6,
+     "over10": 4
+    },
+    "v5": {
+     "n": 238,
+     "median": 13.5,
+     "p90": 60.6,
+     "over10": 122
+    },
+    "b_minus_stock": {
+     "points": 238,
+     "pictures": 44,
+     "median": -0.2,
+     "ci90": [
+      -0.4,
+      -0.0
+     ],
+     "verdict": "better"
+    },
+    "b_minus_v7": {
+     "points": 238,
+     "pictures": 44,
+     "median": 0.0,
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "b_minus_a": {
+     "points": 238,
+     "pictures": 44,
+     "median": 0.0,
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "b_minus_c": {
+     "points": 238,
+     "pictures": 44,
+     "median": 0.0,
+     "ci90": [
+      -0.1,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "b_minus_v5": {
+     "points": 238,
+     "pictures": 44,
+     "median": -12.3,
+     "ci90": [
+      -19.9,
+      -1.1
+     ],
+     "verdict": "better"
+    }
+   },
+   "hips": {
+    "stock": {
+     "n": 88,
+     "median": 1.6,
+     "p90": 3.4,
+     "over10": 0
+    },
+    "v7": {
+     "n": 88,
+     "median": 1.1,
+     "p90": 2.8,
+     "over10": 1
+    },
+    "a": {
+     "n": 88,
+     "median": 1.1,
+     "p90": 2.4,
+     "over10": 1
+    },
+    "b": {
+     "n": 88,
+     "median": 1.1,
+     "p90": 2.4,
+     "over10": 1
+    },
+    "c": {
+     "n": 88,
+     "median": 1.4,
+     "p90": 2.2,
+     "over10": 0
+    },
+    "v5": {
+     "n": 88,
+     "median": 7.1,
+     "p90": 14.6,
+     "over10": 37
+    },
+    "b_minus_stock": {
+     "points": 88,
+     "pictures": 44,
+     "median": -0.6,
+     "ci90": [
+      -0.7,
+      -0.3
+     ],
+     "verdict": "better"
+    },
+    "b_minus_v7": {
+     "points": 88,
+     "pictures": 44,
+     "median": 0.0,
+     "ci90": [
+      -0.0,
+      0.2
+     ],
+     "verdict": "cannot tell"
+    },
+    "b_minus_a": {
+     "points": 88,
+     "pictures": 44,
+     "median": 0.0,
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "b_minus_c": {
+     "points": 88,
+     "pictures": 44,
+     "median": -0.1,
+     "ci90": [
+      -0.3,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "b_minus_v5": {
+     "points": 88,
+     "pictures": 44,
+     "median": -6.0,
+     "ci90": [
+      -9.5,
+      -1.0
+     ],
+     "verdict": "better"
+    }
+   },
+   "knees": {
+    "stock": {
+     "n": 88,
+     "median": 1.6,
+     "p90": 9.2,
+     "over10": 8
+    },
+    "v7": {
+     "n": 88,
+     "median": 1.0,
+     "p90": 10.7,
+     "over10": 10
+    },
+    "a": {
+     "n": 88,
+     "median": 1.2,
+     "p90": 6.0,
+     "over10": 7
+    },
+    "b": {
+     "n": 88,
+     "median": 1.1,
+     "p90": 11.7,
+     "over10": 10
+    },
+    "c": {
+     "n": 88,
+     "median": 1.2,
+     "p90": 4.6,
+     "over10": 6
+    },
+    "v5": {
+     "n": 88,
+     "median": 6.9,
+     "p90": 29.6,
+     "over10": 38
+    },
+    "b_minus_stock": {
+     "points": 88,
+     "pictures": 44,
+     "median": -0.3,
+     "ci90": [
+      -0.8,
+      0.2
+     ],
+     "verdict": "cannot tell"
+    },
+    "b_minus_v7": {
+     "points": 88,
+     "pictures": 44,
+     "median": 0.0,
+     "ci90": [
+      -0.1,
+      0.1
+     ],
+     "verdict": "cannot tell"
+    },
+    "b_minus_a": {
+     "points": 88,
+     "pictures": 44,
+     "median": 0.0,
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "b_minus_c": {
+     "points": 88,
+     "pictures": 44,
+     "median": 0.0,
+     "ci90": [
+      -0.0,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "b_minus_v5": {
+     "points": 88,
+     "pictures": 44,
+     "median": -3.6,
+     "ci90": [
+      -8.8,
+      -0.7
+     ],
+     "verdict": "better"
+    }
+   },
+   "ankles": {
+    "stock": {
+     "n": 88,
+     "median": 1.2,
+     "p90": 24.5,
+     "over10": 13
+    },
+    "v7": {
+     "n": 88,
+     "median": 0.8,
+     "p90": 5.0,
+     "over10": 8
+    },
+    "a": {
+     "n": 88,
+     "median": 1.1,
+     "p90": 10.9,
+     "over10": 9
+    },
+    "b": {
+     "n": 88,
+     "median": 1.0,
+     "p90": 26.8,
+     "over10": 11
+    },
+    "c": {
+     "n": 88,
+     "median": 0.8,
+     "p90": 3.5,
+     "over10": 4
+    },
+    "v5": {
+     "n": 88,
+     "median": 10.9,
+     "p90": 45.0,
+     "over10": 45
+    },
+    "b_minus_stock": {
+     "points": 88,
+     "pictures": 44,
+     "median": -0.2,
+     "ci90": [
+      -0.5,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "b_minus_v7": {
+     "points": 88,
+     "pictures": 44,
+     "median": 0.0,
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "b_minus_a": {
+     "points": 88,
+     "pictures": 44,
+     "median": 0.0,
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "b_minus_c": {
+     "points": 88,
+     "pictures": 44,
+     "median": 0.0,
+     "ci90": [
+      0.0,
+      0.1
+     ],
+     "verdict": "cannot tell"
+    },
+    "b_minus_v5": {
+     "points": 88,
+     "pictures": 44,
+     "median": -2.4,
+     "ci90": [
+      -10.9,
+      -0.7
+     ],
+     "verdict": "better"
+    }
+   },
+   "toes": {
+    "stock": {
+     "n": 0
+    },
+    "v7": {
+     "n": 0
+    },
+    "a": {
+     "n": 0
+    },
+    "b": {
+     "n": 0
+    },
+    "c": {
+     "n": 0
+    },
+    "v5": {
+     "n": 80,
+     "median": 11.7,
+     "p90": 51.9,
+     "over10": 48
+    },
+    "b_minus_stock": null,
+    "b_minus_v7": null,
+    "b_minus_a": null,
+    "b_minus_c": null,
+    "b_minus_v5": null
+   },
+   "shoulders_to_ankles": {
+    "stock": {
+     "n": 502,
+     "median": 1.2,
+     "p90": 6.2,
+     "over10": 35
+    },
+    "v7": {
+     "n": 502,
+     "median": 0.9,
+     "p90": 2.8,
+     "over10": 21
+    },
+    "a": {
+     "n": 502,
+     "median": 1.1,
+     "p90": 2.8,
+     "over10": 21
+    },
+    "b": {
+     "n": 502,
+     "median": 1.0,
+     "p90": 2.8,
+     "over10": 24
+    },
+    "c": {
+     "n": 502,
+     "median": 1.1,
+     "p90": 2.7,
+     "over10": 14
+    },
+    "v5": {
+     "n": 502,
+     "median": 8.2,
+     "p90": 54.4,
+     "over10": 242
+    },
+    "b_minus_stock": {
+     "points": 502,
+     "pictures": 44,
+     "median": -0.3,
+     "ci90": [
+      -0.5,
+      -0.2
+     ],
+     "verdict": "better"
+    },
+    "b_minus_v7": {
+     "points": 502,
+     "pictures": 44,
+     "median": 0.0,
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "b_minus_a": {
+     "points": 502,
+     "pictures": 44,
+     "median": 0.0,
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "b_minus_c": {
+     "points": 502,
+     "pictures": 44,
+     "median": 0.0,
+     "ci90": [
+      -0.0,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "b_minus_v5": {
+     "points": 502,
+     "pictures": 44,
+     "median": -5.1,
+     "ci90": [
+      -11.6,
+      -1.0
+     ],
+     "verdict": "better"
+    }
+   }
+  },
+  "found": {
+   "stock": {
+    "any_person_over_05": 27,
+    "kicker_over_05": 25,
+    "kicker_found_over_005": 29
+   },
+   "v7": {
+    "any_person_over_05": 29,
+    "kicker_over_05": 29,
+    "kicker_found_over_005": 30
+   },
+   "a": {
+    "any_person_over_05": 29,
+    "kicker_over_05": 29,
+    "kicker_found_over_005": 30
+   },
+   "b": {
+    "any_person_over_05": 29,
+    "kicker_over_05": 29,
+    "kicker_found_over_005": 30
+   },
+   "c": {
+    "any_person_over_05": 27,
+    "kicker_over_05": 27,
+    "kicker_found_over_005": 30
+   },
+   "v5": {
+    "any_person_over_05": 25,
+    "kicker_over_05": 25,
+    "kicker_found_over_005": 30
+   }
+  },
+  "against_run_C": {
+   "pulisic_ankles_hand": {
+    "v7": {
+     "points": 24,
+     "pictures": 12,
+     "median": 0.0,
+     "ci90": [
+      0.0,
+      0.4
+     ],
+     "verdict": "cannot tell"
+    },
+    "a": {
+     "points": 24,
+     "pictures": 12,
+     "median": 0.0,
+     "ci90": [
+      -0.1,
+      0.4
+     ],
+     "verdict": "cannot tell"
+    }
+   },
+   "pulisic_shoulders_to_ankles": {
+    "v7": {
+     "points": 324,
+     "pictures": 31,
+     "median": 0.0,
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "a": {
+     "points": 324,
+     "pictures": 31,
+     "median": 0.0,
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    }
+   }
+  }
+ },
+ "c": {
+  "measure": {
+   "units": "% of his height (head centre to ankles); bunching: fraction of the labelled distance from the hip centre, 1 = right",
+   "rule": "detection picked by its own box, IoU >= 0.3 with his box, highest score",
+   "A": {
+    "upright/ankle/all": {
+     "stock": {
+      "n": 24,
+      "median": 4.0,
+      "p90": 72.4,
+      "over10": 10
+     },
+     "v7": {
+      "n": 24,
+      "median": 1.6,
+      "p90": 7.8,
+      "over10": 2
+     },
+     "a": {
+      "n": 24,
+      "median": 1.7,
+      "p90": 25.0,
+      "over10": 4
+     },
+     "b": {
+      "n": 24,
+      "median": 1.7,
+      "p90": 26.2,
+      "over10": 4
+     },
+     "c": {
+      "n": 24,
+      "median": 2.0,
+      "p90": 6.4,
+      "over10": 2
+     },
+     "v5": {
+      "n": 24,
+      "median": 8.5,
+      "p90": 45.9,
+      "over10": 10
+     },
+     "c_minus_stock": {
+      "points": 24,
+      "pictures": 12,
+      "median": -2.1,
+      "ci90": [
+       -16.6,
+       0.0
+      ],
+      "verdict": "cannot tell"
+     }
+    },
+    "upright/ankle/near": {
+     "stock": {
+      "n": 6,
+      "median": 25.5,
+      "p90": 87.4,
+      "over10": 4
+     },
+     "v7": {
+      "n": 6,
+      "median": 5.6,
+      "p90": 20.6,
+      "over10": 2
+     },
+     "a": {
+      "n": 6,
+      "median": 4.2,
+      "p90": 20.9,
+      "over10": 2
+     },
+     "b": {
+      "n": 6,
+      "median": 4.7,
+      "p90": 23.4,
+      "over10": 2
+     },
+     "c": {
+      "n": 6,
+      "median": 3.1,
+      "p90": 8.4,
+      "over10": 1
+     },
+     "v5": {
+      "n": 6,
+      "median": 27.3,
+      "p90": 65.8,
+      "over10": 5
+     },
+     "c_minus_stock": {
+      "points": 6,
+      "pictures": 3,
+      "median": -18.5,
+      "ci90": [
+       -35.9,
+       -18.5
+      ],
+      "verdict": "better"
+     }
+    },
+    "upright/ankle/rest": {
+     "stock": {
+      "n": 18,
+      "median": 2.1,
+      "p90": 54.0,
+      "over10": 6
+     },
+     "v7": {
+      "n": 18,
+      "median": 1.4,
+      "p90": 3.0,
+      "over10": 0
+     },
+     "a": {
+      "n": 18,
+      "median": 1.5,
+      "p90": 15.7,
+      "over10": 2
+     },
+     "b": {
+      "n": 18,
+      "median": 1.5,
+      "p90": 16.2,
+      "over10": 2
+     },
+     "c": {
+      "n": 18,
+      "median": 1.6,
+      "p90": 4.8,
+      "over10": 1
+     },
+     "v5": {
+      "n": 18,
+      "median": 3.8,
+      "p90": 44.9,
+      "over10": 5
+     },
+     "c_minus_stock": {
+      "points": 18,
+      "pictures": 9,
+      "median": -1.2,
+      "ci90": [
+       -16.6,
+       0.0
+      ],
+      "verdict": "cannot tell"
+     }
+    },
+    "upright/toe/all": {
+     "stock": {
+      "n": 0
+     },
+     "v7": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     },
+     "c": {
+      "n": 0
+     },
+     "v5": {
+      "n": 21,
+      "median": 16.8,
+      "p90": 53.5,
+      "over10": 14
+     },
+     "c_minus_stock": null
+    },
+    "upright/toe/near": {
+     "stock": {
+      "n": 0
+     },
+     "v7": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     },
+     "c": {
+      "n": 0
+     },
+     "v5": {
+      "n": 4,
+      "median": 23.8,
+      "p90": 42.2,
+      "over10": 3
+     },
+     "c_minus_stock": null
+    },
+    "upright/toe/rest": {
+     "stock": {
+      "n": 0
+     },
+     "v7": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     },
+     "c": {
+      "n": 0
+     },
+     "v5": {
+      "n": 17,
+      "median": 13.6,
+      "p90": 54.6,
+      "over10": 11
+     },
+     "c_minus_stock": null
+    },
+    "best/ankle/all": {
+     "stock": {
+      "n": 24,
+      "median": 6.0,
+      "p90": 72.4,
+      "over10": 10
+     },
+     "v7": {
+      "n": 24,
+      "median": 2.1,
+      "p90": 24.8,
+      "over10": 4
+     },
+     "a": {
+      "n": 24,
+      "median": 1.9,
+      "p90": 25.0,
+      "over10": 4
+     },
+     "b": {
+      "n": 24,
+      "median": 1.7,
+      "p90": 36.1,
+      "over10": 5
+     },
+     "c": {
+      "n": 24,
+      "median": 2.0,
+      "p90": 6.4,
+      "over10": 2
+     },
+     "v5": {
+      "n": 24,
+      "median": 6.9,
+      "p90": 71.6,
+      "over10": 10
+     },
+     "c_minus_stock": {
+      "points": 24,
+      "pictures": 12,
+      "median": -4.5,
+      "ci90": [
+       -9.7,
+       0.0
+      ],
+      "verdict": "cannot tell"
+     }
+    },
+    "best/ankle/near": {
+     "stock": {
+      "n": 6,
+      "median": 25.5,
+      "p90": 87.4,
+      "over10": 4
+     },
+     "v7": {
+      "n": 6,
+      "median": 5.6,
+      "p90": 20.6,
+      "over10": 2
+     },
+     "a": {
+      "n": 6,
+      "median": 4.2,
+      "p90": 20.9,
+      "over10": 2
+     },
+     "b": {
+      "n": 6,
+      "median": 4.7,
+      "p90": 23.4,
+      "over10": 2
+     },
+     "c": {
+      "n": 6,
+      "median": 3.1,
+      "p90": 8.4,
+      "over10": 1
+     },
+     "v5": {
+      "n": 6,
+      "median": 35.0,
+      "p90": 94.0,
+      "over10": 6
+     },
+     "c_minus_stock": {
+      "points": 6,
+      "pictures": 3,
+      "median": -18.5,
+      "ci90": [
+       -35.9,
+       -18.5
+      ],
+      "verdict": "better"
+     }
+    },
+    "best/ankle/rest": {
+     "stock": {
+      "n": 18,
+      "median": 2.1,
+      "p90": 48.8,
+      "over10": 6
+     },
+     "v7": {
+      "n": 18,
+      "median": 2.0,
+      "p90": 18.2,
+      "over10": 2
+     },
+     "a": {
+      "n": 18,
+      "median": 1.9,
+      "p90": 15.9,
+      "over10": 2
+     },
+     "b": {
+      "n": 18,
+      "median": 1.5,
+      "p90": 38.7,
+      "over10": 3
+     },
+     "c": {
+      "n": 18,
+      "median": 1.6,
+      "p90": 4.8,
+      "over10": 1
+     },
+     "v5": {
+      "n": 18,
+      "median": 3.6,
+      "p90": 33.4,
+      "over10": 4
+     },
+     "c_minus_stock": {
+      "points": 18,
+      "pictures": 9,
+      "median": -1.2,
+      "ci90": [
+       -9.4,
+       0.0
+      ],
+      "verdict": "cannot tell"
+     }
+    },
+    "best/toe/all": {
+     "stock": {
+      "n": 0
+     },
+     "v7": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     },
+     "c": {
+      "n": 0
+     },
+     "v5": {
+      "n": 21,
+      "median": 21.9,
+      "p90": 42.4,
+      "over10": 16
+     },
+     "c_minus_stock": null
+    },
+    "best/toe/near": {
+     "stock": {
+      "n": 0
+     },
+     "v7": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     },
+     "c": {
+      "n": 0
+     },
+     "v5": {
+      "n": 4,
+      "median": 28.4,
+      "p90": 43.8,
+      "over10": 4
+     },
+     "c_minus_stock": null
+    },
+    "best/toe/rest": {
+     "stock": {
+      "n": 0
+     },
+     "v7": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     },
+     "c": {
+      "n": 0
+     },
+     "v5": {
+      "n": 17,
+      "median": 16.5,
+      "p90": 35.3,
+      "over10": 12
+     },
+     "c_minus_stock": null
+    }
+   },
+   "B": {
+    "head": {
+     "stock": {
+      "n": 31,
+      "median": 7.8,
+      "p90": 26.1,
+      "over10": 7
+     },
+     "v7": {
+      "n": 31,
+      "median": 6.3,
+      "p90": 9.2,
+      "over10": 2
+     },
+     "a": {
+      "n": 31,
+      "median": 7.3,
+      "p90": 9.2,
+      "over10": 2
+     },
+     "b": {
+      "n": 31,
+      "median": 6.7,
+      "p90": 9.3,
+      "over10": 3
+     },
+     "c": {
+      "n": 31,
+      "median": 6.3,
+      "p90": 9.5,
+      "over10": 2
+     },
+     "v5": {
+      "n": 31,
+      "median": 7.8,
+      "p90": 12.5,
+      "over10": 6
+     },
+     "c_minus_stock": {
+      "points": 31,
+      "pictures": 31,
+      "median": -0.6,
+      "ci90": [
+       -1.7,
+       -0.3
+      ],
+      "verdict": "better"
+     }
+    },
+    "neck": {
+     "stock": {
+      "n": 0
+     },
+     "v7": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     },
+     "c": {
+      "n": 0
+     },
+     "v5": {
+      "n": 31,
+      "median": 4.7,
+      "p90": 11.3,
+      "over10": 6
+     },
+     "c_minus_stock": null
+    },
+    "arms": {
+     "stock": {
+      "n": 186,
+      "median": 5.0,
+      "p90": 46.2,
+      "over10": 71
+     },
+     "v7": {
+      "n": 186,
+      "median": 2.9,
+      "p90": 24.7,
+      "over10": 31
+     },
+     "a": {
+      "n": 186,
+      "median": 2.8,
+      "p90": 15.3,
+      "over10": 25
+     },
+     "b": {
+      "n": 186,
+      "median": 2.9,
+      "p90": 18.2,
+      "over10": 29
+     },
+     "c": {
+      "n": 186,
+      "median": 2.8,
+      "p90": 9.1,
+      "over10": 17
+     },
+     "v5": {
+      "n": 186,
+      "median": 4.4,
+      "p90": 46.1,
+      "over10": 64
+     },
+     "c_minus_stock": {
+      "points": 186,
+      "pictures": 31,
+      "median": -1.1,
+      "ci90": [
+       -3.2,
+       -0.5
+      ],
+      "verdict": "better"
+     }
+    },
+    "hips": {
+     "stock": {
+      "n": 62,
+      "median": 7.0,
+      "p90": 16.4,
+      "over10": 20
+     },
+     "v7": {
+      "n": 62,
+      "median": 4.5,
+      "p90": 10.8,
+      "over10": 11
+     },
+     "a": {
+      "n": 62,
+      "median": 4.9,
+      "p90": 10.8,
+      "over10": 7
+     },
+     "b": {
+      "n": 62,
+      "median": 4.9,
+      "p90": 11.0,
+      "over10": 8
+     },
+     "c": {
+      "n": 62,
+      "median": 4.6,
+      "p90": 8.7,
+      "over10": 5
+     },
+     "v5": {
+      "n": 62,
+      "median": 5.1,
+      "p90": 13.1,
+      "over10": 11
+     },
+     "c_minus_stock": {
+      "points": 62,
+      "pictures": 31,
+      "median": -1.2,
+      "ci90": [
+       -2.8,
+       -0.5
+      ],
+      "verdict": "better"
+     }
+    },
+    "knees": {
+     "stock": {
+      "n": 62,
+      "median": 12.4,
+      "p90": 38.4,
+      "over10": 34
+     },
+     "v7": {
+      "n": 62,
+      "median": 3.0,
+      "p90": 8.0,
+      "over10": 3
+     },
+     "a": {
+      "n": 62,
+      "median": 3.5,
+      "p90": 9.5,
+      "over10": 6
+     },
+     "b": {
+      "n": 62,
+      "median": 3.5,
+      "p90": 9.8,
+      "over10": 6
+     },
+     "c": {
+      "n": 62,
+      "median": 2.8,
+      "p90": 7.0,
+      "over10": 2
+     },
+     "v5": {
+      "n": 62,
+      "median": 4.8,
+      "p90": 30.0,
+      "over10": 21
+     },
+     "c_minus_stock": {
+      "points": 62,
+      "pictures": 31,
+      "median": -8.5,
+      "ci90": [
+       -15.7,
+       -2.3
+      ],
+      "verdict": "better"
+     }
+    },
+    "ankles": {
+     "stock": {
+      "n": 14,
+      "median": 7.0,
+      "p90": 65.1,
+      "over10": 6
+     },
+     "v7": {
+      "n": 14,
+      "median": 3.5,
+      "p90": 9.6,
+      "over10": 1
+     },
+     "a": {
+      "n": 14,
+      "median": 3.8,
+      "p90": 31.2,
+      "over10": 2
+     },
+     "b": {
+      "n": 14,
+      "median": 4.1,
+      "p90": 30.7,
+      "over10": 2
+     },
+     "c": {
+      "n": 14,
+      "median": 5.0,
+      "p90": 30.4,
+      "over10": 2
+     },
+     "v5": {
+      "n": 14,
+      "median": 15.6,
+      "p90": 38.5,
+      "over10": 8
+     },
+     "c_minus_stock": {
+      "points": 14,
+      "pictures": 13,
+      "median": -4.2,
+      "ci90": [
+       -13.7,
+       0.4
+      ],
+      "verdict": "cannot tell"
+     }
+    },
+    "toes": {
+     "stock": {
+      "n": 0
+     },
+     "v7": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     },
+     "c": {
+      "n": 0
+     },
+     "v5": {
+      "n": 11,
+      "median": 15.4,
+      "p90": 38.2,
+      "over10": 8
+     },
+     "c_minus_stock": null
+    },
+    "shoulders_to_ankles": {
+     "stock": {
+      "n": 324,
+      "median": 6.6,
+      "p90": 38.9,
+      "over10": 131
+     },
+     "v7": {
+      "n": 324,
+      "median": 3.5,
+      "p90": 15.0,
+      "over10": 46
+     },
+     "a": {
+      "n": 324,
+      "median": 3.3,
+      "p90": 11.7,
+      "over10": 40
+     },
+     "b": {
+      "n": 324,
+      "median": 3.4,
+      "p90": 14.3,
+      "over10": 45
+     },
+     "c": {
+      "n": 324,
+      "median": 3.2,
+      "p90": 8.6,
+      "over10": 26
+     },
+     "v5": {
+      "n": 324,
+      "median": 4.7,
+      "p90": 32.3,
+      "over10": 104
+     },
+     "c_minus_stock": {
+      "points": 324,
+      "pictures": 31,
+      "median": -1.9,
+      "ci90": [
+       -4.1,
+       -0.9
+      ],
+      "verdict": "better"
+     }
+    }
+   },
+   "bunching": {
+    "wrists_and_ankles": {
+     "stock": {
+      "n": 76,
+      "median": 0.97,
+      "p10": 0.53,
+      "p90": 1.39
+     },
+     "v7": {
+      "n": 76,
+      "median": 0.98,
+      "p10": 0.9,
+      "p90": 1.23
+     },
+     "a": {
+      "n": 76,
+      "median": 0.99,
+      "p10": 0.79,
+      "p90": 1.3
+     },
+     "b": {
+      "n": 76,
+      "median": 0.99,
+      "p10": 0.76,
+      "p90": 1.22
+     },
+     "c": {
+      "n": 76,
+      "median": 1.01,
+      "p10": 0.87,
+      "p90": 1.18
+     },
+     "v5": {
+      "n": 76,
+      "median": 0.97,
+      "p10": 0.55,
+      "p90": 1.44
+     },
+     "pictures": 31
+    },
+    "wrists": {
+     "stock": {
+      "n": 62,
+      "median": 0.97,
+      "p10": 0.67,
+      "p90": 1.29
+     },
+     "v7": {
+      "n": 62,
+      "median": 0.98,
+      "p10": 0.9,
+      "p90": 1.26
+     },
+     "a": {
+      "n": 62,
+      "median": 0.97,
+      "p10": 0.85,
+      "p90": 1.3
+     },
+     "b": {
+      "n": 62,
+      "median": 0.98,
+      "p10": 0.77,
+      "p90": 1.21
+     },
+     "c": {
+      "n": 62,
+      "median": 1.0,
+      "p10": 0.89,
+      "p90": 1.22
+     },
+     "v5": {
+      "n": 62,
+      "median": 0.97,
+      "p10": 0.63,
+      "p90": 1.39
+     },
+     "pictures": 31
+    },
+    "ankles": {
+     "stock": {
+      "n": 14,
+      "median": 1.01,
+      "p10": 0.5,
+      "p90": 1.41
+     },
+     "v7": {
+      "n": 14,
+      "median": 1.09,
+      "p10": 0.93,
+      "p90": 1.2
+     },
+     "a": {
+      "n": 14,
+      "median": 1.1,
+      "p10": 0.68,
+      "p90": 1.25
+     },
+     "b": {
+      "n": 14,
+      "median": 1.08,
+      "p10": 0.67,
+      "p90": 1.21
+     },
+     "c": {
+      "n": 14,
+      "median": 1.09,
+      "p10": 0.69,
+      "p90": 1.13
+     },
+     "v5": {
+      "n": 14,
+      "median": 0.91,
+      "p10": 0.51,
+      "p90": 1.91
+     },
+     "pictures": 13
+    }
+   },
+   "missed": {
+    "stock/upright": [],
+    "stock/best": [],
+    "v7/upright": [],
+    "v7/best": [],
+    "a/upright": [],
+    "a/best": [],
+    "b/upright": [],
+    "b/best": [],
+    "c/upright": [],
+    "c/best": [],
+    "v5/upright": [],
+    "v5/best": []
+   },
+   "ankles_better_if_exchanged": {
+    "stock": [
+     "front_+008",
+     "front_+026"
+    ],
+    "v7": [],
+    "a": [],
+    "b": [],
+    "c": [],
+    "v5": [
+     "front_-020",
+     "front_-006",
+     "front_+004"
+    ]
+   },
+   "picked_score_upright": {
+    "stock": {
+     "median": 0.4,
+     "over_05": 12,
+     "n": 31
+    },
+    "v7": {
+     "median": 0.73,
+     "over_05": 30,
+     "n": 31
+    },
+    "a": {
+     "median": 0.69,
+     "over_05": 28,
+     "n": 31
+    },
+    "b": {
+     "median": 0.67,
+     "over_05": 28,
+     "n": 31
+    },
+    "c": {
+     "median": 0.62,
+     "over_05": 25,
+     "n": 31
+    },
+    "v5": {
+     "median": 0.6,
+     "over_05": 19,
+     "n": 31
+    }
+   }
+  },
+  "yamal": {
+   "what": "agreement with ViTPose, NOT truth; it favours every seven-clip run, whose labels came from the same model",
+   "pictures": 44,
+   "found": {
+    "stock": 44,
+    "v7": 44,
+    "a": 44,
+    "b": 44,
+    "c": 44,
+    "v5": 44
+   },
+   "kicker_over_05": {
+    "stock": 43,
+    "v7": 44,
+    "a": 44,
+    "b": 44,
+    "c": 44,
+    "v5": 36
+   },
+   "exchanged": {
+    "stock": 0,
+    "v7": 1,
+    "a": 1,
+    "b": 1,
+    "c": 0,
+    "v5": 22
+   },
+   "exchanged_by_view": {
+    "stock": {
+     "behind": "0 of 32",
+     "front": "0 of 12"
+    },
+    "v7": {
+     "behind": "1 of 32",
+     "front": "0 of 12"
+    },
+    "a": {
+     "behind": "1 of 32",
+     "front": "0 of 12"
+    },
+    "b": {
+     "behind": "1 of 32",
+     "front": "0 of 12"
+    },
+    "c": {
+     "behind": "0 of 32",
+     "front": "0 of 12"
+    },
+    "v5": {
+     "behind": "20 of 32",
+     "front": "2 of 12"
+    }
+   },
+   "exchanged_which": {
+    "v5": [
+     "yamal_1_00688",
+     "yamal_1_00734",
+     "yamal_1_00742",
+     "yamal_1_00762",
+     "yamal_3_01706",
+     "yamal_3_01778",
+     "yamal_3_01832",
+     "yamal_3_01882",
+     "yamal_4_02323",
+     "yamal_4_02343",
+     "yamal_6_02989",
+     "yamal_6_03055",
+     "yamal_6_03083",
+     "yamal_8_03659",
+     "yamal_8_03719",
+     "yamal_8_03737",
+     "yamal_8_03741",
+     "yamal_10_04218",
+     "yamal_10_04228",
+     "yamal_10_04276",
+     "yamal_11_04713",
+     "yamal_11_04747"
+    ],
+    "v7": [
+     "yamal_6_03083"
+    ],
+    "a": [
+     "yamal_6_03083"
+    ],
+    "b": [
+     "yamal_6_03083"
+    ]
+   },
+   "feet": {
+    "stock": {
+     "ankle_named": {
+      "n": 88,
+      "median": 1.2,
+      "p90": 24.5,
+      "over10": 13
+     },
+     "ankle_forgiven": {
+      "n": 88,
+      "median": 1.2,
+      "p90": 24.5,
+      "over10": 13
+     },
+     "ankle_best_of_both": {
+      "n": 88,
+      "median": 1.2,
+      "p90": 4.1,
+      "over10": 7
+     },
+     "toe_named": {
+      "n": 0
+     },
+     "toe_forgiven": {
+      "n": 0
+     },
+     "toe_best_of_both": {
+      "n": 0
+     }
+    },
+    "v7": {
+     "ankle_named": {
+      "n": 88,
+      "median": 0.8,
+      "p90": 5.0,
+      "over10": 8
+     },
+     "ankle_forgiven": {
+      "n": 88,
+      "median": 0.8,
+      "p90": 3.7,
+      "over10": 6
+     },
+     "ankle_best_of_both": {
+      "n": 88,
+      "median": 0.8,
+      "p90": 2.5,
+      "over10": 2
+     },
+     "toe_named": {
+      "n": 0
+     },
+     "toe_forgiven": {
+      "n": 0
+     },
+     "toe_best_of_both": {
+      "n": 0
+     }
+    },
+    "a": {
+     "ankle_named": {
+      "n": 88,
+      "median": 1.1,
+      "p90": 10.9,
+      "over10": 9
+     },
+     "ankle_forgiven": {
+      "n": 88,
+      "median": 1.1,
+      "p90": 4.0,
+      "over10": 7
+     },
+     "ankle_best_of_both": {
+      "n": 88,
+      "median": 1.0,
+      "p90": 3.4,
+      "over10": 4
+     },
+     "toe_named": {
+      "n": 0
+     },
+     "toe_forgiven": {
+      "n": 0
+     },
+     "toe_best_of_both": {
+      "n": 0
+     }
+    },
+    "b": {
+     "ankle_named": {
+      "n": 88,
+      "median": 1.0,
+      "p90": 26.8,
+      "over10": 11
+     },
+     "ankle_forgiven": {
+      "n": 88,
+      "median": 1.0,
+      "p90": 11.2,
+      "over10": 9
+     },
+     "ankle_best_of_both": {
+      "n": 88,
+      "median": 0.9,
+      "p90": 2.7,
+      "over10": 3
+     },
+     "toe_named": {
+      "n": 0
+     },
+     "toe_forgiven": {
+      "n": 0
+     },
+     "toe_best_of_both": {
+      "n": 0
+     }
+    },
+    "c": {
+     "ankle_named": {
+      "n": 88,
+      "median": 0.8,
+      "p90": 3.5,
+      "over10": 4
+     },
+     "ankle_forgiven": {
+      "n": 88,
+      "median": 0.8,
+      "p90": 3.5,
+      "over10": 4
+     },
+     "ankle_best_of_both": {
+      "n": 88,
+      "median": 0.8,
+      "p90": 2.8,
+      "over10": 2
+     },
+     "toe_named": {
+      "n": 0
+     },
+     "toe_forgiven": {
+      "n": 0
+     },
+     "toe_best_of_both": {
+      "n": 0
+     }
+    },
+    "v5": {
+     "ankle_named": {
+      "n": 88,
+      "median": 10.9,
+      "p90": 45.0,
+      "over10": 45
+     },
+     "ankle_forgiven": {
+      "n": 88,
+      "median": 1.4,
+      "p90": 20.2,
+      "over10": 18
+     },
+     "ankle_best_of_both": {
+      "n": 88,
+      "median": 1.2,
+      "p90": 8.9,
+      "over10": 9
+     },
+     "toe_named": {
+      "n": 80,
+      "median": 11.7,
+      "p90": 51.9,
+      "over10": 48
+     },
+     "toe_forgiven": {
+      "n": 80,
+      "median": 8.1,
+      "p90": 26.9,
+      "over10": 30
+     },
+     "toe_best_of_both": {
+      "n": 80,
+      "median": 7.1,
+      "p90": 15.2,
+      "over10": 24
+     }
+    }
+   },
+   "shoulders_to_ankles_forgiven": {
+    "stock": {
+     "n": 502,
+     "median": 1.2,
+     "p90": 6.2,
+     "over10": 35
+    },
+    "v7": {
+     "n": 502,
+     "median": 0.9,
+     "p90": 3.3,
+     "over10": 21
+    },
+    "a": {
+     "n": 502,
+     "median": 1.1,
+     "p90": 3.0,
+     "over10": 22
+    },
+    "b": {
+     "n": 502,
+     "median": 1.0,
+     "p90": 2.8,
+     "over10": 25
+    },
+    "c": {
+     "n": 502,
+     "median": 1.1,
+     "p90": 2.7,
+     "over10": 14
+    },
+    "v5": {
+     "n": 502,
+     "median": 1.4,
+     "p90": 7.9,
+     "over10": 43
+    }
+   },
+   "arms": {
+    "stock": {
+     "n": 238,
+     "median": 1.1,
+     "p90": 6.0,
+     "over10": 14
+    },
+    "v7": {
+     "n": 238,
+     "median": 0.9,
+     "p90": 2.2,
+     "over10": 2
+    },
+    "a": {
+     "n": 238,
+     "median": 1.0,
+     "p90": 2.5,
+     "over10": 4
+    },
+    "b": {
+     "n": 238,
+     "median": 0.9,
+     "p90": 2.4,
+     "over10": 2
+    },
+    "c": {
+     "n": 238,
+     "median": 1.0,
+     "p90": 2.6,
+     "over10": 4
+    },
+    "v5": {
+     "n": 238,
+     "median": 13.5,
+     "p90": 60.6,
+     "over10": 122
+    },
+    "c_minus_stock": {
+     "points": 238,
+     "pictures": 44,
+     "median": -0.1,
+     "ci90": [
+      -0.2,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "c_minus_v7": {
+     "points": 238,
+     "pictures": 44,
+     "median": 0.0,
+     "ci90": [
+      0.0,
+      0.1
+     ],
+     "verdict": "cannot tell"
+    },
+    "c_minus_a": {
+     "points": 238,
+     "pictures": 44,
+     "median": 0.0,
+     "ci90": [
+      0.0,
+      0.1
+     ],
+     "verdict": "cannot tell"
+    },
+    "c_minus_b": {
+     "points": 238,
+     "pictures": 44,
+     "median": 0.0,
+     "ci90": [
+      0.0,
+      0.1
+     ],
+     "verdict": "cannot tell"
+    },
+    "c_minus_v5": {
+     "points": 238,
+     "pictures": 44,
+     "median": -12.2,
+     "ci90": [
+      -19.7,
+      -1.0
+     ],
+     "verdict": "better"
+    }
+   },
+   "hips": {
+    "stock": {
+     "n": 88,
+     "median": 1.6,
+     "p90": 3.4,
+     "over10": 0
+    },
+    "v7": {
+     "n": 88,
+     "median": 1.1,
+     "p90": 2.8,
+     "over10": 1
+    },
+    "a": {
+     "n": 88,
+     "median": 1.1,
+     "p90": 2.4,
+     "over10": 1
+    },
+    "b": {
+     "n": 88,
+     "median": 1.1,
+     "p90": 2.4,
+     "over10": 1
+    },
+    "c": {
+     "n": 88,
+     "median": 1.4,
+     "p90": 2.2,
+     "over10": 0
+    },
+    "v5": {
+     "n": 88,
+     "median": 7.1,
+     "p90": 14.6,
+     "over10": 37
+    },
+    "c_minus_stock": {
+     "points": 88,
+     "pictures": 44,
+     "median": -0.3,
+     "ci90": [
+      -0.7,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "c_minus_v7": {
+     "points": 88,
+     "pictures": 44,
+     "median": 0.2,
+     "ci90": [
+      0.0,
+      0.4
+     ],
+     "verdict": "cannot tell"
+    },
+    "c_minus_a": {
+     "points": 88,
+     "pictures": 44,
+     "median": 0.1,
+     "ci90": [
+      0.0,
+      0.3
+     ],
+     "verdict": "cannot tell"
+    },
+    "c_minus_b": {
+     "points": 88,
+     "pictures": 44,
+     "median": 0.1,
+     "ci90": [
+      0.0,
+      0.3
+     ],
+     "verdict": "cannot tell"
+    },
+    "c_minus_v5": {
+     "points": 88,
+     "pictures": 44,
+     "median": -5.8,
+     "ci90": [
+      -9.9,
+      -1.2
+     ],
+     "verdict": "better"
+    }
+   },
+   "knees": {
+    "stock": {
+     "n": 88,
+     "median": 1.6,
+     "p90": 9.2,
+     "over10": 8
+    },
+    "v7": {
+     "n": 88,
+     "median": 1.0,
+     "p90": 10.7,
+     "over10": 10
+    },
+    "a": {
+     "n": 88,
+     "median": 1.2,
+     "p90": 6.0,
+     "over10": 7
+    },
+    "b": {
+     "n": 88,
+     "median": 1.1,
+     "p90": 11.7,
+     "over10": 10
+    },
+    "c": {
+     "n": 88,
+     "median": 1.2,
+     "p90": 4.6,
+     "over10": 6
+    },
+    "v5": {
+     "n": 88,
+     "median": 6.9,
+     "p90": 29.6,
+     "over10": 38
+    },
+    "c_minus_stock": {
+     "points": 88,
+     "pictures": 44,
+     "median": -0.4,
+     "ci90": [
+      -0.8,
+      -0.1
+     ],
+     "verdict": "better"
+    },
+    "c_minus_v7": {
+     "points": 88,
+     "pictures": 44,
+     "median": 0.0,
+     "ci90": [
+      -0.1,
+      0.1
+     ],
+     "verdict": "cannot tell"
+    },
+    "c_minus_a": {
+     "points": 88,
+     "pictures": 44,
+     "median": 0.0,
+     "ci90": [
+      -0.1,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "c_minus_b": {
+     "points": 88,
+     "pictures": 44,
+     "median": 0.0,
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "c_minus_v5": {
+     "points": 88,
+     "pictures": 44,
+     "median": -3.4,
+     "ci90": [
+      -9.7,
+      -0.9
+     ],
+     "verdict": "better"
+    }
+   },
+   "ankles": {
+    "stock": {
+     "n": 88,
+     "median": 1.2,
+     "p90": 24.5,
+     "over10": 13
+    },
+    "v7": {
+     "n": 88,
+     "median": 0.8,
+     "p90": 5.0,
+     "over10": 8
+    },
+    "a": {
+     "n": 88,
+     "median": 1.1,
+     "p90": 10.9,
+     "over10": 9
+    },
+    "b": {
+     "n": 88,
+     "median": 1.0,
+     "p90": 26.8,
+     "over10": 11
+    },
+    "c": {
+     "n": 88,
+     "median": 0.8,
+     "p90": 3.5,
+     "over10": 4
+    },
+    "v5": {
+     "n": 88,
+     "median": 10.9,
+     "p90": 45.0,
+     "over10": 45
+    },
+    "c_minus_stock": {
+     "points": 88,
+     "pictures": 44,
+     "median": -0.3,
+     "ci90": [
+      -0.5,
+      -0.1
+     ],
+     "verdict": "better"
+    },
+    "c_minus_v7": {
+     "points": 88,
+     "pictures": 44,
+     "median": 0.0,
+     "ci90": [
+      -0.0,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "c_minus_a": {
+     "points": 88,
+     "pictures": 44,
+     "median": -0.0,
+     "ci90": [
+      -0.2,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "c_minus_b": {
+     "points": 88,
+     "pictures": 44,
+     "median": 0.0,
+     "ci90": [
+      -0.1,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "c_minus_v5": {
+     "points": 88,
+     "pictures": 44,
+     "median": -6.4,
+     "ci90": [
+      -12.7,
+      -1.3
+     ],
+     "verdict": "better"
+    }
+   },
+   "toes": {
+    "stock": {
+     "n": 0
+    },
+    "v7": {
+     "n": 0
+    },
+    "a": {
+     "n": 0
+    },
+    "b": {
+     "n": 0
+    },
+    "c": {
+     "n": 0
+    },
+    "v5": {
+     "n": 80,
+     "median": 11.7,
+     "p90": 51.9,
+     "over10": 48
+    },
+    "c_minus_stock": null,
+    "c_minus_v7": null,
+    "c_minus_a": null,
+    "c_minus_b": null,
+    "c_minus_v5": null
+   },
+   "shoulders_to_ankles": {
+    "stock": {
+     "n": 502,
+     "median": 1.2,
+     "p90": 6.2,
+     "over10": 35
+    },
+    "v7": {
+     "n": 502,
+     "median": 0.9,
+     "p90": 2.8,
+     "over10": 21
+    },
+    "a": {
+     "n": 502,
+     "median": 1.1,
+     "p90": 2.8,
+     "over10": 21
+    },
+    "b": {
+     "n": 502,
+     "median": 1.0,
+     "p90": 2.8,
+     "over10": 24
+    },
+    "c": {
+     "n": 502,
+     "median": 1.1,
+     "p90": 2.7,
+     "over10": 14
+    },
+    "v5": {
+     "n": 502,
+     "median": 8.2,
+     "p90": 54.4,
+     "over10": 242
+    },
+    "c_minus_stock": {
+     "points": 502,
+     "pictures": 44,
+     "median": -0.2,
+     "ci90": [
+      -0.3,
+      -0.1
+     ],
+     "verdict": "better"
+    },
+    "c_minus_v7": {
+     "points": 502,
+     "pictures": 44,
+     "median": 0.0,
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "c_minus_a": {
+     "points": 502,
+     "pictures": 44,
+     "median": 0.0,
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "c_minus_b": {
+     "points": 502,
+     "pictures": 44,
+     "median": 0.0,
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "c_minus_v5": {
+     "points": 502,
+     "pictures": 44,
+     "median": -5.8,
+     "ci90": [
+      -12.1,
+      -1.2
+     ],
+     "verdict": "better"
+    }
+   }
+  },
+  "found": {
+   "stock": {
+    "any_person_over_05": 27,
+    "kicker_over_05": 25,
+    "kicker_found_over_005": 29
+   },
+   "v7": {
+    "any_person_over_05": 29,
+    "kicker_over_05": 29,
+    "kicker_found_over_005": 30
+   },
+   "a": {
+    "any_person_over_05": 29,
+    "kicker_over_05": 29,
+    "kicker_found_over_005": 30
+   },
+   "b": {
+    "any_person_over_05": 29,
+    "kicker_over_05": 29,
+    "kicker_found_over_005": 30
+   },
+   "c": {
+    "any_person_over_05": 27,
+    "kicker_over_05": 27,
+    "kicker_found_over_005": 30
+   },
+   "v5": {
+    "any_person_over_05": 25,
+    "kicker_over_05": 25,
+    "kicker_found_over_005": 30
+   }
+  },
+  "against_run_C": {
+   "pulisic_ankles_hand": {
+    "v7": {
+     "points": 24,
+     "pictures": 12,
+     "median": 0.0,
+     "ci90": [
+      -0.0,
+      0.2
+     ],
+     "verdict": "cannot tell"
+    },
+    "a": {
+     "points": 24,
+     "pictures": 12,
+     "median": 0.0,
+     "ci90": [
+      -0.4,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "b": {
+     "points": 24,
+     "pictures": 12,
+     "median": -0.2,
+     "ci90": [
+      -0.4,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    }
+   },
+   "pulisic_shoulders_to_ankles": {
+    "v7": {
+     "points": 324,
+     "pictures": 31,
+     "median": -0.1,
+     "ci90": [
+      -0.3,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "a": {
+     "points": 324,
+     "pictures": 31,
+     "median": -0.0,
+     "ci90": [
+      -0.2,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "b": {
+     "points": 324,
+     "pictures": 31,
+     "median": -0.1,
+     "ci90": [
+      -0.4,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    }
+   }
+  }
+ },
+ "table": {
+  "stock": {
+   "pulisic_ankles_hand": {
+    "n": 24,
+    "median": 4.0,
+    "p90": 72.4,
+    "over10": 10
+   },
+   "pulisic_shoulders_to_ankles": {
+    "n": 324,
+    "median": 6.6,
+    "p90": 38.9,
+    "over10": 131
+   },
+   "reach": 0.97,
+   "yamal_swapped_of_44": 0,
+   "yamal_swapped_which": null,
+   "yamal_shoulders_to_ankles": {
+    "n": 502,
+    "median": 1.2,
+    "p90": 6.2,
+    "over10": 35
+   },
+   "yamal_ankles_forgiven": {
+    "n": 88,
+    "median": 1.2,
+    "p90": 24.5,
+    "over10": 13
+   },
+   "kicker_over_05_of_30": 25
+  },
+  "v7": {
+   "pulisic_ankles_hand": {
+    "n": 24,
+    "median": 1.6,
+    "p90": 7.8,
+    "over10": 2
+   },
+   "pulisic_shoulders_to_ankles": {
+    "n": 324,
+    "median": 3.5,
+    "p90": 15.0,
+    "over10": 46
+   },
+   "reach": 0.98,
+   "yamal_swapped_of_44": 1,
+   "yamal_swapped_which": [
+    "yamal_6_03083"
+   ],
+   "yamal_shoulders_to_ankles": {
+    "n": 502,
+    "median": 0.9,
+    "p90": 2.8,
+    "over10": 21
+   },
+   "yamal_ankles_forgiven": {
+    "n": 88,
+    "median": 0.8,
+    "p90": 3.7,
+    "over10": 6
+   },
+   "kicker_over_05_of_30": 29
+  },
+  "a": {
+   "pulisic_ankles_hand": {
+    "n": 24,
+    "median": 1.7,
+    "p90": 25.0,
+    "over10": 4
+   },
+   "pulisic_shoulders_to_ankles": {
+    "n": 324,
+    "median": 3.3,
+    "p90": 11.7,
+    "over10": 40
+   },
+   "reach": 0.99,
+   "yamal_swapped_of_44": 1,
+   "yamal_swapped_which": [
+    "yamal_6_03083"
+   ],
+   "yamal_shoulders_to_ankles": {
+    "n": 502,
+    "median": 1.1,
+    "p90": 2.8,
+    "over10": 21
+   },
+   "yamal_ankles_forgiven": {
+    "n": 88,
+    "median": 1.1,
+    "p90": 4.0,
+    "over10": 7
+   },
+   "kicker_over_05_of_30": 29
+  },
+  "b": {
+   "pulisic_ankles_hand": {
+    "n": 24,
+    "median": 1.7,
+    "p90": 26.2,
+    "over10": 4
+   },
+   "pulisic_shoulders_to_ankles": {
+    "n": 324,
+    "median": 3.4,
+    "p90": 14.3,
+    "over10": 45
+   },
+   "reach": 0.99,
+   "yamal_swapped_of_44": 1,
+   "yamal_swapped_which": [
+    "yamal_6_03083"
+   ],
+   "yamal_shoulders_to_ankles": {
+    "n": 502,
+    "median": 1.0,
+    "p90": 2.8,
+    "over10": 24
+   },
+   "yamal_ankles_forgiven": {
+    "n": 88,
+    "median": 1.0,
+    "p90": 11.2,
+    "over10": 9
+   },
+   "kicker_over_05_of_30": 29
+  },
+  "c": {
+   "pulisic_ankles_hand": {
+    "n": 24,
+    "median": 2.0,
+    "p90": 6.4,
+    "over10": 2
+   },
+   "pulisic_shoulders_to_ankles": {
+    "n": 324,
+    "median": 3.2,
+    "p90": 8.6,
+    "over10": 26
+   },
+   "reach": 1.01,
+   "yamal_swapped_of_44": 0,
+   "yamal_swapped_which": null,
+   "yamal_shoulders_to_ankles": {
+    "n": 502,
+    "median": 1.1,
+    "p90": 2.7,
+    "over10": 14
+   },
+   "yamal_ankles_forgiven": {
+    "n": 88,
+    "median": 0.8,
+    "p90": 3.5,
+    "over10": 4
+   },
+   "kicker_over_05_of_30": 27
+  },
+  "v5": {
+   "pulisic_ankles_hand": {
+    "n": 24,
+    "median": 8.5,
+    "p90": 45.9,
+    "over10": 10
+   },
+   "pulisic_shoulders_to_ankles": {
+    "n": 324,
+    "median": 4.7,
+    "p90": 32.3,
+    "over10": 104
+   },
+   "reach": 0.97,
+   "yamal_swapped_of_44": 22,
+   "yamal_swapped_which": [
+    "yamal_1_00688",
+    "yamal_1_00734",
+    "yamal_1_00742",
+    "yamal_1_00762",
+    "yamal_3_01706",
+    "yamal_3_01778",
+    "yamal_3_01832",
+    "yamal_3_01882",
+    "yamal_4_02323",
+    "yamal_4_02343",
+    "yamal_6_02989",
+    "yamal_6_03055",
+    "yamal_6_03083",
+    "yamal_8_03659",
+    "yamal_8_03719",
+    "yamal_8_03737",
+    "yamal_8_03741",
+    "yamal_10_04218",
+    "yamal_10_04228",
+    "yamal_10_04276",
+    "yamal_11_04713",
+    "yamal_11_04747"
+   ],
+   "yamal_shoulders_to_ankles": {
+    "n": 502,
+    "median": 8.2,
+    "p90": 54.4,
+    "over10": 242
+   },
+   "yamal_ankles_forgiven": {
+    "n": 88,
+    "median": 1.4,
+    "p90": 20.2,
+    "over10": 18
+   },
+   "kicker_over_05_of_30": 25
+  }
+ }
+}
