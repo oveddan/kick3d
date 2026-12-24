@@ -53,6 +53,11 @@ It asks for a short list of 40 pictures (`shortlist.json`, made once): about 13 
 "More pictures (optional)" at the end goes on with the rest: 285 flagged first, then 127 unflagged. All pictures are listed behind `?`.
 Each action is saved in `corrections/<picture id>.json`. Reloading goes to the first picture not done.
 
+**Sides check** (`/?q=sides`): 80 training pictures (`sides_list.json`), one question: are his left and right the right way round? About 7 minutes at 5 s each.
+It holds the 6 where 3D disagrees with the label, 45 where the stock model does, then 29 seen from behind (from `kick_pose_v5/sides_all.json`).
+Answers go under `sides` in the same file; joint positions are not confirmed by it. A swap of the arms also swaps eyes and ears, which are not drawn.
+`export.py --sides-checked` uses these answers and leaves out "cannot tell". Without it they are ignored.
+
 ## Commands (from the project folder)
     vitpose/.venv/bin/python -B labels/propose.py feet    # toes and heels, local
     vitpose/.venv/bin/python -B labels/propose.py join    # corrections already made are kept

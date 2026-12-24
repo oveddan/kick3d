@@ -7,6 +7,7 @@
     $P feet                                                           # free, local: whole-body ViTPose, toes and heels -> work/feet.json
     $P join                                                           # free -> proposals.json
     $P shortlist                                                      # free, once: the about 40 pictures the page asks for -> shortlist.json
+    $P sides                                                          # free, once: the at most 80 pictures of the sides check -> sides_list.json
 """
 import sys
 from pathlib import Path
@@ -238,6 +239,39 @@ def shortlist():
         print(p["id"], p["offset"], p["split"], w, score[p["id"]])
 
 
+def sides_list():
+    """At most 80 training pictures whose left and right may be the wrong way round -> sides_list.json. Written once, like the short list."""
+    path, src, most = HERE / "sides_list.json", ROOT / "kick_pose_v5/sides_all.json", 80
+    if path.exists():
+        raise SystemExit("sides_list.json exists; delete it first to choose again")
+    train = {p["id"]: p for p in pictures() if p["split"] == "train"}
+    first, behind = [], {}
+    if src.exists():
+        for r in J(src)["pictures"]:
+            if r["id"] not in train:
+                continue
+            t, s = r.get("truth"), r.get("stock") or {}
+            t = t if isinstance(t, dict) else {}              # a text there says why 3D could not settle it
+            if any(t.values()):
+                first.append((0, r["id"], "3D check disagrees"))
+            elif s.get("all"):
+                first.append((1, r["id"], "stock model disagrees, whole body"))
+            elif any(s.values()):
+                first.append((2, r["id"], "stock model disagrees, arms or legs"))
+            elif r["view"] == "behind":
+                behind.setdefault(r["clip"], []).append((not r.get("view_disagrees"), not r["upright"], r["id"]))
+    else:
+        print("kick_pose_v5/sides_all.json is missing: using this folder's own left/right flag only")
+        first = [(0, q["id"], "own flag") for q in J(HERE / "proposals.json")["pictures"] if q["id"] in train and any(f.startswith("sides") for f in q["picture_flags"])]
+    out = [(i, w) for _, i, w in sorted(first)][:most]
+    queues = [[("%s" % i, "seen from behind") for _, _, i in sorted(v)] for _, v in sorted(behind.items())]
+    while len(out) < most and any(queues):                        # one from each clip in turn
+        out += [q.pop(0) for q in queues if q][:most - len(out)]
+    path.write_text(json.dumps(dict(note="The sides check (/?q=sides), in this order. Made once by propose.py sides.", pictures=[dict(id=i, clip=train[i]["clip"], why=w) for i, w in out]), indent=1) + "\n")
+    from collections import Counter
+    print(len(out), "pictures", dict(Counter(train[i]["clip"] for i, _ in out)), dict(Counter(w for _, w in out)))
+
+
 def check():
     """The rule on the 36 hand-marked pictures, twice: with the stored SAM 3D Body answers, and as if there were none (most pictures). The marks are only read."""
     ent = {e["id"]: e for e in J(ROOT / "baseline/sam3d/out_kick/index.json")["entries"]}
@@ -280,4 +314,4 @@ def check():
 
 
 if __name__ == "__main__":
-    {"check": check, "vit": vit, "feet": feet, "sam": sam, "join": join, "shortlist": shortlist}[sys.argv[1]]()
+    {"check": check, "vit": vit, "feet": feet, "sam": sam, "join": join, "shortlist": shortlist, "sides": sides_list}[sys.argv[1]]()
