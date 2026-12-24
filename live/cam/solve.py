@@ -76,5 +76,15 @@ def solve(kind, im, rec=None, picture=None):
         return dict(accepted=False, why=[repr(error)[:200]], score=None, camera=None, kind=kind, seconds=round(time.time() - t, 1))
     if j["accepted"] and picture:
         cv2.imwrite(picture, draw(im.copy(), r["cam"], (255, 255, 0), 2), [cv2.IMWRITE_JPEG_QUALITY, 88])
-    return dict(accepted=j["accepted"], why=j.get("why"), score=round(r["check"]["S"], 3) if r else None, camera=cam_json(r["cam"]) if j["accepted"] else None,
+    return dict(accepted=j["accepted"], why=j.get("why"), score=round(r["check"]["S"], 3) if r else None, camera=cam_json(r["cam"]) if j["accepted"] else None, found=cam_json(r["cam"]) if r else None,
                 kind=kind, choice=j.get("choice"), seconds=round(time.time() - t, 1))
+
+
+def sketch(im, camera, picture):
+    """The picture with a camera's markings drawn on it, for looking at."""
+    warm()
+    import cv2
+    from common import cam_of
+    from draw import draw
+    im = im if im.shape[:2] == (1080, 1920) else cv2.resize(im, (1920, 1080), interpolation=cv2.INTER_CUBIC)
+    cv2.imwrite(picture, draw(im.copy(), cam_of(camera), (255, 255, 0), 2), [cv2.IMWRITE_JPEG_QUALITY, 88])
