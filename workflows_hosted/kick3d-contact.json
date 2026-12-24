@@ -1,0 +1,98 @@
+{
+ "version": "1.0",
+ "inputs": [
+  {
+   "type": "WorkflowImage",
+   "name": "sheet"
+  },
+  {
+   "type": "WorkflowBatchInput",
+   "name": "frames",
+   "kind": [
+    "list_of_values"
+   ],
+   "dimensionality": 1
+  }
+ ],
+ "dynamic_blocks_definitions": [
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "CoarseContact",
+    "description": "The named tile as a frame number.",
+    "inputs": {
+     "tile_answer": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "frames": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     }
+    },
+    "outputs": {
+     "frame": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "integer"
+      ]
+     },
+     "confidence": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "float"
+      ]
+     }
+    }
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "import json\n\n\nimport re\n\n\ndef _json(text):\n    try:\n        return json.loads(re.search(r\"\\{.*\\}\", str(text), re.S).group(0))\n    except (AttributeError, ValueError):\n        return {}\n\n\ndef run_coarse(self, tile_answer, frames):\n    \"\"\"The coarse contact frame of one shot: the tile the model names, as a frame number of the video.\"\"\"\n    d = _json(tile_answer)\n    tile = d.get(\"contact_tile\")\n    return {\"frame\": frames[tile - 1] if isinstance(tile, int) and 1 <= tile <= len(frames) else None, \"confidence\": d.get(\"confidence\")}\n",
+    "run_function_name": "run_coarse",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "import supervision as sv"
+    ]
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": "roboflow_core/google_gemini@v8",
+   "name": "name_tile",
+   "images": "$inputs.sheet",
+   "task_type": "unconstrained",
+   "prompt": "These are contact sheets of 36 frames evenly spaced through one shot of a football (soccer) video, in time order, tiles numbered 1..36, left to right then top to bottom. In this shot a player makes the kick (the main kick of the shot, usually a shot at goal).\nWhich tile is nearest the moment the kicker's boot strikes the ball?\nReply with strict JSON only: {\"contact_tile\": 1..36, \"confidence\": number 0..1}",
+   "model_version": "gemini-4-argon",
+   "thinking_level": "low",
+   "max_tokens": 6000,
+   "api_key": "rf_key:account"
+  },
+  {
+   "type": "CoarseContact",
+   "name": "coarse",
+   "tile_answer": "$steps.name_tile.output",
+   "frames": "$inputs.frames"
+  }
+ ],
+ "outputs": [
+  {
+   "type": "JsonField",
+   "name": "frame",
+   "selector": "$steps.coarse.frame"
+  },
+  {
+   "type": "JsonField",
+   "name": "confidence",
+   "selector": "$steps.coarse.confidence"
+  }
+ ]
+}
