@@ -52,10 +52,10 @@ class Store:
         rows = []
         for i, p in self.prop.items():
             c = self.read(i)
-            rows.append(dict(id=i, clip=p["clip"], split=p["split"], queue=p["queue"], score=p["score"], status=c["status"] if c else "open", seconds=c["seconds"] if c else 0))
-        f = HERE / "shortlist.json"
-        short = [p["id"] for p in json.loads(f.read_text())["pictures"] if p["id"] in self.prop] if f.exists() else []
-        return dict(names=self.names, pictures=rows, shortlist=short)
+            rows.append(dict(id=i, clip=p["clip"], split=p["split"], queue=p["queue"], score=p["score"], status=c["status"] if c else "open", seconds=c["seconds"] if c else 0,
+                             sides=((c or {}).get("sides") or {}).get("status", "open")))
+        ids = lambda f: [p["id"] for p in json.loads(f.read_text())["pictures"] if p["id"] in self.prop] if f.exists() else []
+        return dict(names=self.names, pictures=rows, shortlist=ids(HERE / "shortlist.json"), sides=ids(HERE / "sides_list.json"))
 
     def view(self, pid):
         c = self.read(pid)
@@ -78,10 +78,22 @@ class Store:
                 if not isinstance(xy, list) or len(xy) != 2:
                     raise Refused("bad position of " + n)
                 joints[n] = dict(xy=[round(number(v, -400, 4000), 2) for v in xy], state=j["state"], by=j["by"], how=j.get("how"), flagged=bool(prop.get(n, {}).get("flags")))
+            # The sides check says nothing about positions: the picture's own status stays as it was, the answer goes under "sides".
+            status, seconds, sides = q["status"], round(number(q.get("seconds"), 0, 1e6), 1), (old or {}).get("sides")
+            if q.get("sides") is not None:
+                s = q["sides"]
+                if not isinstance(s, dict) or any(not isinstance(s.get(k), bool) for k in ("arms", "legs", "face")):
+                    raise Refused("bad sides")
+                if old and old["status"] != "open":
+                    raise Refused("this picture was already fully checked: reload the page", 409)
+                sides = dict(status=status, seconds=seconds, positions_checked=False, swapped={k: s[k] for k in ("arms", "legs", "face")})
+                status, seconds = "open", old["seconds"] if old else 0
             now = datetime.now(timezone.utc).isoformat(timespec="seconds")
             what = str(q.get("action"))[:60]
-            d = dict(id=pid, rev=(old["rev"] if old else 0) + 1, status=q["status"], seconds=round(number(q.get("seconds"), 0, 1e6), 1), joints=joints,
+            d = dict(id=pid, rev=(old["rev"] if old else 0) + 1, status=status, seconds=seconds, joints=joints,
                      started_at=old["started_at"] if old else now, updated_at=now, actions=(old["actions"] if old else []) + [dict(at=now, what=what)])
+            if sides:
+                d["sides"] = sides
             f = self.dir / (pid + ".json")
             tmp = f.with_suffix(".tmp")
             with open(tmp, "w") as h:

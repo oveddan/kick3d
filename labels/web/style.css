@@ -22,3 +22,6 @@ dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);bo
 #grid button.done{border-color:var(--ok)}#grid button.dropped{border-color:var(--flag);opacity:.5}
 #gridB{margin-top:12px;color:var(--dim)}#count{font-weight:600}
 #done{position:fixed;inset:46px 0 0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}#done p{font-size:28px;margin:0}#more{background:none;color:var(--dim)}
+#sidesA{color:var(--dim)}
+#ask{padding:12px;text-align:center;font-size:22px;background:var(--panel)}#ask .L{color:var(--L)}#ask .R{color:var(--R)}
+.sides aside,.sides #helpB,.sides #what,.sides #tags{display:none}.sides canvas{cursor:default}.sides footer{text-align:center;font-size:15px}

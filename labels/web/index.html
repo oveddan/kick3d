@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width"><link rel="stylesheet" href="/style.css"></head>
 <body>
 <header><b id="count"></b><div id="bar"><i></i></div><span id="what"></span><span id="tags"></span><span id="saved" role="status"></span><button id="helpB" aria-label="Keys">?</button></header>
+<div id="ask" hidden>Are his <b class="L">left</b> and <b class="R">right</b> the right way round?</div>
 <div id="error" hidden></div>
 <main><canvas id="canvas" tabindex="0" aria-label="The picture with the joints"></canvas>
 <aside><div id="pics"></div><div id="joints"></div>
@@ -17,5 +18,5 @@
 <tr><td><kbd>,</kbd> <kbd>.</kbd></td><td>earlier / later frame</td></tr><tr><td><kbd>z</kbd></td><td>zoom to the feet and back</td></tr><tr><td>wheel, drag empty space</td><td>zoom, move</td></tr>
 <tr><td><kbd>v</kbd></td><td>hide the joints while held</td></tr><tr><td><kbd>g</kbd></td><td>all pictures</td></tr></table><button id="gridB">All pictures</button></dialog>
 <div id="grid" hidden></div>
-<div id="done" hidden><p>Done. Thank you.</p><button id="more">More pictures (optional)</button></div>
+<div id="done" hidden><p>Done. Thank you.</p><button id="more">More pictures (optional)</button><a id="sidesA" href="/?q=sides" hidden></a></div>
 <script src="/app.js"></script></body></html>

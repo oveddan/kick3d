@@ -18,18 +18,20 @@ async function get(url) { const r = await fetch(url), d = await r.json(); if (!r
 function fail(e) { $("error").textContent = "NOT saved: " + (e instanceof TypeError ? "the server does not answer. Is it running?" : e.message); $("error").hidden = false; $("saved").textContent = "NOT saved"; }
 // Saves go out one after the other; each carries the whole picture, so the newest one always holds everything.
 function save(status, action) {
-  tick(); const id = P.id, body = { id, status, action, joints: structuredClone(J), seconds: spent }; $("saved").textContent = "Saving";
+  tick(); const id = P.id, body = { id, status, action, joints: structuredClone(J), seconds: spent, ...(sides && { sides: { ...flip } }) }; $("saved").textContent = "Saving";
   const job = saving.catch(() => {}).then(async () => {
     const r = await fetch("/api/save", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...body, rev }) }), d = await r.json();
     if (!r.ok) throw new Error(d.error);
-    rev = d.rev; const row = S.pictures.find(p => p.id === id); row.status = status; row.seconds = d.seconds; $("saved").textContent = "Saved"; $("error").hidden = true;
+    rev = d.rev; const row = S.pictures.find(p => p.id === id); if (sides) row.sides = status; else row.status = status; row.seconds = d.seconds; $("saved").textContent = "Saved"; $("error").hidden = true;
   });
   saving = job; job.catch(fail); return job;
 }
 
 // ---- moving between pictures
+const sides = new URLSearchParams(location.search).get("q") === "sides";      // the sides check: only "are left and right the right way round?"
+let flip = null, sidesQueue = [];       // flip: which groups are exchanged against the proposal
 let more = false;                       // false: the short list; true: everything, flagged first
-const queue = () => more || !S.shortlist?.length ? S.pictures : S.shortlist.map(id => S.pictures.find(p => p.id === id)), open = p => p.status === "open";
+const queue = () => sides ? sidesQueue : more || !S.shortlist?.length ? S.pictures : S.shortlist.map(id => S.pictures.find(p => p.id === id)), open = p => (sides ? p.sides : p.status) === "open", sidesLeft = () => (S.sides || []).map(id => S.pictures.find(p => p.id === id)).filter(p => p.status === "open" && p.sides === "open").length, sidesMin = n => Math.max(1, Math.round(n * 5 / 60));
 const image = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error("a picture did not load")); i.src = src; });
 const ready = {};                       // the next picture is fetched ahead, so Enter feels immediate
 const fetchPic = id => ready[id] ||= Promise.all([get("/api/picture/" + id), image(`/crops/${id}.png`)]).catch(e => { delete ready[id]; throw e; });
@@ -39,17 +41,17 @@ async function load(id) {
   if (moving) return; moving = true;
   try {
     const [p, im] = await fetchPic(id); delete ready[id];
-    P = p; img = im; $("done").hidden = true; near = {}; film = 0; $("when").textContent = "this frame"; cur = null; drag = null; undo = []; feet = placing = false; $("hint").textContent = HINT; const c = p.correction; rev = c ? c.rev : 0; spent = c ? c.seconds : 0; last = performance.now();
+    P = p; img = im; $("done").hidden = true; near = {}; film = 0; $("when").textContent = "this frame"; cur = null; drag = null; undo = []; feet = placing = false; if (!sides) $("hint").textContent = HINT; const c = p.correction; rev = c ? c.rev : 0; spent = sides ? c?.sides?.seconds || 0 : c ? c.seconds : 0; flip = { arms: false, legs: false, face: false, ...c?.sides?.swapped }; last = performance.now();
     J = {}; for (const [n, j] of Object.entries(p.joints)) J[n] = { xy: [...j.xy], state: "seen", by: "model", how: null };
     if (c) for (const n in c.joints) { const { xy, state, by, how } = c.joints[n]; J[n] = { xy: [...xy], state, by, how }; }
     size(); fit(); render(); canvas.focus();
     const n = next(id); if (n && n !== id) fetchPic(n).catch(() => {});
-    for (const d of p.near) image(`/crops/near/${id}${d > 0 ? "+" : ""}${d}.jpg`).then(i => { if (P.id === id) near[d] = i; }).catch(() => {});
+    if (!sides) for (const d of p.near) image(`/crops/near/${id}${d > 0 ? "+" : ""}${d}.jpg`).then(i => { if (P.id === id) near[d] = i; }).catch(() => {});
   } catch (e) { fail(e); } finally { moving = false; }
 }
-function finished() { P = null; for (const n of ["what", "saved"]) $(n).textContent = ""; $("tags").replaceChildren(); header(); $("more").hidden = more || !S.pictures.some(open); $("done").hidden = false; }
+function finished() { P = null; for (const n of ["what", "saved"]) $(n).textContent = ""; $("tags").replaceChildren(); header(); $("more").hidden = sides || more || !S.pictures.some(open); const n = sides ? 0 : sidesLeft(); $("sidesA").hidden = !n; $("sidesA").textContent = `Sides check (optional, about ${sidesMin(n)} min)`; $("done").hidden = false; }
 async function leave(status, action, go) { if (!P || moving) return; try { await save(status, action); go(); } catch { /* the red line says so; stay here */ } }
-function accept() { const id = P.id; for (const n in J) if (J[n].by === "model") J[n].by = "confirmed"; leave("done", "accept", () => load(next(id))); }
+function accept() { const id = P.id; if (!sides) for (const n in J) if (J[n].by === "model") J[n].by = "confirmed"; leave("done", "accept", () => load(next(id))); }
 function drop() { const id = P.id; leave("dropped", "drop", () => load(next(id))); }
 function back() { const q = queue(), i = q.findIndex(p => p.id === P.id); saving.catch(() => {}).then(() => { if (i > 0) load(q[i - 1].id); }); }
 
@@ -58,6 +60,13 @@ function change(action, f) { if (!P || film) return; undo.push({ J: structuredCl
 function swap(all) {
   change(all ? "swap body" : "swap legs", () => { for (const n of Object.keys(P.joints).concat(Object.keys(J)).filter((n, i, a) => n.startsWith("left_") && a.indexOf(n) === i && (all || LEGS.includes(part(n))))) {
     const o = other(n), a = J[n], b = J[o]; if (b) J[n] = { ...b, by: "moved", how: "swap" }; else delete J[n]; if (a) J[o] = { ...a, by: "moved", how: "swap" }; else delete J[o]; } if (cur) cur = other(cur); });
+}
+// In the sides check a swap only exchanges names: "by" stays, because nobody looked at the positions. The face goes with the arms.
+const GROUP = n => LEGS.includes(part(n)) ? "legs" : FACE.includes(part(n)) ? "face" : "arms";
+function exchange(...groups) {
+  const was = structuredClone(J); for (const g of groups) flip[g] = !flip[g];
+  for (const n of S.names) if (other(n) !== n && groups.includes(GROUP(n))) { const j = was[other(n)]; if (j) J[n] = { ...j, how: j.by === "model" ? (flip[GROUP(n)] ? "swap" : null) : j.how }; else delete J[n]; }
+  save("open", "sides: swap " + groups.join(", ")).catch(() => {}); render();
 }
 // Feet points the models did not give: t asks for them one after the other, one click each.
 const HINT = $("hint").textContent, missing = () => ["left_big_toe", "left_heel", "right_big_toe", "right_heel"].filter(n => !J[n]);
@@ -70,6 +79,7 @@ function undoOne() { const u = undo.pop(); if (!u) return; J = u.J; if (placing)
 // ---- side panel
 const GUESS = 20;                       // seconds a picture, until he has done three
 function header() {
+  if (sides) { const q = queue(), n = q.filter(open).length; $("count").textContent = n ? `${n} to do, about ${sidesMin(n)} min` : "Done"; $("bar").firstChild.style.width = 100 * (q.length - n) / (q.length || 1) + "%"; return; }
   const q = queue(), left = q.filter(open).length, t = S.pictures.filter(p => !open(p)).map(p => p.seconds).filter(x => x > 0).slice(-60), pace = t.length >= 3 ? t.reduce((a, b) => a + b, 0) / t.length : GUESS;
   $("count").textContent = more ? "Optional pictures" : left ? `${left} to do, about ${Math.max(1, Math.round(pace * left / 60))} min` : "Done"; $("bar").hidden = more; $("bar").firstChild.style.width = 100 * (q.length - left) / q.length + "%";
 }
@@ -90,7 +100,7 @@ const scr = v => { const c = toCrop(v); return [c[0] * view.z + view.x, c[1] * v
 function size() { const r = canvas.getBoundingClientRect(); dpr = devicePixelRatio || 1; canvas.width = Math.round(r.width * dpr); canvas.height = Math.round(r.height * dpr); canvas.w = r.width; canvas.h = r.height; }
 function fit() {
   let a = [0, 0], b = [img.width, img.height];
-  const f = feet ? S.names.filter(n => J[n] && J[n].state !== "absent" && FEET.includes(part(n))).map(n => toCrop(J[n].xy)) : [];
+  const f = sides ? S.names.filter(n => J[n] && !FACE.includes(part(n)) && part(n) !== "heel").map(n => toCrop(J[n].xy)) : feet ? S.names.filter(n => J[n] && J[n].state !== "absent" && FEET.includes(part(n))).map(n => toCrop(J[n].xy)) : [];
   if (f.length) { const X = f.map(p => p[0]), Y = f.map(p => p[1]), m = .08 * Math.max(img.width, img.height); a = [Math.min(...X) - m, Math.min(...Y) - m]; b = [Math.max(...X) + m, Math.max(...Y) + m]; }
   const z = Math.min(canvas.w / (b[0] - a[0]), canvas.h / (b[1] - a[1])); view = { z, x: canvas.w / 2 - (a[0] + b[0]) / 2 * z, y: canvas.h / 2 - (a[1] + b[1]) / 2 * z };
 }
@@ -101,11 +111,18 @@ function draw() {
   ctx.drawImage(pic, view.x, view.y, img.width * view.z, img.height * view.z);
   if (film || hide) return;
   const line = (p, q, c, w = 2) => { ctx.globalAlpha = .6; ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(...p); ctx.lineTo(...q); ctx.stroke(); ctx.globalAlpha = 1; };
+  if (sides) return limbs();
   for (const s of ["left", "right"]) for (const [a, b] of BONES) if (shown(`${s}_${a}`) && shown(`${s}_${b}`)) line(scr(J[`${s}_${a}`].xy), scr(J[`${s}_${b}`].xy), COLOR[s]);
   for (const k of ["shoulder", "hip"]) if (shown("left_" + k) && shown("right_" + k)) line(scr(J["left_" + k].xy), scr(J["right_" + k].xy), "#cfd6dd", 1.5);
   if (shown("nose") && shown("left_shoulder") && shown("right_shoulder")) { const l = J.left_shoulder.xy, r = J.right_shoulder.xy; line(scr([(l[0] + r[0]) / 2, (l[1] + r[1]) / 2]), scr(J.nose.xy), "#cfd6dd", 1.5); }     // the neck: computed
   for (const n of S.names) if (shown(n)) dot(n);
   if (drag && drag.joint && drag.moved) lens();
+}
+function limbs() {
+  const at = n => scr(J[n].xy), way = (p, q, c, w) => { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(...p); ctx.lineTo(...q); ctx.stroke(); }, all = [];
+  for (const k of ["shoulder", "hip"]) if (shown("left_" + k) && shown("right_" + k)) all.push([at("left_" + k), at("right_" + k), "#cfd6dd"]);
+  for (const s of ["left", "right"]) for (const [a, b] of BONES) if (a !== "heel" && b !== "heel" && shown(`${s}_${a}`) && shown(`${s}_${b}`)) all.push([at(`${s}_${a}`), at(`${s}_${b}`), COLOR[s]]);
+  ctx.lineCap = "round"; for (const [p, q] of all) way(p, q, "#000", 8); for (const [p, q, c] of all) way(p, q, c, 5); ctx.lineCap = "butt";
 }
 function dot(n) {
   const j = J[n], [x, y] = scr(j.xy), c = colour(n), small = FACE.includes(part(n)), r = small ? 3 : 5; ctx.lineWidth = 2;
@@ -129,9 +146,9 @@ function hit(p) {
   return best;
 }
 const pos = e => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-canvas.addEventListener("pointerdown", e => { if (e.button || !P || moving) return; const p = pos(e); canvas.setPointerCapture(e.pointerId); mouse = p; drag = { start: p, last: p, joint: film || hide || placing ? null : hit(p), moved: false }; if (drag.joint) drag.from = [...J[drag.joint].xy]; });
+canvas.addEventListener("pointerdown", e => { if (sides || e.button || !P || moving) return; const p = pos(e); canvas.setPointerCapture(e.pointerId); mouse = p; drag = { start: p, last: p, joint: film || hide || placing ? null : hit(p), moved: false }; if (drag.joint) drag.from = [...J[drag.joint].xy]; });
 canvas.addEventListener("pointermove", e => {
-  if (!P || moving) return; const p = pos(e); mouse = p;
+  if (sides || !P || moving) return; const p = pos(e); mouse = p;
   if (!drag) { const h = film ? null : hit(p); if (h !== hover) { hover = h; draw(); } return; }
   if (!drag.moved && Math.hypot(p[0] - drag.start[0], p[1] - drag.start[1]) > 3) { drag.moved = true; if (drag.joint) cur = drag.joint; }
   if (drag.moved && drag.joint) J[drag.joint].xy = un(p); else if (drag.moved) { view.x += p[0] - drag.last[0]; view.y += p[1] - drag.last[1]; }
@@ -145,7 +162,7 @@ canvas.addEventListener("pointerup", e => {
   cur = d.joint; render();
 });
 canvas.addEventListener("pointercancel", () => { if (drag && drag.joint && drag.moved) J[drag.joint].xy = drag.from; drag = null; draw(); });
-canvas.addEventListener("wheel", e => { e.preventDefault(); if (P && !drag) zoom(Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * .006), pos(e)); }, { passive: false });
+canvas.addEventListener("wheel", e => { e.preventDefault(); if (P && !drag && !sides) zoom(Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * .006), pos(e)); }, { passive: false });
 new ResizeObserver(() => { if (P && view) { size(); fit(); draw(); } }).observe(canvas);
 
 // ---- frames before and after, all pictures, keys
@@ -157,8 +174,10 @@ function grid() {
 }
 const help = () => $("help").open ? $("help").close() : $("help").showModal();
 const KEYS = { enter: accept, " ": accept, s: () => swap(true), l: () => swap(false), h: () => mark("hidden"), x: () => mark("absent"), u: undoOne, b: back, d: drop, t: () => place(!placing), ",": () => step(-1), ".": () => step(1), z: zoomFeet, v: () => { hide = true; draw(); }, g: grid };
+const SIDES = { enter: accept, " ": accept, s: () => exchange("arms", "legs", "face"), l: () => exchange("legs"), a: () => exchange("arms", "face"), d: drop, b: back };
 document.addEventListener("keydown", e => {
-  const k = e.key.toLowerCase(); if (e.metaKey || e.ctrlKey || e.altKey) return; if (k === "?") { e.preventDefault(); return help(); }
+  const k = e.key.toLowerCase(); if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (sides) { if (SIDES[k] && P && !moving) { e.preventDefault(); if (!e.repeat) SIDES[k](); } return; } if (k === "?") { e.preventDefault(); return help(); }
   if (!$("grid").hidden && !$("help").open && (k === "escape" || k === "g")) { e.preventDefault(); return grid(); }
   if ($("help").open || !KEYS[k] || !P || moving || drag) return; if (!$("grid").hidden && k !== "g") return;
   if (e.target.tagName === "BUTTON" && (k === "enter" || k === " ")) return;
@@ -169,4 +188,10 @@ document.addEventListener("click", e => { const b = e.target.closest("button"); 
 $("place").onclick = () => P && place(!placing); $("ok").onclick = () => P && accept(); $("feet").onclick = () => P && zoomFeet(); $("helpB").onclick = help; $("gridB").onclick = () => { $("help").close(); grid(); }; $("more").onclick = () => { more = true; load(next(null)); };
 for (const b of $("film").querySelectorAll("button")) b.onclick = () => step(+b.dataset.d);
 
-(async () => { try { S = await get("/api/state"); await load(next(null)); } catch (e) { fail(e); } })();
+(async () => { try { S = await get("/api/state");
+  if (sides) {
+    if (!S.sides) throw new Error("the server must be restarted for the sides check");
+    document.body.className = "sides"; $("ask").hidden = false; $("hint").innerHTML = "<kbd>Enter</kbd> yes &nbsp; <kbd>s</kbd> swap all &nbsp; <kbd>l</kbd> swap legs &nbsp; <kbd>a</kbd> swap arms &nbsp; <kbd>d</kbd> cannot tell &nbsp; <kbd>b</kbd> back";
+    sidesQueue = S.sides.map(id => S.pictures.find(p => p.id === id)).filter(p => p.status === "open");
+  }
+  await load(next(null)); } catch (e) { fail(e); } })();
