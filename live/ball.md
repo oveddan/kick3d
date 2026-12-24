@@ -31,6 +31,27 @@
 - Yamal and Serie A have no true ball position or speed. Only agreement between views, and the pictures, speak for them.
 - Yamal, shot 9 (wide): SAM 3 saw no ball at contact. The frames used are 0 or 1 before the hand-marked contact frames.
 
+## When the speed is shown (`launch.use`)
+`use` means "safe to show as a number": verdict `good` (every check passed), 3 views or more at contact, and every other way of working out the speed
+within 15% of it. Otherwise `launch.why_not` says why, and the page draws the ball at contact only, with "Ball found, speed not reliable".
+The page applies the `good` part to older stored runs too, whose `use` was looser.
+
+`speed_use` applied to the seven stored events (24 December 2026):
+
+| clip | verdict | views | speed, m/s (give) | use before | use now | why_not |
+|---|---|---|---|---|---|---|
+| Yamal | good | 4 | 24.9 (1.7) | yes | yes | |
+| Pulisic | rough | 2 | 18.6 (1.5) | yes | no | only 2 views see the ball at contact |
+| Ronaldo | rough | 4 | 20.3 (2.6) | yes | no | the views disagree on where the ball is at contact |
+| Serie A | rough | 2 | 18.0 (1.0) | yes | no | only 2 views see the ball at contact |
+| De Bruyne | rough | 2 | 33.6 (0.3) | yes | no | only 2 views see the ball at contact |
+| Bellingham | refused | - | - | - | no | no launch |
+| Vinícius | refused | - | - | - | no | no launch |
+
+- Ronaldo misses by 8.9 and 8.8 cm in two views (limit 8). Its speed may well be right; other ways of working it out give 17.7 to 22.5 m/s.
+- Serie A's speed is steady too (17.9 to 19.0), but two views and a ball 10 cm from the ankle are not enough to vouch for it.
+- A small give alone proves little: De Bruyne's is 0.3 m/s on a speed that is not believable.
+
 ## Limits
 - The rules (boot, streaks, sizes) were made while looking at the Yamal clip. The other two clips ran with them unchanged, but three clips are few.
 - "How much it moves" leaves out what all views share: the replay speeds the sequence step worked out. If those are wrong, so is the speed.

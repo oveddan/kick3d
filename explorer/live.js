@@ -76,9 +76,11 @@ const HANDLE = {
     if (!pinned) { queue = []; const v = e.views.find((v) => v.used && v.shot === e.reference_shot) ?? e.views.find((v) => v.used); if (v) showSeq(v.shot, SEQ_LOOP * 2); }
   },
   ball(e) {      // after the sequence: {verdict, radius, contact: {position}, launch: {use, start, velocity, speed_kmh}, views: [{shot, frame, xy, flight: [{frame, xy}]}]}, xy in a 1920x1080 picture
+    if (e.launch?.use && e.verdict !== 'good') e = { ...e, launch: { ...e.launch, use: false } };      // runs stored before `use` asked for a good verdict
     S.ball = e; for (const old of document.querySelectorAll('#verdict3d .shotspeed')) old.remove();
     if (!e.contact) $('verdict3d').append(el('div', { className: 'shotspeed' }, 'Ball: not found', el('p', { textContent: /^failed: POST/.test(e.why?.[0]) ? 'SAM 3 did not answer' : short(e.why?.[0]) })));
     else if (e.launch?.use) $('verdict3d').append(el('div', { className: 'shotspeed' }, 'Ball ', el('b', { textContent: `${e.launch.speed_kmh} km/h` }), ` ${Math.round(e.launch.speed_ms)} m/s, ${e.verdict}`));
+    else $('verdict3d').append(el('div', { className: 'shotspeed' }, el('p', { textContent: 'Ball found, speed not reliable' })));
   },
   done(e) { S.done = e; },
   error(e) { fail(e.message); },

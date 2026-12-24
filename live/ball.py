@@ -443,6 +443,25 @@ def launched(X0, v, chosen, start, track):
                 instants=len(track), pictures=len(chosen), shots=shots, other_ways={k: round(o, 1) for k, o in others.items()})
 
 
+SURE = 0.15                     # of the speed: the most another way of working it out may differ, for the number to be shown
+NOT_GOOD = {"miss at contact, cm": "the views disagree on where the ball is at contact", "ankle to ball centre, m": "the ball is not where a foot would meet it",
+            "ball not in the grass, m": "the ball comes out under the grass", "instants in flight": "too few moments of flight seen",
+            "ball faster than the ankle, m/s": "the ball comes out slower than the foot", "flight starts at the ball, m": "the flight does not start at the ball"}
+
+
+def speed_use(verdict, contact, launch, checks):
+    """Is the launch speed safe to show as a number? -> (use, why not or None). Reads only what a stored `ball` event holds."""
+    if not contact:
+        return False, "no ball placed at contact"
+    if contact["n_views"] < 3:
+        return False, "only %d views see the ball at contact" % contact["n_views"]
+    if launch["give_ms"] is None or launch["give_ms"] > SURE * launch["speed_ms"]:
+        return False, "the speed is too uncertain"
+    if verdict != "good":
+        return False, next((NOT_GOOD[n] for n, c in checks.items() if c["ok"] is False and n in NOT_GOOD), "the checks did not all pass")
+    return True, None
+
+
 def report(todo, contact_views, name, foot, X, used, contact, X0, v, chosen, launch, track):
     table = []
     for shot in [c["shot"] for c in contact_views]:
@@ -470,23 +489,23 @@ def report(todo, contact_views, name, foot, X, used, contact, X0, v, chosen, lau
         check("ball not in the grass, m", X[2] >= 0.03, round(float(X[2]), 2), "centre at 0.03 or higher")
     if launch:
         check("instants in flight", launch["instants"] >= 3, launch["instants"], "3 or more seen by 2 views")
-        check("speed holds up, m/s", launch["give_ms"] is not None and launch["give_ms"] <= 0.15 * launch["speed_ms"], launch["give_ms"], "every other way of working it out within 15%")
+        check("speed holds up, m/s", launch["give_ms"] is not None and launch["give_ms"] <= SURE * launch["speed_ms"], launch["give_ms"], "every other way of working it out within 15%")
         if launch["ankle_peak_ms"]:
             check("ball faster than the ankle, m/s", launch["speed_ms"] >= launch["ankle_peak_ms"], [launch["speed_ms"], launch["ankle_peak_ms"]], "a slower one may be the boot, or a soft pass")
         if X is not None:
             ts = np.linspace(-0.01, 0.03, 81)
             gap = float(min(np.linalg.norm(path(X0, v, t) - X) for t in ts))
             check("flight starts at the ball, m", gap <= 0.25, round(gap, 2), "0.25 at most")
-    if launch and (launch["instants"] < 3 or launch["speed_ms"] < (launch["ankle_peak_ms"] or 0) or launch["give_ms"] is None or launch["give_ms"] > 0.35 * launch["speed_ms"]):
-        launch["use"] = False
-    elif launch:
-        launch["use"] = True
     why = ["%s: %s (should be %s)" % (n, c["value"], c["limit"]) for n, c in checks.items() if c["ok"] is False]
     if not contact:
         why.insert(0, "no two views agree on a ball by the foot at contact")
     if not launch:
         why.append("no launch speed: the views do not agree on one flight")
     verdict = "refused" if not contact else "good" if not why else "rough"
+    if launch:
+        launch["use"], why_not = speed_use(verdict, contact, launch, checks)
+        if why_not:
+            launch["why_not"] = why_not
     return dict(verdict=verdict, why=why, kicking_foot=name, ankle=rounded(foot), radius=BALL / 2, contact=contact, launch=launch, track=track, views=table, checks=checks)
 
 
