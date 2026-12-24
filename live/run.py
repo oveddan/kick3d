@@ -6,6 +6,7 @@
     ... --sequence              step 7 too: the 3D body through the kick (needs live/vitpose_server.py)
     ... --ball / --no-ball      step 8: the ball in 3D (SAM 3 at Roboflow, through the key helper); on with --sequence
     ... --pose vitpose          joints from ViTPose+ huge; first start live/vitpose_server.py (see README.md)
+    ... --pose ours             joints from our fine-tuned RF-DETR Pose, hosted at Roboflow (see pose_models.md); toes still need that service
 
 Events go to stdout and DIR/events.jsonl. See README.md for the format.
 """
@@ -30,6 +31,7 @@ import solve as cam  # noqa: E402
 
 CAMERA_WORKERS = 14
 RETRY_BACK = 8              # frames before the contact frame at which a refused camera is tried once more
+POSES = ("rfdetr", "vitpose", "ours")       # joints.py
 SETTLED = 1.0               # seconds behind the reading position after which a cut can no longer change
 
 
@@ -227,14 +229,14 @@ def main():
     ap.add_argument("--out", type=Path)
     ap.add_argument("--contact", default="direct", choices=("direct", "hybrid", "decision", "v2"))
     ap.add_argument("--cap", type=float, default=1.5, help="stop asking outside models after this many dollars")
-    ap.add_argument("--pose", default=os.environ.get("KICK3D_POSE", "rfdetr"), choices=("rfdetr", "vitpose"), help="which model draws the joints (or set KICK3D_POSE)")
+    ap.add_argument("--pose", default=os.environ.get("KICK3D_POSE", "rfdetr"), choices=POSES, help="which model draws the joints (or set KICK3D_POSE)")
     ap.add_argument("--sequence", action=argparse.BooleanOptionalAction, default=os.environ.get("KICK3D_SEQUENCE", "") == "1", help="step 7: a 3D sequence through the kick (or set KICK3D_SEQUENCE=1)")
     ap.add_argument("--ball", action=argparse.BooleanOptionalAction, default=None, help="step 8: the ball at contact and how fast it leaves (or set KICK3D_BALL=1 or 0); on if --sequence is on")
     args = ap.parse_args()
     if args.ball is None:
         args.ball = os.environ["KICK3D_BALL"] == "1" if os.environ.get("KICK3D_BALL") else args.sequence
-    if args.pose not in ("rfdetr", "vitpose"):          # argparse does not check a default
-        ap.error("KICK3D_POSE must be rfdetr or vitpose")
+    if args.pose not in POSES:          # argparse does not check a default
+        ap.error("KICK3D_POSE must be one of " + ", ".join(POSES))
     if args.from_run:
         import finish
         finish.from_run(args.from_run, args.out or HERE / "out" / ("from_" + args.from_run.name), args.pose, args.sequence, args.video, args.ball)

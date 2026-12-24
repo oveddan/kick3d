@@ -30,12 +30,13 @@ ROOT, VIDEOS, DROPPED, RUNS, REPLAYS = HERE.parent, HERE.parent / "video", HERE.
 PORT, MAX_UPLOAD = 8781, 4 << 30
 LIVE = ROOT / "live/run.py"
 MODES = ("replay", "cuts-live", "live")
+POSES = {"vitpose": "ViTPose", "rfdetr": "RF-DETR stock", "ours": "RF-DETR Pose, fine-tuned"}      # what draws the joints in a live run: run.py --pose
 KINDS = {".mp4": "video/mp4", ".m4v": "video/mp4", ".mov": "video/mp4", ".webm": "video/webm", ".mkv": "video/x-matroska"}
 PAGES = {"/live.html": "text/html; charset=utf-8", "/live.js": "text/javascript; charset=utf-8", "/live.css": "text/css; charset=utf-8",
          "/geometry.js": "text/javascript; charset=utf-8", "/style.css": "text/css; charset=utf-8", "/data.json": "application/json"}
 YOUTUBE = re.compile(r"(?:https?://)?(?:www\.|m\.)?(?:youtube\.com/(?:watch\?(?:[^#]*&)?v=|shorts/|live/|embed/)|youtu\.be/)([\w-]{11})(?![\w-])")
 FORMAT = "bv*[height<=1080][vcodec^=avc1]/bv*[height<=1080]"
-OPT = argparse.Namespace(mode="replay", speed=1.0, live_python=sys.executable)
+OPT = argparse.Namespace(mode="replay", speed=1.0, live_python=sys.executable, port=PORT, pose=os.environ.get("KICK3D_POSE") if os.environ.get("KICK3D_POSE") in POSES else "rfdetr")
 
 
 class Files:
@@ -81,9 +82,9 @@ def copy_name(name, size):
 
 
 class Run:
-    def __init__(self, source, mode, speed):
+    def __init__(self, source, mode, speed, pose):
         self.id = time.strftime("%Y%m%d-%H%M%S-") + os.urandom(3).hex()
-        self.source, self.mode, self.speed = source, mode, speed
+        self.source, self.mode, self.speed, self.pose = source, mode, speed, pose
         self.dir, self.events, self.news = RUNS / self.id, [], threading.Condition()
         self.proc, self.stopped, self.over, self.t0 = None, False, False, None
 
@@ -179,7 +180,7 @@ class Run:
         if not LIVE.is_file():
             raise Refused("live/run.py is not there yet")
         self.begin()
-        self.spawn([OPT.live_python, "-u", str(LIVE), str(path), "--out", str(self.dir)])
+        self.spawn([OPT.live_python, "-u", str(LIVE), str(path), "--out", str(self.dir), "--pose", self.pose])
         self.pass_through(self.recorder(path, about))
 
     def cuts(self, path, about):
@@ -261,12 +262,12 @@ class Run:
 ALL, LOCK = {}, threading.Lock()
 
 
-def new_run(source, mode, speed):
+def new_run(source, mode, speed, pose):
     with LOCK:
         for r in ALL.values():      # one run at a time
             if not r.over:
                 r.stop()
-        run = Run(source, mode, speed)
+        run = Run(source, mode, speed, pose)
         ALL[run.id] = run
     run.start()
     return run
@@ -275,7 +276,7 @@ def new_run(source, mode, speed):
 class Handler(serve.Handler):
     def ours(self):
         """Only this page may talk to us: not another site open in the same browser."""
-        hosts = {f"localhost:{PORT}", f"127.0.0.1:{PORT}"}
+        hosts = {f"localhost:{OPT.port}", f"127.0.0.1:{OPT.port}"}
         origin = self.headers.get("Origin")
         return self.headers.get("Host") in hosts and (origin is None or origin in {f"http://{h}" for h in hosts})
 
@@ -284,7 +285,7 @@ class Handler(serve.Handler):
             return self.answer(403)
         url = urlsplit(self.path)
         if url.path == "/api/config":
-            return self.json(dict(mode=OPT.mode, modes=MODES, speed=OPT.speed, live_ready=LIVE.is_file()))
+            return self.json(dict(mode=OPT.mode, modes=MODES, speed=OPT.speed, pose=OPT.pose, poses=POSES, live_ready=LIVE.is_file()))
         if url.path == "/api/events":
             return self.stream(ALL.get(parse_qs(url.query).get("run", [""])[0]))
         super().do_GET(body)
@@ -299,13 +300,13 @@ class Handler(serve.Handler):
                 return self.json(dict(path=self.upload(parse_qs(url.query).get("name", [""])[0], n)))
             if url.path == "/api/run" and n < 1 << 16:
                 q = json.loads(self.rfile.read(n))
-                mode, speed = q.get("mode") or OPT.mode, float(q.get("speed") or OPT.speed)
-                if mode not in MODES or not 0.1 <= speed <= 100:
+                mode, speed, pose = q.get("mode") or OPT.mode, float(q.get("speed") or OPT.speed), q.get("pose") or OPT.pose
+                if mode not in MODES or pose not in tuple(POSES) or not 0.1 <= speed <= 100:
                     raise Refused("Unknown setting")
                 source = str(q.get("source") or "").strip().strip("'\"")
                 if not source and mode != "replay":
                     raise Refused("No video given")
-                return self.json(dict(run=new_run(source, mode, speed).id))
+                return self.json(dict(run=new_run(source, mode, speed, pose).id))
         except Refused as e:
             return self.json(dict(error=str(e)), 400)
         except (ValueError, AttributeError):
@@ -372,11 +373,12 @@ if __name__ == "__main__":
     ap.add_argument("--mode", choices=MODES, default="replay", help="what the page starts with")
     ap.add_argument("--speed", type=float, default=1.0, help="replay only: 2 is twice as fast")
     ap.add_argument("--live-python", default=sys.executable, help="the Python that runs live/run.py")
+    ap.add_argument("--port", type=int, default=PORT)
     ap.parse_args(namespace=OPT)
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
-    print(f"http://localhost:{PORT}/live.html   mode: {OPT.mode}", flush=True)
+    print(f"http://localhost:{OPT.port}/live.html   mode: {OPT.mode}", flush=True)
     try:
-        ThreadingHTTPServer(("127.0.0.1", PORT), Handler).serve_forever()
+        ThreadingHTTPServer(("127.0.0.1", OPT.port), Handler).serve_forever()
     except KeyboardInterrupt:
         pass
     finally:
