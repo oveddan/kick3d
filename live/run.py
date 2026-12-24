@@ -4,6 +4,7 @@
     KICK3D_KEYHELPER=http://127.0.0.1:8798 workflow/.venv/bin/python live/run.py VIDEO [--out DIR] [--contact direct|hybrid|decision|v2]
     KICK3D_KEYHELPER=http://127.0.0.1:8798 workflow/.venv/bin/python live/run.py --from-run DIR --out NEWDIR      only joints and 3D, from a stored run
     ... --sequence              step 7 too: the 3D body through the kick (needs live/vitpose_server.py)
+    ... --motion-pose ours      step 7's joints from our hosted model instead of ViTPose, whatever --pose is (motion_pose.md)
     ... --ball / --no-ball      step 8: the ball in 3D (SAM 3 at Roboflow, through the key helper); on with --sequence
     ... --ball-finder both      who looks for the ball: sam3 (default), detector (ours, quicker), or both: the detector, then SAM 3 where it fails (ball_finder.md)
     ... --ball-centre circle    the ball's place from a circle on the edge of its mask, instead of the middle of the mask (default: centroid; ball_centre.md)
@@ -81,7 +82,7 @@ class Run:
         self.video = Video(args.video)
         self.pool, self.describing, self.jobs, self.labels, self.usable, self.accepted = ThreadPoolExecutor(48), [], [], {}, [], {}
         self.last = {}
-        self.finish = finish.Finish(self.note, args.pose)
+        self.finish = finish.Finish(self.note, args.pose, args.motion_pose)
 
     def go(self):
         shots, launched = [], 0
@@ -242,6 +243,7 @@ def main():
     ap.add_argument("--contact", default="direct", choices=("direct", "hybrid", "decision", "v2"))
     ap.add_argument("--cap", type=float, default=1.5, help="stop asking outside models after this many dollars")
     ap.add_argument("--pose", default=os.environ.get("KICK3D_POSE", "rfdetr"), choices=POSES, help="which model draws the joints (or set KICK3D_POSE)")
+    ap.add_argument("--motion-pose", default="vitpose", choices=("vitpose", "ours"), help="step 7: which model draws the joints of the motion")
     ap.add_argument("--sequence", action=argparse.BooleanOptionalAction, default=os.environ.get("KICK3D_SEQUENCE", "") == "1", help="step 7: a 3D sequence through the kick (or set KICK3D_SEQUENCE=1)")
     ap.add_argument("--ball", action=argparse.BooleanOptionalAction, default=None, help="step 8: the ball at contact and how fast it leaves (or set KICK3D_BALL=1 or 0); on if --sequence is on")
     ap.add_argument("--ball-finder", default="sam3", choices=("sam3", "detector", "both"), help="step 8: who looks for the ball: SAM 3, our own detector, or the detector with SAM 3 as a backup")
@@ -253,7 +255,7 @@ def main():
         ap.error("KICK3D_POSE must be one of " + ", ".join(POSES))
     if args.from_run:
         import finish
-        finish.from_run(args.from_run, args.out or HERE / "out" / ("from_" + args.from_run.name), args.pose, args.sequence, args.video, args.ball, args.ball_finder, args.ball_centre)
+        finish.from_run(args.from_run, args.out or HERE / "out" / ("from_" + args.from_run.name), args.pose, args.sequence, args.video, args.ball, args.ball_finder, args.ball_centre, args.motion_pose)
         return
     if not args.video or not args.video.is_file():
         ap.error("no such video: %s" % args.video)
