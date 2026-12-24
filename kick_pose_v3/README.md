@@ -6,7 +6,8 @@ It met all three marks set in `plan.md` before the run: early mAP50 of 10 or mor
 
 - **Upload:** worked on the fifth try. The file must keep an empty background class before the person. See `upload.md`.
 - **Preview started from the app:** starts from near zero, like v2, and is worse than stock on the unseen angle. See `app_run.md`.
-- **RF-DETR Pose started from the app:** learned fast, then failed at Roboflow's export. A repeat and a run started through the API are going. See `rfpose_run.md` and `rfpose_api.md`.
+- **RF-DETR Pose:** with our 20 joints it failed at Roboflow's export three times out of three. With COCO-17 joints it finished. See `rfpose_run.md` and `rfpose_api.md`.
+- **Plain COCO-17 joints:** the hosted default then starts with pose knowledge by itself. See `../kick_pose_v4/README.md`.
 
 ## First route: name the stock model (refused by Roboflow)
 

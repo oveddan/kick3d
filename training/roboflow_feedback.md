@@ -34,7 +34,7 @@ for this note. Links in `research.md`.
 
 ## Starting weights for a keypoint fine-tune (2026-12-23)
 
-14. **For the RF-DETR Preview keypoint model we found no way to start a hosted training from the stock COCO pose model.**
+14. **For the RF-DETR Preview keypoint model we found no direct way to start a hosted training with a custom skeleton from the stock COCO pose model. Uploading the weights ourselves works.**
     - API: naming the stock pose model as `checkpoint` gives a 403, because it belongs to another workspace.
     - App: "Train from Public Checkpoint" is greyed out ("No public checkpoints available for this model type"). The app's
       RF-DETR Pose card has the same three checkpoint options, with public and previous checkpoints greyed out.
@@ -43,7 +43,7 @@ for this note. Links in `research.md`.
       the first 7 epochs. The open-source package on a laptop, from the pose weights, was at 87% by epoch 3. So the hosted Preview
       runs behave as if they did not start with pose knowledge. We have not seen which weights they load.
     - **It depends on the skeleton.** The same pictures with plain COCO-17 joints and no checkpoint named reached 19.6% at
-      epoch 1 and 76.7% at epoch 5. With our 20-joint skeleton the default stayed under 0.5% (one run of each).
+      epoch 1 and 76.7% at epoch 5. With our 20-joint skeleton the default stayed under 0.5% (one run with COCO-17, two with 20 joints).
     - What fixed it for 20 joints: uploading the stock pose weights ourselves and naming that upload as `checkpoint`. 10.3% at
       epoch 1, 70.1% at epoch 5, and on an unseen angle the errors fell to the stock model's level.
     - What would help: a warning when a custom skeleton loses the pose weights, and a public checkpoint id for this model.
@@ -51,6 +51,8 @@ for this note. Links in `research.md`.
       (`ONNX verification failed for sigmas: max abs difference 0.0107421875 > 0.001`), so there was no model to use.
       The same error stopped a run started through the API with the Medium head (1.75) and an identical repeat of the first
       (0.0043). All three used our 20-joint skeleton.
+      With plain COCO-17 joints the same request (Small, Medium) finished and gave a working model. So the custom skeleton
+      looks like the cause; one run.
 15. **Uploading our own keypoint weights fails without saying why (2026-12-23).** The docs list `rfdetr-keypoint-preview` as
     uploadable. Four uploads were accepted (200) and never became usable. The fifth worked.
     - Cause: the file must keep an empty background class before the person (`num_keypoints_per_class` `[0, 20]`, not `[20]`). The

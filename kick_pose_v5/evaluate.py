@@ -10,7 +10,7 @@ spec = U.spec_from_file_location("v3_evaluate", ROOT / "kick_pose_v3/evaluate.py
 import cv2, numpy as np     # noqa: E402
 V3 = E.HERE; E.HERE, E.W, E.CALLS, E.TAG = HERE, HERE / "work", HERE / "work/calls.json", ""
 E.ANS["v5"], E.EPOCHS["v5"], E.HEAD["v5"] = HERE / "work/answers", "epochs.json", "nose"
-MODELS = dict(v5=None, v3="3d-sports/kick-pose-v2-4-rfdetr-keypoint-preview-t2", stock=E.STOCK); YA = HERE / "work/yamal"
+MODELS = dict(v5=None, v3="3d-sports/kick-pose-v2-4-rfdetr-keypoint-preview-t2", v4="3d-sports/kick-pose-v4-1-rfdetr-keypoint-preview-t1", pose17="3d-sports/kick-pose-v4-1-rfdetr-keypoint-two-stage-t2", stock=E.STOCK); YA = HERE / "work/yamal"
 P = {p["id"]: p for p in E.load(ROOT / "labels/pictures.json")["pictures"] if p["clip"] == "yamal"}; Q = {q["id"]: q for q in E.load(ROOT / "labels/proposals.json")["pictures"] if q["clip"] == "yamal"}
 GROUPS = dict(arms=("shoulder", "elbow", "wrist"), hips=("hip",), knees=("knee",), ankles=("ankle",), toes=("toe",), shoulders_to_ankles=("shoulder", "elbow", "wrist", "hip", "knee", "ankle"))
 
@@ -31,12 +31,13 @@ def yamal():
             k = n.replace("big_toe", "toe")
             if j["conf"] < .5 or k.endswith("heel"): continue
             t = (np.array(j["xy"]) - c + .5) * z; rows.append(dict(id=i, joint=k, **{m: None if g is None or k not in g[1] else float(np.linalg.norm(g[1][k] - t) / (Q[i]["tall"] * z) * 100) for m, g in got.items()}))
-    pairs = (("v5", "stock"), ("v5", "v3"), ("v3", "stock")); out = dict(what="agreement with ViTPose, NOT truth; it favours v5, whose labels came from the same model", pictures=len(P), found=found, points_left_out_under_05=sum(j["conf"] < .5 for q in Q.values() for n, j in q["joints"].items() if "heel" not in n))
+    pairs = (("v5", "stock"), ("v5", "v3"), ("v3", "stock"), ("v4", "stock"), ("pose17", "stock"), ("v5", "pose17")); out = dict(what="agreement with ViTPose, NOT truth; it favours v5, whose labels came from the same model", pictures=len(P), found=found, points_left_out_under_05=sum(j["conf"] < .5 for q in Q.values() for n, j in q["joints"].items() if "heel" not in n))
     for g, js in GROUPS.items():
         r = [r for r in rows if r["joint"].split("_")[-1] in js]; out[g] = dict({m: E.stats([x[m] for x in r]) for m in MODELS}, **{f"{a}_minus_{b}": E.paired(r, a, b) for a, b in pairs})
     E.dump(HERE / "work/points_yamal.json", rows); return out
 
 
+# v4: Preview, COCO-17, default start. pose17: RF-DETR Pose Medium, COCO-17.
 def vitpose():
     """ViTPose+ huge on the same 24 front-angle ankles with the same marks (upright picture, stored answers)."""
     V = E.load(ROOT / "vitpose/predictions.json")["models"]["huge"]["pictures"]; H = E.load(ROOT / "handmarks/score/predictions.json")["pictures"]; e = []
