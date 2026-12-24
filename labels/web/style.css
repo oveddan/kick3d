@@ -7,7 +7,7 @@ header{display:flex;gap:14px;align-items:center;padding:8px 14px;background:var(
 .tag{padding:1px 8px;border-radius:9px;background:var(--line);margin-right:6px}.tag.check{background:#1f5b46}.tag.bad{background:#6d2236}.tag.done{background:#24506a}
 #error{background:#7a1f33;padding:8px 14px}
 main{flex:1;display:flex;min-height:0}canvas{flex:1;min-width:0;outline:none;cursor:crosshair;touch-action:none}
-aside{width:210px;padding:10px;background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;gap:8px;overflow:auto}
+aside{width:236px;padding:10px;background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;gap:8px;overflow:auto}
 #pics{color:#ff9db0}#joints{display:flex;flex-direction:column;gap:2px;flex:1}
 button{background:#232a32;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:5px 9px;font:inherit;cursor:pointer}button:hover{background:#2d3640}
 button:focus-visible{outline:2px solid var(--L)}
@@ -27,3 +27,5 @@ dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);bo
 .sides aside,.sides #helpB,.sides #tags{display:none}.sides #what{color:inherit;font-weight:600}.sides canvas{cursor:default}.sides footer{text-align:center;font-size:15px}
 
 #vid{color:#7cc4ff;flex:none}
+#legend{font-size:12px;color:var(--dim);border-collapse:collapse;margin-top:6px}#legend caption{text-align:left;font-weight:600;padding-bottom:2px}#legend td{padding:2px 6px 2px 0;vertical-align:top;white-space:nowrap}#legend td[colspan]{padding-top:6px;font-weight:600}
+#recent{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:1100px}#recent button{padding:3px;width:128px;font-size:11px}#recent img{width:120px;height:120px;object-fit:contain;display:block;background:#000}#recentT{color:var(--dim)}

@@ -8,7 +8,26 @@
 <main><canvas id="canvas" tabindex="0" aria-label="The picture with the joints"></canvas>
 <aside><div id="pics"></div><div id="joints"></div>
 <div id="film"><button data-d="-1" aria-label="Earlier frame">&#9664;</button><span id="when">this frame</span><button data-d="1" aria-label="Later frame">&#9654;</button></div>
-<button id="place">Place toes and heels <kbd>t</kbd></button><button id="feet">Zoom to the feet <kbd>z</kbd></button><button id="ok">Good, next <kbd>Enter</kbd></button></aside></main>
+<button id="place">Place toes and heels <kbd>t</kbd></button><button id="feet">Zoom to the feet <kbd>z</kbd></button><button id="undoB">Undo <kbd>u</kbd></button><button id="ok">Good, next <kbd>Enter</kbd></button>
+<table id="legend"><caption>Keys</caption>
+<tr><td><kbd>Enter</kbd></td><td>good, next</td></tr>
+<tr><td><kbd>u</kbd> <kbd>&#8984;Z</kbd></td><td>undo</td></tr>
+<tr><td><kbd>b</kbd></td><td>back one picture</td></tr>
+<tr><td>drag</td><td>move a joint</td></tr>
+<tr><td colspan="2">Click a joint, then:</td></tr>
+<tr><td><kbd>n</kbd></td><td>hard to tell</td></tr>
+<tr><td><kbd>h</kbd></td><td>hidden, guessed</td></tr>
+<tr><td><kbd>x</kbd></td><td>not in the picture</td></tr>
+<tr><td colspan="2">Left and right:</td></tr>
+<tr><td><kbd>s</kbd></td><td>swap whole body</td></tr>
+<tr><td><kbd>l</kbd></td><td>swap legs</td></tr>
+<tr><td colspan="2">Looking:</td></tr>
+<tr><td><kbd>,</kbd> <kbd>.</kbd></td><td>earlier, later frame</td></tr>
+<tr><td><kbd>z</kbd></td><td>zoom to the feet</td></tr>
+<tr><td><kbd>v</kbd></td><td>hold: hide joints</td></tr>
+<tr><td>wheel</td><td>zoom</td></tr>
+<tr><td><kbd>d</kbd></td><td>drop the picture</td></tr>
+<tr><td><kbd>g</kbd></td><td>all pictures</td></tr></table></aside></main>
 <footer id="hint">Drag what is wrong, then Enter. Blue is HIS left, orange HIS right. Ringed joints need a look.</footer>
 <dialog id="help"><table>
 <tr><td><kbd>Enter</kbd> <kbd>Space</kbd></td><td>good, next picture</td></tr><tr><td>drag</td><td>move a joint</td></tr>
@@ -18,5 +37,5 @@
 <tr><td><kbd>,</kbd> <kbd>.</kbd></td><td>earlier / later frame</td></tr><tr><td><kbd>z</kbd></td><td>zoom to the feet and back</td></tr><tr><td>wheel, drag empty space</td><td>zoom, move</td></tr>
 <tr><td><kbd>v</kbd></td><td>hide the joints while held</td></tr><tr><td><kbd>g</kbd></td><td>all pictures</td></tr></table><button id="gridB">All pictures</button></dialog>
 <div id="grid" hidden></div>
-<div id="done" hidden><p>Done. Thank you.</p><button id="more">More pictures (optional)</button><a id="sidesA" href="/?q=sides" hidden></a></div>
+<div id="done" hidden><p>Done. Thank you.</p><div id="recentT">Change one of the last pictures:</div><div id="recent"></div><button id="more">More pictures (optional)</button><a id="sidesA" href="/?q=sides" hidden></a></div>
 <script src="/app.js"></script></body></html>
