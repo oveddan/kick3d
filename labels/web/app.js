@@ -30,7 +30,7 @@ function save(status, action) {
 }
 
 // ---- moving between pictures
-const sides = new URLSearchParams(location.search).get("q") === "sides";      // the sides check: only "are left and right the right way round?"
+const ASKED = new URLSearchParams(location.search).get("q"), sides = ASKED === "sides" || ASKED === "sides2";      // the sides check: only "are left and right the right way round?"
 let flip = null, sidesQueue = [];       // flip: which groups are exchanged against the proposal
 let more = false;                       // false: the short list; true: everything, flagged first
 const queue = () => sides ? sidesQueue : more || !S.shortlist?.length ? S.pictures : S.shortlist.map(id => S.pictures.find(p => p.id === id)), open = p => (sides ? p.sides : p.status) === "open", sidesLeft = () => (S.sides || []).map(id => S.pictures.find(p => p.id === id)).filter(p => p.status === "open" && p.sides === "open").length, sidesMin = n => Math.max(1, Math.round(n * 5 / 60));
@@ -89,7 +89,7 @@ function header() {
 }
 function render() {
   header(); const row = S.pictures.find(p => p.id === P.id);
-  const ids = sides ? S.sides : queue().map(p => p.id), k = ids.indexOf(P.id);
+  const ids = sides ? S[ASKED] : queue().map(p => p.id), k = ids.indexOf(P.id);
   $("what").textContent = `${k >= 0 ? `Picture ${k + 1} of ${ids.length}: ` : ""}${CLIPS[P.clip] || P.clip}, ${P.view || "view not named"}, frame ${P.frame}, ${P.offset > 0 ? "+" : ""}${P.offset} from the kick (${P.id})`;
   const v = VIDEO[P.clip]; $("vid").hidden = !v; if (v) $("vid").href = `https://www.youtube.com/watch?v=${v[0]}&t=${Math.max(0, Math.floor(P.frame / v[1]) - 2)}s`;
   $("tags").replaceChildren(...[[P.queue === "rest", "not flagged", "check"], [P.split === "test", "test picture", ""], [row.status === "done", "done", "done"], [row.status === "dropped", "dropped", "bad"]].filter(t => t[0]).map(([, t, c]) => Object.assign(document.createElement("span"), { className: "tag " + c, textContent: t })));
@@ -195,10 +195,10 @@ document.addEventListener("click", e => { const b = e.target.closest("button"); 
 $("place").onclick = () => P && place(!placing); $("ok").onclick = () => P && accept(); $("undoB").onclick = () => P && undoOne(); $("feet").onclick = () => P && zoomFeet(); $("helpB").onclick = help; $("gridB").onclick = () => { $("help").close(); grid(); }; $("more").onclick = () => { more = true; load(next(null)); };
 for (const b of $("film").querySelectorAll("button")) b.onclick = () => step(+b.dataset.d);
 
-(async () => { try { S = await get("/api/state");
+(async () => { try { if (ASKED === "blind") throw new Error("the server must be restarted for this page"); S = await get("/api/state");
   if (sides) {
-    if (!S.sides) throw new Error("the server must be restarted for the sides check");
+    if (!S[ASKED]) throw new Error("the server must be restarted for the sides check");
     document.body.className = "sides"; $("ask").hidden = false; $("hint").innerHTML = "<kbd>Enter</kbd> yes &nbsp; <kbd>s</kbd> swap all &nbsp; <kbd>l</kbd> swap legs &nbsp; <kbd>h</kbd> swap hips only &nbsp; <kbd>a</kbd> swap arms &nbsp; <kbd>w</kbd> sides right now, but a joint is in the wrong place &nbsp; <kbd>d</kbd> cannot tell &nbsp; <kbd>b</kbd> back";
-    sidesQueue = S.sides.map(id => S.pictures.find(p => p.id === id)).filter(p => p.status === "open");
+    sidesQueue = S[ASKED].map(id => S.pictures.find(p => p.id === id)).filter(p => p.status === "open");
   }
   await load((!sides && new URLSearchParams(location.search).get("id")) || next(null)); } catch (e) { fail(e); } })();      // /?id=NAME opens one picture to correct its joints

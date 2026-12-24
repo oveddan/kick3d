@@ -60,6 +60,13 @@ Keys: `s` swaps all, `l` legs with hips, `h` hips only (added 12-24: the hips ca
 Answers go under `sides` in the same file; joint positions are not confirmed by it. A swap of the arms also swaps eyes and ears, which are not drawn.
 `export.py --sides-checked` uses these answers and leaves out "cannot tell". Without it they are ignored.
 
+**Legs from nothing** (`/?q=blind`, added 12-24): the 25 corrected Lamine Yamal pictures again, with nothing drawn. Eight clicks each: hips, knees, ankles, big toes. About 13 minutes at a guessed 30 s each.
+The page is never sent a proposal or a correction. Answers go to `blind/`. Order: `blind_list.json`, never two of a shot in a row.
+`python3 -B labels/blind_compare.py` compares them with his corrected answers (as he left them, and after the model's review) and with ViTPose, in % of his height. It cannot split the proposals' pull from ordinary click error.
+
+**Second sides check** (`/?q=sides2`, added 12-24): the 47 Bellingham training pictures without an answer (`sides2_list.json`), shots where he swapped legs first. The page says 4 minutes; at his pace on the earlier Bellingham ones (9 s) it is 7. All Bellingham look-again pictures were already answered.
+Both lists were made once by `flight_lists.py`. All pages work without internet; only the video link needs it.
+
 ## Commands (from the project folder)
     vitpose/.venv/bin/python -B labels/propose.py feet    # toes and heels, local
     vitpose/.venv/bin/python -B labels/propose.py join    # corrections already made are kept
