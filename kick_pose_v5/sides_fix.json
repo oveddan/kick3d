@@ -1,0 +1,65 @@
+{
+ "note": "Not applied. Exchange left_ and right_ names in these pictures. Settled by the solved 3D body, not by a person.",
+ "all_means": "every joint with a left and a right, face included",
+ "legs_means": [
+  "left_knee",
+  "right_knee",
+  "left_ankle",
+  "right_ankle",
+  "left_big_toe",
+  "right_big_toe",
+  "left_small_toe",
+  "right_small_toe",
+  "left_heel",
+  "right_heel"
+ ],
+ "count": 6,
+ "pictures": [
+  {
+   "id": "pulisic_low_03654",
+   "swap": "legs",
+   "split": "train"
+  },
+  {
+   "id": "ronaldo_high_wide_01169",
+   "swap": "legs",
+   "split": "train"
+  },
+  {
+   "id": "ronaldo_behind_01451",
+   "swap": "all",
+   "split": "train"
+  },
+  {
+   "id": "ronaldo_behind_01453",
+   "swap": "all",
+   "split": "train"
+  },
+  {
+   "id": "ronaldo_behind_01456",
+   "swap": "all",
+   "split": "train"
+  },
+  {
+   "id": "ronaldo_pitch_level_03174",
+   "swap": "legs",
+   "split": "train"
+  }
+ ],
+ "not_settled": {
+  "note": "Label and stock disagree on the whole body and no 3D body can settle it. Look at these; do not swap them blindly: where 3D could settle such a case, the label was right 2 times of 2.",
+  "ids": [
+   "seriea_6_02803",
+   "seriea_8_03578",
+   "seriea_8_03586",
+   "yfb_1_00677",
+   "yfb_4_01381",
+   "yfb_6_02108",
+   "yfb_6_02112",
+   "yfb_8_02562",
+   "pfof_5_02600",
+   "rnvd_4_00604",
+   "ronaldo_behind_01446"
+  ]
+ }
+}

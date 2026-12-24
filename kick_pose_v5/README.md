@@ -34,8 +34,8 @@ Training `d451c1177bc69b136498`, model `3d-sports/kick-pose-v5-2-rfdetr-keypoint
 
 - So v5 puts the points in the right places and gives them the wrong side. 20 of the 22 are among the 32 pictures seen from behind.
 - The side check was made after seeing the results, to explain them (`sides.py`).
-- The labels do not look like the cause: on the Serie A and De Bruyne pictures, 4 of 143 disagree with stock about the sides. The other clips were not checked.
-- **Why it happens is not known.** One guess: few standing players seen from behind in training (17 of 95 Serie A, 24 of 48 De Bruyne).
+- **Why it happens is not known.** Two suspects were checked in `sides.md` and neither explains it: few labels are swapped (6 of the 35 that 3D can settle), and 102 of the 281 pictures are from behind, more than v3 had.
+- Later runs: blanking hidden eyes and ears did not help (20 of 44). With COCO's 17 joints and the same labels the swaps are gone (`kick_pose_v6/README.md`).
 - On 30 Yamal pictures the kicker scores above 0.5 in 25, as with v3 and stock.
 
 ## Limits
@@ -50,4 +50,4 @@ Training `d451c1177bc69b136498`, model `3d-sports/kick-pose-v5-2-rfdetr-keypoint
 0 of 321 pictures matched a held-out one, by frame number and by pixels (`manifest.json`). Two are one frame away from Ronaldo pictures marked by eye that are not among the 25 test frames.
 Roboflow refused version 1 because it had no test pictures (400). Two validation pictures were saved again as a test split; nothing is read from them.
 
-Steps: `labels/export.py --unseen-flagged --order <build.py's ORDER> --out kick_pose_v5/work/export`, then `build.py`, `rf.py`, `evaluate.py`, `sides.py`.
+Steps: `labels/export.py --unseen-flagged --order <build.py's ORDER> --out kick_pose_v5/work/export`, then `build.py`, `rf.py`, `evaluate.py`, `sides.py`, `sides_all.py`.
