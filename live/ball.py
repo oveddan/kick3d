@@ -33,6 +33,7 @@ import client  # noqa: E402
 import cv2  # noqa: E402
 import numpy as np  # noqa: E402
 
+import ball_centre  # noqa: E402
 import body3d  # noqa: E402
 
 URL, PROMPT, ASK = "https://serverless.roboflow.com/sam3/concept_segment", "soccer ball", 0.1
@@ -49,6 +50,7 @@ AT_ONCE = 32
 GRAVITY = np.array([0, 0, -9.81])
 DETECTOR, SURE_ENOUGH = "3d-sports/kick-pose-v9-ball-2-rfdetr-small-t1", 0.3      # our RF-DETR Small and its cut-off, from ball_detector/README.md
 FINDERS = ("sam3", "detector", "both")
+CENTRES = ("centroid", "circle")
 JUST_AFTER = 2                  # the backup looks at the picture at contact and this many after it (the 3D step uses no mask from before contact)
 
 
@@ -218,7 +220,7 @@ def ask(look, sam):
         short, long = sorted(cv2.minAreaRect(ring.astype(np.float32))[1])
         streak = 0.7 if look["t"] > 0 else 0.15             # metres the ball may move while the shutter is open
         if SMALL * BALL * ppm <= short <= LARGE * BALL * ppm + 1 and long <= (LARGE * BALL + streak) * ppm + 1:
-            found.append(dict(xy=xy, ray=V.ray(xy), conf=conf, short=short / (BALL * ppm), long=long / (BALL * ppm), still=False, look=look))
+            found.append(dict(xy=xy, ray=V.ray(xy), conf=conf, short=short / (BALL * ppm), long=long / (BALL * ppm), still=False, look=look, ring=ring if sam.side else None))
     return found, seen
 
 
@@ -430,6 +432,50 @@ def back_up(todo, feet, seq, sam, pool):
     return out
 
 
+# ---- the centre of the whole ball
+def feet_at(look, seq):
+    """[(ankle, toe)] in this picture, for the feet the sequence has then; the ankle twice where there is no toe."""
+    out = []
+    if seq:
+        i = int(np.argmin(np.abs(np.array(seq["times"]) - look["t"])))
+        for side in ("left", "right"):
+            ankle, toe = seq["joints"][i][seq["names"].index(side + "_ankle")], (seq.get(side + "_toe") or [None] * len(seq["times"]))[i]
+            if ankle:
+                a = look["view"].px(ankle)
+                out.append((a, look["view"].px(toe) if toe else a))
+    return out
+
+
+def recentre(todo, feet, seq):
+    """A first pass with the centroids says how far off the ball is, so how large it must look; then the masks from contact on get the centre of the circle that
+    fits their edge, where one does (ball_centre.py). A box of the detector has no edge: its middle stays. Leaves in each mask `centre`: circle, or why not."""
+    mark_still(todo)
+    mark_boots(todo, seq)
+    X, _ = at_contact(todo, feet)
+    start = X if X is not None else np.mean(feet, 0)
+    X0, v, _ = flight(todo, start)
+    for k in todo:
+        P, V = path(X0, v, k["t"]) if v is not None and k["n"] >= 1 else start, k["view"]
+        R, legs = BALL / 2 * V.f / max(1.0, float(V.R[2] @ (P - V.pos))), feet_at(k, seq)
+        for c in k["found"] if k["n"] >= 0 else []:
+            fit = ball_centre.circle(c["ring"], R, legs) if c["ring"] is not None else dict(why="a box has no edge")
+            c.update(centre=fit["why"] or "circle", circle=fit, expected=R, centroid=c["xy"])
+            if not fit["why"]:
+                c.update(xy=fit["centre"], ray=V.ray(fit["centre"]))
+
+
+def centres_of(r, used, chosen):
+    """Adds to each view: which centre the ball at contact has, and how many of the positions used there and in flight are circles, or why not."""
+    for row in r["views"]:
+        mine = [c for c in used + chosen if c["look"]["shot"] == row["shot"] and not c.get("streak")]
+        hit = next((c for c in used if c["look"]["shot"] == row["shot"]), None)
+        kept = [c["centre"] for c in mine if c["centre"] != "circle"]
+        row["centre"] = dict(at_contact=hit and hit["centre"], circles=len(mine) - len(kept), centroids={w: kept.count(w) for w in sorted(set(kept))},
+                             moved_px=round(float(np.linalg.norm(hit["xy"] - hit["centroid"])), 1) if hit else None, expected_radius_px=round(hit["expected"], 1) if hit else None,
+                             fitted_radius_px=round(hit["circle"]["r"], 1) if hit and hit["circle"].get("r") else None)
+    return r
+
+
 # ---- the whole step
 def rounded(x, n=3):
     return None if x is None else [round(float(a), n) for a in x]
@@ -439,14 +485,15 @@ def refused(why, **more):
     return dict(verdict="refused", why=[why], contact=None, launch=None, track=[], views=[], checks={}, **more)
 
 
-def place(grab, contact_views, body, seq, fps, cache=None, finder="sam3"):
+def place(grab, contact_views, body, seq, fps, cache=None, finder="sam3", centre="centroid"):
     """The `ball` event (plain dict). Never raises. finder: "sam3", "detector", or "both" (the detector, then SAM 3 where that is not good enough).
     grab: frame numbers -> {frame: picture}. contact_views: [{shot, frame, camera, score}], the views with an accepted camera at their contact frame.
     body, seq: the body3d and body3d_seq events (seq may be None: then contact only)."""
+    # centre: "centroid" of the mask, or "circle": the middle of the whole ball, from the edge of the mask (ball_centre.md)
     t0 = time.time()
     sam, detector = Sam(cache), Detector(cache, lenient=finder == "both")
     try:
-        r = work(grab, contact_views, body, seq, fps, sam if finder == "sam3" else detector, sam if finder == "both" else None)
+        r = work(grab, contact_views, body, seq, fps, sam if finder == "sam3" else detector, sam if finder == "both" else None, centre)
     except Exception as error:  # noqa: BLE001
         r = refused("failed: %s" % str(error)[:200])
     r = json.loads(json.dumps(r, default=lambda x: x.item()))           # numpy numbers to plain ones
@@ -468,7 +515,7 @@ def feet_of(body, seq):
     return None, []
 
 
-def work(grab, contact_views, body, seq, fps, sam, backup=None):
+def work(grab, contact_views, body, seq, fps, sam, backup=None, centre="centroid"):
     """sam: who is asked for every picture, a Sam or a Detector. backup: a Sam to ask where that is not good enough, or None."""
     name, feet = feet_of(body, seq)
     if not feet:
@@ -495,7 +542,11 @@ def work(grab, contact_views, body, seq, fps, sam, backup=None):
         backed = back_up(todo, feet, seq, backup, pool) if backup else None
         if backup:
             spent["backup"], t1 = round(time.time() - t1, 2), time.time()
+    if centre == "circle":
+        recentre(todo, feet, seq)
     r = solve(todo, contact_views, name, feet, seq)
+    if centre == "circle":
+        r["centre"] = centre
     return dict(r, spent=dict(spent, **{"3D": round(time.time() - t1, 2)}), **({"backup": backed} if backup else {}))
 
 
@@ -528,7 +579,8 @@ def solve(todo, contact_views, name, feet, seq):
             if P is not None:
                 track.append(dict(n=int(n), t=round(float(np.mean([c["look"]["t"] for c in seen])), 4), position=rounded(P), shots=[c["look"]["shot"] for c in seen]))
         launch = dict(launched(X0, v, chosen, start, track), ankle_peak_ms=(seq or {}).get("peak_foot_speed"))
-    return report(todo, contact_views, name, foot, X, used, contact, X0, v, chosen, launch, track)
+    r = report(todo, contact_views, name, foot, X, used, contact, X0, v, chosen, launch, track)
+    return centres_of(r, used, chosen) if any("centre" in c for k in todo for c in k["found"]) else r
 
 
 def launched(X0, v, chosen, start, track):
@@ -658,9 +710,10 @@ def main():
     ap.add_argument("--video", type=Path)
     ap.add_argument("--out", type=Path)
     ap.add_argument("--finder", default="sam3", choices=FINDERS, help="who looks for the ball: SAM 3, our detector, or the detector with SAM 3 as a backup")
+    ap.add_argument("--centre", default="centroid", choices=CENTRES, help="the ball's place in a picture: the middle of the mask, or of a circle on its edge")
     ap.add_argument("--cache", type=Path, help="keep SAM 3's answers here; a rerun then makes no calls")
     args = ap.parse_args()
-    line = json.dumps({"step": "ball", **place(**stored(args.run, args.video), cache=args.cache, finder=args.finder)})
+    line = json.dumps({"step": "ball", **place(**stored(args.run, args.video), cache=args.cache, finder=args.finder, centre=args.centre)})
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(line + "\n")

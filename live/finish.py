@@ -93,15 +93,15 @@ class Finish:
         return r
 
 
-    def ball(self, video, seq=None, finder="sam3"):
+    def ball(self, video, seq=None, finder="sam3", centre="centroid"):
         """Step 8, after `sequence` (or after `body`, then for the contact only). Always emits one ball event. Never raises, never takes over BALL_WAIT.
-        `finder`: who looks for the ball, see ball.place."""
+        `finder`: who looks for the ball, `centre`: how its middle is taken; see ball.place."""
         t, box = time.time(), {}
 
         def work():
             try:
                 import ball
-                box["r"] = beside_foot(ball.place(video.grab, list(self.views), self.found, seq, video.fps, finder=finder), self.found, seq)
+                box["r"] = beside_foot(ball.place(video.grab, list(self.views), self.found, seq, video.fps, finder=finder, centre=centre), self.found, seq)
             except Exception as error:  # noqa: BLE001
                 box["why"] = "failed: %s" % str(error)[:200]
         job = threading.Thread(target=work, daemon=True)
@@ -146,7 +146,7 @@ def stored_video(path):
     return v
 
 
-def from_run(folder, out, pose="rfdetr", sequence=False, video=None, ball=False, ball_finder="sam3"):
+def from_run(folder, out, pose="rfdetr", sequence=False, video=None, ball=False, ball_finder="sam3", ball_centre="centroid"):
     """Only steps 5 to 8, on the pictures, boxes and cameras a finished run left in `folder`. Costs nothing on the outside models
     (the ball asks SAM 3, our detector or both at Roboflow, through the key helper). Steps 7 and 8 need the video too: `video`, or the one named in the run's recorded.jsonl."""
     from concurrent.futures import ThreadPoolExecutor
@@ -196,6 +196,6 @@ def from_run(folder, out, pose="rfdetr", sequence=False, video=None, ball=False,
             seq = finish.sequence(film, cuts["shots"], workers)
             workers.shutdown(wait=False, cancel_futures=True)
         if ball:
-            finish.ball(film, seq, ball_finder)
+            finish.ball(film, seq, ball_finder, ball_centre)
         emit("done", **{**{k: v for k, v in done.items() if k not in ("t", "step")}, "seconds": round(t0 + time.time() - start, 1)},
              from_run=folder.name, added_seconds=round(time.time() - start, 2))
