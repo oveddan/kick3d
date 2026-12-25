@@ -46,6 +46,9 @@ Workspace `3d-sports`. Dates are 2026. Details and numbers live in the folders n
 | R36 | 12-24 | Looked for a way to host weights of another architecture (PnLCalib's HRNet) | The upload page lists only Roboflow's own model types. torch (CPU) is in the Python sandbox, so the networks could run in a block, but 2 x 265 MB of weights cannot ride in a request | `workflows_hosted/camera/README.md` | Open |
 | R37 | 12-24 | Looked for a video file as an input of a hosted Workflow | Only through Cloud Jobs (one frame at a time, state not promised) or deprecated WebRTC. As text into a Python block it works, up to about 14 MB a piece | `workflows_hosted/video_in/README.md` | Worked around |
 | R38 | 12-24 | Asked Gemini, through the Workflow block, for a box in each tile's own 0..1000 on a sheet of tiles | For at least 4 of 13 shots some or all boxes came back in the whole sheet's coordinates, so the crops were wrong | `workflows_hosted/contact_exact/pictures.py` | Fixed: ask in sheet coordinates and convert |
+| R39 | 12-24 | Used `continue_if` on a per-picture value to start SAM 3 on that picture's crop, one level deeper | SAM 3 never ran, even with the condition true. No error; the output was simply None | `workflows_hosted/motion/build.py` (comment at `sam3_crop`) | Worked around: a second crop step that yields a crop only where SAM 3 is wanted |
+| R40 | 12-24 | Fed one custom block detections from two different crop steps | 500 `StepInputLineageError` (different lineages at the same dimensionality) | `workflows_hosted/motion/build.py` (comment at `by_detector`) | Worked around: one block per crop step |
+| R41 | 12-24 | Asked the hosted pose model directly, about 480 calls | Once a `confidence` came back empty and `live/joints.py` stopped with a TypeError. Not seen again in about 1,900 later calls; the answer was not kept | `workflows_hosted/motion/laptop.py` | Open: `live/` has no guard for it |
 
 ## Ours
 

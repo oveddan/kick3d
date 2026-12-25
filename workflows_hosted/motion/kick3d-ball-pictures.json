@@ -1,0 +1,237 @@
+{
+ "version": "1.0",
+ "inputs": [
+  {
+   "type": "WorkflowImage",
+   "name": "image"
+  },
+  {
+   "type": "WorkflowBatchInput",
+   "name": "crop",
+   "kind": [
+    "list_of_values"
+   ],
+   "dimensionality": 1
+  },
+  {
+   "type": "WorkflowBatchInput",
+   "name": "sam3_rule",
+   "kind": [
+    "string"
+   ],
+   "dimensionality": 1
+  }
+ ],
+ "dynamic_blocks_definitions": [
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "GivenArea",
+    "description": "The place to look at, for the stock crop.",
+    "inputs": {
+     "crop": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ],
+      "value_types": [
+       "list"
+      ]
+     }
+    },
+    "outputs": {
+     "area": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "object_detection_prediction"
+      ]
+     }
+    }
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "SIZE = np.array([[1080, 1920]])\n\n\ndef run_area(self, crop):\n    \"\"\"A given place (x0, y0, x1, y1) as a detection, for the stock crop.\"\"\"\n    return {\"area\": sv.Detections(xyxy=np.array([crop], float), confidence=np.array([1.0]), class_id=np.array([0]), data={\"class_name\": np.array([\"area\"]), \"detection_id\": np.array([\"area\"]), \"image_dimensions\": SIZE})}\n",
+    "run_function_name": "run_area",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "import supervision as sv"
+    ]
+   }
+  },
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "AskSam3",
+    "description": "Is SAM 3 to look too?",
+    "inputs": {
+     "detector": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ],
+      "dimensionality_offset": 1
+     },
+     "sam3_rule": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ],
+      "value_types": [
+       "string"
+      ],
+      "is_dimensionality_reference": true
+     },
+     "crop": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ],
+      "value_types": [
+       "list"
+      ]
+     }
+    },
+    "outputs": {
+     "area": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "object_detection_prediction"
+      ]
+     }
+    },
+    "accepts_empty_values": true
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "SIZE = np.array([[1080, 1920]])\n\n\ndef _only(batch):\n    \"\"\"A crop's result comes one level deeper than its picture: here always a batch of one.\"\"\"\n    return next((x for x in batch if x is not None), None) if batch is not None else None\n\n\ndef run_area(self, crop):\n    \"\"\"A given place (x0, y0, x1, y1) as a detection, for the stock crop.\"\"\"\n    return {\"area\": sv.Detections(xyxy=np.array([crop], float), confidence=np.array([1.0]), class_id=np.array([0]), data={\"class_name\": np.array([\"area\"]), \"detection_id\": np.array([\"area\"]), \"image_dimensions\": SIZE})}\n\n\ndef run_ask(self, detector, sam3_rule, crop):\n    \"\"\"The same place again if SAM 3 is to look too, else nothing. sam3_rule: \"never\", \"always\" or \"if nothing\".\"\"\"\n    found = _only(detector)\n    wanted = sam3_rule == \"always\" or sam3_rule == \"if nothing\" and (found is None or not len(found))\n    return run_area(None, crop) if wanted else {\"area\": sv.Detections.empty()}\n",
+    "run_function_name": "run_ask",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "import supervision as sv"
+    ]
+   }
+  },
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "Outlines",
+    "description": "What a model saw, as outlines in pixels of the whole picture.",
+    "inputs": {
+     "found": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ],
+      "dimensionality_offset": 1
+     },
+     "crop": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ],
+      "is_dimensionality_reference": true
+     }
+    },
+    "outputs": {
+     "outlines": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "list_of_values"
+      ]
+     }
+    },
+    "accepts_empty_values": true
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "def _only(batch):\n    \"\"\"A crop's result comes one level deeper than its picture: here always a batch of one.\"\"\"\n    return next((x for x in batch if x is not None), None) if batch is not None else None\n\n\ndef run_outlines(self, found, crop):\n    \"\"\"A box's four corners, or a mask's largest ring, in pixels of the whole picture. `crop` only says which picture this is about. Nothing if the model was not asked.\"\"\"\n    found, out = _only(found), []\n    if found is None:\n        return {\"outlines\": None}\n    for i in range(len(found)):\n        at = np.asarray(found.data[\"root_parent_coordinates\"][i], float)[:2]\n        x0, y0, x1, y1 = (float(v) for v in found.xyxy[i])\n        ring = np.array([[x0, y0], [x1, y0], [x1, y1], [x0, y1]])\n        if found.mask is not None:\n            rings = cv2.findContours(np.asarray(found.mask[i]).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)[0]\n            rings = [r[:, 0].astype(float) for r in rings if len(r) >= 3]\n            if not rings:\n                continue\n            ring = max(rings, key=lambda r: cv2.contourArea(r.astype(np.float32)))\n        out.append({\"ring\": np.round(ring + at, 2).tolist(), \"conf\": round(float(found.confidence[i]), 4)})\n    return {\"outlines\": out}\n",
+    "run_function_name": "run_outlines",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "import supervision as sv"
+    ]
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": "GivenArea",
+   "name": "area",
+   "crop": "$inputs.crop"
+  },
+  {
+   "type": "roboflow_core/dynamic_crop@v1",
+   "name": "ball_crop",
+   "images": "$inputs.image",
+   "predictions": "$steps.area.area"
+  },
+  {
+   "type": "roboflow_core/roboflow_object_detection_model@v3",
+   "name": "ball_detector",
+   "images": "$steps.ball_crop.crops",
+   "model_id": "3d-sports/kick-pose-v9-ball-2-rfdetr-small-t1",
+   "confidence_mode": "custom",
+   "custom_confidence": 0.3,
+   "iou_threshold": 0.5
+  },
+  {
+   "type": "AskSam3",
+   "name": "ask",
+   "detector": "$steps.ball_detector.predictions",
+   "sam3_rule": "$inputs.sam3_rule",
+   "crop": "$inputs.crop"
+  },
+  {
+   "type": "roboflow_core/dynamic_crop@v1",
+   "name": "sam3_crop",
+   "images": "$inputs.image",
+   "predictions": "$steps.ask.area"
+  },
+  {
+   "type": "roboflow_core/sam3@v3",
+   "name": "sam3",
+   "images": "$steps.sam3_crop.crops",
+   "class_names": [
+    "soccer ball"
+   ],
+   "confidence": 0.1,
+   "output_format": "polygons"
+  },
+  {
+   "type": "Outlines",
+   "name": "by_detector",
+   "found": "$steps.ball_detector.predictions",
+   "crop": "$inputs.crop"
+  },
+  {
+   "type": "Outlines",
+   "name": "by_sam3",
+   "found": "$steps.sam3.predictions",
+   "crop": "$inputs.crop"
+  }
+ ],
+ "outputs": [
+  {
+   "type": "JsonField",
+   "name": "detector",
+   "selector": "$steps.by_detector.outlines"
+  },
+  {
+   "type": "JsonField",
+   "name": "sam3",
+   "selector": "$steps.by_sam3.outlines"
+  }
+ ]
+}
