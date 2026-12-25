@@ -8,14 +8,14 @@ Measured 2026-12-24 on Roboflow's hosted service. "Live chain" is `live/`, which
 | Find the cuts | Yes, `cuts_cloud/cut_chunk.json` (built earlier, not saved in the workspace) | none | the cut detector | Memory between requests. Today frames go in overlapping runs of 500, joined by a script |
 | Pick the kick shots | Yes, `kick3d-pick` | Google Gemini | reads the answers, builds the whole-video picture and question, applies the rule | Several pictures per question. Today the sheets are drawn on the laptop |
 | Contact frame, coarse | Yes, `kick3d-contact`. Not good enough alone: within one tile on 16 of 35 known contacts, mostly late otherwise | Google Gemini | tile number to frame number | Several pictures per question |
-| Contact frame, exact, and the kicker's box | No, laptop. Not tried as a Workflow | - | - | A block for the decision model the live chain uses (Gemini Decision 2), with several pictures per question |
+| Contact frame, exact, and the kicker's box | Yes, `kick3d-contact-exact`, a second request after `kick3d-contact` (`contact_exact/`). Within 2 frames on 29 of 35 kicks with good labels (laptop 29); on the 22 it was not tuned on 18 (laptop 19). Worse on Serie A (8 of 13, laptop 11). 4 model calls and about 41 s a shot | Google Gemini | draws the sheets of cropped frames, converts boxes and tiles to frames | A video input with a block that fetches frames by number, so that it is one request |
 | Camera of each view | Half. Our solver runs hosted: same accept or refuse as the laptop on 10 Ronaldo and Pulisic frames, 20 to 30 s a view (`camera/`). The two networks do not yet: their code runs there (torch on CPU, about 5 to 7 s a picture), their weights were not tried | none | our solver, 17 files | A way to host weights of any architecture, and a GPU for Python blocks |
 | Joints of the kicker | Yes, `kick3d-picture` | crop, resize, rotate, **our RF-DETR Pose** | places the crop, picks the person | Nothing |
 | Ball in the picture | Yes, in `kick3d-picture` | crop, **our RF-DETR ball detector**, SAM 3 if it finds nothing, condition, drawing | picks the ball by size and distance to the foot | Nothing |
 | 3D body from all views | Yes, `kick3d-body`; with the joints in one request, `kick3d-views-to-body`. Cameras are an input | as `kick3d-picture` | `live/body3d.py`, whole | A stock multi-view block would remove the custom code |
 | Ball in 3D, speed, the moving sequence | No, laptop. Not tried as a Workflow | - | - | Not looked into |
 
-**The true one-line version:** the finding, joints, ball and 3D body run as Workflows; the exact contact frame and the cameras do not, so "video in, 3D out" is a script that calls Workflows, not one Workflow.
+**The true one-line version:** the finding, the contact frame, joints, ball and 3D body run as Workflows, and so does our camera solver; the two camera networks do not, so "video in, 3D out" is a script that calls Workflows, not one Workflow.
 
 ## The saved Workflows
 

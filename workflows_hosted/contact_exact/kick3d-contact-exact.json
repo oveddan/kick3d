@@ -1,0 +1,361 @@
+{
+ "version": "1.0",
+ "inputs": [
+  {
+   "type": "WorkflowImage",
+   "name": "frames"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "numbers"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "words",
+   "default_value": ""
+  }
+ ],
+ "dynamic_blocks_definitions": [
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "KickerFrames",
+    "description": "Six frames on one picture, and the question where the kicker is.",
+    "inputs": {
+     "frames": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ],
+      "is_dimensionality_reference": true
+     },
+     "words": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     }
+    },
+    "outputs": {
+     "picture": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "image"
+      ]
+     },
+     "prompt": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "string"
+      ]
+     }
+    },
+    "output_dimensionality_offset": -1
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "BOXES = \"\"\"This picture shows %(k)d frames of one shot of a football (soccer) video, in time order, tiles numbered 1..%(k)d, left to right then top to bottom. In this shot one player makes the main kick, usually a shot at goal.%(about)s\nFind that player (the kicker: the one who strikes the ball, not a defender or the goalkeeper) and follow the same player through the tiles.\nFor each tile give a box around his whole body, and the ball if it is at his feet.\nReply with strict JSON only: {\"boxes\": [one entry per tile, in order: [ymin, xmin, ymax, xmax] in 0..1000 of this whole picture with all its tiles, or null if he is not in that tile]}\"\"\"\n\n\ndef about(words):\n    return '\\nA viewer who saw 6 frames of the whole shot described it so (it may be wrong): \"%s\"' % words if words else \"\"\n\n\ndef columns(k):\n    return {1: 1, 2: 1, 3: 1, 4: 2, 5: 2, 6: 2, 7: 3, 8: 3, 9: 3}.get(k, 4 if k <= 16 else 6)\n\n\ndef grid(tiles, size, across):\n    \"\"\"numbered tiles on one picture\"\"\"\n    out = []\n    for k, p in enumerate(tiles):\n        t = cv2.resize(p, (size[0] - 4, size[1] - 4), interpolation=cv2.INTER_AREA if p.shape[1] > size[0] else cv2.INTER_CUBIC)\n        cv2.rectangle(t, (0, 0), (44, 24), (0, 0, 0), -1)\n        cv2.putText(t, str(k + 1), (5, 19), cv2.FONT_HERSHEY_SIMPLEX, 0.65, (0, 255, 255), 2, cv2.LINE_AA)\n        out.append(cv2.copyMakeBorder(t, 2, 2, 2, 2, cv2.BORDER_CONSTANT, value=(255, 255, 255)))\n    out += [np.zeros_like(out[0])] * (-len(out) % across)\n    return np.vstack([np.hstack(out[j:j + across]) for j in range(0, len(out), across)])\n\n\nimport json\n\n\nimport re\n\n\ndef _spread(n, k):\n    \"\"\"k places spread over 0..n-1, both ends included\"\"\"\n    return sorted({round((n - 1) * i / (k - 1)) for i in range(k)})\n\n\ndef run_boxes(self, frames, words):\n    at = _spread(len(frames), 6)\n    return {\"picture\": WorkflowImageData.copy_and_replace(origin_image_data=frames[0], numpy_image=grid([frames[p].numpy_image for p in at], (960, 540), columns(len(at)))),\n            \"prompt\": BOXES % dict(k=len(at), about=about(words))}\n",
+    "run_function_name": "run_boxes",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "import supervision as sv"
+    ]
+   }
+  },
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "SearchSheet",
+    "description": "24 frames spread over the stretch, cropped on the kicker, on one numbered sheet.",
+    "inputs": {
+     "frames": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ],
+      "is_dimensionality_reference": true
+     },
+     "boxes_answer": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "words": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     }
+    },
+    "outputs": {
+     "picture": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "image"
+      ]
+     },
+     "prompt": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "string"
+      ]
+     }
+    },
+    "output_dimensionality_offset": -1
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "FINE = \"\"\"This is a contact sheet of %(k)d %(kind)s of a football (soccer) video, in time order, tiles numbered 1..%(k)d, left to right then top to bottom, cropped around the player who makes the main kick of this shot (usually a shot at goal).%(about)s\nWhich tile is the moment that player's boot strikes the ball for that kick? Look at where the ball is relative to the boot, and at where the ball's direction of travel changes: once the ball is moving away from the boot, contact was earlier. Touches while dribbling or controlling the ball are not the kick.\nReply with strict JSON only: {\"contact_tile\": 1..%(k)d, or null if the boot never meets the ball in these tiles, \"confidence\": number 0..1}\"\"\"\n\n\ndef about(words):\n    return '\\nA viewer who saw 6 frames of the whole shot described it so (it may be wrong): \"%s\"' % words if words else \"\"\n\n\ndef columns(k):\n    return {1: 1, 2: 1, 3: 1, 4: 2, 5: 2, 6: 2, 7: 3, 8: 3, 9: 3}.get(k, 4 if k <= 16 else 6)\n\n\ndef grid(tiles, size, across):\n    \"\"\"numbered tiles on one picture\"\"\"\n    out = []\n    for k, p in enumerate(tiles):\n        t = cv2.resize(p, (size[0] - 4, size[1] - 4), interpolation=cv2.INTER_AREA if p.shape[1] > size[0] else cv2.INTER_CUBIC)\n        cv2.rectangle(t, (0, 0), (44, 24), (0, 0, 0), -1)\n        cv2.putText(t, str(k + 1), (5, 19), cv2.FONT_HERSHEY_SIMPLEX, 0.65, (0, 255, 255), 2, cv2.LINE_AA)\n        out.append(cv2.copyMakeBorder(t, 2, 2, 2, 2, cv2.BORDER_CONSTANT, value=(255, 255, 255)))\n    out += [np.zeros_like(out[0])] * (-len(out) % across)\n    return np.vstack([np.hstack(out[j:j + across]) for j in range(0, len(out), across)])\n\n\ndef good(b):\n    return isinstance(b, list) and len(b) == 4 and all(isinstance(v, (int, float)) and 0 <= v <= 1000 for v in b) and b[2] > b[0] and b[3] > b[1]\n\n\ndef to_tiles(boxes, k):\n    \"\"\"boxes in 0..1000 of a grid of k tiles -> the same in 0..1000 of each tile; None where a box does not lie in its own tile\"\"\"\n    across, out = columns(k), []\n    down = -(-k // across)\n    for i, b in enumerate((list(boxes or []) + [None] * k)[:k]):\n        if good(b):\n            top, left = 1000 / down * (i // across), 1000 / across * (i % across)\n            y, x = (b[0] + b[2]) / 2 - top, (b[1] + b[3]) / 2 - left\n            b = [min(max((v - o) * n, 0), 1000) for v, o, n in zip(b, (top, left) * 2, (down, across) * 2)] if 0 <= y * down <= 1000 and 0 <= x * across <= 1000 else None\n        out.append([round(v) for v in b] if good(b) else None)\n    return out\n\n\ndef windows(boxes, frames, wanted, w, h, least=400, times=2.0):\n    \"\"\"One 16:9 crop window per wanted frame, all of one size, following the kicker's boxes (0..1000, or None). As live/contact.py `follow`.\"\"\"\n    seen = [(f, b) for f, b in zip(frames, boxes) if good(b)]\n    if not seen:\n        return [(0, 0, w, h)] * len(wanted)\n    size = sorted(min(w, max(least, times * (b[3] - b[1]) / 1000 * w, times * (b[2] - b[0]) / 1000 * h * 16 / 9)) for _, b in seen)\n    cw = int(round(size[len(size) // 2]))\n    ch = min(h, int(round(cw * 9 / 16)))\n    at = [f for f, _ in seen]\n    cx = np.interp(wanted, at, [(b[1] + b[3]) / 2000 * w for _, b in seen])\n    cy = np.interp(wanted, at, [(b[0] + b[2]) / 2000 * h for _, b in seen])\n    return [(int(min(max(x - cw / 2, 0), w - cw)), int(min(max(y - ch / 2, 0), h - ch)), cw, ch) for x, y in zip(cx, cy)]\n\n\ndef cut(picture, window):\n    l, t, w, h = window\n    return picture[t:t + h, l:l + w]\n\n\nimport json\n\n\nimport re\n\n\nTILES = 24\n\n\ndef _json(text):\n    try:\n        return json.loads(re.search(r\"\\{.*\\}\", str(text), re.S).group(0))\n    except (AttributeError, ValueError):\n        return {}\n\n\ndef _spread(n, k):\n    \"\"\"k places spread over 0..n-1, both ends included\"\"\"\n    return sorted({round((n - 1) * i / (k - 1)) for i in range(k)})\n\n\ndef _sheet(frames, places, boxes_answer, kind, words):\n    at = _spread(len(frames), 6)\n    boxes = to_tiles(_json(boxes_answer).get(\"boxes\"), len(at))\n    h, w = frames[0].numpy_image.shape[:2]\n    # a kicker less than 400 of 1920 pixels wide is shown with the same surroundings whatever the size of the pictures sent\n    crops = [cut(frames[p].numpy_image, x) for p, x in zip(places, windows(boxes, at, places, w, h, least=400 * w / 1920))]\n    return WorkflowImageData.copy_and_replace(origin_image_data=frames[0], numpy_image=grid(crops, (480, 270), 4)), FINE % dict(k=len(places), kind=kind, about=about(words))\n\n\ndef run_search(self, frames, boxes_answer, words):\n    picture, prompt = _sheet(frames, _spread(len(frames), TILES), boxes_answer, \"evenly spaced frames\", words)\n    return {\"picture\": picture, \"prompt\": prompt}\n",
+    "run_function_name": "run_search",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "import supervision as sv"
+    ]
+   }
+  },
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "LastSheet",
+    "description": "The 24 consecutive frames round the tile named on the first sheet.",
+    "inputs": {
+     "frames": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ],
+      "is_dimensionality_reference": true
+     },
+     "boxes_answer": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "search_answer": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "words": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     }
+    },
+    "outputs": {
+     "picture": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "image"
+      ]
+     },
+     "prompt": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "string"
+      ]
+     }
+    },
+    "output_dimensionality_offset": -1
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "FINE = \"\"\"This is a contact sheet of %(k)d %(kind)s of a football (soccer) video, in time order, tiles numbered 1..%(k)d, left to right then top to bottom, cropped around the player who makes the main kick of this shot (usually a shot at goal).%(about)s\nWhich tile is the moment that player's boot strikes the ball for that kick? Look at where the ball is relative to the boot, and at where the ball's direction of travel changes: once the ball is moving away from the boot, contact was earlier. Touches while dribbling or controlling the ball are not the kick.\nReply with strict JSON only: {\"contact_tile\": 1..%(k)d, or null if the boot never meets the ball in these tiles, \"confidence\": number 0..1}\"\"\"\n\n\ndef about(words):\n    return '\\nA viewer who saw 6 frames of the whole shot described it so (it may be wrong): \"%s\"' % words if words else \"\"\n\n\ndef columns(k):\n    return {1: 1, 2: 1, 3: 1, 4: 2, 5: 2, 6: 2, 7: 3, 8: 3, 9: 3}.get(k, 4 if k <= 16 else 6)\n\n\ndef grid(tiles, size, across):\n    \"\"\"numbered tiles on one picture\"\"\"\n    out = []\n    for k, p in enumerate(tiles):\n        t = cv2.resize(p, (size[0] - 4, size[1] - 4), interpolation=cv2.INTER_AREA if p.shape[1] > size[0] else cv2.INTER_CUBIC)\n        cv2.rectangle(t, (0, 0), (44, 24), (0, 0, 0), -1)\n        cv2.putText(t, str(k + 1), (5, 19), cv2.FONT_HERSHEY_SIMPLEX, 0.65, (0, 255, 255), 2, cv2.LINE_AA)\n        out.append(cv2.copyMakeBorder(t, 2, 2, 2, 2, cv2.BORDER_CONSTANT, value=(255, 255, 255)))\n    out += [np.zeros_like(out[0])] * (-len(out) % across)\n    return np.vstack([np.hstack(out[j:j + across]) for j in range(0, len(out), across)])\n\n\ndef good(b):\n    return isinstance(b, list) and len(b) == 4 and all(isinstance(v, (int, float)) and 0 <= v <= 1000 for v in b) and b[2] > b[0] and b[3] > b[1]\n\n\ndef to_tiles(boxes, k):\n    \"\"\"boxes in 0..1000 of a grid of k tiles -> the same in 0..1000 of each tile; None where a box does not lie in its own tile\"\"\"\n    across, out = columns(k), []\n    down = -(-k // across)\n    for i, b in enumerate((list(boxes or []) + [None] * k)[:k]):\n        if good(b):\n            top, left = 1000 / down * (i // across), 1000 / across * (i % across)\n            y, x = (b[0] + b[2]) / 2 - top, (b[1] + b[3]) / 2 - left\n            b = [min(max((v - o) * n, 0), 1000) for v, o, n in zip(b, (top, left) * 2, (down, across) * 2)] if 0 <= y * down <= 1000 and 0 <= x * across <= 1000 else None\n        out.append([round(v) for v in b] if good(b) else None)\n    return out\n\n\ndef windows(boxes, frames, wanted, w, h, least=400, times=2.0):\n    \"\"\"One 16:9 crop window per wanted frame, all of one size, following the kicker's boxes (0..1000, or None). As live/contact.py `follow`.\"\"\"\n    seen = [(f, b) for f, b in zip(frames, boxes) if good(b)]\n    if not seen:\n        return [(0, 0, w, h)] * len(wanted)\n    size = sorted(min(w, max(least, times * (b[3] - b[1]) / 1000 * w, times * (b[2] - b[0]) / 1000 * h * 16 / 9)) for _, b in seen)\n    cw = int(round(size[len(size) // 2]))\n    ch = min(h, int(round(cw * 9 / 16)))\n    at = [f for f, _ in seen]\n    cx = np.interp(wanted, at, [(b[1] + b[3]) / 2000 * w for _, b in seen])\n    cy = np.interp(wanted, at, [(b[0] + b[2]) / 2000 * h for _, b in seen])\n    return [(int(min(max(x - cw / 2, 0), w - cw)), int(min(max(y - ch / 2, 0), h - ch)), cw, ch) for x, y in zip(cx, cy)]\n\n\ndef cut(picture, window):\n    l, t, w, h = window\n    return picture[t:t + h, l:l + w]\n\n\nimport json\n\n\nimport re\n\n\nTILES = 24\n\n\ndef _json(text):\n    try:\n        return json.loads(re.search(r\"\\{.*\\}\", str(text), re.S).group(0))\n    except (AttributeError, ValueError):\n        return {}\n\n\ndef _spread(n, k):\n    \"\"\"k places spread over 0..n-1, both ends included\"\"\"\n    return sorted({round((n - 1) * i / (k - 1)) for i in range(k)})\n\n\ndef _asked(answer, places):\n    \"\"\"the place of the named tile among the frames, or None; and the model's confidence\"\"\"\n    d = _json(answer)\n    t = d.get(\"contact_tile\")\n    return (places[int(t) - 1] if isinstance(t, (int, float)) and 1 <= t <= len(places) else None), float(d.get(\"confidence\") or 0)\n\n\ndef _last(n, found):\n    first = max(min(found - round(TILES * 0.55), n - TILES), 0)\n    return list(range(first, min(first + TILES, n)))\n\n\ndef _sheet(frames, places, boxes_answer, kind, words):\n    at = _spread(len(frames), 6)\n    boxes = to_tiles(_json(boxes_answer).get(\"boxes\"), len(at))\n    h, w = frames[0].numpy_image.shape[:2]\n    # a kicker less than 400 of 1920 pixels wide is shown with the same surroundings whatever the size of the pictures sent\n    crops = [cut(frames[p].numpy_image, x) for p, x in zip(places, windows(boxes, at, places, w, h, least=400 * w / 1920))]\n    return WorkflowImageData.copy_and_replace(origin_image_data=frames[0], numpy_image=grid(crops, (480, 270), 4)), FINE % dict(k=len(places), kind=kind, about=about(words))\n\n\ndef run_last(self, frames, boxes_answer, search_answer, words):\n    found, _ = _asked(search_answer, _spread(len(frames), TILES))\n    picture, prompt = _sheet(frames, _last(len(frames), len(frames) // 2 if found is None else found), boxes_answer, \"consecutive frames\", words)\n    return {\"picture\": picture, \"prompt\": prompt}\n",
+    "run_function_name": "run_last",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "import supervision as sv"
+    ]
+   }
+  },
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "ExactContact",
+    "description": "The contact frame's number and the kicker's box there.",
+    "inputs": {
+     "numbers": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "boxes_answer": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "search_answer": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "last_answer": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     }
+    },
+    "outputs": {
+     "frame": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "integer"
+      ]
+     },
+     "confidence": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "float"
+      ]
+     },
+     "kicker_box": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "list_of_values"
+      ]
+     },
+     "why": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "string"
+      ]
+     }
+    }
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "def columns(k):\n    return {1: 1, 2: 1, 3: 1, 4: 2, 5: 2, 6: 2, 7: 3, 8: 3, 9: 3}.get(k, 4 if k <= 16 else 6)\n\n\ndef good(b):\n    return isinstance(b, list) and len(b) == 4 and all(isinstance(v, (int, float)) and 0 <= v <= 1000 for v in b) and b[2] > b[0] and b[3] > b[1]\n\n\ndef to_tiles(boxes, k):\n    \"\"\"boxes in 0..1000 of a grid of k tiles -> the same in 0..1000 of each tile; None where a box does not lie in its own tile\"\"\"\n    across, out = columns(k), []\n    down = -(-k // across)\n    for i, b in enumerate((list(boxes or []) + [None] * k)[:k]):\n        if good(b):\n            top, left = 1000 / down * (i // across), 1000 / across * (i % across)\n            y, x = (b[0] + b[2]) / 2 - top, (b[1] + b[3]) / 2 - left\n            b = [min(max((v - o) * n, 0), 1000) for v, o, n in zip(b, (top, left) * 2, (down, across) * 2)] if 0 <= y * down <= 1000 and 0 <= x * across <= 1000 else None\n        out.append([round(v) for v in b] if good(b) else None)\n    return out\n\n\nimport json\n\n\nimport re\n\n\nTILES = 24\n\n\ndef _json(text):\n    try:\n        return json.loads(re.search(r\"\\{.*\\}\", str(text), re.S).group(0))\n    except (AttributeError, ValueError):\n        return {}\n\n\ndef _spread(n, k):\n    \"\"\"k places spread over 0..n-1, both ends included\"\"\"\n    return sorted({round((n - 1) * i / (k - 1)) for i in range(k)})\n\n\ndef _asked(answer, places):\n    \"\"\"the place of the named tile among the frames, or None; and the model's confidence\"\"\"\n    d = _json(answer)\n    t = d.get(\"contact_tile\")\n    return (places[int(t) - 1] if isinstance(t, (int, float)) and 1 <= t <= len(places) else None), float(d.get(\"confidence\") or 0)\n\n\ndef _last(n, found):\n    first = max(min(found - round(TILES * 0.55), n - TILES), 0)\n    return list(range(first, min(first + TILES, n)))\n\n\ndef run_contact(self, numbers, boxes_answer, search_answer, last_answer):\n    \"\"\"The contact frame, or None with a reason; and the kicker's box there, 0..1000 [ymin, xmin, ymax, xmax], drawn between the boxes of the six frames.\"\"\"\n    n = len(numbers)\n    at = _spread(n, 6)\n    seen = [(p, b) for p, b in zip(at, to_tiles(_json(boxes_answer).get(\"boxes\"), len(at))) if b]\n    found, sure = _asked(search_answer, _spread(n, TILES))\n    if not seen or found is None:\n        return {\"frame\": None, \"confidence\": sure, \"kicker_box\": None, \"why\": \"the kicker was not found\" if not seen else \"no contact seen in the stretch\"}\n    exact, sure = _asked(last_answer, _last(n, found))\n    if exact is None:\n        return {\"frame\": None, \"confidence\": sure, \"kicker_box\": None, \"why\": \"no contact seen in the consecutive frames\"}\n    box = [round(float(np.interp(exact, [p for p, _ in seen], [b[i] for _, b in seen]))) for i in range(4)]\n    return {\"frame\": int(numbers[exact]), \"confidence\": sure, \"kicker_box\": box, \"why\": None}\n",
+    "run_function_name": "run_contact",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "import supervision as sv"
+    ]
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": "KickerFrames",
+   "name": "kicker_frames",
+   "frames": "$inputs.frames",
+   "words": "$inputs.words"
+  },
+  {
+   "type": "roboflow_core/google_gemini@v8",
+   "name": "find_kicker",
+   "images": "$steps.kicker_frames.picture",
+   "task_type": "unconstrained",
+   "prompt": "$steps.kicker_frames.prompt",
+   "model_version": "gemini-4-argon",
+   "thinking_level": "low",
+   "max_tokens": 6000,
+   "api_key": "rf_key:account"
+  },
+  {
+   "type": "SearchSheet",
+   "name": "search_sheet",
+   "frames": "$inputs.frames",
+   "words": "$inputs.words",
+   "boxes_answer": "$steps.find_kicker.output"
+  },
+  {
+   "type": "roboflow_core/google_gemini@v8",
+   "name": "search",
+   "images": "$steps.search_sheet.picture",
+   "task_type": "unconstrained",
+   "prompt": "$steps.search_sheet.prompt",
+   "model_version": "gemini-4-argon",
+   "thinking_level": "low",
+   "max_tokens": 6000,
+   "api_key": "rf_key:account"
+  },
+  {
+   "type": "LastSheet",
+   "name": "last_sheet",
+   "frames": "$inputs.frames",
+   "words": "$inputs.words",
+   "boxes_answer": "$steps.find_kicker.output",
+   "search_answer": "$steps.search.output"
+  },
+  {
+   "type": "roboflow_core/google_gemini@v8",
+   "name": "last_look",
+   "images": "$steps.last_sheet.picture",
+   "task_type": "unconstrained",
+   "prompt": "$steps.last_sheet.prompt",
+   "model_version": "gemini-4-argon",
+   "thinking_level": "low",
+   "max_tokens": 6000,
+   "api_key": "rf_key:account"
+  },
+  {
+   "type": "ExactContact",
+   "name": "contact",
+   "numbers": "$inputs.numbers",
+   "boxes_answer": "$steps.find_kicker.output",
+   "search_answer": "$steps.search.output",
+   "last_answer": "$steps.last_look.output"
+  }
+ ],
+ "outputs": [
+  {
+   "type": "JsonField",
+   "name": "frame",
+   "selector": "$steps.contact.frame"
+  },
+  {
+   "type": "JsonField",
+   "name": "confidence",
+   "selector": "$steps.contact.confidence"
+  },
+  {
+   "type": "JsonField",
+   "name": "kicker_box",
+   "selector": "$steps.contact.kicker_box"
+  },
+  {
+   "type": "JsonField",
+   "name": "why",
+   "selector": "$steps.contact.why"
+  },
+  {
+   "type": "JsonField",
+   "name": "search_sheet",
+   "selector": "$steps.search_sheet.picture"
+  },
+  {
+   "type": "JsonField",
+   "name": "last_sheet",
+   "selector": "$steps.last_sheet.picture"
+  }
+ ]
+}
