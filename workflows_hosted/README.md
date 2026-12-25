@@ -13,9 +13,9 @@ Measured 2026-12-24 on Roboflow's hosted service. "Live chain" is `live/`, which
 | Joints of the kicker | Yes, `kick3d-picture` | crop, resize, rotate, **our RF-DETR Pose** | places the crop, picks the person | Nothing |
 | Ball in the picture | Yes, in `kick3d-picture` | crop, **our RF-DETR ball detector**, SAM 3 if it finds nothing, condition, drawing | picks the ball by size and distance to the foot | Nothing |
 | 3D body from all views | Yes, `kick3d-body`; with the joints in one request, `kick3d-views-to-body`. Cameras are an input | as `kick3d-picture` | `live/body3d.py`, whole | A stock multi-view block would remove the custom code |
-| Ball in 3D, speed, the moving sequence | No, laptop. Not tried as a Workflow | - | - | Not looked into |
+| Ball in 3D, speed, the moving sequence | Yes, as five Workflows called in turn by a script (`motion/`): `kick3d-motion-joints`, `kick3d-motion`, `kick3d-ball-pictures`, `kick3d-ball`, `kick3d-ball-streaks`. With the laptop's joints given: the motion is identical to the laptop's on 7 of 7 clips, the ball within 1 cm and 0.3 m/s. All hosted with our RF-DETR Pose, no toes: a motion on 5 of the 6 clips that have one, 2.8 to 7.3 cm from the laptop's ViTPose motion; Ronaldo refused, as on the laptop with the same model. 7 to 39 s and 24 to 77 s. The camera of every picture, the contact frames, the kicker's box and the cutting of pictures are inputs | our RF-DETR Pose, our ball detector, SAM 3, crops | `live/sequence.py`, `sides.py`, `finish.py`, `ball.py`, whole | A video or frame-list input (or a request limit well above 20 MB), a way back to the pictures after the maths, a hosted pose model with toes |
 
-**The true one-line version:** the finding, the contact frame, joints, ball and 3D body run as Workflows, and so does our camera solver; the two camera networks do not, so "video in, 3D out" is a script that calls Workflows, not one Workflow.
+**The true one-line version:** the finding, the contact frame, joints, ball, the 3D body, the motion and the ball's speed run as Workflows, and so does our camera solver; the two camera networks and toes do not. "Video in, 3D out" is a script that calls about ten Workflows, not one Workflow.
 
 ## The saved Workflows
 

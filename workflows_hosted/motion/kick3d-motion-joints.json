@@ -1,0 +1,222 @@
+{
+ "version": "1.0",
+ "inputs": [
+  {
+   "type": "WorkflowImage",
+   "name": "image"
+  },
+  {
+   "type": "WorkflowBatchInput",
+   "name": "kicker_box",
+   "kind": [
+    "list_of_values"
+   ],
+   "dimensionality": 1
+  }
+ ],
+ "dynamic_blocks_definitions": [
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "KickerWindow",
+    "description": "The square round the kicker's box; the whole picture if there is no box.",
+    "inputs": {
+     "kicker_box": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ],
+      "value_types": [
+       "list"
+      ]
+     }
+    },
+    "outputs": {
+     "area": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "object_detection_prediction"
+      ]
+     }
+    }
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "MARGIN, SCORE, UPRIGHT_BONUS, KEEP = 2.2, 0.05, 0.10, 8\n\n\nSIZE = np.array([[1080, 1920]])\n\n\ndef _area(x, y, half):\n    \"\"\"One square as a detection: the stock crop that takes a different place for every picture (dynamic_crop) wants detections. It clips at the picture's edge.\"\"\"\n    return sv.Detections(xyxy=np.array([[x - half, y - half, x + half, y + half]], float), confidence=np.array([1.0]), class_id=np.array([0]),\n                         data={\"class_name\": np.array([\"area\"]), \"detection_id\": np.array([\"area\"]), \"image_dimensions\": SIZE})\n\n\ndef run_window(self, kicker_box):\n    \"\"\"The square round the kicker's box. No box: the whole picture.\"\"\"\n    if not kicker_box:\n        return {\"area\": _area(0, 0, 1e6)}\n    x0, y0, x1, y1 = kicker_box\n    return {\"area\": _area((x0 + x1) / 2, (y0 + y1) / 2, max(MARGIN * max(x1 - x0, y1 - y0) / 2, 40))}\n",
+    "run_function_name": "run_window",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "import supervision as sv"
+    ]
+   }
+  },
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "EverybodySeen",
+    "description": "The pose model's four answers put back in the full picture.",
+    "inputs": {
+     "upright": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ],
+      "dimensionality_offset": 1
+     },
+     "turned_90": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ],
+      "dimensionality_offset": 1
+     },
+     "turned_180": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ],
+      "dimensionality_offset": 1
+     },
+     "turned_270": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ],
+      "dimensionality_offset": 1
+     },
+     "kicker_box": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ],
+      "value_types": [
+       "list"
+      ],
+      "is_dimensionality_reference": true
+     }
+    },
+    "outputs": {
+     "people": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "list_of_values"
+      ]
+     }
+    }
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "NAMES = [\"nose\", \"left_eye\", \"right_eye\", \"left_ear\", \"right_ear\", \"left_shoulder\", \"right_shoulder\", \"left_elbow\", \"right_elbow\",\n         \"left_wrist\", \"right_wrist\", \"left_hip\", \"right_hip\", \"left_knee\", \"right_knee\", \"left_ankle\", \"right_ankle\"]\n\n\nMARGIN, SCORE, UPRIGHT_BONUS, KEEP = 2.2, 0.05, 0.10, 8\n\n\nSIDE = 780\n\n\nSIZE = np.array([[1080, 1920]])\n\n\ndef _area(x, y, half):\n    \"\"\"One square as a detection: the stock crop that takes a different place for every picture (dynamic_crop) wants detections. It clips at the picture's edge.\"\"\"\n    return sv.Detections(xyxy=np.array([[x - half, y - half, x + half, y + half]], float), confidence=np.array([1.0]), class_id=np.array([0]),\n                         data={\"class_name\": np.array([\"area\"]), \"detection_id\": np.array([\"area\"]), \"image_dimensions\": SIZE})\n\n\ndef run_window(self, kicker_box):\n    \"\"\"The square round the kicker's box. No box: the whole picture.\"\"\"\n    if not kicker_box:\n        return {\"area\": _area(0, 0, 1e6)}\n    x0, y0, x1, y1 = kicker_box\n    return {\"area\": _area((x0 + x1) / 2, (y0 + y1) / 2, max(MARGIN * max(x1 - x0, y1 - y0) / 2, 40))}\n\n\ndef _only(batch):\n    \"\"\"A crop's result comes one level deeper than its picture: here always a batch of one.\"\"\"\n    return next((x for x in batch if x is not None), None) if batch is not None else None\n\n\ndef _unturn(points, degrees, w, h):\n    \"\"\"Undo roboflow_core/image_preprocessing `rotate`: the same matrix as its code, the other way.\"\"\"\n    if not degrees:\n        return points\n    M = cv2.getRotationMatrix2D((w // 2, h // 2), degrees, 1.0)\n    c, s = abs(M[0, 0]), abs(M[0, 1])\n    M[0, 2] += int(h * s + w * c) / 2 - w // 2\n    M[1, 2] += int(h * c + w * s) / 2 - h // 2\n    return cv2.transform(points[None], cv2.invertAffineTransform(M))[0]\n\n\ndef _people(found, degrees, area):\n    \"\"\"One model answer for the crop of `area`, stretched to SIDE x SIDE and turned -> [(17 x 2 pixels of the full picture, 17 confidences, score)]\"\"\"\n    out = []\n    for i in range(len(found)):\n        names = [str(n) for n in found.data[\"keypoints_class_name\"][i]]\n        at = [names.index(n) for n in NAMES]\n        H, W = [int(v) for v in found.data[\"root_parent_dimensions\"][i]]\n        x0, y0, x1, y1 = np.clip(np.round(area.xyxy[0]), 0, [W, H, W, H])       # as dynamic_crop cuts it\n        xy = _unturn(np.asarray(found.data[\"keypoints_xy\"][i], float)[at], degrees, SIDE, SIDE)\n        out.append((xy * [(x1 - x0) / SIDE, (y1 - y0) / SIDE] + [x0, y0], np.asarray(found.data[\"keypoints_confidence\"][i], float)[at], float(found.confidence[i])))\n    return out\n\n\ndef run_people(self, upright, turned_90, turned_180, turned_270, kicker_box):\n    \"\"\"Everybody the pose model saw in one picture, in pixels of that picture. Who is the kicker is settled later, over the whole window (`kick3d-motion`).\"\"\"\n    out = []\n    for degrees, found in ((0, upright), (90, turned_90), (180, turned_180), (270, turned_270)):\n        found = _only(found)\n        for xy, conf, score in _people(found, degrees, run_window(None, kicker_box)[\"area\"]) if found is not None else []:\n            if score >= SCORE:\n                out.append({\"xy\": np.round(xy, 2).tolist(), \"conf\": np.round(conf, 4).tolist(), \"score\": round(score, 4), \"turn\": degrees})\n    return {\"people\": out}\n",
+    "run_function_name": "run_people",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "import supervision as sv"
+    ]
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": "KickerWindow",
+   "name": "window",
+   "kicker_box": "$inputs.kicker_box"
+  },
+  {
+   "type": "roboflow_core/dynamic_crop@v1",
+   "name": "kicker_crop",
+   "images": "$inputs.image",
+   "predictions": "$steps.window.area"
+  },
+  {
+   "type": "roboflow_core/image_preprocessing@v1",
+   "name": "enlarge",
+   "image": "$steps.kicker_crop.crops",
+   "task_type": "resize",
+   "width": 780,
+   "height": 780
+  },
+  {
+   "type": "roboflow_core/image_preprocessing@v1",
+   "name": "turn_90",
+   "image": "$steps.enlarge.image",
+   "task_type": "rotate",
+   "rotation_degrees": 90
+  },
+  {
+   "type": "roboflow_core/image_preprocessing@v1",
+   "name": "turn_180",
+   "image": "$steps.enlarge.image",
+   "task_type": "rotate",
+   "rotation_degrees": 180
+  },
+  {
+   "type": "roboflow_core/image_preprocessing@v1",
+   "name": "turn_270",
+   "image": "$steps.enlarge.image",
+   "task_type": "rotate",
+   "rotation_degrees": 270
+  },
+  {
+   "type": "roboflow_core/roboflow_keypoint_detection_model@v3",
+   "name": "pose_0",
+   "images": "$steps.enlarge.image",
+   "model_id": "3d-sports/kick-pose-v10-2-rfdetr-keypoint-two-stage-t1",
+   "confidence_mode": "custom",
+   "custom_confidence": 0.05,
+   "keypoint_confidence": 0.0
+  },
+  {
+   "type": "roboflow_core/roboflow_keypoint_detection_model@v3",
+   "name": "pose_90",
+   "images": "$steps.turn_90.image",
+   "model_id": "3d-sports/kick-pose-v10-2-rfdetr-keypoint-two-stage-t1",
+   "confidence_mode": "custom",
+   "custom_confidence": 0.05,
+   "keypoint_confidence": 0.0
+  },
+  {
+   "type": "roboflow_core/roboflow_keypoint_detection_model@v3",
+   "name": "pose_180",
+   "images": "$steps.turn_180.image",
+   "model_id": "3d-sports/kick-pose-v10-2-rfdetr-keypoint-two-stage-t1",
+   "confidence_mode": "custom",
+   "custom_confidence": 0.05,
+   "keypoint_confidence": 0.0
+  },
+  {
+   "type": "roboflow_core/roboflow_keypoint_detection_model@v3",
+   "name": "pose_270",
+   "images": "$steps.turn_270.image",
+   "model_id": "3d-sports/kick-pose-v10-2-rfdetr-keypoint-two-stage-t1",
+   "confidence_mode": "custom",
+   "custom_confidence": 0.05,
+   "keypoint_confidence": 0.0
+  },
+  {
+   "type": "EverybodySeen",
+   "name": "people",
+   "upright": "$steps.pose_0.predictions",
+   "kicker_box": "$inputs.kicker_box",
+   "turned_90": "$steps.pose_90.predictions",
+   "turned_180": "$steps.pose_180.predictions",
+   "turned_270": "$steps.pose_270.predictions"
+  }
+ ],
+ "outputs": [
+  {
+   "type": "JsonField",
+   "name": "people",
+   "selector": "$steps.people.people"
+  }
+ ]
+}
