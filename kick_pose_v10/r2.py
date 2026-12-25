@@ -63,7 +63,7 @@ def train(version, run, size="medium", epochs=None):      # epochs: exactly so m
     BODY["stages"]["keypointHead"]["modelType"] = "rfpose-" + size
     if epochs: BODY["stages"]["keypointHead"]["hyperparameters"] = dict(epochs=int(epochs), early_stopping=False)
     runs = load(RUNS) if RUNS.exists() else {}
-    if run in runs or len(runs) >= 14: raise SystemExit("STOP: asked already, or 14 trainings used")
+    if run in runs or len(runs) >= 16: raise SystemExit("STOP: asked already, or 16 trainings used")
     path = PROJECT + "/%s/v2/trainings" % version; a = requests.post(rfapi.API_URL + path, params=dict(api_key=key), json=BODY, timeout=300); ans = a.json() if "json" in a.headers.get("content-type", "") else a.text[:2000]
     dump(W / ("start_%s.json" % run), dict(at=now(), path=path, body=BODY, status=a.status_code, answer=ans)); print(run, a.status_code, str(ans)[:600])
     if a.status_code >= 300: raise SystemExit("STOP: refused")

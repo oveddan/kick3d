@@ -25,3 +25,11 @@
 - This changes two things at once: when the training stops, and possibly how the learning rate falls, if the service scales it to the number of epochs asked for. It is not known whether the service keeps the best epoch or the last one.
 - Set: the best of c, R, M, RM by the rule above. If none is better than c, the set is c.
 - Trained twice, which uses trainings 13 and 14 of 14.
+
+## RM with one epoch (E1, E2), written before the training
+
+- Set: RM, version 6, 2,024 training pictures, unchanged. Pose head `rfpose-medium`: `epochs` 1, `early_stopping` false. So it sees 2,024 pictures; the kept c model had seen about 1,800, if the service keeps the best epoch.
+- Detector: the same request as for RM1 and RM2 (`rfdetr-small`, defaults). It is trained again and differs a little each time, as in every pair here. The API can give it a starting checkpoint but has no way to reuse a finished detector untouched, so no checkpoint is set.
+- What else changes: probably the learning-rate schedule. If the service scales it to the number of epochs, the rate falls within this one epoch, while c and RM stopped early in a schedule made for 100. A warm-up, if there is one, also takes a larger share. And with one epoch each picture is seen once: c saw 253 pictures seven times, this sees 253 pictures in eight versions.
+- Read as: legs in the Yamal motion at RM's level = 10 or 11 of 96, or fewer; at c's level = 14 to 16; 12 or 13 = undecided. Pulisic's front view inside the identical range = 31 or fewer of 324; RM's level = 42 or more; between = undecided. Both trainings must agree.
+- Legs stay, loss goes: the copies help and the loss was length. Both go: the gain was length. Both stay: the copies cause both.

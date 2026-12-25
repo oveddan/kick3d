@@ -271,6 +271,7 @@ All measures: `r2_table.json`.
 | RM: c, turned, mirrored, and both | 6 | 2,024 | RM1, RM2 |
 | L: c's plain set, head `rfpose-large` | 2 | 253 | L1, L2 |
 | X: c's plain set, head exactly 12 epochs | 2 | 253 | X1, X2 |
+| E: RM's set, head exactly 1 epoch | 6 | 2,024 | E1, E2 |
 
 **What the credit cap did (14:16 on 2026-12-24).** Roboflow calls all of them "finished". R1's pose head has 2 epochs, so it was cut short; R3 replaces it. R2's head ended by itself (21 epochs), but its detector ended with R1's at 25 epochs (R3's ran 49) and was probably cut too. L1 and L2 ended normally.
 
@@ -367,13 +368,32 @@ Joints over 10% off, shoulders to ankles, 44 unseen Yamal pictures against ViTPo
 - Outside both, worse: ankles over 10 in the pictures that do not lean (6 and 6 of 34; both ranges 4 to 5).
 - Fewer legs named wrongly in the motion: 13 and 12.
 
-## Copies or length of training?
+## Copies or length of training? RM with one epoch (E)
 
-**Not separated by these runs.**
+**The copies bring both, as far as two trainings can show: with RM's set and only one epoch, the better leg names stay and the loss on Pulisic's front view stays.** The reading was fixed before the training (`plan_rm.md`).
 
-- Default runs, best score of the head: c epoch 7, R2 6, R3 2, M 9, RM 5. If the service keeps that epoch, the kept model had seen about 1,800 pictures for c, 2,000 to 6,100 for R, 4,600 for M and 10,100 for RM. Which epoch it keeps is not documented.
-- X shows that the stopping point alone moves the count of wrongly named legs (15 to 12 or 13). So part of RM's gain may come from that. X does not show RM's loss on Pulisic's front view (30 and 29), so 12 epochs alone do not cause it.
-- **One RM run at 12 epochs would not separate them:** it would see about 24,000 pictures, further from c, not nearer. RM at 1 epoch (2,024 pictures, about what c saw) would be the matching test, and it needs two trainings, as R2 and R3 show.
+| Measure | n | identical | RM1, RM2 | X1, X2 | **E1, E2** |
+|---|---|---|---|---|---|
+| Yamal motion, ankles the other way (our count) | 96 | 14 to 16 | 10 of 93, 11 | 13, 12 | **9, 10** |
+| Yamal motion, knees the other way | 96 | 10 to 14 | 9 of 93, 11 | 13, 12 | 9, 12 |
+| Pulisic front, shoulders to ankles over 10 | 324 | 26 to 31 | 46, 42 | 30, 29 | **53, 42** |
+| of these in pictures -14, +12, +14, +18 | 48 | 3 to 5 | 23, 19 | | 15, 10 |
+| right if left and right were exchanged | | 2 to 4 | 14, 11 | 1, 4 | 14, 3 |
+| placement | | 24 to 27 | 32, 31 | 29, 25 | 39, 39 |
+| shoulders / elbows / wrists | | 1-2 / 7-8 / 7-8 | 10, 6 / 12, 9 / 10, 9 | 2, 2 / 6, 6 / 7, 6 | 11, 11 / 15, 10 / 17, 14 |
+| leaning over 40 degrees | 138 | 12 to 18 | 28, 22 | 13, 13 | 41, 32 |
+| the rest | 186 | 12 to 15 | 18, 20 | 17, 16 | 12, 10 |
+| Pulisic front, ankles by hand, middle, % | 24 | 1.9 to 2.0 | 1.9, 1.6 | 1.7, 1.8 | 2.0, 2.0 |
+| 36 hand-marked, ankles over 10 | 69 | 8 to 9 | 8, 8 | 10, 10 | 8, 12 |
+| 25 Yamal, his labels, over 10 | 285 | 4 to 7 | 6, 11 | 10, 10 | 8, 9 |
+| 44 Yamal, swapped | 44 | 0 | 0, 0 | 0, 1 | 0, 0 |
+
+- Set as asked: version 6, head 1 epoch, early stopping off. Both heads ran 1 epoch. The detectors were trained again on the defaults (40 and 35 epochs; RM1 and RM2 55 and 34). What the learning rate did is not known.
+- **The loss is not the same loss.** The upper body exchanged at -14 is gone (0 and 0 wrong joints, RM 7 and 9), so that part probably came with longer training. In its place come more misplaced arms and shoulders in the leaning pictures. One epoch may simply be too little for this set: too short a training would look like this too.
+- **The leg gain is not from the copies alone:** X, without copies, also came below the identical trainings (13 and 12).
+- **How sure:** not very. The two heads are nearly the same training (validation loss -6.189 and -6.187), so the pair says little about chance. It is one kick for the gain and one view for the loss.
+- Exchanged instants (noisy), `view` / `window`: E1 5 / 0, E2 0 / 0.
+- Neither E1 nor E2 is a better trade than c, so the other clips were not asked.
 
 ## Checks and open points
 
