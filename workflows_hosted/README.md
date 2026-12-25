@@ -4,12 +4,12 @@ Measured 2026-12-24 on Roboflow's hosted service. "Live chain" is `live/`, which
 
 | Step | Workflow today? | Stock blocks used | Custom code | What Roboflow would need |
 |---|---|---|---|---|
-| Read the video, cut out frames | No, laptop | - | - | A video file as an input of a hosted Workflow. Today frames are sent as pictures |
+| Read the video, cut out frames | Tested on one clip, in pieces of up to about 14 MB sent as text (`video_in/`): the block decodes the piece, finds the cuts and hands a frame to our ball detector. Not in the chain yet | our RF-DETR ball detector, behind it | decodes the piece, finds the cuts, hands on a frame | A video file as an input of a hosted Workflow |
 | Find the cuts | Yes, `cuts_cloud/cut_chunk.json` (built earlier, not saved in the workspace) | none | the cut detector | Memory between requests. Today frames go in overlapping runs of 500, joined by a script |
 | Pick the kick shots | Yes, `kick3d-pick` | Google Gemini | reads the answers, builds the whole-video picture and question, applies the rule | Several pictures per question. Today the sheets are drawn on the laptop |
 | Contact frame, coarse | Yes, `kick3d-contact`. Not good enough alone: within one tile on 16 of 35 known contacts, mostly late otherwise | Google Gemini | tile number to frame number | Several pictures per question |
 | Contact frame, exact, and the kicker's box | No, laptop. Not tried as a Workflow | - | - | A block for the decision model the live chain uses (Gemini Decision 2), with several pictures per question |
-| Camera of each view | No, laptop | - | - | See "Camera" below |
+| Camera of each view | Half. Our solver runs hosted: same accept or refuse as the laptop on 10 Ronaldo and Pulisic frames, 20 to 30 s a view (`camera/`). The two networks do not yet: their code runs there (torch on CPU, about 5 to 7 s a picture), their weights were not tried | none | our solver, 17 files | A way to host weights of any architecture, and a GPU for Python blocks |
 | Joints of the kicker | Yes, `kick3d-picture` | crop, resize, rotate, **our RF-DETR Pose** | places the crop, picks the person | Nothing |
 | Ball in the picture | Yes, in `kick3d-picture` | crop, **our RF-DETR ball detector**, SAM 3 if it finds nothing, condition, drawing | picks the ball by size and distance to the foot | Nothing |
 | 3D body from all views | Yes, `kick3d-body`; with the joints in one request, `kick3d-views-to-body`. Cameras are an input | as `kick3d-picture` | `live/body3d.py`, whole | A stock multi-view block would remove the custom code |
@@ -141,10 +141,13 @@ The totals leave out the exact contact step and the cameras. "Cuts" includes rea
 
 ## Camera: what stops it
 
-- It needs two PnLCalib networks, 265 MB each. They are not a model type we know Roboflow to host, and we did not try to upload them.
-- After the networks there are about 1,200 lines of solver. In the live runs the camera came 6 to 25 s after the contact frame, with 14 processes sharing the laptop. A custom Python block may run for up to 700 s by the engine's source, so time alone does not rule it out.
-- Not checked: whether the hosted Python sandbox has PyTorch, a GPU, or a way to bring weights along.
-- The way round is a pitch model that Roboflow does host, and a solver block behind it. The two public ones tested earlier (`autocam_rf/summary.md`) are 46 to 376 px off, against about 5 px for PnLCalib. So it would need a model trained for this. Not built.
+Measured hosted on 2026-12-24 (`camera/README.md`):
+
+- **The solver runs hosted.** On stored keypoints for ten Ronaldo and Pulisic contact frames: the same accept or refuse as the laptop on all ten (6 accepted), the camera 0.0 px away when the picture goes in as text and 0.05 to 0.36 px as a normal image input. 20 to 30 s an accepted view against 6 to 9 s on the laptop. Only the learned solve was tried, not the classical fallback, `elsewhere.py` or `ptz_track.py`.
+- **The two PnLCalib networks:** the sandbox has torch 2.14 (CPU, no GPU) and their public code ran there with random weights, 5 to 7 s a picture for both. The weights, 2 files of 265 MB, are too large for a request (19.5 MB works, 21.5 MB does not). A block could fetch them from PnLCalib's public release when it starts; not tried.
+- **Uploading the weights to Roboflow:** no supported way found; the upload page lists Roboflow's own model types only.
+- **A request is cut off at 125 s** (HTTP 524), not the 700 s in the engine's source. One request a view.
+- **A pitch model trained on Roboflow:** we have 28 frames with an accepted camera (905 with the frames followed, mostly near copies); PnLCalib was trained on 22,816. The two public hosted ones tested earlier (`autocam_rf/summary.md`) are 46 to 376 px off, against about 5 px.
 
 ## Custom blocks: things to know
 

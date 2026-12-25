@@ -40,6 +40,11 @@ Workspace `3d-sports`. Dates are 2026. Details and numbers live in the folders n
 | R30 | 12-24 | Read joints from hosted inference | Rounded to whole pixels | `kick_pose_v10/README.md` | Open (small) |
 | R31 | 12-24 | Ran trainings and inference in a workspace we were told had unlimited credits | A credit cap was hit mid-round with no earlier warning in any API answer: 402 `credit_cap_exceeded` on inference, 400 `insufficient_train_credits` on a new training | `journal/2026-12-24.md` | Blocked until the cap is raised |
 | R32 | 12-24 | Read the state of trainings that were running when the credit cap hit | Reported as "finished" although cut short: one pose head has 2 epochs, two detectors stopped in the same second. Only the epoch count shows it | `kick_pose_v10/epochs_R1.json`, `epochs_R2.json` | Open (a cut training should not say finished). Worked around: check epochs, train again |
+| R33 | 12-24 | Let a hosted Python block run 200, 320 and 560 s | HTTP 524 after 125 s each time; the engine's source allows 700 s | `workflows_hosted/camera/out/limits_time.json` | Open; keep a request under about 2 minutes |
+| R34 | 12-24 | Sent a hosted Workflow request of 21.5 MB | 413; 19.5 MB works. Not seen in the docs read | `workflows_hosted/camera/out/parallel.json` | Worked around: smaller pieces |
+| R35 | 12-24 | Kept a counter on `self` in a hosted Python block | Back to 1 on every request; a module variable and /tmp counted to 6, while the same container answered | `workflows_hosted/camera/out/limits_state.json` | Open; no memory a Workflow can rely on |
+| R36 | 12-24 | Looked for a way to host weights of another architecture (PnLCalib's HRNet) | The upload page lists only Roboflow's own model types. torch (CPU) is in the Python sandbox, so the networks could run in a block, but 2 x 265 MB of weights cannot ride in a request | `workflows_hosted/camera/README.md` | Open |
+| R37 | 12-24 | Looked for a video file as an input of a hosted Workflow | Only through Cloud Jobs (one frame at a time, state not promised) or deprecated WebRTC. As text into a Python block it works, up to about 14 MB a piece | `workflows_hosted/video_in/README.md` | Worked around |
 
 ## Ours
 
