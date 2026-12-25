@@ -217,7 +217,7 @@ Where it was read, 2026-12-24: the recipe endpoint (`recipe.json`), version 2's 
 | Epochs | At most 100, patience 15, smallest gain 0.0005 | Read |
 | Why 18 against 22 epochs | It stops 15 epochs after the best validation score. That was epoch 3 for run C, a and b, and epoch 7 for c and d. The scores wander between 94 and 97.5 on 40 near-alike pictures, so the choice is mostly noise | Fits all five runs exactly |
 | Seed | Cannot be set. But the pose head is nearly the same each time: see "Spread" | Read, measured |
-| What can be set by API | Size of each stage, starting checkpoint of each stage, epochs, learning rates, patience, loss weights, resize, pixel augmentation | Read; size of the head tried, the rest not |
+| What can be set by API | Size of each stage, starting checkpoint of each stage, epochs, learning rates, patience, loss weights, resize, pixel augmentation | Read; size of the head, epochs and early stopping tried, the rest not |
 | What cannot | Flip, rotation, seed, pose crop size, which score stops the training | Not in the schema |
 
 **The probe** (`probe.py mirror`): 60 of c's own training pictures and the 44 Yamal ones. Joints over 10% off, shoulders to ankles:
@@ -230,35 +230,154 @@ Where it was read, 2026-12-24: the recipe endpoint (`recipe.json`), version 2's 
 | stock, Yamal | 502 | 32 | 51 | 66 | 47 |
 
 - Had c been shown mirrored copies, it would know them as well as the originals. It does not; stock shows they are not harder in themselves.
-- **Stretch:** the serving code cuts the body from the picture as sent, but training cuts it from the stretched one. Asking c with stretched pictures is no clear gain: over 10% on 25 Yamal 3 (was 5), but on Pulisic's front view 53 of 324 (was 26). Only c was asked; the other three wait for credits (`stretch.py`, `plan_spread.md`).
+- **Stretch:** the serving code cuts the body from the picture as sent, but training cuts it from the stretched one. Asking c with stretched pictures is no clear gain: over 10% on 25 Yamal 3 (was 5), but on Pulisic's front view 53 of 324 (was 26). The other three identical trainings say the same: see "Spread".
 - The serving code also rounds each joint to a whole pixel.
 
-**Useful for toes:** the documentation lists a pretrained "RF-DETR Pose (COCO WholeBody)" with 133 points, feet included. It is picked in a Workflow block. We have not tried it.
+**Useful for toes:** the documentation lists a pretrained "RF-DETR Pose (COCO WholeBody)" with 133 points, feet included. It is picked in a Workflow block. We could not try it: see the end of this file.
 
 # Spread: c trained again, three times
 
-**Not finished. c2, c3 and c4 are trained but not scored: at 14:16 on 2026-12-24 Roboflow answered that the workspace is out of credits (402, `credit_cap_exceeded`). No range can be given yet.**
+**Verdict: four identical trainings agree closely on most measures, so a new set must beat c by more than one training's luck. No set or setting of this round beats c by the rule written beforehand.**
 
-- The service ran at least five trainings side by side.
-- **The pose head comes out nearly the same each time.** Validation loss at the first three epochs differs by at most 0.001 between c, c2, c3 and c4, and all four stop at epoch 22 with the best score at epoch 7. The same holds for a and b. It looks like a fixed seed. The detector does differ: it stopped after 58, 62, 56 and 43 epochs.
-- So the range of four identical trainings will probably be too narrow to judge a new training set by: a new set also changes what the head sees, and in which order. The differences between run C, a, b, c and d remain the better guide for that (inferred).
-- **Asked twice** (`twice.json`): the 25 checked Yamal pictures, c, twice on the same day. No joint moved, no swap or big miss changed. On the 44 Yamal pictures one of 44 moved, by 1 px. The earlier 7 of 24 did not come back today.
+- **The pose head comes out nearly the same each time.** Validation loss in the first three epochs differs by at most 0.001 between c, c2, c3 and c4, and all four stop at epoch 22 with the best score at epoch 7. It looks like a fixed seed. The detector differs: 58, 62, 56 and 43 epochs.
+- **Asked twice** (`twice.json`, c, same day): nothing moved on 25 Yamal pictures; on the 44, one picture by 1 px.
+- Two ranges are read side by side: the four identical trainings, and the five that differ in data (run C, a, b, c, d; c is in both). "Better" means outside both, for both trainings.
 
-Files: `plan_spread.md`, `r2.py`, `r2_score.py`, `probe.py`, `stretch.py`, `twice.json`, `mirror_probe.json`, `epochs_c2.json` to `epochs_c4.json`. `r2_table.json` so far holds only the earlier models, so its "range" is c alone and means nothing yet.
+The five deciding measures. "Over 10": joints more than 10% of his height off (Yamal: of his box).
+
+| Measure | n | stock | identical (c, c2, c3, c4) | other data (run C, a, b, c, d) | R1, R2, R3 | RM1, RM2 | M1, M2 | L1, L2 | X1, X2 |
+|---|---|---|---|---|---|---|---|---|---|
+| Pulisic front, ankles by hand, middle error, % | 24 | 4.0 | 1.9 to 2.0 | 1.6 to 2.0 | 1.8, 1.9, 2.0 | 1.9, 1.6 | 1.9, 1.9 | 1.7, 1.6 | 1.7, 1.8 |
+| 36 hand-marked pictures, ankles over 10 | 69 | 39 | 8 to 9 | 8 to 16 | 12, 8, 12 | 8, 8 | 12, 11 | 7, 8 | 10, 10 |
+| Pulisic front, shoulders to ankles over 10 | 324 | 131 | 26 to 31 | 26 to 46 | 42, 36, 48 | 46, 42 | 65, 62 | 28, 39 | 30, 29 |
+| 25 Yamal, his labels, over 10 | 285 | 24 | 4 to 7 | 5 to 13 | 6, 9, 7 | 6, 11 | 8, 12 | 9, 10 | 10, 10 |
+| 44 Yamal, pictures with left and right swapped | 44 | 0 | 0 | 0 to 2 | 0, 0, 1 | 0, 0 | 0, 0 | 1, 1 | 0, 1 |
+
+- M is worse than both ranges on Pulisic's front view, in both trainings. Nothing is better than both ranges in both trainings.
+- The larger head (L) is nearest: 7 and 8 on the hand-marked ankles, middle error 1.7 and 1.6. But both trainings swap `yamal_6_03083`.
+- ViTPose on the 36 pictures: 8 of 69 over 10. c equals it there.
+- **Stretched pictures** (`stretch.py`), all four c models: Pulisic's front view gets worse (51 to 57 over 10, was 26 to 31). The 25 Yamal pictures do not change clearly (3, 8, 2, 4; was 5, 5, 7, 4). By the rule in `plan_spread.md`: do not stretch.
+
+All measures: `r2_table.json`.
 
 # Rotation and mirror
 
-**Not finished. The sets are built, uploaded and checked. R and the larger head were started twice each; M and RM were refused for lack of credits.**
+**Verdict: RM (turned, mirrored, and both) names the legs wrongly in fewer pictures of the unseen kick, but loses on Pulisic's front view, and one test on four other clips shows no gain. R alone does not repeat, and M is worse. c stays.**
 
 | Set | Version | Training pictures | Trainings |
 |---|---|---|---|
-| R: c and three turned copies of each | 4 | 1,012 | R1, R2 started |
-| M: c and a mirrored copy of each | 5 | 506 | refused |
-| RM: c, turned, mirrored, and both | 6 | 2,024 | not asked |
-| L: c's plain set, head `rfpose-large` | 2 | 253 | L1, L2 started |
+| R: c and three turned copies of each | 4 | 1,012 | R1, R2, R3 |
+| M: c and a mirrored copy of each | 5 | 506 | M1, M2 |
+| RM: c, turned, mirrored, and both | 6 | 2,024 | RM1, RM2 |
+| L: c's plain set, head `rfpose-large` | 2 | 253 | L1, L2 |
+| X: c's plain set, head exactly 12 epochs | 2 | 253 | X1, X2 |
 
-- All labels came back as sent. Validation is c's 40. The sources were checked again: 145 held-out frames, none shared, no Yamal and no Pulisic front picture.
-- Turned and mirrored pictures with their joints were drawn and looked at (`rm_look.jpg`, 6 pictures): body, box and side names are right.
-- Rules: `plan_rm.md`, written before the upload. Builder: `build_rm.py`, `manifest_rm.json`.
+**What the credit cap did (14:16 on 2026-12-24).** Roboflow calls all of them "finished". R1's pose head has 2 epochs, so it was cut short; R3 replaces it. R2's head ended by itself (21 epochs), but its detector ended with R1's at 25 epochs (R3's ran 49) and was probably cut too. L1 and L2 ended normally.
+
+## The legs in the motion of the unseen kick
+
+Single pictures of Lamine Yamal's motion in which the ankles are named the other way round from ViTPose's finished 3D motion, before any correction. Four views, 96 pictures, one kick. ViTPose's motion is a reference, not the truth.
+
+**Our count** (`motion_names.py`, however unsure the model is). `live/motion_sides.md` counts slightly differently, "of 93": run C 18, c 15, c4 15. The two counts must not be mixed.
+
+| Model | ankles, of 96 | by view 1, 4, 6, 8 | knees, of 96 | exchanged instants, `view` / `window` (noisy) |
+|---|---|---|---|---|
+| ViTPose, picture by picture | 9 | 1, 0, 8, 0 | 6 | 0 / 0 |
+| run C | 18 | 1, 0, 10, 7 | 20 | 14 / 0 |
+| c | 16 | 3, 0, 11, 2 | 14 | 12 / 5 |
+| c2 | 16 | 2, 0, 12, 2 | 14 | 0 / 0 |
+| c3 | 14 | 2, 0, 10, 2 | 10 | 13 / 0 |
+| c4 | 15 | 2, 0, 11, 2 | 10 | 0 / 0 |
+| R2 | 10 of 91 | 1, 0, 5, 4 | 8 of 91 | 0 / 0 |
+| R3 | 19 | 4, 0, 13, 2 | 19 | 4 / 0 |
+| M1 | 15 | 2, 0, 8, 5 | 14 | 0 / 0 |
+| M2 | 14 | 2, 0, 8, 4 | 10 | 0 / 0 |
+| **RM1** | **10 of 93** | 4, 0, 5, 1 | 9 of 93 | 0 / 0 |
+| **RM2** | **11** | 2, 0, 8, 1 | 11 | 0 / 0 |
+| L1 | 20 | 5, 0, 8, 7 | 15 | 0 / 0 |
+| L2 | 15 | 2, 0, 8, 5 | 12 | 30 / 0, wrong foot with `view` |
+| X1 | 13 | 1, 0, 8, 4 | 13 | 0 / 0 |
+| X2 | 12 | 1, 0, 7, 4 | 12 | 9 / 0 |
+
+- Identical trainings give 14 to 16, so the count is steady. RM is below that twice.
+- It is not a proof. The knees do not follow (RM 9 and 11, identical 10 to 14). X, with no copies at all, gives 13 and 12. R2 and R3 are 10 and 19. The 96 pictures are neighbours from one kick, and many recipes were compared.
+- R1 was not asked: it was cut short. a, b and d were not asked either, so there is no full "other data" range here, only run C and c.
+
+**Other clips, RM1 once.** The models trained on other frames of them. Ankles the other way:
+
+| Clip | run C | c | RM1 | exchanged instants of RM1, `view` / `window` |
+|---|---|---|---|---|
+| Pulisic | 3 of 39 | 2 of 39 | 1 of 39 | 0 / 0 |
+| Serie A | 10 of 87 | 10 of 87 | 10 of 88 | 0 / 0 |
+| Bellingham | 12 of 43 | 7 of 45 | 6 of 44 | 1 / 1 |
+| De Bruyne | 6 of 36 | 2 of 34 | **9 of 35** | 3 / 3 |
+| Together | 31 of 205 | 21 of 205 | 26 of 206 | |
+| Ronaldo | not counted: ViTPose's motion is refused | | | names the left foot; the right one kicks |
+
+## RM: the trade-off on one table
+
+"Worse, identical" means outside the first range only.
+
+| Measure | n | identical | other data | RM1, RM2 | RM against identical | RM against other data |
+|---|---|---|---|---|---|---|
+| Yamal motion, ankles the other way | 96 | 14 to 16 | run C 18, c 16 | 10, 11 | **better** | better (two models only) |
+| Yamal motion, knees the other way | 96 | 10 to 14 | run C 20, c 14 | 9, 11 | inside (RM1 better) | better (two models only) |
+| Pulisic front, ankles by hand, middle | 24 | 1.9 to 2.0 | 1.6 to 2.0 | 1.9, 1.6 | inside (RM2 better) | inside |
+| 36 hand-marked, ankles over 10 | 69 | 8 to 9 | 8 to 16 | 8, 8 | inside | inside |
+| the same, leaning over 40 degrees | 35 | 4 | 4 to 11 | 4, 4 | inside | inside |
+| the same, the rest, middle error | 34 | 1.3 | 1.3 to 2.0 | 1.8, 1.5 | **worse** | inside |
+| Pulisic front, shoulders to ankles over 10 | 324 | 26 to 31 | 26 to 46 | 46, 42 | **worse** | inside |
+| the same, middle error | 324 | 3.1 to 3.3 | 3.2 to 3.5 | 3.5, 3.5 | **worse** | inside |
+| 25 Yamal, his labels, over 10 | 285 | 4 to 7 | 5 to 13 | 6, 11 | inside (RM2 worse) | inside |
+| 44 Yamal against ViTPose, over 10 | 502 | 13 to 16 | 14 to 31 | 14, 19 | inside (RM2 worse) | inside |
+| 44 Yamal, swapped | 44 | 0 | 0 to 2 | 0, 0 | inside | inside |
+
+## Where RM loses on Pulisic's front view
+
+`rm_where.py`, 27 pictures. **In the upper body, in four pictures, mostly as wrong names. Not in the ankles.**
+
+- **Four pictures:** -14, +12, +14 and +18 frames from contact. There RM has 23 and 19 joints over 10%; the identical trainings have 3 to 5. In the other 23 pictures RM has 23 and 23, the identical trainings 23 to 26.
+- **Joints:** shoulders 10 and 6 (identical 1 to 2), elbows 12 and 9 (7 to 8), wrists 10 and 9 (7 to 8), hips 7 and 11 (5 to 10), knees 4 and 4 (2 to 6), ankles 3 and 3 (2).
+- **Naming or placement:** 14 and 11 of the wrong joints would be right with left and right exchanged (identical 2 to 4). The rest are placement: 32 and 31 (identical 24 to 27).
+- **Lean:** over 40 degrees 28 and 22 of 138 (identical 12 to 18); the rest 18 and 20 of 186 (12 to 15). At -14 he stands nearly upright (14 degrees), and both RM trainings exchange most of his upper body. At +12 to +18 he leans 95 to 103 degrees.
+- M loses far more in the same way: 42 and 38 by name, 47 of 138 in the leaning pictures.
+
+## Mirrored and turned pictures (`probe.py mirror`)
+
+Joints over 10% off, shoulders to ankles, 44 unseen Yamal pictures against ViTPose, n = 502.
+
+| Model | as they are | mirrored | turned 30 degrees |
+|---|---|---|---|
+| stock | 32 | 51 | 66 |
+| c, c2 | 12, 13 | 18, 18 | 7, 12 |
+| R1, R2, R3 | 10, 21, 12 | 14, 12, 3 | 11, 19, 11 |
+| M1, M2 | 22, 16 | 19, 19 | 16, 14 |
+| RM1, RM2 | 13, 15 | 11, 13 | 17, 14 |
+| L1, L2 | 14, 13 | 9, 12 | 14, 13 |
+
+- RM no longer loses on mirrored pictures (c: 12 to 18). But L, trained without copies, does not either. Turning was no difficulty for c here.
+- On 60 of c's own training pictures (n = 714, as they are / mirrored / turned): c 17 / 77 / 44, c2 21 / 69 / 25, L1 31 / 65 / 57, L2 38 / 62 / 65, R1 37 / 77 / 54, R2 18 / 70 / 19. R trained on turned copies of these pictures, so its last number is no fair test. M, RM and R3 were not asked for that reason, and to save calls. c3 and c4 were not asked.
+- By pose on Yamal: not possible, nobody leans there.
+
+## A fixed number of epochs (X)
+
+**No gain.** The head ran exactly 12 epochs without early stopping, as asked. The number was written down before the training (`plan_rm.md`). It changes two things at once: when training stops, and probably how the learning rate falls. The head's score rises until the last epoch (97.3), where the default runs fall after epoch 7.
+
+- Worse than the identical trainings, inside the other range: hand-marked ankles over 10 (10 and 10), 25 Yamal pictures (10 and 10).
+- Outside both, worse: ankles over 10 in the pictures that do not lean (6 and 6 of 34; both ranges 4 to 5).
+- Fewer legs named wrongly in the motion: 13 and 12.
+
+## Copies or length of training?
+
+**Not separated by these runs.**
+
+- Default runs, best score of the head: c epoch 7, R2 6, R3 2, M 9, RM 5. If the service keeps that epoch, the kept model had seen about 1,800 pictures for c, 2,000 to 6,100 for R, 4,600 for M and 10,100 for RM. Which epoch it keeps is not documented.
+- X shows that the stopping point alone moves the count of wrongly named legs (15 to 12 or 13). So part of RM's gain may come from that. X does not show RM's loss on Pulisic's front view (30 and 29), so 12 epochs alone do not cause it.
+- **One RM run at 12 epochs would not separate them:** it would see about 24,000 pictures, further from c, not nearer. RM at 1 epoch (2,024 pictures, about what c saw) would be the matching test, and it needs two trainings, as R2 and R3 show.
+
+## Checks and open points
+
+- Uploads: all labels came back as sent. Validation is c's 40. 145 held-out frames checked, none shared, no Yamal and no Pulisic front picture. Turned and mirrored pictures were drawn and looked at (`rm_look.jpg`, 6 pictures).
+- Rules: `plan_rm.md`. Builder: `build_rm.py`, `manifest_rm.json`. The motion counts and `rm_where.py` were added after RM was scored, so they explain, they do not decide.
 - Open: `seriea_6_02803` and `seriea_3_01797` name the legs of one moment in opposite ways. Both are left as they are in every set.
-- A second by-pose view on Yamal is not possible: no body leans there.
+- **Whole body, 133 points:** not tried. The key helper refuses `POST /roboflow/rfdetr-pose-small-medium` on the serverless host (403, not in its list). That id is the 17-point body model; no public id for the 133-point one was found in Roboflow's documentation.
