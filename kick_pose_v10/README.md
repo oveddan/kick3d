@@ -335,9 +335,9 @@ Single pictures of Lamine Yamal's motion in which the ankles are named the other
 
 ## Where RM loses on Pulisic's front view
 
-`rm_where.py`, 27 pictures. **In the upper body, in four pictures, mostly as wrong names. Not in the ankles.**
+`rm_where.py`, 31 pictures, 324 labelled joints. **In the upper body, in four pictures, mostly as wrong names. Not in the ankles.**
 
-- **Four pictures:** -14, +12, +14 and +18 frames from contact. There RM has 23 and 19 joints over 10%; the identical trainings have 3 to 5. In the other 23 pictures RM has 23 and 23, the identical trainings 23 to 26.
+- **Four pictures:** -14, +12, +14 and +18 frames from contact. There RM has 23 and 19 joints over 10%; the identical trainings have 3 to 5. In the other 27 pictures RM has 23 and 23, the identical trainings 23 to 26.
 - **Joints:** shoulders 10 and 6 (identical 1 to 2), elbows 12 and 9 (7 to 8), wrists 10 and 9 (7 to 8), hips 7 and 11 (5 to 10), knees 4 and 4 (2 to 6), ankles 3 and 3 (2).
 - **Naming or placement:** 14 and 11 of the wrong joints would be right with left and right exchanged (identical 2 to 4). The rest are placement: 32 and 31 (identical 24 to 27).
 - **Lean:** over 40 degrees 28 and 22 of 138 (identical 12 to 18); the rest 18 and 20 of 186 (12 to 15). At -14 he stands nearly upright (14 degrees), and both RM trainings exchange most of his upper body. At +12 to +18 he leans 95 to 103 degrees.
@@ -377,7 +377,7 @@ Joints over 10% off, shoulders to ankles, 44 unseen Yamal pictures against ViTPo
 | Yamal motion, ankles the other way (our count) | 96 | 14 to 16 | 10 of 93, 11 | 13, 12 | **9, 10** |
 | Yamal motion, knees the other way | 96 | 10 to 14 | 9 of 93, 11 | 13, 12 | 9, 12 |
 | Pulisic front, shoulders to ankles over 10 | 324 | 26 to 31 | 46, 42 | 30, 29 | **53, 42** |
-| of these in pictures -14, +12, +14, +18 | 48 | 3 to 5 | 23, 19 | | 15, 10 |
+| of these in pictures -14, +12, +14, +18 | 42 | 3 to 5 | 23, 19 | | 15, 10 |
 | right if left and right were exchanged | | 2 to 4 | 14, 11 | 1, 4 | 14, 3 |
 | placement | | 24 to 27 | 32, 31 | 29, 25 | 39, 39 |
 | shoulders / elbows / wrists | | 1-2 / 7-8 / 7-8 | 10, 6 / 12, 9 / 10, 9 | 2, 2 / 6, 6 / 7, 6 | 11, 11 / 15, 10 / 17, 14 |
@@ -394,6 +394,46 @@ Joints over 10% off, shoulders to ankles, 44 unseen Yamal pictures against ViTPo
 - **How sure:** not very. The two heads are nearly the same training (validation loss -6.189 and -6.187), so the pair says little about chance. It is one kick for the gain and one view for the loss.
 - Exchanged instants (noisy), `view` / `window`: E1 5 / 0, E2 0 / 0.
 - Neither E1 nor E2 is a better trade than c, so the other clips were not asked.
+
+## Legs from RM, upper body from c (K, H)
+
+**Not better than both ranges on any deciding measure. The first pair is inside the identical range on all five, the second is worse than it on two. It keeps most of RM's better leg names, for two hosted calls a picture instead of one.**
+
+Put together from stored answers (`combine.py`), no new calls. K1 is c + RM1, K2 is c2 + RM2: hips, knees and ankles from RM. H1 and H2 take the hips from c. The same person: boxes that overlap by at least half. Without a partner, c's legs stay.
+
+| Measure | n | identical | other data | c, c2 | RM1, RM2 | **K1, K2** | **H1, H2** |
+|---|---|---|---|---|---|---|---|
+| Pulisic front, ankles by hand, middle, % (deciding) | 24 | 1.9 to 2.0 | 1.6 to 2.0 | 2.0, 1.9 | 1.9, 1.6 | 1.9, 1.6 | 1.9, 1.6 |
+| 36 hand-marked, ankles over 10 (deciding) | 69 | 8 to 9 | 8 to 16 | 8, 9 | 8, 8 | 8, 8 | 8, 8 |
+| Pulisic front, shoulders to ankles over 10 (deciding) | 324 | 26 to 31 | 26 to 46 | 26, 31 | 46, 42 | 31, 34 | 29, 33 |
+| 25 Yamal, his labels, over 10 (deciding) | 285 | 4 to 7 | 5 to 13 | 5, 5 | 6, 11 | 7, 11 | 7, 10 |
+| 44 Yamal, swapped (deciding) | 44 | 0 | 0 to 2 | 0, 0 | 0, 0 | 0, 0 | 0, 0 |
+| Yamal motion, ankles the other way (our count) | 96 | 14 to 16 | | 16, 16 | 10 of 93, 11 | 13, 11 | 13, 11 |
+| Yamal motion, knees the other way | 96 | 10 to 14 | | 14, 14 | 9 of 93, 11 | 10, 11 | 10, 11 |
+| exchanged instants, `view` / `window` | 46 | | | 12 / 5, 0 / 0 | 0 / 0, 0 / 0 | 0 / 0, 0 / 0 | 0 / 0, 0 / 0 |
+| Pictures -14, +12, +14, +18, over 10 | 42 | 3 to 5 | | 3, 5 | 23, 19 | 6, 6 | 4, 6 |
+| Pulisic front, leaning over 40 degrees, over 10 | 138 | 12 to 18 | | 12, 17 | 28, 22 | 13, 15 | 14, 17 |
+| Pulisic front, the rest, over 10 | 186 | 12 to 15 | | 14, 14 | 18, 20 | 18, 19 | 15, 16 |
+| 36 hand-marked, leaning over 40: ankles over 10 | 35 | 4 | 4 to 11 | 4, 4 | 4, 4 | 4, 4 | 4, 4 |
+| 36 hand-marked, the rest: ankles, middle, % | 34 | 1.3 | 1.3 to 2.0 | 1.3, 1.3 | 1.8, 1.5 | 1.8, 1.5 | 1.8, 1.5 |
+
+- **The leg count equals RM's for K2 (11). For K1 it is 13, not 10:** RM1 did not find him in three pictures of view 6 (+9, +12, +15) and had another box in one (+6). There c's legs stay, and three of those four are named the wrong way.
+- Control: c put together with itself gives c's counts again (16, 12 / 5), RM1 with itself RM1's (10 of 93, 0 / 0).
+- **Other people:** in the single pictures the two picked another person in 1 of 36 hand-marked pictures (first pair; the legs then come from the partner of c's person, not from RM's own pick), and in none of the others.
+- **Hips named the opposite way**, so that a left leg hangs under a right side. "Plain": the hips lie more than 4% of his height apart in both.
+
+| Set | pictures | first pair (plain) | second pair (plain) |
+|---|---|---|---|
+| Pulisic front | 31 | 6 (1) | 7 (2) |
+| 36 hand-marked | 36 | 2 (0) | 1 (0) |
+| 44 Yamal | 44 | 0 | 1 (0) |
+| 25 Yamal, his labels | 25 | 0 | 1 (0) |
+| 16 other checked | 16 | 0 | 0 |
+| Yamal motion, four views | 96 | 1 (0), and 4 without a partner | 5 (1) |
+
+- It happens in the pictures where RM fails, mostly where he leans far over (+12 to +20) and at -14, where RM turns the whole upper body and the hips. The hips of c (H) avoid the crossed pelvis there, but then a thigh can cross instead.
+- Every pair here is one c with one RM. These are not new trainings, so nothing about chance is learned beyond the two pairs.
+- Not possible without new calls: the other clips with the second pair (RM2 was never recorded there).
 
 ## Checks and open points
 
