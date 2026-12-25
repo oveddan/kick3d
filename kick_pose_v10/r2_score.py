@@ -5,7 +5,7 @@
 import contextlib, io, sys
 from pathlib import Path
 sys.dont_write_bytecode = True
-HERE = Path(__file__).resolve().parent; argv = sys.argv; SAME = ["c", "c2", "c3", "c4"]; NEW = ["R1", "R2", "RM1", "RM2", "M1", "M2", "L1", "L2", "X1", "c_s", "c2_s", "c3_s", "c4_s"]
+HERE = Path(__file__).resolve().parent; argv = sys.argv; SAME = ["c", "c2", "c3", "c4"]; NEW = ["R1", "R2", "R3", "RM1", "RM2", "M1", "M2", "L1", "L2", "X1", "X2", "c_s", "c2_s", "c3_s", "c4_s"]
 
 
 def module(name, args): sys.argv = [name, *args]; g = dict(__file__=str(HERE / name), __name__="part"); exec(compile((HERE / name).read_text().split("\nif __name__ ==")[0], name, "exec"), g); return g
@@ -34,11 +34,11 @@ def score():
         add(k + ", shoulders to ankles, median (%d)" % q["seen_all"]["shoulders_to_ankles"]["runC"]["n"], lambda m: q["seen_all"]["shoulders_to_ankles"][r(m)]["median"], 0); add(k + ", shoulders to ankles, over 10", lambda m: q["seen_all"]["shoulders_to_ankles"][r(m)]["over10"], 1, k.endswith("his labels")); add(k + ", ankles, over 10", lambda m: q["seen_all"]["ankles"][r(m)]["over10"], 1); add(k + ", swapped", lambda m: len(q["swapped"].get(r(m), [])), 1)
     add("44 Yamal, swapped", lambda m: y["exchanged"][m], 1, True); add("44 Yamal against ViTPose, median (502)", lambda m: y["shoulders_to_ankles"][m]["median"], 0); add("44 Yamal against ViTPose, over 10", lambda m: y["shoulders_to_ankles"][m]["over10"], 1); add("kicker over 0.5, of 30", lambda m: f["counts"][m]["kicker_over_05"], 1, False, True)
     for k in ("over_40", "rest"): add("lean %s, ankles, median (%d)" % (k, h["by_lean"][k]["ankles"]["runC"]["n"]), lambda m: h["by_lean"][k]["ankles"][r(m)]["median"], 0); add("lean %s, ankles, over 10" % k, lambda m: h["by_lean"][k]["ankles"][r(m)]["over10"], 1)
-    S = [m for m in SAME if m in have]
+    S = [m for m in SAME if m in have]; D = ["runC", "a", "b", "c", "d"]; side = lambda z, x, up: "" if min(x) <= z <= max(x) else "+" if (z < min(x)) != up else "-"
     for n, t in T.items():
-        x = [t["values"][m] for m in S]; lo, hi = min(x), max(x); t["range_of_identical"] = [lo, hi]; t["spread"] = round(hi - lo, 1); side = lambda z: "inside" if lo <= z <= hi else "better" if (z < lo) != t["up"] else "worse"; t["against"] = {m: side(z) for m, z in t["values"].items() if m not in S and m != "stock"}
-        print(("* " if t["decides"] else "  ") + n, "| stock", t["values"]["stock"], "|", *("%s %s%s" % (m, z, "" if m in S else {"inside": "", "better": "+", "worse": "-"}[side(z)]) for m, z in t["values"].items() if m != "stock"), "| range", lo, hi)
-    E.dump(HERE / "r2_table.json", T); print("swapped of 44", y["exchanged_which"]); print("vitpose hand", h["all"]["ankles"]["vitpose"], {k: h["by_lean"][k]["ankles"]["vitpose"] for k in ("over_40", "rest")})
+        v = t["values"]; A, B = [v[m] for m in S], [v[m] for m in D]; t["range_identical"], t["range_other_data"] = [min(A), max(A)], [min(B), max(B)]; t["against"] = {m: dict(zip(("identical", "other_data"), (side(z, A, t["up"]), side(z, B, t["up"])))) for m, z in v.items() if m not in (*S, *D, "stock")}      # + better, - worse, empty inside
+        print(("* " if t["decides"] else "  ") + n, "| stock", v["stock"], "| other data", *(v[m] for m in D), "| identical", *A, "|", *("%s %s%s" % (m, v[m], "" if q["identical"] != q["other_data"] or not q["identical"] else q["identical"] * 2) for m, q in t["against"].items()))
+    E.dump(HERE / "r2_table.json", T); print("swapped of 44", dict(y["exchanged_which"])); print("vitpose hand", h["all"]["ankles"]["vitpose"], {k: h["by_lean"][k]["ankles"]["vitpose"] for k in ("over_40", "rest")})
 
 
 if __name__ == "__main__": ask(argv[2:]) if argv[1] == "ask" else score()

@@ -12,28 +12,50 @@
   },
   "trainingId": "0d13c81945f7b9f0ee63",
   "versionId": "2",
-  "status": "running",
+  "status": "finished",
   "start": 1798149728926,
-  "end": null,
+  "end": 1798150749791,
   "jobType": "fine-tune-multi-stage",
   "modelType": "rfdetr-keypoint-two-stage",
   "modelGroup": null,
-  "modelCount": 0,
-  "models": [],
+  "modelCount": 1,
+  "models": [
+   {
+    "modelId": "3d-sports/kick-pose-v10-2-rfdetr-keypoint-two-stage-t5",
+    "modelType": "rfdetr-keypoint-two-stage",
+    "status": "finished",
+    "metrics": {
+     "map50": 100,
+     "precision": 100,
+     "recall": 100
+    }
+   }
+  ],
   "trainRecipe": null,
   "epochs": []
  },
  "detector": {
   "trainingId": "53ee613bf44ad25fdf61",
   "versionId": "2",
-  "status": "running",
+  "status": "finished",
   "start": 1798149729038,
-  "end": null,
+  "end": 1798150748813,
   "jobType": "fine-tune",
   "modelType": "rfdetr-small",
   "modelGroup": null,
-  "modelCount": 0,
-  "models": [],
+  "modelCount": 1,
+  "models": [
+   {
+    "modelId": "3d-sports/kick-pose-v10-2-rfdetr-small-t5",
+    "modelType": "rfdetr-small",
+    "status": "finished",
+    "metrics": {
+     "map50": 100,
+     "precision": 100,
+     "recall": 100
+    }
+   }
+  ],
   "trainRecipe": null,
   "targetEpochs": 100,
   "epochs": [
@@ -1011,9 +1033,9 @@
  "keypointHead": {
   "trainingId": "2920f8c667d5c6f15ec2",
   "versionId": "2",
-  "status": "running",
+  "status": "finished",
   "start": 1798149730241,
-  "end": null,
+  "end": 1798150689935,
   "jobType": "fine-tune",
   "modelType": "rfpose-large",
   "modelGroup": null,

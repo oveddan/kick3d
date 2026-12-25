@@ -12,28 +12,50 @@
   },
   "trainingId": "301e25f88988b09b9e1d",
   "versionId": "4",
-  "status": "running",
+  "status": "finished",
   "start": 1798150077240,
-  "end": null,
+  "end": 1798151885554,
   "jobType": "fine-tune-multi-stage",
   "modelType": "rfdetr-keypoint-two-stage",
   "modelGroup": null,
-  "modelCount": 0,
-  "models": [],
+  "modelCount": 1,
+  "models": [
+   {
+    "modelId": "3d-sports/kick-pose-v10-4-rfdetr-keypoint-two-stage-t1",
+    "modelType": "rfdetr-keypoint-two-stage",
+    "status": "finished",
+    "metrics": {
+     "map50": 100,
+     "precision": 100,
+     "recall": 100
+    }
+   }
+  ],
   "trainRecipe": null,
   "epochs": []
  },
  "detector": {
   "trainingId": "9697df8f19a71cc01b2d",
   "versionId": "4",
-  "status": "running",
+  "status": "finished",
   "start": 1798150077459,
-  "end": null,
+  "end": 1798151346364,
   "jobType": "fine-tune",
   "modelType": "rfdetr-small",
   "modelGroup": null,
-  "modelCount": 0,
-  "models": [],
+  "modelCount": 1,
+  "models": [
+   {
+    "modelId": "3d-sports/kick-pose-v10-4-rfdetr-small-t1",
+    "modelType": "rfdetr-small",
+    "status": "finished",
+    "metrics": {
+     "map50": 100,
+     "precision": 100,
+     "recall": 100
+    }
+   }
+  ],
   "trainRecipe": null,
   "targetEpochs": 100,
   "epochs": [
@@ -376,20 +398,99 @@
      "loss_giou": 0.14363722503185272,
      "loss_ce": 0.2598649561405182
     }
+   },
+   {
+    "epoch": 20,
+    "ts_ms": 1798150692317,
+    "map50": 100,
+    "map50_95": 89.38,
+    "precision": 100,
+    "recall": 100,
+    "nativeMetrics": {
+     "mAP": 1,
+     "mAP_50_95": 0.8937641702814557,
+     "precision": 1,
+     "recall": 1,
+     "loss_bbox": 0.20953207711378732,
+     "loss_giou": 0.13100260496139526,
+     "loss_ce": 0.24401027460892996
+    }
+   },
+   {
+    "epoch": 21,
+    "ts_ms": 1798150716775,
+    "map50": 100,
+    "map50_95": 89.5,
+    "precision": 97.6,
+    "recall": 100,
+    "nativeMetrics": {
+     "mAP": 1,
+     "mAP_50_95": 0.8950464320095424,
+     "precision": 0.976,
+     "recall": 1,
+     "loss_bbox": 0.25506266951560974,
+     "loss_giou": 0.15613587697347006,
+     "loss_ce": 0.2867048184076945
+    }
+   },
+   {
+    "epoch": 22,
+    "ts_ms": 1798150741002,
+    "map50": 100,
+    "map50_95": 89.03,
+    "precision": 97.5,
+    "recall": 97.5,
+    "nativeMetrics": {
+     "mAP": 1,
+     "mAP_50_95": 0.8902886155767099,
+     "precision": 0.975,
+     "recall": 0.975,
+     "loss_bbox": 0.21973752975463867,
+     "loss_giou": 0.15111543238162994,
+     "loss_ce": 0.33596478402614594
+    }
+   },
+   {
+    "epoch": 23,
+    "ts_ms": 1798150765731,
+    "map50": 100,
+    "map50_95": 89.07,
+    "precision": 100,
+    "recall": 100,
+    "nativeMetrics": {
+     "mAP": 1,
+     "mAP_50_95": 0.8907127145434628,
+     "precision": 1,
+     "recall": 1,
+     "loss_bbox": 0.2309855967760086,
+     "loss_giou": 0.15659388899803162,
+     "loss_ce": 0.26872214674949646
+    }
    }
   ]
  },
  "keypointHead": {
   "trainingId": "5ca634e9a2455584861c",
   "versionId": "4",
-  "status": "running",
+  "status": "finished",
   "start": 1798150078417,
-  "end": null,
+  "end": 1798151884613,
   "jobType": "fine-tune",
   "modelType": "rfpose-medium",
   "modelGroup": null,
-  "modelCount": 0,
-  "models": [],
+  "modelCount": 1,
+  "models": [
+   {
+    "modelId": "3d-sports/kick-pose-v10-4-rfpose-medium-t1",
+    "modelType": "rfpose-medium",
+    "status": "finished",
+    "metrics": {
+     "map50": 100,
+     "precision": 100,
+     "recall": 100
+    }
+   }
+  ],
   "trainRecipe": null,
   "targetEpochs": 100,
   "epochs": [
@@ -410,6 +511,25 @@
      "f1": 1,
      "val_loss": -6.053204536437988,
      "val_loss_gmm_nll": -6.053204536437988
+    }
+   },
+   {
+    "epoch": 1,
+    "ts_ms": 1798150738206,
+    "map50": 100,
+    "map50_95": 96.95,
+    "precision": 100,
+    "recall": 100,
+    "f1": 100,
+    "val_loss": -6.196713924407959,
+    "nativeMetrics": {
+     "mAP": 1,
+     "mAP_50_95": 0.9695208950626759,
+     "precision": 1,
+     "recall": 1,
+     "f1": 1,
+     "val_loss": -6.196713924407959,
+     "val_loss_gmm_nll": -6.196713924407959
     }
    }
   ]

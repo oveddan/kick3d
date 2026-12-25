@@ -1,6 +1,6 @@
 """The second round (spread, rotation and mirror). One dataset version per set, all in the project kick-pose-v10; answers of the service in work/r2.
     export KICK3D_KEYHELPER=http://127.0.0.1:8796 ; PY="training/exp_unlabelled/.venv/bin/python -B"
-    $PY kick_pose_v10/r2.py recipe VERSION [MODELTYPE] | version VERSION | train VERSION RUN [large] | watch [hours]
+    $PY kick_pose_v10/r2.py recipe VERSION [MODELTYPE] | version VERSION | train VERSION RUN [large|medium [EPOCHS]] | watch [hours]
     ... upload r|m|rm | generate R|M|RM | verify R|M|RM      pictures of build_rm.py under their own tag; a version leaves out every tag it does not want"""
 import importlib.util as U, json, sys, time
 from pathlib import Path
@@ -59,10 +59,11 @@ def verify(S):
     st = load(STATE); R.DATA = whole(S); R.STATE = W / ("verified_%s.json" % S); R.NAMES = load(HERE / "manifest_c.json")["joints"]; ws = roboflow.Roboflow(api_key=key).workspace(); R.verify(rfapi, key, ws, dict(project=T(""), version=st["version_" + S]))
 
 
-def train(version, run, size="medium"):
+def train(version, run, size="medium", epochs=None):      # epochs: exactly so many for the pose head, without early stopping
     BODY["stages"]["keypointHead"]["modelType"] = "rfpose-" + size
+    if epochs: BODY["stages"]["keypointHead"]["hyperparameters"] = dict(epochs=int(epochs), early_stopping=False)
     runs = load(RUNS) if RUNS.exists() else {}
-    if run in runs or len(runs) >= 12: raise SystemExit("STOP: asked already, or 12 trainings used")
+    if run in runs or len(runs) >= 14: raise SystemExit("STOP: asked already, or 14 trainings used")
     path = PROJECT + "/%s/v2/trainings" % version; a = requests.post(rfapi.API_URL + path, params=dict(api_key=key), json=BODY, timeout=300); ans = a.json() if "json" in a.headers.get("content-type", "") else a.text[:2000]
     dump(W / ("start_%s.json" % run), dict(at=now(), path=path, body=BODY, status=a.status_code, answer=ans)); print(run, a.status_code, str(ans)[:600])
     if a.status_code >= 300: raise SystemExit("STOP: refused")
