@@ -5,7 +5,7 @@
 import contextlib, io, sys
 from pathlib import Path
 sys.dont_write_bytecode = True
-HERE = Path(__file__).resolve().parent; argv = sys.argv; SAME = ["c", "c2", "c3", "c4"]; NEW = ["R1", "R2", "R3", "RM1", "RM2", "M1", "M2", "L1", "L2", "X1", "X2", "c_s", "c2_s", "c3_s", "c4_s"]
+HERE = Path(__file__).resolve().parent; argv = sys.argv; SAME = ["c", "c2", "c3", "c4"]; NEW = ["R1", "R2", "R3", "RM1", "RM2", "M1", "M2", "L1", "L2", "X1", "X2", "E1", "E2", "c_s", "c2_s", "c3_s", "c4_s"]
 
 
 def module(name, args): sys.argv = [name, *args]; g = dict(__file__=str(HERE / name), __name__="part"); exec(compile((HERE / name).read_text().split("\nif __name__ ==")[0], name, "exec"), g); return g
