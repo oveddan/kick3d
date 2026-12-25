@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Where RM loses on Pulisic's front view (27 pictures, 324 joints from shoulders to ankles; a joint counts as wrong when it is over 10% of his height off).
+"""Where RM loses on Pulisic's front view (31 pictures, 324 labelled joints from shoulders to ankles; a joint counts as wrong when it is over 10% of his height off).
 No network; the same pictures, labels and rule as r2_score.py.   training/exp_unlabelled/.venv/bin/python -B kick_pose_v10/rm_where.py   -> rm_where.json"""
 import collections, json, sys
 from pathlib import Path
@@ -9,7 +9,7 @@ HERE = Path(__file__).resolve().parent; sys.argv = ["evaluate.py", "score"]
 g = dict(__file__=str(HERE / "evaluate.py"), __name__="part"); exec(compile((HERE / "evaluate.py").read_text().split("\nif __name__ ==")[0], "evaluate.py", "exec"), g); E = g["E"]
 load, dump, ROOT, NAMES = E.load, E.dump, HERE.parent, E.NAMES
 D = load(ROOT / "kick_pose_v1/work/data/front/_annotations.coco.json"); J = [n for n in NAMES if n not in ("head", "neck", "left_toe", "right_toe")]; other = lambda n: n.replace("left", "@").replace("right", "left").replace("@", "right")
-M = ["runC", "a", "b", "c", "d", "c2", "c3", "c4", "R1", "R2", "R3", "M1", "M2", "RM1", "RM2", "L1", "L2", "X1", "X2", "E1", "E2"]; rows = []; leans = {}
+M = ["runC", "a", "b", "c", "d", "c2", "c3", "c4", "R1", "R2", "R3", "M1", "M2", "RM1", "RM2", "L1", "L2", "X1", "X2", "E1", "E2", "K1", "K2", "H1", "H2"]; rows = []; leans = {}
 for im, an in zip(D["images"], D["annotations"]):
     s = Path(im["file_name"]).stem; k = {n: q for n, q in zip(NAMES, np.array(an["keypoints"], float).reshape(-1, 3))}; x, y, w, h = an["bbox"]; hip = (k["left_hip"] + k["right_hip"])[:2] / 2; leans[s] = round(float(abs(np.degrees(np.arctan2(k["head"][0] - hip[0], hip[1] - k["head"][1])))))
     for m in M:
