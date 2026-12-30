@@ -1,0 +1,212 @@
+"""Version 2's model against this round's, on the same crops: one row a clip.
+
+    KICK3D_KEYHELPER=http://127.0.0.1:8798 python -B training/ball_detector/missed_balls/score_round.py [old] [new]
+        -> scores.json and the table. Without a name: both models. Answers are kept, so nothing is asked twice.
+
+Python: the one with the `roboflow` SDK (training/exp_unlabelled). Two sets of pictures:
+  before    the truth ../score.py had already. Lamine Yamal's clip and Pulisic's front view were never trained on. Pulisic's
+            other views and the pictures at contact of the other clips are close to, or in, the training pictures.
+  held out  held_out.json, this round's own test pictures, never uploaded.
+
+Before: a picture counts as found when the model's surest ball is within 30 pixels of the true one, or 0.4 of a ball for a
+big one (../score.py's rule), as missed when nothing is above the cut-off, and as wrong when the surest is elsewhere.
+Held out: every ball that passed the check is a case with its own crop, since a picture often has a spare ball by the
+boards beside the match ball. Found when any find is on it; wrong when it is not found and the surest is on no known ball.
+"""
+import base64
+import os
+import sys
+import time
+import zlib
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from typing import Any, Callable, NamedTuple
+
+import cv2
+import numpy as np
+
+import calls
+from places import CLIP_OF_VIDEO, CODE, DATA, FRAMES, HERE, WORK, read, write
+
+sys.path[:0] = [str(CODE / "training/exp_unlabelled"), str(DATA / "training/ball_detector")]
+import score  # noqa: E402  the older scoring, with its data beside it
+from shared import sdk  # noqa: E402
+
+_, _, KEY = sdk()  # a placeholder: the key helper holds the real one
+import requests  # noqa: E402
+
+RUN = HERE / "run.json"
+SCORES = HERE / "scores.json"
+CUTS = (0.5, 0.3)  # alone, and as the first step of the pipeline
+OLDER_CLIPS = {"yamal": "yamal (never trained on)", "seriea": "seriea at contact", "rnvd": "debruyne at contact",
+               "yfb": "bellingham at contact", "pfof": "vinicius at contact", "ronaldo": "ronaldo at contact"}
+
+Box = list[float]
+
+
+class Case(NamedTuple):
+    """A crop to ask about. Boxes are in the whole picture's pixels."""
+
+    group: str  # "before" or "held out"
+    row: str
+    name: str
+    kind: str
+    crop: tuple[int, int, int]  # left, top, side
+    truths: list[Box]  # none: a picture with no ball
+    ball_like: list[Box]
+    picture: Callable[[], np.ndarray]
+    target: Box | None = None  # the one ball asked for; none: the surest find must be on one of the truths
+
+
+def models() -> dict[str, str]:
+    """{old, new: the address of a hosted model}. The new one is known once the training has ended."""
+    found = dict(old="3d-sports/kick-pose-v9-ball-2-rfdetr-small-t1")
+    for model in (read(RUN).get("training") or {}).get("models") or []:
+        name = model if isinstance(model, str) else model.get("id") or model.get("modelId") or model.get("url")
+        if name:
+            found["new"] = name if name.startswith("3d-sports/") else "3d-sports/" + name
+    return found
+
+
+def cases_before() -> list[Case]:
+    cases = []
+    for clip in ("yamal", "pulisic", "seriea", "rnvd", "yfb", "pfof", "ronaldo"):
+        rows = [row for row in score.pictures(clip) if row["boxes"] and row["boxes"][0][0] is not None
+                and (clip in score.FILES or row["contact"])]
+        frames = score.grab(clip, rows) if clip in score.FILES else {}
+        for row in rows:
+            def picture(row: dict[str, Any] = row, frames: dict[int, np.ndarray] = frames) -> np.ndarray:
+                if row["frame"] in frames:
+                    return frames[row["frame"]]
+                return cv2.imread(str(score.W / "frames" / (row["id"] + ".jpg")))
+            title = "pulisic " + row["group"] + (" (never trained on)" if row["group"] == "front" else "") \
+                if clip == "pulisic" else OLDER_CLIPS[clip]
+            cases.append(Case("before", title, row["id"], "contact" if row["contact"] else "other", score.crop_of(row),
+                              [box for box, kind in row["boxes"] if kind == "match"],
+                              [box for box, kind in row["boxes"] if kind != "match" and box], picture))
+    return cases
+
+
+def cases_held_out() -> list[Case]:
+    """A third of the picture's width, with the ball somewhere in the middle 60 %, as for Pulisic in ../score.py."""
+    cases = []
+    for row in read(HERE / "held_out.json"):
+        def picture(name: str = row["id"]) -> np.ndarray:
+            return cv2.imread(str(FRAMES / (name + ".png")))
+        height, width = picture().shape[:2]
+        side = width // 3
+        for number, ball in enumerate(row["balls"] or [None], 1):
+            name = row["id"] + ("" if number == 1 else "__ball%d" % number)
+            chance = np.random.default_rng(zlib.crc32(name.encode()))
+            box = ball or [width / 2, height / 2] * 2
+            left, top = ((box[axis] + box[axis + 2]) / 2 + chance.uniform(-0.3, 0.3) * side - side / 2
+                         for axis in (0, 1))
+            crop = (int(np.clip(left, 0, width - side)), int(np.clip(top, 0, height - side)), side)
+            cases.append(Case("held out", CLIP_OF_VIDEO[row["video"]], name, row["kind"], crop,
+                              [box for box in row["balls"] if in_crop(box, crop)],
+                              [box for box in row["ball_like"] if in_crop(box, crop)], picture, ball))
+    return cases
+
+
+def in_crop(box: Box, crop: tuple[int, int, int]) -> bool:
+    x, y = (box[0] + box[2]) / 2 - crop[0], (box[1] + box[3]) / 2 - crop[1]
+    return 0 <= x <= crop[2] and 0 <= y <= crop[2]
+
+
+def hosted(what: str, model: str, body: bytes) -> dict[str, Any]:
+    """One picture to a hosted model, by the SDK's address in the key helper, as in ../score.py. A refusal ends the run."""
+    for attempt in range(4):
+        calls.count(what)
+        try:
+            answer = requests.post("%s/%s" % (os.environ["SERVERLESS_URL"], model), data=body, timeout=120,
+                                   params=dict(api_key=KEY, confidence=5, overlap=50),
+                                   headers={"Content-Type": "application/x-www-form-urlencoded"})
+        except requests.RequestException:
+            time.sleep(5 * (attempt + 1))
+            continue
+        if answer.status_code == 200:
+            return answer.json()
+        if 400 <= answer.status_code < 500:
+            raise SystemExit("STOP: HTTP %d for %s: %s" % (answer.status_code, model, answer.text[:300]))
+        time.sleep(5 * (attempt + 1))
+    raise SystemExit("STOP: no answer from " + model)
+
+
+def ask(tag: str, model: str, case: Case) -> list[dict[str, Any]]:
+    """The balls the model finds, surest first. Version 2's older answers are used where there are any."""
+    file = WORK / "answers" / model.split("/")[-1] / (case.name + ".json")
+    older = score.ANS / "all_crop" / (case.name + ".json")
+    if tag == "old" and older.exists():
+        return read(older)["balls"]
+    if not file.exists():
+        left, top, side = case.crop
+        crop = case.picture()[top:top + side, left:left + side]
+        body = base64.b64encode(cv2.imencode(".jpg", crop, [cv2.IMWRITE_JPEG_QUALITY, 92])[1].tobytes())
+        answer = hosted("score " + tag, model, body)
+        balls = [dict(conf=round(one["confidence"], 3), box=[
+            one["x"] - one["width"] / 2 + left, one["y"] - one["height"] / 2 + top,
+            one["x"] + one["width"] / 2 + left, one["y"] + one["height"] / 2 + top]) for one in answer["predictions"]]
+        write(file, sorted(balls, key=lambda ball: -ball["conf"]))
+    return read(file)
+
+
+def verdict(case: Case, balls: list[dict[str, Any]], cut: float) -> str:
+    sure = [ball for ball in balls if ball["conf"] >= cut]
+    if not case.truths:
+        return "false alarm" if sure else "rightly silent"
+    if not sure:
+        return "missed"
+    if case.target and any(score.hit(ball["box"], case.target) for ball in sure):
+        return "found"
+    if any(score.hit(sure[0]["box"], truth) for truth in case.truths):
+        return "missed" if case.target else "found"
+    return "wrong, ball-like" if any(score.hit(sure[0]["box"], other) for other in case.ball_like) else "wrong"
+
+
+def table(verdicts: dict[str, dict[str, str]], cases: list[Case]) -> dict[str, dict[str, dict[str, int]]]:
+    """{group / row: {model: {verdict: how many}}}, with a line for all and one for the pictures the old runs failed on."""
+    counts: dict[str, dict[str, dict[str, int]]] = defaultdict(lambda: defaultdict(lambda: defaultdict(int)))
+    for case in cases:
+        rows = [case.row]
+        if case.group == "held out":
+            rows.append("ALL")
+            rows += ["ALL that a stored run missed or got wrong"] if case.kind in ("missed", "wrong") else []
+        for row in rows:
+            for tag, given in verdicts.items():
+                counts[case.group + " / " + row][tag][given[case.name]] += 1
+    return counts
+
+
+def main() -> None:
+    known, wanted = models(), sys.argv[1:] or ["old", "new"]
+    if missing := [tag for tag in wanted if tag not in known]:
+        raise SystemExit("STOP: no model yet for %s. Run roboflow_round.py watch first" % missing)
+    cases = cases_before() + cases_held_out()
+    answers = {}
+    for tag in wanted:
+        ask(tag, known[tag], cases[-1])  # the first call loads the model
+        with ThreadPoolExecutor(4) as pool:
+            found = pool.map(lambda case, tag=tag: ask(tag, known[tag], case), cases)
+            answers[tag] = dict(zip([case.name for case in cases], found))
+    result = {}
+    for cut in CUTS:
+        result[str(cut)] = table({tag: {case.name: verdict(case, answers[tag][case.name], cut) for case in cases}
+                                  for tag in wanted}, cases)
+        print("\ncut-off %.1f: found / missed / wrong object (of these on something ball-like not checked)" % cut)
+        for row, by_model in result[str(cut)].items():
+            cells = []
+            for tag in wanted:
+                count = by_model[tag]
+                like = count["wrong, ball-like"]
+                cell = "%s %3d / %2d / %2d (%d)" % (tag, count["found"], count["missed"], count["wrong"] + like, like)
+                silent = count["rightly silent"] + count["false alarm"]
+                cells.append(cell + (" no ball: %d of %d silent" % (count["rightly silent"], silent) if silent else ""))
+            print("%-52s %s" % (row, "   ".join(cells)))
+    write(SCORES, dict(models={tag: known[tag] for tag in wanted}, tables=result,
+                       misses={tag: sorted(case.name for case in cases if verdict(
+                           case, answers[tag][case.name], CUTS[0]) not in ("found", "rightly silent"))
+                               for tag in wanted}))
+
+
+if __name__ == "__main__":
+    main()
