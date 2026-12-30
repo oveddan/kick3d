@@ -3,6 +3,7 @@ import { pack } from '../geometry.js';
 import type {
   BodyEvent, BodyTrackEvent, CameraEvent, DefinitionsEvent, DoneEvent, ErrorEvent, JointsEvent, LiveEvent, MotionEvent
 } from './live_events.js';
+import { withoutUnsureJoints } from './kicker_found.js';
 import { byWorkflows, frameCount, hasBegun, isDone, markSize } from './run_facts.js';
 import type { Run, RunEvent, WholeMove } from './run_model.js';
 import { copyOfRun, withToes } from './run_model.js';
@@ -121,7 +122,8 @@ function applyCamera(run: Run, event: CameraEvent, now: number): void {
   const numbers = event.accepted && event.camera ? pack(event.camera) : null;
   run.cameras.set(event.shot, { event, numbers, cameAt: run.stored ? 0 : now });
 }
-function applyJoints(run: Run, event: JointsEvent): void {
+function applyJoints(run: Run, sent: JointsEvent): void {
+  const event = withoutUnsureJoints(sent);
   if (event.pose_name) run.poseNames.add(event.pose_name);
   const ofFrames = event.frames ?? (event.frame != null && event.xy ? { [event.frame]: withToes(event.xy, event.left_toe, event.right_toe) } : {});
   run.joints.set(event.shot, { ...run.joints.get(event.shot), ...ofFrames });

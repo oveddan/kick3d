@@ -12,6 +12,7 @@ import type {
   DefinitionsEvent, DoneEvent, ErrorEvent, JointsEvent, Launch, LiveEvent, MotionEvent, MotionView, PickEvent,
   PictureJoints, RoughContactEvent, ServerConfig, Shot, SolvedMotionEvent, VideoEvent,
 } from './live/live_events.js';
+import { KICKER_NOT_FOUND, withoutUnsureJoints } from './live/kicker_found.js';
 import type {
   BallBeforePass, BallToGoal, CheckedPart, FormatScene, KeeperQuality, ScenePlayer, SceneQuality, StoredScene,
 } from './live/stored_scene.js';
@@ -305,7 +306,8 @@ function applyCamera(event: CameraEvent): void {
   else queueView({ shot: event.shot, frame: event.frame, why: 'missed', milliseconds: 900 });
 }
 
-function applyJoints(event: JointsEvent): void {
+function applyJoints(sent: JointsEvent): void {
+  const event = withoutUnsureJoints(sent);
   const known = run.joints.get(event.shot) ?? {};
   run.joints.set(event.shot, known);
   if (event.pose_name) run.poseNames.add(event.pose_name);
@@ -814,7 +816,8 @@ function viewsUsed(): ViewsUsed | null {
   const leftOut = solvedCameras().sort(byShot).flatMap(({ shot }) => {
     const itsView = views.find((candidate) => candidate.shot === shot);
     if (itsView?.used || (!itsView && (latest.provisional || run.late.has(shot)))) return []; // not looked at yet, or not at all
-    return [{ shot, why: itsView?.why ? inPlainWords(itsView.why, LEFT_OUT_WORDS) : 'no joints found' }];
+    const isKickerMissing = run.jointsFound.get(shot) === false || !itsView?.why;
+    return [{ shot, why: isKickerMissing ? KICKER_NOT_FOUND : inPlainWords(itsView.why, LEFT_OUT_WORDS) }];
   });
   return { used: views.filter((candidate) => candidate.used).length, leftOut };
 }
@@ -1376,7 +1379,7 @@ function trackOf(shot: number): Track {
   if (!camera.event.accepted) return stopped(`missed${unsure}`, plainReason(camera.event.why, CAMERA_WORDS) || 'not solved');
   steps.push({ look: found, words: 'solved' });
   if (hasJoints === undefined) return waiting(`solved${unsure}`);
-  if (!hasJoints) return stopped(`missed${unsure}`, 'none found');
+  if (!hasJoints) return stopped(`missed${unsure}`, KICKER_NOT_FOUND);
   steps.push(jointsDone);
   if (late !== undefined) return stopped(`missed${unsure}`, lateWords(late));
   const { motion, body } = run;

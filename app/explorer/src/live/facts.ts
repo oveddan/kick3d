@@ -9,6 +9,7 @@ import { stepTitle } from './step_table.js';
 import type { TrackLook } from './shot_track.js';
 import { TRACK_NAMES, trackOf } from './shot_track.js';
 import { CAMERA_WORDS, capitalised, CONTACT_WORDS, kindOf, lateWords, minutesAndSeconds, phraseWithin, pickReason, plainReason, plural } from './wording.js';
+import { KICKER_NOT_FOUND } from './kicker_found.js';
 import { contactIn3d, contactNamer, NOT_IN_MOTION } from './contact_in_3d.js';
 import { jointsInBody } from './joints_in_body.js';
 import { camerasPlaced } from './cameras_placed.js';
@@ -72,7 +73,7 @@ function cameraLines(run: Run): FactLine[] {
 }
 function jointLines(run: Run): FactLine[] {
   const toes = [...run.joints.values()].some((frames) => Object.values(frames).some((joints) => joints.length > COCO_JOINT_COUNT && joints.at(-1)));
-  const missed = [...run.jointsFound].filter(([, isFound]) => !isFound).map(([shot]) => ({ shot, reason: 'none found' }));
+  const missed = [...run.jointsFound].filter(([, isFound]) => !isFound).map(([shot]) => ({ shot, reason: capitalised(KICKER_NOT_FOUND) }));
   return [
     run.poseNames.size > 0 && line([...run.poseNames].join(' and '), 'Model:'),
     run.jointsFound.size > 0 && line(`${COCO_JOINT_COUNT} joints of the kicker${toes ? ', and both toes' : ''}`), ...unusedLines(run, missed),
@@ -145,7 +146,7 @@ function jointLinesOfShot(run: Run, shot: number): FactLine[] | null {
   const frame = run.contacts.get(shot)?.frame;
   const joints = frame == null ? undefined : run.joints.get(shot)?.[frame];
   const count = joints?.slice(0, COCO_JOINT_COUNT).filter((joint) => joint !== null).length ?? 0;
-  if (!count) return [refusedLine('No joints found')];
+  if (!count) return [refusedLine(capitalised(KICKER_NOT_FOUND))];
   return [...linesOfUse(run, shot), line(`${count} of ${COCO_JOINT_COUNT} joints found`), line([...run.poseNames].join(' and '), 'Model:')];
 }
 function linesOfUse(run: Run, shot: number): FactLine[] {

@@ -36,6 +36,7 @@ import math
 import os
 import queue
 import re
+import statistics
 import sys
 import tempfile
 import threading
@@ -83,6 +84,7 @@ class Contact(TypedDict):
     confidence: float | None
     why: str | None
     kicker_box: list[float] | None  # top, left, bottom, right in thousandths of the picture
+    boxes_seen: dict[str, Any]  # every box Gemini gave: {six_frames, contact_frame}, [frame, box] each
 
 
 class LoadedModules(NamedTuple):
@@ -159,6 +161,12 @@ MOST_SECONDS_OF_BODY_SOLVER = 10
 POSE_ASKED_FOR = os.environ.get("KICK3D_POSE") or "vitpose"
 POSES = ("vitpose", "rfdetr", "ours")
 VITPOSE_DRAWS = POSE_ASKED_FOR == "vitpose"
+
+# Below this median confidence of his 17 joints ViTPose, which draws somebody in any box, was looking at
+# no player: the kicker was not found. In 627 skeletons of stored runs the one drawn on empty grass had
+# 0.04 and the next lowest 0.56. The page has the same number: src/live/kicker_found.ts.
+LEAST_CONFIDENCE_OF_KICKER = 0.3
+KICKER_NOT_FOUND = "kicker not found"
 
 REQUESTS_AT_ONCE = 64
 LOCAL_AT_ONCE = 8  # of those, on this laptop
@@ -491,6 +499,12 @@ def which_model(shots: Iterable[ShotNumber], shots_of_vitpose: set[ShotNumber], 
         return dict(pose=VITPOSE, pose_name=VITPOSE_NAME)
     names = [VITPOSE_NAME, pose_name] if True in by_vitpose else [pose_name]
     return dict(pose=pose, pose_name=" and ".join(names))
+
+
+def is_kicker(person: Answer) -> bool:
+    """Whether ViTPose was sure enough of these joints for them to be a player's."""
+    confidences = person.get("conf")
+    return not confidences or statistics.median(confidences) >= LEAST_CONFIDENCE_OF_KICKER
 
 
 def box_in_pixels(kicker_box: list[float]) -> list[float]:
@@ -896,6 +910,7 @@ class KickChain:
     without_result: which of "motion" and "ball" did not come out; None until both were tried.
     exact_asked_at: {shot: when its exact contact was asked for}, while the answer is awaited.
     late_shots: left out because that answer took too long.
+    without_kicker: the shots in whose box ViTPose saw no player. No 3D is made from them.
     """
 
     def __init__(self, video: Path, out: Path, cuts: str, workflows: Workflows,
@@ -923,6 +938,7 @@ class KickChain:
         self.cutoff_seconds = cutoff_seconds
         self.exact_asked_at: dict[ShotNumber, float] = {}
         self.late_shots: list[ShotNumber] = []
+        self.without_kicker: set[ShotNumber] = set()
 
     def run(self) -> None:
         """All steps."""
@@ -1161,6 +1177,8 @@ class KickChain:
             coarse=coarse,
             # top, left, bottom, right in thousandths of the whole picture
             kicker_box=contact["kicker_box"])
+        if contact.get("boxes_seen"):
+            fields["boxes_seen"] = contact["boxes_seen"]
         self.events.write("contact", asked_definitions, exact, shot=shot, **fields)
         if contact["frame"] is not None:
             self.write_trace(shot, contact, coarse)
@@ -1258,9 +1276,14 @@ class KickChain:
             try:
                 answer = self.workflows.ask("contact-joints", dict(path=self.video, view=view),
                                             asked_definitions)
-                view["people"] = answer["people"]
+                view["people"] = [person for person in answer["people"] if is_kicker(person)]
                 self.vitpose_at_contact.add(view["shot"])
-                self.write_joints(view, None, None, asked_definitions)
+                unsure = {}
+                if answer["people"] and not view["people"]:
+                    self.without_kicker.add(view["shot"])
+                    unsure = dict(conf=answer["people"][0]["conf"])
+                self.write_joints(view, None, KICKER_NOT_FOUND if unsure else None,
+                                  asked_definitions, **unsure)
                 return
             except Exception as error:  # noqa: BLE001
                 pose_note = "RF-DETR was used: " + describe_failure(error, LETTERS_OF_NOTE)
@@ -1302,13 +1325,13 @@ class KickChain:
         why = None if kicker else note or "nobody found where the kicker should be"
         toe_tips = kicker.get("toes") or [[None], [None]]
         left_toe, right_toe = (None if tip[0] is None else tip for tip in toe_tips)
+        fields = dict(xy=kicker.get("xy"), conf=kicker.get("conf"), score=kicker.get("score"),
+                      turn=kicker.get("turn"), crop=None, people=len(people), why=why,
+                      left_toe=left_toe, right_toe=right_toe, toe_conf=kicker.get("toe_conf"),
+                      toe_note=note or None, ball_in_picture=ball)
         self.events.write("joints", asked_definitions, "kick3d-picture", shot=view["shot"],
                           frame=view["contact"], **self.model_at_contact([view["shot"]]),
-                          pose_note=pose_note,
-                          xy=kicker.get("xy"), conf=kicker.get("conf"), score=kicker.get("score"),
-                          turn=kicker.get("turn"), crop=None, people=len(people), why=why,
-                          left_toe=left_toe, right_toe=right_toe, toe_conf=kicker.get("toe_conf"),
-                          toe_note=note or None, ball_in_picture=ball, **more)
+                          pose_note=pose_note, **dict(fields, **more))
 
     def follow_kicker(self, view: View, reach: list[int], by_our_model: bool = False) -> None:
         """The camera out to `reach`, then his joints ring by ring.
@@ -1375,7 +1398,8 @@ class KickChain:
         views = [self.view_by_shot[shot] for shot in self.used_shots()]
         self.body_job = self.thread_pool.submit(self.find_body, views)
         self.events.write("body3d_seq_started", [])
-        motion = self.find_motion(views)
+        motion = self.find_motion([view for view in views
+                                   if view["shot"] not in self.without_kicker])
         if self.workflows.is_out_of_credits:
             self.body_job.result()  # it may have been asked in time
             self.stop_if_out_of_credits()
@@ -1530,6 +1554,8 @@ class KickChain:
             body = refused_event(describe_failure(error))
         for row in body["views"]:
             row["frame"] = self.view_by_shot[row["shot"]]["contact"]
+            if row["shot"] in self.without_kicker and not row["used"]:
+                row["why"] = KICKER_NOT_FOUND
         return without_far_joints(body), round(time.time() - started, 2)
 
     def write_body(self, body: Event, seconds: float, asked_definitions: AskedDefinitions,
@@ -2114,8 +2140,9 @@ class PerShotKickChain(EarlyKickChain):
                 and is_free(self.early_body_job)):
             self.shots_of_early_body = shots
             self.early_body_job = self.thread_pool.submit(self.show_early_body, shots)
-        # without joints at contact a view still counts for the motion
-        followed = [shot for shot in ready_views if self.numbers_job_by_shot[shot].done()]
+        # without joints at contact a view still counts for the motion, but not without the kicker
+        followed = [shot for shot in ready_views if self.numbers_job_by_shot[shot].done()
+                    and shot not in self.without_kicker]
         if (len(followed) >= VIEWS_FOR_FIRST_BODY and followed != self.shots_of_early_motion
                 and is_free(self.early_motion_job)):
             self.shots_of_early_motion = followed

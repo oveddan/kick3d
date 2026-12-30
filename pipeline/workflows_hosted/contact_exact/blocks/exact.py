@@ -3,6 +3,8 @@ import re
 
 # build.py puts pictures.py before this file. All frames come as one batch of pictures, `numbers` are their frame numbers, in the same order.
 TILES = 24
+LARGE, SMALL = (1280, 720), (320, 180)      # the contact frame, and the four frames round it in one row below
+LARGE_PART = LARGE[1] / (LARGE[1] + SMALL[1])      # of the height of that picture
 
 
 def _json(text):
@@ -55,16 +57,67 @@ def run_last(self, frames, boxes_answer, search_answer, words):
     return {"picture": picture, "prompt": prompt}
 
 
-def run_contact(self, numbers, boxes_answer, search_answer, last_answer):
-    """The contact frame, or None with a reason; and the kicker's box there, 0..1000 [ymin, xmin, ymax, xmax], drawn between the boxes of the six frames."""
-    n = len(numbers)
-    at = _spread(n, 6)
-    seen = [(p, b) for p, b in zip(at, to_tiles(_json(boxes_answer).get("boxes"), len(at))) if b]
+def _named_place(n, search_answer, last_answer):
+    """(the place of the contact frame among the n frames, the model's confidence, why there is none)"""
     found, sure = _asked(search_answer, _spread(n, TILES))
-    if not seen or found is None:
-        return {"frame": None, "confidence": sure, "kicker_box": None, "why": "the kicker was not found" if not seen else "no contact seen in the stretch"}
+    if found is None:
+        return None, sure, "no contact seen in the stretch"
     exact, sure = _asked(last_answer, _last(n, found))
-    if exact is None:
-        return {"frame": None, "confidence": sure, "kicker_box": None, "why": "no contact seen in the consecutive frames"}
-    box = [round(float(np.interp(exact, [p for p, _ in seen], [b[i] for _, b in seen]))) for i in range(4)]
-    return {"frame": int(numbers[exact]), "confidence": sure, "kicker_box": box, "why": None}
+    return exact, sure, "no contact seen in the consecutive frames" if exact is None else None
+
+
+def _contact_window(count, exact, boxes_answer, frame_width, frame_height):
+    """The part of the contact frame in which the kicker is looked for: round the tile in which the contact was seen, twice as wide."""
+    at = _spread(count, 6)
+    boxes = to_tiles(_json(boxes_answer).get("boxes"), len(at))
+    left, top, tile_width, tile_height = windows(boxes, at, [exact], frame_width, frame_height, least=400 * frame_width / 1920)[0]
+    width, height = min(2 * tile_width, frame_width), min(2 * tile_height, frame_height)
+    left, top = left + tile_width // 2 - width // 2, top + tile_height // 2 - height // 2
+    return min(max(left, 0), frame_width - width), min(max(top, 0), frame_height - height), width, height
+
+
+def _in_whole_frame(box, window):
+    """A box in 0..1000 of the picture that `run_kicker` makes -> in 0..1000 of the whole frame; None if it is not in the large part."""
+    if not good(box) or (box[0] + box[2]) / 2000 > LARGE_PART:
+        return None
+    left, top, width, height = window
+    ymin, xmin, ymax, xmax = box
+    down = [round(top + min(y / 1000 / LARGE_PART, 1) * height) for y in (ymin, ymax)]
+    across = [round(left + x / 1000 * width) for x in (xmin, xmax)]
+    return [down[0], across[0], down[1], across[1]]
+
+
+def run_kicker(self, frames, boxes_answer, search_answer, last_answer, words):
+    """The contact frame round the kick, large, over four small frames from just before and after it, and the question where the kicker is.
+    The first frame if no contact was named. `window`: what the large picture shows, [left, top, width, height] in 0..1000 of the frame."""
+    count = len(frames)
+    exact = _named_place(count, search_answer, last_answer)[0] or 0
+    frame_height, frame_width = frames[0].numpy_image.shape[:2]
+    window = _contact_window(count, exact, boxes_answer, frame_width, frame_height)
+    step = max(1, round(count / 35))      # 0.08 s: the frames are 2.8 s
+
+    def show(place, size):
+        return cv2.resize(cut(frames[min(max(place, 0), count - 1)].numpy_image, window), size, interpolation=cv2.INTER_CUBIC)
+    small = np.hstack([show(exact + away * step, SMALL) for away in (-2, -1, 1, 2)])
+    picture = np.vstack([show(exact, LARGE), small])
+    return {"picture": WorkflowImageData.copy_and_replace(origin_image_data=frames[0], numpy_image=picture), "prompt": KICKER % dict(about=about(words)),
+            "window": [1000 * pixels / size for pixels, size in zip(window, (frame_width, frame_height) * 2)]}
+
+
+def run_contact(self, numbers, boxes_answer, search_answer, last_answer, kicker_answer, window):
+    """The contact frame, or None with a reason; and the kicker's box there, 0..1000 [ymin, xmin, ymax, xmax].
+    The box is only ever the one measured on the contact frame: a box of another frame misses a small player, and the camera pans.
+    `boxes_seen`: every box Gemini gave, as [frame number, box or None]: of the six frames, and of the contact frame."""
+    count = len(numbers)
+    six = list(zip(_spread(count, 6), to_tiles(_json(boxes_answer).get("boxes"), 6)))
+    exact, sure, why = _named_place(count, search_answer, last_answer)
+    box = None if exact is None else _in_whole_frame(_json(kicker_answer).get("box"), window)
+    boxes_seen = {"six_frames": [[int(numbers[place]), seen] for place, seen in six],
+                  "contact_frame": None if exact is None else [int(numbers[exact]), box]}
+    if not any(seen for _, seen in six):
+        why = "the kicker was not found"
+    elif why is None and box is None:
+        why = "the kicker was not found on the contact frame"
+    if why:
+        return {"frame": None, "confidence": sure, "kicker_box": None, "why": why, "boxes_seen": boxes_seen}
+    return {"frame": int(numbers[exact]), "confidence": sure, "kicker_box": box, "why": None, "boxes_seen": boxes_seen}

@@ -2,8 +2,8 @@
 
 Kept: **`kick3d-contact-exact`** (saved in the private `3d-sports` workspace). One request a shot, after `kick3d-contact` has named the coarse frame.
 In: every frame from 2.2 s before to 0.6 s after the coarse frame, their numbers, and the picker's description of the shot.
-Out: `frame`, `confidence`, `kicker_box` (0..1000, `[ymin, xmin, ymax, xmax]`), `why` when no frame is given.
-Inside: six frames on one picture, Gemini boxes the kicker; 24 spread frames cropped on him, Gemini names a tile; the 24 consecutive frames round it, Gemini names the frame.
+Out: `frame`, `confidence`, `kicker_box` (0..1000, `[ymin, xmin, ymax, xmax]`), `why` when no frame is given, `boxes_seen` (every box Gemini gave, with its frame number).
+Inside: six frames on one picture, Gemini boxes the kicker; 24 spread frames cropped on him, Gemini names a tile; the 24 consecutive frames round it, Gemini names the frame; that frame large, with four small ones from just before and after it, Gemini boxes the kicker. `kicker_box` is only ever that last box. Until 2026-12-30 it was drawn between the boxes of the six frames, which miss a player 40 pixels tall and can be of another player. The results below are from before that; the questions that name the frame are the same.
 
 ## Result (2026-12-24)
 
