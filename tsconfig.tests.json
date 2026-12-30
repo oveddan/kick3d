@@ -1,0 +1,8 @@
+{
+  // The tests of the page's own TypeScript, tests/explorer. Node runs them as they are (npm test); this file
+  // only checks their types.
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "noEmit": true, "rootDir": "." },
+  "include": ["tests/explorer/**/*.ts"],
+  "exclude": ["node_modules"]
+}

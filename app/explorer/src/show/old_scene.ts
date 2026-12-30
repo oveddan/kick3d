@@ -1,12 +1,13 @@
 // Turns a scene file older than the format kick3d-scene into the page's model (scene_model.ts). Such a
 // file has cameras for two instants only, the pass and the shot, so its videos show the players in
-// two pictures; the whole move is in the 3D.
+// two pictures and play on without them; the whole move is in the 3D.
 import { pack } from '../geometry.js';
-import { SCENES, clipWithFrames } from './clips.js';
+import { oldSceneEntry } from './clips.js';
 import type { KickNumber } from './kick_numbers.js';
 import type { OldCamera, OldQuality, OldScene, OldVerdict } from './old_scene_format.js';
-import type { Angle, Foot, SceneModel } from './scene_model.js';
-import { present } from './type_helpers.js';
+import { footageFromTimeline } from './played_span.js';
+import { measuredSpan } from './scene_model.js';
+import type { Angle, Foot, FrameRange, SceneModel, Span } from './scene_model.js';
 import { TRUST } from './verdict_words.js';
 
 const TOE_COUNT = 2; // the page's list of joints ends with two toes, which these files do not have
@@ -34,12 +35,28 @@ function speedOffFootOf(quality: OldQuality | undefined): KickNumber {
   return { value, trust: TRUST.unchecked, reason: '', details: [] };
 }
 
+// Where the footage of the angles comes from: the cuts of the video, by the number of the shot, and
+// what stands in for a shot whose cuts are not known.
+interface VideoFacts {
+  readonly footageOfShots: readonly FrameRange[];
+  readonly timeline: Span;
+  readonly framesPerSecond: number;
+  readonly frameCount: number;
+}
+
+// Returns when the players can be drawn on the video of an angle, in words.
+function whenDrawn(eventNames: readonly string[]): string {
+  const instants = eventNames.map((name) => `at the ${name}`).join(' and ');
+  return `The players are drawn ${instants} only; the rest is the video alone`;
+}
+
 // Returns the angles: every shot with a camera, at the pass, at the shot, or at both.
-function anglesOf(scene: OldScene, framesPerSecond: number): Angle[] {
+function anglesOf(scene: OldScene, video: VideoFacts): Angle[] {
+  const { framesPerSecond } = video;
   const timeOf = (name: string) => scene.events.find((event) => event.name === name)?.t ?? 0;
   const momentsAt = (cameras: readonly OldCamera[] | undefined, eventName: string) => (
     (cameras ?? []).map(({ shot, frame, camera }) => ({
-      shot, frame, time: timeOf(eventName), camera: pack(camera),
+      shot, frame, eventName, time: timeOf(eventName), camera: pack(camera),
     }))
   );
   const all = [
@@ -52,16 +69,17 @@ function anglesOf(scene: OldScene, framesPerSecond: number): Angle[] {
     const last = moments[moments.length - 1];
     const seconds = (last.frame - first.frame) / framesPerSecond;
     const replaySpeed = seconds > 0 ? (last.time - first.time) / seconds : 1;
+    const contactFrame = last.frame - (last.time / replaySpeed) * framesPerSecond;
     return {
       shot,
       key: String(shot),
       name: `Shot ${shot}`,
       kind: '',
-      description: 'The players are drawn at the pass and at the shot only',
+      description: whenDrawn(moments.map((moment) => moment.eventName)),
       isUsable: true,
-      firstFrame: first.frame,
-      lastFrame: last.frame,
-      contactFrame: last.frame - (last.time / replaySpeed) * framesPerSecond,
+      footage: video.footageOfShots[shot]
+        ?? footageFromTimeline({ contactFrame, replaySpeed }, video.timeline, video),
+      contactFrame,
       replaySpeed,
       moments,
       isInMotion: true,
@@ -72,17 +90,19 @@ function anglesOf(scene: OldScene, framesPerSecond: number): Angle[] {
   });
 }
 
-// Returns the page's model of an old scene file.
-export function modelOfOldScene(scene: OldScene, name: string, dateText: string): SceneModel {
-  const about = SCENES.find((candidate) => candidate.name === name) ?? SCENES[0];
-  const { framesPerSecond } = about;
+// Returns the page's model of an old scene file. `footageOfShots` says where each shot of the video
+// lies in it, by its number; the file does not.
+export function modelOfOldScene({ scene, name, dateText, footageOfShots }: {
+  scene: OldScene; name: string; dateText: string; footageOfShots: readonly FrameRange[];
+}): SceneModel {
+  const { title, clip, framesPerSecond } = oldSceneEntry(name);
   const { quality } = scene;
   const noToes: null[] = Array(TOE_COUNT).fill(null);
-  return {
+  const model: SceneModel = {
     name,
-    title: about.title,
+    title,
     made: { how: 'Stored scene, built offline', date: dateText, byHand: ['the frames of the pass'] },
-    video: { address: present(clipWithFrames(about.clipFrames)).video, framesPerSecond },
+    video: { address: clip.video, framesPerSecond },
     players: scene.players.map((player) => ({
       id: player.role,
       role: player.role,
@@ -103,9 +123,12 @@ export function modelOfOldScene(scene: OldScene, name: string, dateText: string)
     events: scene.events.map(({ name: eventName, t: time }) => ({
       name: eventName, time, player: eventName === 'shot' ? 'scorer' : null,
     })),
-    angles: anglesOf(scene, framesPerSecond),
+    angles: [],
     soundShot: 0,
     remarks: ['Cameras for the pass and the shot only: elsewhere the videos show no players.'],
-    gaps: ['cameras between the pass and the shot'],
+    gaps: ['cameras but for the pass and the shot'],
   };
+  const timeline = measuredSpan(model) ?? { start: 0, end: 0 };
+  const video = { footageOfShots, timeline, framesPerSecond, frameCount: clip.frames };
+  return { ...model, angles: anglesOf(scene, video) };
 }

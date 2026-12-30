@@ -1,6 +1,6 @@
 // The numbers of a kick, in metres and seconds, from the stored 3D motion and ball.
 import { valueAt } from './interpolation.js';
-import { JOINT, kickerOf, nearestBallPoint, strikeOf } from './scene_model.js';
+import { JOINT, deliveryOf, kickerOf, nearestBallPoint, strikeOf } from './scene_model.js';
 import type { Motion, SceneModel, Span, Strike } from './scene_model.js';
 import { eachAxis } from './space.js';
 import type { NumberList, Place } from './space.js';
@@ -45,7 +45,7 @@ interface BallNumbers {
   readonly ballSpeed: KickNumber;
   readonly goalLineDistance: KickNumber;
   readonly contactHeight: KickNumber;
-  readonly passSpeed: KickNumber;
+  readonly passSpeed: KickNumber; // of the delivery to the scorer: a pass, a cross or a header
   readonly passLength: KickNumber;
 }
 
@@ -248,14 +248,18 @@ function contactPlaceNumbers(
   };
 }
 
-// Returns the ball's average speed and its straight-line way from the pass to the next event.
-function passNumbers(model: SceneModel): Pick<BallNumbers, 'passSpeed' | 'passLength'> {
-  const pass = model.events.find((event) => event.name === 'pass');
-  const arrival = pass && model.events.find((event) => event.time > pass.time);
+// Returns the ball's average speed and its straight-line way from the delivery to the next event.
+export function passNumbers(model: SceneModel): Pick<BallNumbers, 'passSpeed' | 'passLength'> {
+  const pass = deliveryOf(model);
+  if (!pass) {
+    const none = missing('no pass in this scene');
+    return { passSpeed: none, passLength: none };
+  }
+  const arrival = model.events.find((event) => event.time > pass.time);
   const points = (model.ball?.points ?? [])
     .filter(({ time }) => arrival && time >= pass.time && time <= arrival.time);
   if (points.length < 2) {
-    const none = missing('this scene has no pass with the ball in 3D');
+    const none = missing(`the ball was not placed in 3D on the ${pass.name}`);
     return { passSpeed: none, passLength: none };
   }
   const first = points[0];

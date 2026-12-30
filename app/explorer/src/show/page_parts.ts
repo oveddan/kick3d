@@ -35,6 +35,7 @@ interface PageElements extends Record<`switch-${SwitchButtonName}`, HTMLButtonEl
   'chart-now': SVGLineElement;
   'chart-dot': SVGCircleElement;
   'tiles': HTMLDivElement;
+  'players': HTMLDivElement;
   'story-hint': HTMLParagraphElement;
   'about': HTMLButtonElement;
   'notes': HTMLDivElement;

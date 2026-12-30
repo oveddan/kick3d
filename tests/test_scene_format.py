@@ -255,7 +255,7 @@ def test_made_up_source_is_converted_and_checked(
 
     monkeypatch.setitem(convert.READER_BY_KIND, "built offline", Reader)
     monkeypatch.setitem(check.READER_BY_KIND, "built offline", Reader)
-    convert.write_scene(source, convert.convert(source))
+    convert.write_scene(source.file, convert.convert(source))
     written = json.loads(source.file.read_text())
     assert written["views"][0]["fit_px"] == {
         "kicker": [pytest.approx(0, abs=1), None], "keeper": [None, None]}

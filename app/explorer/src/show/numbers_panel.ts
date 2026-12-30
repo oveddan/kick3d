@@ -5,7 +5,7 @@ import { speedTile, tile } from './number_tile.js';
 import { byId } from './page_parts.js';
 import { isWholeMove, kickerOf, strikeOf } from './scene_model.js';
 import type { SceneModel } from './scene_model.js';
-import { passTiles, playerRows, verdictText } from './scene_numbers_panel.js';
+import { deliveryTiles, playerRows, verdictText } from './scene_numbers_panel.js';
 import type { Runner } from './speeds.js';
 import { isClassic } from './theme.js';
 import { plainReasons } from './verdict_words.js';
@@ -69,10 +69,10 @@ function noteText(model: SceneModel): string {
 export function showNumbers(
   model: SceneModel, numbers: SceneNumbers, runners: readonly Runner[],
 ): void {
-  const smaller = isWholeMove(model)
-    ? [...passTiles(model, numbers), ...playerRows(model.players, runners)] : smallTiles(numbers);
+  const isMove = isWholeMove(model);
   byId('speeds').replaceChildren(...speedTiles(numbers));
-  byId('tiles').replaceChildren(...smaller);
+  byId('tiles').replaceChildren(...(isMove ? deliveryTiles(model, numbers) : smallTiles(numbers)));
+  byId('players').replaceChildren(...(isMove ? playerRows(model.players, runners) : []));
   byId('note').textContent = noteText(model);
   byId('note').title = (kickerOf(model)?.why ?? []).join('\n');
   byId('chart-title').hidden = !numbers.curves;

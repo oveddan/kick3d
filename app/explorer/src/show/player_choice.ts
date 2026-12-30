@@ -29,7 +29,7 @@ export class PlayerChoice {
   }
 
   #rows() {
-    return byId('tiles').querySelectorAll<HTMLElement>('[data-player]');
+    return byId('players').querySelectorAll<HTMLElement>('[data-player]');
   }
 
   // Chooses a player, or lets him go if it is the one chosen already.

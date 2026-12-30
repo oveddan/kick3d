@@ -62,7 +62,10 @@ export function showAngles(angles: readonly ShownAngle[], { onPick, onHover, onP
   const shown = angles.filter(isShown);
   const columns = columnsFor(shown.length, isScene);
   const free = isClassic ? 0 : (columns - (shown.length % columns)) % columns;
-  byId('angles').style.setProperty('--columns', String(columns));
+  // on the page, as the panel over the pictures leaves room for them
+  const { style } = document.body;
+  style.setProperty('--angle-columns', String(columns));
+  style.setProperty('--angle-rows', String(Math.ceil(shown.length / columns)));
   const buttons = shown.map((angle) => {
     const state = angle.whyNoPose ? `No pose: ${plainReason(angle.whyNoPose)}` : stateOf(angle);
     const button = element(

@@ -5,6 +5,8 @@
 //
 // The 3D of a single kick is a small part of the clip. The chart is then of the kick alone, and under it
 // lies a thin line with the whole clip, on which the kick's part is marked, exactly under the chart.
+import { nameEvents } from './event_names.js';
+import type { NamedGroup } from './event_names.js';
 import { readingAt } from './kick_numbers.js';
 import { LabelPlaces, closerPoints } from './label_places.js';
 import type { LabelBox } from './label_places.js';
@@ -31,12 +33,6 @@ const EVENT_REMS = 1; // the size of the events' names
 const CALLOUT_REMS = 1.1; // and of the values at the peaks; both as in show.css
 const TICK_PIXELS = 90; // the least between two times on the axis
 const TICK_STEPS = [0.1, 0.2, 0.5, 1, 2]; // seconds
-// The most important events come first. The lesser ones are named where there is room beside them, and all
-// others where no name has to change sides for it.
-const MAIN_EVENTS = ['shot', 'goal line', 'pass', 'cross', 'trap', 'net', 'post'];
-const LESSER_EVENTS = ['first touch', 'bounce'];
-// after another event under the same name
-const SHORT_NAMES: Readonly<Partial<Record<string, string>>> = { 'goal line': 'line' };
 
 const NO_ROOM: LabelBox = { left: 0, right: 0, top: 0, bottom: 0 }; // for texts that are only measured
 
@@ -54,21 +50,6 @@ interface ChartScale extends TimeScale {
   readonly axis: Span;
   readonly barHeight: number;
   readonly y: (speed: number) => number;
-}
-
-// Events that follow each other closely, under one name.
-interface EventGroup {
-  readonly events: readonly SceneEvent[];
-  readonly name: string;
-  readonly place: number; // of the first one's line
-  readonly width: number; // of the name with its room
-}
-
-// Where the names of the events go, and how many of them touch another name or cover its line.
-interface NameSides {
-  readonly cost: number;
-  readonly boxes: readonly LabelBox[];
-  readonly touching: number;
 }
 
 // The parts of a drawing that go under the playhead, and over it.
@@ -90,7 +71,7 @@ const timeText = (time: number, digits: number) => time.toFixed(digits).replace(
 export class StoryChart {
   #story: Story | null = null;
   #scale: ChartScale | null = null;
-  #named: readonly EventGroup[] = []; // the events that have a name on the chart
+  #named: readonly NamedGroup[] = []; // the events with their names
   #readings: readonly Reading[] = [];
   readonly axis: Span;
   readonly events: readonly SceneEvent[];
@@ -233,7 +214,7 @@ export class StoryChart {
     )).join('');
   }
 
-  // Returns the lines at the events that are named. Of several under one name, only the first line goes
+  // Returns the lines at the events. Of several under one name, only the first line goes
   // up to it.
   #eventLines(): string {
     const { x, bottom, rem } = this.#drawnScale;
@@ -250,47 +231,17 @@ export class StoryChart {
     return EVENT_REMS * ROW_HEIGHT * this.#drawnScale.rem;
   }
 
-  // Returns the events on the axis in groups with one name each: the main ones that follow each other too
-  // closely for two names are one group.
-  #eventGroups(): SceneEvent[][] {
-    const { x, rem, axis } = this.#drawnScale;
-    const inside = this.events.filter(({ time }) => time >= axis.start && time <= axis.end)
-      .sort((first, second) => first.time - second.time);
-    const isMain = ({ name }: SceneEvent) => MAIN_EVENTS.includes(name);
-    const groups: SceneEvent[][] = [];
-    for (const event of inside.filter(isMain)) {
-      const last = groups.at(-1);
-      if (last && x(event.time) - x(last[0].time) < GROUP_REMS * rem) last.push(event);
-      else groups.push([event]);
-    }
-    return [...groups, ...inside.filter((event) => !isMain(event)).map((event) => [event])];
-  }
-
-  // Returns the groups of events whose names fit in one row, from left to right: the main ones first, to
-  // either side of their lines, then the others where there is room.
-  #namedEvents(): readonly EventGroup[] {
-    const { x } = this.#drawnScale;
+  // Returns the events on the axis with their names.
+  #namedEvents(): readonly NamedGroup[] {
+    const { x, rem, axis, width } = this.#drawnScale;
     const places = this.#rowPlaces();
-    const ranking = [...MAIN_EVENTS, ...LESSER_EVENTS];
-    const rankOf = ({ events }: EventGroup) => Math.min(...events.map(({ name }) => (
-      ranking.includes(name) ? ranking.indexOf(name) : ranking.length
-    )));
-    const wanted = this.#eventGroups().map((events) => {
-      const name = events.map((event, index) => (
-        index ? SHORT_NAMES[event.name] ?? event.name : event.name
-      )).join(', ');
-      const width = places.widthOf(name.toUpperCase()) + NAME_ROOM_REMS * this.#drawnScale.rem;
-      return { events, name, place: x(events[0].time), width };
-    }).sort((first, second) => rankOf(first) - rankOf(second) || first.place - second.place);
-    return wanted.reduce<readonly EventGroup[]>((named, event) => {
-      const more = [...named, event].sort((one, other) => one.place - other.place);
-      const { boxes, touching } = this.#bestSides(more);
-      const isRanked = rankOf(event) < ranking.length;
-      const isInPlace = isRanked || this.#bestSides(named).boxes.every((box) => (
-        boxes.some(({ left }) => left === box.left)
-      ));
-      return touching || !isInPlace ? named : more;
-    }, []);
+    return nameEvents(this.events.filter(({ time }) => time >= axis.start && time <= axis.end), {
+      width,
+      height: this.#rowHeight(),
+      closest: GROUP_REMS * rem,
+      placeOf: x,
+      widthOf: (name) => places.widthOf(name.toUpperCase()) + NAME_ROOM_REMS * rem,
+    });
   }
 
   // Returns what measures the texts in the events' row.
@@ -299,33 +250,11 @@ export class StoryChart {
     return new LabelPlaces({ inked: [], limits: NO_ROOM, size, font: this.#font(600, size) });
   }
 
-  // Returns where the names of `named` go. A name is to the right of its line, or to the left where that
-  // is taken.
-  #bestSides(named: readonly EventGroup[]): NameSides {
-    const { width } = this.#drawnScale;
-    const boxOf = (event: EventGroup, isLeft: boolean): LabelBox => ({
-      left: isLeft ? event.place - event.width : event.place,
-      right: isLeft ? event.place : event.place + event.width,
-      top: 0, bottom: this.#rowHeight(),
-    });
-    let best: NameSides | null = null;
-    for (let way = 0; way < 2 ** named.length; way += 1) {
-      const boxes = named.map((event, index) => boxOf(event, Boolean(way & (1 << index))));
-      const moved = boxes.filter((box, index) => box.left < named[index].place).length;
-      const touching = boxes.filter((box, index) => box.left < 0 || box.right > width
-        || (index && box.left < boxes[index - 1].right)
-        || named.some(({ place }) => place > box.left && place < box.right)).length;
-      const cost = touching * named.length * 2 + moved;
-      if (!best || cost < best.cost) best = { cost, boxes, touching };
-    }
-    return present(best); // there is at least one way
-  }
-
   // Returns the title, the events' names and the values at the peaks. They keep their places while the
   // clip plays.
   #labels(story: Story): Layers {
     const { rem, isStrip } = this.#drawnScale;
-    const { boxes } = this.#bestSides(this.#named);
+    const boxes = this.#named.map(({ box }) => box);
     const plates = boxes.map(({ left, right, top, bottom }) => (
       plateOf({ left: left + rem * 0.15, right: right - rem * 0.15, top, bottom })
     )).join('');

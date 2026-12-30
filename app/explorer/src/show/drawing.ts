@@ -205,10 +205,11 @@ export function drawPitchLines(
   context.globalAlpha = 1;
 }
 
-// Draws where a replay camera stands and looks: the edges of what it sees, a few metres long, and its
-// name. The longer its lens, the narrower they are.
+// Draws where a replay camera stands and looks: the edges of what it sees, a few metres long, and, if
+// wanted, its name. The longer its lens, the narrower they are.
 export function drawCameraStand(
   context: CanvasRenderingContext2D, camera: Camera, stand: Stand,
+  { showsNames }: { readonly showsNames: boolean },
 ): void {
   const NAME_GAP_PIXELS = 16;
   const LINE_PIXELS = stand.isChosen ? THEME.stand.chosenLine : THEME.stand.line;
@@ -229,10 +230,12 @@ export function drawCameraStand(
     context.lineTo(...seenCorners[(index + 1) % seenCorners.length]);
   });
   context.stroke();
-  context.fillStyle = stand.colour;
-  context.font = THEME.stand.font;
-  context.textAlign = 'center';
-  context.fillText(stand.name, lens[0], lens[1] - NAME_GAP_PIXELS);
+  if (showsNames) {
+    context.fillStyle = stand.colour;
+    context.font = THEME.stand.font;
+    context.textAlign = 'center';
+    context.fillText(stand.name, lens[0], lens[1] - NAME_GAP_PIXELS);
+  }
   context.globalAlpha = 1;
 }
 

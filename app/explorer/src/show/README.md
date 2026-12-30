@@ -7,8 +7,8 @@ page up as you want it, then copy the address.
 
 | Parameter | Values | Without it |
 |---|---|---|
-| `scene` | name of a stored scene, such as `k3d-seriea-pass-all`; wins over `run` | none |
-| `run` | name of a stored run | `run4-pulisic` |
+| `scene` | name of a stored scene, such as `example-seriea-pass-and-shot`; wins over `run` | the first example of the menu, if there is no `run` either |
+| `run` | name of a stored run | none |
 | `style` | `new`, `classic`: the look; `classic` is the page as it was before the chart over the whole clip. `look=classic` does the same. The switch is under More | `new` |
 | `units` | `mph`, `metric`: the unit of every speed on the page; `metric` is m/s, with km/h beside it where there is room. The scenes and runs are in m/s either way | `mph` |
 | `player` | whose own curves the chart shows, by his id in the scene, such as `scorer`, `passer`, `keeper`, `defender-1`; a click on him, his name or his row does the same | those of the whole move |
@@ -22,7 +22,8 @@ page up as you want it, then copy the address.
 | `video` | `on`, `off`: at an angle, the 3D alone from that same camera | `on` |
 | `fly` | seconds the camera takes from one angle to another, or into and out of the 3D; `0` cuts | `0.4` |
 | `pose` | `on`, `off` | `on` |
-| `names` | `on`, `off`: in a whole move, the players' names over them on the video and in the 3D. The switch is under More | `off` |
+| `labels` | `on`, `off`: in the 3D, the text inside the picture: the speeds of the foot and the ball, the distance to the nearest defender, the cameras' names and, with `names=on`, the players' names. A video keeps its own either way | `off` |
+| `names` | `on`, `off`: in a whole move, the players' names over them on the video and, with `labels=on`, in the 3D. The switch is under More | `off` |
 | `face` | `on`, `off`: a short pointer from the head to where the player faces, from his ears and nose | `on` |
 | `smooth` | `on`, `off`: the poses smoothed over 0.16 s, for display only; the numbers never use it | `on` |
 | `repair` | `on`, `off`: a joint that jumps away for a moment is put back between where it was before and after, for display only | `on` |
@@ -78,20 +79,26 @@ Example: `show.html?run=run4-pulisic&view=tiles&shots=0,7,8&t=-0.4&speed=0.25`
 - The 3D of a single kick lasts under a second of seven, so the chart shows that stretch alone. The thin line
   under it is the whole clip: its marked part is the kick, exactly under the chart, its ends are the rest, each at a
   scale of its own (`time_scale.ts`).
-- An event's name has one side of its line for good, chosen from what is beside it; the playhead goes by behind the
-  letters, and behind the plate of a value. Events too close for two names share one ("Post, line, net").
+- Every event of a scene has a line and a name (`event_names.ts`). The name has one side of its line for good, chosen
+  from what is beside it; the playhead goes by behind the letters, and behind the plate of a value. Events too close
+  for two names share one ("Goal line, post, net").
+- The delivery to the scorer is the last `pass`, `cross` or `header` before the shot (`deliveryOf`). Its two tiles are
+  called by what it is, and have a dash in a scene without one, so that the panel has the same shape for every scene.
+- A whole move ends when the first of the players who are there to the end is gone (`endOfMove` in `move_end.ts`):
+  those whose 3D stops within 0.7 s of the last one's. What was measured after that is not shown and not counted.
+- The table of players is in one order in every scene, and scrolls where it is longer than its room.
 - The foot has a curve only while it swings at the ball, from its slowest moment before the peak to its slowest one
   after (`swingRound`). Before that it runs, and in a stride it is about twice as fast as the body.
-- The ball's curve runs from the pass, where there is one, to the goal. Right after the shot it is left out for as
+- The ball's curve runs from the delivery to the scorer, where there is one, to the goal. Right after the shot it is left out for as
   long as it reads more than the checked speed off the shot allows (its own plus or minus, at least 1 m/s); "About
   these numbers" says for how long and what it read. A pale band as high as the plus or minus goes from the shot to
   where the curve starts. A faint line joins two parts across a touch.
 - What no body can do is dotted: a run above 10.5 m/s, or one that changes by more than 25 m/s in a second. The
   limits are at the top of `speeds.ts`. No such stretch counts for a top speed.
 - One number, one source. A player's top speed on the chart is the one of his row. "Ball" is the speed off the
-  foot, as on the panel; the curve is "Ball along its path". A scene of a whole move takes the checked speed off the
-  foot from the scene of the same kick alone, `k3d-CLIP`, if that is rated good and has the same contact frames
-  (`scene_source.ts`). Without one it shows the highest speed along the path, marked "not checked".
+  foot, as on the panel; the curve is "Ball along its path". A scene of a whole move has the checked speed off the
+  foot in its own file, as the examples do. For a `k3d-CLIP-all` without one it is taken from the scene of the same kick
+  alone, `k3d-CLIP`, if that is rated good and has the same contact frames (`scene_source.ts`). Without either it shows the highest speed along the path, marked "not checked".
   Every speed is put in the reader's unit and rounded in `speed_text.ts` and nowhere else, and every reading of the
   present moment is `readingAt`.
 - "Players" in the 3D frames the near post, the keeper, the scorer, the ball and the defenders near the scorer; one
@@ -107,7 +114,14 @@ Example: `show.html?run=run4-pulisic&view=tiles&shots=0,7,8&t=-0.4&speed=0.25`
   speeds (`comparison_panel.ts`). These defaults do not go along to the next clip.
 - A comparison whose file has `examples` shows no 3D: one large picture at a time, with the joints of a single model and
   of several cameras on it, and the hand marks (`examples_page.ts`, `example_drawing.ts`). The left and right arrows step.
-- `NOT_IN_MENU` in `clips.ts` lists scenes the menu leaves out. They open by their address.
+- An angle has two extents. `footage` is its shot of the video, from cut to cut, and is what plays and loops
+  (`played_span.ts`); `moments` are the pictures whose camera is known, and only on those are the players and the ball
+  drawn (`isCameraKnownAt`). A scene older than the format has cameras for the pass and the shot only: the rest of
+  its footage plays as video alone. Its cuts are those of the clip's `bestRun`; without that run the footage is as long as
+  the timeline, and may run on into the next shot.
+- The menu offers the few scenes of `EXAMPLES` in `clip_menu.ts`, and what is on the page. Their files are made by
+  `app/scene_format/make_examples.py`, so that all have the same things filled in. Every other scene and run opens by
+  its address.
 - "Ran" is the way a player ran while he was measured, not in the whole clip.
 - Close-up, sound, the stored runs of a clip, the shots shown as tiles and the choices of display are under More.
 - The two looks: `show.css` has the classic one first and the new one on top of it, and `theme.ts` has the colours
@@ -129,6 +143,7 @@ the repository:
 - `npm ci` once, and `npm run build` after every change. Without a build the page does not open.
 - `npm run watch` builds at every save; an open page then reloads itself.
 - `npm run typecheck` only checks the types.
+- `npm test` runs the tests of what is decided without drawing, in `tests/explorer/`. It needs no build.
 
 An import names the built file (`./clips.js`). `scene_format.ts` has the types of a scene file,
 `old_scene_format.ts` those of the format before it, and `run_events.ts` those of a stored run.

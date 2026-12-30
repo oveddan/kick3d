@@ -19,7 +19,7 @@ def main() -> None:
         if not source.toes:
             raise SystemExit(f"{source.name}: its row in sources.py has no `toes`")
         print_players(ask_passer(source, "toes.py"))
-        write_scene(source, convert(source))
+        write_scene(source.file, convert(source))
         print("written", source.file.name)
         print_views(ask_passer(source, "toes_check.py", source.name))
 

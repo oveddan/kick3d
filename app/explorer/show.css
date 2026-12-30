@@ -23,7 +23,7 @@ body.show { font-size: 1.05rem; line-height: 1.3; grid-template-rows: auto minma
 #problem { position: absolute; inset: auto 1rem 1rem; padding: .7rem 1rem; border-radius: .5rem; background: var(--bad); color: #0c0e12; font-size: 1.3rem; font-weight: 700; }
 
 #panel { display: flex; flex-direction: column; gap: .7rem; min-height: 0; }
-#speeds, #tiles { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+#speeds, #tiles, #players { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
 .tile { min-width: 0; padding: .55rem .8rem .6rem; background: var(--panel); border: 1px solid var(--line); border-radius: .6rem; }
 .tile .name { display: flex; justify-content: space-between; align-items: baseline; gap: .4rem; color: #b4bdcb; font-size: .95rem; }
 .tile .measure { display: flex; align-items: baseline; gap: .35rem; font-variant-numeric: tabular-nums; }
@@ -152,7 +152,12 @@ body.new-look {
 .new-look #wall { grid-column: 1 / -1; grid-row: 2; position: static; background: none; }
 .new-look #controls { grid-area: controls; }
 .new-look #story { grid-area: story; }
-.new-look #panel { position: relative; grid-row: 2 / 5; grid-column: 2; }
+.new-look #panel {
+  position: relative; grid-row: 2 / 5; grid-column: 2;
+  /* it ends over the pictures of the angles, which are 16 to 9: a margin in per cent is a share of the width */
+  --angle-height: calc((100% - (var(--angle-columns, 3) - 1) * 6px) / var(--angle-columns, 3) * 9 / 16);
+  margin-bottom: calc(var(--angle-rows, 1) * (var(--angle-height) + 6px) + .2rem);
+}
 .new-look button, .new-look select { font-family: inherit; }
 .new-look :focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 2px; }
 
@@ -235,7 +240,7 @@ body.new-look {
 /* the side: the two large numbers, the small ones, the players */
 .new-look #panel { gap: .6rem; } .new-look #speeds { flex: none; } .new-look #notes { flex: none; max-height: 34rem; overflow: auto; }
 .new-look #chart-title, .new-look #speed-chart { display: none; }
-.new-look #speeds, .new-look #tiles { gap: 1px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--line); }
+.new-look :is(#speeds, #tiles, #players) { gap: 1px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--line); }
 .new-look .tile { padding: .45rem .8rem .5rem; border: 0; border-radius: 0; background: var(--panel); }
 .new-look .tile .name { color: var(--dim); font: 600 .95rem/1.4 var(--display); letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; }
 .new-look .tile b { font: 500 1.4rem/1.25 var(--mono); letter-spacing: -.03em; }
@@ -250,8 +255,9 @@ body.new-look {
 .new-look .chip.unreliable { color: var(--bad); }
 .new-look :is(.player, .player-head) { grid-column: 1 / -1; display: grid; grid-template-columns: .8rem 1fr 6rem 4.5rem; gap: .6rem; padding: .16rem .8rem; border: 0; border-radius: 0; background: var(--panel); color: var(--ink); text-align: left; font-size: 1.05rem; }
 .new-look .player-verdict { grid-column: 1 / -1; padding: .45rem .8rem .4rem; background: var(--panel); color: var(--dim); font-size: .95rem; }
-/* more than ten players: closer rows, and no hint, or the angles would cover the button under them */
-.new-look #tiles:has(> :nth-child(13)) .player { padding-block: .06rem; } .new-look #tiles:has(> :nth-child(15)) .player, .new-look #tiles:has(> :nth-child(15)) .player span { line-height: 1.2; } .new-look #tiles:has(> :nth-child(15)) .player { padding-block: .02rem; } .new-look #panel:has(#tiles > :nth-child(13)) #story-hint { display: none; }
+/* the table takes the room that is left and scrolls in it: the rows, the hint and the button under them are the same for 3 players and for 18 */
+.new-look #players { flex: 0 1 auto; min-height: 5rem; align-content: start; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #7c858b var(--panel); }
+.new-look #tiles { flex: none; } .new-look.scene #tiles .tile { padding-inline: .6rem .4rem; } .new-look.scene #tiles .name { gap: .3rem; } :is(#tiles, #players):empty { display: none; }
 .new-look .player .who::first-letter { text-transform: uppercase; } .new-look .player .who { display: block; overflow: hidden; text-overflow: ellipsis; }
 .new-look .player i { width: .7rem; height: .7rem; border-radius: 2px; }
 .new-look .player .top, .new-look .player .way { text-align: right; font: 500 1.05rem/1.4 var(--mono); letter-spacing: -.04em; }
@@ -264,7 +270,7 @@ body.new-look {
 .new-look #notes p { margin: 0; color: var(--ink); font-size: .95rem; line-height: 1.4; } .new-look #notes p + p { margin-top: .6rem; }
 
 /* the contact sheet of the replay angles, under the numbers */
-.new-look #angles { grid-column: 2; grid-row: 2 / 5; align-self: end; display: grid; grid-template-columns: repeat(var(--columns, 3), 1fr); gap: 6px; height: auto; overflow: visible; }
+.new-look #angles { grid-column: 2; grid-row: 2 / 5; align-self: end; display: grid; grid-template-columns: repeat(var(--angle-columns, 3), 1fr); gap: 6px; height: auto; overflow: visible; }
 .new-look #angles button { height: auto; width: 100%; border: 0; border-radius: 3px; }
 .new-look #angles .has-pose canvas { opacity: .75; transition: opacity .15s; } .new-look #angles button:is(:hover, [aria-pressed=true]) canvas { opacity: 1; }
 .new-look #angles [aria-pressed=true] { outline: 3px solid var(--accent-soft); outline-offset: 0; }

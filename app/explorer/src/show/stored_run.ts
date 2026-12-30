@@ -7,7 +7,7 @@ import type {
   BallEvent, BodyEvent, CameraEvent, ContactEvent, CutsEvent, EventOf, RunEvent, RunSummary, SequenceEvent,
 } from './run_events.js';
 import { footNamedIn, momentsFrom } from './scene_model.js';
-import type { Angle, Ball, Moment, Player, SceneModel } from './scene_model.js';
+import type { Angle, Ball, FrameRange, Moment, Player, SceneModel } from './scene_model.js';
 import { SPEED_UNIT, speedText } from './speed_text.js';
 import { entriesOf } from './type_helpers.js';
 import { TRUST, plainReasons, trustOf } from './verdict_words.js';
@@ -111,6 +111,18 @@ function anglesOf(
   return inOrder.map((contact) => angleOf(contact, events, cuts, sequence));
 }
 
+// Returns where a shot lies in the video, from its cut to the next.
+function footageOfShot(cuts: CutsEvent, shot: number): FrameRange {
+  const [first, last] = cuts.shots[shot];
+  return { first, last };
+}
+
+// Returns where every shot of a run's video lies in it, by its number; empty where the run does not say.
+export function footageOfRun(events: readonly RunEvent[]): FrameRange[] {
+  const cuts = lastEvent(events, 'cuts');
+  return cuts ? cuts.shots.map((_, shot) => footageOfShot(cuts, shot)) : [];
+}
+
 // Returns one replay angle: where its shot lies in the video, and the moments it has a camera for.
 function angleOf(
   contact: FoundContact,
@@ -119,7 +131,6 @@ function angleOf(
   sequence: SequenceEvent | undefined,
 ): Angle {
   const { shot } = contact;
-  const [firstFrame, lastFrame] = cuts.shots[shot];
   const view = sequence?.views.find((candidate) => candidate.shot === shot);
   const solved = lastEventOfShot(events, 'camera', shot);
   const inMotion = sequence?.joints && view?.used && view.frames && view.cameras
@@ -132,8 +143,7 @@ function angleOf(
     name: `Shot ${shot}`,
     ...sayingOf(shot, events),
     isUsable: (lastEvent(events, 'done')?.usable_shots ?? []).includes(shot),
-    firstFrame,
-    lastFrame,
+    footage: footageOfShot(cuts, shot),
     contactFrame: isInMotion ? frameNearestContact(moments) : contact.frame,
     moments,
     isInMotion,

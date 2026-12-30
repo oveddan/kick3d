@@ -119,13 +119,13 @@ export interface Angle {
   readonly kind: string;
   readonly description: string;
   readonly isUsable: boolean;
-  readonly firstFrame: number;
-  readonly lastFrame: number;
+  readonly footage: FrameRange; // its shot of the video, from cut to cut
   readonly contactFrame: number;
   readonly replaySpeed: number;
   readonly isSpeedKnown?: boolean; // false: it is played as if it were real speed
   readonly isInMotion: boolean;
   readonly whyNoPose: string | null;
+  // the pictures whose camera is known, in order: often only a part of the footage
   readonly moments: readonly Moment[];
   // what was found in 2D, to compare with
   readonly foundJoints: { readonly frame: number; readonly positions: readonly Pixel[] } | null;
@@ -155,6 +155,12 @@ export interface Moment extends SeenMoment {
 export type Fits = Readonly<Partial<Record<string, number | null>>>;
 // By player: true for whom that is too far (picture_fit.ts).
 export type Misses = Readonly<Partial<Record<string, true>>>;
+
+// A stretch of the video, with both its ends.
+export interface FrameRange {
+  readonly first: number;
+  readonly last: number;
+}
 
 export interface Span {
   readonly start: number;
@@ -310,14 +316,22 @@ export function measuredSpan(model: SceneModel): Span | null {
   return times.length ? { start: Math.min(...times), end: Math.max(...times) } : null;
 }
 
-// Returns the event that plays the scorer in, a pass or a cross, or undefined.
-export function passOf(model: SceneModel): SceneEvent | undefined {
-  return model.events.find((event) => ['pass', 'cross'].includes(event.name));
+// What an event is called that can play the scorer in.
+const DELIVERIES = ['pass', 'cross', 'header'];
+
+// Returns the event that plays the scorer in, whatever kind it is: the last one before the shot. Undefined
+// where the scene has none.
+export function deliveryOf({ events }: Pick<SceneModel, 'events'>): SceneEvent | undefined {
+  return events.filter(({ name, time }) => DELIVERIES.includes(name) && time < 0)
+    .reduce<SceneEvent | undefined>((last, event) => (last && last.time > event.time ? last : event), undefined);
 }
+
+// Whether a delivery came from a foot.
+export const isByFoot = ({ name }: SceneEvent): boolean => name !== 'header';
 
 // Returns the player who plays the scorer in, by that event or by his role, or undefined.
 export function passerOf(model: SceneModel): Player | undefined {
-  const id = passOf(model)?.player;
+  const id = deliveryOf(model)?.player;
   return model.players.find((player) => player.id === id)
     ?? model.players.find((player) => player.role === 'passer');
 }
@@ -410,6 +424,11 @@ export function momentAtFrame(angle: Angle, frame: number): SeenMoment | null {
   };
 }
 
+// Whether the camera of a frame is known, so that the players and the ball can be drawn on its picture.
+export function isCameraKnownAt(angle: Angle, frame: number): boolean {
+  return momentAtFrame(angle, frame) !== null;
+}
+
 // Returns one moment for each frame, from lists that go together. Two instants can fall on one frame: its
 // time is then the middle of theirs.
 export function momentsFrom({ times, frames, cameras, fits }: {
@@ -431,11 +450,15 @@ export function momentsFrom({ times, frames, cameras, fits }: {
 }
 
 // Returns the seconds of the kick from contact at a frame of this angle, by its replay speed alone.
-export function timeOfFrame(angle: Angle, frame: number, framesPerSecond: number): number {
+export function timeOfFrame(
+  angle: Pick<Angle, 'contactFrame' | 'replaySpeed'>, frame: number, framesPerSecond: number,
+): number {
   return ((frame - angle.contactFrame) / framesPerSecond) * angle.replaySpeed;
 }
 
 // Returns the frame of this angle, with a fraction, that shows a time in seconds from contact.
-export function frameOfTime(angle: Angle, time: number, framesPerSecond: number): number {
+export function frameOfTime(
+  angle: Pick<Angle, 'contactFrame' | 'replaySpeed'>, time: number, framesPerSecond: number,
+): number {
   return angle.contactFrame + (time / angle.replaySpeed) * framesPerSecond;
 }

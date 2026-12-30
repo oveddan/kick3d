@@ -1,9 +1,12 @@
 // The clips the page knows, and which stored run of each it opens first.
 
+import { present } from './type_helpers.js';
+
 // `frames` is the number of frames of the video. A stored run does not name its video, but it does
 // say how many frames it read, and no two clips have the same number.
 // `bestRun` was chosen by the runs' own verdicts, in this order: the ball's speed may be shown, the
-// body at contact is good, the kicking foot is seen all through the swing. The menu has the others.
+// body at contact is good, the kicking foot is seen all through the swing. The second menu has
+// the others.
 // `scene` is the clip's name in the names of the files in the common format, k3d-NAME.json, and
 // `otherScene` a second name some of them use.
 export interface Clip {
@@ -58,10 +61,17 @@ interface OldSceneEntry {
   readonly framesPerSecond: number;
 }
 
-export const SCENES: readonly [OldSceneEntry, ...OldSceneEntry[]] = [
+const OLD_SCENES: readonly [OldSceneEntry, ...OldSceneEntry[]] = [
   { name: 'seriea-pass-all', title: 'Serie A, all players', clipFrames: 7519, framesPerSecond: 50 },
   { name: 'seriea-pass-long', title: 'Serie A, passer and scorer', clipFrames: 7519, framesPerSecond: 50 },
 ];
+
+// Returns what is known of an older scene file, with its clip. One that is not in the list is a trial of
+// the first.
+export function oldSceneEntry(name: string): OldSceneEntry & { readonly clip: Clip } {
+  const entry = OLD_SCENES.find((candidate) => candidate.name === name) ?? OLD_SCENES[0];
+  return { ...entry, clip: present(clipWithFrames(entry.clipFrames)) };
+}
 
 // Returns the clip whose video has this many frames, or undefined.
 export function clipWithFrames(frames: number | undefined): Clip | undefined {
@@ -71,7 +81,7 @@ export function clipWithFrames(frames: number | undefined): Clip | undefined {
 const SCENE_FILE = /^k3d-([a-z0-9]+)(?:-(.+))?$/;
 
 // Whether a scene in the common format was made from this clip.
-export function isSceneOfClip(name: string, clip: Clip): boolean {
+function isSceneOfClip(name: string, clip: Clip): boolean {
   const clipName = name.match(SCENE_FILE)?.[1];
   return clipName !== undefined && [clip.scene, clip.otherScene].includes(clipName);
 }
@@ -84,32 +94,19 @@ export function kickSceneOf(name: string, names: readonly string[]): string | un
   return names.find((other) => other === kickName && other !== name);
 }
 
-// Scenes the menu leaves out: trials beside the real one. They still open by their address.
-const NOT_IN_MENU = ['k3d-seriea-pass-all-legs'];
-
-// Whether a scene is offered in the menu.
-export const isInMenu = (name: string): boolean => !NOT_IN_MENU.includes(name);
-
-// Titles for the menu that say more than the file's own.
-const CHOSEN_TITLES: Readonly<Partial<Record<string, string>>> = {
-  'k3d-seriea-pass-all': 'Serie A: Pavlovic to Pulisic, all players',
-};
-
-// Whether the menu has a title of its own for a scene.
-export const hasChosenTitle = (name: string): boolean => name in CHOSEN_TITLES;
-
 // Whether a scene is a whole move with all its players, by its name.
-export function isWholeMoveScene(name: string): boolean {
+function isWholeMoveScene(name: string): boolean {
   return Boolean(name.match(SCENE_FILE)?.[2]?.split('-').includes('all'));
 }
 
-// Returns the title of a scene in the common format from its name, or null for any other name. A clip
-// that is not in the list above keeps its own name, so a new scene needs no change here.
+// Returns the title of a scene from its name: an older one's from the list above, that of one in the
+// common format from its clip, and null for any other name. A clip that is not in the list keeps its own
+// name, so a new scene needs no change here.
 export function titleOfScene(name: string): string | null {
+  const oldScene = OLD_SCENES.find((candidate) => candidate.name === name);
+  if (oldScene) return oldScene.title;
   const [, clipName, rest] = name.match(SCENE_FILE) ?? [];
   if (!clipName) return null;
-  const chosen = CHOSEN_TITLES[name];
-  if (chosen !== undefined) return chosen;
   const title = CLIPS.find((clip) => isSceneOfClip(name, clip))?.title ?? clipName;
   return isWholeMoveScene(name) ? `${title}, all players` : [title, rest].filter(Boolean).join(', ');
 }

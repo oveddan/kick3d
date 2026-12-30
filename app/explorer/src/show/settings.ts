@@ -15,8 +15,8 @@ const LONGEST_BRIDGE_SECONDS = 0.4; // between the good instants on either side 
 // Everything the page can be told in its address, and what holds when it is not told.
 // Change a default here and nowhere else. README.md beside this file explains each one.
 const DEFAULTS = {
-  run: 'run4-pulisic', // the stored run to open
-  scene: '', //           a stored scene with several players; it wins over `run`
+  run: '', //             the stored run to open
+  scene: '', //           the stored scene to open; it wins over `run`. Neither: the first example of the menu
   style: 'new', //        new, or classic: the look the page had before
   units: 'mph', //        of every speed: mph, or metric for m/s and km/h
   player: '', //          whose curves the chart shows, by his id; empty: those of the whole move
@@ -30,6 +30,7 @@ const DEFAULTS = {
   video: 'on', //         the video behind the 3D at an angle; a second click on its picture hides it
   fly: String(FLIGHT_SECONDS), // seconds a flight between cameras takes; 0 cuts
   pose: 'on', //          the 3D pose on the video
+  labels: 'off', //       in the 3D, the text inside the picture: speeds, distance, names
   names: 'off', //        the players' names over them on the stage
   face: 'on', //          the pointer that shows where a player faces
   smooth: 'on', //        the poses smoothed over time, for display only
@@ -55,8 +56,8 @@ const DEFAULTS = {
 // The names of the settings, which are also the parameters of the page's address.
 export type SettingName = keyof typeof DEFAULTS;
 // Those that are on or off, but for the empty ones, which the page fills in as it opens.
-export type SwitchName = 'video' | 'pose' | 'names' | 'face' | 'smooth' | 'repair' | 'show_weak' | 'blend'
-  | 'footprint' | 'lines' | 'close' | 'no_camera' | 'sound';
+export type SwitchName = 'video' | 'pose' | 'labels' | 'names' | 'face' | 'smooth' | 'repair' | 'show_weak'
+  | 'blend' | 'footprint' | 'lines' | 'close' | 'no_camera' | 'sound';
 // Those that are a number.
 export type NumberSettingName = 'min_bone' | 'max_bone' | 'longest_bridge' | 'min_views'
   | 'max_fit_share' | 'least_fit_px' | 'max_fit_px';
@@ -67,9 +68,9 @@ type SettingValues = Record<SettingName, string>;
 
 // What goes along when another clip is opened from the menu; the rest belongs to one clip.
 const KEPT_FOR_NEXT_CLIP: readonly SettingName[] = [
-  'style', 'units', 'view', 'fly', 'pose', 'names', 'face', 'smooth', 'repair', 'min_bone', 'max_bone',
-  'longest_bridge', 'min_views', 'max_fit_share', 'least_fit_px', 'max_fit_px', 'show_weak', 'blend', 'lines',
-  'unseen', 'footprint', 'no_camera',
+  'style', 'units', 'view', 'fly', 'pose', 'labels', 'names', 'face', 'smooth', 'repair', 'min_bone',
+  'max_bone', 'longest_bridge', 'min_views', 'max_fit_share', 'least_fit_px', 'max_fit_px', 'show_weak', 'blend',
+  'lines', 'unseen', 'footprint', 'no_camera',
 ];
 
 const WRITE_AFTER_MILLISECONDS = 250; // browsers refuse an address that changes at every picture
