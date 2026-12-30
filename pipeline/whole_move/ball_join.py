@@ -36,7 +36,9 @@ ROUND_SHOT = 0.48  # seconds each way in which a second ball is looked for
 ELSEWHERE = 2.0  # metres from the ball at the shot
 ONE_PLACE = 0.3  # metres: two meetings nearer than this are one
 HIGHEST = 15.0  # metres
-FURTHEST_SKIP = 4  # instants of EVERY that the path may leave out in a row
+# Instants of EVERY that the path may leave out in a row. Before the shot one view can lose the ball for most
+# of a second and both find it again. After the shot a longer skip took wrong meetings behind the goal.
+FURTHEST_SKIP_BACK, FURTHEST_SKIP_AHEAD = 6, 4
 COST_OF_SKIP = 1.0  # for each instant left out
 COST_OF_TWO_VIEWS = 0.3  # for a place that only two views give
 COST_OF_SPEED = 0.3  # for each instant, times (speed / the usual speed) squared
@@ -133,6 +135,7 @@ class Joined(Search):
         """The cheapest path from the shot in one direction."""
         direction = 1 if last_step > 0 else -1
         usual = USUAL_AFTER_SHOT if direction > 0 else USUAL_SPEED
+        furthest_skip = FURTHEST_SKIP_AHEAD if direction > 0 else FURTHEST_SKIP_BACK
         steps = range(0, last_step + direction, direction * STEPS_APART)
         with ThreadPoolExecutor(4) as pool:
             places = [[Place(self.met[0], len(SHOTS))], *pool.map(self.places_at, steps[1:])]
@@ -145,7 +148,7 @@ class Joined(Search):
             costs, origins = [], []
             for place in places[number]:
                 best, origin = np.inf, (0, 0)
-                for back in range(max(0, number - 1 - FURTHEST_SKIP), number):
+                for back in range(max(0, number - 1 - furthest_skip), number):
                     seconds = (number - back) * EVERY
                     for index, other in enumerate(places[back]):
                         apart = np.linalg.norm(place.where - other.where)
