@@ -10,6 +10,7 @@
 
 Writes sightings.json and ball_rough.json as ball_search.py does.
 """
+import math
 from concurrent.futures import ThreadPoolExecutor
 from copy import copy
 from itertools import combinations, product
@@ -36,9 +37,14 @@ ROUND_SHOT = 0.48  # seconds each way in which a second ball is looked for
 ELSEWHERE = 2.0  # metres from the ball at the shot
 ONE_PLACE = 0.3  # metres: two meetings nearer than this are one
 HIGHEST = 15.0  # metres
-# Instants of EVERY that the path may leave out in a row. Before the shot one view can lose the ball for most
-# of a second and both find it again. After the shot a longer skip took wrong meetings behind the goal.
-FURTHEST_SKIP_BACK, FURTHEST_SKIP_AHEAD = 6, 4
+FURTHEST_SKIP = 4  # instants of EVERY that the path may leave out in a row
+# Before the shot it may cross a longer hole, but only onto three places that go on with its motion: from the way
+# across the hole to the way through them the velocity never changes as much as in a kick, and they do not lie
+# still somewhere else. Between the three there may be holes of the usual length. After the shot it may not: there
+# it took wrong meetings behind the goal.
+FURTHEST_SKIP_TO_RUN = 6  # instants
+SAME_MOTION = 10.0  # m/s: a larger change is a clear kick (CLEAR_KICK of ball_track.py)
+LIES_WITHIN = 0.5  # meters that the three places span if the ball lies still
 COST_OF_SKIP = 1.0  # for each instant left out
 COST_OF_TWO_VIEWS = 0.3  # for a place that only two views give
 COST_OF_SPEED = 0.3  # for each instant, times (speed / the usual speed) squared
@@ -53,6 +59,50 @@ class Place(NamedTuple):
 
     where: Any
     views: int
+
+
+Places = list[list[Place]]  # by instant from the shot outwards
+Stop = tuple[int, int]  # one of them: the instant and the number there
+
+
+def velocities(places: Places) -> dict[tuple[Stop, Stop], tuple[float, ...]]:
+    """The straight way to every place from those further back that a path may come from, m/s. Worked out once:
+    `runs_to` compares very many of them."""
+    longest = max(FURTHEST_SKIP, FURTHEST_SKIP_TO_RUN)
+    return {((number, index), before): tuple(
+        ((place.where - places[before[0]][before[1]].where) / ((number - before[0]) * EVERY)).tolist())
+            for number, of_step in enumerate(places) for index, place in enumerate(of_step)
+            for before in stops_before(places, number, longest)}
+
+
+def price_of_leg(instants: int, speed: float, usual: float) -> float:
+    """What one leg of the path costs; without end if no ball is so fast."""
+    if speed * instants * EVERY > POINT_ERROR + FASTEST * instants * EVERY:
+        return np.inf
+    return COST_OF_SKIP * (instants - 1) + COST_OF_SPEED * instants * (speed / usual) ** 2
+
+
+def stops_before(places: Places, number: int, most: int, least: int = 0) -> list[Stop]:
+    """The places nearer the shot, with `least` to `most` instants left out between."""
+    return [(back, index) for back in range(max(0, number - 1 - most), number - least)
+            for index in range(len(places[back]))]
+
+
+def runs_to(places: Places, velocity: dict, last: Stop) -> list[list[Stop]]:
+    """Over a longer hole: this place is the last of three that go on with the motion across it."""
+    ways = []
+    for middle in stops_before(places, last[0], FURTHEST_SKIP):
+        for first in stops_before(places, middle[0], FURTHEST_SKIP):
+            through = velocity[middle, first]
+            if math.dist(velocity[last, middle], through) >= SAME_MOTION:
+                continue
+            run = [places[number][index].where for number, index in (first, middle, last)]
+            lies_still = max(math.dist(one, other) for one, other in combinations(run, 2)) < LIES_WITHIN
+            for start in stops_before(places, first[0], FURTHEST_SKIP_TO_RUN, FURTHEST_SKIP + 1):
+                is_elsewhere = math.dist(run[0], places[start[0]][start[1]].where) > ELSEWHERE
+                if math.dist(through, velocity[first, start]) < SAME_MOTION and not (lies_still and is_elsewhere):
+                    ways.append([middle, first, start])
+    return ways
 
 
 class Joined(Search):
@@ -135,7 +185,6 @@ class Joined(Search):
         """The cheapest path from the shot in one direction."""
         direction = 1 if last_step > 0 else -1
         usual = USUAL_AFTER_SHOT if direction > 0 else USUAL_SPEED
-        furthest_skip = FURTHEST_SKIP_AHEAD if direction > 0 else FURTHEST_SKIP_BACK
         steps = range(0, last_step + direction, direction * STEPS_APART)
         with ThreadPoolExecutor(4) as pool:
             places = [[Place(self.met[0], len(SHOTS))], *pool.map(self.places_at, steps[1:])]
@@ -143,32 +192,34 @@ class Joined(Search):
             np.linalg.norm(place.where - spare) > ONE_PLACE for spare in self.spare)]
                   for of_step in places]
         cost = [[0.0]]
-        came_from: list[list[tuple[int, int]]] = [[(0, 0)]]
+        came_by: list[list[list[tuple[int, int]]]] = [[[]]]  # the places gone through on the way, the nearest first
+        velocity = velocities(places)
         for number in range(1, len(steps)):
-            costs, origins = [], []
-            for place in places[number]:
-                best, origin = np.inf, (0, 0)
-                for back in range(max(0, number - 1 - furthest_skip), number):
-                    seconds = (number - back) * EVERY
-                    for index, other in enumerate(places[back]):
-                        apart = np.linalg.norm(place.where - other.where)
-                        if apart > POINT_ERROR + FASTEST * seconds:
-                            continue
-                        price = cost[back][index] + COST_OF_SKIP * (number - back - 1) + (
-                            COST_OF_SPEED * (number - back) * (apart / seconds / usual) ** 2)
-                        if price < best:
-                            best, origin = price, (back, index)
+            costs, ways = [], []
+            for index, place in enumerate(places[number]):
+                best, best_way, here = np.inf, [(0, 0)], (number, index)
+                straight = [[stop] for stop in stops_before(places, number, FURTHEST_SKIP)]
+                for way in straight + (runs_to(places, velocity, here) if direction < 0 else []):
+                    price = cost[way[-1][0]][way[-1][1]]
+                    for later, earlier in zip([here, *way], way):
+                        price += price_of_leg(
+                            later[0] - earlier[0], math.hypot(*velocity[later, earlier]), usual)
+                    price += COST_OF_TWO_VIEWS * sum(places[at][which].views == 2 for at, which in way[:-1])
+                    if price < best:
+                        best, best_way = price, way
                 costs.append(best + (COST_OF_TWO_VIEWS if place.views == 2 else 0.0))
-                origins.append(origin)
+                ways.append(best_way)
             cost.append(costs)
-            came_from.append(origins)
+            came_by.append(ways)
         # The end: what is left out after it costs as much as anywhere else.
         ends = [(price + COST_OF_SKIP * (len(steps) - 1 - number), number, index)
                 for number, costs in enumerate(cost) for index, price in enumerate(costs)]
         _, number, index = min(ends)
         while number:
-            self.met[steps[number]] = places[number][index].where
-            number, index = came_from[number][index]
+            way = [(number, index), *came_by[number][index]]
+            for at, which in way[:-1]:
+                self.met[steps[at]] = places[at][which].where
+            number, index = way[-1]
         self.tell(sorted((step for step in self.met if step * direction > 0), key=abs),
                   "back" if direction < 0 else "ahead")
 
