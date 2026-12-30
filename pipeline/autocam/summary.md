@@ -1,4 +1,4 @@
-# Solving each shot's camera from the pitch markings, with no hand marks (issue #36)
+# Solving each shot's camera from the pitch markings, with no hand marks (issue #6)
 
 **Result: on the six shots not used in development, 3 get an automatic camera at the contact frame and 3 are refused; on their other frames 19 of 36 are accepted.** The accepted contact cameras are on average 1.8 to 2.3 px from the hand cameras (worst single point 7.6 px). The other 19 are at most 8.3 px off on a per-frame mean, but up to 24.8 px at the worst single point. The four development shots do better (4 of 4 contact, 19 of 24 other frames), and are not a test.
 

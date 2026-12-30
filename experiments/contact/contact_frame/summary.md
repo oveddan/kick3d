@@ -1,4 +1,4 @@
-# Finding the contact frame automatically (issue 38)
+# Finding the contact frame automatically (issue #7)
 
 **These 11 shots are both the development set and the test set.** v2 was made after seeing v1 fail. Nothing was tuned per
 shot. Hand frames are 0-based decode order (the same as `experiments/ball/ball_track/common.py`), and may themselves be off by one.

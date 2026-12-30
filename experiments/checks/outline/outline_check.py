@@ -1,4 +1,4 @@
-"""Outline check (issue #12): score candidate bodies against the player's SAM 3 outline.
+"""Outline check: score candidate bodies against the player's SAM 3 outline.
 
   uv run -q --with matplotlib --with scipy --with opencv-python-headless python experiments/checks/outline/outline_check.py
 

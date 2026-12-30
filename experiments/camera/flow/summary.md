@@ -1,4 +1,4 @@
-# Carrying a camera through frames with few lines, by optical flow (issue #13)
+# Carrying a camera through frames with few lines, by optical flow
 
 **Verdict.** It works for the high broadcast cameras. Tracking points picked on grass only, never on painted lines, a gap of
 50 frames is crossed and agrees with the line-solved cameras to a median of 0.1-0.4 px near the player, and 80 frames to 0.1-1.4 px. It does **not** repair the Ronaldo

@@ -10,7 +10,7 @@ the plan before C was trained.
 | Ronaldo, 65 | 0.99 / 0.99 / 0.78 | **0.19 [0.17, 0.21]** | -0.003 [-0.004, -0.001] | 2.6 / 5.8 / 6.1 | 4.9 [3.2, 10.2] |
 | Pulisic, 93 | 0.99 / 0.98 / 0.73 | **0.24 [0.21, 0.27]** | -0.001 [-0.003, 0.001] | 10.0 / 10.9 / 21.7 | 11.4 [5.7, 17.8] |
 
-![head confidence](figs/head_confidence.jpg)
+*(Picture not included in this copy: head confidence.)*
 
 - **Confidence: harm, in both groups.** The interval of C minus B lies wholly above 0.10. C, with as few head labels as B, is as sure of the head as A. So in these runs, having fewer head labels did not by itself lower head confidence.
 - **This does not prove the cause.** C also differs from B in which pictures it saw, the number of labels on every joint, the JPEG quality and the number of training steps. There is one run of each. It is evidence against simple skipping, not a measurement of how training treats v=0.
@@ -23,7 +23,7 @@ the plan before C was trained.
 training. It does **not** show what happens with blurred feet. Here the head was clearly visible and v=0 was set in a random half of each shot, so the flag did not
 follow anything visible. B was less sure of the head on every picture scored; the 63 training pictures that kept their head label were not scored. With blurred feet the
 flag would follow the blur, and the model could learn to be less sure only there. The effect could be larger or smaller, and was not tested. Decision (2026-12-22):
-accept this as a limitation of the keypoint model and add a body fit after the keypoints to fill in joints it cannot place (issue 50).
+accept this as a limitation of the keypoint model and add a body fit after the keypoints to fill in joints it cannot place (issue #9).
 
 # First comparison: A against B only
 
@@ -92,9 +92,9 @@ Error is the median distance to the label in % of his height. Both models detect
 
 Chosen by rule: B's median head error in each group, and B's worst Ronaldo picture. Ring: the model's head. Yellow cross: the label.
 
-![Ronaldo, median](figs/example_ronaldo_median.jpg)
-![Ronaldo, worst](figs/example_ronaldo_worst.jpg)
-![Pulisic, median](figs/example_pulisic_median.jpg)
+*(Picture not included in this copy: Ronaldo, median.)*
+*(Picture not included in this copy: Ronaldo, worst.)*
+*(Picture not included in this copy: Pulisic, median.)*
 
 ## The trainings
 

@@ -126,7 +126,7 @@ def pulisic(rows, pics):
                 sp = max(float(np.linalg.norm(uv[k, v, j] - uv[i, v, j])) for k in nb) / 2 / H[i, v] * 60
                 why = decide(n, bool(((uv[i, v, j] >= 0) & (uv[i, v, j] <= [1920, 1080])).all()), bool(on[i, v, j]),
                              int(on[i, :, j].sum() - on[i, v, j]), out[j], sp > FAST, True, False)
-                # named in issue #40: no weighting recovers these, and agreement between views cannot detect the toe at -2
+                # named in issue #8: no weighting recovers these, and agreement between views cannot detect the toe at -2
                 if o in (-4, -2) and n in ("right_ankle", "right_toe"): why.append("known_wrong_or_no_depth")
                 rows.append(dict(pic, joint=n, x=round(float(uv[i, v, j, 0]), 1), y=round(float(uv[i, v, j, 1]), 1), reasons=why, occluded=False, override=not bool(on[i, v, j])))
 

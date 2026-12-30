@@ -1,6 +1,6 @@
 # A clip nothing was built on: Lamine Yamal v France
 
-This is the first result of the clip-selection pipeline on a video it had never seen. The pipeline cuts the video into shots, picks the shots that show the kick, finds the contact frame (where foot meets ball) and solves the camera (where it stood and how it was zoomed). Every setting was frozen first ([run/plan.md](run/plan.md), project commit bdffcee). The right answers were labelled by eye by a separate agent that had not seen the run ([truth/](truth/README.md)).
+This is the first result of the clip-selection pipeline on a video it had never seen. The pipeline cuts the video into shots, picks the shots that show the kick, finds the contact frame (where foot meets ball) and solves the camera (where it stood and how it was zoomed). Every setting was frozen first (run/plan.md, project commit bdffcee). The right answers were labelled by eye by a separate agent that had not seen the run ([truth/](truth/README.md)).
 
 Clip: 6244 frames at 59.94 fps, 15 shots. Score it again from the project folder with `python3 experiments/fresh/7fq5/score.py` (writes [score.json](score.json)).
 

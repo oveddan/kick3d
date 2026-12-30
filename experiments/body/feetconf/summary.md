@@ -1,4 +1,4 @@
-# Per-picture foot confidence (issue #33)
+# Per-picture foot confidence (issue #5)
 
 Question: can one picture and its own shot tell the fit how far to trust a foot, without knowing which shot is a slow replay? Two clips, one kick each, 256 marked foot joints. All errors are against marks made by eye by an AI model (Claude); nobody has checked them independently.
 

@@ -1,4 +1,4 @@
-# Foot test with new marks on the same kick (issue #37, Ronaldo overhead kick)
+# Foot test with new marks on the same kick (issue #5, Ronaldo overhead kick)
 
 **Verdict.** Neither method is shown to beat the default: against the marks, the #33 per-picture confidence fit is 0.9 px closer (90 % interval -2.0 to +0.2) and the #32 recipe 0.3 px closer (-2.0 to +0.5), and both intervals include zero. This is one kick, and the marks come from two vision models, so they are not ground truth.
 

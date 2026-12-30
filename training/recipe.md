@@ -1,4 +1,4 @@
-# Labelling recipe for the footballer keypoint fine-tune (issue #40)
+# Labelling recipe for the footballer keypoint fine-tune (issue #8)
 
 Draft, 2026-12-22. Nothing has been uploaded or trained. Counts come from `inventory.py` (-> `counts.json`,
 `exclusions.csv`). Findings and links: `research.md`.

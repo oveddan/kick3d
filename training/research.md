@@ -1,4 +1,4 @@
-# Research for issue #40 (2026-12-22)
+# Research for issue #8 (2026-12-22)
 
 Web pages were read on this date. "Source" means read in the rf-detr code at commit `a5aad10` (version 1.13.2); "snippet"
 means only a search-result summary was seen, so check the page before relying on it.

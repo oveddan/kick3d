@@ -1,4 +1,4 @@
-# The fit pulls the foot off a correct 2D answer (issue #32)
+# The fit pulls the foot off a correct 2D answer (issue #5)
 
 Marks: boot tip and ankle by eye in 26 side_slow and 10 pitch_level pictures (`marks_side.json`, `marks_side.jpg`). Errors are mean px in side_slow unless said otherwise (he is about 350 px tall there; 1 px is about 0.5 cm). Alternate marked frames are 'tuning' and 'held out', fixed before any fit was run. Everything here is one clip.
 

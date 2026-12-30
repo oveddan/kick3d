@@ -1,6 +1,6 @@
 # Are the slow replays lined up in time with the real-time shots?
 
-Issue #39. Ronaldo's overhead kick. Slow shots: side slow (contact 2704) and pitch level (3160). Speed 1 = real time.
+Ronaldo's overhead kick. Slow shots: side slow (contact 2704) and pitch level (3160). Speed 1 = real time.
 
 **Answer.** Yes: one third fits both slow shots. The body and ball fits over the whole kick put the speed between 0.329 and 0.336, within 1.5 % of 1/3, but those fits share cameras. The checks that use pictures only are looser: about 1 % for side slow (one long interval) and about 4 % for pitch level. 0.30 and 0.36 are clearly worse. No ramp was seen, but only a speed change of more than about 10 % over half a second is ruled out.
 
@@ -20,7 +20,7 @@ What the ± mean (all one sigma):
 
 The two body rows are two optimisations of the same pictures, about 0.5 % apart. The second is the one behind the misfit curves. Changing the fit (shots left out, smoothness, noise) moves the first row over 0.330-0.334 and 0.332-0.336. Side slow by the ball is 1.3 % below 1/3, more than its own scatter; the pictures-only events do not support a real difference.
 
-![figure](figure.jpg)
+*(Picture not included in this copy: figure.)*
 
 *Left: extra misfit, best of 4 to 11 starts at each speed. Right: fall of his centre of mass.*
 

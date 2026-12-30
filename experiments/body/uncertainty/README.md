@@ -10,7 +10,7 @@ All misses are in % of his height in the picture. 1% is about 1.3 cm. "Bad" mean
 ## 2. What the API gives today
 For each joint: a position, and a **confidence** (a score for how sure the model is that it found the joint).
 
-![Positions and confidences only](today.jpg)
+*(Picture not included in this copy: Positions and confidences only.)*
 
 Left: a sharp picture. Right: the moment of contact, same camera. All four ankle confidences are 97% or higher.
 In the right picture both ankles are wrong. The confidence does not warn us.
@@ -18,14 +18,14 @@ In the right picture both ankles are wrong. The confidence does not warn us.
 ## 3. What the patch adds
 The **covariance**: the model's own estimate of how far off the joint may be, and in which direction. Drawn, it is an ellipse. If it is honest, the true spot falls inside the ellipse shown here about 86 times in 100.
 
-![The same pictures with ellipses and hand marks](with_ellipses.jpg)
+*(Picture not included in this copy: The same pictures with ellipses and hand marks.)*
 
 At contact, the left ankle's ellipse is huge. That is a useful warning, and the confidence (97.5%) did not give it.
 But the right ankle sits on the *defender's* foot, with a tiny ellipse and 99.9% confidence. **The covariance does not catch that kind of mistake.**
 
 ## 4. Does the ellipse tell the truth?
 
-![Real miss against confidence, and against ellipse size](calibration.jpg)
+*(Picture not included in this copy: Real miss against confidence, and against ellipse size.)*
 
 | 69 ankles, Pulisic | confidence (today) | ellipse size (new) |
 |---|---|---|

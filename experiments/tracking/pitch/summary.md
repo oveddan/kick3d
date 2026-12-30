@@ -1,4 +1,4 @@
-# Tracking players in pitch metres and matching them across replays (issue #14)
+# Tracking players in pitch metres and matching them across replays (issue #4)
 
 One clip (Ronaldo's overhead kick), five shots, 210 frames, outlines already on disk. One clip is a feasibility test, not a success rate.
 

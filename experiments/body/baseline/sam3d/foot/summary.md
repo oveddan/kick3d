@@ -1,4 +1,4 @@
-# Kicking foot: is the outline hiding the blurred leg from the body model? (issue #15)
+# Kicking foot: is the outline hiding the blurred leg from the body model?
 
 18 pictures (offsets -8, -6, -4, -2, 0, +2 x live, side, front), 5 new variants each = 90 calls, $1.80 estimated at $0.02 per call (`cost.log`). One clip, one run per picture.
 

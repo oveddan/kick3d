@@ -6,7 +6,7 @@ An experiment, outside the product path. Each kick shot is turned into a row of 
 
 What does work a little: the quarter of pairs that `pose` finds most similar are within 2 frames in 17 of 24 and within 5 in 22 of 24.
 
-![similarity of one pair at every offset](similarity_against_offset.png)
+*(Picture not included in this copy: similarity of one pair at every offset.)*
 
 ## Run it
 
