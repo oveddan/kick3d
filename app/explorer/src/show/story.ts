@@ -5,7 +5,7 @@ import type {
 } from './kick_numbers.js';
 import type { Side } from './label_places.js';
 import {
-  isWholeMove, kickerOf, measuredSpan, nameOf, passOf, passerOf,
+  isWholeMove, kickerOf, measuredSpan, nameOf, deliveryOf, isByFoot, passerOf,
 } from './scene_model.js';
 import type { Player, SceneModel, Span } from './scene_model.js';
 import { coloursOf } from './scene_world.js';
@@ -101,10 +101,10 @@ function joined(...parts: (Curve | null | undefined)[]): Curve {
   }), { times: [], values: [], doubts: [] });
 }
 
-// Returns the span of the play: from the pass, where there is one, to the ball over the line.
+// Returns the span of the play: from the delivery to the scorer, where there is one, to the ball over the line.
 function playOf(model: SceneModel): Span {
   const last = Math.max(...model.events.map(({ time }) => time));
-  return { start: passOf(model)?.time ?? -Infinity, end: last > 0 ? last : Infinity };
+  return { start: deliveryOf(model)?.time ?? -Infinity, end: last > 0 ? last : Infinity };
 }
 
 // Returns why the ball's curve starts late, or ''.
@@ -138,9 +138,10 @@ export class Stories {
     const ball = ballSpeedOf(model);
     this.ball = { ...during(ball, { start, end }), leftOut: ball.leftOut };
     this.kicker = this.#runnerOf(kickerOf(model)?.id);
-    const pass = passOf(model);
+    const delivery = deliveryOf(model);
     this.passer = this.#runnerOf(passerOf(model)?.id);
-    this.passingFoot = this.passer && pass ? passingFootOf(this.passer.player, pass.time) : null;
+    this.passingFoot = this.passer && delivery && isByFoot(delivery)
+      ? passingFootOf(this.passer.player, delivery.time) : null;
   }
 
   #runnerOf(id: string | undefined): Runner | undefined {

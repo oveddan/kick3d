@@ -3,7 +3,8 @@
   "private": true,
   "scripts": {
     "build": "tsc && vite build && vite build --mode story",
-    "typecheck": "tsc --noEmit && tsc -p tsconfig.react.json",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.react.json && tsc -p tsconfig.tests.json",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./tests/explorer/page_in_node.ts --test 'tests/explorer/*.test.ts'",
     "watch": "tsc --watch --preserveWatchOutput"
   },
   "devDependencies": {

@@ -10,6 +10,7 @@ import json
 import os
 import sys
 from datetime import date
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -27,7 +28,7 @@ READER_BY_KIND = {"live run": live_run, "built offline": offline_scene}
 def main() -> None:
     """Writes the files that were asked for."""
     for source in chosen_sources(sys.argv[1:]):
-        write_scene(source, convert(source))
+        write_scene(source.file, convert(source))
         print("written", source.file.name, source.file.stat().st_size, "bytes")
 
 
@@ -68,14 +69,14 @@ def with_fit(parts: dict[str, Any], seen_joints: dict[str, Any]) -> list[View]:
     ]
 
 
-def write_scene(source: Source, scene: Scene) -> None:
+def write_scene(file: Path, scene: Scene) -> None:
     """Writes a scene without faults; the page never sees half a file, as it is moved in place."""
     problems = problems_with(scene)
     if problems:
-        raise SystemExit(f"{source.name} not written: " + "; ".join(problems))
-    unfinished = source.file.with_suffix(".unfinished")
+        raise SystemExit(f"{file.stem} not written: " + "; ".join(problems))
+    unfinished = file.with_suffix(".unfinished")
     unfinished.write_text(json.dumps(scene, ensure_ascii=False, allow_nan=False))
-    os.replace(unfinished, source.file)
+    os.replace(unfinished, file)
 
 
 if __name__ == "__main__":

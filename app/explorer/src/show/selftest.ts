@@ -71,7 +71,7 @@ function drawFreeView(
     for (const viewpoint of world.viewpoints()) {
       const camera = cameraOfRig({ ...viewpoint, ...FREE_LENS });
       drawGround(context, camera, { solidity: 1, showsLines: true });
-      drawStands(context, camera, stands.at(time, model.angles));
+      drawStands(context, camera, stands.at(time, model.angles), { showsNames: true });
       drawAction(context, camera, things, { solidity: 1, smallestBall: 1 });
     }
   }

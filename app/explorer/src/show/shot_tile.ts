@@ -4,6 +4,7 @@ import { CloseUp, NO_ZOOM, wantedZoom } from './close_up.js';
 import { looseText } from './fit_check.js';
 import { MediaFollower } from './media_follower.js';
 import { drawingOn, element, markPressed } from './page_parts.js';
+import { isInFootage } from './played_span.js';
 import type { ReplayClock } from './replay_clock.js';
 import { watchShownFrame } from './shown_frame.js';
 import type { ShownFrame } from './shown_frame.js';
@@ -131,9 +132,8 @@ export class ShotTile {
 
   // Whether the video shows a picture of this shot: while it loads, it stands at the clip's start.
   #hasPicture(): boolean {
-    const { firstFrame, lastFrame } = this.angle;
     return this.video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA
-      && this.shown.number >= firstFrame && this.shown.number <= lastFrame;
+      && isInFootage(this.angle, this.shown.number);
   }
 
   // Returns why the tile shows no pose just now, or ''.

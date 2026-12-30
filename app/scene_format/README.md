@@ -6,6 +6,7 @@ One JSON file for one goal: the players in 3D, the ball, and the cameras to draw
 pipeline/workflow/.venv/bin/python -B app/scene_format/convert.py --all     # rebuild every file from its source
 pipeline/workflow/.venv/bin/python -B app/scene_format/convert.py k3d-pulisic
 pipeline/workflow/.venv/bin/python -B app/scene_format/add_toes.py k3d-yamal-all   # offline scenes: find the toes, then rebuild the file
+pipeline/workflow/.venv/bin/python -B app/scene_format/make_examples.py    # the scenes of the demo page's menu
 pipeline/workflow/.venv/bin/python -B app/scene_format/check.py --all       # one line a file; exit status 1 if one is wrong
 pipeline/workflow/.venv/bin/python -B app/scene_format/check.py k3d-pulisic --table
 ```
@@ -14,6 +15,7 @@ Files go to `pipeline/live/out/scenes/k3d-NAME.json` and are not in git. The pag
 
 - **To change the format:** change `fields.py` (the only list of fields; the writer and the checker both use it) and the converter that fills the field, then run `convert.py --all`, `check.py --all` and `example.py`. Raise `FORMAT_VERSION` if a page that reads the old files would break. Never edit an output file.
 - **To add a scene:** add a row to `sources.py`. A live run needs its name and its video. An offline scene needs its file's name and its clip in `pipeline/passer/clip.py`.
+- **An example for the menu of the demo page:** `make_examples.py` writes `example-NAME.json`, a copy of a scene that is there already, with what it lacks filled in from the project's own files: the menu's title, the scorer's name where another scene of the same kick has it, the checked ball speed (`speed_off_foot`, with its plus or minus in `quality.ball.launch.give_ms`) from the scene of the kick alone, and what the ball meets after the shot, by the rules in `pipeline/passer/goal_events.py`. For those rules it also needs the clip's own `pipeline/passer/out_CLIP/clocks.json` (not for Serie A), and it makes that folder, empty, if it is not there. `quality.example` says what was filled in and from where; what a scene has already is never replaced but for that speed and the title. To add one, add a row there and one in `app/explorer/src/show/clip_menu.ts`. Run it again when a source was built again.
 - **Toes of an offline scene:** `add_toes.py NAME` asks the local pose service (port 8782) for them, places them with the scene's own cameras and clocks (`pipeline/passer/toes.py`), and rebuilds the file. The row in `sources.py` names their file: `toes="out_toes/CLIP/toes.json"`. Run it again whenever the scene was built again: `convert.py` leaves out toes that were made for another body, and says so. Answers of the service are kept, so a second run only asks for what is new.
 
 ## Fields
