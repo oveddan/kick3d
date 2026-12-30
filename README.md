@@ -54,6 +54,10 @@ them, so put in your own).
 
 *Step 4: where the four solved cameras stood, and how far each was from the ball.*
 
+![Four cards with the same picture of the bicycle kick, each with the joints one model found: RF-DETR keypoints, Gemini 4 Argon, SAM 3D Body and ViTPose](docs/media/joint-models-compared.png)
+
+*Step 5: the joints from four models on one frame, the side angle at contact. The pipeline uses ViTPose (D).*
+
 ![A 3D figure in mid bicycle kick, with colored lines from four shots meeting at its joints](docs/media/views-meet-in-one-body.png)
 
 *Step 6: lines of sight from four shots meet in one body.*
@@ -93,7 +97,7 @@ name them, and some experiment scripts cannot run without them.
   workspace, your own trained models and your own ids. The ids are in `pipeline/` (`live/ball.py`, `live/joints.py`, `live/sequence.py`,
   `workflows_hosted/`, `workflows_run/`, `workflows_local/engine.py`), `training/` (`pose_finetunes/`, `ball_detector/`), some folders of
   `experiments/`, `app/explorer/src/live/workflow_link.ts` and `tools/keyhelper/keyhelper.py`.
-- **The videos.** They are broadcast footage, so neither the clips nor pictures cut from them are included, except in the GIF above.
+- **The videos.** They are broadcast footage, so neither the clips nor pictures cut from them are included, except in the GIF and the step 5 picture above.
 - **The model weights.** PnLCalib's code and weights are expected in `pipeline/autocam/downloads/`; ViTPose comes from Hugging Face.
 - **A tested setup.** The live chain and the tests use a Python environment at `pipeline/workflow/.venv` that also holds Roboflow's `inference`
   package. No file here lists everything in it. `pyproject.toml` lists only `numpy`, `scipy` and `opencv-python-headless` (Python 3.10 or
