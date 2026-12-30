@@ -73,7 +73,7 @@ events. Scripts that call paid services read their keys from 1Password; `tools/k
 
 ## License
 
-No license has been chosen yet. Until one is added, all rights are reserved.
+MIT: see [LICENSE](LICENSE). It covers the code in this repository. The models and code it calls keep their own licenses, listed below.
 
 ## Third-party models and code
 
