@@ -74,6 +74,9 @@ experiments/camera/flow/cache/
 *.glb
 *.zip
 *.gif
+# except the pictures the README shows
+!docs/media/*.gif
+!docs/media/*.png
 
 # arrays of numbers, rebuilt by the scripts
 *.npz
