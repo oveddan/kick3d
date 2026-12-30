@@ -14,7 +14,7 @@ const LONGEST_BRIDGE_SECONDS = 0.4; // between the good instants on either side 
 
 // Everything the page can be told in its address, and what holds when it is not told.
 // Change a default here and nowhere else. README.md beside this file explains each one.
-const DEFAULTS = {
+export const DEFAULTS = {
   run: '', //             the stored run to open
   scene: '', //           the stored scene to open; it wins over `run`. Neither: the first example of the menu
   style: 'new', //        new, or classic: the look the page had before
@@ -103,9 +103,19 @@ let ownDefaults: Partial<SettingValues> = {};
 // Has other defaults hold for the scene on the page. What the address asks for still wins.
 export function useOwnDefaults(defaults: Partial<SettingValues>): void {
   ownDefaults = defaults;
+  const filled = withOwnDefaults(values, defaults, opened);
+  for (const name of keysOf(defaults)) changeSetting(name, filled[name]);
+}
+
+// Returns the values with other defaults, but where the address `asked` says something itself.
+export function withOwnDefaults(
+  given: SettingValues, defaults: Partial<SettingValues>, asked: URLSearchParams,
+): SettingValues {
+  const filled = { ...given };
   for (const [name, value] of entriesOf<Partial<SettingValues>>(defaults)) {
-    if (value !== undefined && (!isAsked(name) || !values[name])) changeSetting(name, value);
+    if (value !== undefined && (!asked.has(name) || !given[name])) filled[name] = value;
   }
+  return filled;
 }
 
 // Whether a switch is on.
@@ -150,10 +160,14 @@ export function addressWith(changed: Partial<SettingValues>): string {
 
 // Returns the address that opens another run or scene, given as {run} or {scene}.
 export function addressOfOther(choice: Readonly<Record<string, string>>): string {
-  // a default of this scene's own kind stays behind
-  const valueToKeep = (name: SettingName) => (
-    values[name] === ownDefaults[name] ? DEFAULTS[name] : values[name]
-  );
-  const kept = KEPT_FOR_NEXT_CLIP.map((name): [string, string] => [name, valueToKeep(name)]);
-  return addressOf([...Object.entries(choice), ...kept]);
+  return addressOf([...Object.entries(choice), ...keptForNextClip(values, ownDefaults)]);
+}
+
+// Returns the settings that go along to another clip. A default of this scene's own kind stays behind.
+export function keptForNextClip(
+  present: SettingValues, defaultsOfScene: Partial<SettingValues>,
+): [name: string, value: string][] {
+  return KEPT_FOR_NEXT_CLIP.map((name) => [
+    name, present[name] === defaultsOfScene[name] ? DEFAULTS[name] : present[name],
+  ]);
 }

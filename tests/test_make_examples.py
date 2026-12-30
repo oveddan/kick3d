@@ -15,7 +15,8 @@ import check  # noqa: E402
 import make_examples  # noqa: E402
 from make_examples import EXAMPLES, Example, make_example  # noqa: E402
 
-EXAMPLE = Example("example-made-up", "Made up: a shot", scene="move", kick="kick", passer_clip="none")
+EXAMPLE = Example(
+    "example-made-up", "Made up: a shot", scene="move", kick="kick", passer_clip="none", names_from="named")
 CHECKED = dict(metres_per_second=20.0, verdict="good", show=True, why=[])
 UNCHECKED = dict(metres_per_second=21.0, verdict=None, show=False, why=["not checked"])
 LAUNCH = dict(speed_ms=20.0, give_ms=0.8)
@@ -58,7 +59,7 @@ def test_what_is_missing_is_filled_in(move: dict, kick: dict, named: dict) -> No
     assert made["ball"]["speed_off_foot"] == CHECKED
     assert made["quality"]["ball"]["launch"]["give_ms"] == LAUNCH["give_ms"]
     assert made["quality"]["note"] == "kept"
-    assert len(made["made"]["by_hand"]) == 1  # the name
+    assert made["made"]["by_hand"] == ["The scorer's name is from named."]
     assert move == before
 
 

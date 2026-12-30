@@ -4,7 +4,11 @@
 velocity; which of them a clip can have is in clip.py (`ball_events`). "goal line" is where the ball's path
 passes it, and only if that is clearly inside the goal (pipeline/whole_move/ball_flight.py).
 
-Prints {"events": [{"name", "t"}, ...]} in order of time. Nothing is written and no picture is looked at.
+Prints {"events": [{"name", "t"}, ...]} in order of time. No file is written and no picture is looked at.
+
+Needs more than the scene, as window_net.py loads the clocks of the clip's views: out_CLIP/clocks.json, which
+window_clocks.py writes (not for Serie A). The clip's folder, out_CLIP/ or out/ for Serie A, is made if it
+is not there (shared.py).
 
     KICK3D_CLIP=pulisic pipeline/workflow/.venv/bin/python -B pipeline/passer/goal_events.py SCENE_FILE
 """

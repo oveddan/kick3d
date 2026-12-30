@@ -6,6 +6,9 @@ Each is a copy of a scene that is there already, with what that scene lacks fill
 own files: the title of the menu, the scorer's name, the checked speed of the ball off the shot, and what
 the ball meets after it. The scenes that are read are never changed, nothing is guessed, and a second run
 writes the same files. What was filled in, and from where, is in the file under `quality.example`.
+
+Besides the scenes it needs what pipeline/passer/goal_events.py needs: the clip's
+clocks.json in its folder under pipeline/passer/ (not for Serie A). That folder is made if it is not there.
 """
 import json
 import os
@@ -92,8 +95,7 @@ def make_example(
     players, new_names = fill_names(scene["players"], named["players"] if named else [])
     events, new_events = fill_events(scene["events"], found)
     ball, launch = checked_ball(scene, kick)
-    by_hand = [
-        f"The name of the {role} was typed in, after the project's owner had confirmed it." for role in new_names]
+    by_hand = [f"The {role}'s name is from {example.names_from}." for role in new_names]
     notes = dict(
         made_from=example.scene,
         ball_speed_from=example.kick if launch else None,
