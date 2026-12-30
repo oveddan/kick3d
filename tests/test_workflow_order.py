@@ -112,7 +112,9 @@ class FakeWorkflows:
     def answer_kick3d_contact_exact(self, shot: int, _: Any) -> Any:
         if shot == SHOT_WITHOUT_CONTACT:
             return dict(frame=None, confidence=0, kicker_box=None, why="no contact seen")
-        return dict(frame=100 * shot + 42, confidence=1, kicker_box=[shot, 0, 1, 1], why=None)
+        box = [shot, 0, 1, 1]
+        return dict(frame=100 * shot + 42, confidence=1, kicker_box=box, why=None,
+                    boxes_seen=dict(six_frames=[], contact_frame=[100 * shot + 42, box]))
 
     def answer_contact_to_camera(self, shot: int, inputs: Any) -> Any:
         accepted = shot != SHOT_WITHOUT_CAMERA
@@ -743,6 +745,49 @@ def test_vitpose_draws_the_joints_or_our_model_does(
     assert all((event["pose_note"] is None) == vitpose_answers for event in joints)
     boxes = {event["shot"]: event["kicker_box"] for event in run.events("contact")}
     assert boxes[0] == [0, 0, 1, 1] and boxes[SHOT_WITHOUT_CONTACT] is None
+    seen = {event["shot"]: event.get("boxes_seen") for event in run.events("contact")}
+    assert seen[1] == dict(six_frames=[], contact_frame=[142, [1, 0, 1, 1]])
+
+
+def test_joints_of_nobody_are_no_kicker() -> None:
+    """The middle one of the confidences decides. Without any there is nothing to judge by."""
+    limit = runner.LEAST_CONFIDENCE_OF_KICKER
+    assert runner.is_kicker(dict(conf=[limit] * 17))
+    assert not runner.is_kicker(dict(conf=[limit - 0.01] * 17))
+    assert not runner.is_kicker(dict(conf=[0.9, 0.9, 0.1, 0.1, 0.1]))
+    assert runner.is_kicker(dict(conf=[]))
+
+
+@pytest.mark.parametrize("chain_class", [runner.KickChain, runner.EarlyKickChain,
+                                         runner.PerShotKickChain])
+def test_a_view_in_which_the_kicker_was_not_found_feeds_no_3d(
+        tmp_path: Path, chain_class: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+    """ViTPose draws somebody on empty grass in one shot. The page is told, and gets no joints."""
+    empty = SHOTS_WITH_VIEW[1]
+
+    def joints(_: Any, __: Any, inputs: Any) -> Any:
+        confidence = 0.04 if inputs["view"]["shot"] == empty else 0.8
+        return dict(people=[dict(xy=[[1, 1]] * 17, conf=[confidence] * 17)])
+
+    def body(_: Any, __: Any, inputs: Any) -> Any:
+        rows = [dict(shot=view["shot"], used=bool(view["people"]), why=None)
+                for view in inputs["views"]]
+        return dict(body=dict(A_GOOD_BODY, views=rows))
+
+    monkeypatch.setattr(runner, "VITPOSE_DRAWS", True)
+    monkeypatch.setattr(FakeWorkflows, "answer_contact_joints", joints)
+    monkeypatch.setattr(FakeWorkflows, "answer_kick3d_body", body)
+    run = RunInBackground(tmp_path / "run", chain_class, [])
+    run.job.result(LONGEST_WAIT)
+    event_by_shot = {event["shot"]: event for event in run.events("joints")}
+    assert event_by_shot[empty]["xy"] is None
+    assert event_by_shot[empty]["why"] == runner.KICKER_NOT_FOUND
+    assert event_by_shot[empty]["conf"] == [0.04] * 17
+    assert event_by_shot[0]["xy"] and event_by_shot[0]["why"] is None
+    assert run.workflows.views_of_motion == [0, 2]
+    rows = {row["shot"]: row for row in run.events("body3d")[-1]["views"]}
+    assert (rows[empty]["used"], rows[empty]["why"]) == (False, runner.KICKER_NOT_FOUND)
+    assert rows[0]["used"]
 
 
 @pytest.mark.parametrize("ours_kicks", [True, False])

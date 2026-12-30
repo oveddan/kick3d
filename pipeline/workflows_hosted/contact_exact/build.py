@@ -20,16 +20,20 @@ def exact():
     blocks = [make("KickerFrames", "Six frames on one picture, and the question where the kicker is.", {}, "run_boxes"),
               make("SearchSheet", "24 frames spread over the stretch, cropped on the kicker, on one numbered sheet.", {"boxes_answer": {}}, "run_search"),
               make("LastSheet", "The 24 consecutive frames round the tile named on the first sheet.", {"boxes_answer": {}, "search_answer": {}}, "run_last"),
-              b.ours("ExactContact", "The contact frame's number and the kicker's box there.", {n: {} for n in ("numbers", "boxes_answer", "search_answer", "last_answer")},
-                     {"frame": "integer", "confidence": "float", "kicker_box": "list_of_values", "why": "string"}, c, "run_contact")]
+              b.ours("KickerPicture", "The contact frame round the kick, and the question where the kicker is in it.",
+                     {"frames": one, **{n: {} for n in ("boxes_answer", "search_answer", "last_answer", "words")}}, {**both, "window": "list_of_values"}, c, "run_kicker", output_dimensionality_offset=-1),
+              b.ours("ExactContact", "The contact frame's number and the kicker's box there.", {n: {} for n in ("numbers", "boxes_answer", "search_answer", "last_answer", "kicker_answer", "window")},
+                     {"frame": "integer", "confidence": "float", "kicker_box": "list_of_values", "why": "string", "boxes_seen": "dictionary"}, c, "run_contact")]
     answers = {"boxes_answer": "$steps.find_kicker.output"}
+    named = {**answers, "search_answer": "$steps.search.output", "last_answer": "$steps.last_look.output"}
     given = {"frames": "$inputs.frames", "words": "$inputs.words"}
     return b.workflow([{"type": "WorkflowImage", "name": "frames"}, {"type": "WorkflowParameter", "name": "numbers"}, {"type": "WorkflowParameter", "name": "words", "default_value": ""}], blocks,
                       [b.step("KickerFrames", "kicker_frames", **given), b.gemini("find_kicker", "$steps.kicker_frames.picture", "$steps.kicker_frames.prompt", 6000),
                        b.step("SearchSheet", "search_sheet", **given, **answers), b.gemini("search", "$steps.search_sheet.picture", "$steps.search_sheet.prompt", 6000),
                        b.step("LastSheet", "last_sheet", **given, **answers, search_answer="$steps.search.output"), b.gemini("last_look", "$steps.last_sheet.picture", "$steps.last_sheet.prompt", 6000),
-                       b.step("ExactContact", "contact", numbers="$inputs.numbers", **answers, search_answer="$steps.search.output", last_answer="$steps.last_look.output")],
-                      {**{n: "$steps.contact." + n for n in ("frame", "confidence", "kicker_box", "why")}, "search_sheet": "$steps.search_sheet.picture", "last_sheet": "$steps.last_sheet.picture"})
+                       b.step("KickerPicture", "kicker_picture", **given, **named), b.gemini("find_kicker_at_contact", "$steps.kicker_picture.picture", "$steps.kicker_picture.prompt", 6000),
+                       b.step("ExactContact", "contact", numbers="$inputs.numbers", **named, kicker_answer="$steps.find_kicker_at_contact.output", window="$steps.kicker_picture.window")],
+                      {**{n: "$steps.contact." + n for n in ("frame", "confidence", "kicker_box", "why", "boxes_seen")}, "search_sheet": "$steps.search_sheet.picture", "last_sheet": "$steps.last_sheet.picture", "kicker_picture": "$steps.kicker_picture.picture"})
 
 
 if __name__ == "__main__":

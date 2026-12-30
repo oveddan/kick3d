@@ -53,7 +53,7 @@ const NEEDS: Readonly<Partial<Record<string, Needs>>> = {
   pick: { shot: isShot, picked: isFlag, why: orMissing(isText), kind: orMissing(isText), description: orMissing(isText) },
   contact: { shot: isShot, frame: orNull(isNumber), box: orMissing(isPoint), kicker_box: orMissing(isPoint), why: isReason },
   camera: { shot: isShot, frame: orNull(isNumber), accepted: isFlag, camera: orMissing(isFields), why: isReason, markings: orMissing(listOf(having({ name: isText, points: listOf(isPoint) }))), markings_frame: orMissing(isNumber) },
-  joints: { shot: isShot, xy: orMissing(isJoints), frames: orMissing((frames) => isFields(frames) && Object.values(frames).every(isJoints)), crop: orMissing(isPoint), why: isReason },
+  joints: { shot: isShot, xy: orMissing(isJoints), frames: orMissing((frames) => isFields(frames) && Object.values(frames).every(isJoints)), conf: orMissing(listOf(isNumber)), crop: orMissing(isPoint), why: isReason },
   body3d_seq_started: {},
   body3d_solved: { ...MOTION, before: isFields, placed_by_body: listOf(listOf(isFlag)) },
   body_solver_failed: { why: isReason },

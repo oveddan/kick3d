@@ -1,5 +1,6 @@
 // How far each shot got through the steps, and why it stopped where it did.
 import type { ContactEvent } from './live_events.js';
+import { KICKER_NOT_FOUND } from './kicker_found.js';
 import { isKickOver, newest3d, viewsUsed } from './run_facts.js';
 import type { Run } from './run_model.js';
 import { whyNoLabel } from './step_words.js';
@@ -69,7 +70,7 @@ function trackFromContact(run: Run, shot: number, contact: ContactEvent, way: Wa
   if (!camera.event.accepted) return way.stopped(`missed${unsure}`, plainReason(camera.event.why, CAMERA_WORDS) || 'not solved');
   way.add({ look: found, words: 'solved' });
   if (hasJoints === undefined) return way.waiting(`solved${unsure}`, unsure);
-  if (!hasJoints) return way.stopped(`missed${unsure}`, 'none found');
+  if (!hasJoints) return way.stopped(`missed${unsure}`, KICKER_NOT_FOUND);
   way.add(jointsDone);
   const late = run.late.get(shot);
   return late === undefined ? trackInto3d(run, shot, way, found, unsure) : way.stopped(`missed${unsure}`, lateWords(late));

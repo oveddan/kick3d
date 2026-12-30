@@ -154,6 +154,7 @@ export interface JointsEvent extends Stamped, Toes<Pixel> {
   readonly frame?: number | null;
   readonly xy?: PictureJoints | null;
   readonly frames?: Readonly<Record<string, PictureJoints>>;
+  readonly conf?: readonly number[] | null; // of each joint in xy, 0 to 1
   readonly crop?: Box | null;
   readonly pose_name?: string;
   readonly seconds?: number;

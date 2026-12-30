@@ -3,6 +3,7 @@ import type { Box, BodyEvent, CameraEvent, ContactEvent, MotionEvent } from './l
 import type { Run } from './run_model.js';
 import type { ExplainedStep, StepName } from './step_table.js';
 import { STEPS } from './step_table.js';
+import { KICKER_NOT_FOUND } from './kicker_found.js';
 import { inPlainWords, LEFT_OUT_WORDS } from './wording.js';
 import { present } from '../show/type_helpers.js';
 
@@ -182,7 +183,8 @@ export function viewsUsed(run: Run, latest: MotionEvent | BodyEvent | null = new
   const leftOut = solvedCameras(run).flatMap(({ shot }) => {
     const itsView = views.find((candidate) => candidate.shot === shot);
     if (itsView?.used || (!itsView && (latest.provisional || run.late.has(shot)))) return []; // not looked at yet, or not at all
-    return [{ shot, why: itsView?.why ? inPlainWords(itsView.why, LEFT_OUT_WORDS) : 'no joints found' }];
+    const isKickerMissing = run.jointsFound.get(shot) === false || !itsView?.why;
+    return [{ shot, why: isKickerMissing ? KICKER_NOT_FOUND : inPlainWords(itsView.why, LEFT_OUT_WORDS) }];
   });
   return { used: views.filter((candidate) => candidate.used).length, leftOut };
 }

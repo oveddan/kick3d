@@ -7,6 +7,7 @@ import json
 import re
 from collections.abc import Callable
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 import cv2
@@ -453,24 +454,62 @@ def tile_named(tile: int | None) -> str:
 
 def test_exact_contact_goes_from_tiles_to_a_picture_and_a_box() -> None:
     """47 pictures. The six for the boxes are 0, 9, 18, 28, 37, 46 (3 rows of 2 tiles); the 24 of
-    the search are every second one. Without one of the three answers there is no picture."""
+    the search are every second one. Without one of the answers there is no picture."""
     block = block_alone("kick3d-contact-exact", "contact")
     # he goes from 0.2..0.4 to 0.4..0.6 of the width of his tile
     boxes = [None, None, [400, 100, 600, 200], [400, 700, 600, 800], None, None]
     # tile 12 of the search is picture 22; the last sheet then starts 13 before it, at 9; its tile
     # 15 is picture 23, half-way from 18 to 28
     given = dict(numbers=list(range(100, 147)), boxes_answer=json.dumps(dict(boxes=boxes)),
-                 search_answer=tile_named(12), last_answer=tile_named(15))
+                 search_answer=tile_named(12), last_answer=tile_named(15),
+                 # the large picture is the upper 4/5 of what was asked about, and shows the right
+                 # half of the frame from a quarter down to three quarters
+                 kicker_answer=json.dumps(dict(box=[400, 200, 600, 400])),
+                 window=[500, 250, 500, 500])
+    six_frames = [[100, None], [109, None], [118, [200, 200, 800, 400]],
+                  [128, [200, 400, 800, 600]], [137, None], [146, None]]
+    kicker_box = [500, 600, 625, 700]
     assert_same(run_one_row(block, **given),
-                dict(frame=123, confidence=0.8, kicker_box=[200, 300, 800, 500], why=None))
+                dict(frame=123, confidence=0.8, kicker_box=kicker_box, why=None,
+                     boxes_seen=dict(six_frames=six_frames, contact_frame=[123, kicker_box])))
 
     failures = (
         (dict(boxes_answer="{}"), "the kicker was not found"),
         (dict(search_answer=tile_named(None)), "no contact seen in the stretch"),
-        (dict(last_answer=tile_named(None)), "no contact seen in the consecutive frames"))
+        (dict(last_answer=tile_named(None)), "no contact seen in the consecutive frames"),
+        # the boxes of the frames on both sides are there, and still none is made up from them
+        (dict(kicker_answer='{"box": null}'), "the kicker was not found on the contact frame"),
+        # in the row of small pictures
+        (dict(kicker_answer='{"box": [850, 200, 950, 400]}'),
+         "the kicker was not found on the contact frame"))
     for change, why in failures:
         answer = run_one_row(block, **dict(given, **change))
         assert (answer["frame"], answer["kicker_box"], answer["why"]) == (None, None, why)
+    assert answer["boxes_seen"] == dict(six_frames=six_frames, contact_frame=[123, None])
+
+
+@pytest.mark.parametrize("place", [0, 23, 46])
+def test_the_kicker_is_asked_about_on_the_contact_frame_itself(place: int) -> None:
+    """Every picture has its own shade: the large one is the contact frame, the small ones are from
+    before and after it, as far as there are any. The window stays inside the picture."""
+    block = next(block for block in load_definition("kick3d-contact-exact")["dynamic_blocks_definitions"]
+                 if block["manifest"]["block_type"] == "KickerPicture")
+    picture_made = SimpleNamespace(copy_and_replace=lambda origin_image_data, numpy_image: numpy_image)
+    namespace: Namespace = dict(np=np, cv2=cv2, json=json, re=re, WorkflowImageData=picture_made)
+    exec(compile(block["code"]["run_function_code"], "kicker picture", "exec"), namespace)
+    # the last sheet names a tile whose frame is this one
+    namespace["_named_place"] = lambda *_: (place, 0.8, None)
+    frames = [SimpleNamespace(numpy_image=np.full((1080, 1920, 3), 5 * shade, np.uint8))
+              for shade in range(47)]
+    boxes = json.dumps(dict(boxes=[[900, 900, 1000, 1000]] * 6))
+    answer = namespace["run_kicker"](None, frames, boxes, "", "", "")
+    assert answer["picture"].shape == (900, 1280, 3)
+    assert answer["picture"][300, 600, 0] == 5 * place
+    around = [min(max(place + away, 0), 46) for away in (-2, -1, 1, 2)]
+    assert [answer["picture"][850, 160 + 320 * tile, 0] for tile in range(4)] == [
+        5 * shade for shade in around]
+    left, top, width, height = answer["window"]
+    assert left >= 0 and top >= 0 and left + width <= 1000 and top + height <= 1000
 
 
 # ---- areas to cut out of a picture
