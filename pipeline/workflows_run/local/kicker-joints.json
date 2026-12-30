@@ -1,0 +1,97 @@
+{
+ "version": "1.0",
+ "inputs": [
+  {
+   "type": "WorkflowParameter",
+   "name": "path"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "view"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "offsets"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "seen"
+  }
+ ],
+ "dynamic_blocks_definitions": [
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "KickerJoints",
+    "description": "The kicker followed from picture to picture, joints and toes in one look each, by ViTPose on this machine.",
+    "inputs": {
+     "path": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "view": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "offsets": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "seen": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     }
+    },
+    "outputs": {
+     "looks": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "list_of_values"
+      ]
+     }
+    },
+    "accepts_empty_values": true
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "import base64\n\n\nimport io\n\n\nfrom typing import Any, TypedDict\n\n\nimport cv2\n\n\nimport numpy as np\n\n\nfrom numpy.typing import NDArray\n\n\nFrameNumber = int\n\n\nOffset = int\n\n\nKickerJoints = tuple[NDArray[np.float64], NDArray[np.float64]]\n\n\nBox = Any\n\n\nCamera = dict[str, Any]\n\n\nBlockOutput = dict[str, Any]\n\n\nclass Person(TypedDict, total=False):\n    \"\"\"Somebody the pose model saw.\"\"\"\n\n    xy: list[list[float]]  # 17 joints, x then y, in pixels of the picture or crop he was seen in\n    conf: list[float]  # 17 confidences\n    score: float\n    turn: int\n\n\nclass Look(TypedDict):\n    \"\"\"What the pose model saw in one crop.\"\"\"\n\n    offset: Offset\n    corner: list[int]  # where the crop's top left lies in the whole picture\n    expected: list[float]  # the box the kicker was expected in\n    people: list[Person]\n\n\nclass View(TypedDict):\n    \"\"\"One shot with a camera, as `run_view` makes it.\"\"\"\n\n    shot: int\n    contact: FrameNumber\n    range: list[FrameNumber]  # first and last frame of the shot\n    camera: Camera  # of the contact picture\n    score: float  # of that camera\n    box: list[float]\n\n\nANKLES = slice(15, 17)\n\n\ndef _as_plain_values(value: Any) -> Any:\n    \"\"\"Any value with numpy arrays and numbers made plain, keys made text, and nan made None.\"\"\"\n    if isinstance(value, dict):\n        return {str(key): _as_plain_values(item) for key, item in value.items()}\n    if isinstance(value, (list, tuple, set)):\n        return [_as_plain_values(item) for item in value]\n    if isinstance(value, np.ndarray):\n        return _as_plain_values(value.tolist())\n    number = value.item() if isinstance(value, np.generic) else value\n    is_nan = isinstance(number, float) and number != number\n    return None if is_nan else number\n\n\ndef _own_feet(person: Person) -> dict[str, Any]:\n    \"\"\"His toes and ankles in the form of live/joints.py `toes`.\"\"\"\n    return dict(toes=person[\"toes\"], conf=person[\"toe_conf\"], ankles=person[\"xy\"][ANKLES])\n\n\ndef run_kicker_joints(\n    self, path: str, view: View, offsets: list[Offset], seen: list[Look]\n) -> BlockOutput:\n    \"\"\"The kicker followed from picture to picture, both ways from contact (live/sequence.py).\n\n    ViTPose draws whoever is in the box it is given, so each box comes from the picture before.\n    offsets: the pictures to look at. seen: earlier looks, which are not asked for again.\n    Returns the new `looks`, none for a picture in which nobody could be him. His toes stay in the\n    held shot, where `run_view_toes` finds them.\n    \"\"\"\n    from concurrent.futures import ThreadPoolExecutor\n    import joints as joints_module\n    import kit\n    import sequence\n    held_shot = kit.view(path, view)\n    people = {look[\"offset\"]: [dict(person, xy=np.array(person[\"xy\"], float),\n                                    conf=np.array(person[\"conf\"], float))\n                               for person in look[\"people\"]] for look in seen}\n    boxes = {}  # of the pictures asked about now\n\n    def look(offset: Offset, box: list[float]) -> dict[str, list[Person]]:\n        \"\"\"Who is in the box, asked once a picture.\"\"\"\n        if offset not in people:\n            people[offset], boxes[offset] = kit.look_at_person(held_shot.keep[offset], box), box\n        return {\"people\": people[offset]}\n\n    def follow(way: list[Offset], box: Box, joints: Any) -> dict[Offset, KickerJoints]:\n        \"\"\"His joints in these pictures, outwards. `look` gets the offset in place of a picture.\"\"\"\n        return sequence.follow({offset: offset for offset in way}, way, box, joints, look)[0]\n\n    outwards = sorted({*offsets, *people}, key=abs)\n    found = follow([offset for offset in outwards if offset == 0], view[\"box\"], None)\n    start_box, start_joints = view[\"box\"], None\n    if 0 in found:\n        start_box, start_joints = sequence.around(*found[0]), found[0][0]\n    both_ways = [[offset for offset in outwards if offset * side > 0] for side in (-1, 1)]\n    with ThreadPoolExecutor(len(both_ways)) as pool:\n        for found_one_way in pool.map(lambda way: follow(way, start_box, start_joints), both_ways):\n            found.update(found_one_way)\n    looks = []\n    for offset in sorted(set(found) & set(boxes)):\n        kicker = next(person for person in people[offset] if person[\"xy\"] is found[offset][0])\n        held_shot.toes[offset] = joints_module.own_toes(*found[offset], _own_feet(kicker))\n        looks.append(dict(offset=offset, corner=[0, 0], expected=boxes[offset], people=[kicker]))\n    return {\"looks\": _as_plain_values(looks)}\n",
+    "run_function_name": "run_kicker_joints",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "from roboflow_workflows.execution_engine.entities.base import WorkflowImageData, ImageParentMetadata"
+    ]
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": "KickerJoints",
+   "name": "step",
+   "path": "$inputs.path",
+   "view": "$inputs.view",
+   "offsets": "$inputs.offsets",
+   "seen": "$inputs.seen"
+  }
+ ],
+ "outputs": [
+  {
+   "type": "JsonField",
+   "name": "looks",
+   "selector": "$steps.step.looks"
+  }
+ ]
+}

@@ -1,0 +1,150 @@
+{
+ "version": "1.0",
+ "inputs": [
+  {
+   "type": "WorkflowImage",
+   "name": "image"
+  }
+ ],
+ "dynamic_blocks_definitions": [
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "LookAtBatch",
+    "description": "Looks at many frames of a video in one call.",
+    "inputs": {
+     "pictures": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "step_output"
+      ]
+     },
+     "frame_numbers": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "step_output"
+      ]
+     }
+    },
+    "outputs": {
+     "seen": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "dictionary"
+      ]
+     }
+    }
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "\"\"\"The Python block of batched_stream.py: looks at many frames of a video in one call.\n\nNot imported by the Workflow: batched_stream.py puts this text into the definition, and Roboflow's\nsandbox runs it.\n\"\"\"\nimport os\nimport time\nfrom typing import Any\n\nimport cv2\nimport numpy as np\n\n\ndef look_at_batch(self: object, pictures: list[bytes], frame_numbers: list[int]) -> dict[str, dict]:\n    \"\"\"Decodes every picture of the batch and says what came.\n\n    pictures: JPEGs, newest first, as the image_stack step gives them.\n    frame_numbers: the number of each picture's frame, newest first; the worker counts from 1.\n    Returns {\"seen\": {frames: the numbers, oldest first, is_consecutive, brightness: the mean of\n    each decoded picture (0 to 255), oldest first, picture_size: [height, width], jpeg_bytes: of all\n    pictures together, ms: milliseconds this took, region}}. Raises if a picture does not decode or\n    the two lists are not equally long.\n    \"\"\"\n    start = time.time()\n    if len(pictures) != len(frame_numbers):\n        raise ValueError(\"%d pictures but %d numbers\" % (len(pictures), len(frame_numbers)))\n    decoded = [decode(jpeg) for jpeg in reversed(pictures)]\n    numbers = list(reversed(frame_numbers))\n    return {\"seen\": {\n        \"frames\": numbers,\n        \"is_consecutive\": numbers == list(range(numbers[0], numbers[0] + len(numbers))),\n        \"brightness\": [round(float(picture.mean()), 3) for picture in decoded],\n        \"picture_size\": list(decoded[0].shape[:2]),\n        \"jpeg_bytes\": sum(len(jpeg) for jpeg in pictures),\n        \"ms\": round(1000 * (time.time() - start), 2),\n        \"region\": os.environ.get(\"MODAL_REGION\")}}\n\n\ndef decode(jpeg: bytes) -> Any:\n    \"\"\"The picture of a JPEG: an array of height x width x 3, blue-green-red.\"\"\"\n    picture = cv2.imdecode(np.frombuffer(jpeg, np.uint8), cv2.IMREAD_COLOR)\n    if picture is None:\n        raise ValueError(\"a picture of the batch does not decode\")\n    return picture\n",
+    "run_function_name": "look_at_batch",
+    "imports": [
+     "import cv2",
+     "import numpy as np"
+    ]
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": "roboflow_core/image_preprocessing@v1",
+   "name": "small",
+   "image": "$inputs.image",
+   "task_type": "resize",
+   "width": 320,
+   "height": 180
+  },
+  {
+   "type": "roboflow_core/image_stack@v1",
+   "name": "pictures",
+   "image": "$steps.small.image",
+   "stack_size": 64
+  },
+  {
+   "type": "roboflow_core/property_definition@v1",
+   "name": "number",
+   "data": "$inputs.image",
+   "operations": [
+    {
+     "type": "ExtractFrameMetadata",
+     "property_name": "frame_number"
+    }
+   ]
+  },
+  {
+   "type": "roboflow_core/buffer@v1",
+   "name": "numbers",
+   "data": "$steps.number.output",
+   "length": 64,
+   "pad": false
+  },
+  {
+   "type": "roboflow_core/continue_if@v1",
+   "name": "is_batch_full",
+   "condition_statement": {
+    "type": "StatementGroup",
+    "statements": [
+     {
+      "type": "BinaryStatement",
+      "left_operand": {
+       "type": "DynamicOperand",
+       "operand_name": "frame",
+       "operations": [
+        {
+         "type": "ExtractFrameMetadata",
+         "property_name": "frame_number"
+        },
+        {
+         "type": "Divide",
+         "other": 64
+        }
+       ]
+      },
+      "comparator": {
+       "type": "(Number) =="
+      },
+      "right_operand": {
+       "type": "DynamicOperand",
+       "operand_name": "frame",
+       "operations": [
+        {
+         "type": "ExtractFrameMetadata",
+         "property_name": "frame_number"
+        },
+        {
+         "type": "Divide",
+         "other": 64
+        },
+        {
+         "type": "NumberRound",
+         "decimal_digits": 0
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "evaluation_parameters": {
+    "frame": "$inputs.image"
+   },
+   "next_steps": [
+    "$steps.look"
+   ]
+  },
+  {
+   "type": "LookAtBatch",
+   "name": "look",
+   "pictures": "$steps.pictures.frames",
+   "frame_numbers": "$steps.numbers.output"
+  }
+ ],
+ "outputs": [
+  {
+   "type": "JsonField",
+   "name": "seen",
+   "selector": "$steps.look.seen"
+  }
+ ]
+}

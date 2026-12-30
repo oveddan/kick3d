@@ -1,0 +1,138 @@
+{
+ "version": "1.0",
+ "inputs": [
+  {
+   "type": "WorkflowImage",
+   "name": "search_sheet"
+  },
+  {
+   "type": "WorkflowImage",
+   "name": "last_sheet"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "search_question"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "last_question"
+  }
+ ],
+ "dynamic_blocks_definitions": [],
+ "steps": [
+  {
+   "type": "roboflow_core/decision_model@v1",
+   "name": "search",
+   "media": "$inputs.search_sheet",
+   "model_version": "gemini-decision-2",
+   "question_type": "choice",
+   "question": "$inputs.search_question",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "none of these"
+   ],
+   "api_key": "rf_key:account"
+  },
+  {
+   "type": "roboflow_core/decision_model@v1",
+   "name": "last_look",
+   "media": "$inputs.last_sheet",
+   "model_version": "gemini-decision-2",
+   "question_type": "choice",
+   "question": "$inputs.last_question",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "none of these"
+   ],
+   "api_key": "rf_key:account"
+  }
+ ],
+ "outputs": [
+  {
+   "type": "JsonField",
+   "name": "search_choice",
+   "selector": "$steps.search.choice"
+  },
+  {
+   "type": "JsonField",
+   "name": "search_probability",
+   "selector": "$steps.search.probability"
+  },
+  {
+   "type": "JsonField",
+   "name": "search_probabilities",
+   "selector": "$steps.search.probabilities"
+  },
+  {
+   "type": "JsonField",
+   "name": "search_error_status",
+   "selector": "$steps.search.error_status"
+  },
+  {
+   "type": "JsonField",
+   "name": "last_look_choice",
+   "selector": "$steps.last_look.choice"
+  },
+  {
+   "type": "JsonField",
+   "name": "last_look_probability",
+   "selector": "$steps.last_look.probability"
+  },
+  {
+   "type": "JsonField",
+   "name": "last_look_probabilities",
+   "selector": "$steps.last_look.probabilities"
+  },
+  {
+   "type": "JsonField",
+   "name": "last_look_error_status",
+   "selector": "$steps.last_look.error_status"
+  }
+ ]
+}

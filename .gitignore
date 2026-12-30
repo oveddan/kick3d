@@ -1,0 +1,179 @@
+# environments and caches
+.venv/
+pipeline/workflow/.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store
+
+# downloaded match video (large, broadcast footage)
+video/
+
+# pictures cut from the video, rebuilt by scripts
+experiments/first_kick/frames/
+experiments/first_kick/sequence/**/frames/
+experiments/first_kick/sequence/**/crops/
+experiments/first_kick/timing/frames/
+experiments/first_kick/timing/crops_dry/
+
+# keypoint dataset images are broadcast footage: keep private (the check sheet may be tracked)
+training/dataset/**/*.jpg
+!training/dataset/pulisic/*/check.jpg
+
+# Ronaldo pose test set: broadcast footage, keep private; only the label check sheets may be tracked
+training/dataset/ronaldo_test/**/*.jpg
+!training/dataset/ronaldo_test/checks/check_*.jpg
+
+# frozen copy of the v1 demo (has frames cut from the video)
+/v1/
+
+# SAM 3D Body baseline: crops of footage, raw answers and meshes stay local; figures too (rebuilt by scripts)
+experiments/body/baseline/sam3d/out*/
+experiments/body/baseline/sam3d/**/*.jpg
+experiments/body/baseline/sam3d/**/*.png
+pipeline/ronaldo/work/**/*.jpg
+pipeline/ronaldo/work/**/*.png
+
+# cut test set: contact sheets are broadcast footage
+pipeline/step1/testset/sheets/
+
+# pipeline/step1/pick: pictures cut from the footage, rebuilt by scripts
+pipeline/step1/pick/sheets/
+pipeline/step1/pick/out/**/*.jpg
+
+# cut benchmark: raw per-frame model probabilities, rebuilt by pipeline/step1/bench/run_detectors.py
+pipeline/step1/bench/pred/transnetv2_probs/
+
+# outline check: the sheet is cut from broadcast footage
+experiments/checks/outline/*.jpg
+
+# player tracking: pictures cut from the footage, rebuilt by experiments/tracking/pitch/track_pitch.py
+experiments/tracking/pitch/failures.jpg
+experiments/tracking/pitch/identities.jpg
+
+# session key helper: call logs
+tools/keyhelper/log/
+
+# cut benchmark audit: strips are broadcast footage, rebuilt by pipeline/step1/audit/make_strips.py
+pipeline/step1/audit/*.jpg
+
+# optical-flow camera carry: footage pictures and tracked points stay local (drift.jpg is a plain chart)
+experiments/camera/flow/overlay.jpg
+experiments/camera/flow/sheets/
+experiments/camera/flow/cache/
+
+# an earlier local-only history (it holds pictures cut from footage)
+.git-local-history/
+
+# footage and other binaries never go to GitHub: pictures, video, meshes, archives
+*.jpg
+*.jpeg
+*.png
+*.mp4
+*.ply
+*.glb
+*.zip
+*.gif
+
+# arrays of numbers, rebuilt by the scripts
+*.npz
+*.npy
+
+# backups and local working copies
+*backup*/
+multicam_fix/
+inference_pr/
+.wrangler/
+.claude/worktrees/
+training/exp_unlabelled/*_examples/
+
+# accuracy checks: figures and intermediate results, rebuilt by the scripts
+experiments/checks/accuracy/*.jpg
+experiments/checks/accuracy/cache/
+
+# the contact-fixed copy of scene/, rebuilt by: pipeline/workflow/.venv/bin/python -B experiments/contact/contact_frame/toe_in_ball/fix.py
+scene_contact/
+app/explorer/runs/
+pipeline/live/out/
+*/work/
+pipeline/*/work/
+training/pose_finetunes/*/work/
+experiments/*/*/work/
+
+# the contact explainer: pictures from the footage are inside it; rebuilt by app/explorer/build_contact.py
+app/explorer/contact.html
+
+# presentation material
+presentation/
+talk/
+
+# working material
+reviews/
+
+# npm packages (get them again with: npm ci)
+node_modules
+
+# the demo page and the live page as the browser loads them, compiled from app/explorer/src by: npm run build
+app/explorer/show.js
+app/explorer/live.js
+app/explorer/live/*.js
+app/explorer/show/*.js
+experiments/body/body_rig/assets/
+
+# match footage: sheets of frames made for the one-view ball test
+experiments/one_view_ball/sheets/
+# one row a picture, 14 MB of numbers: rebuilt by the scripts
+experiments/one_view_ball/results/pictures.jsonl
+
+# The folders that stood in the root before they moved to pipeline/, app/, training/ and experiments/. Nothing
+# tracked is in them any more, only local files that tools/move_local_data.py has not moved yet.
+/autocam/
+/autocam_rf/
+/ball/
+/ball_detector/
+/ball_model/
+/baseline/
+/body_rig/
+/body_solver/
+/bodyfit/
+/camera/
+/checks/
+/consensus/
+/contact/
+/cuts_cloud/
+/dataset/
+/embeddings/
+/evals/
+/explorer/
+/feetconf/
+/foottest/
+/frames/
+/fresh/
+/heels/
+/labels/
+/live/
+/marks/
+/passer/
+/pitchcam/
+/results/
+/ronaldo/
+/sam3d_confidence/
+/scene_format/
+/sequence/
+/step1/
+/timing/
+/tracking/
+/uncertainty/
+/vitpose/
+/vitpose_wholebody/
+/whole_move/
+/workflow/
+/workflows_hosted/
+/workflows_local/
+/workflows_run/
+/kick_pose_*/
+/experiments/action_recognition/
+/experiments/batched_block/
+/experiments/camera_from_body/
+/experiments/steady_contact/
+/experiments/video_streaming_api/

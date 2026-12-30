@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Made by docs/tools/how_it_runs_activity.py, order normal: change that, not this. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From a video to a 3D scene: activity diagram</title>
+<style>
+/* The palette and type of the demo page's new look (app/explorer/show.css). A slide is one drawing, 1920 by
+   1080, that fits any window. #inside in the address shows the second slide. */
+:root { --bg: #131517; --lane: #1e2225; --line: #5a6268; --ink: #f7f6f2; --dim: #cfd3d5; --accent: #8033eb;
+  --accent-soft: #bd97ff; --yellow: #f5c518;
+  --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+  --text: Barlow, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); }
+svg { position: fixed; inset: 0; width: 100vw; height: 100vh; }
+#inside, body:has(#inside:target) #overview { display: none; }
+#inside:target { display: block; }
+text { fill: var(--ink); font: 400 17px var(--text); }
+.headline { font: 700 44px var(--display); text-transform: uppercase; }
+.corner { font-size: 22px; font-weight: 650; }
+.lane { fill: var(--lane); }
+.lane-head-laptop { fill: #474e53; }
+.lane-head-hosted { fill: var(--accent); }
+.lane-words { font: 700 23px var(--display); letter-spacing: .5px; text-transform: uppercase; }
+.region { fill: none; stroke: var(--yellow); stroke-width: 2.5; stroke-dasharray: 11 7; }
+.region-words { fill: var(--yellow); font-size: 21px; font-weight: 700; }
+.strip { fill: #26292c; stroke: var(--line); stroke-width: 1.5; }
+.strip-title { font-size: 18px; font-weight: 700; }
+.group { fill: #2b3034; }
+.question { font-size: 22px; font-weight: 700; }
+.purpose { fill: var(--dim); font-size: 18px; }
+.hosted { fill: #40216e; stroke: var(--accent-soft); stroke-width: 2; }
+.laptop { fill: #3b4246; stroke: var(--dim); stroke-width: 2; }
+.hosted.light { fill: #2c1b47; stroke: #8a68c4; stroke-width: 1.3; }
+.laptop.light { fill: #1a1d1f; stroke: #8e979c; stroke-width: 1.3; }
+.title { font-size: 20px; font-weight: 700; }
+.light-title { font-size: 17px; font-weight: 600; }
+.words { fill: #e3e5e6; font-size: 17px; }
+.name { fill: var(--ink); font: 500 16px var(--mono); }
+.hosted + .name { fill: #dcc8ff; }
+.time { fill: var(--yellow); font: 600 17px var(--mono); }
+.tag { fill: var(--ink); }
+.tag-words { fill: #131517; font-size: 16px; font-weight: 650; }
+.bar { fill: var(--ink); }
+.flow { fill: none; stroke: #b9c0c4; stroke-width: 2.4; }
+.arrow { marker-end: url(#arrow); }
+.start { fill: var(--ink); }
+.end-ring { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+.end-words { font: 700 28px var(--display); text-transform: uppercase; }
+.link { fill: none; stroke: var(--accent-soft); stroke-width: 1.5; }
+.link-words { fill: #dcc8ff; font-size: 17px; font-weight: 600; }
+a:hover .link, a:focus-visible .link { fill: #40216e; }
+.remark-rule { fill: var(--yellow); }
+.remark-title { font-size: 18px; font-weight: 700; }
+.zero { fill: var(--yellow); font-size: 17px; font-weight: 650; }
+.exit { font-size: 18px; font-weight: 650; }
+.foot { fill: var(--dim); font-size: 17px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="width: 0; height: 0"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b9c0c4"/></marker></defs></svg>
+<svg id="overview" viewBox="0 0 1920 1080" role="img" aria-label="The run from video to 3D scene">
+<rect x="24" y="66" width="928" height="958" rx="6" class="lane"/>
+<rect x="968" y="66" width="928" height="958" rx="6" class="lane"/>
+<path d="M418 134L500 134" class="flow arrow"/>
+<path d="M710 162L710 198Q710 207 719 207L990 207" class="flow arrow"/>
+<path d="M1195 232L1195 248" class="flow arrow"/>
+<path d="M1195 256L1195 272" class="flow arrow"/>
+<path d="M1660 256L1660 272" class="flow arrow"/>
+<path d="M1195 332L1195 348" class="flow arrow"/>
+<path d="M1660 332L1660 348" class="flow arrow"/>
+<path d="M1195 356L1195 372" class="flow arrow"/>
+<path d="M990 402L920 402" class="flow arrow"/>
+<path d="M710 432L710 448" class="flow arrow"/>
+<path d="M860 452L1651 452Q1660 452 1660 461L1660 472" class="flow arrow"/>
+<path d="M710 456L710 493Q710 502 719 502L990 502" class="flow arrow"/>
+<path d="M46 172H1436V336H1888V542H46a14 14 0 0 1 -14 -14V186a14 14 0 0 1 14 -14z" class="region"/>
+<path d="M1195 532L1195 552" class="flow arrow"/>
+<path d="M1660 532L1660 552" class="flow arrow"/>
+<path d="M1195 560L1195 576" class="flow arrow"/>
+<path d="M1660 560L1660 576" class="flow arrow"/>
+<path d="M1195 630L1195 646" class="flow arrow"/>
+<path d="M258 654L258 670" class="flow arrow"/>
+<path d="M760 654L760 673" class="flow arrow"/>
+<path d="M920 697L990 697" class="flow arrow"/>
+<path d="M1250 724L1250 740" class="flow arrow"/>
+<path d="M1850 603L1865 603Q1874 603 1874 612L1874 740" class="flow arrow"/>
+<path d="M1195 748L1195 764" class="flow arrow"/>
+<path d="M258 724L258 830" class="flow arrow"/>
+<path d="M1195 818L1195 830" class="flow arrow"/>
+<rect x="32" y="850" width="1856" height="166" rx="14" class="strip"/>
+<path d="M183 838L183 884" class="flow arrow"/>
+<path d="M318 910L350 910" class="flow arrow"/>
+<path d="M620 910L652 910" class="flow arrow"/>
+<path d="M922 910L990 910" class="flow arrow"/>
+<path d="M1260 910L1290 910" class="flow arrow"/>
+<path d="M1560 910L1590 910" class="flow arrow"/>
+<path d="M318 982L350 982" class="flow arrow"/>
+<path d="M620 982L652 982" class="flow arrow"/>
+<path d="M1720 936L1720 941Q1720 946 1711 946L192 946Q183 946 183 951L183 956" class="flow arrow"/>
+<path d="M922 982L1008 982" class="flow arrow"/>
+<text x="24" y="46" class="headline" text-anchor="start">From a video to a 3D scene</text>
+<text x="1896" y="44" class="corner" text-anchor="end">21 Workflows: 12 hosted, 9 on this laptop</text>
+<rect x="24" y="66" width="928" height="32" rx="6" class="lane-head-laptop"/>
+<text x="488" y="90" class="lane-words" text-anchor="middle">This laptop</text>
+<rect x="968" y="66" width="928" height="32" rx="6" class="lane-head-hosted"/>
+<text x="1432" y="90" class="lane-words" text-anchor="middle">Roboflow, hosted</text>
+<circle cx="250" cy="134" r="13" class="start"/>
+<text x="276" y="140" class="words" text-anchor="start">video dropped in</text>
+<rect x="500" y="108" width="420" height="54" rx="16" class="laptop"/>
+<text x="516" y="132" class="title" text-anchor="start">Cut the video into shots</text>
+<text x="906" y="132" class="time" text-anchor="end">6 s</text>
+<text x="516" y="153" class="name" text-anchor="start">video-to-shots</text>
+<text x="48" y="199" class="region-words" text-anchor="start">Each shot, all at once</text>
+<text x="48" y="222" class="words" text-anchor="start">16 shots, 13 show the kick, 11 with a contact, 5 with a camera</text>
+<a href="#inside"><rect x="48" y="234" width="330" height="32" rx="6" class="link"/><text x="62" y="256" class="link-words">Open: inside one shot, 13 Workflows</text></a>
+<rect x="990" y="182" width="410" height="50" rx="16" class="hosted"/>
+<text x="1006" y="206" class="title" text-anchor="start">Contact sheets of the shot</text>
+<text x="1386" y="206" class="time" text-anchor="end">6 s</text>
+<text x="1006" y="226" class="words" text-anchor="start">small numbered pictures, in time order</text>
+<rect x="1100" y="248" width="660" height="8" rx="2" class="bar"/>
+<rect x="1470" y="272" width="380" height="60" rx="16" class="hosted"/>
+<text x="1486" y="296" class="title" text-anchor="start">Is the kick in this shot?</text>
+<text x="1836" y="296" class="time" text-anchor="end">54 s</text>
+<text x="1486" y="316" class="words" text-anchor="start">once, about all shots together</text>
+<rect x="1768" y="301" width="72" height="23" rx="11.5" class="tag"/>
+<text x="1804" y="318" class="tag-words" text-anchor="middle">Gemini</text>
+<rect x="990" y="272" width="410" height="60" rx="16" class="hosted"/>
+<text x="1006" y="296" class="title" text-anchor="start">Roughly when is the kick?</text>
+<text x="1386" y="296" class="time" text-anchor="end">5 s</text>
+<text x="1006" y="316" class="words" text-anchor="start">names one of 36 pictures</text>
+<rect x="1318" y="301" width="72" height="23" rx="11.5" class="tag"/>
+<text x="1354" y="318" class="tag-words" text-anchor="middle">Gemini</text>
+<rect x="1100" y="348" width="660" height="8" rx="2" class="bar"/>
+<rect x="990" y="372" width="410" height="60" rx="16" class="hosted"/>
+<text x="1006" y="396" class="title" text-anchor="start">Which frame does foot meet ball?</text>
+<text x="1386" y="396" class="time" text-anchor="end">25 s</text>
+<text x="1006" y="416" class="words" text-anchor="start">three questions; picked shots only</text>
+<rect x="1318" y="401" width="72" height="23" rx="11.5" class="tag"/>
+<text x="1354" y="418" class="tag-words" text-anchor="middle">Gemini</text>
+<rect x="500" y="372" width="420" height="60" rx="16" class="laptop"/>
+<text x="516" y="396" class="title" text-anchor="start">Where is the camera?</text>
+<text x="906" y="396" class="time" text-anchor="end">8 s</text>
+<text x="516" y="416" class="words" text-anchor="start">from the painted lines of the pitch</text>
+<rect x="1470" y="472" width="380" height="60" rx="16" class="hosted"/>
+<text x="1486" y="496" class="title" text-anchor="start">Where are his joints?</text>
+<text x="1836" y="496" class="time" text-anchor="end">1.5 s</text>
+<text x="1486" y="516" class="words" text-anchor="start">in the contact picture</text>
+<rect x="1714" y="501" width="126" height="23" rx="11.5" class="tag"/>
+<text x="1777" y="518" class="tag-words" text-anchor="middle">RF-DETR pose</text>
+<rect x="990" y="472" width="410" height="60" rx="16" class="hosted"/>
+<text x="1006" y="496" class="title" text-anchor="start">His joints through the kick</text>
+<text x="1006" y="516" class="words" text-anchor="start">needs the camera</text>
+<rect x="1264" y="501" width="126" height="23" rx="11.5" class="tag"/>
+<text x="1327" y="518" class="tag-words" text-anchor="middle">RF-DETR pose</text>
+<rect x="560" y="448" width="300" height="8" rx="2" class="bar"/>
+<rect x="1100" y="552" width="660" height="8" rx="2" class="bar"/>
+<rect x="990" y="576" width="410" height="54" rx="16" class="hosted"/>
+<text x="1006" y="600" class="title" text-anchor="start">3D motion through the kick</text>
+<text x="1386" y="600" class="time" text-anchor="end">12 s</text>
+<text x="1006" y="621" class="name" text-anchor="start">kick3d-motion-further</text>
+<rect x="1470" y="576" width="380" height="54" rx="16" class="hosted"/>
+<text x="1486" y="600" class="title" text-anchor="start">3D body at contact</text>
+<text x="1836" y="600" class="time" text-anchor="end">5 s</text>
+<text x="1486" y="621" class="name" text-anchor="start">kick3d-body</text>
+<rect x="240" y="646" width="980" height="8" rx="2" class="bar"/>
+<rect x="48" y="670" width="420" height="54" rx="16" class="laptop"/>
+<text x="64" y="694" class="title" text-anchor="start">Body solver</text>
+<text x="454" y="694" class="time" text-anchor="end">1 s</text>
+<text x="64" y="714" class="words" text-anchor="start">local code: one body, fixed limb lengths</text>
+<rect x="600" y="673" width="320" height="48" rx="10" class="laptop light"/>
+<text x="616" y="695" class="light-title" text-anchor="start">cuts out where to look</text>
+<text x="906" y="695" class="time" text-anchor="end">0.3 s</text>
+<text x="616" y="716" class="name" text-anchor="start">ball-crops</text>
+<rect x="990" y="670" width="860" height="54" rx="16" class="hosted"/>
+<text x="1006" y="694" class="title" text-anchor="start">Where is the ball, how fast?</text>
+<text x="1836" y="694" class="time" text-anchor="end">13 s</text>
+<text x="1006" y="715" class="name" text-anchor="start">kick3d-ball-looks  kick3d-ball  kick3d-ball-streaks</text>
+<text x="1530" y="715" class="words" text-anchor="start">streaks: up to 2 more rounds</text>
+<rect x="1100" y="740" width="784" height="8" rx="2" class="bar"/>
+<rect x="990" y="764" width="410" height="54" rx="16" class="hosted"/>
+<text x="1006" y="788" class="title" text-anchor="start">The kick on one clock</text>
+<text x="1386" y="788" class="time" text-anchor="end">0.7 s</text>
+<text x="1006" y="809" class="name" text-anchor="start">kick3d-combine</text>
+<rect x="160" y="830" width="1060" height="8" rx="2" class="bar"/>
+<text x="330" y="873" class="strip-title" text-anchor="start">Whole move: pass, touch, shot</text>
+<text x="600" y="873" class="words" text-anchor="start">one step after another; inside most steps, the angles side by side</text>
+<rect x="48" y="884" width="270" height="52" rx="10" class="laptop light"/>
+<text x="64" y="906" class="light-title" text-anchor="start">Camera, every frame</text>
+<text x="304" y="906" class="time" text-anchor="end">25 s</text>
+<text x="64" y="926" class="words" text-anchor="start">local code</text>
+<rect x="350" y="884" width="270" height="52" rx="10" class="laptop light"/>
+<text x="366" y="906" class="light-title" text-anchor="start">Follow the scorer</text>
+<text x="606" y="906" class="time" text-anchor="end">41 s</text>
+<text x="366" y="926" class="words" text-anchor="start">local code</text>
+<rect x="652" y="884" width="270" height="52" rx="10" class="laptop light"/>
+<text x="668" y="906" class="light-title" text-anchor="start">Angles on one clock</text>
+<text x="908" y="906" class="time" text-anchor="end">1 s</text>
+<text x="668" y="926" class="words" text-anchor="start">local code</text>
+<rect x="990" y="884" width="270" height="52" rx="10" class="hosted light"/>
+<text x="1006" y="906" class="light-title" text-anchor="start">Follow the ball</text>
+<text x="1246" y="906" class="time" text-anchor="end">57 s</text>
+<text x="1006" y="926" class="words" text-anchor="start">ball-looks Workflow again</text>
+<rect x="1290" y="884" width="270" height="52" rx="10" class="hosted light"/>
+<text x="1306" y="906" class="light-title" text-anchor="start">Find the touches</text>
+<text x="1546" y="906" class="time" text-anchor="end">3 s</text>
+<text x="1306" y="926" class="words" text-anchor="start">kick3d-ball-track *</text>
+<rect x="1590" y="884" width="260" height="52" rx="10" class="hosted light"/>
+<text x="1606" y="906" class="light-title" text-anchor="start">Who touched it?</text>
+<text x="1836" y="906" class="time" text-anchor="end">6 s</text>
+<text x="1606" y="926" class="words" text-anchor="start">pose model, no Workflow</text>
+<rect x="48" y="956" width="270" height="52" rx="10" class="laptop light"/>
+<text x="64" y="978" class="light-title" text-anchor="start">Follow the passer</text>
+<text x="304" y="978" class="time" text-anchor="end">52 s</text>
+<text x="64" y="998" class="words" text-anchor="start">local code</text>
+<rect x="350" y="956" width="270" height="52" rx="10" class="laptop light"/>
+<text x="366" y="978" class="light-title" text-anchor="start">3D body of each man</text>
+<text x="606" y="978" class="time" text-anchor="end">22 s</text>
+<text x="366" y="998" class="words" text-anchor="start">local code</text>
+<rect x="652" y="956" width="270" height="52" rx="10" class="laptop light"/>
+<text x="668" y="978" class="light-title" text-anchor="start">Write, check the scene</text>
+<text x="908" y="978" class="time" text-anchor="end">1 s</text>
+<text x="668" y="998" class="words" text-anchor="start">local code</text>
+<circle cx="1024" cy="982" r="14" class="end-ring"/><circle cx="1024" cy="982" r="8" class="start"/>
+<text x="1050" y="990" class="end-words" text-anchor="start">3D scene</text>
+<text x="1290" y="988" class="words" text-anchor="start">* a hosted Workflow of its own, not one of the 21</text>
+<text x="24" y="1058" class="foot" text-anchor="start">Order: labels first. Seconds: typical (the middle call), Serie A clip, six runs; the ball: all its calls. Whole move: one run. Thin boxes only cut pictures or turn them into numbers.</text>
+</svg>
+<svg id="inside" viewBox="0 0 1920 1080" role="img" aria-label="The steps for one shot">
+<rect x="24" y="66" width="928" height="958" rx="6" class="lane"/>
+<rect x="968" y="66" width="928" height="958" rx="6" class="lane"/>
+<path d="M40 136L1862 136L1862 246L40 246Z" class="group"/>
+<path d="M800 106L800 176" class="flow arrow"/>
+<path d="M920 204L990 204" class="flow arrow"/>
+<path d="M1400 203L1428 203" class="flow arrow"/>
+<path d="M1436 190L1470 190" class="flow arrow"/>
+<path d="M40 254L1862 254L1862 510L972 510L972 394L40 394Z" class="group"/>
+<path d="M1436 218L1444 218Q1452 218 1452 227L1452 259Q1452 268 1443 268L1349 268Q1340 268 1340 277L1340 292" class="flow arrow"/>
+<path d="M990 341L954 341" class="flow arrow"/>
+<path d="M946 341L920 341" class="flow arrow"/>
+<path d="M1660 240L1660 383Q1660 392 1651 392L954 392" class="flow arrow"/>
+<path d="M880 378L880 407Q880 416 889 416L990 416" class="flow arrow"/>
+<path d="M40 402L484 402L484 528L40 528Z" class="group"/>
+<path d="M494 546L1862 546L1862 694L494 694Z" class="group"/>
+<path d="M990 637L920 637" class="flow arrow"/>
+<path d="M1195 502L1195 508Q1195 514 1186 514L468 514" class="flow arrow"/>
+<path d="M258 524L258 534" class="flow arrow"/>
+<path d="M1300 541L1300 590" class="flow arrow"/>
+<path d="M40 728L1862 728L1862 852L40 852Z" class="group"/>
+<path d="M370 541L370 768" class="flow arrow"/>
+<path d="M468 805L500 805" class="flow arrow"/>
+<path d="M920 792L990 792" class="flow arrow"/>
+<path d="M990 820L920 820" class="flow arrow"/>
+<path d="M1195 842L1195 866" class="flow arrow"/>
+<path d="M720 674L720 703Q720 712 729 712L1865 712Q1874 712 1874 721L1874 866" class="flow arrow"/>
+<path d="M1195 874L1195 902Q1195 911 1186 911L920 911" class="flow arrow"/>
+<path d="M1660 874L1660 976" class="flow arrow"/>
+<path d="M710 948L710 976" class="flow arrow"/>
+<path d="M46 104H1446V250H1888V857H46a14 14 0 0 1 -14 -14V118a14 14 0 0 1 14 -14z" class="region"/>
+<text x="24" y="46" class="headline" text-anchor="start">Inside one shot</text>
+<text x="1896" y="44" class="corner" text-anchor="end">13 of the 21 Workflows: 6 hosted, 7 on this laptop</text>
+<rect x="24" y="66" width="928" height="32" rx="6" class="lane-head-laptop"/>
+<text x="488" y="90" class="lane-words" text-anchor="middle">This laptop</text>
+<rect x="968" y="66" width="928" height="32" rx="6" class="lane-head-hosted"/>
+<text x="1432" y="90" class="lane-words" text-anchor="middle">Roboflow, hosted</text>
+<a href="#overview"><rect x="420" y="16" width="190" height="34" rx="6" class="link"/><text x="436" y="39" class="link-words">Back to overview</text></a>
+<text x="48" y="126" class="region-words" text-anchor="start">Each shot, all at once</text>
+<text x="290" y="126" class="words" text-anchor="start">16 shots, 13 show the kick, 11 with a contact, 5 with a camera</text>
+<text x="56" y="162" class="question" text-anchor="start">Is the kick in this shot?</text>
+<text x="377.5" y="162" class="purpose" text-anchor="start">Shots of anything else are dropped.</text>
+<rect x="500" y="176" width="420" height="56" rx="10" class="laptop light"/>
+<text x="516" y="198" class="light-title" text-anchor="start">takes pictures from the shot</text>
+<text x="906" y="198" class="time" text-anchor="end">2 s</text>
+<text x="516" y="219" class="name" text-anchor="start">sheet-frames</text>
+<rect x="990" y="167" width="410" height="74" rx="16" class="hosted"/>
+<text x="1006" y="191" class="title" text-anchor="start">Contact sheets</text>
+<text x="1386" y="191" class="time" text-anchor="end">6 s</text>
+<text x="1006" y="211" class="words" text-anchor="start">one of 6 pictures, one of 36</text>
+<text x="1006" y="232" class="name" text-anchor="start">kick3d-sheets</text>
+<rect x="1470" y="142" width="380" height="98" rx="16" class="hosted"/>
+<text x="1486" y="166" class="title" text-anchor="start">Label the shot</text>
+<text x="1836" y="166" class="time" text-anchor="end">54 s</text>
+<text x="1486" y="186" class="words" text-anchor="start">Asked once, about all shots, when</text>
+<text x="1486" y="206" class="words" text-anchor="start">every sheet is in.</text>
+<text x="1486" y="227" class="name" text-anchor="start">kick3d-pick</text>
+<rect x="1768" y="209" width="72" height="23" rx="11.5" class="tag"/>
+<text x="1804" y="226" class="tag-words" text-anchor="middle">Gemini</text>
+<rect x="1428" y="172" width="8" height="62" rx="2" class="bar"/>
+<text x="56" y="280" class="question" text-anchor="start">Which frame does the foot meet the ball?</text>
+<text x="562" y="280" class="purpose" text-anchor="start">Closer in steps: the whole shot, then 2.8 seconds, then 24 frames in a row.</text>
+<rect x="990" y="292" width="410" height="94" rx="16" class="hosted"/>
+<text x="1006" y="316" class="title" text-anchor="start">Rough contact</text>
+<text x="1386" y="316" class="time" text-anchor="end">5 s</text>
+<text x="1006" y="336" class="words" text-anchor="start">Which of 36 pictures, spread over the</text>
+<text x="1006" y="356" class="words" text-anchor="start">shot, is nearest the strike?</text>
+<text x="1006" y="377" class="name" text-anchor="start">kick3d-contact</text>
+<rect x="1318" y="355" width="72" height="23" rx="11.5" class="tag"/>
+<text x="1354" y="372" class="tag-words" text-anchor="middle">Gemini</text>
+<rect x="500" y="304" width="420" height="74" rx="10" class="laptop light"/>
+<text x="516" y="326" class="light-title" text-anchor="start">cuts out every frame around it</text>
+<text x="906" y="326" class="time" text-anchor="end">2 s</text>
+<text x="516" y="346" class="words" text-anchor="start">from 2.2 s before to 0.6 s after</text>
+<text x="516" y="367" class="name" text-anchor="start">contact-frames</text>
+<rect x="946" y="304" width="8" height="92" rx="2" class="bar"/>
+<rect x="990" y="398" width="860" height="104" rx="16" class="hosted"/>
+<text x="1006" y="422" class="title" text-anchor="start">Exact contact: three questions, each closer</text>
+<text x="1836" y="422" class="time" text-anchor="end">25 s</text>
+<text x="1006" y="442" class="words" text-anchor="start">1  Six frames across those 2.8 s: where is the kicker?</text>
+<text x="1006" y="462" class="words" text-anchor="start">2  24 frames spread over them, cropped on him: which one is the strike?</text>
+<text x="1006" y="482" class="words" text-anchor="start">3  The 24 consecutive frames around that one: which one exactly?</text>
+<rect x="1768" y="471" width="72" height="23" rx="11.5" class="tag"/>
+<text x="1804" y="488" class="tag-words" text-anchor="middle">Gemini</text>
+<text x="1750" y="489" class="name" text-anchor="end">kick3d-contact-exact</text>
+<text x="1862" y="541" class="zero" text-anchor="end">The contact frame is time zero for every angle, so it comes first.</text>
+<text x="56" y="422" class="question" text-anchor="start">Where is the camera?</text>
+<rect x="48" y="430" width="420" height="94" rx="16" class="laptop"/>
+<text x="64" y="454" class="title" text-anchor="start">Solve the camera</text>
+<text x="454" y="454" class="time" text-anchor="end">8 s</text>
+<text x="64" y="474" class="words" text-anchor="start">two networks find the painted pitch</text>
+<text x="64" y="494" class="words" text-anchor="start">lines, a solver places the camera</text>
+<text x="64" y="515" class="name" text-anchor="start">contact-to-camera</text>
+<text x="510" y="572" class="question" text-anchor="start">Where are his joints?</text>
+<text x="782.3" y="572" class="purpose" text-anchor="start">In the contact picture, for the 3D body of that instant.</text>
+<rect x="990" y="590" width="410" height="94" rx="16" class="hosted"/>
+<text x="1006" y="614" class="title" text-anchor="start">Joints at contact</text>
+<text x="1386" y="614" class="time" text-anchor="end">1.5 s</text>
+<text x="1006" y="634" class="words" text-anchor="start">our fine-tuned pose model,</text>
+<text x="1006" y="654" class="words" text-anchor="start">and the ball in that picture</text>
+<text x="1006" y="675" class="name" text-anchor="start">kick3d-picture</text>
+<rect x="1264" y="653" width="126" height="23" rx="11.5" class="tag"/>
+<text x="1327" y="670" class="tag-words" text-anchor="middle">RF-DETR pose</text>
+<rect x="520" y="600" width="400" height="74" rx="10" class="laptop light"/>
+<text x="536" y="622" class="light-title" text-anchor="start">adds the tips of his boots</text>
+<text x="906" y="622" class="time" text-anchor="end">0.2 s</text>
+<text x="536" y="642" class="words" text-anchor="start">ViTPose, on the laptop</text>
+<text x="536" y="663" class="name" text-anchor="start">contact-toes</text>
+<rect x="200" y="534" width="1130" height="7" rx="2" class="bar"/>
+<text x="56" y="754" class="question" text-anchor="start">His joints through the kick</text>
+<text x="402.1" y="754" class="purpose" text-anchor="start">In every picture around contact, for the 3D motion. Needs the camera.</text>
+<rect x="48" y="768" width="420" height="74" rx="10" class="laptop light"/>
+<text x="64" y="790" class="light-title" text-anchor="start">camera of every picture around it</text>
+<text x="454" y="790" class="time" text-anchor="end">1.0 s</text>
+<text x="64" y="810" class="words" text-anchor="start">the background is followed</text>
+<text x="64" y="831" class="name" text-anchor="start">follow-camera</text>
+<rect x="500" y="768" width="420" height="74" rx="10" class="laptop light"/>
+<text x="516" y="790" class="light-title" text-anchor="start">cuts him out, ring by ring</text>
+<text x="906" y="790" class="time" text-anchor="end">&lt;0.1 s</text>
+<text x="516" y="810" class="words" text-anchor="start">outwards from contact</text>
+<text x="516" y="831" class="name" text-anchor="start">kicker-crops</text>
+<rect x="990" y="768" width="410" height="74" rx="16" class="hosted"/>
+<text x="1006" y="792" class="title" text-anchor="start">Joints in each picture</text>
+<text x="1386" y="792" class="time" text-anchor="end">1.6 s</text>
+<text x="1006" y="812" class="words" text-anchor="start">each ring tells where to cut next</text>
+<text x="1006" y="833" class="name" text-anchor="start">kick3d-motion-joints</text>
+<rect x="1264" y="811" width="126" height="23" rx="11.5" class="tag"/>
+<text x="1327" y="828" class="tag-words" text-anchor="middle">RF-DETR pose</text>
+<rect x="500" y="874" width="420" height="74" rx="10" class="laptop light"/>
+<text x="516" y="896" class="light-title" text-anchor="start">puts the angle into numbers</text>
+<text x="906" y="896" class="time" text-anchor="end">5 s</text>
+<text x="516" y="916" class="words" text-anchor="start">cameras, clock, joints, toes</text>
+<text x="516" y="937" class="name" text-anchor="start">view-to-numbers</text>
+<rect x="1100" y="866" width="784" height="8" rx="2" class="bar"/>
+<text x="710" y="998" class="exit" text-anchor="middle">to the 3D motion, when every angle is in</text>
+<text x="1690" y="998" class="exit" text-anchor="middle">to the 3D body, when every angle is in</text>
+<text x="24" y="1058" class="foot" text-anchor="start">Order: labels first. Seconds: typical (the middle call), Serie A clip, six runs. Many shots side by side: at most 8 local steps and 64 requests in all at a time.</text>
+</svg>
+</body>
+</html>

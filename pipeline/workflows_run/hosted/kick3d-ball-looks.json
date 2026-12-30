@@ -1,0 +1,328 @@
+{
+ "version": "1.0",
+ "inputs": [
+  {
+   "type": "WorkflowImage",
+   "name": "image"
+  },
+  {
+   "type": "WorkflowBatchInput",
+   "name": "crop",
+   "kind": [
+    "list_of_values"
+   ],
+   "dimensionality": 1
+  },
+  {
+   "type": "WorkflowBatchInput",
+   "name": "sam3_rule",
+   "kind": [
+    "string"
+   ],
+   "dimensionality": 1
+  },
+  {
+   "type": "WorkflowBatchInput",
+   "name": "corner",
+   "kind": [
+    "list_of_values"
+   ],
+   "dimensionality": 1
+  },
+  {
+   "type": "WorkflowBatchInput",
+   "name": "place",
+   "kind": [
+    "dictionary"
+   ],
+   "dimensionality": 1
+  }
+ ],
+ "dynamic_blocks_definitions": [
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "GivenArea",
+    "description": "The place to look at, for the stock crop.",
+    "inputs": {
+     "crop": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ],
+      "value_types": [
+       "list"
+      ]
+     }
+    },
+    "outputs": {
+     "area": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "object_detection_prediction"
+      ]
+     }
+    }
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "SIZE = np.array([[1080, 1920]])\n\n\nfrom typing import Any\n\n\nimport cv2\n\n\nimport numpy as np\n\n\nimport supervision as sv\n\n\nfrom numpy.typing import NDArray\n\n\nBox = list[float]\n\n\ndef run_area(self, crop: Box) -> dict[str, sv.Detections]:\n    \"\"\"A given place as a detection, for the stock crop.\"\"\"\n    data = {\"class_name\": np.array([\"area\"]), \"detection_id\": np.array([\"area\"]),\n            \"image_dimensions\": SIZE}\n    area = sv.Detections(xyxy=np.array([crop], float), confidence=np.array([1.0]),\n                         class_id=np.array([0]), data=data)\n    return {\"area\": area}\n",
+    "run_function_name": "run_area",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "import supervision as sv"
+    ]
+   }
+  },
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "AskSam3",
+    "description": "Is SAM 3 to look too?",
+    "inputs": {
+     "detector": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ],
+      "dimensionality_offset": 1
+     },
+     "sam3_rule": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ],
+      "value_types": [
+       "string"
+      ],
+      "is_dimensionality_reference": true
+     },
+     "crop": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ],
+      "value_types": [
+       "list"
+      ]
+     }
+    },
+    "outputs": {
+     "area": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "object_detection_prediction"
+      ]
+     }
+    },
+    "accepts_empty_values": true
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "SIZE = np.array([[1080, 1920]])\n\n\ndef _only(batch):\n    \"\"\"A crop's result comes one level deeper than its picture: here always a batch of one.\"\"\"\n    return next((x for x in batch if x is not None), None) if batch is not None else None\n\n\nfrom typing import Any\n\n\nimport cv2\n\n\nimport numpy as np\n\n\nimport supervision as sv\n\n\nfrom numpy.typing import NDArray\n\n\nBox = list[float]\n\n\nModelAnswer = Any\n\n\ndef run_area(self, crop: Box) -> dict[str, sv.Detections]:\n    \"\"\"A given place as a detection, for the stock crop.\"\"\"\n    data = {\"class_name\": np.array([\"area\"]), \"detection_id\": np.array([\"area\"]),\n            \"image_dimensions\": SIZE}\n    area = sv.Detections(xyxy=np.array([crop], float), confidence=np.array([1.0]),\n                         class_id=np.array([0]), data=data)\n    return {\"area\": area}\n\n\ndef run_ask(self, detector: ModelAnswer, sam3_rule: str, crop: Box) -> dict[str, sv.Detections]:\n    \"\"\"The same place again if SAM 3 is to look too, else nothing.\n\n    detector: what the ball detector saw. sam3_rule: \"never\", \"always\" or \"if nothing\".\n    \"\"\"\n    found = _only(detector)\n    saw_nothing = found is None or not len(found)\n    if sam3_rule == \"always\" or (sam3_rule == \"if nothing\" and saw_nothing):\n        return run_area(None, crop)\n    return {\"area\": sv.Detections.empty()}\n",
+    "run_function_name": "run_ask",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "import supervision as sv"
+    ]
+   }
+  },
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "Outlines",
+    "description": "What a model saw, as outlines in pixels of the whole picture.",
+    "inputs": {
+     "found": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ],
+      "dimensionality_offset": 1
+     },
+     "crop": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ],
+      "is_dimensionality_reference": true
+     }
+    },
+    "outputs": {
+     "outlines": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "list_of_values"
+      ]
+     }
+    },
+    "accepts_empty_values": true
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "def _only(batch):\n    \"\"\"A crop's result comes one level deeper than its picture: here always a batch of one.\"\"\"\n    return next((x for x in batch if x is not None), None) if batch is not None else None\n\n\nfrom typing import Any\n\n\nimport cv2\n\n\nimport numpy as np\n\n\nimport supervision as sv\n\n\nfrom numpy.typing import NDArray\n\n\nBox = list[float]\n\n\nOutline = NDArray[np.float64]\n\n\nModelAnswer = Any\n\n\nFEWEST_CORNERS = 3\n\n\ndef run_outlines(self, found: ModelAnswer, crop: Box) -> dict[str, list[dict[str, Any]] | None]:\n    \"\"\"A box's four corners, or a mask's largest ring, in pixels of the whole picture.\n\n    crop: not read; it only says which picture this is about. None if the model was not asked.\n    \"\"\"\n    detections = _only(found)\n    if detections is None:\n        return {\"outlines\": None}\n    outlines = []\n    for number in range(len(detections)):\n        outline = _outline_in_whole_picture(detections, number)\n        if outline is not None:\n            confidence = round(float(detections.confidence[number]), 4)\n            outlines.append({\"ring\": np.round(outline, 2).tolist(), \"conf\": confidence})\n    return {\"outlines\": outlines}\n\n\ndef _outline_in_whole_picture(detections: sv.Detections, number: int) -> Outline | None:\n    \"\"\"The outline of one detection; None for a mask without any area.\"\"\"\n    if detections.mask is None:\n        outline_in_crop = _box_corners(detections, number)\n    else:\n        outline_in_crop = _largest_ring(detections.mask[number])\n    if outline_in_crop is None:\n        return None\n    corner_of_crop = np.asarray(detections.data[\"root_parent_coordinates\"][number], float)[:2]\n    return outline_in_crop + corner_of_crop\n\n\ndef _box_corners(detections: sv.Detections, number: int) -> Outline:\n    \"\"\"The four corners of one detection's box, in pixels of the crop.\"\"\"\n    left, top, right, bottom = (float(edge) for edge in detections.xyxy[number])\n    return np.array([[left, top], [right, top], [right, bottom], [left, bottom]])\n\n\ndef _largest_ring(mask: NDArray[np.bool_]) -> Outline | None:\n    \"\"\"The outline of the largest part of a mask, shape (height, width), in pixels of the crop.\"\"\"\n    contours = cv2.findContours(np.asarray(mask).astype(np.uint8), cv2.RETR_EXTERNAL,\n                                cv2.CHAIN_APPROX_SIMPLE)[0]\n    rings = [contour[:, 0].astype(float) for contour in contours if len(contour) >= FEWEST_CORNERS]\n    return max(rings, key=_area_inside, default=None)\n\n\ndef _area_inside(ring: Outline) -> float:\n    \"\"\"The area inside an outline, in square pixels.\"\"\"\n    return cv2.contourArea(ring.astype(np.float32))\n",
+    "run_function_name": "run_outlines",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "import supervision as sv"
+    ]
+   }
+  },
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "Find",
+    "description": "What both models saw, in pixels of the whole picture.",
+    "inputs": {
+     "by_detector": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "by_sam3": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "corner": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ],
+      "value_types": [
+       "list"
+      ]
+     },
+     "place": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ],
+      "is_dimensionality_reference": true
+     }
+    },
+    "outputs": {
+     "found": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "dictionary"
+      ]
+     },
+     "asked_sam3": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "boolean"
+      ]
+     }
+    },
+    "accepts_empty_values": true
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "import base64\n\n\nfrom typing import Any\n\n\nimport cv2\n\n\nimport numpy as np\n\n\nfrom numpy.typing import NDArray\n\n\nAnswer = dict[str, Any]\n\n\ndef run_find(self, by_detector: list[Answer] | None, by_sam3: list[Answer] | None,\n             corner: list[float], place: Answer) -> Answer:\n    \"\"\"What both models saw in one picture, moved to pixels of the whole picture.\n\n    corner: where the crop starts in the picture. by_sam3: None if SAM 3 was not asked.\n    \"\"\"\n    finds = []\n    for model, seen in ((\"detector\", by_detector), (\"sam3\", by_sam3)):\n        for find in seen or []:\n            ring = (np.array(find[\"ring\"]) + corner).round(2).tolist()\n            finds.append(dict(find, by=model, ring=ring))\n    return {\"found\": dict(place, finds=finds), \"asked_sam3\": by_sam3 is not None}\n",
+    "run_function_name": "run_find",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "from roboflow_workflows.execution_engine.entities.base import WorkflowImageData, ImageParentMetadata"
+    ]
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": "GivenArea",
+   "name": "area",
+   "crop": "$inputs.crop"
+  },
+  {
+   "type": "roboflow_core/dynamic_crop@v1",
+   "name": "ball_crop",
+   "images": "$inputs.image",
+   "predictions": "$steps.area.area"
+  },
+  {
+   "type": "roboflow_core/roboflow_object_detection_model@v3",
+   "name": "ball_detector",
+   "images": "$steps.ball_crop.crops",
+   "model_id": "3d-sports/kick-pose-v9-ball-2-rfdetr-small-t1",
+   "confidence_mode": "custom",
+   "custom_confidence": 0.3,
+   "iou_threshold": 0.5
+  },
+  {
+   "type": "AskSam3",
+   "name": "ask",
+   "detector": "$steps.ball_detector.predictions",
+   "sam3_rule": "$inputs.sam3_rule",
+   "crop": "$inputs.crop"
+  },
+  {
+   "type": "roboflow_core/dynamic_crop@v1",
+   "name": "sam3_crop",
+   "images": "$inputs.image",
+   "predictions": "$steps.ask.area"
+  },
+  {
+   "type": "roboflow_core/sam3@v3",
+   "name": "sam3",
+   "images": "$steps.sam3_crop.crops",
+   "class_names": [
+    "soccer ball"
+   ],
+   "confidence": 0.1,
+   "output_format": "polygons"
+  },
+  {
+   "type": "Outlines",
+   "name": "by_detector",
+   "found": "$steps.ball_detector.predictions",
+   "crop": "$inputs.crop"
+  },
+  {
+   "type": "Outlines",
+   "name": "by_sam3",
+   "found": "$steps.sam3.predictions",
+   "crop": "$inputs.crop"
+  },
+  {
+   "type": "Find",
+   "name": "find",
+   "by_detector": "$steps.by_detector.outlines",
+   "by_sam3": "$steps.by_sam3.outlines",
+   "corner": "$inputs.corner",
+   "place": "$inputs.place"
+  }
+ ],
+ "outputs": [
+  {
+   "type": "JsonField",
+   "name": "found",
+   "selector": "$steps.find.found"
+  },
+  {
+   "type": "JsonField",
+   "name": "asked_sam3",
+   "selector": "$steps.find.asked_sam3"
+  }
+ ]
+}

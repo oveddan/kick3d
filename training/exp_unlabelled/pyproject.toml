@@ -1,0 +1,8 @@
+[project]
+name = "exp-unlabelled"
+version = "0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["roboflow", "numpy", "pillow", "opencv-python-headless", "scipy"]
+
+[tool.uv]
+package = false

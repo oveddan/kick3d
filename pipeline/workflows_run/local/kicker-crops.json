@@ -1,0 +1,97 @@
+{
+ "version": "1.0",
+ "inputs": [
+  {
+   "type": "WorkflowParameter",
+   "name": "path"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "view"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "ring"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "seen"
+  }
+ ],
+ "dynamic_blocks_definitions": [
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "KickerCrops",
+    "description": "Pictures cut round where the kicker should be.",
+    "inputs": {
+     "path": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "view": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "ring": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "seen": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     }
+    },
+    "outputs": {
+     "rows": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "list_of_values"
+      ]
+     }
+    },
+    "accepts_empty_values": true
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "import base64\n\n\nimport io\n\n\nfrom typing import Any, TypedDict\n\n\nimport cv2\n\n\nimport numpy as np\n\n\nfrom numpy.typing import NDArray\n\n\nFrameNumber = int\n\n\nOffset = int\n\n\nPicture = NDArray[np.uint8]\n\n\nKickerJoints = tuple[NDArray[np.float64], NDArray[np.float64]]\n\n\nPoint = NDArray[np.float64]\n\n\nBox = Any\n\n\nCamera = dict[str, Any]\n\n\nBlockOutput = dict[str, Any]\n\n\nHeldShot = Any\n\n\nclass Person(TypedDict, total=False):\n    \"\"\"Somebody the pose model saw.\"\"\"\n\n    xy: list[list[float]]  # 17 joints, x then y, in pixels of the picture or crop he was seen in\n    conf: list[float]  # 17 confidences\n    score: float\n    turn: int\n\n\nclass Look(TypedDict):\n    \"\"\"What the pose model saw in one crop.\"\"\"\n\n    offset: Offset\n    corner: list[int]  # where the crop's top left lies in the whole picture\n    expected: list[float]  # the box the kicker was expected in\n    people: list[Person]\n\n\nclass View(TypedDict):\n    \"\"\"One shot with a camera, as `run_view` makes it.\"\"\"\n\n    shot: int\n    contact: FrameNumber\n    range: list[FrameNumber]  # first and last frame of the shot\n    camera: Camera  # of the contact picture\n    score: float  # of that camera\n    box: list[float]\n\n\nFULL_WIDTH, FULL_HEIGHT = 1920, 1080\n\n\nCROP_QUALITY = 95\n\n\nFIRST_BODY_JOINT = 5\n\n\nLOWEST_PERSON_SCORE = 0.05\n\n\nFURTHEST_FROM_BOX = 0.6\n\n\nSMALLEST_BODY, LARGEST_BODY = 0.45, 1.9\n\n\nDISTANCE_COST = 0.8\n\n\nNEAREST_PACE_OFFSET, FURTHEST_PACE_OFFSET = 4, 12\n\n\nSMALLEST_MOVE = 1e-6\n\n\nCROP_SIDE_PER_BOX = 2.2\n\n\nSMALLEST_HALF_CROP = 40\n\n\nCROP_SPARE = 2\n\n\nROUNDING_UP = 0.999\n\n\ndef _as_base64(picture: Picture, extension: str, *options: int) -> str:\n    \"\"\"The picture as a file of this kind (\".jpg\" or \".png\"), as base64 text.\"\"\"\n    encoded = cv2.imencode(extension, picture, list(options))[1]\n    return base64.b64encode(encoded.tobytes()).decode()\n\n\ndef _jpeg(picture: Picture, quality: int) -> dict[str, str]:\n    \"\"\"The picture as a JPEG, in the form a Workflow takes as an input.\"\"\"\n    text = _as_base64(picture, \".jpg\", cv2.IMWRITE_JPEG_QUALITY, quality)\n    return {\"type\": \"base64\", \"value\": text}\n\n\ndef _as_plain_values(value: Any) -> Any:\n    \"\"\"Any value with numpy arrays and numbers made plain, keys made text, and nan made None.\"\"\"\n    if isinstance(value, dict):\n        return {str(key): _as_plain_values(item) for key, item in value.items()}\n    if isinstance(value, (list, tuple, set)):\n        return [_as_plain_values(item) for item in value]\n    if isinstance(value, np.ndarray):\n        return _as_plain_values(value.tolist())\n    number = value.item() if isinstance(value, np.generic) else value\n    is_nan = isinstance(number, float) and number != number\n    return None if is_nan else number\n\n\ndef _middle_of_box(box: Box) -> tuple[float, float]:\n    \"\"\"The middle (x, y) of a box.\"\"\"\n    return (box[0] + box[2]) / 2, (box[1] + box[3]) / 2\n\n\ndef _longer_side(box: Box) -> float:\n    \"\"\"The width or the height of a box, whichever is more.\"\"\"\n    return max(box[2] - box[0], box[3] - box[1])\n\n\ndef _cut_out_box(picture: Picture, box: Box) -> tuple[dict[str, str], list[int]]:\n    \"\"\"The part of the picture inside the box, as JPEG, and its top left corner [x, y].\"\"\"\n    height, width = picture.shape[:2]\n    rounded_up = [box[0], box[1], box[2] + ROUNDING_UP, box[3] + ROUNDING_UP]\n    left, top, right, bottom = (int(edge) for edge in np.clip(rounded_up, 0, [width, height] * 2))\n    return _jpeg(picture[top:bottom, left:right], CROP_QUALITY), [left, top]\n\n\ndef _people_and_kicker_by_offset(\n        seen: list[Look]) -> tuple[dict[Offset, list[Person]], dict[Offset, KickerJoints]]:\n    \"\"\"Everybody the pose model saw, put back in the whole picture, and which of them is the kicker.\n\n    Returns {offset: people} and {offset: the kicker's joints}, the second only where he was found.\n    \"\"\"\n    people, joints = {}, {}\n    for look in seen:\n        offset = look[\"offset\"]\n        people[offset] = _people_in_whole_picture(look)\n        kicker = _find_kicker(people[offset], look[\"expected\"])\n        if kicker is not None:\n            joints[offset] = _joints_as_arrays(kicker)\n    return people, joints\n\n\ndef _people_in_whole_picture(look: Look) -> list[Person]:\n    \"\"\"The people of one look, their joints in pixels of the whole picture instead of the crop.\"\"\"\n    return [dict(person, xy=(np.array(person[\"xy\"]) + look[\"corner\"]).round(2).tolist())\n            for person in look[\"people\"]]\n\n\ndef _joints_as_arrays(person: Person) -> KickerJoints:\n    \"\"\"His 17 joints and their confidences, as arrays.\"\"\"\n    return np.array(person[\"xy\"], float), np.array(person[\"conf\"], float)\n\n\ndef _find_kicker(people: list[Person], expected: Box) -> Person | None:\n    \"\"\"The person who best fits the box he is expected in, or None.\n\n    Only places crops, toes and the patch the clock looks at: kick3d-motion follows him by itself.\n    \"\"\"\n    best, best_rank = None, -np.inf\n    for person in people:\n        distance, size = _distance_and_size_in_box(person, expected)\n        could_be_kicker = (person[\"score\"] >= LOWEST_PERSON_SCORE and distance <= FURTHEST_FROM_BOX\n                           and SMALLEST_BODY < size < LARGEST_BODY)\n        rank = person[\"score\"] - DISTANCE_COST * distance\n        if could_be_kicker and rank > best_rank:\n            best, best_rank = person, rank\n    return best\n\n\ndef _distance_and_size_in_box(person: Person, box: Box) -> tuple[float, float]:\n    \"\"\"How far his joints are from the middle of the box, and his size, in longer sides of it.\"\"\"\n    body = np.array(person[\"xy\"], float)[FIRST_BODY_JOINT:]\n    box_size = _longer_side(box)\n    distance = np.linalg.norm(np.median(body, 0) - np.array(_middle_of_box(box))) / box_size\n    size = np.linalg.norm(np.ptp(body, axis=0)) / box_size\n    return distance, size\n\n\ndef _expected_box(held_shot: HeldShot, contact_box: Box, known_boxes: dict[Offset, Box],\n                  offset: Offset) -> Box:\n    \"\"\"Where the kicker should be in the picture at `offset`.\n\n    His place in the nearest known picture, moved on at his pace, both against the still background.\n    contact_box: his box in the contact picture, used while nothing nearer is known.\n    \"\"\"\n    boxes = _boxes_on_same_side(known_boxes, offset) or {0: np.array(contact_box, float)}\n    nearest = min(boxes, key=lambda known: abs(known - offset))\n    box = boxes[nearest]\n    size = np.array([box[2] - box[0], box[3] - box[1]])\n    middle = _place_in_contact_camera(held_shot, box, nearest)\n    middle = middle + _expected_move(held_shot, boxes, nearest, offset, middle, size)\n    return _box_seen_in_picture(held_shot, middle, size, nearest, offset)\n\n\ndef _boxes_on_same_side(boxes: dict[Offset, Box], offset: Offset) -> dict[Offset, Box]:\n    \"\"\"The boxes of pictures on the same side of contact as `offset`, contact itself included.\"\"\"\n    side = 1 if offset > 0 else -1\n    return {known: box for known, box in boxes.items() if known * side >= 0}\n\n\ndef _place_in_contact_camera(held_shot: HeldShot, box: Box, offset: Offset) -> Point:\n    \"\"\"The middle of his box in the picture at `offset`, in pixels of the contact picture's camera.\n\n    Seen through one camera, places in different pictures can be compared: its turning is gone.\n    \"\"\"\n    import ptz_track\n    middle = np.array([list(_middle_of_box(box))])\n    return ptz_track.transfer(held_shot.cams[offset], held_shot.cams[0], middle)[0]\n\n\ndef _expected_move(held_shot: HeldShot, boxes: dict[Offset, Box], nearest: Offset, offset: Offset,\n                   middle: Point, size: Point) -> Point:\n    \"\"\"How far he moves from the picture `nearest` to the one at `offset`, in contact-camera pixels.\n\n    At his pace between `nearest` and a picture 4 to 12 away from it, but at most his own size.\n    No move if there is no such picture. middle, size: of his box in `nearest`; the middle in\n    contact-camera pixels, the size in its own.\n    \"\"\"\n    offsets_to_compare = [known for known in boxes\n                          if NEAREST_PACE_OFFSET <= abs(known - nearest) <= FURTHEST_PACE_OFFSET]\n    if not offsets_to_compare or nearest == offset:\n        return np.zeros(2)\n    compared = max(offsets_to_compare, key=lambda known: abs(known - nearest))\n    middle_there = _place_in_contact_camera(held_shot, boxes[compared], compared)\n    move_per_picture = (middle - middle_there) / (nearest - compared)\n    move = move_per_picture * (offset - nearest)\n    kicker_size = size.max() * held_shot.cams[0].focal / held_shot.cams[nearest].focal\n    return move * min(1, kicker_size / max(np.linalg.norm(move), SMALLEST_MOVE))\n\n\ndef _box_seen_in_picture(held_shot: HeldShot, middle_at_contact: Point, size: Point,\n                         nearest: Offset, offset: Offset) -> Box:\n    \"\"\"The box in the picture at `offset` round a place given in contact-camera pixels.\n\n    size: width and height of his box in the picture `nearest`; how far each is zoomed in counts.\n    \"\"\"\n    import ptz_track\n    middle = ptz_track.transfer(held_shot.cams[0], held_shot.cams[offset],\n                                middle_at_contact[None])[0]\n    half = size * held_shot.cams[offset].focal / held_shot.cams[nearest].focal / 2\n    return np.array([*(middle - half), *(middle + half)])\n\n\ndef run_kicker_crops(\n    self, path: str, view: View, ring: list[Offset], seen: list[Look]\n) -> BlockOutput:\n    \"\"\"The pictures of one ring of offsets, cut round where the kicker should be.\n\n    Returns `rows` as `_make_kicker_crop_row` makes them, none for a picture he should have left.\n    \"\"\"\n    import kit\n    held_shot = kit.view(path, view)\n    known_boxes = _boxes_of_kicker(seen)\n    rows = []\n    for offset in ring:\n        expected = _expected_box(held_shot, view[\"box\"], known_boxes, offset)\n        if _middle_is_in_picture(expected):\n            rows.append(_make_kicker_crop_row(held_shot.keep[offset], offset, expected))\n    return {\"rows\": _as_plain_values(rows)}\n\n\ndef _boxes_of_kicker(seen: list[Look]) -> dict[Offset, Box]:\n    \"\"\"The box round the kicker's joints in each picture he was found in.\"\"\"\n    import sequence\n    _, joints = _people_and_kicker_by_offset(seen)\n    return {offset: sequence.around(xy, confidence) for offset, (xy, confidence) in joints.items()}\n\n\ndef _middle_is_in_picture(box: Box) -> bool:\n    \"\"\"Whether the middle of the box lies in the picture.\"\"\"\n    x, y = _middle_of_box(box)\n    return 0 < x < FULL_WIDTH - 1 and 0 < y < FULL_HEIGHT - 1\n\n\ndef _make_kicker_crop_row(picture: Picture, offset: Offset, expected: Box) -> dict[str, Any]:\n    \"\"\"One picture cut round the box he is expected in.\n\n    In the row, `expected` is that box in the whole picture, `box` the same in the crop, and\n    `corner` where the crop's top left lies.\n    \"\"\"\n    x, y = _middle_of_box(expected)\n    half = max(CROP_SIDE_PER_BOX * _longer_side(expected) / 2, SMALLEST_HALF_CROP) + CROP_SPARE\n    image, corner = _cut_out_box(picture, [x - half, y - half, x + half, y + half])\n    left, top = corner\n    box_in_crop = [expected[0] - left, expected[1] - top, expected[2] - left, expected[3] - top]\n    return dict(offset=offset, corner=corner, expected=expected, image=image, box=box_in_crop)\n",
+    "run_function_name": "run_kicker_crops",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "from roboflow_workflows.execution_engine.entities.base import WorkflowImageData, ImageParentMetadata"
+    ]
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": "KickerCrops",
+   "name": "step",
+   "path": "$inputs.path",
+   "view": "$inputs.view",
+   "ring": "$inputs.ring",
+   "seen": "$inputs.seen"
+  }
+ ],
+ "outputs": [
+  {
+   "type": "JsonField",
+   "name": "rows",
+   "selector": "$steps.step.rows"
+  }
+ ]
+}

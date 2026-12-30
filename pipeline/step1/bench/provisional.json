@@ -1,0 +1,870 @@
+{
+ "labels": "step1/bench/reference",
+ "tolerance_at_25fps": 2.0,
+ "ignore_types": [],
+ "detectors": {
+  "ours": {
+   "videos": {
+    "Nt8198a0acA": {
+     "tp": 13,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tolerance_frames": 2,
+     "per_type": {
+      "cut": {
+       "labelled": 13,
+       "found": 13
+      }
+     },
+     "cut_boundary_errors": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "misses": [],
+     "false_alarms": []
+    },
+    "pulisic-bicycle-kick": {
+     "tp": 13,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "tolerance_frames": 5,
+     "per_type": {
+      "cut": {
+       "labelled": 7,
+       "found": 7
+      },
+      "dissolve": {
+       "labelled": 6,
+       "found": 6
+      }
+     },
+     "cut_boundary_errors": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "misses": [],
+     "false_alarms": []
+    }
+   },
+   "all": {
+    "tp": 26,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "per_type": {
+     "cut": {
+      "labelled": 20,
+      "found": 20
+     },
+     "dissolve": {
+      "labelled": 6,
+      "found": 6
+     }
+    },
+    "cut_boundary_errors": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "pyscenedetect_adaptive": {
+   "videos": {
+    "Nt8198a0acA": {
+     "tp": 11,
+     "fp": 0,
+     "fn": 2,
+     "precision": 1.0,
+     "recall": 0.8461538461538461,
+     "f1": 0.9166666666666666,
+     "tolerance_frames": 2,
+     "per_type": {
+      "cut": {
+       "labelled": 13,
+       "found": 11
+      }
+     },
+     "cut_boundary_errors": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "misses": [
+      {
+       "type": "cut",
+       "first": 506,
+       "last": 506
+      },
+      {
+       "type": "cut",
+       "first": 3099,
+       "last": 3099
+      }
+     ],
+     "false_alarms": []
+    },
+    "pulisic-bicycle-kick": {
+     "tp": 5,
+     "fp": 3,
+     "fn": 8,
+     "precision": 0.625,
+     "recall": 0.38461538461538464,
+     "f1": 0.47619047619047616,
+     "tolerance_frames": 5,
+     "per_type": {
+      "cut": {
+       "labelled": 7,
+       "found": 5
+      },
+      "dissolve": {
+       "labelled": 6,
+       "found": 0
+      }
+     },
+     "cut_boundary_errors": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "misses": [
+      {
+       "type": "cut",
+       "first": 1846,
+       "last": 1846
+      },
+      {
+       "type": "cut",
+       "first": 1884,
+       "last": 1884
+      },
+      {
+       "type": "dissolve",
+       "first": 2804,
+       "last": 2804
+      },
+      {
+       "type": "dissolve",
+       "first": 3360,
+       "last": 3360
+      },
+      {
+       "type": "dissolve",
+       "first": 3796,
+       "last": 3796
+      },
+      {
+       "type": "dissolve",
+       "first": 4225,
+       "last": 4225
+      },
+      {
+       "type": "dissolve",
+       "first": 4586,
+       "last": 4586
+      },
+      {
+       "type": "dissolve",
+       "first": 4948,
+       "last": 4948
+      }
+     ],
+     "false_alarms": [
+      {
+       "type": null,
+       "first": 1872,
+       "last": 1872,
+       "score": 3.2175
+      },
+      {
+       "type": null,
+       "first": 1890,
+       "last": 1890,
+       "score": 3.2949
+      },
+      {
+       "type": null,
+       "first": 4135,
+       "last": 4135,
+       "score": 4.1378
+      }
+     ]
+    }
+   },
+   "all": {
+    "tp": 16,
+    "fp": 3,
+    "fn": 10,
+    "precision": 0.8421052631578947,
+    "recall": 0.6153846153846154,
+    "f1": 0.7111111111111111,
+    "per_type": {
+     "cut": {
+      "labelled": 20,
+      "found": 16
+     },
+     "dissolve": {
+      "labelled": 6,
+      "found": 0
+     }
+    },
+    "cut_boundary_errors": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "pyscenedetect_content": {
+   "videos": {
+    "Nt8198a0acA": {
+     "tp": 13,
+     "fp": 5,
+     "fn": 0,
+     "precision": 0.7222222222222222,
+     "recall": 1.0,
+     "f1": 0.8387096774193549,
+     "tolerance_frames": 2,
+     "per_type": {
+      "cut": {
+       "labelled": 13,
+       "found": 13
+      }
+     },
+     "cut_boundary_errors": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "misses": [],
+     "false_alarms": [
+      {
+       "type": null,
+       "first": 660,
+       "last": 660,
+       "score": 27.137
+      },
+      {
+       "type": null,
+       "first": 2228,
+       "last": 2228,
+       "score": 27.9462
+      },
+      {
+       "type": null,
+       "first": 2278,
+       "last": 2278,
+       "score": 27.8075
+      },
+      {
+       "type": null,
+       "first": 2304,
+       "last": 2304,
+       "score": 28.2358
+      },
+      {
+       "type": null,
+       "first": 2364,
+       "last": 2364,
+       "score": 31.6666
+      }
+     ]
+    },
+    "pulisic-bicycle-kick": {
+     "tp": 6,
+     "fp": 15,
+     "fn": 7,
+     "precision": 0.2857142857142857,
+     "recall": 0.46153846153846156,
+     "f1": 0.35294117647058826,
+     "tolerance_frames": 5,
+     "per_type": {
+      "cut": {
+       "labelled": 7,
+       "found": 6
+      },
+      "dissolve": {
+       "labelled": 6,
+       "found": 0
+      }
+     },
+     "cut_boundary_errors": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      4.0
+     ],
+     "misses": [
+      {
+       "type": "cut",
+       "first": 1884,
+       "last": 1884
+      },
+      {
+       "type": "dissolve",
+       "first": 2804,
+       "last": 2804
+      },
+      {
+       "type": "dissolve",
+       "first": 3360,
+       "last": 3360
+      },
+      {
+       "type": "dissolve",
+       "first": 3796,
+       "last": 3796
+      },
+      {
+       "type": "dissolve",
+       "first": 4225,
+       "last": 4225
+      },
+      {
+       "type": "dissolve",
+       "first": 4586,
+       "last": 4586
+      },
+      {
+       "type": "dissolve",
+       "first": 4948,
+       "last": 4948
+      }
+     ],
+     "false_alarms": [
+      {
+       "type": null,
+       "first": 630,
+       "last": 630,
+       "score": 27.8195
+      },
+      {
+       "type": null,
+       "first": 776,
+       "last": 776,
+       "score": 34.583
+      },
+      {
+       "type": null,
+       "first": 963,
+       "last": 963,
+       "score": 27.0316
+      },
+      {
+       "type": null,
+       "first": 982,
+       "last": 982,
+       "score": 27.8613
+      },
+      {
+       "type": null,
+       "first": 1034,
+       "last": 1034,
+       "score": 27.1281
+      },
+      {
+       "type": null,
+       "first": 1058,
+       "last": 1058,
+       "score": 28.5217
+      },
+      {
+       "type": null,
+       "first": 1890,
+       "last": 1890,
+       "score": 56.5943
+      },
+      {
+       "type": null,
+       "first": 3563,
+       "last": 3563,
+       "score": 28.0335
+      },
+      {
+       "type": null,
+       "first": 3655,
+       "last": 3655,
+       "score": 28.121
+      },
+      {
+       "type": null,
+       "first": 3727,
+       "last": 3727,
+       "score": 28.3229
+      },
+      {
+       "type": null,
+       "first": 3776,
+       "last": 3776,
+       "score": 28.3381
+      },
+      {
+       "type": null,
+       "first": 4056,
+       "last": 4056,
+       "score": 27.6724
+      },
+      {
+       "type": null,
+       "first": 4105,
+       "last": 4105,
+       "score": 31.9373
+      },
+      {
+       "type": null,
+       "first": 4254,
+       "last": 4254,
+       "score": 27.0778
+      },
+      {
+       "type": null,
+       "first": 4336,
+       "last": 4336,
+       "score": 27.0006
+      }
+     ]
+    }
+   },
+   "all": {
+    "tp": 19,
+    "fp": 20,
+    "fn": 7,
+    "precision": 0.48717948717948717,
+    "recall": 0.7307692307692307,
+    "f1": 0.5846153846153846,
+    "per_type": {
+     "cut": {
+      "labelled": 20,
+      "found": 19
+     },
+     "dissolve": {
+      "labelled": 6,
+      "found": 0
+     }
+    },
+    "cut_boundary_errors": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     4.0
+    ]
+   }
+  },
+  "transnetv2": {
+   "videos": {
+    "Nt8198a0acA": {
+     "tp": 12,
+     "fp": 0,
+     "fn": 1,
+     "precision": 1.0,
+     "recall": 0.9230769230769231,
+     "f1": 0.96,
+     "tolerance_frames": 2,
+     "per_type": {
+      "cut": {
+       "labelled": 13,
+       "found": 12
+      }
+     },
+     "cut_boundary_errors": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "misses": [
+      {
+       "type": "cut",
+       "first": 506,
+       "last": 506
+      }
+     ],
+     "false_alarms": []
+    },
+    "pulisic-bicycle-kick": {
+     "tp": 11,
+     "fp": 1,
+     "fn": 2,
+     "precision": 0.9166666666666666,
+     "recall": 0.8461538461538461,
+     "f1": 0.88,
+     "tolerance_frames": 5,
+     "per_type": {
+      "cut": {
+       "labelled": 7,
+       "found": 5
+      },
+      "dissolve": {
+       "labelled": 6,
+       "found": 6
+      }
+     },
+     "cut_boundary_errors": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "misses": [
+      {
+       "type": "cut",
+       "first": 1846,
+       "last": 1846
+      },
+      {
+       "type": "cut",
+       "first": 1884,
+       "last": 1884
+      }
+     ],
+     "false_alarms": [
+      {
+       "type": null,
+       "first": 1890,
+       "last": 1890,
+       "score": 0.9716
+      }
+     ]
+    }
+   },
+   "all": {
+    "tp": 23,
+    "fp": 1,
+    "fn": 3,
+    "precision": 0.9583333333333334,
+    "recall": 0.8846153846153846,
+    "f1": 0.92,
+    "per_type": {
+     "cut": {
+      "labelled": 20,
+      "found": 17
+     },
+     "dissolve": {
+      "labelled": 6,
+      "found": 6
+     }
+    },
+    "cut_boundary_errors": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "runtimes": {
+  "pulisic-bicycle-kick": {
+   "video": "video/pulisic-bicycle-kick.mp4",
+   "fps": 60.0,
+   "frames": 5310,
+   "runs": {
+    "ours": {
+     "seconds": 7.79
+    },
+    "pyscenedetect_adaptive": {
+     "seconds": 3.18,
+     "score_is": "adaptive_ratio (w=2)"
+    },
+    "pyscenedetect_content": {
+     "seconds": 3.65,
+     "score_is": "content_val"
+    },
+    "transnetv2": {
+     "seconds": 38.87,
+     "device": "cpu",
+     "load_seconds": 3.0,
+     "inference_seconds": 21.55,
+     "frames": 5310
+    }
+   }
+  },
+  "4ow3pfN9g88": {
+   "video": "video/4ow3pfN9g88/source.mp4",
+   "fps": 50.0,
+   "frames": 7519,
+   "runs": {
+    "ours": {
+     "seconds": 11.62
+    },
+    "pyscenedetect_adaptive": {
+     "seconds": 5.97,
+     "score_is": "adaptive_ratio (w=2)"
+    },
+    "pyscenedetect_content": {
+     "seconds": 6.18,
+     "score_is": "content_val"
+    },
+    "transnetv2": {
+     "seconds": 66.47,
+     "device": "cpu",
+     "load_seconds": 0.03,
+     "inference_seconds": 50.4,
+     "frames": 7519
+    }
+   }
+  },
+  "6VGnwUTpIVg": {
+   "video": "video/6VGnwUTpIVg/source.mp4",
+   "fps": 25.0,
+   "frames": 4269,
+   "runs": {
+    "ours": {
+     "seconds": 2.21
+    },
+    "pyscenedetect_adaptive": {
+     "seconds": 3.18,
+     "score_is": "adaptive_ratio (w=2)"
+    },
+    "pyscenedetect_content": {
+     "seconds": 3.2,
+     "score_is": "content_val"
+    },
+    "transnetv2": {
+     "seconds": 44.99,
+     "device": "cpu",
+     "load_seconds": 0.02,
+     "inference_seconds": 28.37,
+     "frames": 4269
+    }
+   }
+  },
+  "Nt8198a0acA": {
+   "video": "video/Nt8198a0acA/source.f616.mp4",
+   "fps": 25.0,
+   "frames": 3699,
+   "runs": {
+    "ours": {
+     "seconds": 7.55
+    },
+    "pyscenedetect_adaptive": {
+     "seconds": 2.97,
+     "score_is": "adaptive_ratio (w=2)"
+    },
+    "pyscenedetect_content": {
+     "seconds": 3.02,
+     "score_is": "content_val"
+    },
+    "transnetv2": {
+     "seconds": 30.15,
+     "device": "cpu",
+     "load_seconds": 0.02,
+     "inference_seconds": 22.7,
+     "frames": 3699
+    }
+   }
+  },
+  "nQh0yHggxbQ": {
+   "video": "video/nQh0yHggxbQ/source.mp4",
+   "fps": 50.0,
+   "frames": 7754,
+   "runs": {
+    "ours": {
+     "seconds": 12.5
+    },
+    "pyscenedetect_adaptive": {
+     "seconds": 6.7,
+     "score_is": "adaptive_ratio (w=2)"
+    },
+    "pyscenedetect_content": {
+     "seconds": 6.74,
+     "score_is": "content_val"
+    },
+    "transnetv2": {
+     "seconds": 49.24,
+     "device": "cpu",
+     "load_seconds": 0.02,
+     "inference_seconds": 33.78,
+     "frames": 7754
+    }
+   }
+  },
+  "yfbTTmvIGG0": {
+   "video": "video/yfbTTmvIGG0/source.mp4",
+   "fps": 59.94005994005994,
+   "frames": 4743,
+   "runs": {
+    "ours": {
+     "seconds": 6.88
+    },
+    "pyscenedetect_adaptive": {
+     "seconds": 2.87,
+     "score_is": "adaptive_ratio (w=2)"
+    },
+    "pyscenedetect_content": {
+     "seconds": 2.77,
+     "score_is": "content_val"
+    },
+    "transnetv2": {
+     "seconds": 29.5,
+     "device": "cpu",
+     "load_seconds": 0.02,
+     "inference_seconds": 20.58,
+     "frames": 4743
+    }
+   }
+  },
+  "PfofPAS4M2I": {
+   "video": "video/PfofPAS4M2I/source.mp4",
+   "fps": 59.94005994005994,
+   "frames": 3687,
+   "runs": {
+    "ours": {
+     "seconds": 7.05
+    },
+    "pyscenedetect_adaptive": {
+     "seconds": 4.4,
+     "score_is": "adaptive_ratio (w=2)"
+    },
+    "pyscenedetect_content": {
+     "seconds": 4.27,
+     "score_is": "content_val"
+    },
+    "transnetv2": {
+     "seconds": 25.71,
+     "device": "cpu",
+     "load_seconds": 1.97,
+     "inference_seconds": 14.84,
+     "frames": 3687
+    }
+   }
+  },
+  "Y1YgnpYyQfc": {
+   "video": "video/Y1YgnpYyQfc/source.mp4",
+   "fps": 29.97002997002997,
+   "frames": 3565,
+   "runs": {
+    "ours": {
+     "seconds": 1.08
+    },
+    "pyscenedetect_adaptive": {
+     "seconds": 1.6,
+     "score_is": "adaptive_ratio (w=2)"
+    },
+    "pyscenedetect_content": {
+     "seconds": 1.6,
+     "score_is": "content_val"
+    },
+    "transnetv2": {
+     "seconds": 29.62,
+     "device": "cpu",
+     "load_seconds": 0.02,
+     "inference_seconds": 15.92,
+     "frames": 3565
+    }
+   }
+  }
+ }
+}

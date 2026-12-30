@@ -1,0 +1,47 @@
+{
+ "first_try_not_used": {
+  "uploaded": {
+   "both": 53,
+   "chosen": 97,
+   "random": 97
+  },
+  "versions": {
+   "chosen": "7",
+   "random": "8"
+  }
+ },
+ "uploaded": {
+  "both": 53,
+  "chosen": 97,
+  "random": 97
+ },
+ "versions": {
+  "chosen": "9",
+  "random": "10"
+ },
+ "verified": [
+  "chosen",
+  "random"
+ ],
+ "trainings": {
+  "chosen": {
+   "version": "9",
+   "id": "ed1877ad49b1d2dbe4f3",
+   "started": "2026-12-28T23:02:00+00:00"
+  },
+  "random": {
+   "version": "10",
+   "id": "5f04c3bf305783b61590",
+   "started": "2026-12-28T23:03:00+00:00"
+  }
+ },
+ "started_how": "in the app, by hand: the API refused the start request with 429 six times",
+ "models": {
+  "chosen": [
+   "3d-sports/kick-pose-v10-9-rfdetr-keypoint-two-stage-t1"
+  ],
+  "random": [
+   "3d-sports/kick-pose-v10-10-rfdetr-keypoint-two-stage-t1"
+  ]
+ }
+}

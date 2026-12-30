@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Mark his legs</title>
+<meta name="viewport" content="width=device-width"><link rel="stylesheet" href="/style.css">
+<style>#ask{font-size:30px;font-weight:600;min-height:67px}#ask small{font-size:18px;font-weight:400;color:var(--dim)}aside{width:220px}#list{flex:1;display:flex;flex-direction:column;gap:2px}#list div{display:flex;justify-content:space-between;padding:3px 8px;border-left:4px solid var(--c)}#list small{color:var(--dim)}#list .now{background:#3a4652}aside button[disabled]{opacity:.35;cursor:default}</style></head>
+<body>
+<header><b id="count"></b><div id="bar"><i></i></div><span id="what"></span><a id="vid" target="_blank" rel="noopener">Watch the video here</a><span id="saved" role="status"></span></header>
+<div id="ask" aria-live="polite"></div>
+<div id="error" hidden></div>
+<main><canvas id="canvas" tabindex="0" aria-label="The picture to mark"></canvas>
+<aside><div id="list"></div>
+<div id="film"><button data-d="-1" aria-label="Earlier frame">&#9664;</button><span id="when">this frame</span><button data-d="1" aria-label="Later frame">&#9654;</button></div>
+<button id="hB">Hidden, I will guess <kbd>h</kbd></button><button id="nB">Hard to tell <kbd>n</kbd></button><button id="xB">Not in the picture <kbd>x</kbd></button><button id="undoB">Undo <kbd>u</kbd></button><button id="ok">Next picture <kbd>Enter</kbd></button></aside></main>
+<footer>HIS left and right, not yours. Click, or hold to see the magnifier and let go. Wheel zooms. <kbd>,</kbd> <kbd>.</kbd> other frames. <kbd>b</kbd> back one picture.</footer>
+<div id="done" hidden><p>Done. Thank you.</p><button id="again">Back to the last picture</button></div>
+<script src="/blind.js"></script></body></html>

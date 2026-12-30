@@ -1,0 +1,160 @@
+{
+ "version": "1.0",
+ "inputs": [
+  {
+   "type": "WorkflowImage",
+   "name": "sheet"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "frames"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "help_given"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "count"
+  }
+ ],
+ "dynamic_blocks_definitions": [
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "WriteQuestion",
+    "description": "The question for one sheet, plain or with what is known already.",
+    "inputs": {
+     "frames": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "help_given": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     }
+    },
+    "outputs": {
+     "question": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "string"
+      ]
+     }
+    }
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "def run_question(self, frames, help_given):\n    \"\"\"The question for one sheet. frames: how the sheet is laid out and the time of each frame. help_given: what else is\n    known, in words, or nothing: then it is as plain a question as the post that started this.\"\"\"\n    plain = \"\"\"These are frames of one football (soccer) broadcast, from one camera, in time order. Track the ball in 3D.\n\n%s\n\nThe world, in metres: the origin is the middle of the goal line of the goal that is played at, on the grass. x points from that goal line into the pitch (the other goal line is at x = 105), y runs along the goal line (the touchlines are at y = -34 and y = +34), z is up from the grass. The goal is 7.32 m wide (y from -3.66 to +3.66) and 2.44 m high; the penalty area reaches x = 16.5 and y from -20.16 to +20.16. Seen from inside the pitch looking at that goal, y grows to the %s.\n\nGive me x, y, z in metres of the ball's centre in each frame. A ball lying on the grass has z = 0.11.\"\"\"\n    text = plain % (frames[\"layout\"], frames[\"y_grows_to\"])\n    if help_given:\n        text += \"\\n\\nWhat is known already. Use it, and work the place out from it rather than guessing:\\n\" + str(help_given)\n    return {\"question\": text + \"\"\"\n\nReply with strict JSON only, one entry a frame, in order: {\"ball\": [{\"frame\": 1, \"x\": number, \"y\": number, \"z\": number}, ...]}. If you cannot say for a frame, give null for x, y and z.\"\"\"}\n",
+    "run_function_name": "run_question",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "import supervision as sv"
+    ]
+   }
+  },
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "ReadPlaces",
+    "description": "x, y, z of each frame from the model's answer.",
+    "inputs": {
+     "answer": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "count": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     }
+    },
+    "outputs": {
+     "places": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "list_of_values"
+      ]
+     },
+     "understood": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "boolean"
+      ]
+     }
+    }
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "import json\n\n\nimport re\n\n\ndef run_answer(self, answer, count):\n    \"\"\"The places the model gives: [x, y, z] in metres or null, one a frame. `understood` is false if the answer could not be read.\"\"\"\n    empty = [None] * int(count)\n    found = re.search(r\"\\{.*\\}\", str(answer), re.S)\n    try:\n        rows = json.loads(found.group(0))[\"ball\"]\n    except (AttributeError, KeyError, TypeError, ValueError):\n        return {\"places\": empty, \"understood\": False}\n    for row in rows:\n        try:\n            number = int(row[\"frame\"])\n            place = [float(row[axis]) for axis in (\"x\", \"y\", \"z\")]\n        except (KeyError, TypeError, ValueError):\n            continue\n        if 1 <= number <= len(empty):\n            empty[number - 1] = place\n    return {\"places\": empty, \"understood\": True}\n",
+    "run_function_name": "run_answer",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "import supervision as sv"
+    ]
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": "WriteQuestion",
+   "name": "write",
+   "frames": "$inputs.frames",
+   "help_given": "$inputs.help_given"
+  },
+  {
+   "type": "roboflow_core/google_gemini@v8",
+   "name": "place_it",
+   "images": "$inputs.sheet",
+   "task_type": "unconstrained",
+   "prompt": "$steps.write.question",
+   "model_version": "gemini-4-argon",
+   "thinking_level": "low",
+   "max_tokens": 16000,
+   "api_key": "rf_key:account"
+  },
+  {
+   "type": "ReadPlaces",
+   "name": "read",
+   "answer": "$steps.place_it.output",
+   "count": "$inputs.count"
+  }
+ ],
+ "outputs": [
+  {
+   "type": "JsonField",
+   "name": "places",
+   "selector": "$steps.read.places"
+  },
+  {
+   "type": "JsonField",
+   "name": "understood",
+   "selector": "$steps.read.understood"
+  },
+  {
+   "type": "JsonField",
+   "name": "said",
+   "selector": "$steps.place_it.output"
+  },
+  {
+   "type": "JsonField",
+   "name": "question",
+   "selector": "$steps.write.question"
+  }
+ ]
+}

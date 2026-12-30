@@ -1,0 +1,1027 @@
+{
+ "note": "The same 11 shots were used to develop and to test; v2 was made after seeing v1's results. Frames are 0-based decode order. cost_total_usd includes retries.",
+ "model": "google/gemini-4-argon",
+ "temperature": 0,
+ "prompts": {
+  "coarse": "This is a contact sheet of %d frames evenly spaced through one shot of a football (soccer) video, in time order, tiles numbered 1..%d, left to right then top to bottom. In this shot a player performs an overhead (bicycle) kick.\nWhich tile is nearest the moment the kicker's boot strikes the ball?\nAlso give a box, inside that tile, around the kicker and the ball.\nReply with strict JSON only: {\"contact_tile\": 1..%d, \"box\": [ymin, xmin, ymax, xmax] in 0..1000 of that one tile, \"confidence\": number 0..1}",
+  "fine": "This is a contact sheet of %d consecutive video frames, in time order, tiles numbered 1..%d, left to right then top to bottom, cropped around a player performing an overhead (bicycle) kick.\nWhich tile is the moment the kicker's boot strikes the ball? Look at where the ball is relative to the boot, and at where the ball's direction of travel changes: once the ball is moving away from the boot, contact was earlier.\nReply with strict JSON only: {\"contact_tile\": 1..%d, or null if the boot never meets the ball in these frames, \"confidence\": number 0..1}",
+  "box_v2": "This is one frame of a football (soccer) video, around the moment a player performs an overhead (bicycle) kick.\nGive a box around that player and the ball.\nReply with strict JSON only: {\"box\": [ymin, xmin, ymax, xmax] in 0..1000 of this picture, or null if you cannot tell which player}",
+  "split_note_v2": "\nThe tiles are spread over several pictures, in order; the numbers run on from one picture to the next."
+ },
+ "cost_total_usd": 1.8035,
+ "breakdown": {
+  "v1": {
+   "runs": 33,
+   "coarse_wrong_window_misses_contact": {
+    "total": 7,
+    "fine_said_no_contact": 6,
+    "fine_gave_a_frame": 1
+   },
+   "window_had_contact_fine_said_no_contact": 6,
+   "window_had_contact_fine_answered": {
+    "total": 20,
+    "within_target": 19
+   }
+  },
+  "v2": {
+   "runs": 31,
+   "coarse_wrong_window_misses_contact": {
+    "total": 2,
+    "fine_said_no_contact": 2,
+    "fine_gave_a_frame": 0
+   },
+   "window_had_contact_fine_said_no_contact": 8,
+   "window_had_contact_fine_answered": {
+    "total": 21,
+    "within_target": 20
+   }
+  }
+ },
+ "shots": [
+  {
+   "shot": "P live",
+   "video": "pulisic-bicycle-kick",
+   "range": [
+    0,
+    523
+   ],
+   "hand": 273,
+   "speed": "real time",
+   "target_frames": 1,
+   "A_v1": {
+    "runs": [
+     {
+      "frame": null,
+      "error_frames": null,
+      "error_ms": null,
+      "run": 1,
+      "cost": 0.0208,
+      "coarse_error_frames": 83,
+      "status": "model said no contact",
+      "window_has_contact": false
+     },
+     {
+      "frame": null,
+      "error_frames": null,
+      "error_ms": null,
+      "run": 2,
+      "cost": 0.02062,
+      "coarse_error_frames": 83,
+      "status": "model said no contact",
+      "window_has_contact": false
+     },
+     {
+      "frame": 342,
+      "error_frames": 69,
+      "error_ms": 1150,
+      "within_target": false,
+      "run": 3,
+      "cost": 0.0258,
+      "coarse_error_frames": 69,
+      "status": "answered",
+      "window_has_contact": false
+     }
+    ],
+    "cost": 0.0672
+   },
+   "A_v2": {
+    "runs": [
+     {
+      "frame": null,
+      "error_frames": null,
+      "error_ms": null,
+      "run": 1,
+      "cost": 0.03954,
+      "coarse_error_frames": 10,
+      "status": "model said no contact",
+      "window_has_contact": true
+     },
+     {
+      "frame": null,
+      "error_frames": null,
+      "error_ms": null,
+      "run": 2,
+      "cost": 0.03613,
+      "coarse_error_frames": 10,
+      "status": "model said no contact",
+      "window_has_contact": true
+     },
+     {
+      "frame": 276,
+      "error_frames": 3,
+      "error_ms": 50,
+      "within_target": false,
+      "run": 3,
+      "cost": 0.03198,
+      "coarse_error_frames": 10,
+      "status": "answered",
+      "window_has_contact": true
+     }
+    ],
+    "cost": 0.1076
+   },
+   "B": {
+    "frame": 289,
+    "error_frames": 16,
+    "error_ms": 267,
+    "within_target": false,
+    "candidates_per_frame": 6.0,
+    "candidates_max": 12
+   }
+  },
+  {
+   "shot": "P front",
+   "video": "pulisic-bicycle-kick",
+   "range": [
+    1884,
+    2801
+   ],
+   "hand": 2664,
+   "speed": "real time",
+   "target_frames": 1,
+   "A_v1": {
+    "runs": [
+     {
+      "frame": null,
+      "error_frames": null,
+      "error_ms": null,
+      "run": 1,
+      "cost": 0.01132,
+      "coarse_error_frames": -3,
+      "status": "model said no contact",
+      "window_has_contact": true
+     },
+     {
+      "frame": null,
+      "error_frames": null,
+      "error_ms": null,
+      "run": 2,
+      "cost": 0.01856,
+      "coarse_error_frames": -3,
+      "status": "model said no contact",
+      "window_has_contact": true
+     },
+     {
+      "frame": null,
+      "error_frames": null,
+      "error_ms": null,
+      "run": 3,
+      "cost": 0.01132,
+      "coarse_error_frames": -3,
+      "status": "model said no contact",
+      "window_has_contact": true
+     }
+    ],
+    "cost": 0.0412
+   },
+   "A_v2": {
+    "runs": [
+     {
+      "frame": null,
+      "error_frames": null,
+      "error_ms": null,
+      "run": 1,
+      "cost": 0.03586,
+      "coarse_error_frames": 23,
+      "status": "model said no contact",
+      "window_has_contact": false
+     },
+     {
+      "frame": 2664,
+      "error_frames": 0,
+      "error_ms": 0,
+      "within_target": true,
+      "run": 2,
+      "cost": 0.04181,
+      "coarse_error_frames": -3,
+      "status": "answered",
+      "window_has_contact": true
+     },
+     {
+      "frame": null,
+      "error_frames": null,
+      "error_ms": null,
+      "run": 3,
+      "cost": 0.03356,
+      "coarse_error_frames": 23,
+      "status": "model said no contact",
+      "window_has_contact": false
+     }
+    ],
+    "cost": 0.1112
+   },
+   "B": {
+    "frame": 2104,
+    "error_frames": -560,
+    "error_ms": -9333,
+    "within_target": false,
+    "candidates_per_frame": 4.7,
+    "candidates_max": 14
+   }
+  },
+  {
+   "shot": "P side",
+   "video": "pulisic-bicycle-kick",
+   "range": [
+    2802,
+    3356
+   ],
+   "hand": 3206,
+   "speed": "real time",
+   "target_frames": 1,
+   "A_v1": {
+    "runs": [
+     {
+      "frame": 3206,
+      "error_frames": 0,
+      "error_ms": 0,
+      "within_target": true,
+      "run": 1,
+      "cost": 0.01836,
+      "coarse_error_frames": -11,
+      "status": "answered",
+      "window_has_contact": true
+     },
+     {
+      "frame": null,
+      "error_frames": null,
+      "error_ms": null,
+      "run": 2,
+      "cost": 0.01462,
+      "coarse_error_frames": -11,
+      "status": "model said no contact",
+      "window_has_contact": true
+     },
+     {
+      "frame": 3206,
+      "error_frames": 0,
+      "error_ms": 0,
+      "within_target": true,
+      "run": 3,
+      "cost": 0.01692,
+      "coarse_error_frames": -11,
+      "status": "answered",
+      "window_has_contact": true
+     }
+    ],
+    "cost": 0.0499
+   },
+   "A_v2": {
+    "runs": [
+     {
+      "frame": 3206,
+      "error_frames": 0,
+      "error_ms": 0,
+      "within_target": true,
+      "run": 1,
+      "cost": 0.03406,
+      "coarse_error_frames": 4,
+      "status": "answered",
+      "window_has_contact": true
+     },
+     {
+      "frame": null,
+      "error_frames": null,
+      "error_ms": null,
+      "run": 2,
+      "cost": 0.03809,
+      "coarse_error_frames": 4,
+      "status": "model said no contact",
+      "window_has_contact": true
+     },
+     {
+      "frame": 3206,
+      "error_frames": 0,
+      "error_ms": 0,
+      "within_target": true,
+      "run": 3,
+      "cost": 0.04095,
+      "coarse_error_frames": 4,
+      "status": "answered",
+      "window_has_contact": true
+     }
+    ],
+    "cost": 0.1131
+   },
+   "B": {
+    "frame": 3233,
+    "error_frames": 27,
+    "error_ms": 450,
+    "within_target": false,
+    "candidates_per_frame": 3.6,
+    "candidates_max": 10
+   }
+  },
+  {
+   "shot": "P low",
+   "video": "pulisic-bicycle-kick",
+   "range": [
+    3357,
+    3790
+   ],
+   "hand": 3654,
+   "speed": "real time",
+   "target_frames": 1,
+   "A_v1": {
+    "runs": [
+     {
+      "frame": null,
+      "error_frames": null,
+      "error_ms": null,
+      "run": 1,
+      "cost": 0.0241,
+      "coarse_error_frames": -2,
+      "status": "model said no contact",
+      "window_has_contact": true
+     },
+     {
+      "frame": 3656,
+      "error_frames": 2,
+      "error_ms": 33,
+      "within_target": false,
+      "run": 2,
+      "cost": 0.01272,
+      "coarse_error_frames": 10,
+      "status": "answered",
+      "window_has_contact": true
+     },
+     {
+      "frame": 3654,
+      "error_frames": 0,
+      "error_ms": 0,
+      "within_target": true,
+      "run": 3,
+      "cost": 0.01806,
+      "coarse_error_frames": 10,
+      "status": "answered",
+      "window_has_contact": true
+     }
+    ],
+    "cost": 0.0549
+   },
+   "A_v2": {
+    "runs": [
+     {
+      "frame": 3654,
+      "error_frames": 0,
+      "error_ms": 0,
+      "within_target": true,
+      "run": 1,
+      "cost": 0.04768,
+      "coarse_error_frames": -2,
+      "status": "answered",
+      "window_has_contact": true
+     },
+     {
+      "frame": null,
+      "error_frames": null,
+      "error_ms": null,
+      "run": 2,
+      "cost": 0.03484,
+      "coarse_error_frames": -2,
+      "status": "model said no contact",
+      "window_has_contact": true
+     },
+     {
+      "frame": null,
+      "error_frames": null,
+      "error_ms": null,
+      "run": 3,
+      "cost": 0.0398,
+      "coarse_error_frames": -2,
+      "status": "model said no contact",
+      "window_has_contact": true
+     }
+    ],
+    "cost": 0.1223
+   },
+   "B": {
+    "frame": 3553,
+    "error_frames": -101,
+    "error_ms": -1683,
+    "within_target": false,
+    "candidates_per_frame": 44.2,
+    "candidates_max": 118
+   }
+  },
+  {
+   "shot": "P in-goal",
+   "video": "pulisic-bicycle-kick",
+   "range": [
+    3791,
+    4228
+   ],
+   "hand": 3912,
+   "speed": "slow",
+   "target_frames": 2,
+   "A_v1": {
+    "runs": [
+     {
+      "frame": null,
+      "error_frames": null,
+      "error_ms": null,
+      "run": 1,
+      "cost": 0.02012,
+      "coarse_error_frames": 43,
+      "status": "model said no contact",
+      "window_has_contact": false
+     },
+     {
+      "frame": null,
+      "error_frames": null,
+      "error_ms": null,
+      "run": 2,
+      "cost": 0.01968,
+      "coarse_error_frames": 31,
+      "status": "model said no contact",
+      "window_has_contact": false
+     },
+     {
+      "frame": null,
+      "error_frames": null,
+      "error_ms": null,
+      "run": 3,
+      "cost": 0.0201,
+      "coarse_error_frames": 31,
+      "status": "model said no contact",
+      "window_has_contact": false
+     }
+    ],
+    "cost": 0.0599
+   },
+   "A_v2": {
+    "runs": [
+     {
+      "frame": null,
+      "error_frames": null,
+      "error_ms": null,
+      "run": 1,
+      "cost": 0.04324,
+      "coarse_error_frames": 6,
+      "status": "model said no contact",
+      "window_has_contact": true
+     },
+     {
+      "frame": null,
+      "error_frames": null,
+      "error_ms": null,
+      "run": 2,
+      "cost": 0.03561,
+      "coarse_error_frames": 6,
+      "status": "model said no contact",
+      "window_has_contact": true
+     },
+     {
+      "frame": null,
+      "error_frames": null,
+      "error_ms": null,
+      "run": 3,
+      "cost": 0.03927,
+      "coarse_error_frames": 6,
+      "status": "model said no contact",
+      "window_has_contact": true
+     }
+    ],
+    "cost": 0.1181
+   },
+   "B": {
+    "frame": 3932,
+    "error_frames": 20,
+    "error_ms": null,
+    "within_target": false,
+    "candidates_per_frame": 17.5,
+    "candidates_max": 36
+   }
+  },
+  {
+   "shot": "P close-up",
+   "video": "pulisic-bicycle-kick",
+   "range": [
+    4229,
+    4584
+   ],
+   "hand": 4361,
+   "speed": "unknown",
+   "target_frames": 1,
+   "A_v1": {
+    "runs": [
+     {
+      "frame": 4362,
+      "error_frames": 1,
+      "error_ms": null,
+      "within_target": true,
+      "run": 1,
+      "cost": 0.01926,
+      "coarse_error_frames": 1,
+      "status": "answered",
+      "window_has_contact": true
+     },
+     {
+      "frame": 4362,
+      "error_frames": 1,
+      "error_ms": null,
+      "within_target": true,
+      "run": 2,
+      "cost": 0.01874,
+      "coarse_error_frames": 1,
+      "status": "answered",
+      "window_has_contact": true
+     },
+     {
+      "frame": 4362,
+      "error_frames": 1,
+      "error_ms": null,
+      "within_target": true,
+      "run": 3,
+      "cost": 0.02042,
+      "coarse_error_frames": 1,
+      "status": "answered",
+      "window_has_contact": true
+     }
+    ],
+    "cost": 0.0584
+   },
+   "A_v2": {
+    "runs": [
+     {
+      "frame": 4362,
+      "error_frames": 1,
+      "error_ms": null,
+      "within_target": true,
+      "run": 1,
+      "cost": 0.04034,
+      "coarse_error_frames": 1,
+      "status": "answered",
+      "window_has_contact": true
+     },
+     {
+      "frame": 4362,
+      "error_frames": 1,
+      "error_ms": null,
+      "within_target": true,
+      "run": 2,
+      "cost": 0.03454,
+      "coarse_error_frames": 1,
+      "status": "answered",
+      "window_has_contact": true
+     },
+     {
+      "frame": 4362,
+      "error_frames": 1,
+      "error_ms": null,
+      "within_target": true,
+      "run": 3,
+      "cost": 0.03328,
+      "coarse_error_frames": 1,
+      "status": "answered",
+      "window_has_contact": true
+     }
+    ],
+    "cost": 0.1082
+   },
+   "B": {
+    "frame": null,
+    "error_frames": null,
+    "error_ms": null,
+    "candidates_per_frame": 0.7,
+    "candidates_max": 7
+   }
+  },
+  {
+   "shot": "R live",
+   "video": "Nt8198a0acA",
+   "range": [
+    0,
+    505
+   ],
+   "hand": 431,
+   "speed": "real time",
+   "target_frames": 1,
+   "A_v1": {
+    "runs": [
+     {
+      "frame": null,
+      "error_frames": null,
+      "error_ms": null,
+      "run": 1,
+      "cost": 0.01176,
+      "coarse_error_frames": -3,
+      "status": "model said no contact",
+      "window_has_contact": true
+     },
+     {
+      "frame": null,
+      "error_frames": null,
+      "error_ms": null,
+      "run": 2,
+      "cost": 0.02088,
+      "coarse_error_frames": -101,
+      "status": "model said no contact",
+      "window_has_contact": false
+     },
+     {
+      "frame": 431,
+      "error_frames": 0,
+      "error_ms": 0,
+      "within_target": true,
+      "run": 3,
+      "cost": 0.01994,
+      "coarse_error_frames": -3,
+      "status": "answered",
+      "window_has_contact": true
+     }
+    ],
+    "cost": 0.0526
+   },
+   "A_v2": {
+    "runs": [
+     {
+      "frame": 431,
+      "error_frames": 0,
+      "error_ms": 0,
+      "within_target": true,
+      "run": 1,
+      "cost": 0.04668,
+      "coarse_error_frames": -3,
+      "status": "answered",
+      "window_has_contact": true
+     },
+     {
+      "frame": 431,
+      "error_frames": 0,
+      "error_ms": 0,
+      "within_target": true,
+      "run": 2,
+      "cost": 0.03839,
+      "coarse_error_frames": -3,
+      "status": "answered",
+      "window_has_contact": true
+     },
+     {
+      "frame": 431,
+      "error_frames": 0,
+      "error_ms": 0,
+      "within_target": true,
+      "run": 3,
+      "cost": 0.03661,
+      "coarse_error_frames": -3,
+      "status": "answered",
+      "window_has_contact": true
+     }
+    ],
+    "cost": 0.1217
+   },
+   "B": "not tried (white ball among white kits and lines)"
+  },
+  {
+   "shot": "R high_wide",
+   "video": "Nt8198a0acA",
+   "range": [
+    947,
+    1227
+   ],
+   "hand": 1176,
+   "speed": "unknown",
+   "target_frames": 1,
+   "A_v1": {
+    "runs": [
+     {
+      "frame": 1176,
+      "error_frames": 0,
+      "error_ms": null,
+      "within_target": true,
+      "run": 1,
+      "cost": 0.01862,
+      "coarse_error_frames": 1,
+      "status": "answered",
+      "window_has_contact": true
+     },
+     {
+      "frame": 1176,
+      "error_frames": 0,
+      "error_ms": null,
+      "within_target": true,
+      "run": 2,
+      "cost": 0.01748,
+      "coarse_error_frames": 1,
+      "status": "answered",
+      "window_has_contact": true
+     },
+     {
+      "frame": 1176,
+      "error_frames": 0,
+      "error_ms": null,
+      "within_target": true,
+      "run": 3,
+      "cost": 0.01582,
+      "coarse_error_frames": 1,
+      "status": "answered",
+      "window_has_contact": true
+     }
+    ],
+    "cost": 0.0519
+   },
+   "A_v2": {
+    "runs": [
+     {
+      "frame": 1176,
+      "error_frames": 0,
+      "error_ms": null,
+      "within_target": true,
+      "run": 1,
+      "cost": 0.04902,
+      "coarse_error_frames": 1,
+      "status": "answered",
+      "window_has_contact": true
+     },
+     {
+      "frame": 1176,
+      "error_frames": 0,
+      "error_ms": null,
+      "within_target": true,
+      "run": 2,
+      "cost": 0.03961,
+      "coarse_error_frames": 1,
+      "status": "answered",
+      "window_has_contact": true
+     },
+     {
+      "frame": 1176,
+      "error_frames": 0,
+      "error_ms": null,
+      "within_target": true,
+      "run": 3,
+      "cost": 0.03523,
+      "coarse_error_frames": 1,
+      "status": "answered",
+      "window_has_contact": true
+     }
+    ],
+    "cost": 0.1239
+   },
+   "B": "not tried (white ball among white kits and lines)"
+  },
+  {
+   "shot": "R behind",
+   "video": "Nt8198a0acA",
+   "range": [
+    1228,
+    1513
+   ],
+   "hand": 1458,
+   "speed": "unknown",
+   "target_frames": 1,
+   "A_v1": {
+    "runs": [
+     {
+      "frame": 1458,
+      "error_frames": 0,
+      "error_ms": null,
+      "within_target": true,
+      "run": 1,
+      "cost": 0.02046,
+      "coarse_error_frames": 4,
+      "status": "answered",
+      "window_has_contact": true
+     },
+     {
+      "frame": 1458,
+      "error_frames": 0,
+      "error_ms": null,
+      "within_target": true,
+      "run": 2,
+      "cost": 0.0161,
+      "coarse_error_frames": 4,
+      "status": "answered",
+      "window_has_contact": true
+     },
+     {
+      "frame": 1458,
+      "error_frames": 0,
+      "error_ms": null,
+      "within_target": true,
+      "run": 3,
+      "cost": 0.0166,
+      "coarse_error_frames": 4,
+      "status": "answered",
+      "window_has_contact": true
+     }
+    ],
+    "cost": 0.0532
+   },
+   "A_v2": {
+    "runs": [
+     {
+      "frame": 1458,
+      "error_frames": 0,
+      "error_ms": null,
+      "within_target": true,
+      "run": 1,
+      "cost": 0.03934,
+      "coarse_error_frames": 4,
+      "status": "answered",
+      "window_has_contact": true
+     },
+     {
+      "frame": 1458,
+      "error_frames": 0,
+      "error_ms": null,
+      "within_target": true,
+      "run": 2,
+      "cost": 0.03523,
+      "coarse_error_frames": 4,
+      "status": "answered",
+      "window_has_contact": true
+     },
+     {
+      "frame": 1458,
+      "error_frames": 0,
+      "error_ms": null,
+      "within_target": true,
+      "run": 3,
+      "cost": 0.03453,
+      "coarse_error_frames": 4,
+      "status": "answered",
+      "window_has_contact": true
+     }
+    ],
+    "cost": 0.1091
+   },
+   "B": "not tried (white ball among white kits and lines)"
+  },
+  {
+   "shot": "R side_slow",
+   "video": "Nt8198a0acA",
+   "range": [
+    2571,
+    2858
+   ],
+   "hand": 2704,
+   "speed": "slow",
+   "target_frames": 2,
+   "A_v1": {
+    "runs": [
+     {
+      "frame": 2703,
+      "error_frames": -1,
+      "error_ms": null,
+      "within_target": true,
+      "run": 1,
+      "cost": 0.0153,
+      "coarse_error_frames": -1,
+      "status": "answered",
+      "window_has_contact": true
+     },
+     {
+      "frame": 2703,
+      "error_frames": -1,
+      "error_ms": null,
+      "within_target": true,
+      "run": 2,
+      "cost": 0.0212,
+      "coarse_error_frames": -1,
+      "status": "answered",
+      "window_has_contact": true
+     },
+     {
+      "frame": 2704,
+      "error_frames": 0,
+      "error_ms": null,
+      "within_target": true,
+      "run": 3,
+      "cost": 0.01506,
+      "coarse_error_frames": -1,
+      "status": "answered",
+      "window_has_contact": true
+     }
+    ],
+    "cost": 0.0516
+   },
+   "A_v2": {
+    "runs": [
+     {
+      "frame": 2703,
+      "error_frames": -1,
+      "error_ms": null,
+      "within_target": true,
+      "run": 1,
+      "cost": 0.0444,
+      "coarse_error_frames": -1,
+      "status": "answered",
+      "window_has_contact": true
+     },
+     {
+      "frame": 2703,
+      "error_frames": -1,
+      "error_ms": null,
+      "within_target": true,
+      "run": 2,
+      "cost": 0.04271,
+      "coarse_error_frames": -1,
+      "status": "answered",
+      "window_has_contact": true
+     },
+     {
+      "frame": null,
+      "error_frames": null,
+      "error_ms": null,
+      "run": 3,
+      "cost": 0.01337,
+      "coarse_error_frames": -1,
+      "status": "not run (call failed or refused)",
+      "window_has_contact": true
+     }
+    ],
+    "cost": 0.1005
+   },
+   "B": "not tried (white ball among white kits and lines)"
+  },
+  {
+   "shot": "R pitch_level",
+   "video": "Nt8198a0acA",
+   "range": [
+    3099,
+    3353
+   ],
+   "hand": 3160,
+   "speed": "unknown",
+   "target_frames": 1,
+   "A_v1": {
+    "runs": [
+     {
+      "frame": 3160,
+      "error_frames": 0,
+      "error_ms": null,
+      "within_target": true,
+      "run": 1,
+      "cost": 0.02038,
+      "coarse_error_frames": -1,
+      "status": "answered",
+      "window_has_contact": true
+     },
+     {
+      "frame": 3160,
+      "error_frames": 0,
+      "error_ms": null,
+      "within_target": true,
+      "run": 2,
+      "cost": 0.02064,
+      "coarse_error_frames": -1,
+      "status": "answered",
+      "window_has_contact": true
+     },
+     {
+      "frame": 3160,
+      "error_frames": 0,
+      "error_ms": null,
+      "within_target": true,
+      "run": 3,
+      "cost": 0.01484,
+      "coarse_error_frames": 6,
+      "status": "answered",
+      "window_has_contact": true
+     }
+    ],
+    "cost": 0.0559
+   },
+   "A_v2": {
+    "runs": [
+     {
+      "frame": 3160,
+      "error_frames": 0,
+      "error_ms": null,
+      "within_target": true,
+      "run": 1,
+      "cost": 0.04094,
+      "coarse_error_frames": -1,
+      "status": "answered",
+      "window_has_contact": true
+     },
+     {
+      "frame": 3160,
+      "error_frames": 0,
+      "error_ms": null,
+      "within_target": true,
+      "run": 2,
+      "cost": 0.03022,
+      "coarse_error_frames": -1,
+      "status": "answered",
+      "window_has_contact": true
+     },
+     {
+      "frame": null,
+      "error_frames": null,
+      "error_ms": null,
+      "run": 3,
+      "cost": 0,
+      "coarse_error_frames": null,
+      "status": "not run (call failed or refused)",
+      "window_has_contact": null
+     }
+    ],
+    "cost": 0.0712
+   },
+   "B": "not tried (white ball among white kits and lines)"
+  }
+ ]
+}

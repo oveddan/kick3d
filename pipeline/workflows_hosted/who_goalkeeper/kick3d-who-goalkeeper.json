@@ -1,0 +1,120 @@
+{
+ "version": "1.0",
+ "inputs": [
+  {
+   "type": "WorkflowImage",
+   "name": "picture"
+  },
+  {
+   "type": "WorkflowBatchInput",
+   "name": "people",
+   "kind": [
+    "integer"
+   ],
+   "dimensionality": 1
+  }
+ ],
+ "dynamic_blocks_definitions": [
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "ReadGoalkeeper",
+    "description": "The number the model names, if a person in the picture has it.",
+    "inputs": {
+     "answer": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "people": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     }
+    },
+    "outputs": {
+     "number": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "integer"
+      ]
+     },
+     "understood": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "boolean"
+      ]
+     },
+     "reason": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "string"
+      ]
+     },
+     "confidence": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "float"
+      ]
+     }
+    }
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "import json\n\n\nimport re\n\n\nLONGEST_REASON = 300\n\n\ndef run_goalkeeper(self, answer, people):\n    \"\"\"The number the model names, if a person has it; no number is \"not in this picture\".\n\n    `understood` is false if the answer could not be read: that says nothing about who is there.\"\"\"\n    found = re.search(r\"\\{.*\\}\", str(answer), re.S)\n    try:\n        said = json.loads(found.group(0))\n        number, reason = said[\"goalkeeper\"], str(said.get(\"reason\", \"\"))[:LONGEST_REASON]\n    except (AttributeError, KeyError, TypeError, ValueError):\n        return {\"number\": None, \"understood\": False, \"reason\": \"\", \"confidence\": None}\n    is_known = isinstance(number, int) and not isinstance(number, bool) and 1 <= number <= int(people)\n    return {\"number\": number if is_known else None, \"understood\": is_known or number is None,\n            \"reason\": reason, \"confidence\": said.get(\"confidence\")}\n",
+    "run_function_name": "run_goalkeeper",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "import supervision as sv"
+    ]
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": "roboflow_core/google_gemini@v8",
+   "name": "name_him",
+   "images": "$inputs.picture",
+   "task_type": "unconstrained",
+   "prompt": "This is one picture from a football (soccer) broadcast, at about the moment a player shoots at a goal. Everybody found near the goal that is being shot at is boxed, each with a number above his head. Players further away have no box. Below the picture is a strip with an enlarged crop of each numbered person, under the same number.\n\nWhich number is the GOALKEEPER OF THE DEFENDING SIDE: the one who guards the goal that is being shot at?\n\nWhat to look at:\n- his shirt, shorts and socks differ in colour from BOTH teams of outfield players, those without a box included;\n- he stands in or near the goal, facing the play, or he has come out towards the shooter, or he is diving or lying after a dive;\n- his gloves, only if he is large enough: at this size they often cannot be seen.\n\nDo not take: the referee or an assistant, an outfield player who stands on the goal line or near the goal, or a photographer, ball boy or steward behind it.\n\nThe goalkeeper is often not in the picture, or is there without a box. Then answer null: do not name the next best person.\n\nReply with strict JSON only: {\"goalkeeper\": the number, or null if he is not one of the numbered people, \"reason\": \"one short sentence: what shows it\", \"confidence\": number 0..1}",
+   "model_version": "gemini-4-argon",
+   "thinking_level": "low",
+   "max_tokens": 6000,
+   "api_key": "rf_key:account"
+  },
+  {
+   "type": "ReadGoalkeeper",
+   "name": "read",
+   "answer": "$steps.name_him.output",
+   "people": "$inputs.people"
+  }
+ ],
+ "outputs": [
+  {
+   "type": "JsonField",
+   "name": "number",
+   "selector": "$steps.read.number"
+  },
+  {
+   "type": "JsonField",
+   "name": "understood",
+   "selector": "$steps.read.understood"
+  },
+  {
+   "type": "JsonField",
+   "name": "reason",
+   "selector": "$steps.read.reason"
+  },
+  {
+   "type": "JsonField",
+   "name": "confidence",
+   "selector": "$steps.read.confidence"
+  }
+ ]
+}

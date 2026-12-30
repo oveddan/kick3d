@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Live: video to 3D</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="live.css">
+<script>if (new URLSearchParams(location.search).get('look') === 'new') document.write('<link rel="stylesheet" href="live_look.css">');</script>
+<!-- page=story: its own paper from the first picture on, and not a flash of the live page; src/story/main.tsx takes this away again -->
+<script>if (new URLSearchParams(location.search).get('page') === 'story') document.write('<style id="first-paint">html, body { background: #f5f2eb !important; } body > * { display: none !important; }</style>');</script>
+</head>
+<body class="live" data-phase="empty">
+<header>
+  <div id="graph"><svg id="edges" aria-hidden="true"></svg></div>
+  <div id="time"><output id="clock">0.0</output><div id="stored"></div><button id="new" title="New video (N)">New video</button></div>
+  <p id="legend"></p>
+</header>
+<div id="say"><div id="cards" aria-live="polite"></div><div id="cameras" hidden><canvas id="map"></canvas><span id="maplabel"></span></div></div>
+<main id="main">
+  <section id="stage">
+    <div id="frame"><video id="video" muted loop playsinline preload="auto"></video><canvas id="draw"></canvas><div id="flash" aria-live="polite"></div></div>
+  </section>
+  <div id="kicks"></div>
+  <section id="view3d">
+    <div id="solid"><canvas id="three"></canvas><span id="three-label">3D next</span></div>
+    <div id="seqbar" hidden><button type="button" id="playseq" aria-label="Play or pause the 3D body"></button><div id="seqwhere"><div id="seqmarks"></div><input type="range" id="scrub" min="0" max="1000" step="any" value="0" aria-label="Moment of the kick"></div><span id="when"></span></div>
+    <button type="button" id="only3d" title="Only the 3D view, in the whole window (Esc: back)" hidden>3D only</button>
+    <div id="solver" hidden><div role="group" aria-label="The body before or after the solver"><button type="button" id="unsolved">Before</button><button type="button" id="solved">After</button></div><p id="solververdict"></p><span id="solverkey"><i></i>Not measured: placed by the solver</span></div>
+    <div id="scene" hidden>
+        <div id="scenetop"><div id="scenesays"></div><ul id="scenekey"></ul></div>
+        <div id="sceneside"><div id="looks" role="group" aria-label="Where to look from"></div><details id="scenenote"></details></div>
+        <div id="scenebar"><button type="button" id="playscene" aria-label="Play or pause"></button><div id="scenewhere"><div id="events"></div><input type="range" id="scenetime" aria-label="Seconds from the shot"><div id="spans" aria-hidden="true"></div></div><div id="sceneclock"><b id="scenewhen"></b><span>from the shot</span></div><div id="speeds" role="group" aria-label="Speed"></div></div>
+      </div>
+  </section>
+  <div id="verdict3d" hidden></div>
+  <form id="drop">
+    <strong>Drop a video</strong>
+    <div><input id="source" type="text" placeholder="YouTube link or file path" aria-label="YouTube link or file path" autocomplete="off" spellcheck="false"><button>Go</button></div>
+    <div id="setup"><select id="mode" aria-label="Run mode"></select><select id="pose" aria-label="Model that draws the joints" title="Model that draws the joints" hidden></select><button type="button" id="cancel" hidden>Cancel</button></div>
+  </form>
+  <div id="over">Drop it</div>
+</main>
+<div id="line"><div id="blocks"></div><div id="scan"></div><div id="playhead"></div></div>
+<div id="error" role="alert" hidden></div>
+<script type="module">
+// page=story in the address: the 3D build-up, from src/story.
+// page=react in the address: the React version, from src/live_react. A stored scene (scene=NAME) only this one can play.
+const query = new URLSearchParams(location.search);
+import(query.get('page') === 'story' ? './show/live_story.js' : query.get('page') === 'react' && !query.has('scene') ? './show/live_react.js' : './live.js');
+</script>
+</body>
+</html>

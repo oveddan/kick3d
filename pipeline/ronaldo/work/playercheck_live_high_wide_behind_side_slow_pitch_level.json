@@ -1,0 +1,156 @@
+{
+ "views": [
+  "live",
+  "high_wide",
+  "behind",
+  "side_slow",
+  "pitch_level"
+ ],
+ "joints": {
+  "head": {
+   "xyz": [
+    10.57,
+    -2.076,
+    1.606
+   ]
+  },
+  "hip": {
+   "xyz": [
+    11.267,
+    -2.169,
+    1.434
+   ]
+  },
+  "kick_ankle": {
+   "xyz": [
+    11.641,
+    -2.293,
+    2.215
+   ]
+  },
+  "other_ankle": {
+   "xyz": [
+    11.939,
+    -2.451,
+    1.035
+   ]
+  }
+ },
+ "per_view": {
+  "live": {
+   "height_px": 170.4,
+   "head": {
+    "all_px": 14.2,
+    "loo_px": 22.8
+   },
+   "hip": {
+    "all_px": 8.8,
+    "loo_px": 10.0
+   },
+   "kick_ankle": {
+    "all_px": 16.0,
+    "loo_px": 24.5
+   },
+   "other_ankle": {
+    "all_px": 3.1,
+    "loo_px": 5.0
+   },
+   "median_all_px": 11.5,
+   "median_all_pct": 6.7,
+   "median_loo_px": 16.4,
+   "median_loo_pct": 9.6
+  },
+  "high_wide": {
+   "height_px": 177.0,
+   "head": {
+    "all_px": 13.7,
+    "loo_px": 17.8
+   },
+   "hip": {
+    "all_px": 11.3,
+    "loo_px": 15.5
+   },
+   "kick_ankle": {
+    "all_px": 15.6,
+    "loo_px": 18.6
+   },
+   "other_ankle": {
+    "all_px": 21.4,
+    "loo_px": 24.5
+   },
+   "median_all_px": 14.6,
+   "median_all_pct": 8.2,
+   "median_loo_px": 18.2,
+   "median_loo_pct": 10.3
+  },
+  "behind": {
+   "height_px": 141.4,
+   "head": {
+    "all_px": 18.6,
+    "loo_px": 27.7
+   },
+   "hip": {
+    "all_px": 13.6,
+    "loo_px": 19.3
+   },
+   "kick_ankle": {
+    "all_px": 13.6,
+    "loo_px": 18.3
+   },
+   "other_ankle": {
+    "all_px": 20.5,
+    "loo_px": 23.6
+   },
+   "median_all_px": 16.1,
+   "median_all_pct": 11.4,
+   "median_loo_px": 21.5,
+   "median_loo_pct": 15.2
+  },
+  "side_slow": {
+   "height_px": 398.3,
+   "head": {
+    "all_px": 14.8,
+    "loo_px": 45.7
+   },
+   "hip": {
+    "all_px": 1.8,
+    "loo_px": 6.1
+   },
+   "kick_ankle": {
+    "all_px": 20.1,
+    "loo_px": 67.4
+   },
+   "other_ankle": {
+    "all_px": 15.0,
+    "loo_px": 42.9
+   },
+   "median_all_px": 14.9,
+   "median_all_pct": 3.7,
+   "median_loo_px": 44.3,
+   "median_loo_pct": 11.1
+  },
+  "pitch_level": {
+   "height_px": 202.6,
+   "head": {
+    "all_px": 7.0,
+    "loo_px": 9.1
+   },
+   "hip": {
+    "all_px": 6.0,
+    "loo_px": 7.5
+   },
+   "kick_ankle": {
+    "all_px": 24.3,
+    "loo_px": 30.9
+   },
+   "other_ankle": {
+    "all_px": 20.6,
+    "loo_px": 27.5
+   },
+   "median_all_px": 13.8,
+   "median_all_pct": 6.8,
+   "median_loo_px": 18.3,
+   "median_loo_pct": 9.0
+  }
+ }
+}

@@ -1,0 +1,7 @@
+{
+  // The React version of the live page and the 3D build-up. Vite builds them; this file only checks its types.
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "noEmit": true, "jsx": "react-jsx", "types": ["vite/client"], "lib": ["es2024", "dom", "dom.iterable"] },
+  "include": ["app/explorer/src/live_react/**/*.ts", "app/explorer/src/live_react/**/*.tsx", "app/explorer/src/story/**/*.ts", "app/explorer/src/story/**/*.tsx"],
+  "exclude": ["node_modules"]
+}

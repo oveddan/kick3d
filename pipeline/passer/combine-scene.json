@@ -1,0 +1,130 @@
+{
+ "version": "1.0",
+ "inputs": [
+  {
+   "type": "WorkflowParameter",
+   "name": "clocks"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "passer"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "scorer"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "ball_pass"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "ball_shot"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "cameras"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "quality"
+  }
+ ],
+ "dynamic_blocks_definitions": [
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "CombineScene",
+    "description": "Two players, the ball and three moments on one clock. Numbers only.",
+    "inputs": {
+     "clocks": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "passer": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "scorer": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "ball_pass": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "ball_shot": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "cameras": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "quality": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     }
+    },
+    "outputs": {
+     "scene": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "dictionary"
+      ]
+     }
+    }
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "def combine(self, clocks, passer, scorer, ball_pass, ball_shot, cameras, quality):\n    fps = float(clocks[\"fps\"])\n    # the pass clock's zero (the pass picture of the view with no shift), on the shot clock, once per view\n    zeros = {}\n    for v in clocks[\"views\"]:\n        zeros[str(v[\"shot\"])] = ((v[\"pass_frame\"] - v[\"pass_shift\"]) - (v[\"shot_frame\"] + v[\"shot_shift\"])) * v[\"speed\"] / fps\n    zero = float(np.median(list(zeros.values())))\n    trap = (clocks[\"trap_frame\"] - clocks[\"trap_shot_frame\"]) / fps\n\n    def late(times):\n        return [round(float(t) + zero, 4) for t in times]\n\n    def middle(p, q):\n        return None if p is None or q is None else [round((a + b) / 2, 3) for a, b in zip(p[:2], q[:2])]\n    players = [\n        dict(role=\"passer\", times=late(passer[\"times\"]), joints=passer[\"joints\"], track=passer[\"track\"]),\n        dict(role=\"scorer\", times=scorer[\"times\"], joints=scorer[\"joints\"], track=[None if j is None else middle(j[11], j[12]) for j in scorer[\"joints\"]])]\n    ball = [dict(t=round(p[\"t\"] + zero, 4), xyz=p[\"xyz\"], kind=p[\"kind\"]) for p in ball_pass] + [dict(t=p[\"t\"], xyz=p[\"xyz\"], kind=p[\"kind\"]) for p in ball_shot]\n    gaps, order = [], sorted(b[\"t\"] for b in ball)\n    for a, b in zip(order, order[1:]):\n        if b - a > 0.1:\n            gaps.append([a, b])\n    events = [dict(name=\"pass\", t=round(zero, 4)), dict(name=\"trap\", t=round(trap, 4)), dict(name=\"shot\", t=0.0)]\n\n    def near(times, t):\n        i = int(np.argmin(np.abs(np.array(times) - t)))\n        return i if abs(times[i] - t) < 0.03 else None\n\n    def closest_ankle(player, t, xyz):\n        i = near(player[\"times\"], t)\n        if i is None:\n            return None\n        e = {n: float(np.linalg.norm(np.array(player[\"joints\"][i][k]) - np.array(xyz))) for n, k in ((\"left\", 15), (\"right\", 16)) if player[\"joints\"][i][k] is not None}\n        n = min(e, key=e.get) if e else None\n        return None if n is None else dict(ankle=n, metres=round(e[n], 3))\n    flown = [b for b in ball if b[\"t\"] < trap + 0.05]\n    checks = dict(pass_time_by_view={k: round(z, 4) for k, z in zeros.items()}, pass_time_spread_s=round(max(zeros.values()) - min(zeros.values()), 4),\n                  passer_ankle_to_ball_at_pass=closest_ankle(players[0], zero, flown[0][\"xyz\"]), scorer_ankle_to_ball_at_trap=closest_ankle(players[1], trap, flown[-1][\"xyz\"]),\n                  ball_gaps_s=gaps, scorer_starts_at=scorer[\"times\"][0], passer_ends_at=players[0][\"times\"][-1])\n    scene = dict(units=\"metres, seconds\", axes=\"origin mid goal line, x into the pitch, y along the goal line, z up\", time_zero=\"foot meets ball at the shot on goal\", joint_names=passer[\"names\"],\n                 players=players, ball=ball, events=events, cameras=cameras, quality=dict(quality, scene=checks))\n    return {\"scene\": scene}\n",
+    "run_function_name": "combine",
+    "imports": [
+     "import numpy as np"
+    ]
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": "CombineScene",
+   "name": "combine",
+   "clocks": "$inputs.clocks",
+   "passer": "$inputs.passer",
+   "scorer": "$inputs.scorer",
+   "ball_pass": "$inputs.ball_pass",
+   "ball_shot": "$inputs.ball_shot",
+   "cameras": "$inputs.cameras",
+   "quality": "$inputs.quality"
+  }
+ ],
+ "outputs": [
+  {
+   "type": "JsonField",
+   "name": "scene",
+   "selector": "$steps.combine.scene"
+  }
+ ]
+}

@@ -1,0 +1,143 @@
+{
+ "workspace": "3d-sports",
+ "settings_same_for_both": {
+  "model_type": "rfdetr-keypoint-preview",
+  "epochs": 50,
+  "sent": "modelType and epochs only; everything else is the default of Roboflow",
+  "recipe_defaults": {
+   "lr": 0.0001,
+   "lr_encoder": 0.00015,
+   "early_stopping": true,
+   "early_stopping_patience": 15,
+   "early_stopping_min_delta": 0.0005,
+   "cls_loss_coef": 2,
+   "bbox_loss_coef": 5,
+   "giou_loss_coef": 2,
+   "set_cost_class": 2,
+   "set_cost_bbox": 5,
+   "set_cost_giou": 2,
+   "keypoint_l1_loss_coef": 0,
+   "keypoint_findable_loss_coef": 1,
+   "keypoint_visible_loss_coef": 1,
+   "keypoint_nll_loss_coef": 1
+  },
+  "online_augmentation": [],
+  "preprocessing": {
+   "auto-orient": true,
+   "resize": {
+    "width": 576,
+    "height": 576,
+    "format": "Stretch to"
+   }
+  },
+  "augmentation": {}
+ },
+ "pictures": {
+  "train": 128,
+  "valid": 15,
+  "test": 13
+ },
+ "head_unlabelled_in_b_train": 65,
+ "pair1": {
+  "a": {
+   "project": "unlabelled-exp-a",
+   "version": "2",
+   "training_id": "48a2e675d1c0ad08dd90",
+   "job_id": "unlabelled-exp-a-2-f4l4p",
+   "started": "2026-12-22T23:18:15+00:00",
+   "status": "finished",
+   "model_id": "3d-sports/unlabelled-exp-a-2-rfdetr-keypoint-preview-t1",
+   "box_metrics_stored_by_roboflow": {
+    "finished_epochs": 25,
+    "valid": {
+     "map50": 0,
+     "map50_95": 0
+    },
+    "test": {
+     "map50": 0,
+     "map50_95": 0
+    },
+    "note": "box mAP 0 throughout; box loss jumped 0.49 -> 8.2 at epoch 15 and stayed; early stopping ended it"
+   }
+  },
+  "b": {
+   "project": "unlabelled-exp-b",
+   "version": "2",
+   "training_id": "f94c796984183e42ff92",
+   "job_id": "unlabelled-exp-b-2-eagb0",
+   "started": "2026-12-22T23:18:23+00:00",
+   "status": "finished",
+   "model_id": "3d-sports/unlabelled-exp-b-2-rfdetr-keypoint-preview-t1",
+   "box_metrics_stored_by_roboflow": {
+    "finished_epochs": 50,
+    "valid": {
+     "map50": 1.0,
+     "map50_95": 0.68
+    },
+    "test": {
+     "map50": 1.0,
+     "map50_95": 0.766
+    },
+    "note": "first above 0 at epoch 13"
+   }
+  }
+ },
+ "pair2": {
+  "changed_from_pair1": {
+   "trainRecipe.hyperparameters.early_stopping": false,
+   "trainRecipe.hyperparameters.epochs": 50
+  },
+  "seed": "the recipe has no seed field",
+  "trainings": {
+   "a": {
+    "project": "unlabelled-exp-a",
+    "version": "2",
+    "training_id": "56f0dbd05e06c897d712",
+    "started": "2026-12-22T23:36:56+00:00",
+    "target_epochs": 50,
+    "status": "finished",
+    "model_id": "3d-sports/unlabelled-exp-a-2-rfdetr-keypoint-preview-t2",
+    "finished_epochs": 50,
+    "valid_last_epoch": {
+     "map50": 1.0,
+     "map50_95": 0.578
+    }
+   },
+   "b": {
+    "project": "unlabelled-exp-b",
+    "version": "2",
+    "training_id": "fe68b6145985ac84f7ec",
+    "started": "2026-12-22T23:36:58+00:00",
+    "target_epochs": 50,
+    "status": "finished",
+    "model_id": "3d-sports/unlabelled-exp-b-2-rfdetr-keypoint-preview-t2",
+    "finished_epochs": 50,
+    "valid_last_epoch": {
+     "map50": 1.0,
+     "map50_95": 0.68
+    }
+   }
+  }
+ },
+ "not_trained": "version 1 of both projects: no test split, refused with insufficient_split_images",
+ "set_c": {
+  "what": "A's labels without the 65 train pictures whose head is v=0 in B",
+  "project": "unlabelled-exp-a-half",
+  "version": "1",
+  "pictures": {
+   "train": 63,
+   "valid": 15,
+   "test": 13
+  },
+  "jpeg_quality": "91 or 94 by a seeded draw",
+  "settings": "as pair 2",
+  "training_id": "4771d6332fffa7658e34",
+  "status": "finished",
+  "model_id": "3d-sports/unlabelled-exp-a-half-1-rfdetr-keypoint-preview-t1",
+  "finished_epochs": 50,
+  "valid_last_epoch": {
+   "map50": 0.835,
+   "map50_95": 0.339
+  }
+ }
+}

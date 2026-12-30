@@ -1,0 +1,3499 @@
+{
+ "note": "Made by build.py. The pictures are in work/, not in git.",
+ "settings_sha256": "7b4e091d26808e1726a30885fa01f8ab40fa266ef03d60dcbe1794756ff53f8b",
+ "annotations_sha256": "610286e653c2d7ba31fcfa49cb74e4304aea41b4a3c900e0679b1aa812c9be8f",
+ "total": 159,
+ "clips": {
+  "seriea": {
+   "with_3d": 144,
+   "written": 75,
+   "views": {
+    "0": 16,
+    "2": 20,
+    "3": 18,
+    "9": 21
+   },
+   "over_40": 0,
+   "head_below_hips": 0,
+   "labelled": 873,
+   "not_labelled": {
+    "eye or ear": 300,
+    "arms lost or crossing": 28,
+    "far from the 3D": 72,
+    "by eye: hips exchanged": 2
+   },
+   "far_by_joint": {
+    "right_wrist": 23,
+    "right_elbow": 9,
+    "left_elbow": 9,
+    "left_wrist": 12,
+    "left_knee": 2,
+    "left_ankle": 8,
+    "right_ankle": 2,
+    "right_shoulder": 1,
+    "right_hip": 3,
+    "left_shoulder": 2,
+    "right_knee": 1
+   },
+   "exchanged": {
+    "hips": 2,
+    "legs": 8,
+    "arms": 10
+   },
+   "little_between": {
+    "hips": 6,
+    "legs": 3,
+    "arms": 8
+   },
+   "left_out": {
+    "within 2 frames of: a picture he answered": 22,
+    "already a training picture": 15,
+    "within 2 frames of: a copy of a picture he answered": 18,
+    "fewer than 8 body joints labelled": 14
+   }
+  },
+  "yfb": {
+   "with_3d": 131,
+   "written": 66,
+   "views": {
+    "3": 17,
+    "4": 15,
+    "7": 14,
+    "10": 20
+   },
+   "over_40": 43,
+   "head_below_hips": 6,
+   "labelled": 778,
+   "not_labelled": {
+    "eye or ear": 264,
+    "far from the 3D": 66,
+    "by eye: on or behind team-mate no. 9": 14
+   },
+   "far_by_joint": {
+    "left_elbow": 8,
+    "left_wrist": 16,
+    "right_knee": 6,
+    "right_ankle": 7,
+    "right_elbow": 1,
+    "right_wrist": 4,
+    "left_ankle": 11,
+    "left_hip": 4,
+    "left_knee": 7,
+    "nose": 1,
+    "right_hip": 1
+   },
+   "exchanged": {
+    "hips": 4,
+    "legs": 8,
+    "arms": 0
+   },
+   "little_between": {
+    "hips": 10,
+    "legs": 5,
+    "arms": 0
+   },
+   "left_out": {
+    "fails the bar": 11,
+    "fewer than 8 body joints labelled": 17,
+    "ViTPose unsure of him": 5,
+    "within 2 frames of: a picture he answered": 24,
+    "already a training picture": 8
+   }
+  },
+  "rnvd": {
+   "with_3d": 54,
+   "written": 17,
+   "views": {
+    "0": 3,
+    "4": 5,
+    "9": 9
+   },
+   "over_40": 0,
+   "head_below_hips": 0,
+   "labelled": 201,
+   "not_labelled": {
+    "eye or ear": 68,
+    "far from the 3D": 11,
+    "by eye: face hidden, point is on his chest": 9
+   },
+   "far_by_joint": {
+    "right_elbow": 1,
+    "right_wrist": 1,
+    "left_ankle": 3,
+    "right_ankle": 5,
+    "left_knee": 1
+   },
+   "exchanged": {
+    "hips": 0,
+    "legs": 0,
+    "arms": 0
+   },
+   "little_between": {
+    "hips": 1,
+    "legs": 0,
+    "arms": 0
+   },
+   "left_out": {
+    "fails the bar": 12,
+    "within 2 frames of: a picture he answered": 11,
+    "already a training picture": 5,
+    "legs lost or crossing": 8,
+    "by eye: the left leg is drawn on the right one": 1
+   }
+  },
+  "pulisic": {
+   "with_3d": 136,
+   "written": 1,
+   "views": {
+    "8": 1
+   },
+   "over_40": 0,
+   "head_below_hips": 0,
+   "labelled": 9,
+   "not_labelled": {
+    "eye or ear": 4,
+    "arms lost or crossing": 4
+   },
+   "far_by_joint": {},
+   "exchanged": {
+    "hips": 0,
+    "legs": 0,
+    "arms": 0
+   },
+   "little_between": {
+    "hips": 0,
+    "legs": 0,
+    "arms": 0
+   },
+   "left_out": {
+    "fails the bar": 7,
+    "a test view": 43,
+    "within 2 frames of: hand-marked scoring picture": 33,
+    "within 2 frames of: test picture": 6,
+    "legs lost or crossing": 11,
+    "already a training picture": 2,
+    "fewer than 8 body joints labelled": 12,
+    "by eye: hips exchanged against the shoulders, legs out of the picture": 4,
+    "within 2 frames of: a picture he answered": 17
+   }
+  },
+  "ronaldo": {
+   "with_3d": 20,
+   "written": 0,
+   "views": {},
+   "over_40": 0,
+   "head_below_hips": 0,
+   "labelled": 0,
+   "not_labelled": {},
+   "far_by_joint": {},
+   "exchanged": {
+    "hips": 0,
+    "legs": 0,
+    "arms": 0
+   },
+   "little_between": {
+    "hips": 0,
+    "legs": 0,
+    "arms": 0
+   },
+   "left_out": {
+    "fails the bar": 14,
+    "within 2 frames of: test picture": 4,
+    "within 2 frames of: Ronaldo test frame": 1,
+    "legs lost or crossing": 1
+   }
+  }
+ },
+ "windows": {
+  "seriea": {
+   "times": [
+    -0.48,
+    0.24
+   ],
+   "instants": 37,
+   "legs_broken": [],
+   "legs_kept": [
+    0,
+    36
+   ],
+   "arms_broken": [
+    6,
+    7
+   ],
+   "arms_kept": [
+    8,
+    36
+   ]
+  },
+  "yfb": {
+   "times": [
+    -0.367,
+    0.2503
+   ],
+   "instants": 38,
+   "legs_broken": [],
+   "legs_kept": [
+    0,
+    37
+   ],
+   "arms_broken": [
+    0,
+    1,
+    2,
+    5
+   ],
+   "arms_kept": [
+    6,
+    37
+   ]
+  },
+  "rnvd": {
+   "times": [
+    -0.44,
+    0.24
+   ],
+   "instants": 18,
+   "legs_broken": [
+    11,
+    12,
+    13
+   ],
+   "legs_kept": [
+    0,
+    10
+   ],
+   "arms_broken": [
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "arms_kept": [
+    0,
+    11
+   ]
+  },
+  "pulisic": {
+   "times": [
+    -0.5,
+    0.25
+   ],
+   "instants": 46,
+   "legs_broken": [
+    25,
+    26,
+    27,
+    28,
+    29
+   ],
+   "legs_kept": [
+    0,
+    24
+   ],
+   "arms_broken": [
+    10,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ],
+   "arms_kept": [
+    11,
+    25
+   ]
+  },
+  "ronaldo": {
+   "times": [
+    -0.16,
+    0.04
+   ],
+   "instants": 6,
+   "legs_broken": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "legs_kept": null,
+   "arms_broken": [
+    3,
+    4
+   ],
+   "arms_kept": null
+  }
+ },
+ "by_eye": {
+  "note": "Decided by an AI looking at all 182 pictures of the first build, 2026-12-24. A person has not looked.",
+  "looked_at": 182,
+  "refused": {
+   "pulisic 9 3636 3639": "hips exchanged against the shoulders, legs out of the picture",
+   "rnvd 9 1132 1132": "the left leg is drawn on the right one"
+  },
+  "joints": {
+   "mv_seriea_v3_01796": {
+    "left_hip": "by eye: hips exchanged",
+    "right_hip": "by eye: hips exchanged"
+   },
+   "mv_seriea_v3_01800": {
+    "left_hip": "by eye: hips exchanged",
+    "right_hip": "by eye: hips exchanged"
+   },
+   "mv_seriea_v3_01803": {
+    "left_wrist": "by eye: perhaps not his hand"
+   },
+   "mv_rnvd_v9_01128": {
+    "nose": "by eye: face hidden, point is on his chest"
+   },
+   "mv_rnvd_v9_01129": {
+    "nose": "by eye: face hidden, point is on his chest"
+   },
+   "mv_rnvd_v9_01130": {
+    "nose": "by eye: face hidden, point is on his chest"
+   },
+   "mv_rnvd_v9_01131": {
+    "nose": "by eye: face hidden, point is on his chest"
+   },
+   "mv_rnvd_v9_01132": {
+    "nose": "by eye: face hidden, point is on his chest"
+   },
+   "mv_rnvd_v9_01133": {
+    "nose": "by eye: face hidden, point is on his chest"
+   },
+   "mv_rnvd_v9_01134": {
+    "nose": "by eye: face hidden, point is on his chest"
+   },
+   "mv_rnvd_v9_01135": {
+    "nose": "by eye: face hidden, point is on his chest"
+   },
+   "mv_rnvd_v9_01136": {
+    "nose": "by eye: face hidden, point is on his chest"
+   },
+   "mv_rnvd_v9_01137": {
+    "nose": "by eye: face hidden, point is on his chest"
+   },
+   "mv_yfb_v7_02284": {
+    "right_knee": "by eye: on or behind team-mate no. 9",
+    "right_ankle": "by eye: on or behind team-mate no. 9"
+   },
+   "mv_yfb_v7_02285": {
+    "right_knee": "by eye: on or behind team-mate no. 9",
+    "right_ankle": "by eye: on or behind team-mate no. 9"
+   },
+   "mv_yfb_v7_02286": {
+    "right_knee": "by eye: on or behind team-mate no. 9",
+    "right_ankle": "by eye: on or behind team-mate no. 9"
+   },
+   "mv_yfb_v7_02287": {
+    "right_knee": "by eye: on or behind team-mate no. 9",
+    "right_ankle": "by eye: on or behind team-mate no. 9",
+    "left_knee": "by eye: on or behind team-mate no. 9",
+    "left_ankle": "by eye: on or behind team-mate no. 9"
+   },
+   "mv_yfb_v7_02288": {
+    "right_knee": "by eye: on or behind team-mate no. 9",
+    "right_ankle": "by eye: on or behind team-mate no. 9",
+    "left_knee": "by eye: on or behind team-mate no. 9",
+    "left_ankle": "by eye: on or behind team-mate no. 9"
+   },
+   "mv_yfb_v7_02289": {
+    "right_knee": "by eye: on or behind team-mate no. 9",
+    "right_ankle": "by eye: on or behind team-mate no. 9",
+    "left_knee": "by eye: on or behind team-mate no. 9",
+    "left_ankle": "by eye: on or behind team-mate no. 9"
+   },
+   "mv_yfb_v7_02290": {
+    "right_knee": "by eye: on or behind team-mate no. 9",
+    "right_ankle": "by eye: on or behind team-mate no. 9",
+    "left_knee": "by eye: on or behind team-mate no. 9",
+    "left_ankle": "by eye: on or behind team-mate no. 9"
+   },
+   "mv_yfb_v7_02291": {
+    "right_knee": "by eye: on or behind team-mate no. 9",
+    "right_ankle": "by eye: on or behind team-mate no. 9",
+    "left_knee": "by eye: on or behind team-mate no. 9",
+    "left_ankle": "by eye: on or behind team-mate no. 9"
+   },
+   "mv_yfb_v7_02292": {
+    "right_knee": "by eye: on or behind team-mate no. 9",
+    "right_ankle": "by eye: on or behind team-mate no. 9",
+    "left_knee": "by eye: on or behind team-mate no. 9",
+    "left_ankle": "by eye: on or behind team-mate no. 9"
+   },
+   "mv_yfb_v7_02293": {
+    "right_knee": "by eye: on or behind team-mate no. 9",
+    "right_ankle": "by eye: on or behind team-mate no. 9",
+    "left_knee": "by eye: on or behind team-mate no. 9",
+    "left_ankle": "by eye: on or behind team-mate no. 9"
+   },
+   "mv_yfb_v7_02294": {
+    "right_knee": "by eye: on or behind team-mate no. 9",
+    "right_ankle": "by eye: on or behind team-mate no. 9",
+    "left_knee": "by eye: on or behind team-mate no. 9",
+    "left_ankle": "by eye: on or behind team-mate no. 9"
+   },
+   "mv_yfb_v7_02295": {
+    "right_knee": "by eye: on or behind team-mate no. 9",
+    "right_ankle": "by eye: on or behind team-mate no. 9",
+    "left_knee": "by eye: on or behind team-mate no. 9",
+    "left_ankle": "by eye: on or behind team-mate no. 9"
+   },
+   "mv_yfb_v7_02296": {
+    "right_knee": "by eye: on or behind team-mate no. 9",
+    "right_ankle": "by eye: on or behind team-mate no. 9",
+    "left_knee": "by eye: on or behind team-mate no. 9",
+    "left_ankle": "by eye: on or behind team-mate no. 9"
+   },
+   "mv_yfb_v7_02297": {
+    "left_knee": "by eye: on or behind team-mate no. 9",
+    "left_ankle": "by eye: on or behind team-mate no. 9"
+   },
+   "mv_yfb_v7_02298": {
+    "left_knee": "by eye: on or behind team-mate no. 9",
+    "left_ankle": "by eye: on or behind team-mate no. 9"
+   },
+   "mv_yfb_v7_02299": {
+    "left_knee": "by eye: on or behind team-mate no. 9",
+    "left_ankle": "by eye: on or behind team-mate no. 9"
+   },
+   "mv_yfb_v7_02300": {
+    "left_knee": "by eye: on or behind team-mate no. 9",
+    "left_ankle": "by eye: on or behind team-mate no. 9"
+   },
+   "mv_yfb_v7_02301": {
+    "left_knee": "by eye: on or behind team-mate no. 9",
+    "left_ankle": "by eye: on or behind team-mate no. 9"
+   },
+   "mv_yfb_v7_02302": {
+    "left_knee": "by eye: on or behind team-mate no. 9",
+    "left_ankle": "by eye: on or behind team-mate no. 9"
+   },
+   "mv_yfb_v7_02305": {
+    "left_knee": "by eye: on or behind team-mate no. 9",
+    "left_ankle": "by eye: on or behind team-mate no. 9"
+   }
+  },
+  "copies": {
+   "note": "Added after looking: these shots replay the same camera frames, so frame - offset in the clip is the same picture. Measured on 18 crops. Pictures within 2 frames of a copy of one he answered, or on a copy of a training picture, are refused.",
+   "seriea_6": 1002,
+   "seriea_8": 2105
+  }
+ },
+ "held_out_check": {
+  "frames_held": 289,
+  "within_2_frames": 0,
+  "closest_by_picture": [
+   [
+    7.31,
+    "mv_rnvd_v4_00596",
+    "rnvd_4_00593"
+   ],
+   [
+    8.09,
+    "mv_seriea_v3_01774",
+    "seriea_6_02803"
+   ],
+   [
+    8.14,
+    "mv_seriea_v3_01772",
+    "seriea_6_02803"
+   ],
+   [
+    8.31,
+    "mv_seriea_v3_01775",
+    "seriea_6_02803"
+   ],
+   [
+    8.38,
+    "mv_seriea_v3_01770",
+    "seriea_6_02803"
+   ]
+  ],
+  "limit": 2.0
+ },
+ "left_out": [
+  {
+   "id": "mv_seriea_v0_00258",
+   "clip": "seriea",
+   "view": 0,
+   "shot": "seriea_0",
+   "frame": 258,
+   "instant": 0,
+   "time": -0.48,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_seriea_v0_00259",
+   "clip": "seriea",
+   "view": 0,
+   "shot": "seriea_0",
+   "frame": 259,
+   "instant": 1,
+   "time": -0.46,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_seriea_v0_00260",
+   "clip": "seriea",
+   "view": 0,
+   "shot": "seriea_0",
+   "frame": 260,
+   "instant": 2,
+   "time": -0.44,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_seriea_v0_00261",
+   "clip": "seriea",
+   "view": 0,
+   "shot": "seriea_0",
+   "frame": 261,
+   "instant": 3,
+   "time": -0.42,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_seriea_v0_00262",
+   "clip": "seriea",
+   "view": 0,
+   "shot": "seriea_0",
+   "frame": 262,
+   "instant": 4,
+   "time": -0.4,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_seriea_v0_00263",
+   "clip": "seriea",
+   "view": 0,
+   "shot": "seriea_0",
+   "frame": 263,
+   "instant": 5,
+   "time": -0.38,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_seriea_v0_00264",
+   "clip": "seriea",
+   "view": 0,
+   "shot": "seriea_0",
+   "frame": 264,
+   "instant": 6,
+   "time": -0.36,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_seriea_v0_00266",
+   "clip": "seriea",
+   "view": 0,
+   "shot": "seriea_0",
+   "frame": 266,
+   "instant": 8,
+   "time": -0.32,
+   "why": "already a training picture"
+  },
+  {
+   "id": "mv_seriea_v0_00268",
+   "clip": "seriea",
+   "view": 0,
+   "shot": "seriea_0",
+   "frame": 268,
+   "instant": 10,
+   "time": -0.28,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_seriea_v0_00269",
+   "clip": "seriea",
+   "view": 0,
+   "shot": "seriea_0",
+   "frame": 269,
+   "instant": 11,
+   "time": -0.26,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_seriea_v0_00270",
+   "clip": "seriea",
+   "view": 0,
+   "shot": "seriea_0",
+   "frame": 270,
+   "instant": 12,
+   "time": -0.24,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_seriea_v0_00271",
+   "clip": "seriea",
+   "view": 0,
+   "shot": "seriea_0",
+   "frame": 271,
+   "instant": 13,
+   "time": -0.22,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_seriea_v0_00272",
+   "clip": "seriea",
+   "view": 0,
+   "shot": "seriea_0",
+   "frame": 272,
+   "instant": 14,
+   "time": -0.2,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_seriea_v0_00274",
+   "clip": "seriea",
+   "view": 0,
+   "shot": "seriea_0",
+   "frame": 274,
+   "instant": 16,
+   "time": -0.16,
+   "why": "already a training picture"
+  },
+  {
+   "id": "mv_seriea_v0_00280",
+   "clip": "seriea",
+   "view": 0,
+   "shot": "seriea_0",
+   "frame": 280,
+   "instant": 22,
+   "time": -0.04,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_seriea_v0_00281",
+   "clip": "seriea",
+   "view": 0,
+   "shot": "seriea_0",
+   "frame": 281,
+   "instant": 23,
+   "time": -0.02,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_seriea_v0_00282",
+   "clip": "seriea",
+   "view": 0,
+   "shot": "seriea_0",
+   "frame": 282,
+   "instant": 24,
+   "time": 0.0,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_seriea_v0_00283",
+   "clip": "seriea",
+   "view": 0,
+   "shot": "seriea_0",
+   "frame": 283,
+   "instant": 25,
+   "time": 0.02,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_seriea_v0_00284",
+   "clip": "seriea",
+   "view": 0,
+   "shot": "seriea_0",
+   "frame": 284,
+   "instant": 26,
+   "time": 0.04,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_seriea_v0_00288",
+   "clip": "seriea",
+   "view": 0,
+   "shot": "seriea_0",
+   "frame": 288,
+   "instant": 30,
+   "time": 0.12,
+   "why": "already a training picture"
+  },
+  {
+   "id": "mv_seriea_v0_00292",
+   "clip": "seriea",
+   "view": 0,
+   "shot": "seriea_0",
+   "frame": 292,
+   "instant": 34,
+   "time": 0.2,
+   "why": "already a training picture"
+  },
+  {
+   "id": "mv_seriea_v2_01473",
+   "clip": "seriea",
+   "view": 2,
+   "shot": "seriea_2",
+   "frame": 1473,
+   "instant": 0,
+   "time": -0.48,
+   "why": "within 2 frames of: a copy of a picture he answered"
+  },
+  {
+   "id": "mv_seriea_v2_01474",
+   "clip": "seriea",
+   "view": 2,
+   "shot": "seriea_2",
+   "frame": 1474,
+   "instant": 1,
+   "time": -0.46,
+   "why": "within 2 frames of: a copy of a picture he answered"
+  },
+  {
+   "id": "mv_seriea_v2_01475",
+   "clip": "seriea",
+   "view": 2,
+   "shot": "seriea_2",
+   "frame": 1475,
+   "instant": 2,
+   "time": -0.44,
+   "why": "within 2 frames of: a copy of a picture he answered"
+  },
+  {
+   "id": "mv_seriea_v2_01479",
+   "clip": "seriea",
+   "view": 2,
+   "shot": "seriea_2",
+   "frame": 1479,
+   "instant": 6,
+   "time": -0.36,
+   "why": "within 2 frames of: a copy of a picture he answered"
+  },
+  {
+   "id": "mv_seriea_v2_01480",
+   "clip": "seriea",
+   "view": 2,
+   "shot": "seriea_2",
+   "frame": 1480,
+   "instant": 7,
+   "time": -0.34,
+   "why": "within 2 frames of: a copy of a picture he answered"
+  },
+  {
+   "id": "mv_seriea_v2_01481",
+   "clip": "seriea",
+   "view": 2,
+   "shot": "seriea_2",
+   "frame": 1481,
+   "instant": 8,
+   "time": -0.32,
+   "why": "within 2 frames of: a copy of a picture he answered"
+  },
+  {
+   "id": "mv_seriea_v2_01482",
+   "clip": "seriea",
+   "view": 2,
+   "shot": "seriea_2",
+   "frame": 1482,
+   "instant": 9,
+   "time": -0.3,
+   "why": "within 2 frames of: a copy of a picture he answered"
+  },
+  {
+   "id": "mv_seriea_v2_01483",
+   "clip": "seriea",
+   "view": 2,
+   "shot": "seriea_2",
+   "frame": 1483,
+   "instant": 10,
+   "time": -0.28,
+   "why": "within 2 frames of: a copy of a picture he answered"
+  },
+  {
+   "id": "mv_seriea_v2_01485",
+   "clip": "seriea",
+   "view": 2,
+   "shot": "seriea_2",
+   "frame": 1485,
+   "instant": 12,
+   "time": -0.24,
+   "why": "already a training picture"
+  },
+  {
+   "id": "mv_seriea_v2_01487",
+   "clip": "seriea",
+   "view": 2,
+   "shot": "seriea_2",
+   "frame": 1487,
+   "instant": 14,
+   "time": -0.2,
+   "why": "already a training picture"
+  },
+  {
+   "id": "mv_seriea_v2_01495",
+   "clip": "seriea",
+   "view": 2,
+   "shot": "seriea_2",
+   "frame": 1495,
+   "instant": 22,
+   "time": -0.04,
+   "why": "within 2 frames of: a copy of a picture he answered"
+  },
+  {
+   "id": "mv_seriea_v2_01496",
+   "clip": "seriea",
+   "view": 2,
+   "shot": "seriea_2",
+   "frame": 1496,
+   "instant": 23,
+   "time": -0.02,
+   "why": "within 2 frames of: a copy of a picture he answered"
+  },
+  {
+   "id": "mv_seriea_v2_01497",
+   "clip": "seriea",
+   "view": 2,
+   "shot": "seriea_2",
+   "frame": 1497,
+   "instant": 24,
+   "time": 0.0,
+   "why": "within 2 frames of: a copy of a picture he answered"
+  },
+  {
+   "id": "mv_seriea_v2_01498",
+   "clip": "seriea",
+   "view": 2,
+   "shot": "seriea_2",
+   "frame": 1498,
+   "instant": 25,
+   "time": 0.02,
+   "why": "within 2 frames of: a copy of a picture he answered"
+  },
+  {
+   "id": "mv_seriea_v2_01499",
+   "clip": "seriea",
+   "view": 2,
+   "shot": "seriea_2",
+   "frame": 1499,
+   "instant": 26,
+   "time": 0.04,
+   "why": "within 2 frames of: a copy of a picture he answered"
+  },
+  {
+   "id": "mv_seriea_v2_01501",
+   "clip": "seriea",
+   "view": 2,
+   "shot": "seriea_2",
+   "frame": 1501,
+   "instant": 28,
+   "time": 0.08,
+   "why": "already a training picture"
+  },
+  {
+   "id": "mv_seriea_v2_01507",
+   "clip": "seriea",
+   "view": 2,
+   "shot": "seriea_2",
+   "frame": 1507,
+   "instant": 34,
+   "time": 0.2,
+   "why": "already a training picture"
+  },
+  {
+   "id": "mv_seriea_v3_01767",
+   "clip": "seriea",
+   "view": 3,
+   "shot": "seriea_3",
+   "frame": 1767,
+   "instant": 0,
+   "time": -0.48,
+   "why": "already a training picture"
+  },
+  {
+   "id": "mv_seriea_v3_01768",
+   "clip": "seriea",
+   "view": 3,
+   "shot": "seriea_3",
+   "frame": 1768,
+   "instant": 1,
+   "time": -0.46,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_seriea_v3_01769",
+   "clip": "seriea",
+   "view": 3,
+   "shot": "seriea_3",
+   "frame": 1769,
+   "instant": 2,
+   "time": -0.44,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_seriea_v3_01771",
+   "clip": "seriea",
+   "view": 3,
+   "shot": "seriea_3",
+   "frame": 1771,
+   "instant": 4,
+   "time": -0.4,
+   "why": "already a training picture"
+  },
+  {
+   "id": "mv_seriea_v3_01773",
+   "clip": "seriea",
+   "view": 3,
+   "shot": "seriea_3",
+   "frame": 1773,
+   "instant": 6,
+   "time": -0.36,
+   "why": "already a training picture"
+  },
+  {
+   "id": "mv_seriea_v3_01783",
+   "clip": "seriea",
+   "view": 3,
+   "shot": "seriea_3",
+   "frame": 1783,
+   "instant": 16,
+   "time": -0.16,
+   "why": "already a training picture"
+  },
+  {
+   "id": "mv_seriea_v3_01785",
+   "clip": "seriea",
+   "view": 3,
+   "shot": "seriea_3",
+   "frame": 1785,
+   "instant": 18,
+   "time": -0.12,
+   "why": "already a training picture"
+  },
+  {
+   "id": "mv_seriea_v3_01787",
+   "clip": "seriea",
+   "view": 3,
+   "shot": "seriea_3",
+   "frame": 1787,
+   "instant": 20,
+   "time": -0.08,
+   "why": "already a training picture"
+  },
+  {
+   "id": "mv_seriea_v3_01789",
+   "clip": "seriea",
+   "view": 3,
+   "shot": "seriea_3",
+   "frame": 1789,
+   "instant": 22,
+   "time": -0.04,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_seriea_v3_01790",
+   "clip": "seriea",
+   "view": 3,
+   "shot": "seriea_3",
+   "frame": 1790,
+   "instant": 23,
+   "time": -0.02,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_seriea_v3_01791",
+   "clip": "seriea",
+   "view": 3,
+   "shot": "seriea_3",
+   "frame": 1791,
+   "instant": 24,
+   "time": 0.0,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_seriea_v3_01792",
+   "clip": "seriea",
+   "view": 3,
+   "shot": "seriea_3",
+   "frame": 1792,
+   "instant": 25,
+   "time": 0.02,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_seriea_v3_01793",
+   "clip": "seriea",
+   "view": 3,
+   "shot": "seriea_3",
+   "frame": 1793,
+   "instant": 26,
+   "time": 0.04,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_seriea_v3_01797",
+   "clip": "seriea",
+   "view": 3,
+   "shot": "seriea_3",
+   "frame": 1797,
+   "instant": 30,
+   "time": 0.12,
+   "why": "already a training picture"
+  },
+  {
+   "id": "mv_seriea_v3_01799",
+   "clip": "seriea",
+   "view": 3,
+   "shot": "seriea_3",
+   "frame": 1799,
+   "instant": 32,
+   "time": 0.16,
+   "why": "within 2 frames of: a copy of a picture he answered"
+  },
+  {
+   "id": "mv_seriea_v3_01800",
+   "clip": "seriea",
+   "view": 3,
+   "shot": "seriea_3",
+   "frame": 1800,
+   "instant": 33,
+   "time": 0.18,
+   "why": "within 2 frames of: a copy of a picture he answered"
+  },
+  {
+   "id": "mv_seriea_v3_01801",
+   "clip": "seriea",
+   "view": 3,
+   "shot": "seriea_3",
+   "frame": 1801,
+   "instant": 34,
+   "time": 0.2,
+   "why": "within 2 frames of: a copy of a picture he answered"
+  },
+  {
+   "id": "mv_seriea_v3_01802",
+   "clip": "seriea",
+   "view": 3,
+   "shot": "seriea_3",
+   "frame": 1802,
+   "instant": 35,
+   "time": 0.22,
+   "why": "within 2 frames of: a copy of a picture he answered"
+  },
+  {
+   "id": "mv_seriea_v3_01803",
+   "clip": "seriea",
+   "view": 3,
+   "shot": "seriea_3",
+   "frame": 1803,
+   "instant": 36,
+   "time": 0.24,
+   "why": "within 2 frames of: a copy of a picture he answered"
+  },
+  {
+   "id": "mv_seriea_v9_04287",
+   "clip": "seriea",
+   "view": 9,
+   "shot": "seriea_9",
+   "frame": 4287,
+   "instant": 0,
+   "time": -0.48,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_seriea_v9_04288",
+   "clip": "seriea",
+   "view": 9,
+   "shot": "seriea_9",
+   "frame": 4288,
+   "instant": 1,
+   "time": -0.46,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_seriea_v9_04289",
+   "clip": "seriea",
+   "view": 9,
+   "shot": "seriea_9",
+   "frame": 4289,
+   "instant": 2,
+   "time": -0.44,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_seriea_v9_04290",
+   "clip": "seriea",
+   "view": 9,
+   "shot": "seriea_9",
+   "frame": 4290,
+   "instant": 3,
+   "time": -0.42,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_seriea_v9_04291",
+   "clip": "seriea",
+   "view": 9,
+   "shot": "seriea_9",
+   "frame": 4291,
+   "instant": 4,
+   "time": -0.4,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_seriea_v9_04292",
+   "clip": "seriea",
+   "view": 9,
+   "shot": "seriea_9",
+   "frame": 4292,
+   "instant": 5,
+   "time": -0.38,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_seriea_v9_04293",
+   "clip": "seriea",
+   "view": 9,
+   "shot": "seriea_9",
+   "frame": 4293,
+   "instant": 6,
+   "time": -0.36,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_seriea_v9_04294",
+   "clip": "seriea",
+   "view": 9,
+   "shot": "seriea_9",
+   "frame": 4294,
+   "instant": 7,
+   "time": -0.34,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_seriea_v9_04296",
+   "clip": "seriea",
+   "view": 9,
+   "shot": "seriea_9",
+   "frame": 4296,
+   "instant": 9,
+   "time": -0.3,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_seriea_v9_04300",
+   "clip": "seriea",
+   "view": 9,
+   "shot": "seriea_9",
+   "frame": 4300,
+   "instant": 13,
+   "time": -0.22,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_seriea_v9_04301",
+   "clip": "seriea",
+   "view": 9,
+   "shot": "seriea_9",
+   "frame": 4301,
+   "instant": 14,
+   "time": -0.2,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_seriea_v9_04303",
+   "clip": "seriea",
+   "view": 9,
+   "shot": "seriea_9",
+   "frame": 4303,
+   "instant": 16,
+   "time": -0.16,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_yfb_v3_01205",
+   "clip": "yfb",
+   "view": 3,
+   "shot": "yfb_3",
+   "frame": 1205,
+   "instant": 23,
+   "time": 0.0167,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_yfb_v3_01206",
+   "clip": "yfb",
+   "view": 3,
+   "shot": "yfb_3",
+   "frame": 1206,
+   "instant": 24,
+   "time": 0.0334,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_yfb_v3_01207",
+   "clip": "yfb",
+   "view": 3,
+   "shot": "yfb_3",
+   "frame": 1207,
+   "instant": 25,
+   "time": 0.0501,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_yfb_v3_01208",
+   "clip": "yfb",
+   "view": 3,
+   "shot": "yfb_3",
+   "frame": 1208,
+   "instant": 26,
+   "time": 0.0667,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_yfb_v3_01209",
+   "clip": "yfb",
+   "view": 3,
+   "shot": "yfb_3",
+   "frame": 1209,
+   "instant": 27,
+   "time": 0.0834,
+   "why": "ViTPose unsure of him"
+  },
+  {
+   "id": "mv_yfb_v3_01210",
+   "clip": "yfb",
+   "view": 3,
+   "shot": "yfb_3",
+   "frame": 1210,
+   "instant": 28,
+   "time": 0.1001,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_yfb_v3_01211",
+   "clip": "yfb",
+   "view": 3,
+   "shot": "yfb_3",
+   "frame": 1211,
+   "instant": 29,
+   "time": 0.1168,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_yfb_v3_01212",
+   "clip": "yfb",
+   "view": 3,
+   "shot": "yfb_3",
+   "frame": 1212,
+   "instant": 30,
+   "time": 0.1335,
+   "why": "ViTPose unsure of him"
+  },
+  {
+   "id": "mv_yfb_v3_01213",
+   "clip": "yfb",
+   "view": 3,
+   "shot": "yfb_3",
+   "frame": 1213,
+   "instant": 31,
+   "time": 0.1502,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_yfb_v3_01214",
+   "clip": "yfb",
+   "view": 3,
+   "shot": "yfb_3",
+   "frame": 1214,
+   "instant": 32,
+   "time": 0.1668,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_yfb_v3_01215",
+   "clip": "yfb",
+   "view": 3,
+   "shot": "yfb_3",
+   "frame": 1215,
+   "instant": 33,
+   "time": 0.1835,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_yfb_v3_01216",
+   "clip": "yfb",
+   "view": 3,
+   "shot": "yfb_3",
+   "frame": 1216,
+   "instant": 34,
+   "time": 0.2002,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_yfb_v3_01217",
+   "clip": "yfb",
+   "view": 3,
+   "shot": "yfb_3",
+   "frame": 1217,
+   "instant": 35,
+   "time": 0.2169,
+   "why": "ViTPose unsure of him"
+  },
+  {
+   "id": "mv_yfb_v3_01218",
+   "clip": "yfb",
+   "view": 3,
+   "shot": "yfb_3",
+   "frame": 1218,
+   "instant": 36,
+   "time": 0.2336,
+   "why": "ViTPose unsure of him"
+  },
+  {
+   "id": "mv_yfb_v3_01219",
+   "clip": "yfb",
+   "view": 3,
+   "shot": "yfb_3",
+   "frame": 1219,
+   "instant": 37,
+   "time": 0.2503,
+   "why": "ViTPose unsure of him"
+  },
+  {
+   "id": "mv_yfb_v4_01379",
+   "clip": "yfb",
+   "view": 4,
+   "shot": "yfb_4",
+   "frame": 1379,
+   "instant": 16,
+   "time": -0.1001,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_yfb_v4_01380",
+   "clip": "yfb",
+   "view": 4,
+   "shot": "yfb_4",
+   "frame": 1380,
+   "instant": 17,
+   "time": -0.0834,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_yfb_v4_01381",
+   "clip": "yfb",
+   "view": 4,
+   "shot": "yfb_4",
+   "frame": 1381,
+   "instant": 18,
+   "time": -0.0667,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_yfb_v4_01382",
+   "clip": "yfb",
+   "view": 4,
+   "shot": "yfb_4",
+   "frame": 1382,
+   "instant": 19,
+   "time": -0.0501,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_yfb_v4_01383",
+   "clip": "yfb",
+   "view": 4,
+   "shot": "yfb_4",
+   "frame": 1383,
+   "instant": 20,
+   "time": -0.0334,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_yfb_v4_01384",
+   "clip": "yfb",
+   "view": 4,
+   "shot": "yfb_4",
+   "frame": 1384,
+   "instant": 21,
+   "time": -0.0167,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_yfb_v4_01385",
+   "clip": "yfb",
+   "view": 4,
+   "shot": "yfb_4",
+   "frame": 1385,
+   "instant": 22,
+   "time": 0.0,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_yfb_v4_01386",
+   "clip": "yfb",
+   "view": 4,
+   "shot": "yfb_4",
+   "frame": 1386,
+   "instant": 23,
+   "time": 0.0167,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_yfb_v4_01387",
+   "clip": "yfb",
+   "view": 4,
+   "shot": "yfb_4",
+   "frame": 1387,
+   "instant": 24,
+   "time": 0.0334,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_yfb_v4_01393",
+   "clip": "yfb",
+   "view": 4,
+   "shot": "yfb_4",
+   "frame": 1393,
+   "instant": 31,
+   "time": 0.1502,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_yfb_v4_01394",
+   "clip": "yfb",
+   "view": 4,
+   "shot": "yfb_4",
+   "frame": 1394,
+   "instant": 32,
+   "time": 0.1668,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_yfb_v4_01395",
+   "clip": "yfb",
+   "view": 4,
+   "shot": "yfb_4",
+   "frame": 1395,
+   "instant": 33,
+   "time": 0.1835,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_yfb_v4_01396",
+   "clip": "yfb",
+   "view": 4,
+   "shot": "yfb_4",
+   "frame": 1396,
+   "instant": 34,
+   "time": 0.2002,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_yfb_v4_01397",
+   "clip": "yfb",
+   "view": 4,
+   "shot": "yfb_4",
+   "frame": 1397,
+   "instant": 35,
+   "time": 0.2169,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_yfb_v7_02285",
+   "clip": "yfb",
+   "view": 7,
+   "shot": "yfb_7",
+   "frame": 2285,
+   "instant": 7,
+   "time": -0.2503,
+   "why": "already a training picture"
+  },
+  {
+   "id": "mv_yfb_v7_02286",
+   "clip": "yfb",
+   "view": 7,
+   "shot": "yfb_7",
+   "frame": 2286,
+   "instant": 8,
+   "time": -0.2336,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_yfb_v7_02287",
+   "clip": "yfb",
+   "view": 7,
+   "shot": "yfb_7",
+   "frame": 2287,
+   "instant": 9,
+   "time": -0.2169,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_yfb_v7_02288",
+   "clip": "yfb",
+   "view": 7,
+   "shot": "yfb_7",
+   "frame": 2288,
+   "instant": 10,
+   "time": -0.2002,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_yfb_v7_02290",
+   "clip": "yfb",
+   "view": 7,
+   "shot": "yfb_7",
+   "frame": 2290,
+   "instant": 12,
+   "time": -0.1668,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_yfb_v7_02293",
+   "clip": "yfb",
+   "view": 7,
+   "shot": "yfb_7",
+   "frame": 2293,
+   "instant": 16,
+   "time": -0.1001,
+   "why": "already a training picture"
+  },
+  {
+   "id": "mv_yfb_v7_02295",
+   "clip": "yfb",
+   "view": 7,
+   "shot": "yfb_7",
+   "frame": 2295,
+   "instant": 18,
+   "time": -0.0667,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_yfb_v7_02296",
+   "clip": "yfb",
+   "view": 7,
+   "shot": "yfb_7",
+   "frame": 2296,
+   "instant": 19,
+   "time": -0.0501,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_yfb_v7_02297",
+   "clip": "yfb",
+   "view": 7,
+   "shot": "yfb_7",
+   "frame": 2297,
+   "instant": 20,
+   "time": -0.0334,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_yfb_v7_02298",
+   "clip": "yfb",
+   "view": 7,
+   "shot": "yfb_7",
+   "frame": 2298,
+   "instant": 21,
+   "time": -0.0167,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_yfb_v7_02299",
+   "clip": "yfb",
+   "view": 7,
+   "shot": "yfb_7",
+   "frame": 2299,
+   "instant": 22,
+   "time": 0.0,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_yfb_v7_02300",
+   "clip": "yfb",
+   "view": 7,
+   "shot": "yfb_7",
+   "frame": 2300,
+   "instant": 23,
+   "time": 0.0167,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_yfb_v7_02301",
+   "clip": "yfb",
+   "view": 7,
+   "shot": "yfb_7",
+   "frame": 2301,
+   "instant": 24,
+   "time": 0.0334,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_yfb_v7_02303",
+   "clip": "yfb",
+   "view": 7,
+   "shot": "yfb_7",
+   "frame": 2303,
+   "instant": 27,
+   "time": 0.0834,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_yfb_v7_02311",
+   "clip": "yfb",
+   "view": 7,
+   "shot": "yfb_7",
+   "frame": 2311,
+   "instant": 35,
+   "time": 0.2169,
+   "why": "already a training picture"
+  },
+  {
+   "id": "mv_yfb_v10_03371",
+   "clip": "yfb",
+   "view": 10,
+   "shot": "yfb_10",
+   "frame": 3371,
+   "instant": 7,
+   "time": -0.2503,
+   "why": "already a training picture"
+  },
+  {
+   "id": "mv_yfb_v10_03377",
+   "clip": "yfb",
+   "view": 10,
+   "shot": "yfb_10",
+   "frame": 3377,
+   "instant": 14,
+   "time": -0.1335,
+   "why": "already a training picture"
+  },
+  {
+   "id": "mv_yfb_v10_03385",
+   "clip": "yfb",
+   "view": 10,
+   "shot": "yfb_10",
+   "frame": 3385,
+   "instant": 22,
+   "time": 0.0,
+   "why": "already a training picture"
+  },
+  {
+   "id": "mv_yfb_v10_03387",
+   "clip": "yfb",
+   "view": 10,
+   "shot": "yfb_10",
+   "frame": 3387,
+   "instant": 24,
+   "time": 0.0334,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_yfb_v10_03388",
+   "clip": "yfb",
+   "view": 10,
+   "shot": "yfb_10",
+   "frame": 3388,
+   "instant": 26,
+   "time": 0.0667,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_yfb_v10_03389",
+   "clip": "yfb",
+   "view": 10,
+   "shot": "yfb_10",
+   "frame": 3389,
+   "instant": 27,
+   "time": 0.0834,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_yfb_v10_03390",
+   "clip": "yfb",
+   "view": 10,
+   "shot": "yfb_10",
+   "frame": 3390,
+   "instant": 28,
+   "time": 0.1001,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_yfb_v10_03391",
+   "clip": "yfb",
+   "view": 10,
+   "shot": "yfb_10",
+   "frame": 3391,
+   "instant": 29,
+   "time": 0.1168,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_yfb_v10_03393",
+   "clip": "yfb",
+   "view": 10,
+   "shot": "yfb_10",
+   "frame": 3393,
+   "instant": 31,
+   "time": 0.1502,
+   "why": "already a training picture"
+  },
+  {
+   "id": "mv_yfb_v10_03397",
+   "clip": "yfb",
+   "view": 10,
+   "shot": "yfb_10",
+   "frame": 3397,
+   "instant": 35,
+   "time": 0.2169,
+   "why": "already a training picture"
+  },
+  {
+   "id": "mv_rnvd_v0_00102",
+   "clip": "rnvd",
+   "view": 0,
+   "shot": "rnvd_0",
+   "frame": 102,
+   "instant": 1,
+   "time": -0.4,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_rnvd_v0_00103",
+   "clip": "rnvd",
+   "view": 0,
+   "shot": "rnvd_0",
+   "frame": 103,
+   "instant": 2,
+   "time": -0.36,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_rnvd_v0_00104",
+   "clip": "rnvd",
+   "view": 0,
+   "shot": "rnvd_0",
+   "frame": 104,
+   "instant": 3,
+   "time": -0.32,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_rnvd_v0_00105",
+   "clip": "rnvd",
+   "view": 0,
+   "shot": "rnvd_0",
+   "frame": 105,
+   "instant": 4,
+   "time": -0.28,
+   "why": "already a training picture"
+  },
+  {
+   "id": "mv_rnvd_v0_00108",
+   "clip": "rnvd",
+   "view": 0,
+   "shot": "rnvd_0",
+   "frame": 108,
+   "instant": 7,
+   "time": -0.16,
+   "why": "already a training picture"
+  },
+  {
+   "id": "mv_rnvd_v0_00109",
+   "clip": "rnvd",
+   "view": 0,
+   "shot": "rnvd_0",
+   "frame": 109,
+   "instant": 8,
+   "time": -0.12,
+   "why": "already a training picture"
+  },
+  {
+   "id": "mv_rnvd_v0_00110",
+   "clip": "rnvd",
+   "view": 0,
+   "shot": "rnvd_0",
+   "frame": 110,
+   "instant": 9,
+   "time": -0.08,
+   "why": "already a training picture"
+  },
+  {
+   "id": "mv_rnvd_v0_00112",
+   "clip": "rnvd",
+   "view": 0,
+   "shot": "rnvd_0",
+   "frame": 112,
+   "instant": 11,
+   "time": 0.0,
+   "why": "already a training picture"
+  },
+  {
+   "id": "mv_rnvd_v0_00113",
+   "clip": "rnvd",
+   "view": 0,
+   "shot": "rnvd_0",
+   "frame": 113,
+   "instant": 12,
+   "time": 0.04,
+   "why": "legs lost or crossing"
+  },
+  {
+   "id": "mv_rnvd_v0_00116",
+   "clip": "rnvd",
+   "view": 0,
+   "shot": "rnvd_0",
+   "frame": 116,
+   "instant": 15,
+   "time": 0.16,
+   "why": "legs lost or crossing"
+  },
+  {
+   "id": "mv_rnvd_v0_00117",
+   "clip": "rnvd",
+   "view": 0,
+   "shot": "rnvd_0",
+   "frame": 117,
+   "instant": 16,
+   "time": 0.2,
+   "why": "legs lost or crossing"
+  },
+  {
+   "id": "mv_rnvd_v4_00591",
+   "clip": "rnvd",
+   "view": 4,
+   "shot": "rnvd_4",
+   "frame": 591,
+   "instant": 1,
+   "time": -0.4,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_rnvd_v4_00592",
+   "clip": "rnvd",
+   "view": 4,
+   "shot": "rnvd_4",
+   "frame": 592,
+   "instant": 2,
+   "time": -0.36,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_rnvd_v4_00593",
+   "clip": "rnvd",
+   "view": 4,
+   "shot": "rnvd_4",
+   "frame": 593,
+   "instant": 3,
+   "time": -0.32,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_rnvd_v4_00594",
+   "clip": "rnvd",
+   "view": 4,
+   "shot": "rnvd_4",
+   "frame": 594,
+   "instant": 4,
+   "time": -0.28,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_rnvd_v4_00595",
+   "clip": "rnvd",
+   "view": 4,
+   "shot": "rnvd_4",
+   "frame": 595,
+   "instant": 5,
+   "time": -0.24,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_rnvd_v4_00601",
+   "clip": "rnvd",
+   "view": 4,
+   "shot": "rnvd_4",
+   "frame": 601,
+   "instant": 11,
+   "time": 0.0,
+   "why": "legs lost or crossing"
+  },
+  {
+   "id": "mv_rnvd_v4_00602",
+   "clip": "rnvd",
+   "view": 4,
+   "shot": "rnvd_4",
+   "frame": 602,
+   "instant": 12,
+   "time": 0.04,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_rnvd_v4_00605",
+   "clip": "rnvd",
+   "view": 4,
+   "shot": "rnvd_4",
+   "frame": 605,
+   "instant": 15,
+   "time": 0.16,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_rnvd_v4_00606",
+   "clip": "rnvd",
+   "view": 4,
+   "shot": "rnvd_4",
+   "frame": 606,
+   "instant": 16,
+   "time": 0.2,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_rnvd_v9_01132",
+   "clip": "rnvd",
+   "view": 9,
+   "shot": "rnvd_9",
+   "frame": 1132,
+   "instant": 5,
+   "time": -0.24,
+   "why": "by eye: the left leg is drawn on the right one"
+  },
+  {
+   "id": "mv_rnvd_v9_01139",
+   "clip": "rnvd",
+   "view": 9,
+   "shot": "rnvd_9",
+   "frame": 1139,
+   "instant": 11,
+   "time": 0.0,
+   "why": "legs lost or crossing"
+  },
+  {
+   "id": "mv_rnvd_v9_01140",
+   "clip": "rnvd",
+   "view": 9,
+   "shot": "rnvd_9",
+   "frame": 1140,
+   "instant": 12,
+   "time": 0.04,
+   "why": "legs lost or crossing"
+  },
+  {
+   "id": "mv_rnvd_v9_01143",
+   "clip": "rnvd",
+   "view": 9,
+   "shot": "rnvd_9",
+   "frame": 1143,
+   "instant": 15,
+   "time": 0.16,
+   "why": "legs lost or crossing"
+  },
+  {
+   "id": "mv_rnvd_v9_01144",
+   "clip": "rnvd",
+   "view": 9,
+   "shot": "rnvd_9",
+   "frame": 1144,
+   "instant": 16,
+   "time": 0.2,
+   "why": "legs lost or crossing"
+  },
+  {
+   "id": "mv_pulisic_v7_02635",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2635,
+   "instant": 1,
+   "time": -0.4833,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02636",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2636,
+   "instant": 2,
+   "time": -0.4667,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02637",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2637,
+   "instant": 3,
+   "time": -0.45,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02638",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2638,
+   "instant": 4,
+   "time": -0.4333,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02639",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2639,
+   "instant": 5,
+   "time": -0.4167,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02640",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2640,
+   "instant": 6,
+   "time": -0.4,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02641",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2641,
+   "instant": 7,
+   "time": -0.3833,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02642",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2642,
+   "instant": 8,
+   "time": -0.3667,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02643",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2643,
+   "instant": 9,
+   "time": -0.35,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02644",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2644,
+   "instant": 10,
+   "time": -0.3333,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02645",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2645,
+   "instant": 11,
+   "time": -0.3167,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02646",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2646,
+   "instant": 12,
+   "time": -0.3,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02647",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2647,
+   "instant": 13,
+   "time": -0.2833,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02648",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2648,
+   "instant": 14,
+   "time": -0.2667,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02649",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2649,
+   "instant": 15,
+   "time": -0.25,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02650",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2650,
+   "instant": 16,
+   "time": -0.2333,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02651",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2651,
+   "instant": 17,
+   "time": -0.2167,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02652",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2652,
+   "instant": 18,
+   "time": -0.2,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02653",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2653,
+   "instant": 19,
+   "time": -0.1833,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02654",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2654,
+   "instant": 20,
+   "time": -0.1667,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02655",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2655,
+   "instant": 21,
+   "time": -0.15,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02656",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2656,
+   "instant": 22,
+   "time": -0.1333,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02657",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2657,
+   "instant": 23,
+   "time": -0.1167,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02658",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2658,
+   "instant": 24,
+   "time": -0.1,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02659",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2659,
+   "instant": 25,
+   "time": -0.0833,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02660",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2660,
+   "instant": 26,
+   "time": -0.0667,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02661",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2661,
+   "instant": 27,
+   "time": -0.05,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02662",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2662,
+   "instant": 28,
+   "time": -0.0333,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02663",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2663,
+   "instant": 29,
+   "time": -0.0167,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02664",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2664,
+   "instant": 30,
+   "time": 0.0,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02665",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2665,
+   "instant": 31,
+   "time": 0.0167,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02666",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2666,
+   "instant": 32,
+   "time": 0.0333,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02667",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2667,
+   "instant": 33,
+   "time": 0.05,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02668",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2668,
+   "instant": 34,
+   "time": 0.0667,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02669",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2669,
+   "instant": 35,
+   "time": 0.0833,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02670",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2670,
+   "instant": 36,
+   "time": 0.1,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02671",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2671,
+   "instant": 37,
+   "time": 0.1167,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02672",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2672,
+   "instant": 38,
+   "time": 0.1333,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02673",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2673,
+   "instant": 39,
+   "time": 0.15,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02674",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2674,
+   "instant": 40,
+   "time": 0.1667,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02675",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2675,
+   "instant": 41,
+   "time": 0.1833,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02676",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2676,
+   "instant": 42,
+   "time": 0.2,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v7_02677",
+   "clip": "pulisic",
+   "view": 7,
+   "shot": "pulisic_front",
+   "frame": 2677,
+   "instant": 43,
+   "time": 0.2167,
+   "why": "a test view"
+  },
+  {
+   "id": "mv_pulisic_v8_03176",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3176,
+   "instant": 1,
+   "time": -0.4833,
+   "why": "within 2 frames of: hand-marked scoring picture"
+  },
+  {
+   "id": "mv_pulisic_v8_03177",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3177,
+   "instant": 2,
+   "time": -0.4667,
+   "why": "within 2 frames of: hand-marked scoring picture"
+  },
+  {
+   "id": "mv_pulisic_v8_03178",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3178,
+   "instant": 3,
+   "time": -0.45,
+   "why": "within 2 frames of: hand-marked scoring picture"
+  },
+  {
+   "id": "mv_pulisic_v8_03179",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3179,
+   "instant": 4,
+   "time": -0.4333,
+   "why": "within 2 frames of: hand-marked scoring picture"
+  },
+  {
+   "id": "mv_pulisic_v8_03180",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3180,
+   "instant": 5,
+   "time": -0.4167,
+   "why": "within 2 frames of: hand-marked scoring picture"
+  },
+  {
+   "id": "mv_pulisic_v8_03181",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3181,
+   "instant": 6,
+   "time": -0.4,
+   "why": "within 2 frames of: hand-marked scoring picture"
+  },
+  {
+   "id": "mv_pulisic_v8_03182",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3182,
+   "instant": 7,
+   "time": -0.3833,
+   "why": "within 2 frames of: hand-marked scoring picture"
+  },
+  {
+   "id": "mv_pulisic_v8_03184",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3184,
+   "instant": 9,
+   "time": -0.35,
+   "why": "within 2 frames of: hand-marked scoring picture"
+  },
+  {
+   "id": "mv_pulisic_v8_03185",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3185,
+   "instant": 10,
+   "time": -0.3333,
+   "why": "within 2 frames of: hand-marked scoring picture"
+  },
+  {
+   "id": "mv_pulisic_v8_03186",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3186,
+   "instant": 11,
+   "time": -0.3167,
+   "why": "within 2 frames of: hand-marked scoring picture"
+  },
+  {
+   "id": "mv_pulisic_v8_03187",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3187,
+   "instant": 12,
+   "time": -0.3,
+   "why": "within 2 frames of: hand-marked scoring picture"
+  },
+  {
+   "id": "mv_pulisic_v8_03188",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3188,
+   "instant": 13,
+   "time": -0.2833,
+   "why": "within 2 frames of: hand-marked scoring picture"
+  },
+  {
+   "id": "mv_pulisic_v8_03189",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3189,
+   "instant": 14,
+   "time": -0.2667,
+   "why": "within 2 frames of: test picture"
+  },
+  {
+   "id": "mv_pulisic_v8_03190",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3190,
+   "instant": 15,
+   "time": -0.25,
+   "why": "within 2 frames of: test picture"
+  },
+  {
+   "id": "mv_pulisic_v8_03191",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3191,
+   "instant": 16,
+   "time": -0.2333,
+   "why": "within 2 frames of: test picture"
+  },
+  {
+   "id": "mv_pulisic_v8_03192",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3192,
+   "instant": 17,
+   "time": -0.2167,
+   "why": "within 2 frames of: hand-marked scoring picture"
+  },
+  {
+   "id": "mv_pulisic_v8_03193",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3193,
+   "instant": 18,
+   "time": -0.2,
+   "why": "within 2 frames of: hand-marked scoring picture"
+  },
+  {
+   "id": "mv_pulisic_v8_03194",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3194,
+   "instant": 19,
+   "time": -0.1833,
+   "why": "within 2 frames of: hand-marked scoring picture"
+  },
+  {
+   "id": "mv_pulisic_v8_03195",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3195,
+   "instant": 20,
+   "time": -0.1667,
+   "why": "within 2 frames of: hand-marked scoring picture"
+  },
+  {
+   "id": "mv_pulisic_v8_03196",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3196,
+   "instant": 21,
+   "time": -0.15,
+   "why": "within 2 frames of: hand-marked scoring picture"
+  },
+  {
+   "id": "mv_pulisic_v8_03197",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3197,
+   "instant": 22,
+   "time": -0.1333,
+   "why": "within 2 frames of: hand-marked scoring picture"
+  },
+  {
+   "id": "mv_pulisic_v8_03198",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3198,
+   "instant": 23,
+   "time": -0.1167,
+   "why": "within 2 frames of: hand-marked scoring picture"
+  },
+  {
+   "id": "mv_pulisic_v8_03199",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3199,
+   "instant": 24,
+   "time": -0.1,
+   "why": "within 2 frames of: hand-marked scoring picture"
+  },
+  {
+   "id": "mv_pulisic_v8_03200",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3200,
+   "instant": 25,
+   "time": -0.0833,
+   "why": "within 2 frames of: hand-marked scoring picture"
+  },
+  {
+   "id": "mv_pulisic_v8_03201",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3201,
+   "instant": 26,
+   "time": -0.0667,
+   "why": "within 2 frames of: hand-marked scoring picture"
+  },
+  {
+   "id": "mv_pulisic_v8_03202",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3202,
+   "instant": 27,
+   "time": -0.05,
+   "why": "within 2 frames of: hand-marked scoring picture"
+  },
+  {
+   "id": "mv_pulisic_v8_03203",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3203,
+   "instant": 28,
+   "time": -0.0333,
+   "why": "within 2 frames of: hand-marked scoring picture"
+  },
+  {
+   "id": "mv_pulisic_v8_03204",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3204,
+   "instant": 29,
+   "time": -0.0167,
+   "why": "within 2 frames of: hand-marked scoring picture"
+  },
+  {
+   "id": "mv_pulisic_v8_03205",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3205,
+   "instant": 30,
+   "time": 0.0,
+   "why": "within 2 frames of: hand-marked scoring picture"
+  },
+  {
+   "id": "mv_pulisic_v8_03206",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3206,
+   "instant": 31,
+   "time": 0.0167,
+   "why": "within 2 frames of: test picture"
+  },
+  {
+   "id": "mv_pulisic_v8_03207",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3207,
+   "instant": 32,
+   "time": 0.0333,
+   "why": "within 2 frames of: test picture"
+  },
+  {
+   "id": "mv_pulisic_v8_03208",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3208,
+   "instant": 33,
+   "time": 0.05,
+   "why": "within 2 frames of: hand-marked scoring picture"
+  },
+  {
+   "id": "mv_pulisic_v8_03209",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3209,
+   "instant": 34,
+   "time": 0.0667,
+   "why": "within 2 frames of: hand-marked scoring picture"
+  },
+  {
+   "id": "mv_pulisic_v8_03210",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3210,
+   "instant": 35,
+   "time": 0.0833,
+   "why": "within 2 frames of: hand-marked scoring picture"
+  },
+  {
+   "id": "mv_pulisic_v8_03211",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3211,
+   "instant": 36,
+   "time": 0.1,
+   "why": "legs lost or crossing"
+  },
+  {
+   "id": "mv_pulisic_v8_03212",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3212,
+   "instant": 37,
+   "time": 0.1167,
+   "why": "already a training picture"
+  },
+  {
+   "id": "mv_pulisic_v8_03213",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3213,
+   "instant": 38,
+   "time": 0.1333,
+   "why": "legs lost or crossing"
+  },
+  {
+   "id": "mv_pulisic_v8_03214",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3214,
+   "instant": 39,
+   "time": 0.15,
+   "why": "within 2 frames of: hand-marked scoring picture"
+  },
+  {
+   "id": "mv_pulisic_v8_03215",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3215,
+   "instant": 40,
+   "time": 0.1667,
+   "why": "within 2 frames of: hand-marked scoring picture"
+  },
+  {
+   "id": "mv_pulisic_v8_03216",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3216,
+   "instant": 41,
+   "time": 0.1833,
+   "why": "within 2 frames of: hand-marked scoring picture"
+  },
+  {
+   "id": "mv_pulisic_v8_03217",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3217,
+   "instant": 42,
+   "time": 0.2,
+   "why": "within 2 frames of: hand-marked scoring picture"
+  },
+  {
+   "id": "mv_pulisic_v8_03218",
+   "clip": "pulisic",
+   "view": 8,
+   "shot": "pulisic_side",
+   "frame": 3218,
+   "instant": 43,
+   "time": 0.2167,
+   "why": "within 2 frames of: test picture"
+  },
+  {
+   "id": "mv_pulisic_v9_03624",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3624,
+   "instant": 1,
+   "time": -0.4833,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_pulisic_v9_03625",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3625,
+   "instant": 2,
+   "time": -0.4667,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_pulisic_v9_03626",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3626,
+   "instant": 3,
+   "time": -0.45,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_pulisic_v9_03627",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3627,
+   "instant": 4,
+   "time": -0.4333,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_pulisic_v9_03628",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3628,
+   "instant": 5,
+   "time": -0.4167,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_pulisic_v9_03629",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3629,
+   "instant": 6,
+   "time": -0.4,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_pulisic_v9_03630",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3630,
+   "instant": 7,
+   "time": -0.3833,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_pulisic_v9_03631",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3631,
+   "instant": 8,
+   "time": -0.3667,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_pulisic_v9_03632",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3632,
+   "instant": 9,
+   "time": -0.35,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_pulisic_v9_03633",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3633,
+   "instant": 10,
+   "time": -0.3333,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_pulisic_v9_03634",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3634,
+   "instant": 11,
+   "time": -0.3167,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_pulisic_v9_03635",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3635,
+   "instant": 12,
+   "time": -0.3,
+   "why": "fewer than 8 body joints labelled"
+  },
+  {
+   "id": "mv_pulisic_v9_03636",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3636,
+   "instant": 13,
+   "time": -0.2833,
+   "why": "by eye: hips exchanged against the shoulders, legs out of the picture"
+  },
+  {
+   "id": "mv_pulisic_v9_03637",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3637,
+   "instant": 14,
+   "time": -0.2667,
+   "why": "by eye: hips exchanged against the shoulders, legs out of the picture"
+  },
+  {
+   "id": "mv_pulisic_v9_03638",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3638,
+   "instant": 15,
+   "time": -0.25,
+   "why": "by eye: hips exchanged against the shoulders, legs out of the picture"
+  },
+  {
+   "id": "mv_pulisic_v9_03639",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3639,
+   "instant": 16,
+   "time": -0.2333,
+   "why": "by eye: hips exchanged against the shoulders, legs out of the picture"
+  },
+  {
+   "id": "mv_pulisic_v9_03640",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3640,
+   "instant": 17,
+   "time": -0.2167,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_pulisic_v9_03641",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3641,
+   "instant": 18,
+   "time": -0.2,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_pulisic_v9_03642",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3642,
+   "instant": 19,
+   "time": -0.1833,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_pulisic_v9_03643",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3643,
+   "instant": 20,
+   "time": -0.1667,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_pulisic_v9_03644",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3644,
+   "instant": 21,
+   "time": -0.15,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_pulisic_v9_03645",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3645,
+   "instant": 22,
+   "time": -0.1333,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_pulisic_v9_03646",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3646,
+   "instant": 23,
+   "time": -0.1167,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_pulisic_v9_03647",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3647,
+   "instant": 24,
+   "time": -0.1,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_pulisic_v9_03648",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3648,
+   "instant": 25,
+   "time": -0.0833,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_pulisic_v9_03649",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3649,
+   "instant": 26,
+   "time": -0.0667,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_pulisic_v9_03650",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3650,
+   "instant": 27,
+   "time": -0.05,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_pulisic_v9_03651",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3651,
+   "instant": 28,
+   "time": -0.0333,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_pulisic_v9_03652",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3652,
+   "instant": 29,
+   "time": -0.0167,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_pulisic_v9_03653",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3653,
+   "instant": 30,
+   "time": 0.0,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_pulisic_v9_03654",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3654,
+   "instant": 31,
+   "time": 0.0167,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_pulisic_v9_03655",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3655,
+   "instant": 32,
+   "time": 0.0333,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_pulisic_v9_03656",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3656,
+   "instant": 33,
+   "time": 0.05,
+   "why": "within 2 frames of: a picture he answered"
+  },
+  {
+   "id": "mv_pulisic_v9_03657",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3657,
+   "instant": 34,
+   "time": 0.0667,
+   "why": "legs lost or crossing"
+  },
+  {
+   "id": "mv_pulisic_v9_03658",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3658,
+   "instant": 35,
+   "time": 0.0833,
+   "why": "legs lost or crossing"
+  },
+  {
+   "id": "mv_pulisic_v9_03659",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3659,
+   "instant": 36,
+   "time": 0.1,
+   "why": "legs lost or crossing"
+  },
+  {
+   "id": "mv_pulisic_v9_03660",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3660,
+   "instant": 37,
+   "time": 0.1167,
+   "why": "already a training picture"
+  },
+  {
+   "id": "mv_pulisic_v9_03661",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3661,
+   "instant": 38,
+   "time": 0.1333,
+   "why": "legs lost or crossing"
+  },
+  {
+   "id": "mv_pulisic_v9_03662",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3662,
+   "instant": 39,
+   "time": 0.15,
+   "why": "legs lost or crossing"
+  },
+  {
+   "id": "mv_pulisic_v9_03663",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3663,
+   "instant": 40,
+   "time": 0.1667,
+   "why": "legs lost or crossing"
+  },
+  {
+   "id": "mv_pulisic_v9_03664",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3664,
+   "instant": 41,
+   "time": 0.1833,
+   "why": "legs lost or crossing"
+  },
+  {
+   "id": "mv_pulisic_v9_03665",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3665,
+   "instant": 42,
+   "time": 0.2,
+   "why": "legs lost or crossing"
+  },
+  {
+   "id": "mv_pulisic_v9_03666",
+   "clip": "pulisic",
+   "view": 9,
+   "shot": "pulisic_low",
+   "frame": 3666,
+   "instant": 43,
+   "time": 0.2167,
+   "why": "legs lost or crossing"
+  },
+  {
+   "id": "mv_ronaldo_v0_00431",
+   "clip": "ronaldo",
+   "view": 0,
+   "shot": "ronaldo_live",
+   "frame": 431,
+   "instant": 4,
+   "time": 0.0,
+   "why": "within 2 frames of: test picture"
+  },
+  {
+   "id": "mv_ronaldo_v0_00432",
+   "clip": "ronaldo",
+   "view": 0,
+   "shot": "ronaldo_live",
+   "frame": 432,
+   "instant": 5,
+   "time": 0.04,
+   "why": "within 2 frames of: test picture"
+  },
+  {
+   "id": "mv_ronaldo_v8_02922",
+   "clip": "ronaldo",
+   "view": 8,
+   "shot": "ronaldo_low",
+   "frame": 2922,
+   "instant": 4,
+   "time": 0.0,
+   "why": "within 2 frames of: Ronaldo test frame"
+  },
+  {
+   "id": "mv_ronaldo_v8_02932",
+   "clip": "ronaldo",
+   "view": 8,
+   "shot": "ronaldo_low",
+   "frame": 2932,
+   "instant": 5,
+   "time": 0.04,
+   "why": "legs lost or crossing"
+  },
+  {
+   "id": "mv_ronaldo_v9_03159",
+   "clip": "ronaldo",
+   "view": 9,
+   "shot": "ronaldo_pitch_level",
+   "frame": 3159,
+   "instant": 4,
+   "time": 0.0,
+   "why": "within 2 frames of: test picture"
+  },
+  {
+   "id": "mv_ronaldo_v9_03162",
+   "clip": "ronaldo",
+   "view": 9,
+   "shot": "ronaldo_pitch_level",
+   "frame": 3162,
+   "instant": 5,
+   "time": 0.04,
+   "why": "within 2 frames of: test picture"
+  }
+ ],
+ "files": [
+  "mv_seriea_v0_00265.jpg",
+  "mv_seriea_v0_00267.jpg",
+  "mv_seriea_v0_00273.jpg",
+  "mv_seriea_v0_00275.jpg",
+  "mv_seriea_v0_00276.jpg",
+  "mv_seriea_v0_00277.jpg",
+  "mv_seriea_v0_00278.jpg",
+  "mv_seriea_v0_00279.jpg",
+  "mv_seriea_v0_00285.jpg",
+  "mv_seriea_v0_00286.jpg",
+  "mv_seriea_v0_00287.jpg",
+  "mv_seriea_v0_00289.jpg",
+  "mv_seriea_v0_00290.jpg",
+  "mv_seriea_v0_00291.jpg",
+  "mv_seriea_v0_00293.jpg",
+  "mv_seriea_v0_00294.jpg",
+  "mv_seriea_v2_01476.jpg",
+  "mv_seriea_v2_01477.jpg",
+  "mv_seriea_v2_01478.jpg",
+  "mv_seriea_v2_01484.jpg",
+  "mv_seriea_v2_01486.jpg",
+  "mv_seriea_v2_01488.jpg",
+  "mv_seriea_v2_01489.jpg",
+  "mv_seriea_v2_01490.jpg",
+  "mv_seriea_v2_01491.jpg",
+  "mv_seriea_v2_01492.jpg",
+  "mv_seriea_v2_01493.jpg",
+  "mv_seriea_v2_01494.jpg",
+  "mv_seriea_v2_01500.jpg",
+  "mv_seriea_v2_01502.jpg",
+  "mv_seriea_v2_01503.jpg",
+  "mv_seriea_v2_01504.jpg",
+  "mv_seriea_v2_01505.jpg",
+  "mv_seriea_v2_01506.jpg",
+  "mv_seriea_v2_01508.jpg",
+  "mv_seriea_v2_01509.jpg",
+  "mv_seriea_v3_01770.jpg",
+  "mv_seriea_v3_01772.jpg",
+  "mv_seriea_v3_01774.jpg",
+  "mv_seriea_v3_01775.jpg",
+  "mv_seriea_v3_01776.jpg",
+  "mv_seriea_v3_01777.jpg",
+  "mv_seriea_v3_01778.jpg",
+  "mv_seriea_v3_01779.jpg",
+  "mv_seriea_v3_01780.jpg",
+  "mv_seriea_v3_01781.jpg",
+  "mv_seriea_v3_01782.jpg",
+  "mv_seriea_v3_01784.jpg",
+  "mv_seriea_v3_01786.jpg",
+  "mv_seriea_v3_01788.jpg",
+  "mv_seriea_v3_01794.jpg",
+  "mv_seriea_v3_01795.jpg",
+  "mv_seriea_v3_01796.jpg",
+  "mv_seriea_v3_01798.jpg",
+  "mv_seriea_v9_04295.jpg",
+  "mv_seriea_v9_04298.jpg",
+  "mv_seriea_v9_04299.jpg",
+  "mv_seriea_v9_04302.jpg",
+  "mv_seriea_v9_04305.jpg",
+  "mv_seriea_v9_04306.jpg",
+  "mv_seriea_v9_04307.jpg",
+  "mv_seriea_v9_04308.jpg",
+  "mv_seriea_v9_04309.jpg",
+  "mv_seriea_v9_04310.jpg",
+  "mv_seriea_v9_04311.jpg",
+  "mv_seriea_v9_04312.jpg",
+  "mv_seriea_v9_04313.jpg",
+  "mv_seriea_v9_04314.jpg",
+  "mv_seriea_v9_04315.jpg",
+  "mv_seriea_v9_04316.jpg",
+  "mv_seriea_v9_04318.jpg",
+  "mv_seriea_v9_04319.jpg",
+  "mv_seriea_v9_04320.jpg",
+  "mv_seriea_v9_04321.jpg",
+  "mv_seriea_v9_04322.jpg",
+  "mv_yfb_v3_01188.jpg",
+  "mv_yfb_v3_01189.jpg",
+  "mv_yfb_v3_01190.jpg",
+  "mv_yfb_v3_01191.jpg",
+  "mv_yfb_v3_01192.jpg",
+  "mv_yfb_v3_01193.jpg",
+  "mv_yfb_v3_01194.jpg",
+  "mv_yfb_v3_01195.jpg",
+  "mv_yfb_v3_01196.jpg",
+  "mv_yfb_v3_01197.jpg",
+  "mv_yfb_v3_01198.jpg",
+  "mv_yfb_v3_01199.jpg",
+  "mv_yfb_v3_01200.jpg",
+  "mv_yfb_v3_01201.jpg",
+  "mv_yfb_v3_01202.jpg",
+  "mv_yfb_v3_01203.jpg",
+  "mv_yfb_v3_01204.jpg",
+  "mv_yfb_v4_01370.jpg",
+  "mv_yfb_v4_01371.jpg",
+  "mv_yfb_v4_01372.jpg",
+  "mv_yfb_v4_01373.jpg",
+  "mv_yfb_v4_01374.jpg",
+  "mv_yfb_v4_01375.jpg",
+  "mv_yfb_v4_01376.jpg",
+  "mv_yfb_v4_01377.jpg",
+  "mv_yfb_v4_01378.jpg",
+  "mv_yfb_v4_01388.jpg",
+  "mv_yfb_v4_01389.jpg",
+  "mv_yfb_v4_01390.jpg",
+  "mv_yfb_v4_01391.jpg",
+  "mv_yfb_v4_01392.jpg",
+  "mv_yfb_v4_01398.jpg",
+  "mv_yfb_v7_02284.jpg",
+  "mv_yfb_v7_02289.jpg",
+  "mv_yfb_v7_02291.jpg",
+  "mv_yfb_v7_02292.jpg",
+  "mv_yfb_v7_02294.jpg",
+  "mv_yfb_v7_02302.jpg",
+  "mv_yfb_v7_02304.jpg",
+  "mv_yfb_v7_02305.jpg",
+  "mv_yfb_v7_02306.jpg",
+  "mv_yfb_v7_02307.jpg",
+  "mv_yfb_v7_02308.jpg",
+  "mv_yfb_v7_02309.jpg",
+  "mv_yfb_v7_02310.jpg",
+  "mv_yfb_v7_02312.jpg",
+  "mv_yfb_v10_03370.jpg",
+  "mv_yfb_v10_03372.jpg",
+  "mv_yfb_v10_03373.jpg",
+  "mv_yfb_v10_03374.jpg",
+  "mv_yfb_v10_03375.jpg",
+  "mv_yfb_v10_03376.jpg",
+  "mv_yfb_v10_03378.jpg",
+  "mv_yfb_v10_03379.jpg",
+  "mv_yfb_v10_03380.jpg",
+  "mv_yfb_v10_03381.jpg",
+  "mv_yfb_v10_03382.jpg",
+  "mv_yfb_v10_03383.jpg",
+  "mv_yfb_v10_03384.jpg",
+  "mv_yfb_v10_03386.jpg",
+  "mv_yfb_v10_03392.jpg",
+  "mv_yfb_v10_03394.jpg",
+  "mv_yfb_v10_03395.jpg",
+  "mv_yfb_v10_03396.jpg",
+  "mv_yfb_v10_03398.jpg",
+  "mv_yfb_v10_03399.jpg",
+  "mv_rnvd_v0_00106.jpg",
+  "mv_rnvd_v0_00107.jpg",
+  "mv_rnvd_v0_00111.jpg",
+  "mv_rnvd_v4_00596.jpg",
+  "mv_rnvd_v4_00597.jpg",
+  "mv_rnvd_v4_00598.jpg",
+  "mv_rnvd_v4_00599.jpg",
+  "mv_rnvd_v4_00600.jpg",
+  "mv_rnvd_v9_01128.jpg",
+  "mv_rnvd_v9_01129.jpg",
+  "mv_rnvd_v9_01130.jpg",
+  "mv_rnvd_v9_01131.jpg",
+  "mv_rnvd_v9_01133.jpg",
+  "mv_rnvd_v9_01134.jpg",
+  "mv_rnvd_v9_01135.jpg",
+  "mv_rnvd_v9_01136.jpg",
+  "mv_rnvd_v9_01137.jpg",
+  "mv_pulisic_v8_03183.jpg"
+ ]
+}

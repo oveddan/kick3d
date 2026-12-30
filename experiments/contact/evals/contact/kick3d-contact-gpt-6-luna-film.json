@@ -1,0 +1,305 @@
+{
+ "version": "1.0",
+ "inputs": [
+  {
+   "type": "WorkflowImage",
+   "name": "film"
+  },
+  {
+   "type": "WorkflowImage",
+   "name": "film_2"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "numbers"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "tile_width"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "tile_height"
+  }
+ ],
+ "dynamic_blocks_definitions": [
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "TakeFilm",
+    "description": "The pictures of the one Case that is running, as single pictures instead of batches of one.",
+    "inputs": {
+     "film": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ],
+      "is_dimensionality_reference": true
+     },
+     "film_2": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     }
+    },
+    "outputs": {
+     "film": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "image"
+      ]
+     },
+     "film_2": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "image"
+      ]
+     }
+    },
+    "output_dimensionality_offset": -1
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "def run_take(\n        self: object, **films: list[\"WorkflowImageData\"]) -> dict[str, \"WorkflowImageData\"]:\n    \"\"\"TakeFilm: each large picture out of its batch of one.\"\"\"\n    return {name: batch[0] for name, batch in films.items()}\n",
+    "run_function_name": "run_take",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "import supervision as sv"
+    ]
+   }
+  },
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "CutFilm",
+    "description": "One large picture back to the frames it is made of.",
+    "inputs": {
+     "film": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "film_2": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "numbers": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "tile_width": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "tile_height": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     }
+    },
+    "outputs": {
+     "frames": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "image"
+      ]
+     }
+    },
+    "output_dimensionality_offset": 1
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "JPEG_BLOCK = 16\n\n\ndef whole_jpeg_blocks(length: int) -> int:\n    \"\"\"A length in pixels, rounded up to a whole number of JPEG blocks.\"\"\"\n    blocks = (length + JPEG_BLOCK - 1) // JPEG_BLOCK\n    return blocks * JPEG_BLOCK\n\n\ndef cut_tiles(\n    film: \"WorkflowImageData\",\n    tile_count: int,\n    tile_width: int,\n    tile_height: int,\n) -> list[\"WorkflowImageData\"]:\n    \"\"\"The first `tile_count` tiles of a large picture, left to right, then top to bottom.\n\n    tile_width, tile_height: pixels of a tile without the filling, which is left out.\n    Raises ValueError if the picture is not made of whole tiles or holds too few.\n    \"\"\"\n    picture = film.numpy_image\n    height, width = picture.shape[:2]\n    cell_width = whole_jpeg_blocks(tile_width)\n    cell_height = whole_jpeg_blocks(tile_height)\n    columns, rows = width // cell_width, height // cell_height\n    has_whole_tiles = columns >= 1 and width % cell_width == 0 and height % cell_height == 0\n    if not has_whole_tiles or columns * rows < tile_count:\n        raise ValueError(\"a film of %d x %d does not hold %d tiles of %d x %d\"\n                         % (width, height, tile_count, tile_width, tile_height))\n    tiles = []\n    for tile_index in range(tile_count):\n        row, column = divmod(tile_index, columns)\n        top, left = row * cell_height, column * cell_width\n        tile = picture[top:top + tile_height, left:left + tile_width].copy()\n        tiles.append(WorkflowImageData.copy_and_replace(origin_image_data=film, numpy_image=tile))\n    return tiles\n\n\ndef run_cut(\n    self: object,\n    numbers: list[int],\n    tile_width: int,\n    tile_height: int,\n    film: \"WorkflowImageData\",\n    film_2: \"WorkflowImageData | None\" = None,\n    film_3: \"WorkflowImageData | None\" = None,\n    film_4: \"WorkflowImageData | None\" = None,\n) -> list[dict[str, \"WorkflowImageData\"]]:\n    \"\"\"CutFilm: the frames on up to four large pictures, one for each of `numbers`, in order.\"\"\"\n    films = [picture for picture in (film, film_2, film_3, film_4) if picture is not None]\n    # The frames lie as evenly on the pictures as `split_evenly` in build_cases.py spread them.\n    starts = [round(len(numbers) * index / len(films)) for index in range(len(films) + 1)]\n    frames = []\n    for picture, start, end in zip(films, starts, starts[1:]):\n        frames += cut_tiles(picture, end - start, int(tile_width), int(tile_height))\n    return [{\"frames\": frame} for frame in frames]\n",
+    "run_function_name": "run_cut",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "import supervision as sv"
+    ]
+   }
+  },
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "OneFrame",
+    "description": "Many answers, one a picture, to one contact frame.",
+    "inputs": {
+     "probabilities": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ],
+      "is_dimensionality_reference": true
+     },
+     "numbers": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     }
+    },
+    "outputs": {
+     "frame": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "integer"
+      ]
+     },
+     "confidence": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "float"
+      ]
+     },
+     "answers": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "list_of_values"
+      ]
+     },
+     "why": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "string"
+      ]
+     }
+    },
+    "output_dimensionality_offset": -1,
+    "accepts_empty_values": true
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "def run_reduce(self, probabilities, numbers):\n    \"\"\"The run of neighbouring pictures round the highest answer, down to 0.9 of it; the frame is their weighted middle. No frame if the highest answer is under 0.5.\"\"\"\n    p = [None if v is None else float(v) for v in probabilities]\n    kept = [round(v, 4) if v is not None else None for v in p]\n    if len(p) != len(numbers) or all(v is None for v in p):\n        return {\"frame\": None, \"confidence\": 0.0, \"answers\": kept, \"why\": \"%d answers for %d pictures\" % (sum(v is not None for v in p), len(numbers))}\n    v = np.array([-1.0 if x is None else x for x in p])\n    top = int(np.argmax(v))\n    if v[top] < 0.5:\n        return {\"frame\": None, \"confidence\": float(v[top]), \"answers\": kept, \"why\": \"no picture got a yes\"}\n    a = b = top\n    while a > 0 and v[a - 1] >= 0.9 * v[top]:\n        a -= 1\n    while b < len(v) - 1 and v[b + 1] >= 0.9 * v[top]:\n        b += 1\n    at = np.array(numbers[a:b + 1], dtype=float)\n    return {\"frame\": int(round(float((at * v[a:b + 1]).sum() / v[a:b + 1].sum()))), \"confidence\": float(v[top]), \"answers\": kept, \"why\": None}\n",
+    "run_function_name": "run_reduce",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "import supervision as sv"
+    ]
+   }
+  },
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "ContactNumber",
+    "description": "The contact frame's number, or -1 when none was given.",
+    "inputs": {
+     "frame": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     }
+    },
+    "outputs": {
+     "contact_frame": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "integer"
+      ]
+     }
+    },
+    "accepts_empty_values": true
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "def run_number(self: object, frame: int | None) -> dict[str, int]:\n    \"\"\"ContactNumber: the contact frame, or -1 if none was given.\"\"\"\n    return {\"contact_frame\": -1 if frame is None else int(frame)}\n",
+    "run_function_name": "run_number",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "import supervision as sv"
+    ]
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": "TakeFilm",
+   "name": "take_film",
+   "film": "$inputs.film",
+   "film_2": "$inputs.film_2"
+  },
+  {
+   "type": "CutFilm",
+   "name": "cut_film",
+   "film": "$steps.take_film.film",
+   "film_2": "$steps.take_film.film_2",
+   "numbers": "$inputs.numbers",
+   "tile_width": "$inputs.tile_width",
+   "tile_height": "$inputs.tile_height"
+  },
+  {
+   "type": "roboflow_core/decision_model@v1",
+   "name": "ask",
+   "media": "$steps.cut_film.frames",
+   "model_version": "gpt-6-luna",
+   "question_type": "predicate",
+   "question": "This is a strip of 5 consecutive video frames of a football (soccer) match, in time order from left to right, cropped around one player. Does this player's foot strike the ball within this strip, that is, does the foot first touch the ball in one of these 5 frames?",
+   "api_key": "rf_key:account",
+   "max_concurrent_requests": 16
+  },
+  {
+   "type": "OneFrame",
+   "name": "reduce",
+   "probabilities": "$steps.ask.probability",
+   "numbers": "$inputs.numbers"
+  },
+  {
+   "type": "ContactNumber",
+   "name": "number",
+   "frame": "$steps.reduce.frame"
+  }
+ ],
+ "outputs": [
+  {
+   "type": "JsonField",
+   "name": "contact_frame",
+   "selector": "$steps.number.contact_frame"
+  },
+  {
+   "type": "JsonField",
+   "name": "frame",
+   "selector": "$steps.reduce.frame"
+  },
+  {
+   "type": "JsonField",
+   "name": "confidence",
+   "selector": "$steps.reduce.confidence"
+  },
+  {
+   "type": "JsonField",
+   "name": "answers",
+   "selector": "$steps.reduce.answers"
+  },
+  {
+   "type": "JsonField",
+   "name": "why",
+   "selector": "$steps.reduce.why"
+  }
+ ]
+}

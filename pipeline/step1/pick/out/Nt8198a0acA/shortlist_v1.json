@@ -1,0 +1,494 @@
+{
+ "video_id": "Nt8198a0acA",
+ "shot_source": "cuts",
+ "based_on": "model labels and measures (14 of 14 shots labelled)",
+ "shortlist": [
+  3,
+  0,
+  4,
+  7,
+  9,
+  8,
+  5,
+  6
+ ],
+ "ranked": [
+  {
+   "n": 3,
+   "start": 947,
+   "end": 1227,
+   "seconds": 11.24,
+   "motion": 0.008,
+   "green": 0.71,
+   "line_count": 5.0,
+   "line_length": 1.16,
+   "measure_score": 1.0,
+   "models": {
+    "google/gemini-4-argon": {
+     "kind": "replay_main_action",
+     "shows_kick": true,
+     "framing": "wide",
+     "pitch_lines_visible": "many",
+     "main_player_visible_fraction": 1.0,
+     "contact_tile": 5,
+     "confidence": 0.9,
+     "reason": "High-angle replay showing the full buildup inside the box and the bicycle kick occurring between tiles 5 and 6.",
+     "shot": 3,
+     "sheet": "43f9ee59b8b2"
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_kick": true,
+   "contact_frame": 1157,
+   "score": 0.958,
+   "in_shortlist": true
+  },
+  {
+   "n": 0,
+   "start": 0,
+   "end": 505,
+   "seconds": 20.24,
+   "motion": 0.0088,
+   "green": 0.798,
+   "line_count": 7.0,
+   "line_length": 1.52,
+   "measure_score": 1.0,
+   "models": {
+    "google/gemini-4-argon": {
+     "kind": "live",
+     "shows_kick": true,
+     "framing": "wide",
+     "pitch_lines_visible": "many",
+     "main_player_visible_fraction": 0.83,
+     "contact_tile": 6,
+     "confidence": 0.95,
+     "reason": "Live wide broadcast camera showing the full build-up and bicycle kick goal occurring between tiles 5 and 6.",
+     "shot": 0,
+     "sheet": "a802e33eb1b3"
+    }
+   },
+   "kind": "live",
+   "shows_kick": true,
+   "contact_frame": 463,
+   "score": 0.951,
+   "in_shortlist": true
+  },
+  {
+   "n": 4,
+   "start": 1228,
+   "end": 1513,
+   "seconds": 11.44,
+   "motion": 0.0114,
+   "green": 0.91,
+   "line_count": 15.0,
+   "line_length": 3.34,
+   "measure_score": 1.0,
+   "models": {
+    "google/gemini-4-argon": {
+     "kind": "replay_main_action",
+     "shows_kick": true,
+     "framing": "wide",
+     "pitch_lines_visible": "many",
+     "main_player_visible_fraction": 0.83,
+     "contact_tile": 5,
+     "confidence": 0.9,
+     "reason": "High behind-goal replay angle showing the build-up and the bicycle kick goal between tiles 5 and 6.",
+     "shot": 4,
+     "sheet": "6685b4835f79"
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_kick": true,
+   "contact_frame": 1442,
+   "score": 0.931,
+   "in_shortlist": true
+  },
+  {
+   "n": 7,
+   "start": 2571,
+   "end": 2858,
+   "seconds": 11.52,
+   "motion": 0.0226,
+   "green": 0.678,
+   "line_count": 4.0,
+   "line_length": 1.13,
+   "measure_score": 1.0,
+   "models": {
+    "google/gemini-4-argon": {
+     "kind": "replay_main_action",
+     "shows_kick": true,
+     "framing": "wide",
+     "pitch_lines_visible": "many",
+     "main_player_visible_fraction": 0.33,
+     "contact_tile": 3,
+     "confidence": 0.95,
+     "reason": "Slow-motion replay from high angle showing the cross, Ronaldo's bicycle kick around tile 3, and the ball entering the goal.",
+     "shot": 7,
+     "sheet": "e4c301793332"
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_kick": true,
+   "contact_frame": 2691,
+   "score": 0.871,
+   "in_shortlist": true
+  },
+  {
+   "n": 9,
+   "start": 3099,
+   "end": 3353,
+   "seconds": 10.2,
+   "motion": 0.0177,
+   "green": 0.327,
+   "line_count": 4.0,
+   "line_length": 0.99,
+   "measure_score": 0.807,
+   "models": {
+    "google/gemini-4-argon": {
+     "kind": "replay_main_action",
+     "shows_kick": true,
+     "framing": "wide",
+     "pitch_lines_visible": "many",
+     "main_player_visible_fraction": 0.5,
+     "contact_tile": 2,
+     "confidence": 0.95,
+     "reason": "Pitch-side angle replay showing Ronaldo executing the bicycle kick in tile 2 and the ball entering the goal in tile 3.",
+     "shot": 9,
+     "sheet": "fca1c231df5e"
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_kick": true,
+   "contact_frame": 3162,
+   "score": 0.869,
+   "in_shortlist": true
+  },
+  {
+   "n": 8,
+   "start": 2859,
+   "end": 3098,
+   "seconds": 9.6,
+   "motion": 0.0279,
+   "green": 0.421,
+   "line_count": 2.0,
+   "line_length": 0.44,
+   "measure_score": 0.773,
+   "models": {
+    "google/gemini-4-argon": {
+     "kind": "replay_main_action",
+     "shows_kick": true,
+     "framing": "medium",
+     "pitch_lines_visible": "few",
+     "main_player_visible_fraction": 0.5,
+     "contact_tile": 2,
+     "confidence": 0.95,
+     "reason": "Slow-motion replay from a side-low angle showing Ronaldo executing the bicycle kick in tile 2 and the ball entering the net.",
+     "shot": 8,
+     "sheet": "774b3ff5a581"
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_kick": true,
+   "contact_frame": 2919,
+   "score": 0.864,
+   "in_shortlist": true
+  },
+  {
+   "n": 5,
+   "start": 1514,
+   "end": 1933,
+   "seconds": 16.8,
+   "motion": 0.0292,
+   "green": 0.869,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.75,
+   "models": {
+    "google/gemini-4-argon": {
+     "kind": "replay_main_action",
+     "shows_kick": true,
+     "framing": "medium",
+     "pitch_lines_visible": "few",
+     "main_player_visible_fraction": 0.5,
+     "contact_tile": 4,
+     "confidence": 0.9,
+     "reason": "Slow-motion replay tracking the cross in tile 3, Ronaldo landing from the bicycle kick in tile 4, and his celebration in tiles 5-6.",
+     "shot": 5,
+     "sheet": "eb3f53b5e01a"
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_kick": true,
+   "contact_frame": 1759,
+   "score": 0.844,
+   "in_shortlist": true
+  },
+  {
+   "n": 6,
+   "start": 1934,
+   "end": 2570,
+   "seconds": 25.48,
+   "motion": 0.0423,
+   "green": 0.212,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.433,
+   "models": {
+    "google/gemini-4-argon": {
+     "kind": "replay_main_action",
+     "shows_kick": true,
+     "framing": "medium",
+     "pitch_lines_visible": "few",
+     "main_player_visible_fraction": 0.67,
+     "contact_tile": 3,
+     "confidence": 0.9,
+     "reason": "Field-level camera replay from behind the goal showing build-up, the bicycle kick goal between tiles 2 and 3, and celebration.",
+     "shot": 6,
+     "sheet": "ef33ea0ffed9"
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_kick": true,
+   "contact_frame": 2199,
+   "score": 0.822,
+   "in_shortlist": true
+  },
+  {
+   "n": 1,
+   "start": 506,
+   "end": 577,
+   "seconds": 2.88,
+   "motion": 0.0328,
+   "green": 0.782,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.742,
+   "models": {
+    "google/gemini-4-argon": {
+     "kind": "celebration",
+     "shows_kick": false,
+     "framing": "medium",
+     "pitch_lines_visible": "few",
+     "main_player_visible_fraction": 1.0,
+     "contact_tile": null,
+     "confidence": 0.95,
+     "reason": "Close/medium shot of Ronaldo running and gesturing in celebration; no ball or kick shown.",
+     "shot": 1,
+     "sheet": "f9070581030b"
+    }
+   },
+   "kind": "celebration",
+   "shows_kick": false,
+   "contact_frame": null,
+   "score": 0.33,
+   "in_shortlist": false
+  },
+  {
+   "n": 2,
+   "start": 578,
+   "end": 946,
+   "seconds": 14.76,
+   "motion": 0.0325,
+   "green": 0.166,
+   "line_count": 1.0,
+   "line_length": 0.14,
+   "measure_score": 0.418,
+   "models": {
+    "google/gemini-4-argon": {
+     "kind": "celebration",
+     "shows_kick": false,
+     "framing": "medium",
+     "pitch_lines_visible": "few",
+     "main_player_visible_fraction": 1.0,
+     "contact_tile": null,
+     "confidence": 0.99,
+     "reason": "Ronaldo runs to the corner flag and celebrates the goal with his teammates.",
+     "shot": 2,
+     "sheet": "c8b49383accd"
+    }
+   },
+   "kind": "celebration",
+   "shows_kick": false,
+   "contact_frame": null,
+   "score": 0.273,
+   "in_shortlist": false
+  },
+  {
+   "n": 13,
+   "start": 3515,
+   "end": 3698,
+   "seconds": 7.36,
+   "motion": 0.0017,
+   "green": 0.151,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.366,
+   "models": {
+    "google/gemini-4-argon": {
+     "kind": "celebration",
+     "shows_kick": false,
+     "framing": "tight",
+     "pitch_lines_visible": "none",
+     "main_player_visible_fraction": 1.0,
+     "contact_tile": null,
+     "confidence": 0.99,
+     "reason": "Close-up of Cristiano Ronaldo celebrating with his fist raised in all six tiles.",
+     "shot": 13,
+     "sheet": "597a9de40208"
+    }
+   },
+   "kind": "celebration",
+   "shows_kick": false,
+   "contact_frame": null,
+   "score": 0.265,
+   "in_shortlist": false
+  },
+  {
+   "n": 12,
+   "start": 3436,
+   "end": 3514,
+   "seconds": 3.16,
+   "motion": 0.0031,
+   "green": 0.001,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.201,
+   "models": {
+    "google/gemini-4-argon": {
+     "kind": "crowd_bench",
+     "shows_kick": false,
+     "framing": "medium",
+     "pitch_lines_visible": "none",
+     "main_player_visible_fraction": 0,
+     "contact_tile": null,
+     "confidence": 1.0,
+     "reason": "The shot only shows spectators in the stands applauding.",
+     "shot": 12,
+     "sheet": "30879c6912d2"
+    }
+   },
+   "kind": "crowd_bench",
+   "shows_kick": false,
+   "contact_frame": null,
+   "score": 0.049,
+   "in_shortlist": false
+  },
+  {
+   "n": 11,
+   "start": 3390,
+   "end": 3435,
+   "seconds": 1.84,
+   "motion": 0.0058,
+   "green": 0.016,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.14,
+   "models": {
+    "google/gemini-4-argon": {
+     "kind": "crowd_bench",
+     "shows_kick": false,
+     "framing": "tight",
+     "pitch_lines_visible": "none",
+     "main_player_visible_fraction": 0.0,
+     "contact_tile": null,
+     "confidence": 0.99,
+     "reason": "Close-up shot of fans applauding in the stands.",
+     "shot": 11,
+     "sheet": "efa4ebf3c891"
+    }
+   },
+   "kind": "crowd_bench",
+   "shows_kick": false,
+   "contact_frame": null,
+   "score": 0.044,
+   "in_shortlist": false
+  },
+  {
+   "n": 10,
+   "start": 3354,
+   "end": 3389,
+   "seconds": 1.44,
+   "motion": 0.0044,
+   "green": 0.004,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.1,
+   "models": {
+    "google/gemini-4-argon": {
+     "kind": "crowd_bench",
+     "shows_kick": false,
+     "framing": "medium",
+     "pitch_lines_visible": "none",
+     "main_player_visible_fraction": 0.0,
+     "contact_tile": null,
+     "confidence": 1.0,
+     "reason": "The shot only shows spectators applauding in the stands.",
+     "shot": 10,
+     "sheet": "1f012f7509b0"
+    }
+   },
+   "kind": "crowd_bench",
+   "shows_kick": false,
+   "contact_frame": null,
+   "score": 0.034,
+   "in_shortlist": false
+  }
+ ],
+ "evaluation": {
+  "true_shots": 7,
+  "found": 7,
+  "recall": 1.0,
+  "missed_contacts": [],
+  "shortlisted": 8,
+  "false_candidates": 1,
+  "false_shots": [
+   6
+  ],
+  "contact_errors": [
+   {
+    "shot": 0,
+    "true": 431,
+    "guess": 463,
+    "error": 32
+   },
+   {
+    "shot": 3,
+    "true": 1176,
+    "guess": 1157,
+    "error": -19
+   },
+   {
+    "shot": 4,
+    "true": 1458,
+    "guess": 1442,
+    "error": -16
+   },
+   {
+    "shot": 5,
+    "true": 1732,
+    "guess": 1759,
+    "error": 27
+   },
+   {
+    "shot": 7,
+    "true": 2704,
+    "guess": 2691,
+    "error": -13
+   },
+   {
+    "shot": 8,
+    "true": 2924,
+    "guess": 2919,
+    "error": -5
+   },
+   {
+    "shot": 9,
+    "true": 3160,
+    "guess": 3162,
+    "error": 2
+   }
+  ],
+  "median_abs_contact_error_frames": 16.0,
+  "truth": "built-in known list"
+ }
+}

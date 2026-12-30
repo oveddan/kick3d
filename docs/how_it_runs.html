@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One kick, video to 3D: what runs where</title>
+<style>
+/* The palette and type of the demo page's new look (app/explorer/show.css). 1rem is a hundredth of the slide's
+   width, so 19.2 px on a 1920 wide screen; the slide keeps 16 to 9 in a window of any shape. */
+:root {
+  --bg: #131517; --panel: #24292c; --line: #5a6268; --ink: #f7f6f2; --dim: #cfd3d5;
+  --accent: #8033eb; --accent-soft: #bd97ff;
+  --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+  --text: Barlow, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: min(1vw, 1.7778vh); background: var(--bg); }
+body { display: grid; place-items: center; height: 100vh; overflow: hidden; color: var(--ink); font: 400 1.2rem/1.3 var(--text); }
+#slide { display: flex; flex-direction: column; gap: 1.1rem; width: 100rem; height: 56.25rem; padding: 1.7rem 2rem 1.6rem; }
+h1, h2, h3, .number { font-family: var(--display); font-weight: 700; line-height: 1; text-transform: uppercase; }
+
+header { display: flex; align-items: center; justify-content: space-between; }
+h1 { font-size: 2.85rem; letter-spacing: .01em; }
+#legend { display: flex; gap: 1rem; }
+#legend span { padding: .45rem .9rem; font-size: 1.3rem; font-weight: 600; }
+
+/* the two marks: a filled purple box is hosted, a dashed outline is the laptop */
+.hosted { border: .15rem solid var(--accent); background: var(--accent); }
+.laptop { border: .15rem dashed var(--dim); }
+.hosted, .laptop { border-radius: .35rem; }
+
+#stages { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .5rem; flex: 1; min-height: 0; list-style: none; }
+#stages > li { display: grid; grid-template-rows: 6.7rem 9.6rem 1fr; min-width: 0; }
+/* each heading is an arrow that points into the next stage */
+.name { display: flex; flex-direction: column; justify-content: center; gap: .3rem; margin-right: -1.4rem; padding-left: 2.4rem; background: #474e53; clip-path: polygon(0 0, calc(100% - 1.5rem) 0, 100% 50%, calc(100% - 1.5rem) 100%, 0 100%, 1.5rem 50%); }
+li:first-child .name { padding-left: 1.1rem; clip-path: polygon(0 0, calc(100% - 1.5rem) 0, 100% 50%, calc(100% - 1.5rem) 100%, 0 100%); }
+li:last-child .name { margin-right: 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 1.5rem 50%); }
+.number { color: var(--dim); font: 600 1.2rem/1 var(--mono); }
+h2 { font-size: 2.95rem; white-space: nowrap; }
+.what { padding: .9rem .6rem 0 .2rem; font-size: 1.5rem; line-height: 1.27; }
+/* two rows that line up over all six stages: hosted above, the laptop below; an empty place is a stage without that kind */
+.runs { display: grid; grid-template-rows: 1fr 6.4rem; gap: .5rem; min-height: 0; }
+.runs > div { padding: .55rem .6rem; }
+.runs > .hosted { grid-row: 1; }
+.runs > .laptop { grid-row: 2; }
+h3 { margin-bottom: .4rem; font-size: 1.35rem; letter-spacing: .03em; }
+code { display: block; font: 500 1.12rem/1.45 var(--mono); letter-spacing: -.02em; white-space: nowrap; }
+.model { margin-bottom: .45rem; font-size: 1.15rem; font-weight: 600; line-height: 1.2; }
+
+#why { display: grid; grid-template-columns: 19rem 1fr 1fr; gap: 1.6rem; align-items: center; padding: .9rem 1.2rem; border-radius: .35rem; background: var(--panel); font-size: 1.3rem; }
+#why h3 { margin: 0; font-size: 1.75rem; }
+footer { display: flex; justify-content: space-between; gap: 2rem; color: var(--dim); font-size: 1.12rem; }
+#totals { font-size: 1.2rem; font-weight: 600; white-space: nowrap; }
+</style>
+</head>
+<body>
+<main id="slide">
+  <header>
+    <h1>One kick, video to 3D: what runs where</h1>
+    <div id="legend"><span class="hosted">Roboflow: hosted Workflow</span><span class="laptop">This laptop: local Workflow</span></div>
+  </header>
+
+  <ol id="stages">
+    <li>
+      <div class="name"><span class="number">1</span><h2>Cuts</h2></div>
+      <p class="what">The video is cut into shots, one camera angle each.</p>
+      <div class="runs">
+        <div class="laptop"><h3>Laptop</h3><code>video-to-shots</code></div>
+      </div>
+    </li>
+    <li>
+      <div class="name"><span class="number">2</span><h2>Labels</h2></div>
+      <p class="what">Gemini looks at sheets of each shot and says what it shows. Shots of the kick are kept.</p>
+      <div class="runs">
+        <div class="hosted"><h3>Roboflow</h3><p class="model">Gemini 4 Argon, in the Gemini block</p><code>kick3d-sheets</code><code>kick3d-pick</code></div>
+        <div class="laptop"><h3>Laptop</h3><code>sheet-frames</code></div>
+      </div>
+    </li>
+    <li>
+      <div class="name"><span class="number">3</span><h2>Contact</h2></div>
+      <p class="what">The frame where foot meets ball, in each replay. It lines the replays up in time.</p>
+      <div class="runs">
+        <div class="hosted"><h3>Roboflow</h3><p class="model">Gemini 4 Argon, in the Gemini block</p><code>kick3d-contact</code><code>kick3d-contact-exact</code></div>
+        <div class="laptop"><h3>Laptop</h3><code>contact-frames</code></div>
+      </div>
+    </li>
+    <li>
+      <div class="name"><span class="number">4</span><h2>Camera</h2></div>
+      <p class="what">Each camera is solved from the lines on the pitch.</p>
+      <div class="runs">
+        <div class="laptop"><h3>Laptop</h3><code>contact-to-camera</code><code>follow-camera</code></div>
+      </div>
+    </li>
+    <li>
+      <div class="name"><span class="number">5</span><h2>Joints</h2></div>
+      <p class="what">The kicker's joints and toes, in every view with a camera.</p>
+      <div class="runs">
+        <div class="hosted"><h3>Roboflow</h3><p class="model">RF-DETR Pose,<br>fine-tuned</p><code>kick3d-picture</code><code>kick3d-motion-joints</code></div>
+        <div class="laptop"><h3>Laptop</h3><code>contact-toes</code><code>kicker-crops</code></div>
+      </div>
+    </li>
+    <li>
+      <div class="name"><span class="number">6</span><h2>3D + ball</h2></div>
+      <p class="what">The views become one 3D body, its motion, and the ball with its speed.</p>
+      <div class="runs">
+        <div class="hosted"><h3>Roboflow</h3><code>kick3d-body</code><code>kick3d-motion-further</code><code>kick3d-ball-looks</code><code>kick3d-ball</code><code>kick3d-ball-streaks</code><code>kick3d-combine</code></div>
+        <div class="laptop"><h3>Laptop</h3><code>view-to-numbers</code><code>ball-crops</code></div>
+      </div>
+    </li>
+  </ol>
+
+  <section id="why">
+    <h3>Why some steps run on the laptop</h3>
+    <p><b>They read the video file.</b> A hosted Workflow takes pictures, about 20 MB a request, and keeps nothing between requests.</p>
+    <p><b>The camera step has two networks of 265 MB each.</b> Too large to send, and not a model type Roboflow hosts.</p>
+  </section>
+
+  <footer>
+    <p><b>Taken further offline today:</b> the whole move, with the ball from the pass to the net, the passer, the keeper and defenders. Some choices are still made by eye; next to automate.</p>
+  </footer>
+  <footer id="totals">
+    <p>12 hosted + 9 local Workflows</p>
+    <p>One run, Serie A clip: 16 shots &rarr; 13 of the kick &rarr; 10 with a contact &rarr; 5 with a camera</p>
+    <p>about 75 hosted calls, about 3 minutes</p>
+  </footer>
+</main>
+</body>
+</html>

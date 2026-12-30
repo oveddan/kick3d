@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One kick, video to 3D: the Workflows as a graph</title>
+<style>
+/* the palette and type of the demo page's new look (app/explorer/show.css); the drawing scales as one picture, 1920 by 1080 */
+:root { --bg: #131517; --line: #5a6268; --ink: #f7f6f2; --dim: #cfd3d5; --accent: #8033eb; --accent-soft: #bd97ff;
+  --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+  --text: Barlow, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); }
+svg { display: block; width: 100vw; height: 100vh; }
+text { fill: var(--ink); font: 400 16.5px var(--text); }
+.title { font: 700 50px var(--display); text-transform: uppercase; }
+.stage { fill: #a4abaf; font: 700 32px var(--display); text-transform: uppercase; }
+.band { fill: #1e2225; }
+.hosted { fill: #40216e; stroke: var(--accent-soft); stroke-width: 2; }
+.laptop { fill: #15181a; stroke: var(--dim); stroke-width: 2; stroke-dasharray: 6 4; }
+.plain { fill: var(--ink); }
+.mark-hosted { fill: var(--accent-soft); }
+.mark-laptop { fill: none; stroke: var(--dim); stroke-width: 2; }
+.name { font: 600 17px var(--mono); letter-spacing: -.2px; }
+.words { fill: #e3e5e6; }
+.model { fill: #dcc8ff; font-weight: 650; }
+.end { fill: var(--bg); font: 700 25px var(--display); text-transform: uppercase; }
+.end + .words { fill: #33383b; }
+.legend { font-size: 20px; font-weight: 600; }
+.pill { fill: #474e53; }
+.per { font-size: 16px; font-weight: 600; }
+.loop { fill: #f5c518; font-size: 17px; font-weight: 600; }
+.edge { fill: none; stroke: #aab1b5; stroke-width: 2.5; marker-end: url(#arrow); }
+.foot { fill: var(--dim); font-size: 19px; }
+.strong { font-weight: 700; }
+.total { font-size: 24px; font-weight: 650; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1920 1080" role="img" aria-label="The 21 Workflows from the video file to the 3D scene, hosted and local, as a graph">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#aab1b5"/></marker></defs>
+<rect x="14" y="104" width="214" height="822" rx="8" class="band"/>
+<text x="30" y="144" class="stage">1 Cuts</text>
+<rect x="244" y="104" width="222" height="822" rx="8" class="band"/>
+<text x="260" y="144" class="stage">2 Labels</text>
+<rect x="482" y="104" width="274" height="822" rx="8" class="band"/>
+<text x="498" y="144" class="stage">3 Contact</text>
+<rect x="772" y="104" width="244" height="822" rx="8" class="band"/>
+<text x="788" y="144" class="stage">4 Camera</text>
+<rect x="1032" y="104" width="274" height="822" rx="8" class="band"/>
+<text x="1048" y="144" class="stage">5 Joints</text>
+<rect x="1322" y="104" width="580" height="822" rx="8" class="band"/>
+<text x="1338" y="144" class="stage">6 3D + ball</text>
+<text x="30" y="66" class="title">One kick, video to 3D: what runs where</text>
+<rect x="1000" y="34" width="330" height="46" rx="9" class="hosted"/>
+<rect x="1010" y="47" width="13" height="13" rx="2" class="mark-hosted"/>
+<text x="1034" y="64" class="legend">Roboflow: hosted Workflow</text>
+<rect x="1350" y="34" width="530" height="46" rx="9" class="laptop"/>
+<rect x="1360" y="47" width="13" height="13" rx="2" class="mark-laptop"/>
+<text x="1384" y="64" class="legend">This laptop: local Workflow, reads the video file</text>
+<path d="M74 262V348" class="edge"/>
+<path d="M212 384C240 384 229 384 257 384" class="edge"/>
+<path d="M304 428V493" class="edge"/>
+<path d="M304 584V628" class="edge"/>
+<path d="M450 540C478 540 467 384 495 384" class="edge"/>
+<path d="M542 438V504" class="edge"/>
+<path d="M542 574V638" class="edge"/>
+<path d="M450 696C478 696 467 696 495 696" class="edge"/>
+<path d="M740 696C768 696 757 540 785 540" class="edge"/>
+<path d="M1000 540C1028 540 1017 228 1045 228" class="edge"/>
+<path d="M832 584V649" class="edge"/>
+<path d="M1092 272V348" class="edge"/>
+<path d="M1290 384C1318 384 1307 384 1335 384" class="edge"/>
+<path d="M1000 696C1028 696 1017 696 1045 696" class="edge"/>
+<path d="M1092 730V805" class="edge"/>
+<path d="M1118 808V732" class="edge"/>
+<path d="M1290 852C1318 852 1307 540 1335 540" class="edge"/>
+<path d="M1382 584V649" class="edge"/>
+<path d="M1382 740V816" class="edge"/>
+<path d="M1590 678C1618 678 1607 540 1635 540" class="edge"/>
+<path d="M1590 678C1618 678 1607 401 1635 401" class="edge"/>
+<path d="M1590 852C1618 852 1607 852 1635 852" class="edge"/>
+<path d="M1590 852C1618 852 1607 696 1635 696" class="edge"/>
+<path d="M1682 574V660" class="edge"/>
+<path d="M1708 662V576" class="edge"/>
+<path d="M1870 852C1904 852 1896 798 1896 696S1904 540 1873 540" class="edge"/>
+<path d="M1590 384C1618 384 1607 377 1635 377" class="edge"/>
+<path d="M1682 506V420" class="edge"/>
+<path d="M1682 350V264" class="edge"/>
+<rect x="30" y="194" width="182" height="67" rx="9" class="plain"/>
+<text x="44" y="220" class="end">video file</text>
+<text x="44" y="242" class="words">one highlight clip</text>
+<rect x="30" y="350" width="182" height="67" rx="9" class="laptop"/>
+<rect x="40" y="364" width="13" height="13" rx="2" class="mark-laptop"/>
+<text x="61" y="376" class="name">video-to-shots</text>
+<text x="61" y="398" class="words">cuts it into shots</text>
+<rect x="260" y="340" width="190" height="88" rx="9" class="laptop"/>
+<rect x="270" y="353" width="13" height="13" rx="2" class="mark-laptop"/>
+<text x="291" y="366" class="name">sheet-frames</text>
+<text x="291" y="388" class="words">small pictures</text>
+<text x="291" y="409" class="words">of the shot</text>
+<rect x="342" y="323" width="104" height="23" rx="11.5" class="pill"/>
+<text x="350" y="340" class="per">× each shot</text>
+<rect x="260" y="496" width="190" height="88" rx="9" class="hosted"/>
+<rect x="270" y="509" width="13" height="13" rx="2" class="mark-hosted"/>
+<text x="291" y="522" class="name">kick3d-sheets</text>
+<text x="291" y="544" class="words">draws them as</text>
+<text x="291" y="565" class="words">two sheets</text>
+<rect x="342" y="479" width="104" height="23" rx="11.5" class="pill"/>
+<text x="350" y="496" class="per">× each shot</text>
+<rect x="260" y="631" width="190" height="130" rx="9" class="hosted"/>
+<rect x="270" y="644" width="13" height="13" rx="2" class="mark-hosted"/>
+<text x="291" y="657" class="name">kick3d-pick</text>
+<text x="291" y="679" class="words">picks the shots</text>
+<text x="291" y="700" class="words">of the kick</text>
+<text x="291" y="721" class="model">Gemini 4 Argon,</text>
+<text x="291" y="742" class="model">Gemini block</text>
+<rect x="498" y="330" width="242" height="109" rx="9" class="hosted"/>
+<rect x="508" y="342" width="13" height="13" rx="2" class="mark-hosted"/>
+<text x="529" y="356" class="name">kick3d-contact</text>
+<text x="529" y="378" class="words">rough contact frame</text>
+<text x="529" y="398" class="model">Gemini 4 Argon,</text>
+<text x="529" y="420" class="model">Gemini block</text>
+<rect x="632" y="312" width="104" height="23" rx="11.5" class="pill"/>
+<text x="640" y="330" class="per">× each shot</text>
+<rect x="498" y="506" width="242" height="67" rx="9" class="laptop"/>
+<rect x="508" y="520" width="13" height="13" rx="2" class="mark-laptop"/>
+<text x="529" y="532" class="name">contact-frames</text>
+<text x="529" y="554" class="words">every picture around it</text>
+<rect x="632" y="490" width="104" height="23" rx="11.5" class="pill"/>
+<text x="640" y="506" class="per">× each shot</text>
+<rect x="498" y="642" width="242" height="109" rx="9" class="hosted"/>
+<rect x="508" y="654" width="13" height="13" rx="2" class="mark-hosted"/>
+<text x="529" y="668" class="name">kick3d-contact-exact</text>
+<text x="529" y="690" class="words">foot meets ball</text>
+<text x="529" y="710" class="model">Gemini 4 Argon,</text>
+<text x="529" y="732" class="model">Gemini block</text>
+<rect x="632" y="624" width="104" height="23" rx="11.5" class="pill"/>
+<text x="640" y="642" class="per">× each shot</text>
+<rect x="788" y="496" width="212" height="88" rx="9" class="laptop"/>
+<rect x="798" y="509" width="13" height="13" rx="2" class="mark-laptop"/>
+<text x="819" y="522" class="name">contact-to-camera</text>
+<text x="819" y="544" class="words">solves the camera</text>
+<text x="819" y="565" class="words">from the pitch lines</text>
+<rect x="892" y="479" width="104" height="23" rx="11.5" class="pill"/>
+<text x="900" y="496" class="per">× each shot</text>
+<rect x="788" y="652" width="212" height="88" rx="9" class="laptop"/>
+<rect x="798" y="665" width="13" height="13" rx="2" class="mark-laptop"/>
+<text x="819" y="678" class="name">follow-camera</text>
+<text x="819" y="700" class="words">camera of every</text>
+<text x="819" y="721" class="words">picture around it</text>
+<rect x="892" y="635" width="104" height="23" rx="11.5" class="pill"/>
+<text x="900" y="652" class="per">× each shot</text>
+<rect x="1048" y="184" width="242" height="88" rx="9" class="hosted"/>
+<rect x="1058" y="197" width="13" height="13" rx="2" class="mark-hosted"/>
+<text x="1079" y="210" class="name">kick3d-picture</text>
+<text x="1079" y="232" class="words">joints at contact</text>
+<text x="1079" y="253" class="model">RF-DETR Pose, fine-tuned</text>
+<rect x="1182" y="167" width="104" height="23" rx="11.5" class="pill"/>
+<text x="1190" y="184" class="per">× each shot</text>
+<rect x="1048" y="350" width="242" height="67" rx="9" class="laptop"/>
+<rect x="1058" y="364" width="13" height="13" rx="2" class="mark-laptop"/>
+<text x="1079" y="376" class="name">contact-toes</text>
+<text x="1079" y="398" class="words">adds the toes</text>
+<rect x="1182" y="334" width="104" height="23" rx="11.5" class="pill"/>
+<text x="1190" y="350" class="per">× each shot</text>
+<rect x="1048" y="662" width="242" height="67" rx="9" class="laptop"/>
+<rect x="1058" y="676" width="13" height="13" rx="2" class="mark-laptop"/>
+<text x="1079" y="688" class="name">kicker-crops</text>
+<text x="1079" y="710" class="words">cuts out the kicker</text>
+<rect x="1182" y="646" width="104" height="23" rx="11.5" class="pill"/>
+<text x="1190" y="662" class="per">× each shot</text>
+<rect x="1048" y="808" width="242" height="88" rx="9" class="hosted"/>
+<rect x="1058" y="821" width="13" height="13" rx="2" class="mark-hosted"/>
+<text x="1079" y="834" class="name">kick3d-motion-joints</text>
+<text x="1079" y="856" class="words">joints in every picture</text>
+<text x="1079" y="877" class="model">RF-DETR Pose, fine-tuned</text>
+<rect x="1182" y="791" width="104" height="23" rx="11.5" class="pill"/>
+<text x="1190" y="808" class="per">× each shot</text>
+<rect x="1338" y="350" width="252" height="67" rx="9" class="hosted"/>
+<rect x="1348" y="364" width="13" height="13" rx="2" class="mark-hosted"/>
+<text x="1369" y="376" class="name">kick3d-body</text>
+<text x="1369" y="398" class="words">one 3D body at contact</text>
+<rect x="1338" y="496" width="252" height="88" rx="9" class="laptop"/>
+<rect x="1348" y="509" width="13" height="13" rx="2" class="mark-laptop"/>
+<text x="1369" y="522" class="name">view-to-numbers</text>
+<text x="1369" y="544" class="words">joints, toes, cameras</text>
+<text x="1369" y="565" class="words">as numbers</text>
+<rect x="1482" y="479" width="104" height="23" rx="11.5" class="pill"/>
+<text x="1490" y="496" class="per">× each shot</text>
+<rect x="1338" y="652" width="252" height="88" rx="9" class="hosted"/>
+<rect x="1348" y="665" width="13" height="13" rx="2" class="mark-hosted"/>
+<text x="1369" y="678" class="name">kick3d-motion-further</text>
+<text x="1369" y="700" class="words">3D motion, and where</text>
+<text x="1369" y="721" class="words">to look for the ball</text>
+<rect x="1338" y="818" width="252" height="67" rx="9" class="laptop"/>
+<rect x="1348" y="832" width="13" height="13" rx="2" class="mark-laptop"/>
+<text x="1369" y="844" class="name">ball-crops</text>
+<text x="1369" y="866" class="words">cuts out those places</text>
+<rect x="1638" y="194" width="232" height="67" rx="9" class="plain"/>
+<text x="1652" y="220" class="end">3D scene</text>
+<text x="1652" y="242" class="words">kicker, ball, cameras</text>
+<rect x="1638" y="350" width="232" height="67" rx="9" class="hosted"/>
+<rect x="1648" y="364" width="13" height="13" rx="2" class="mark-hosted"/>
+<text x="1669" y="376" class="name">kick3d-combine</text>
+<text x="1669" y="398" class="words">puts it on one clock</text>
+<rect x="1638" y="506" width="232" height="67" rx="9" class="hosted"/>
+<rect x="1648" y="520" width="13" height="13" rx="2" class="mark-hosted"/>
+<text x="1669" y="532" class="name">kick3d-ball</text>
+<text x="1669" y="554" class="words">ball in 3D, its speed</text>
+<rect x="1638" y="662" width="232" height="67" rx="9" class="hosted"/>
+<rect x="1648" y="676" width="13" height="13" rx="2" class="mark-hosted"/>
+<text x="1669" y="688" class="name">kick3d-ball-streaks</text>
+<text x="1669" y="710" class="words">blurred ball in flight</text>
+<rect x="1638" y="818" width="232" height="67" rx="9" class="hosted"/>
+<rect x="1648" y="832" width="13" height="13" rx="2" class="mark-hosted"/>
+<text x="1669" y="844" class="name">kick3d-ball-looks</text>
+<text x="1669" y="866" class="words">finds the ball</text>
+<text x="1132" y="782" class="loop">↻ ring by ring</text>
+<text x="1722" y="636" class="loop">↻ up to twice</text>
+<text x="30" y="962" class="foot"><tspan class="strong">Why some run on the laptop:</tspan> a hosted Workflow takes pictures, about 20 MB a request, and keeps nothing between requests; the camera networks (2 × 265 MB) are not a type Roboflow hosts.</text>
+<text x="30" y="996" class="foot"><tspan class="strong">Taken further offline today:</tspan> the whole move, with the ball from the pass to the net, the passer, the keeper and defenders.</text>
+<text x="30" y="1042" class="total">12 hosted + 9 local Workflows, about 3 minutes, about 75 hosted calls</text>
+</svg>
+</body>
+</html>

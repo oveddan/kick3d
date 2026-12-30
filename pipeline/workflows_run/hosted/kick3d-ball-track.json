@@ -1,0 +1,315 @@
+{
+ "version": "1.0",
+ "inputs": [
+  {
+   "type": "WorkflowParameter",
+   "name": "sightings"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "instants",
+   "default_value": []
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "limit",
+   "default_value": 0.12
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "rough_limit",
+   "default_value": 0.25
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "gate",
+   "default_value": 0.6
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "fastest",
+   "default_value": 30.0
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "carry",
+   "default_value": 0.02
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "fill",
+   "default_value": 2
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "window",
+   "default_value": 0.12
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "change",
+   "default_value": 3.5
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "friction",
+   "default_value": 0.7
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "low",
+   "default_value": 0.2
+  }
+ ],
+ "dynamic_blocks_definitions": [
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "BallTrack",
+    "description": "Lines of sight to the ball, from two or more camera places, met in 3D; the flights between touches.",
+    "inputs": {
+     "sightings": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "instants": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "limit": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "rough_limit": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "gate": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "fastest": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "carry": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "fill": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "window": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "change": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "friction": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "low": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     }
+    },
+    "outputs": {
+     "ball": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "list_of_values"
+      ]
+     },
+     "flights": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "list_of_values"
+      ]
+     },
+     "quality": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "dictionary"
+      ]
+     }
+    },
+    "accepts_empty_values": true
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "import itertools\n\n\nfrom typing import Iterator, NamedTuple, TypedDict\n\n\nimport numpy as np\n\n\nfrom numpy.typing import NDArray\n\n\nCM_PER_METRE = 100\n\n\nZ_AXIS = 2\n\n\nGRAVITY = np.array([0, 0, -9.81])\n\n\nAIR_DENSITY = 1.2\n\n\nDRAG_COEFFICIENT = 0.25\n\n\nBALL_RADIUS = 0.11\n\n\nBALL_MASS = 0.43\n\n\nDRAG = 0.5 * AIR_DENSITY * DRAG_COEFFICIENT * np.pi * BALL_RADIUS ** 2 / BALL_MASS\n\n\nZERO_VELOCITY = np.zeros(3)\n\n\nTIME_SLACK = 1e-3\n\n\nSAME_TIME = 1e-6\n\n\nDRAG_ROUNDS = 4\n\n\nFEWEST_POINTS_A_SIDE = 3\n\n\nSHORTEST_SIDE = 0.6\n\n\nFEWEST_POINTS_FOR_TOUCHES = 6\n\n\nMOST_POINTS_FOR_SPEED = 7\n\n\nFEWEST_POINTS_FOR_SPEED = 3\n\n\nFEWEST_POINTS_FOR_CURVE = 5\n\n\nREFINEMENT_ROUNDS = 3\n\n\nROUGH_POINT_ERROR = 0.3\n\n\nSTART_POSITION = slice(0, 3)\n\n\nSTART_VELOCITY = slice(3, 6)\n\n\nDRAG_INDEX = 6\n\n\nCONSTANT_PUSH = slice(7, 10)\n\n\nPATH_STEP = 0.01\n\n\nSHORTEST_PATH = 0.02\n\n\nFEWEST_PATH_STEPS = 20\n\n\nFEWEST_POINTS_FOR_FLIGHT = 8\n\n\nMOST_PUSH = 5\n\n\nLINE_ERROR = 0.03\n\n\nFIRST_DRAG = 0.007\n\n\nMOST_FIT_EVALUATIONS = 60\n\n\nFIT_STEP_SCALES = np.r_[[1] * 3, [5] * 3, 0.01, [3] * 3]\n\n\nVector = NDArray[np.float64]\n\n\nVectorRows = NDArray[np.float64]\n\n\nFloatArray = NDArray[np.float64]\n\n\nFlight = NDArray[np.float64]\n\n\nclass LineOfSight(NamedTuple):\n    \"\"\"The line from a camera to something it took for the ball.\"\"\"\n    camera: Vector              # the camera's position\n    direction: Vector\n\n\nclass Sighting(NamedTuple):\n    \"\"\"One picture that was looked at.\"\"\"\n    view: str\n    time: float                 # seconds on the shared clock\n    lines: list[LineOfSight]\n\n\nclass InstantViews(NamedTuple):\n    \"\"\"What the views have near one instant.\"\"\"\n    lines: dict[str, list[LineOfSight]]     # by view; only the views that saw something\n    late: dict[str, float]\n\n\nclass Meeting(NamedTuple):\n    \"\"\"Where the lines of several views meet.\"\"\"\n    position: Vector\n    used: dict[str, tuple[LineOfSight, float]]      # {view: (its line, metres it misses by)}\n    ambiguous: bool\n\n\nclass Track(NamedTuple):\n    \"\"\"The ball as far as it is known on the way.\"\"\"\n    times: FloatArray           # of every instant, seconds\n    meetings: dict[int, Meeting]            # {instant: Meeting}, only the instants that have one\n    touched: list[float]\n\n\nclass TouchRule(NamedTuple):\n    \"\"\"When a change of speed is a touch, and when a touch is a bounce.\"\"\"\n    window: float               # seconds compared on either side\n    change: float               # m/s, the least that counts\n    friction: float             # the most a bounce pushes sideways, as a share of its push upwards\n    low: float\n\n\nclass SpeedChange(NamedTuple):\n    \"\"\"The ball's velocity just before and just after one point of its track.\"\"\"\n    size: float                 # m/s\n    time: float                 # seconds\n    before: Vector\n    after: Vector\n    height: float\n\n\nclass BallPoint(TypedDict):\n    \"\"\"The ball at one instant, as the blocks give and take it.\"\"\"\n    t: float                    # seconds\n    xyz: list[float]            # metres\n    kind: str                   # \"measured\" or \"fitted\"\n    views: list[str]            # those that saw it there\n    miss_cm: dict[str, float]\n\n\ndef meet_views(seen: InstantViews, near: Vector | None, gate: float, limit: float,\n               speeds: list[Vector]) -> Meeting | None:\n    \"\"\"Where the lines of the most views meet, and of those choices the closest meeting.\n\n    near, gate: the point must be within `gate` metres of `near`; near=None for anywhere.\n    limit: metres by which a line may miss the point.\n    speeds: the ball's velocity; two at a touch, before and after it. All are tried.\n    Returns None if no two views meet.\n    \"\"\"\n    for view_count in range(len(seen.lines), 1, -1):\n        found = []\n        for speed, chosen in candidates(seen, view_count, speeds):\n            point, misses = meet_lines(chosen, seen.late, speed)\n            is_near = near is None or np.linalg.norm(point - near) < gate\n            if max(misses) <= limit and is_near:\n                used = dict(zip(chosen, zip(chosen.values(), misses)))\n                found.append((max(misses), point, used))\n        if found:\n            _, best, used = min(found, key=lambda candidate: candidate[0])\n            is_ambiguous = any(np.linalg.norm(point - best) > limit for _, point, _ in found)\n            return Meeting(best, used, is_ambiguous)\n    return None\n\n\ndef candidates(seen: InstantViews, view_count: int,\n               speeds: list[Vector]) -> Iterator[tuple[Vector, dict[str, LineOfSight]]]:\n    \"\"\"Gives, one at a time, every speed with every choice of so many views and of one line in each:\n    (speed, {view: line}).\"\"\"\n    for speed in speeds:\n        for views in itertools.combinations(sorted(seen.lines), view_count):\n            for lines in itertools.product(*(seen.lines[view] for view in views)):\n                yield speed, dict(zip(views, lines))\n\n\ndef meet_lines(chosen: dict[str, LineOfSight], late: dict[str, float],\n               speed: Vector) -> tuple[Vector, list[float]]:\n    \"\"\"The point nearest to these lines, all carried to one instant, and the metres each misses it\n    by. late: {view: seconds}; speed: the ball's velocity.\"\"\"\n    # a picture taken late saw the ball further on, so its line is moved back by that much\n    moved = [LineOfSight(line.camera - speed * late[view], line.direction)\n             for view, line in chosen.items()]\n    point = nearest_point(moved)\n    misses = [float(np.linalg.norm(np.cross(point - line.camera, line.direction)))\n              for line in moved]\n    return point, misses\n\n\ndef nearest_point(lines: list[LineOfSight]) -> Vector:\n    \"\"\"The point nearest to all these lines of sight, in metres.\"\"\"\n    # `sideways` keeps of a vector only what is square to the line: least squares in closed form\n    sideways = [np.eye(3) - np.outer(line.direction, line.direction) for line in lines]\n    offsets = [matrix @ line.camera for matrix, line in zip(sideways, lines)]\n    return np.linalg.solve(sum(sideways), sum(offsets))\n\n\ndef find_touches(times: FloatArray, positions: VectorRows,\n                 rule: TouchRule) -> tuple[list[dict], list[float] | None]:\n    \"\"\"The sudden changes of the ball's speed, and which of them are a bounce on the grass.\n\n    times: seconds; positions: a row a point.\n    Returns (touches, [first, last time that could be tested], or None if none could).\n    \"\"\"\n    changes = [speed_change_at(at, position, times, positions, rule.window)\n               for at, position in zip(times, positions)]\n    changes = [change for change in changes if change]\n    touches = [dict(t=round(change.time, 4),\n                    change_ms=round(change.size, 1),\n                    height=round(change.height, 2),\n                    kind=\"bounce\" if is_bounce(change, rule) else \"touch\",\n                    before_ms=np.round(change.before, 1).tolist(),\n                    after_ms=np.round(change.after, 1).tolist())\n               for change in strongest_changes(changes, rule)]\n    if not changes:\n        return touches, None\n    return touches, [round(changes[0].time, 4), round(changes[-1].time, 4)]\n\n\ndef speed_change_at(at: float, position: Vector, times: FloatArray, positions: VectorRows,\n                    window: float) -> SpeedChange | None:\n    \"\"\"The change of speed at the point of time `at`. None at an end of the track or beside a hole\n    in it, where a side has too few points or they do not reach far enough.\"\"\"\n    # the point itself belongs to both sides\n    earlier = (times >= at - window - TIME_SLACK) & (times <= at + SAME_TIME)\n    later = (times <= at + window + TIME_SLACK) & (times >= at - SAME_TIME)\n    if min(earlier.sum(), later.sum()) < FEWEST_POINTS_A_SIDE:\n        return None\n    if min(at - times[earlier][0], times[later][-1] - at) < SHORTEST_SIDE * window:\n        return None\n    before = speed_of_free_flight(times[earlier], positions[earlier], at)\n    after = speed_of_free_flight(times[later], positions[later], at)\n    size = float(np.linalg.norm(after - before))\n    return SpeedChange(size, float(at), before, after, float(position[Z_AXIS]))\n\n\ndef speed_of_free_flight(times: FloatArray, positions: VectorRows, at: float) -> Vector:\n    \"\"\"The velocity (m/s) at time `at` of the free flight nearest to these points.\"\"\"\n    since = times - at\n    velocity = np.polyfit(since, positions, 1)[0]\n    for _ in range(DRAG_ROUNDS):\n        acceleration = GRAVITY - DRAG * np.linalg.norm(velocity) * velocity\n        # without the acceleration's part, what is left is a straight line: place and velocity\n        straight = positions - 0.5 * acceleration * since[:, None] ** 2\n        line, *_ = np.linalg.lstsq(np.c_[np.ones_like(since), since], straight, rcond=None)\n        velocity = line[1]\n    return velocity\n\n\ndef strongest_changes(changes: list[SpeedChange], rule: TouchRule) -> list[SpeedChange]:\n    \"\"\"The changes that are large enough and have no stronger one within a window of them.\"\"\"\n    large_enough = [change for change in changes if change.size >= rule.change]\n    kept = []\n    for change in sorted(large_enough, key=lambda change: -change.size):\n        if all(abs(change.time - stronger.time) > rule.window for stronger in kept):\n            kept.append(change)\n    return sorted(kept, key=lambda change: change.time)\n\n\ndef is_bounce(change: SpeedChange, rule: TouchRule) -> bool:\n    \"\"\"Whether the grass alone can explain a change of speed: low down, falling before and rising\n    after, and pushed sideways no more than friction allows.\"\"\"\n    turned_up = change.before[Z_AXIS] < 0 < change.after[Z_AXIS]\n    push = change.after - change.before\n    sideways = np.linalg.norm(push[:Z_AXIS])\n    return change.height <= rule.low and turned_up and sideways <= rule.friction * abs(push[Z_AXIS])\n\n\ndef fit_flight(times: FloatArray, lines: list[LineOfSight], first_position: Vector,\n               first_velocity: Vector) -> tuple[Flight, FloatArray]:\n    \"\"\"The flight that passes nearest to these lines of sight.\n\n    times: when each line was seen, seconds after the start of the flight.\n    first_position, first_velocity: where the fit begins, metres and m/s.\n    Returns (the ten numbers of the flight, metres by which each line misses it).\n    \"\"\"\n    # imported here, not at the top: the block for touches has the same text and does without it\n    from scipy.optimize import least_squares\n\n    cameras = np.array([line.camera for line in lines])\n    directions = np.array([line.direction for line in lines])\n\n    def costs(flight: Flight) -> FloatArray:\n        \"\"\"What the fit makes small: the misses, and the push that the flight needs.\"\"\"\n        misses = misses_of_flight(flight, times, cameras, directions)\n        return np.r_[misses.ravel() / LINE_ERROR, flight[CONSTANT_PUSH] / MOST_PUSH]\n\n    no_push = np.zeros(3)\n    first = np.r_[first_position, first_velocity, FIRST_DRAG, no_push]\n    # soft_l1: a wrong sighting far off pulls less than it would with plain squares\n    fit = least_squares(costs, first, loss=\"soft_l1\", x_scale=FIT_STEP_SCALES,\n                        max_nfev=MOST_FIT_EVALUATIONS)\n    misses = misses_of_flight(fit.x, times, cameras, directions)\n    return fit.x, np.linalg.norm(misses, axis=1)\n\n\ndef misses_of_flight(flight: Flight, times: FloatArray, cameras: VectorRows,\n                     directions: VectorRows) -> VectorRows:\n    \"\"\"How far each line passes from the ball in flight: metres along x, y, z, a row a line.\"\"\"\n    after_start = np.maximum(times, 0)\n    before_start = np.minimum(times, 0)[:, None]\n    # a picture can be up to one picture before the start: the ball is carried back along its speed\n    ball = flight_path(flight, after_start) + before_start * flight[START_VELOCITY]\n    return np.cross(ball - cameras, directions)\n\n\ndef flight_path(flight: Flight, seconds: FloatArray) -> VectorRows:\n    \"\"\"Where a flight is at these times (seconds since its start): metres, a row a time.\"\"\"\n    last = max(float(np.max(seconds)), SHORTEST_PATH)\n    count = max(int(np.ceil(last / PATH_STEP)) + 1, FEWEST_PATH_STEPS)\n    steps = np.linspace(0, last, count)\n    places = follow_flight(flight, count, float(steps[1]))\n    return np.stack([np.interp(seconds, steps, places[:, axis]) for axis in range(3)], 1)\n\n\ndef follow_flight(flight: Flight, count: int, step: float) -> VectorRows:\n    \"\"\"The first `count` places of a flight, `step` seconds apart: metres, a row a place.\"\"\"\n    drag = abs(float(flight[DRAG_INDEX]))\n    # Plain numbers, and no calls inside the loop: the fit follows a flight thousands of times\n    pull_x, pull_y, pull_z = (GRAVITY + np.asarray(flight[CONSTANT_PUSH])).tolist()\n    x, y, z = np.asarray(flight[START_POSITION]).tolist()\n    speed_x, speed_y, speed_z = np.asarray(flight[START_VELOCITY]).tolist()\n    places = []\n    for _ in range(count):\n        places.append((x, y, z))\n        # the drag now, against the movement\n        braking = -drag * (speed_x * speed_x + speed_y * speed_y + speed_z * speed_z) ** 0.5\n        # the velocity half a step ahead, which serves for the whole step (the midpoint rule)\n        half_x = speed_x + (pull_x + braking * speed_x) * step / 2\n        half_y = speed_y + (pull_y + braking * speed_y) * step / 2\n        half_z = speed_z + (pull_z + braking * speed_z) * step / 2\n        # the next place\n        x, y, z = x + half_x * step, y + half_y * step, z + half_z * step\n        # the drag half a step ahead, and with it the next velocity\n        braking = -drag * (half_x * half_x + half_y * half_y + half_z * half_z) ** 0.5\n        speed_x += (pull_x + braking * half_x) * step\n        speed_y += (pull_y + braking * half_y) * step\n        speed_z += (pull_z + braking * half_z) * step\n    return np.array(places)\n\n\ndef read_sightings(sightings: list[dict] | None) -> list[Sighting]:\n    \"\"\"The input of `run_ball_track`, each direction made one long.\"\"\"\n    read = []\n    for row in sightings or []:\n        lines = [LineOfSight(np.array(row[\"pos\"], float),\n                             np.array(find[\"ray\"], float) / np.linalg.norm(find[\"ray\"]))\n                 for find in row[\"finds\"]]\n        read.append(Sighting(str(row[\"shot\"]), float(row[\"t\"]), lines))\n    return read\n\n\ndef group_by_view(sightings: list[Sighting]) -> dict[str, list[Sighting]]:\n    \"\"\"{view: its sightings}, the views in order of name.\"\"\"\n    views = sorted({sighting.view for sighting in sightings})\n    return {view: [sighting for sighting in sightings if sighting.view == view] for view in views}\n\n\ndef choose_times(instants: list[float] | None,\n                 sightings_by_view: dict[str, list[Sighting]]) -> list[float]:\n    \"\"\"The times wanted, in order; if none are given, those of the view with the most pictures.\"\"\"\n    if instants:\n        return sorted({float(time) for time in instants})\n    if not sightings_by_view:\n        return []\n    most_pictures = max(sightings_by_view.values(), key=len)\n    return sorted({sighting.time for sighting in most_pictures})\n\n\ndef views_near(time: float, sightings_by_view: dict[str, list[Sighting]],\n               carry: float) -> InstantViews:\n    \"\"\"What each view has nearest to a time, if that is within `carry` seconds of it.\"\"\"\n    lines, late = {}, {}\n    for view, sightings in sightings_by_view.items():\n        nearest = min((sighting.time - time for sighting in sightings), key=abs)\n        if abs(nearest) > carry:\n            continue\n        late[view] = nearest\n        # one picture can have come in several rows\n        found = [line for sighting in sightings if abs(sighting.time - time - nearest) < SAME_TIME\n                 for line in sighting.lines]\n        if found:\n            lines[view] = found\n    return InstantViews(lines, late)\n\n\ndef rough_meetings(seen_at: list[InstantViews], times: FloatArray, rough_limit: float,\n                   fastest: float) -> dict[int, Meeting]:\n    \"\"\"{instant: Meeting} while nobody knows yet how the ball moves: the lines met as they are.\n\n    rough_limit: metres a line may miss the point. fastest: m/s, see `without_unreachable`.\n    \"\"\"\n    met = [meet_views(seen, None, 0, rough_limit, [ZERO_VELOCITY]) for seen in seen_at]\n    meetings = {instant: meeting for instant, meeting in enumerate(met) if meeting}\n    return without_unreachable(meetings, times, fastest)\n\n\ndef without_unreachable(meetings: dict[int, Meeting], times: FloatArray,\n                        fastest: float) -> dict[int, Meeting]:\n    \"\"\"Without the points that the ball cannot have come from or gone to at `fastest` m/s.\n\n    A point stays if the ball can get there from the point before it, or from there to the one\n    after it. A single point stays too.\n    \"\"\"\n    if len(meetings) < 2:\n        return meetings\n\n    def is_reachable(instant: int, other: int) -> bool:\n        \"\"\"Whether the ball can move between the points of two instants.\"\"\"\n        distance = np.linalg.norm(meetings[instant].position - meetings[other].position)\n        return distance <= ROUGH_POINT_ERROR + fastest * abs(times[instant] - times[other])\n\n    order = sorted(meetings)\n    kept = {}\n    for place, instant in enumerate(order):\n        neighbours = order[max(place - 1, 0):place] + order[place + 1:place + 2]\n        if any(is_reachable(instant, other) for other in neighbours):\n            kept[instant] = meetings[instant]\n    return kept\n\n\ndef better_meetings(meetings: dict[int, Meeting], seen_at: list[InstantViews], times: FloatArray,\n                    rule: TouchRule, gate: float,\n                    limit: float) -> tuple[dict[int, Meeting], dict[int, str]]:\n    \"\"\"The points once more, in rounds: the touches, the speed between them, the points again.\n\n    Returns ({instant: Meeting}, {instant: why there is none}).\n    \"\"\"\n    reasons = {instant: \"fewer than two views agree\" for instant in range(len(times))}\n    for _ in range(REFINEMENT_ROUNDS):\n        if len(meetings) < 2:\n            break\n        track = track_so_far(meetings, times, rule)\n        meetings, reasons = meet_again(track, seen_at, {}, gate, limit)\n    return meetings, reasons\n\n\ndef track_so_far(meetings: dict[int, Meeting], times: FloatArray, rule: TouchRule) -> Track:\n    \"\"\"The Track of these points, with the touches that can be found in them.\"\"\"\n    order = sorted(meetings)\n    if len(order) < FEWEST_POINTS_FOR_TOUCHES:\n        return Track(times, meetings, [])\n    positions = np.array([meetings[instant].position for instant in order])\n    touches, _ = find_touches(times[order], positions, rule)\n    return Track(times, meetings, [touch[\"t\"] for touch in touches])\n\n\ndef meet_again(track: Track, seen_at: list[InstantViews], expected: dict[int, Vector], gate: float,\n               limit: float) -> tuple[dict[int, Meeting], dict[int, str]]:\n    \"\"\"All instants once more, now that it is roughly known where the ball is and how it moves.\n\n    expected: {instant: position} from a flight that holds. gate, limit: metres, see `meet_views`.\n    Returns ({instant: Meeting}, {instant: why there is none}).\n    \"\"\"\n    better, reasons = {}, {}\n    for instant, seen in enumerate(seen_at):\n        near = place_expected(instant, track, expected)\n        meeting = meet_views(seen, near, gate, limit, speeds_at(instant, track))\n        if meeting and not meeting.ambiguous:\n            better[instant] = meeting\n        else:\n            reasons[instant] = why_not_measured(meeting, seen)\n    return better, reasons\n\n\ndef place_expected(instant: int, track: Track, expected: dict[int, Vector]) -> Vector:\n    \"\"\"Where to look for the ball: on a flight that holds, else at the point so far, else between\n    the points either side.\"\"\"\n    if instant in expected:\n        return expected[instant]\n    if instant in track.meetings:\n        return track.meetings[instant].position\n    return place_between(instant, track)\n\n\ndef place_between(instant: int, track: Track) -> Vector:\n    \"\"\"The place at an instant on the straight line between the points either side of it.\n\n    With points on one side only, the nearest of them.\n    \"\"\"\n    times, meetings = track.times, track.meetings\n    earlier = [other for other in meetings if other < instant]\n    later = [other for other in meetings if other > instant]\n    if not earlier:\n        return meetings[min(later)].position\n    if not later:\n        return meetings[max(earlier)].position\n    before, after = max(earlier), min(later)\n    movement = meetings[after].position - meetings[before].position\n    since, whole = times[instant] - times[before], times[after] - times[before]\n    return meetings[before].position + movement * since / whole\n\n\ndef why_not_measured(meeting: Meeting | None, seen: InstantViews) -> str:\n    \"\"\"In words, why an instant has no point. meeting: the ambiguous one found there, or None.\"\"\"\n    if meeting:\n        return \"views disagree on which\"\n    if len(seen.lines) > 1:\n        return \"fewer than two views agree\"\n    return \"fewer than two views see it\"\n\n\ndef stretches_between(touched: list[float]) -> list[tuple[float, float]]:\n    \"\"\"The stretches_between of time between touches: [(from, to)], open at both ends.\"\"\"\n    edges = [-np.inf, *touched, np.inf]\n    return list(zip(edges, edges[1:]))\n\n\ndef speeds_at(instant: int, track: Track) -> list[Vector]:\n    \"\"\"The ball's velocity at an instant, from the points on its side of every touch.\n\n    Returns a list of one; at a touch of two, before it and after it; standing still if there are\n    too few points.\n    \"\"\"\n    time = track.times[instant]\n    speeds = []\n    for start, end in stretches_between(track.touched):\n        if not start - TIME_SLACK <= time <= end + TIME_SLACK:\n            continue\n        inside = np.array(instants_inside(start, end, track), int)\n        by_nearness = np.argsort(np.abs(track.times[inside] - time), kind=\"stable\")\n        nearest = inside[by_nearness[:MOST_POINTS_FOR_SPEED]]\n        if len(nearest) >= FEWEST_POINTS_FOR_SPEED:\n            positions = np.array([track.meetings[point].position for point in nearest])\n            speeds.append(speed_through(track.times[nearest] - time, positions))\n    return speeds or [ZERO_VELOCITY]\n\n\ndef instants_inside(start: float, end: float, track: Track) -> list[int]:\n    \"\"\"The instants with a point between two touches, without the touches themselves, in order.\"\"\"\n    return [instant for instant in sorted(track.meetings)\n            if start + TIME_SLACK < track.times[instant] < end - TIME_SLACK]\n\n\ndef speed_through(since: FloatArray, positions: VectorRows) -> Vector:\n    \"\"\"The velocity at time zero of a ball that passes these positions. since: seconds, one each.\"\"\"\n    height_degree = 2 if len(since) >= FEWEST_POINTS_FOR_CURVE else 1\n    # the last but one number of a fitted polynomial is its slope at zero\n    return np.array([np.polyfit(since, positions[:, axis], degree)[-2]\n                     for axis, degree in enumerate((1, 1, height_degree))])\n\n\ndef fit_flights(track: Track, seen_at: list[InstantViews],\n                limit: float) -> tuple[list[dict], dict[int, Vector]]:\n    \"\"\"A free flight fitted to the sightings between every two touches.\n\n    A flight holds where it passes the lines as well as the views meet (`limit`, metres) and needs\n    no more push than spin can give.\n    Returns ([what is said of each flight], {instant: position} on the flights that hold).\n    \"\"\"\n    times = track.times\n    flights, expected = [], {}\n    for start, end in stretches_between(track.touched):\n        with_ends = [instant for instant in sorted(track.meetings)\n                     if start - TIME_SLACK <= times[instant] <= end + TIME_SLACK]\n        if len(with_ends) < FEWEST_POINTS_FOR_FLIGHT:\n            continue\n        inside = instants_inside(start, end, track)\n        first = inside[0]\n        flight, misses = fit_through(inside, track, seen_at)\n        push = float(np.linalg.norm(flight[CONSTANT_PUSH]))\n        holds = bool(np.median(misses) <= limit and push <= MOST_PUSH)\n        flights.append({\n            \"from\": round(float(times[with_ends[0]]), 4),\n            \"to\": round(float(times[with_ends[-1]]), 4),\n            \"starts\": round(float(times[first]), 4),        # the first point after the touch\n            **flight_facts(flight, misses),\n            \"holds\": holds})\n        if holds:\n            expected.update(places_to_judge_by(flight, times, first, inside[-1]))\n    return flights, expected\n\n\ndef places_to_judge_by(flight: Flight, times: FloatArray, first: int,\n                       last: int) -> dict[int, Vector]:\n    \"\"\"{instant: where the measured point must be near}, from a flight that holds: its place at\n    every instant from `first`, where it starts, to `last`.\"\"\"\n    # KNOWN ISSUE (2026-12-28): one flight does not describe a long pass: just after the kick it can\n    # be 77 cm off (workflows_run/README.md, \"Known fault\"). It is still trusted here over its whole\n    # length, so a good measured point is thrown out and a false touch is found\n    covered = np.arange(first, last + 1)\n    places = flight_path(flight, times[covered] - times[first])\n    return dict(zip(covered.tolist(), places))\n\n\ndef fit_through(instants: list[int], track: Track,\n                seen_at: list[InstantViews]) -> tuple[Flight, FloatArray]:\n    \"\"\"The flight through the points of these instants, and the misses: see `fit_flight`.\"\"\"\n    first = instants[0]\n    taken, lines = [], []\n    for instant in instants:\n        for view, (line, _) in track.meetings[instant].used.items():\n            # the time at which this picture was really taken\n            taken.append(track.times[instant] + seen_at[instant].late[view])\n            lines.append(line)\n    since_start = np.array(taken) - track.times[first]\n    first_velocity = speeds_at(first, track)[0]\n    return fit_flight(since_start, lines, track.meetings[first].position, first_velocity)\n\n\ndef flight_facts(flight: Flight, misses: FloatArray) -> dict:\n    \"\"\"The numbers of a flight, rounded: metres, m/s, 1/m, m/s2, and [median, largest] miss in\n    centimetres.\"\"\"\n    return dict(start=np.round(flight[START_POSITION], 3).tolist(),\n                velocity=np.round(flight[START_VELOCITY], 2).tolist(),\n                drag=round(abs(float(flight[DRAG_INDEX])), 4),\n                push=np.round(flight[CONSTANT_PUSH], 2).tolist(),\n                miss_cm=[round(CM_PER_METRE * float(np.median(misses)), 1),\n                         round(CM_PER_METRE * float(misses.max()), 1)])\n\n\ndef ball_points(meetings: dict[int, Meeting], times: FloatArray, expected: dict[int, Vector],\n                fill: int) -> list[BallPoint]:\n    \"\"\"The ball wherever it has a place: measured, or on a flight in a hole of at most `fill`.\"\"\"\n    fillable = short_holes(len(times), meetings, fill)\n    points = []\n    for instant, time in enumerate(times):\n        if instant in meetings:\n            position, used, _ = meetings[instant]\n            miss_cm = {view: round(CM_PER_METRE * miss, 1)\n                       for view, (_, miss) in sorted(used.items())}\n            kind, views = \"measured\", sorted(used)\n        elif instant in fillable and instant in expected:\n            position, miss_cm = expected[instant], {}\n            kind, views = \"fitted\", []\n        else:\n            continue\n        points.append(dict(t=round(float(time), 4), xyz=np.round(position, 3).tolist(), kind=kind,\n                           views=views, miss_cm=miss_cm))\n    return points\n\n\ndef short_holes(count: int, meetings: dict[int, Meeting], longest: int) -> set[int]:\n    \"\"\"The instants without a point that stand in a row of at most `longest` of them.\n\n    count: of all instants.\n    \"\"\"\n    in_a_row = itertools.groupby(range(count), key=lambda instant: instant in meetings)\n    holes = [list(instants) for has_point, instants in in_a_row if not has_point]\n    short = [hole for hole in holes if len(hole) <= longest]\n    return set(itertools.chain.from_iterable(short))\n\n\ndef track_quality(points: list[BallPoint], reasons: dict[int, str], times: FloatArray,\n                  sightings: list[Sighting], touched: list[float]) -> dict:\n    \"\"\"How well the views agree, and what is missing.\n\n    points: from `ball_points`; reasons: {instant: why no point}; touched: the touch times by\n    which the track was split into flights.\n    \"\"\"\n    fitted_times = {point[\"t\"] for point in points if point[\"kind\"] == \"fitted\"}\n    view_counts = [len(point[\"views\"]) for point in points if point[\"views\"]]\n    all_misses = [miss for point in points for miss in point[\"miss_cm\"].values()]\n    not_measured = []\n    for instant, why in sorted(reasons.items()):\n        time = round(float(times[instant]), 4)\n        not_measured.append(dict(t=time, why=why, fitted=time in fitted_times))\n    return dict(\n        note=\"No reference 3D exists: \"\n             \"the misses say how well the views agree, not how right they are.\",\n        instants=len(times),\n        measured=len(view_counts),\n        fitted=len(fitted_times),\n        by_views={str(count): view_counts.count(count) for count in sorted(set(view_counts))},\n        miss_cm=median_and_largest(all_misses) if all_misses else None,\n        miss_cm_by_view=misses_by_view(points),\n        not_measured=not_measured,\n        pictures=len(sightings),\n        pictures_with_a_find=sum(bool(sighting.lines) for sighting in sightings),\n        touches_used_on_the_way=touched)\n\n\ndef median_and_largest(misses: list[float]) -> list[float]:\n    \"\"\"[median, largest] of misses in centimetres.\"\"\"\n    return [round(float(np.median(misses)), 1), max(misses)]\n\n\ndef misses_by_view(points: list[BallPoint]) -> dict[str, list[float]]:\n    \"\"\"{view: [median, largest miss in centimetres]}, the views in order of name.\"\"\"\n    misses = {}\n    for point in points:\n        for view, miss in point[\"miss_cm\"].items():\n            misses.setdefault(view, []).append(miss)\n    return {view: median_and_largest(misses[view]) for view in sorted(misses)}\n\n\ndef run_ball_track(self: object, sightings: list[dict], instants: list[float], limit: float,\n                   rough_limit: float, gate: float, fastest: float, carry: float, fill: int,\n                   window: float, change: float, friction: float, low: float) -> dict:\n    \"\"\"The ball's 3D track from lines of sight.\n\n    sightings: [{shot, t, pos, finds: [{ray, conf, by}]}], a row for each picture looked at,\n      without finds where nothing was seen. shot: the camera place; two recordings of one camera\n      must carry one name. t: seconds on the shared clock. pos: the camera's position, metres.\n      ray: the direction to the ball.\n    instants: the times to give the ball at, seconds; none given: the pictures of the view with the\n      most of them.\n    limit, rough_limit: metres a line of sight may miss the point; the rough one before the ball's\n      speed is known.\n    gate: metres a point may be from where the ball should be.\n    fastest: m/s, the most a ball can move.\n    carry: seconds a picture may be from the instant.\n    fill: instants in a row that a flight may fill.\n    window, change, friction, low: see TouchRule.\n    Returns ball (the points), flights and quality.\n    \"\"\"\n    rule = TouchRule(window, change, friction, low)\n    looked_at = read_sightings(sightings)\n    by_view = group_by_view(looked_at)\n    times = np.array(choose_times(instants, by_view))\n    seen_at = [views_near(time, by_view, carry) for time in times.tolist()]\n\n    meetings = rough_meetings(seen_at, times, rough_limit, fastest)\n    meetings, reasons = better_meetings(meetings, seen_at, times, rule, gate, limit)\n    touched, flights, expected = [], [], {}\n    if len(meetings) > 1:\n        track = track_so_far(meetings, times, rule)\n        touched = track.touched\n        flights, expected = fit_flights(track, seen_at, limit)\n        # the last word: where a flight holds, a point must be near it\n        meetings, reasons = meet_again(track, seen_at, expected, gate, limit)\n\n    points = ball_points(meetings, times, expected, fill)\n    quality = track_quality(points, reasons, times, looked_at, touched)\n    return {\"ball\": points, \"flights\": flights, \"quality\": quality}\n",
+    "run_function_name": "run_ball_track",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "from roboflow_workflows.execution_engine.entities.base import WorkflowImageData, ImageParentMetadata"
+    ]
+   }
+  },
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "BallTouches",
+    "description": "Sudden changes in the ball's path: touches and bounces.",
+    "inputs": {
+     "ball": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "window": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "change": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "friction": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "low": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     }
+    },
+    "outputs": {
+     "touches": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "list_of_values"
+      ]
+     },
+     "testable": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "list_of_values"
+      ]
+     }
+    },
+    "accepts_empty_values": true
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "import itertools\n\n\nfrom typing import Iterator, NamedTuple, TypedDict\n\n\nimport numpy as np\n\n\nfrom numpy.typing import NDArray\n\n\nZ_AXIS = 2\n\n\nGRAVITY = np.array([0, 0, -9.81])\n\n\nAIR_DENSITY = 1.2\n\n\nDRAG_COEFFICIENT = 0.25\n\n\nBALL_RADIUS = 0.11\n\n\nBALL_MASS = 0.43\n\n\nDRAG = 0.5 * AIR_DENSITY * DRAG_COEFFICIENT * np.pi * BALL_RADIUS ** 2 / BALL_MASS\n\n\nTIME_SLACK = 1e-3\n\n\nSAME_TIME = 1e-6\n\n\nDRAG_ROUNDS = 4\n\n\nFEWEST_POINTS_A_SIDE = 3\n\n\nSHORTEST_SIDE = 0.6\n\n\nVector = NDArray[np.float64]\n\n\nVectorRows = NDArray[np.float64]\n\n\nFloatArray = NDArray[np.float64]\n\n\nclass TouchRule(NamedTuple):\n    \"\"\"When a change of speed is a touch, and when a touch is a bounce.\"\"\"\n    window: float               # seconds compared on either side\n    change: float               # m/s, the least that counts\n    friction: float             # the most a bounce pushes sideways, as a share of its push upwards\n    low: float\n\n\nclass SpeedChange(NamedTuple):\n    \"\"\"The ball's velocity just before and just after one point of its track.\"\"\"\n    size: float                 # m/s\n    time: float                 # seconds\n    before: Vector\n    after: Vector\n    height: float\n\n\nclass BallPoint(TypedDict):\n    \"\"\"The ball at one instant, as the blocks give and take it.\"\"\"\n    t: float                    # seconds\n    xyz: list[float]            # metres\n    kind: str                   # \"measured\" or \"fitted\"\n    views: list[str]            # those that saw it there\n    miss_cm: dict[str, float]\n\n\ndef find_touches(times: FloatArray, positions: VectorRows,\n                 rule: TouchRule) -> tuple[list[dict], list[float] | None]:\n    \"\"\"The sudden changes of the ball's speed, and which of them are a bounce on the grass.\n\n    times: seconds; positions: a row a point.\n    Returns (touches, [first, last time that could be tested], or None if none could).\n    \"\"\"\n    changes = [speed_change_at(at, position, times, positions, rule.window)\n               for at, position in zip(times, positions)]\n    changes = [change for change in changes if change]\n    touches = [dict(t=round(change.time, 4),\n                    change_ms=round(change.size, 1),\n                    height=round(change.height, 2),\n                    kind=\"bounce\" if is_bounce(change, rule) else \"touch\",\n                    before_ms=np.round(change.before, 1).tolist(),\n                    after_ms=np.round(change.after, 1).tolist())\n               for change in strongest_changes(changes, rule)]\n    if not changes:\n        return touches, None\n    return touches, [round(changes[0].time, 4), round(changes[-1].time, 4)]\n\n\ndef speed_change_at(at: float, position: Vector, times: FloatArray, positions: VectorRows,\n                    window: float) -> SpeedChange | None:\n    \"\"\"The change of speed at the point of time `at`. None at an end of the track or beside a hole\n    in it, where a side has too few points or they do not reach far enough.\"\"\"\n    # the point itself belongs to both sides\n    earlier = (times >= at - window - TIME_SLACK) & (times <= at + SAME_TIME)\n    later = (times <= at + window + TIME_SLACK) & (times >= at - SAME_TIME)\n    if min(earlier.sum(), later.sum()) < FEWEST_POINTS_A_SIDE:\n        return None\n    if min(at - times[earlier][0], times[later][-1] - at) < SHORTEST_SIDE * window:\n        return None\n    before = speed_of_free_flight(times[earlier], positions[earlier], at)\n    after = speed_of_free_flight(times[later], positions[later], at)\n    size = float(np.linalg.norm(after - before))\n    return SpeedChange(size, float(at), before, after, float(position[Z_AXIS]))\n\n\ndef speed_of_free_flight(times: FloatArray, positions: VectorRows, at: float) -> Vector:\n    \"\"\"The velocity (m/s) at time `at` of the free flight nearest to these points.\"\"\"\n    since = times - at\n    velocity = np.polyfit(since, positions, 1)[0]\n    for _ in range(DRAG_ROUNDS):\n        acceleration = GRAVITY - DRAG * np.linalg.norm(velocity) * velocity\n        # without the acceleration's part, what is left is a straight line: place and velocity\n        straight = positions - 0.5 * acceleration * since[:, None] ** 2\n        line, *_ = np.linalg.lstsq(np.c_[np.ones_like(since), since], straight, rcond=None)\n        velocity = line[1]\n    return velocity\n\n\ndef strongest_changes(changes: list[SpeedChange], rule: TouchRule) -> list[SpeedChange]:\n    \"\"\"The changes that are large enough and have no stronger one within a window of them.\"\"\"\n    large_enough = [change for change in changes if change.size >= rule.change]\n    kept = []\n    for change in sorted(large_enough, key=lambda change: -change.size):\n        if all(abs(change.time - stronger.time) > rule.window for stronger in kept):\n            kept.append(change)\n    return sorted(kept, key=lambda change: change.time)\n\n\ndef is_bounce(change: SpeedChange, rule: TouchRule) -> bool:\n    \"\"\"Whether the grass alone can explain a change of speed: low down, falling before and rising\n    after, and pushed sideways no more than friction allows.\"\"\"\n    turned_up = change.before[Z_AXIS] < 0 < change.after[Z_AXIS]\n    push = change.after - change.before\n    sideways = np.linalg.norm(push[:Z_AXIS])\n    return change.height <= rule.low and turned_up and sideways <= rule.friction * abs(push[Z_AXIS])\n\n\ndef run_ball_touches(self: object, ball: list[BallPoint], window: float, change: float,\n                     friction: float, low: float) -> dict:\n    \"\"\"What touched the ball, and when, from its track alone (passer/touches.py).\n\n    ball: the points of `run_ball_track`. The rest: see TouchRule.\n    Returns touches, and testable: [first, last time that could be tested], empty if none could.\n    \"\"\"\n    times = np.array([point[\"t\"] for point in ball], float)\n    positions = np.array([point[\"xyz\"] for point in ball], float).reshape(-1, 3)\n    touches, testable = find_touches(times, positions, TouchRule(window, change, friction, low))\n    return {\"touches\": touches, \"testable\": testable or []}\n",
+    "run_function_name": "run_ball_touches",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "from roboflow_workflows.execution_engine.entities.base import WorkflowImageData, ImageParentMetadata"
+    ]
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": "BallTrack",
+   "name": "track",
+   "sightings": "$inputs.sightings",
+   "instants": "$inputs.instants",
+   "limit": "$inputs.limit",
+   "rough_limit": "$inputs.rough_limit",
+   "gate": "$inputs.gate",
+   "fastest": "$inputs.fastest",
+   "carry": "$inputs.carry",
+   "fill": "$inputs.fill",
+   "window": "$inputs.window",
+   "change": "$inputs.change",
+   "friction": "$inputs.friction",
+   "low": "$inputs.low"
+  },
+  {
+   "type": "BallTouches",
+   "name": "touching",
+   "ball": "$steps.track.ball",
+   "window": "$inputs.window",
+   "change": "$inputs.change",
+   "friction": "$inputs.friction",
+   "low": "$inputs.low"
+  }
+ ],
+ "outputs": [
+  {
+   "type": "JsonField",
+   "name": "ball",
+   "selector": "$steps.track.ball"
+  },
+  {
+   "type": "JsonField",
+   "name": "flights",
+   "selector": "$steps.track.flights"
+  },
+  {
+   "type": "JsonField",
+   "name": "touches",
+   "selector": "$steps.touching.touches"
+  },
+  {
+   "type": "JsonField",
+   "name": "testable",
+   "selector": "$steps.touching.testable"
+  },
+  {
+   "type": "JsonField",
+   "name": "quality",
+   "selector": "$steps.track.quality"
+  }
+ ]
+}

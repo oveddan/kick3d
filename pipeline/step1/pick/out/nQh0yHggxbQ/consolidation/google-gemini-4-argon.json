@@ -1,0 +1,136 @@
+{
+ "clusters": [
+  {
+   "id": 1,
+   "shots": [
+    0,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "action": "Build-up from midfield into the left box where #11 Pulisic scores from close range on the follow-up past the blue-shirted goalkeeper."
+  }
+ ],
+ "main_cluster": 1,
+ "main_action": "Build-up from midfield into the left box where #11 Pulisic scores from close range on the follow-up past the blue-shirted goalkeeper.",
+ "main_shots": [
+  0,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12
+ ],
+ "shots": {
+  "0": {
+   "kind": "live",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Live broadcast angle of the midfield build-up, box entry, and goal into the left net."
+  },
+  "1": {
+   "kind": "celebration",
+   "shows_main_action": false,
+   "confidence": 1.0,
+   "reason": "Close-up of scorer #11 Pulisic celebrating with a teammate."
+  },
+  "2": {
+   "kind": "celebration",
+   "shows_main_action": false,
+   "confidence": 1.0,
+   "reason": "Players including #23 Tomori and #11 Pulisic hugging near the advertising boards."
+  },
+  "3": {
+   "kind": "crowd_bench",
+   "shows_main_action": false,
+   "confidence": 0.85,
+   "reason": "Fan-stand angle showing spectators filming as players celebrate in the distance."
+  },
+  "4": {
+   "kind": "celebration",
+   "shows_main_action": false,
+   "confidence": 1.0,
+   "reason": "Group celebration huddle with #31 Pavlovi\u0107, #14 Modri\u0107, and #11 Pulisic."
+  },
+  "5": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 0.95,
+   "reason": "Wide replay showing the initial through-ball and shot in the penalty area before the rebound."
+  },
+  "6": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Slow-motion pitch-level replay from behind showing #11 Pulisic slotting the rebound past the keeper."
+  },
+  "7": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 0.95,
+   "reason": "Tight replay of #11 striking the ball near #16 and immediately celebrating with #23 Tomori."
+  },
+  "8": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 0.9,
+   "reason": "Iso-cam replay tracking #11 Pulisic from the touchline pass through to the finish in the box."
+  },
+  "9": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 0.95,
+   "reason": "Extreme wide tactical overhead replay of the entire goal sequence into the left net."
+  },
+  "10": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 0.95,
+   "reason": "High wide replay from the midfield pass to the goal and celebration."
+  },
+  "11": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 0.95,
+   "reason": "High wide replay of the build-up and penalty box scramble leading to the goal."
+  },
+  "12": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 0.9,
+   "reason": "Iso-cam replay starting on midfield pass, cutting to #11 Pulisic finishing and celebrating."
+  },
+  "13": {
+   "kind": "graphic",
+   "shows_main_action": false,
+   "confidence": 1.0,
+   "reason": "End-screen subscribe graphic."
+  }
+ },
+ "model": "google/gemini-4-argon",
+ "input": "831b393feb21",
+ "ranges": {
+  "0": "0-544",
+  "1": "545-636",
+  "2": "637-860",
+  "3": "861-1081",
+  "4": "1082-1781",
+  "5": "1782-2059",
+  "6": "2074-2413",
+  "7": "2414-3216",
+  "8": "3218-4024",
+  "9": "4025-4698",
+  "10": "4699-5311",
+  "11": "5312-5944",
+  "12": "5945-7155",
+  "13": "7183-7753"
+ }
+}

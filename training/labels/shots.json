@@ -1,0 +1,94 @@
+{
+ "note": "Every kick shot with a contact frame. box = the kicker at that frame, video pixels. how: 'trace' = the live chain's box, 'stored' = joints stored by an earlier step, 'eye' = drawn by an AI by eye because the chain's box was on the wrong player or missed him. keep = the frames in which the followed player is him, judged by eye from the strips. skip = why a shot is left out.",
+ "clips": {
+  "yamal": {
+   "video": "video/7fq5-PfVlCg/source.f299.mp4",
+   "fps": 59.94,
+   "test": true
+  },
+  "seriea": {
+   "video": "video/4ow3pfN9g88/source.mp4",
+   "fps": 50
+  },
+  "pulisic": {
+   "video": "video/pulisic-bicycle-kick.mp4",
+   "fps": 60
+  },
+  "ronaldo": {
+   "video": "video/Nt8198a0acA/source.f616.mp4",
+   "fps": 25
+  },
+  "yfb": {
+   "video": "video/yfbTTmvIGG0/source.mp4",
+   "fps": 59.94
+  },
+  "pfof": {
+   "video": "video/PfofPAS4M2I/source.mp4",
+   "fps": 59.94
+  },
+  "rnvd": {
+   "video": "video/RNVDMLhgVbk/source.f137.mp4",
+   "fps": 25
+  }
+ },
+ "shots": [
+  {"id": "yamal_1", "clip": "yamal", "range": [164, 887], "contact": 734, "view": "live wide", "box": [824, 388, 894, 494], "how": "trace"},
+  {"id": "yamal_3", "clip": "yamal", "range": [1564, 2132], "contact": 1832, "view": "behind kicker, close", "box": [721, 221, 1283, 938], "how": "trace"},
+  {"id": "yamal_4", "clip": "yamal", "range": [2133, 2459], "contact": 2323, "view": "high side wide", "box": [557, 387, 637, 487], "how": "trace"},
+  {"id": "yamal_5", "clip": "yamal", "range": [2460, 2860], "contact": 2473, "view": "behind goal, low", "box": [798, 526, 846, 590], "how": "trace", "keep": [2461, 2485]},
+  {"id": "yamal_6", "clip": "yamal", "range": [2861, 3191], "contact": 3067, "view": "high behind play", "box": [1122, 540, 1232, 670], "how": "trace"},
+  {"id": "yamal_7", "clip": "yamal", "range": [3192, 3596], "contact": 3252, "view": "close front side", "box": [989, 252, 1607, 957], "how": "trace", "keep": [3192, 3278]},
+  {"id": "yamal_8", "clip": "yamal", "range": [3597, 3880], "contact": 3737, "view": "high behind kicker, diagonal", "box": [956, 642, 1056, 756], "how": "trace"},
+  {"id": "yamal_9", "clip": "yamal", "range": [3881, 4198], "contact": 4000, "view": "top down, behind goal", "box": [950, 507, 987, 555], "how": "trace", "skip": "he is about 45 px tall"},
+  {"id": "yamal_10", "clip": "yamal", "range": [4199, 4661], "contact": 4276, "view": "close behind kicker, high", "box": [71, 139, 708, 752], "how": "trace", "keep": [4200, 4300]},
+  {"id": "yamal_11", "clip": "yamal", "range": [4662, 5091], "contact": 4739, "view": "close side, ground level", "box": [1196, 208, 1916, 964], "how": "trace", "keep": [4663, 4747]},
+  {"id": "seriea_0", "clip": "seriea", "range": [0, 535], "contact": 282, "view": "live high side, wide", "box": [872, 425, 911, 506], "how": "trace", "keep": [258, 342]},
+  {"id": "seriea_2", "clip": "seriea", "range": [1256, 1612], "contact": 1497, "view": "high side, wide", "box": [843, 344, 926, 447], "how": "trace", "keep": [1433, 1557]},
+  {"id": "seriea_3", "clip": "seriea", "range": [1613, 1896], "contact": 1791, "view": "high behind the goal", "box": [634, 382, 688, 471], "how": "trace"},
+  {"id": "seriea_4", "clip": "seriea", "range": [1897, 2165], "contact": 2029, "view": "low, from behind the goalkeeper", "box": [985, 230, 1440, 830], "how": "eye", "keep": [1909, 2049]},
+  {"id": "seriea_5", "clip": "seriea", "range": [2166, 2520], "contact": 2301, "view": "low side, close, from behind the kicker", "box": [790, 187, 1296, 902], "how": "trace", "keep": [2265, 2361]},
+  {"id": "seriea_6", "clip": "seriea", "range": [2521, 3030], "contact": 2793, "view": "high behind the goal", "box": [635, 379, 701, 462], "how": "trace"},
+  {"id": "seriea_7", "clip": "seriea", "range": [3031, 3273], "contact": 3147, "view": "ground-level side, close", "box": [850, 225, 1100, 1040], "how": "eye", "keep": [3147, 3161]},
+  {"id": "seriea_8", "clip": "seriea", "range": [3274, 4037], "contact": 3602, "view": "high side, wide", "box": [844, 343, 917, 442], "how": "trace", "keep": [3538, 3662]},
+  {"id": "seriea_9", "clip": "seriea", "range": [4038, 4423], "contact": 4310, "view": "very wide, high side", "box": [451, 360, 484, 406], "how": "trace", "skip": "he is about 45 px tall"},
+  {"id": "seriea_10", "clip": "seriea", "range": [4424, 4666], "contact": 4541, "view": "high, close, from behind the defender", "box": [290, 180, 700, 830], "how": "eye", "skip": "the defender hides him and was followed instead"},
+  {"id": "seriea_11", "clip": "seriea", "range": [4667, 5437], "contact": 4881, "view": "ground-level side, wide", "box": [1003, 540, 1169, 766], "how": "trace", "keep": [4809, 4899]},
+  {"id": "seriea_12", "clip": "seriea", "range": [5438, 5680], "contact": 5555, "view": "high side, close", "box": [751, 412, 1177, 933], "how": "trace", "keep": [5527, 5573]},
+  {"id": "seriea_13", "clip": "seriea", "range": [5681, 6295], "contact": 5947, "view": "low, from beside the goal", "box": [581, 476, 798, 853], "how": "trace"},
+  {"id": "yfb_1", "clip": "yfb", "range": [163, 769], "contact": 661, "view": "wide; overhead kick by the goal mouth; contact unsure", "box": [885, 605, 990, 735], "how": "eye", "keep": [633, 733]},
+  {"id": "yfb_2", "clip": "yfb", "range": [770, 1047], "contact": 945, "view": "wide; contact unsure", "box": [980, 560, 1145, 690], "how": "eye", "keep": [801, 953]},
+  {"id": "yfb_3", "clip": "yfb", "range": [1048, 1310], "contact": 1203, "view": "", "box": [725, 500, 770, 590], "how": "eye", "keep": [1125, 1179]},
+  {"id": "yfb_4", "clip": "yfb", "range": [1311, 1700], "contact": 1385, "view": "wide; zooms in on the celebration; contact unsure", "box": [839, 635, 973, 761], "how": "trace"},
+  {"id": "yfb_5", "clip": "yfb", "range": [1701, 2029], "contact": 1882, "view": "medium; behind the net; contact unsure", "box": [1105, 430, 1190, 620], "how": "eye", "skip": "he is a small blur behind the net; not followed"},
+  {"id": "yfb_6", "clip": "yfb", "range": [2030, 2227], "contact": 2100, "view": "medium", "box": [330, 380, 1000, 780], "how": "eye", "keep": [2092, 2120]},
+  {"id": "yfb_7", "clip": "yfb", "range": [2228, 2382], "contact": 2299, "view": "wide; contact unsure", "box": [900, 490, 1090, 800], "how": "eye", "keep": [2229, 2316]},
+  {"id": "yfb_8", "clip": "yfb", "range": [2383, 2762], "contact": 2562, "view": "medium; contact unsure", "box": [1000, 650, 1310, 1010], "how": "eye", "keep": [2554, 2634]},
+  {"id": "yfb_9", "clip": "yfb", "range": [2763, 3170], "contact": 2879, "view": "medium", "box": [1120, 500, 1415, 870], "how": "eye", "keep": [2809, 2905]},
+  {"id": "yfb_10", "clip": "yfb", "range": [3171, 3520], "contact": 3385, "view": "medium; throw-in then overhead kick", "box": [450, 440, 780, 820], "how": "eye", "keep": [3367, 3405]},
+  {"id": "yfb_11", "clip": "yfb", "range": [3521, 4142], "contact": 3683, "view": "medium; overhead kick and celebration", "box": [560, 480, 1360, 1060], "how": "eye", "keep": [3647, 3743]},
+  {"id": "pfof_0", "clip": "pfof", "range": [0, 669], "contact": 330, "view": "", "box": [738, 354, 816, 440], "how": "trace", "keep": [270, 402]},
+  {"id": "pfof_1", "clip": "pfof", "range": [1432, 1629], "contact": 1501, "view": "", "box": [626, 359, 687, 417], "how": "trace", "skip": "he is about 52 px tall"},
+  {"id": "pfof_3", "clip": "pfof", "range": [1875, 2069], "contact": 1951, "view": "", "box": [775, 480, 920, 810], "how": "eye", "keep": [1955, 1969]},
+  {"id": "pfof_4", "clip": "pfof", "range": [2070, 2503], "contact": 2408, "view": "", "box": [481, 322, 1086, 1002], "how": "trace", "keep": [2400, 2430]},
+  {"id": "pfof_5", "clip": "pfof", "range": [2504, 2703], "contact": 2594, "view": "", "box": [784, 376, 1082, 809], "how": "trace", "keep": [2566, 2604]},
+  {"id": "pfof_7", "clip": "pfof", "range": [3033, 3278], "contact": 3088, "view": "", "box": [280, 217, 785, 897], "how": "trace", "keep": [3034, 3122]},
+  {"id": "rnvd_0", "clip": "rnvd", "range": [0, 159], "contact": 112, "view": "", "box": [1306, 435, 1390, 539], "how": "trace", "keep": [52, 112]},
+  {"id": "rnvd_3", "clip": "rnvd", "range": [303, 491], "contact": 365, "view": "", "box": [1018, 190, 1478, 1036], "how": "trace", "keep": [305, 380]},
+  {"id": "rnvd_4", "clip": "rnvd", "range": [492, 683], "contact": 602, "view": "", "box": [1188, 474, 1263, 583], "how": "trace", "keep": [542, 614]},
+  {"id": "rnvd_7", "clip": "rnvd", "range": [825, 969], "contact": 864, "view": "", "box": [461, 171, 1029, 874], "how": "trace"},
+  {"id": "rnvd_8", "clip": "rnvd", "range": [970, 1090], "anchor": [1017, [902, 496, 971, 643]], "contact": 1033, "view": "", "box": [847, 484, 931, 623], "how": "eye", "keep": [973, 1030]},
+  {"id": "rnvd_9", "clip": "rnvd", "range": [1091, 1327], "contact": 1139, "view": "", "box": [321, 296, 387, 373], "how": "trace", "keep": [1091, 1147]},
+  {"id": "pulisic_low", "clip": "pulisic", "range": [3357, 3790], "contact": 3654, "view": "low", "box": [833, 383, 1336, 957], "how": "trace", "keep": [3642, 3706]},
+  {"id": "pulisic_ingoal", "clip": "pulisic", "range": [3791, 4228], "contact": 3912, "view": "in-goal", "box": [1225, 250, 1290, 350], "how": "eye", "keep": [3900, 3916]},
+  {"id": "pulisic_closeup", "clip": "pulisic", "range": [4229, 4584], "contact": 4361, "view": "close-up", "box": [753, 117, 1617, 1080], "how": "trace", "keep": [4353, 4433]},
+  {"id": "pulisic_live", "clip": "pulisic", "range": [0, 523], "contact": 273, "view": "live", "box": [467, 492, 531, 601], "how": "stored"},
+  {"id": "pulisic_side", "clip": "pulisic", "range": [2808, 3348], "contact": 3206, "view": "side", "box": [960, 423, 1059, 531], "how": "stored"},
+  {"id": "pulisic_front", "clip": "pulisic", "range": [1890, 2796], "contact": 2664, "view": "front", "box": [468, 541, 556, 742], "how": "stored", "test": true, "keep": [2614, 2694]},
+  {"id": "ronaldo_live", "clip": "ronaldo", "range": [0, 505], "contact": 431, "real_contact": 431, "view": "live", "box": [914, 419, 1025, 561], "how": "stored", "keep": [406, 432]},
+  {"id": "ronaldo_high_wide", "clip": "ronaldo", "range": [947, 1227], "contact": 1176, "real_contact": 1176, "view": "high wide", "box": [1178, 398, 1301, 542], "how": "stored", "keep": [1169, 1179]},
+  {"id": "ronaldo_behind", "clip": "ronaldo", "range": [1228, 1513], "contact": 1458, "real_contact": 1458, "view": "behind", "box": [779, 349, 890, 465], "how": "stored", "keep": [1439, 1472]},
+  {"id": "ronaldo_side_slow", "clip": "ronaldo", "range": [2571, 2858], "contact": 2704, "real_contact": 2704, "view": "side slow", "box": [1024, 399, 1380, 701], "how": "stored", "test": true, "keep": [2644, 2730]},
+  {"id": "ronaldo_pitch_level", "clip": "ronaldo", "range": [3099, 3353], "contact": 3160, "real_contact": 3160, "view": "pitch level", "box": [968, 445, 1132, 587], "how": "stored", "keep": [3121, 3190]},
+  {"id": "ronaldo_low", "clip": "ronaldo", "range": [2859, 3098], "contact": 2924, "view": "low far end", "box": [1060, 290, 1260, 650], "how": "eye", "keep": [2902, 2930]}
+ ]
+}

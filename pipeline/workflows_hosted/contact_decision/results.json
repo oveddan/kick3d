@@ -1,0 +1,211 @@
+[
+ {
+  "name": "decision_model, gemini-decision-2",
+  "pictures": 1,
+  "specification": {
+   "version": "1.0",
+   "inputs": [
+    {
+     "type": "WorkflowImage",
+     "name": "sheet"
+    }
+   ],
+   "steps": [
+    {
+     "type": "roboflow_core/decision_model@v1",
+     "name": "ask",
+     "media": "$inputs.sheet",
+     "question_type": "predicate",
+     "question": "In tile 36, has the shot at goal (the main kick) already been struck (the kicker's foot has already hit the ball)?",
+     "api_key": "rf_key:account",
+     "model_version": "gemini-decision-2"
+    }
+   ],
+   "outputs": [
+    {
+     "type": "JsonField",
+     "name": "answer",
+     "selector": "$steps.ask.*"
+    }
+   ]
+  },
+  "status": 200,
+  "seconds": 2.05,
+  "answer": {
+   "outputs": [
+    {
+     "answer": {
+      "probability": 0.2137192807124789,
+      "decision": false,
+      "error_status": false,
+      "input_tokens": 1195,
+      "output_tokens": 0
+     }
+    }
+   ],
+   "profiler_trace": []
+  }
+ },
+ {
+  "name": "decision_model, gpt-6-luna (control)",
+  "pictures": 1,
+  "specification": {
+   "version": "1.0",
+   "inputs": [
+    {
+     "type": "WorkflowImage",
+     "name": "sheet"
+    }
+   ],
+   "steps": [
+    {
+     "type": "roboflow_core/decision_model@v1",
+     "name": "ask",
+     "media": "$inputs.sheet",
+     "question_type": "predicate",
+     "question": "In tile 36, has the shot at goal (the main kick) already been struck (the kicker's foot has already hit the ball)?",
+     "api_key": "rf_key:account",
+     "model_version": "gpt-6-luna"
+    }
+   ],
+   "outputs": [
+    {
+     "type": "JsonField",
+     "name": "answer",
+     "selector": "$steps.ask.*"
+    }
+   ]
+  },
+  "status": 200,
+  "seconds": 1.57,
+  "answer": {
+   "outputs": [
+    {
+     "answer": {
+      "probability": 0.0,
+      "decision": false,
+      "error_status": false,
+      "input_tokens": 4769,
+      "output_tokens": 0
+     }
+    }
+   ],
+   "profiler_trace": []
+  }
+ },
+ {
+  "name": "open_ai_decisions (control, the block of 12-24)",
+  "pictures": 1,
+  "specification": {
+   "version": "1.0",
+   "inputs": [
+    {
+     "type": "WorkflowImage",
+     "name": "sheet"
+    }
+   ],
+   "steps": [
+    {
+     "type": "roboflow_core/open_ai_decisions@v1",
+     "name": "ask",
+     "images": "$inputs.sheet",
+     "task_type": "questions",
+     "questions": [
+      {
+       "type": "predicate",
+       "name": "tile_36",
+       "instructions": "In tile 36, has the shot at goal (the main kick) already been struck (the kicker's foot has already hit the ball)?"
+      }
+     ],
+     "api_key": "rf_key:account"
+    }
+   ],
+   "outputs": [
+    {
+     "type": "JsonField",
+     "name": "answer",
+     "selector": "$steps.ask.*"
+    }
+   ]
+  },
+  "status": 200,
+  "seconds": 1.65,
+  "answer": {
+   "outputs": [
+    {
+     "answer": {
+      "answers": [
+       {
+        "type": "predicate",
+        "name": "tile_36",
+        "probability": 0
+       }
+      ],
+      "input_tokens": 4769,
+      "output_tokens": 0,
+      "predictions": null,
+      "error_status": false,
+      "inference_id": "66ad9c02-d264-4ead-bc32-5b357ac9c968"
+     }
+    }
+   ],
+   "profiler_trace": []
+  }
+ },
+ {
+  "name": "decision_model, gemini-decision-2, two pictures in one request",
+  "pictures": 2,
+  "specification": {
+   "version": "1.0",
+   "inputs": [
+    {
+     "type": "WorkflowImage",
+     "name": "sheet"
+    }
+   ],
+   "steps": [
+    {
+     "type": "roboflow_core/decision_model@v1",
+     "name": "ask",
+     "media": "$inputs.sheet",
+     "question_type": "predicate",
+     "question": "In tile 36, has the shot at goal (the main kick) already been struck (the kicker's foot has already hit the ball)?",
+     "api_key": "rf_key:account",
+     "model_version": "gemini-decision-2"
+    }
+   ],
+   "outputs": [
+    {
+     "type": "JsonField",
+     "name": "answer",
+     "selector": "$steps.ask.*"
+    }
+   ]
+  },
+  "status": 200,
+  "seconds": 2.2,
+  "answer": {
+   "outputs": [
+    {
+     "answer": {
+      "probability": 0.2137192807124789,
+      "decision": false,
+      "error_status": false,
+      "input_tokens": 1195,
+      "output_tokens": 0
+     }
+    },
+    {
+     "answer": {
+      "probability": 0.9649531344987826,
+      "decision": true,
+      "error_status": false,
+      "input_tokens": 1195,
+      "output_tokens": 0
+     }
+    }
+   ],
+   "profiler_trace": []
+  }
+ }
+]

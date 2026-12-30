@@ -1,0 +1,1236 @@
+{
+ "model": "STOCK RF-DETR keypoint preview, local; not our fine-tune",
+ "yamal plain 0": {
+  "verdict": "good",
+  "views": 5,
+  "doubtful": 0,
+  "miss_pct": [
+   1.6,
+   2.7,
+   4.0,
+   3.2,
+   5.5
+  ],
+  "renamed": 1,
+  "missing": [],
+  "moved_from_plain_cm": [
+   0.0,
+   0.0
+  ]
+ },
+ "yamal flat 0": {
+  "verdict": "good",
+  "views": 5,
+  "doubtful": 0,
+  "miss_pct": [
+   1.7,
+   2.8,
+   4.1,
+   3.0,
+   5.1
+  ],
+  "renamed": 1,
+  "missing": [],
+  "moved_from_plain_cm": [
+   0.1,
+   1.4
+  ]
+ },
+ "yamal cov 0": {
+  "verdict": "rough",
+  "views": 5,
+  "doubtful": 0,
+  "miss_pct": [
+   2.1,
+   2.3,
+   4.1,
+   3.7,
+   9.3
+  ],
+  "renamed": 2,
+  "missing": [],
+  "moved_from_plain_cm": [
+   3.1,
+   8.9
+  ]
+ },
+ "yamal cov-all 0": {
+  "verdict": "rough",
+  "views": 5,
+  "doubtful": 6,
+  "miss_pct": [
+   2.0,
+   2.3,
+   4.2,
+   3.7,
+   9.3
+  ],
+  "renamed": 2,
+  "missing": [],
+  "moved_from_plain_cm": [
+   3.1,
+   8.9
+  ]
+ },
+ "yamal drop 0": {
+  "verdict": "rough",
+  "views": 5,
+  "doubtful": 6,
+  "miss_pct": [
+   1.0,
+   2.8,
+   1.6,
+   4.7,
+   5.6
+  ],
+  "renamed": 2,
+  "missing": [],
+  "moved_from_plain_cm": [
+   3.6,
+   30.3
+  ]
+ },
+ "yamal shuffled 0": {
+  "verdict": "rough",
+  "views": 5,
+  "doubtful": 2,
+  "miss_pct": [
+   1.6,
+   2.5,
+   3.5,
+   3.0,
+   7.5
+  ],
+  "renamed": 1,
+  "missing": [],
+  "moved_from_plain_cm": [
+   2.5,
+   5.0
+  ]
+ },
+ "yamal shuffled 1": {
+  "verdict": "good",
+  "views": 5,
+  "doubtful": 0,
+  "miss_pct": [
+   1.0,
+   1.8,
+   3.7,
+   4.4,
+   6.9
+  ],
+  "renamed": 1,
+  "missing": [],
+  "moved_from_plain_cm": [
+   2.7,
+   8.7
+  ]
+ },
+ "yamal shuffled 2": {
+  "verdict": "rough",
+  "views": 5,
+  "doubtful": 2,
+  "miss_pct": [
+   1.0,
+   2.2,
+   5.5,
+   3.2,
+   9.7
+  ],
+  "renamed": 2,
+  "missing": [],
+  "moved_from_plain_cm": [
+   3.2,
+   9.8
+  ]
+ },
+ "pulisic plain 0": {
+  "verdict": "rough",
+  "views": 3,
+  "doubtful": 9,
+  "miss_pct": [
+   0.4,
+   3.0,
+   6.5
+  ],
+  "renamed": 2,
+  "missing": [],
+  "middle_cm": 17.5,
+  "worst_cm": 96.7,
+  "kicking_ankle_cm": 96.7,
+  "planted_ankle_cm": 27.0,
+  "moved_from_plain_cm": [
+   0.0,
+   0.0
+  ]
+ },
+ "pulisic flat 0": {
+  "verdict": "rough",
+  "views": 3,
+  "doubtful": 9,
+  "miss_pct": [
+   0.4,
+   2.8,
+   6.6
+  ],
+  "renamed": 2,
+  "missing": [],
+  "middle_cm": 17.0,
+  "worst_cm": 96.5,
+  "kicking_ankle_cm": 96.5,
+  "planted_ankle_cm": 26.9,
+  "moved_from_plain_cm": [
+   0.1,
+   1.1
+  ]
+ },
+ "pulisic cov 0": {
+  "verdict": "rough",
+  "views": 3,
+  "doubtful": 10,
+  "miss_pct": [
+   2.2,
+   2.7,
+   2.3
+  ],
+  "renamed": 1,
+  "missing": [],
+  "middle_cm": 23.8,
+  "worst_cm": 105.9,
+  "kicking_ankle_cm": 105.9,
+  "planted_ankle_cm": 41.0,
+  "moved_from_plain_cm": [
+   9.2,
+   20.8
+  ]
+ },
+ "pulisic cov-all 0": {
+  "verdict": "rough",
+  "views": 3,
+  "doubtful": 7,
+  "miss_pct": [
+   1.9,
+   1.1,
+   12.7
+  ],
+  "renamed": 1,
+  "missing": [],
+  "middle_cm": 25.0,
+  "worst_cm": 105.4,
+  "kicking_ankle_cm": 105.4,
+  "planted_ankle_cm": 92.7,
+  "moved_from_plain_cm": [
+   5.2,
+   68.8
+  ]
+ },
+ "pulisic drop 0": {
+  "verdict": "rough",
+  "views": 3,
+  "doubtful": 8,
+  "miss_pct": [
+   0.4,
+   4.8,
+   2.3
+  ],
+  "renamed": 2,
+  "missing": [
+   "left_knee",
+   "left_ankle"
+  ],
+  "middle_cm": 14.0,
+  "worst_cm": 216.7,
+  "kicking_ankle_cm": 138.4,
+  "planted_ankle_cm": null,
+  "moved_from_plain_cm": [
+   15.1,
+   236.6
+  ]
+ },
+ "pulisic shuffled 0": {
+  "verdict": "rough",
+  "views": 3,
+  "doubtful": 8,
+  "miss_pct": [
+   1.4,
+   2.1,
+   8.8
+  ],
+  "renamed": 2,
+  "missing": [],
+  "middle_cm": 24.3,
+  "worst_cm": 97.3,
+  "kicking_ankle_cm": 97.3,
+  "planted_ankle_cm": 28.9,
+  "moved_from_plain_cm": [
+   4.0,
+   11.9
+  ]
+ },
+ "pulisic shuffled 1": {
+  "verdict": "rough",
+  "views": 3,
+  "doubtful": 8,
+  "miss_pct": [
+   1.9,
+   2.1,
+   7.4
+  ],
+  "renamed": 2,
+  "missing": [],
+  "middle_cm": 20.3,
+  "worst_cm": 91.5,
+  "kicking_ankle_cm": 91.5,
+  "planted_ankle_cm": 25.4,
+  "moved_from_plain_cm": [
+   4.9,
+   9.1
+  ]
+ },
+ "pulisic shuffled 2": {
+  "verdict": "rough",
+  "views": 3,
+  "doubtful": 9,
+  "miss_pct": [
+   1.3,
+   4.6,
+   3.5
+  ],
+  "renamed": 1,
+  "missing": [],
+  "middle_cm": 21.0,
+  "worst_cm": 68.7,
+  "kicking_ankle_cm": 68.7,
+  "planted_ankle_cm": 67.3,
+  "moved_from_plain_cm": [
+   9.2,
+   70.1
+  ]
+ },
+ "ronaldo plain 0": {
+  "verdict": "rough",
+  "views": 5,
+  "doubtful": 4,
+  "miss_pct": [
+   15.5,
+   4.8,
+   2.8,
+   1.6,
+   4.0
+  ],
+  "renamed": 1,
+  "missing": [],
+  "moved_from_plain_cm": [
+   0.0,
+   0.0
+  ]
+ },
+ "ronaldo flat 0": {
+  "verdict": "rough",
+  "views": 5,
+  "doubtful": 4,
+  "miss_pct": [
+   15.5,
+   4.7,
+   2.8,
+   1.4,
+   4.0
+  ],
+  "renamed": 1,
+  "missing": [],
+  "moved_from_plain_cm": [
+   0.1,
+   5.4
+  ]
+ },
+ "ronaldo cov 0": {
+  "verdict": "rough",
+  "views": 5,
+  "doubtful": 1,
+  "miss_pct": [
+   6.0,
+   4.3,
+   5.3,
+   1.5,
+   5.0
+  ],
+  "renamed": 1,
+  "missing": [],
+  "moved_from_plain_cm": [
+   2.8,
+   19.7
+  ]
+ },
+ "ronaldo cov-all 0": {
+  "verdict": "rough",
+  "views": 5,
+  "doubtful": 11,
+  "miss_pct": [
+   6.0,
+   4.3,
+   5.3,
+   1.5,
+   5.0
+  ],
+  "renamed": 1,
+  "missing": [],
+  "moved_from_plain_cm": [
+   2.8,
+   19.7
+  ]
+ },
+ "ronaldo drop 0": {
+  "verdict": "rough",
+  "views": 4,
+  "doubtful": 5,
+  "miss_pct": [
+   4.8,
+   1.4,
+   1.8,
+   2.0
+  ],
+  "renamed": 0,
+  "missing": [
+   "right_wrist"
+  ],
+  "moved_from_plain_cm": [
+   2.9,
+   9.4
+  ]
+ },
+ "ronaldo shuffled 0": {
+  "verdict": "rough",
+  "views": 5,
+  "doubtful": 3,
+  "miss_pct": [
+   5.7,
+   4.5,
+   6.0,
+   0.9,
+   5.7
+  ],
+  "renamed": 1,
+  "missing": [],
+  "moved_from_plain_cm": [
+   4.6,
+   24.0
+  ]
+ },
+ "ronaldo shuffled 1": {
+  "verdict": "rough",
+  "views": 5,
+  "doubtful": 8,
+  "miss_pct": [
+   15.3,
+   4.7,
+   2.6,
+   1.3,
+   5.8
+  ],
+  "renamed": 2,
+  "missing": [],
+  "moved_from_plain_cm": [
+   3.4,
+   10.4
+  ]
+ },
+ "ronaldo shuffled 2": {
+  "verdict": "rough",
+  "views": 5,
+  "doubtful": 4,
+  "miss_pct": [
+   16.3,
+   5.1,
+   1.4,
+   1.1,
+   5.9
+  ],
+  "renamed": 1,
+  "missing": [],
+  "moved_from_plain_cm": [
+   2.4,
+   12.2
+  ]
+ },
+ "seriea plain 0": {
+  "verdict": "rough",
+  "views": 6,
+  "doubtful": 6,
+  "miss_pct": [
+   7.1,
+   2.5,
+   3.2,
+   1.8,
+   4.8,
+   2.9
+  ],
+  "renamed": 2,
+  "missing": [],
+  "moved_from_plain_cm": [
+   0.0,
+   0.0
+  ]
+ },
+ "seriea flat 0": {
+  "verdict": "rough",
+  "views": 6,
+  "doubtful": 4,
+  "miss_pct": [
+   5.4,
+   2.9,
+   2.5,
+   1.8,
+   4.2,
+   2.8
+  ],
+  "renamed": 2,
+  "missing": [],
+  "moved_from_plain_cm": [
+   1.8,
+   218.0
+  ]
+ },
+ "seriea cov 0": {
+  "verdict": "rough",
+  "views": 6,
+  "doubtful": 6,
+  "miss_pct": [
+   6.8,
+   1.0,
+   3.0,
+   2.1,
+   5.4,
+   4.6
+  ],
+  "renamed": 2,
+  "missing": [],
+  "moved_from_plain_cm": [
+   5.1,
+   218.3
+  ]
+ },
+ "seriea cov-all 0": {
+  "verdict": "rough",
+  "views": 6,
+  "doubtful": 6,
+  "miss_pct": [
+   10.7,
+   0.8,
+   3.8,
+   2.3,
+   5.3,
+   3.6
+  ],
+  "renamed": 1,
+  "missing": [],
+  "moved_from_plain_cm": [
+   4.9,
+   42.2
+  ]
+ },
+ "seriea drop 0": {
+  "verdict": "rough",
+  "views": 5,
+  "doubtful": 6,
+  "miss_pct": [
+   5.0,
+   1.8,
+   2.0,
+   2.2,
+   2.3
+  ],
+  "renamed": 2,
+  "missing": [
+   "right_wrist"
+  ],
+  "moved_from_plain_cm": [
+   7.2,
+   55.6
+  ]
+ },
+ "seriea shuffled 0": {
+  "verdict": "rough",
+  "views": 6,
+  "doubtful": 2,
+  "miss_pct": [
+   9.9,
+   1.1,
+   3.8,
+   1.5,
+   5.8,
+   2.9
+  ],
+  "renamed": 1,
+  "missing": [],
+  "moved_from_plain_cm": [
+   3.9,
+   41.7
+  ]
+ },
+ "seriea shuffled 1": {
+  "verdict": "rough",
+  "views": 6,
+  "doubtful": 4,
+  "miss_pct": [
+   6.6,
+   1.9,
+   2.3,
+   1.9,
+   5.4,
+   3.3
+  ],
+  "renamed": 2,
+  "missing": [],
+  "moved_from_plain_cm": [
+   1.9,
+   219.4
+  ]
+ },
+ "seriea shuffled 2": {
+  "verdict": "rough",
+  "views": 6,
+  "doubtful": 4,
+  "miss_pct": [
+   6.4,
+   1.5,
+   2.6,
+   2.3,
+   4.8,
+   2.5
+  ],
+  "renamed": 2,
+  "missing": [],
+  "moved_from_plain_cm": [
+   3.5,
+   219.1
+  ]
+ },
+ "bellingham plain 0": {
+  "verdict": "rough",
+  "views": 4,
+  "doubtful": 8,
+  "miss_pct": [
+   3.9,
+   2.8,
+   2.2,
+   1.3
+  ],
+  "renamed": 1,
+  "missing": [],
+  "moved_from_plain_cm": [
+   0.0,
+   0.0
+  ]
+ },
+ "bellingham flat 0": {
+  "verdict": "rough",
+  "views": 4,
+  "doubtful": 8,
+  "miss_pct": [
+   3.9,
+   2.8,
+   1.9,
+   1.4
+  ],
+  "renamed": 1,
+  "missing": [],
+  "moved_from_plain_cm": [
+   0.2,
+   1.1
+  ]
+ },
+ "bellingham cov 0": {
+  "verdict": "rough",
+  "views": 4,
+  "doubtful": 7,
+  "miss_pct": [
+   4.1,
+   2.1,
+   2.5,
+   1.2
+  ],
+  "renamed": 1,
+  "missing": [],
+  "moved_from_plain_cm": [
+   6.4,
+   30.1
+  ]
+ },
+ "bellingham cov-all 0": {
+  "verdict": "rough",
+  "views": 4,
+  "doubtful": 7,
+  "miss_pct": [
+   4.1,
+   2.1,
+   2.5,
+   1.2
+  ],
+  "renamed": 1,
+  "missing": [],
+  "moved_from_plain_cm": [
+   6.4,
+   30.1
+  ]
+ },
+ "bellingham drop 0": {
+  "verdict": "rough",
+  "views": 4,
+  "doubtful": 9,
+  "miss_pct": [
+   1.0,
+   1.4,
+   2.0,
+   0.9
+  ],
+  "renamed": 1,
+  "missing": [],
+  "moved_from_plain_cm": [
+   4.7,
+   88.2
+  ]
+ },
+ "bellingham shuffled 0": {
+  "verdict": "rough",
+  "views": 4,
+  "doubtful": 5,
+  "miss_pct": [
+   4.3,
+   2.1,
+   3.4,
+   0.7
+  ],
+  "renamed": 2,
+  "missing": [],
+  "moved_from_plain_cm": [
+   6.7,
+   27.4
+  ]
+ },
+ "bellingham shuffled 1": {
+  "verdict": "rough",
+  "views": 4,
+  "doubtful": 7,
+  "miss_pct": [
+   4.0,
+   2.8,
+   2.6,
+   0.8
+  ],
+  "renamed": 1,
+  "missing": [],
+  "moved_from_plain_cm": [
+   7.4,
+   26.4
+  ]
+ },
+ "bellingham shuffled 2": {
+  "verdict": "rough",
+  "views": 4,
+  "doubtful": 2,
+  "miss_pct": [
+   4.7,
+   3.1,
+   2.7,
+   0.6
+  ],
+  "renamed": 2,
+  "missing": [],
+  "moved_from_plain_cm": [
+   6.0,
+   28.4
+  ]
+ },
+ "debruyne plain 0": {
+  "verdict": "rough",
+  "views": 4,
+  "doubtful": 8,
+  "miss_pct": [
+   3.7,
+   3.3,
+   4.8,
+   2.4
+  ],
+  "renamed": 2,
+  "missing": [],
+  "moved_from_plain_cm": [
+   0.0,
+   0.0
+  ]
+ },
+ "debruyne flat 0": {
+  "verdict": "rough",
+  "views": 4,
+  "doubtful": 2,
+  "miss_pct": [
+   5.4,
+   2.5,
+   4.6,
+   2.3
+  ],
+  "renamed": 2,
+  "missing": [],
+  "moved_from_plain_cm": [
+   10.9,
+   25.0
+  ]
+ },
+ "debruyne cov 0": {
+  "verdict": "rough",
+  "views": 4,
+  "doubtful": 8,
+  "miss_pct": [
+   7.2,
+   2.7,
+   4.3,
+   2.4
+  ],
+  "renamed": 2,
+  "missing": [],
+  "moved_from_plain_cm": [
+   12.2,
+   29.0
+  ]
+ },
+ "debruyne cov-all 0": {
+  "verdict": "rough",
+  "views": 3,
+  "doubtful": 4,
+  "miss_pct": [
+   1.0,
+   6.3,
+   1.4
+  ],
+  "renamed": 1,
+  "missing": [],
+  "moved_from_plain_cm": [
+   15.3,
+   63.0
+  ]
+ },
+ "debruyne drop 0": {
+  "verdict": "rough",
+  "views": 4,
+  "doubtful": 7,
+  "miss_pct": [
+   2.1,
+   2.2,
+   8.4,
+   2.3
+  ],
+  "renamed": 3,
+  "missing": [],
+  "moved_from_plain_cm": [
+   10.5,
+   67.1
+  ]
+ },
+ "debruyne shuffled 0": {
+  "verdict": "rough",
+  "views": 4,
+  "doubtful": 11,
+  "miss_pct": [
+   2.2,
+   3.8,
+   4.2,
+   5.2
+  ],
+  "renamed": 2,
+  "missing": [],
+  "moved_from_plain_cm": [
+   24.9,
+   64.9
+  ]
+ },
+ "debruyne shuffled 1": {
+  "verdict": "rough",
+  "views": 4,
+  "doubtful": 8,
+  "miss_pct": [
+   8.7,
+   4.0,
+   1.9,
+   2.7
+  ],
+  "renamed": 2,
+  "missing": [],
+  "moved_from_plain_cm": [
+   13.3,
+   26.4
+  ]
+ },
+ "debruyne shuffled 2": {
+  "verdict": "rough",
+  "views": 4,
+  "doubtful": 6,
+  "miss_pct": [
+   3.5,
+   3.2,
+   2.0,
+   2.0
+  ],
+  "renamed": 2,
+  "missing": [],
+  "moved_from_plain_cm": [
+   12.9,
+   26.4
+  ]
+ },
+ "vinicius plain 0": {
+  "verdict": "refused",
+  "views": 0,
+  "doubtful": 0,
+  "miss_pct": [],
+  "renamed": 0,
+  "missing": [
+   "left_shoulder",
+   "right_shoulder",
+   "left_elbow",
+   "right_elbow",
+   "left_wrist",
+   "right_wrist",
+   "left_hip",
+   "right_hip",
+   "left_knee",
+   "right_knee",
+   "left_ankle",
+   "right_ankle"
+  ],
+  "moved_from_plain_cm": null
+ },
+ "vinicius flat 0": {
+  "verdict": "refused",
+  "views": 0,
+  "doubtful": 0,
+  "miss_pct": [],
+  "renamed": 0,
+  "missing": [
+   "left_shoulder",
+   "right_shoulder",
+   "left_elbow",
+   "right_elbow",
+   "left_wrist",
+   "right_wrist",
+   "left_hip",
+   "right_hip",
+   "left_knee",
+   "right_knee",
+   "left_ankle",
+   "right_ankle"
+  ],
+  "moved_from_plain_cm": null
+ },
+ "vinicius cov 0": {
+  "verdict": "refused",
+  "views": 0,
+  "doubtful": 0,
+  "miss_pct": [],
+  "renamed": 0,
+  "missing": [
+   "left_shoulder",
+   "right_shoulder",
+   "left_elbow",
+   "right_elbow",
+   "left_wrist",
+   "right_wrist",
+   "left_hip",
+   "right_hip",
+   "left_knee",
+   "right_knee",
+   "left_ankle",
+   "right_ankle"
+  ],
+  "moved_from_plain_cm": null
+ },
+ "vinicius cov-all 0": {
+  "verdict": "refused",
+  "views": 0,
+  "doubtful": 0,
+  "miss_pct": [],
+  "renamed": 0,
+  "missing": [
+   "left_shoulder",
+   "right_shoulder",
+   "left_elbow",
+   "right_elbow",
+   "left_wrist",
+   "right_wrist",
+   "left_hip",
+   "right_hip",
+   "left_knee",
+   "right_knee",
+   "left_ankle",
+   "right_ankle"
+  ],
+  "moved_from_plain_cm": null
+ },
+ "vinicius drop 0": {
+  "verdict": "refused",
+  "views": 0,
+  "doubtful": 0,
+  "miss_pct": [],
+  "renamed": 0,
+  "missing": [
+   "left_shoulder",
+   "right_shoulder",
+   "left_elbow",
+   "right_elbow",
+   "left_wrist",
+   "right_wrist",
+   "left_hip",
+   "right_hip",
+   "left_knee",
+   "right_knee",
+   "left_ankle",
+   "right_ankle"
+  ],
+  "moved_from_plain_cm": null
+ },
+ "vinicius shuffled 0": {
+  "verdict": "refused",
+  "views": 0,
+  "doubtful": 0,
+  "miss_pct": [],
+  "renamed": 0,
+  "missing": [
+   "left_shoulder",
+   "right_shoulder",
+   "left_elbow",
+   "right_elbow",
+   "left_wrist",
+   "right_wrist",
+   "left_hip",
+   "right_hip",
+   "left_knee",
+   "right_knee",
+   "left_ankle",
+   "right_ankle"
+  ],
+  "moved_from_plain_cm": null
+ },
+ "vinicius shuffled 1": {
+  "verdict": "refused",
+  "views": 0,
+  "doubtful": 0,
+  "miss_pct": [],
+  "renamed": 0,
+  "missing": [
+   "left_shoulder",
+   "right_shoulder",
+   "left_elbow",
+   "right_elbow",
+   "left_wrist",
+   "right_wrist",
+   "left_hip",
+   "right_hip",
+   "left_knee",
+   "right_knee",
+   "left_ankle",
+   "right_ankle"
+  ],
+  "moved_from_plain_cm": null
+ },
+ "vinicius shuffled 2": {
+  "verdict": "refused",
+  "views": 0,
+  "doubtful": 0,
+  "miss_pct": [],
+  "renamed": 0,
+  "missing": [
+   "left_shoulder",
+   "right_shoulder",
+   "left_elbow",
+   "right_elbow",
+   "left_wrist",
+   "right_wrist",
+   "left_hip",
+   "right_hip",
+   "left_knee",
+   "right_knee",
+   "left_ankle",
+   "right_ankle"
+  ],
+  "moved_from_plain_cm": null
+ },
+ "pulisic-hand plain 0": {
+  "verdict": "rough",
+  "views": 5,
+  "doubtful": 4,
+  "miss_pct": [
+   2.4,
+   4.1,
+   1.8,
+   3.2,
+   2.7
+  ],
+  "renamed": 2,
+  "missing": [],
+  "middle_cm": 11.7,
+  "worst_cm": 85.5,
+  "kicking_ankle_cm": 85.5,
+  "planted_ankle_cm": 35.0,
+  "moved_from_plain_cm": [
+   0.0,
+   0.0
+  ]
+ },
+ "pulisic-hand flat 0": {
+  "verdict": "rough",
+  "views": 5,
+  "doubtful": 8,
+  "miss_pct": [
+   2.5,
+   4.1,
+   1.8,
+   3.2,
+   2.6
+  ],
+  "renamed": 2,
+  "missing": [],
+  "middle_cm": 11.7,
+  "worst_cm": 85.4,
+  "kicking_ankle_cm": 85.4,
+  "planted_ankle_cm": 35.0,
+  "moved_from_plain_cm": [
+   0.2,
+   0.5
+  ]
+ },
+ "pulisic-hand cov 0": {
+  "verdict": "rough",
+  "views": 5,
+  "doubtful": 4,
+  "miss_pct": [
+   3.8,
+   2.7,
+   2.8,
+   2.6,
+   3.8
+  ],
+  "renamed": 2,
+  "missing": [],
+  "middle_cm": 17.0,
+  "worst_cm": 77.5,
+  "kicking_ankle_cm": 77.5,
+  "planted_ankle_cm": 47.8,
+  "moved_from_plain_cm": [
+   11.5,
+   63.2
+  ]
+ },
+ "pulisic-hand cov-all 0": {
+  "verdict": "rough",
+  "views": 5,
+  "doubtful": 10,
+  "miss_pct": [
+   4.1,
+   3.4,
+   1.8,
+   4.0,
+   4.3
+  ],
+  "renamed": 3,
+  "missing": [],
+  "middle_cm": 19.6,
+  "worst_cm": 109.3,
+  "kicking_ankle_cm": 109.3,
+  "planted_ankle_cm": 47.8,
+  "moved_from_plain_cm": [
+   13.8,
+   62.6
+  ]
+ },
+ "pulisic-hand drop 0": {
+  "verdict": "rough",
+  "views": 5,
+  "doubtful": 4,
+  "miss_pct": [
+   1.8,
+   0.9,
+   0.8,
+   2.6,
+   1.9
+  ],
+  "renamed": 2,
+  "missing": [
+   "right_elbow",
+   "right_wrist",
+   "right_knee",
+   "right_ankle"
+  ],
+  "middle_cm": 4.1,
+  "worst_cm": 14.3,
+  "kicking_ankle_cm": null,
+  "planted_ankle_cm": 2.8,
+  "moved_from_plain_cm": [
+   3.8,
+   36.9
+  ]
+ },
+ "pulisic-hand shuffled 0": {
+  "verdict": "rough",
+  "views": 5,
+  "doubtful": 2,
+  "miss_pct": [
+   3.3,
+   3.4,
+   1.6,
+   5.4,
+   3.7
+  ],
+  "renamed": 1,
+  "missing": [],
+  "middle_cm": 13.3,
+  "worst_cm": 83.3,
+  "kicking_ankle_cm": 80.6,
+  "planted_ankle_cm": 83.3,
+  "moved_from_plain_cm": [
+   5.2,
+   117.6
+  ]
+ },
+ "pulisic-hand shuffled 1": {
+  "verdict": "rough",
+  "views": 5,
+  "doubtful": 5,
+  "miss_pct": [
+   1.7,
+   6.0,
+   1.8,
+   4.1,
+   3.6
+  ],
+  "renamed": 2,
+  "missing": [],
+  "middle_cm": 22.3,
+  "worst_cm": 88.4,
+  "kicking_ankle_cm": 88.4,
+  "planted_ankle_cm": 35.0,
+  "moved_from_plain_cm": [
+   3.9,
+   31.5
+  ]
+ },
+ "pulisic-hand shuffled 2": {
+  "verdict": "rough",
+  "views": 5,
+  "doubtful": 3,
+  "miss_pct": [
+   3.2,
+   3.9,
+   3.0,
+   4.2,
+   2.7
+  ],
+  "renamed": 2,
+  "missing": [],
+  "middle_cm": 17.8,
+  "worst_cm": 84.5,
+  "kicking_ankle_cm": 84.5,
+  "planted_ankle_cm": 54.5,
+  "moved_from_plain_cm": [
+   14.2,
+   68.3
+  ]
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "version": "1.0",
+ "inputs": [
+  {
+   "type": "WorkflowParameter",
+   "name": "motion"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "body"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "ball"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "views"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "fps"
+  }
+ ],
+ "dynamic_blocks_definitions": [
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "CombineKick",
+    "description": "One kick, the ball and the cameras on one clock: the scene for the page.",
+    "inputs": {
+     "motion": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "body": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "ball": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "views": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "fps": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     }
+    },
+    "outputs": {
+     "scene": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "dictionary"
+      ]
+     }
+    },
+    "accepts_empty_values": true
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "import base64\n\n\nfrom typing import Any\n\n\nimport cv2\n\n\nimport numpy as np\n\n\nfrom numpy.typing import NDArray\n\n\nAnswer = dict[str, Any]\n\n\nEvent = dict[str, Any]\n\n\nPoint = list[float]\n\n\nLEFT_HIP, RIGHT_HIP = 11, 12\n\n\nANKLES = {\"left\": 15, \"right\": 16}\n\n\nTOES = (\"left_toe\", \"right_toe\")\n\n\nAT_CONTACT = 1e-6\n\n\nNEAR_CONTACT = 0.03\n\n\nLONGEST_STEP = 0.1\n\n\nFROM_MOTION, FROM_ONE_BODY = \"the motion\", \"the one body at contact\"\n\n\ndef run_combine(self, motion: Event, body: Event, ball: Event, views: list[Answer],\n                fps: float) -> Answer:\n    \"\"\"One kick on one clock, in the shape of passer/README.md.\n\n    It puts parts side by side and measures between them; it works out no new 3D. The kicker has the\n    role `scorer`, the name the page already knows. Ball points are only those measured; where a\n    speed is not to be shown, `quality` says so.\n    \"\"\"\n    kicker, source = _kicker_over_time(motion, body)\n    points = _ball_points(ball)\n    cameras = [dict(shot=view[\"shot\"], frame=view[\"contact\"], camera=view[\"camera\"])\n               for view in views]\n    checks = _measure_scene(kicker, source, points, _ball_at_contact(ball), len(views))\n    return {\"scene\": dict(\n        units=\"metres, seconds\",\n        axes=\"origin mid goal line, x into the pitch, y along the goal line, z up\",\n        time_zero=\"foot meets ball\",\n        joint_names=motion.get(\"names\") or body.get(\"names\"),\n        players=[kicker] if kicker else [],\n        ball=points,\n        events=[dict(name=\"shot\", t=0.0)],\n        cameras=dict(at_shot=cameras),\n        quality=_describe_quality(motion, body, ball, source, checks),\n        fps=fps)}\n\n\ndef _kicker_over_time(motion: Event, body: Event) -> tuple[Answer | None, str | None]:\n    \"\"\"The kicker as a player of the scene, and where he is from; (None, None) without a body.\n\n    From the motion, else from the one body at contact, at time 0.\n    \"\"\"\n    if motion.get(\"joints\"):\n        source, times, joints = FROM_MOTION, motion[\"times\"], motion[\"joints\"]\n        toes = {toe: motion.get(toe) or [None] * len(times) for toe in TOES}\n    elif body.get(\"joints\"):\n        source, times, joints = FROM_ONE_BODY, [0.0], [body[\"joints\"]]\n        toes = {toe: [body.get(toe)] for toe in TOES}\n    else:\n        return None, None\n    track = [None if points is None else _middle_on_ground(points[LEFT_HIP], points[RIGHT_HIP])\n             for points in joints]\n    return dict(role=\"scorer\", times=times, joints=joints, **toes, track=track), source\n\n\ndef _middle_on_ground(one: Point | None, other: Point | None) -> list[float] | None:\n    \"\"\"x and y of the middle of two points; None if one is not known.\"\"\"\n    if one is None or other is None:\n        return None\n    return [round((a + b) / 2, 3) for a, b in zip(one[:2], other[:2])]\n\n\ndef _ball_at_contact(ball: Event) -> Point | None:\n    \"\"\"Where the ball is at contact; None if it was not found there.\"\"\"\n    return (ball.get(\"contact\") or {}).get(\"position\")\n\n\ndef _ball_points(ball: Event) -> list[Answer]:\n    \"\"\"The measured places of the ball, in order of time. The one at contact is time 0.\"\"\"\n    at_contact = _ball_at_contact(ball)\n    points = [dict(t=0.0, xyz=at_contact, kind=\"measured\")] if at_contact else []\n    for point in ball.get(\"track\") or []:\n        if point.get(\"position\") and abs(point[\"t\"]) > AT_CONTACT:\n            points.append(dict(t=point[\"t\"], xyz=point[\"position\"], kind=\"measured\"))\n    return sorted(points, key=lambda point: point[\"t\"])\n\n\ndef _measure_scene(kicker: Answer | None, source: str | None, points: list[Answer],\n                   ball_at_contact: Point | None, view_count: int) -> Answer:\n    \"\"\"What can be said of the parts together: the time they cover, gaps, and foot to ball.\"\"\"\n    times = kicker[\"times\"] if kicker else []\n    gaps = [[before[\"t\"], after[\"t\"]] for before, after in zip(points, points[1:])\n            if after[\"t\"] - before[\"t\"] > LONGEST_STEP]\n    ankle_to_ball = None\n    if kicker and ball_at_contact:\n        ankle_to_ball = _ankle_nearest_to_ball(kicker, ball_at_contact)\n    return dict(kicker_from=source, views_with_camera=view_count,\n                starts_at=times[0] if times else None, ends_at=times[-1] if times else None,\n                ball_gaps_s=gaps, ankle_to_ball_at_contact=ankle_to_ball)\n\n\ndef _ankle_nearest_to_ball(kicker: Answer, ball_at_contact: Point) -> Answer | None:\n    \"\"\"Which ankle is nearer to the ball at contact, and how far; None if no ankle is known then.\"\"\"\n    nearest = int(np.argmin(np.abs(np.array(kicker[\"times\"]))))\n    joints = kicker[\"joints\"][nearest]\n    metres = {side: float(np.linalg.norm(np.array(joints[ankle]) - np.array(ball_at_contact)))\n              for side, ankle in ANKLES.items() if joints[ankle] is not None}\n    if not metres or abs(kicker[\"times\"][nearest]) >= NEAR_CONTACT:\n        return None\n    side = min(metres, key=metres.get)\n    return dict(ankle=side, metres=round(metres[side], 3))\n\n\ndef _describe_quality(motion: Event, body: Event, ball: Event, source: str | None,\n                      checks: Answer) -> Answer:\n    \"\"\"Verdicts and reasons of every part, for the page to show beside the scene.\"\"\"\n    launch = ball.get(\"launch\") or {}\n    miss_by_shot = {str(view[\"shot\"]): view.get(\"miss_cm\") for view in motion.get(\"views\") or []\n                    if view.get(\"used\")}\n    return dict(\n        note=\"No reference 3D exists: every number says how well the views agree, \"\n             \"not how right they are.\",\n        scorer=dict(_verdict_of(body if source == FROM_ONE_BODY else motion),\n                    peak_foot_speed=motion.get(\"peak_foot_speed\"), miss_cm_middle=miss_by_shot),\n        motion=_verdict_of(motion),\n        body_at_contact=_verdict_of(body),\n        ball_at_shot=dict(_verdict_of(ball), speed_ms=launch.get(\"speed_ms\"),\n                          show_speed=bool(launch.get(\"use\"))),\n        scene=checks)\n\n\ndef _verdict_of(event: Event) -> Answer:\n    \"\"\"The verdict of a step and the reasons for it.\"\"\"\n    return dict(verdict=event.get(\"verdict\"), why=event.get(\"why\") or [])\n",
+    "run_function_name": "run_combine",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "from roboflow_workflows.execution_engine.entities.base import WorkflowImageData, ImageParentMetadata"
+    ]
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": "CombineKick",
+   "name": "step",
+   "motion": "$inputs.motion",
+   "body": "$inputs.body",
+   "ball": "$inputs.ball",
+   "views": "$inputs.views",
+   "fps": "$inputs.fps"
+  }
+ ],
+ "outputs": [
+  {
+   "type": "JsonField",
+   "name": "scene",
+   "selector": "$steps.step.scene"
+  }
+ ]
+}

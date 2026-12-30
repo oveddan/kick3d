@@ -1,0 +1,56 @@
+/* The show page's look for live.html, on top of live.css: only with look=new in the address. */
+:root {
+  --bg: #120d1f; --panel: #1c1530; --line: #352a52; --ink: #f4f2ec; --dim: #aaa3bd; --off: #2a2142;
+  --hand: #e6bc18; --bad: #ff8a7a; --good: #9fe0b8;
+  --accent: #8033eb; --accent-light: #a874f5; /* --auto stays blue: it is the passer's colour, which live.js draws with */
+  --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+  --text: Barlow, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+body.live { font-family: var(--text); }
+
+/* titles and buttons: condensed capitals */
+#graph b, .live button, #drop strong, .card h2, .way b, #flash, .rating b, #scenesays b, #three-label { font-family: var(--display); letter-spacing: .01em; text-transform: uppercase; }
+#play, #playseq, #playscene { font-family: var(--text); }
+/* small letters stay as they are written */
+#flash small, #graph .state, #graph .tag, .picture { text-transform: none; letter-spacing: 0; }
+.card h2 span, .card h2 time { font-family: var(--text); text-transform: none; }
+#graph .state { font-family: var(--text); }
+/* numbers and tags: mono */
+.live #clock, #sceneclock b, .card time, .picture, .live #graph .tag { font-family: var(--mono); }
+.live #graph .tag { font-size: .84rem; font-weight: 500; letter-spacing: -.03em; }
+.live #clock { font-size: 3rem; }
+.card h2 { font-size: 2.2rem; } .card:is(:only-child, .line + :last-child):not(.line) h2 { font-size: 3.1rem; } #cards .line h2 { font-size: 1.65rem; } .lines .card h2 { font-size: 1.6rem; }
+.shotspeed b { font-family: var(--display); }
+.where code { font-family: var(--mono); letter-spacing: -.03em; }
+
+/* flat panels with small corners */
+.live button, .live select, .live input, #graph button, .live #frame, .live #view3d, #line, .card, #cameras, #verdict3d, .live .tile { border-radius: 4px; }
+#graph button { border-width: 1px; }
+#edges path { stroke: #6d5f92; } #edges marker path { fill: #6d5f92; }
+#graph .tag { border-color: #5a4b80; color: var(--dim); } 
+#graph .tag.workflow { border-color: var(--accent); color: #d3b8fa; } #graph .tag.ran { color: #120d1f; } #graph .running .tag.ran:is(.hosted, .model) { background: #fff; border-color: #fff; }
+#graph .running { background: var(--accent); color: #fff; } #graph .running .state { color: #fff; }
+#graph .running .tag:not(.ran) { color: #fff; border-color: #fff; }
+#graph .done { border-color: #4f7f66; }
+.live #view3d { background: #161026; }
+.live #flash, #scenetop, #scenebar, #scenenote { border-radius: 4px; background: #161026e6; }
+
+/* the drop field */
+#drop { border: 2px dashed var(--accent); border-radius: 6px; background: #161026f2; }
+#drop strong { font-size: 5.4rem; }
+#drop input, #drop button, #drop select { border: 1px solid #5a4b80; }
+#drop > div:first-of-type button { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* the cuts and the kicks, as a contact sheet */
+.shot { border-radius: 3px; background: #5a4b80; font-family: var(--mono); font-size: 1.2rem; }
+.shot.no { background: var(--off); color: #9087a8; }
+.shot.kick { background: var(--accent-light); color: #120d1f; }
+#flash.kick, #flash.cut { color: #c29af6; }
+#scan::after { background: linear-gradient(90deg, transparent, #a874f566); }
+.card.running { border-left-color: var(--accent-light); } .card time { color: var(--accent-light); }
+.live .tile { border-width: 2px; } .live .tile.kept { border-color: var(--accent-light); }
+.picture b, .picture i { background: #161026e0; }
+#scene [aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: #fff; }
+#over { background: #8033ebe6; color: #fff; }
+.way, .way em { font-family: var(--text); } .way { --named: 4.5rem; } .way b { letter-spacing: 0; font-size: 1.05rem; }

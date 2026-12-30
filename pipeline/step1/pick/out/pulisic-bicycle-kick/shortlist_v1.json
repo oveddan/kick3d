@@ -1,0 +1,454 @@
+{
+ "video_id": "pulisic-bicycle-kick",
+ "shot_source": "cuts",
+ "based_on": "model labels and measures (14 of 14 shots labelled)",
+ "shortlist": [
+  10
+ ],
+ "ranked": [
+  {
+   "n": 10,
+   "start": 3791,
+   "end": 4228,
+   "seconds": 7.3,
+   "motion": 0.0121,
+   "green": 0.637,
+   "line_count": 22.0,
+   "line_length": 5.09,
+   "measure_score": 1.0,
+   "models": {
+    "google/gemini-4-argon": {
+     "kind": "replay_main_action",
+     "shows_kick": true,
+     "framing": "wide",
+     "pitch_lines_visible": "many",
+     "main_player_visible_fraction": 0.67,
+     "contact_tile": 1,
+     "confidence": 0.95,
+     "reason": "In-goal camera replay showing the shot from the left, deflecting into the net.",
+     "shot": 10,
+     "sheet": "7a858f582c18"
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_kick": true,
+   "contact_frame": 3827,
+   "score": 0.925,
+   "in_shortlist": true
+  },
+  {
+   "n": 0,
+   "start": 0,
+   "end": 523,
+   "seconds": 8.73,
+   "motion": 0.0039,
+   "green": 0.574,
+   "line_count": 8.0,
+   "line_length": 1.94,
+   "measure_score": 1.0,
+   "models": {
+    "google/gemini-4-argon": {
+     "kind": "other_action",
+     "shows_kick": false,
+     "framing": "wide",
+     "pitch_lines_visible": "many",
+     "main_player_visible_fraction": 1.0,
+     "contact_tile": null,
+     "confidence": 0.9,
+     "reason": "Live broadcast angle of an earlier attacking attempt from the right side that is blocked/cleared, before the actual goal from the left.",
+     "shot": 0,
+     "sheet": "6b84956be269"
+    }
+   },
+   "kind": "other_action",
+   "shows_kick": false,
+   "contact_frame": null,
+   "score": 0.449,
+   "in_shortlist": false
+  },
+  {
+   "n": 8,
+   "start": 2802,
+   "end": 3356,
+   "seconds": 9.25,
+   "motion": 0.0027,
+   "green": 0.745,
+   "line_count": 7.0,
+   "line_length": 1.73,
+   "measure_score": 1.0,
+   "models": {
+    "google/gemini-4-argon": {
+     "kind": "other_action",
+     "shows_kick": false,
+     "framing": "wide",
+     "pitch_lines_visible": "many",
+     "main_player_visible_fraction": 1.0,
+     "contact_tile": null,
+     "confidence": 0.95,
+     "reason": "Wide shot of a different attack ending in an overhead kick that does not result in a goal.",
+     "shot": 8,
+     "sheet": "a37018596b43"
+    }
+   },
+   "kind": "other_action",
+   "shows_kick": false,
+   "contact_frame": null,
+   "score": 0.442,
+   "in_shortlist": false
+  },
+  {
+   "n": 11,
+   "start": 4229,
+   "end": 4584,
+   "seconds": 5.93,
+   "motion": 0.0225,
+   "green": 0.515,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.75,
+   "models": {
+    "google/gemini-4-argon": {
+     "kind": "other_action",
+     "shows_kick": false,
+     "framing": "medium",
+     "pitch_lines_visible": "few",
+     "main_player_visible_fraction": 1.0,
+     "contact_tile": null,
+     "confidence": 0.9,
+     "reason": "Pulisic (#10) attempts an overhead bicycle kick and lands on the grass, which does not match the described goal deflection.",
+     "shot": 11,
+     "sheet": "fb8f675c4c65"
+    }
+   },
+   "kind": "other_action",
+   "shows_kick": false,
+   "contact_frame": null,
+   "score": 0.411,
+   "in_shortlist": false
+  },
+  {
+   "n": 7,
+   "start": 1884,
+   "end": 2801,
+   "seconds": 15.3,
+   "motion": 0.0208,
+   "green": 0.501,
+   "line_count": 3.0,
+   "line_length": 0.55,
+   "measure_score": 0.887,
+   "models": {
+    "google/gemini-4-argon": {
+     "kind": "other_action",
+     "shows_kick": false,
+     "framing": "wide",
+     "pitch_lines_visible": "many",
+     "main_player_visible_fraction": 0.67,
+     "contact_tile": null,
+     "confidence": 0.9,
+     "reason": "Attack comes down the right wing with a cross that goes wide or over in tile 6, not the main goal from the left box.",
+     "shot": 7,
+     "sheet": "eae43e35725e"
+    }
+   },
+   "kind": "other_action",
+   "shows_kick": false,
+   "contact_frame": null,
+   "score": 0.381,
+   "in_shortlist": false
+  },
+  {
+   "n": 9,
+   "start": 3357,
+   "end": 3790,
+   "seconds": 7.23,
+   "motion": 0.0315,
+   "green": 0.341,
+   "line_count": 1.0,
+   "line_length": 0.27,
+   "measure_score": 0.643,
+   "models": {
+    "google/gemini-4-argon": {
+     "kind": "other_action",
+     "shows_kick": false,
+     "framing": "medium",
+     "pitch_lines_visible": "few",
+     "main_player_visible_fraction": 0.67,
+     "contact_tile": null,
+     "confidence": 0.9,
+     "reason": "Play is on the right side of the box and does not result in the described goal from the left side.",
+     "shot": 9,
+     "sheet": "aa40791c25d8"
+    }
+   },
+   "kind": "other_action",
+   "shows_kick": false,
+   "contact_frame": null,
+   "score": 0.345,
+   "in_shortlist": false
+  },
+  {
+   "n": 2,
+   "start": 880,
+   "end": 1204,
+   "seconds": 5.42,
+   "motion": 0.0297,
+   "green": 0.087,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.296,
+   "models": {
+    "google/gemini-4-argon": {
+     "kind": "celebration",
+     "shows_kick": false,
+     "framing": "medium",
+     "pitch_lines_visible": "few",
+     "main_player_visible_fraction": 1.0,
+     "contact_tile": null,
+     "confidence": 0.95,
+     "reason": "USA players hugging in a group celebration on the sideline after the goal.",
+     "shot": 2,
+     "sheet": "09a0bb42b173"
+    }
+   },
+   "kind": "celebration",
+   "shows_kick": false,
+   "contact_frame": null,
+   "score": 0.263,
+   "in_shortlist": false
+  },
+  {
+   "n": 1,
+   "start": 524,
+   "end": 879,
+   "seconds": 5.93,
+   "motion": 0.0576,
+   "green": 0.1,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.31,
+   "models": {
+    "google/gemini-4-argon": {
+     "kind": "celebration",
+     "shows_kick": false,
+     "framing": "medium",
+     "pitch_lines_visible": "few",
+     "main_player_visible_fraction": 1.0,
+     "contact_tile": null,
+     "confidence": 0.99,
+     "reason": "Pulisic (#10) is running and celebrating with teammates near the corner flag.",
+     "shot": 1,
+     "sheet": "da8d4feb8055"
+    }
+   },
+   "kind": "celebration",
+   "shows_kick": false,
+   "contact_frame": null,
+   "score": 0.257,
+   "in_shortlist": false
+  },
+  {
+   "n": 5,
+   "start": 1524,
+   "end": 1845,
+   "seconds": 5.37,
+   "motion": 0.0216,
+   "green": 0.049,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.254,
+   "models": {
+    "google/gemini-4-argon": {
+     "kind": "celebration",
+     "shows_kick": false,
+     "framing": "tight",
+     "pitch_lines_visible": "few",
+     "main_player_visible_fraction": 1.0,
+     "contact_tile": null,
+     "confidence": 0.99,
+     "reason": "Close-up of USA players hugging and celebrating with Pulisic (#10) after the goal.",
+     "shot": 5,
+     "sheet": "b6af688e2352"
+    }
+   },
+   "kind": "celebration",
+   "shows_kick": false,
+   "contact_frame": null,
+   "score": 0.249,
+   "in_shortlist": false
+  },
+  {
+   "n": 12,
+   "start": 4585,
+   "end": 4945,
+   "seconds": 6.02,
+   "motion": 0.0179,
+   "green": 0.001,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.201,
+   "models": {
+    "google/gemini-4-argon": {
+     "kind": "celebration",
+     "shows_kick": false,
+     "framing": "tight",
+     "pitch_lines_visible": "none",
+     "main_player_visible_fraction": 1.0,
+     "contact_tile": null,
+     "confidence": 0.98,
+     "reason": "Close-up of Pulisic (#10) hugging teammates in celebration after scoring the goal.",
+     "shot": 12,
+     "sheet": "8a3b254d7c3b"
+    }
+   },
+   "kind": "celebration",
+   "shows_kick": false,
+   "contact_frame": null,
+   "score": 0.243,
+   "in_shortlist": false
+  },
+  {
+   "n": 4,
+   "start": 1380,
+   "end": 1523,
+   "seconds": 2.4,
+   "motion": 0.0367,
+   "green": 0.0,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.16,
+   "models": {
+    "google/gemini-4-argon": {
+     "kind": "other",
+     "shows_kick": false,
+     "framing": "tight",
+     "pitch_lines_visible": "none",
+     "main_player_visible_fraction": 0.0,
+     "contact_tile": null,
+     "confidence": 0.95,
+     "reason": "Close-up reaction shot of the goalkeeper in orange after conceding the goal.",
+     "shot": 4,
+     "sheet": "363364880a1b"
+    }
+   },
+   "kind": "other",
+   "shows_kick": false,
+   "contact_frame": null,
+   "score": 0.136,
+   "in_shortlist": false
+  },
+  {
+   "n": 3,
+   "start": 1205,
+   "end": 1379,
+   "seconds": 2.92,
+   "motion": 0.0165,
+   "green": 0.003,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.198,
+   "models": {
+    "google/gemini-4-argon": {
+     "kind": "crowd_bench",
+     "shows_kick": false,
+     "framing": "medium",
+     "pitch_lines_visible": "none",
+     "main_player_visible_fraction": 0.0,
+     "contact_tile": null,
+     "confidence": 1.0,
+     "reason": "The shot shows USA fans celebrating in the stands waving American flags.",
+     "shot": 3,
+     "sheet": "60c46d0491f1"
+    }
+   },
+   "kind": "crowd_bench",
+   "shows_kick": false,
+   "contact_frame": null,
+   "score": 0.049,
+   "in_shortlist": false
+  },
+  {
+   "n": 13,
+   "start": 4946,
+   "end": 5309,
+   "seconds": 6.07,
+   "motion": 0.0094,
+   "green": 0.001,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.201,
+   "models": {
+    "google/gemini-4-argon": {
+     "kind": "crowd_bench",
+     "shows_kick": false,
+     "framing": "medium",
+     "pitch_lines_visible": "none",
+     "main_player_visible_fraction": 0.0,
+     "contact_tile": null,
+     "confidence": 1.0,
+     "reason": "Shows spectators in the stands celebrating the goal.",
+     "shot": 13,
+     "sheet": "88cf319edc5a"
+    }
+   },
+   "kind": "crowd_bench",
+   "shows_kick": false,
+   "contact_frame": null,
+   "score": 0.049,
+   "in_shortlist": false
+  },
+  {
+   "n": 6,
+   "start": 1846,
+   "end": 1883,
+   "seconds": 0.63,
+   "motion": 0.0423,
+   "green": 0.017,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.061,
+   "models": {
+    "google/gemini-4-argon": {
+     "kind": "graphic",
+     "shows_kick": false,
+     "framing": "tight",
+     "pitch_lines_visible": "none",
+     "main_player_visible_fraction": 0,
+     "contact_tile": null,
+     "confidence": 1.0,
+     "reason": "Full-screen USA Soccer transition graphic.",
+     "shot": 6,
+     "sheet": "b60de6a30801"
+    }
+   },
+   "kind": "graphic",
+   "shows_kick": false,
+   "contact_frame": null,
+   "score": 0.009,
+   "in_shortlist": false
+  }
+ ],
+ "evaluation": {
+  "true_shots": 5,
+  "found": 1,
+  "recall": 0.2,
+  "missed_contacts": [
+   273,
+   2664,
+   3206,
+   3654
+  ],
+  "shortlisted": 1,
+  "false_candidates": 0,
+  "false_shots": [],
+  "contact_errors": [
+   {
+    "shot": 10,
+    "true": 3912,
+    "guess": 3827,
+    "error": -85
+   }
+  ],
+  "median_abs_contact_error_frames": 85.0,
+  "truth": "built-in known list"
+ }
+}

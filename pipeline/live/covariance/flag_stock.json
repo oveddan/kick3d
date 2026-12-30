@@ -1,0 +1,142 @@
+{
+ "model": "STOCK RF-DETR, local",
+ "limit": "spread over 7.7 % of his height (10 cm)",
+ "bad": "more than 10 % of his height off",
+ "36 hand-marked pictures, ankles": {
+  "joints": 69,
+  "bad": 42,
+  "flagged": 22,
+  "bad_among_flagged_by_spread": 21,
+  "bad_among_as_many_by_confidence": 21,
+  "wrong_leg": 31,
+  "wrong_leg_flagged": 14
+ },
+ "person-checked pictures, 12 joints": {
+  "joints": 633,
+  "bad": 161,
+  "flagged": 74,
+  "bad_among_flagged_by_spread": 59,
+  "bad_among_as_many_by_confidence": 44,
+  "wrong_leg": 104,
+  "wrong_leg_flagged": 22
+ },
+ "of these Lamine Yamal": {
+  "joints": 293,
+  "bad": 27,
+  "flagged": 16,
+  "bad_among_flagged_by_spread": 10,
+  "bad_among_as_many_by_confidence": 5,
+  "wrong_leg": 20,
+  "wrong_leg_flagged": 3
+ },
+ "contact, pulisic": {
+  "joints_both_have": 10,
+  "plain_middle_cm": 12.7,
+  "drop_middle_cm": 14.0,
+  "joint_by_joint": {
+   "left_shoulder": [
+    6,
+    7
+   ],
+   "right_shoulder": [
+    13,
+    9
+   ],
+   "left_elbow": [
+    4,
+    6
+   ],
+   "right_elbow": [
+    30,
+    217
+   ],
+   "left_wrist": [
+    4,
+    5
+   ],
+   "right_wrist": [
+    42,
+    214
+   ],
+   "left_hip": [
+    13,
+    16
+   ],
+   "right_hip": [
+    8,
+    12
+   ],
+   "left_knee": [
+    22,
+    null
+   ],
+   "right_knee": [
+    59,
+    51
+   ],
+   "left_ankle": [
+    27,
+    null
+   ],
+   "right_ankle": [
+    97,
+    138
+   ]
+  }
+ },
+ "contact, pulisic-hand": {
+  "joints_both_have": 8,
+  "plain_middle_cm": 6.7,
+  "drop_middle_cm": 4.1,
+  "joint_by_joint": {
+   "left_shoulder": [
+    4,
+    3
+   ],
+   "right_shoulder": [
+    7,
+    5
+   ],
+   "left_elbow": [
+    3,
+    2
+   ],
+   "right_elbow": [
+    23,
+    null
+   ],
+   "left_wrist": [
+    2,
+    2
+   ],
+   "right_wrist": [
+    41,
+    null
+   ],
+   "left_hip": [
+    16,
+    14
+   ],
+   "right_hip": [
+    8,
+    5
+   ],
+   "left_knee": [
+    7,
+    10
+   ],
+   "right_knee": [
+    57,
+    null
+   ],
+   "left_ankle": [
+    35,
+    3
+   ],
+   "right_ankle": [
+    86,
+    null
+   ]
+  }
+ }
+}

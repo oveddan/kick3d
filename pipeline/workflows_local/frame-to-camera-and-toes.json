@@ -1,0 +1,160 @@
+{
+ "version": "1.0",
+ "inputs": [
+  {
+   "type": "WorkflowParameter",
+   "name": "path"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "frame"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "kicker_box"
+  }
+ ],
+ "dynamic_blocks_definitions": [
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "GrabFrame",
+    "description": "One frame of a video file, by number.",
+    "inputs": {
+     "path": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter"
+      ]
+     },
+     "frame": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter"
+      ]
+     }
+    },
+    "outputs": {
+     "picture": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "image"
+      ]
+     }
+    }
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "\ndef grab_frame(self, path, frame):\n    import finish\n    im = finish.stored_video(path).grab([int(frame)])[int(frame)]\n    return {\"picture\": WorkflowImageData(parent_metadata=ImageParentMetadata(parent_id=\"frame_%d\" % frame), numpy_image=im)}\n",
+    "run_function_name": "grab_frame",
+    "imports": [
+     "from roboflow_workflows.execution_engine.entities.base import WorkflowImageData, ImageParentMetadata"
+    ]
+   }
+  },
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "FindCamera",
+    "description": "The camera of one picture.",
+    "inputs": {
+     "picture": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_image",
+       "step_output_image"
+      ]
+     }
+    },
+    "outputs": {
+     "camera": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "dictionary"
+      ]
+     }
+    }
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "\ndef find_camera(self, picture):\n    \"\"\"Both PnLCalib networks (weights on this disk, loaded once a process) and our solver: the first of the live chain's three ways.\"\"\"\n    import time\n    import cv2, nets, solve\n    t = time.time(); nets.load(); u = time.time()\n    im = picture.numpy_image\n    seen = nets.look(im if im.shape[:2] == (1080, 1920) else cv2.resize(im, (1920, 1080)))\n    w = time.time()\n    r = solve.solve(\"learned\", im, seen)\n    return {\"camera\": dict(r, load_s=round(u - t, 2), networks_s=round(w - u, 2), solve_s=round(time.time() - w, 2))}\n",
+    "run_function_name": "find_camera",
+    "imports": [
+     "from roboflow_workflows.execution_engine.entities.base import WorkflowImageData, ImageParentMetadata"
+    ]
+   }
+  },
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "JointsAndToes",
+    "description": "The kicker's 17 joints and two toes.",
+    "inputs": {
+     "picture": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_image",
+       "step_output_image"
+      ]
+     },
+     "kicker_box": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter"
+      ]
+     }
+    },
+    "outputs": {
+     "kicker": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "dictionary"
+      ]
+     }
+    }
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "\ndef joints_and_toes(self, picture, kicker_box):\n    \"\"\"ViTPose on this machine (port 8782), asked as the live chain asks it.\"\"\"\n    import joints\n    im = picture.numpy_image\n    best = joints.look_vitpose(im, kicker_box)[\"people\"][0]\n    toe, sure = joints.own_toes(best[\"xy\"], best[\"conf\"], joints.toes([(im, kicker_box, best[\"turn\"])])[0])\n    return {\"kicker\": dict(xy=best[\"xy\"].tolist(), conf=best[\"conf\"].tolist(), score=best[\"score\"], turn=best[\"turn\"], toes=[None if t[0] != t[0] else t.tolist() for t in toe], toe_conf=sure.tolist())}\n",
+    "run_function_name": "joints_and_toes",
+    "imports": [
+     "from roboflow_workflows.execution_engine.entities.base import WorkflowImageData, ImageParentMetadata"
+    ]
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": "GrabFrame",
+   "name": "grab",
+   "path": "$inputs.path",
+   "frame": "$inputs.frame"
+  },
+  {
+   "type": "FindCamera",
+   "name": "camera",
+   "picture": "$steps.grab.picture"
+  },
+  {
+   "type": "JointsAndToes",
+   "name": "joints",
+   "picture": "$steps.grab.picture",
+   "kicker_box": "$inputs.kicker_box"
+  }
+ ],
+ "outputs": [
+  {
+   "type": "JsonField",
+   "name": "camera",
+   "selector": "$steps.camera.camera"
+  },
+  {
+   "type": "JsonField",
+   "name": "kicker",
+   "selector": "$steps.joints.kicker"
+  }
+ ]
+}

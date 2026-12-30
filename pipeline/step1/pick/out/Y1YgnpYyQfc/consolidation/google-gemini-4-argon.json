@@ -1,0 +1,219 @@
+{
+ "clusters": [
+  {
+   "id": 1,
+   "shots": [
+    1,
+    2,
+    3,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    22,
+    23
+   ],
+   "action": "Brazil #20 crosses from the left wing to #9 who controls the ball high and scores an acrobatic bicycle kick."
+  }
+ ],
+ "main_cluster": 1,
+ "main_action": "Brazil #20 crosses from the left wing to #9 who controls the ball high and scores an acrobatic bicycle kick.",
+ "main_shots": [
+  1,
+  2,
+  3,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  22,
+  23
+ ],
+ "shots": {
+  "0": {
+   "kind": "graphic",
+   "shows_main_action": false,
+   "confidence": 1.0,
+   "reason": "Broadcast transition graphic with Fox Sports logo."
+  },
+  "1": {
+   "kind": "live",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Live wide shot of the build-up along the left wing."
+  },
+  "2": {
+   "kind": "live",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Live medium shot of the winger dribbling just before the cross."
+  },
+  "3": {
+   "kind": "live",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Live wide shot of the cross and bicycle kick goal."
+  },
+  "4": {
+   "kind": "celebration",
+   "shows_main_action": false,
+   "confidence": 1.0,
+   "reason": "Close-up of #9 running to celebrate after scoring."
+  },
+  "5": {
+   "kind": "celebration",
+   "shows_main_action": false,
+   "confidence": 1.0,
+   "reason": "Close-up of #9 celebrating as he runs toward the touchline."
+  },
+  "6": {
+   "kind": "celebration",
+   "shows_main_action": false,
+   "confidence": 1.0,
+   "reason": "Goalscorer slides on knees and is mobbed by teammates."
+  },
+  "7": {
+   "kind": "celebration",
+   "shows_main_action": false,
+   "confidence": 1.0,
+   "reason": "Tight shot of Brazil players hugging in celebration."
+  },
+  "8": {
+   "kind": "crowd_bench",
+   "shows_main_action": false,
+   "confidence": 1.0,
+   "reason": "Close-up of the manager on the touchline."
+  },
+  "9": {
+   "kind": "crowd_bench",
+   "shows_main_action": false,
+   "confidence": 1.0,
+   "reason": "Wide shot of cheering Brazil fans in the stands."
+  },
+  "10": {
+   "kind": "celebration",
+   "shows_main_action": false,
+   "confidence": 1.0,
+   "reason": "Wide shot of players celebrating near the corner flag."
+  },
+  "11": {
+   "kind": "crowd_bench",
+   "shows_main_action": false,
+   "confidence": 1.0,
+   "reason": "Fans celebrating in the stands."
+  },
+  "12": {
+   "kind": "crowd_bench",
+   "shows_main_action": false,
+   "confidence": 1.0,
+   "reason": "Fans celebrating in the stands with a replica trophy."
+  },
+  "13": {
+   "kind": "celebration",
+   "shows_main_action": false,
+   "confidence": 1.0,
+   "reason": "Tight shot of players hugging in celebration."
+  },
+  "14": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Slow-motion replay of the cross from #20 and bicycle kick goal."
+  },
+  "15": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Slow-motion replay from field level showing the bicycle kick goal."
+  },
+  "16": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 0.95,
+   "reason": "Close-up replay of the outside-of-the-foot cross by #20 against red #2."
+  },
+  "17": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Slow-motion replay of #9's touch and bicycle kick goal."
+  },
+  "18": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "High overhead angle replay of the bicycle kick goal."
+  },
+  "19": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Reverse angle replay of #9 executing the bicycle kick."
+  },
+  "20": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "High angle replay behind the attack showing the cross and bicycle kick."
+  },
+  "21": {
+   "kind": "celebration",
+   "shows_main_action": false,
+   "confidence": 1.0,
+   "reason": "Slow-motion replay of #9's immediate post-goal celebration."
+  },
+  "22": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Field-level replay of the bicycle kick going into the net."
+  },
+  "23": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Low-angle close replay of #9's bicycle kick behind red defenders."
+  },
+  "24": {
+   "kind": "crowd_bench",
+   "shows_main_action": false,
+   "confidence": 1.0,
+   "reason": "Close-up of amazed fan reacting in the stands."
+  }
+ },
+ "model": "google/gemini-4-argon",
+ "input": "7b2aa72601f9",
+ "ranges": {
+  "0": "0-80",
+  "1": "81-273",
+  "2": "274-306",
+  "3": "307-441",
+  "4": "442-486",
+  "5": "487-538",
+  "6": "539-701",
+  "7": "702-773",
+  "8": "774-859",
+  "9": "860-943",
+  "10": "944-1171",
+  "11": "1172-1224",
+  "12": "1225-1285",
+  "13": "1286-1380",
+  "14": "1381-1833",
+  "15": "1834-2085",
+  "16": "2086-2221",
+  "17": "2233-2426",
+  "18": "2427-2555",
+  "19": "2556-2692",
+  "20": "2693-2918",
+  "21": "2919-3035",
+  "22": "3036-3173",
+  "23": "3174-3440",
+  "24": "3441-3564"
+ }
+}

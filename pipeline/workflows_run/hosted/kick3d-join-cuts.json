@@ -1,0 +1,85 @@
+{
+ "version": "1.0",
+ "inputs": [
+  {
+   "type": "WorkflowParameter",
+   "name": "candidates"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "fps"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "frames"
+  }
+ ],
+ "dynamic_blocks_definitions": [
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "JoinCuts",
+    "description": "The cuts of all pieces put together into shots.",
+    "inputs": {
+     "candidates": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "fps": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "frames": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     }
+    },
+    "outputs": {
+     "shots": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "list_of_values"
+      ]
+     }
+    },
+    "accepts_empty_values": true
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "import base64\n\n\nfrom typing import Any\n\n\nimport cv2\n\n\nimport numpy as np\n\n\nfrom numpy.typing import NDArray\n\n\nAnswer = dict[str, Any]\n\n\nSHORTEST_SHOT = 0.2\n\n\nFEWEST_PICTURES_IN_SHOT = 3\n\n\ndef run_join_cuts(self, candidates: list[list[Any]], fps: float, frames: int) -> Answer:\n    \"\"\"The cuts of all pieces -> shots, each [first frame, last frame, how it begins].\n\n    A cut too soon after the one before is left out (cuts_cloud/run_cloud.py `merge`).\n    candidates: [frame, kind], in any order. frames: in the whole video.\n    \"\"\"\n    shortest = max(FEWEST_PICTURES_IN_SHOT, int(round(SHORTEST_SHOT * fps)))\n    starts = [[0, \"start\"]]\n    for frame, kind in sorted([int(frame), kind] for frame, kind in candidates):\n        if frame - starts[-1][0] >= shortest:\n            starts.append([frame, kind])\n    ends = [frame - 1 for frame, _ in starts[1:]] + [frames - 1]\n    return {\"shots\": [[first, last, kind] for (first, kind), last in zip(starts, ends)]}\n",
+    "run_function_name": "run_join_cuts",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "from roboflow_workflows.execution_engine.entities.base import WorkflowImageData, ImageParentMetadata"
+    ]
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": "JoinCuts",
+   "name": "step",
+   "candidates": "$inputs.candidates",
+   "fps": "$inputs.fps",
+   "frames": "$inputs.frames"
+  }
+ ],
+ "outputs": [
+  {
+   "type": "JsonField",
+   "name": "shots",
+   "selector": "$steps.step.shots"
+  }
+ ]
+}

@@ -1,0 +1,1687 @@
+{
+ "mode": "sandbox",
+ "size": "160",
+ "videos": {
+  "4ow3pfN9g88": {
+   "seconds": 15.2,
+   "frames": 7519,
+   "fps": 50.0,
+   "requests": 38,
+   "sent_mb": 82.0,
+   "decode_seconds": 11.3,
+   "workflow_seconds": 3.9,
+   "slowest_request_seconds": 0.11,
+   "transitions": [
+    {
+     "first": 536,
+     "last": 536,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 1256,
+     "last": 1256,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 1613,
+     "last": 1613,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 1897,
+     "last": 1897,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 2166,
+     "last": 2166,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 2521,
+     "last": 2521,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 3031,
+     "last": 3031,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 3274,
+     "last": 3274,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 4038,
+     "last": 4038,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 4424,
+     "last": 4424,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 4667,
+     "last": 4667,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 5438,
+     "last": 5438,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 5681,
+     "last": 5681,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 6296,
+     "last": 6296,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 6775,
+     "last": 6775,
+     "type": "dissolve",
+     "score": null
+    }
+   ],
+   "score": {
+    "tp": 15,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tolerance_frames": 4,
+    "per_type": {
+     "cut": {
+      "labelled": 14,
+      "found": 14
+     },
+     "sting": {
+      "labelled": 1,
+      "found": 1
+     }
+    },
+    "cut_boundary_errors": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "misses": [],
+    "false_alarms": []
+   },
+   "against_standalone": {
+    "only_workflow": [],
+    "only_standalone": []
+   }
+  },
+  "6VGnwUTpIVg": {
+   "seconds": 5.5,
+   "frames": 4269,
+   "fps": 25.0,
+   "requests": 22,
+   "sent_mb": 51.0,
+   "decode_seconds": 3.2,
+   "workflow_seconds": 2.2,
+   "slowest_request_seconds": 0.11,
+   "transitions": [
+    {
+     "first": 197,
+     "last": 197,
+     "type": "dissolve",
+     "score": null
+    },
+    {
+     "first": 259,
+     "last": 259,
+     "type": "dissolve",
+     "score": null
+    },
+    {
+     "first": 1069,
+     "last": 1069,
+     "type": "dissolve",
+     "score": null
+    },
+    {
+     "first": 1270,
+     "last": 1270,
+     "type": "dissolve",
+     "score": null
+    },
+    {
+     "first": 1616,
+     "last": 1616,
+     "type": "dissolve",
+     "score": null
+    },
+    {
+     "first": 2032,
+     "last": 2032,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 2146,
+     "last": 2146,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 2158,
+     "last": 2158,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 2189,
+     "last": 2189,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 2197,
+     "last": 2197,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 2232,
+     "last": 2232,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 2301,
+     "last": 2301,
+     "type": "dissolve",
+     "score": null
+    },
+    {
+     "first": 2567,
+     "last": 2567,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 2780,
+     "last": 2780,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 2788,
+     "last": 2788,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 2864,
+     "last": 2864,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 2898,
+     "last": 2898,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 2988,
+     "last": 2988,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 3458,
+     "last": 3458,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 3872,
+     "last": 3872,
+     "type": "dissolve",
+     "score": null
+    },
+    {
+     "first": 3997,
+     "last": 3997,
+     "type": "dissolve",
+     "score": null
+    },
+    {
+     "first": 4031,
+     "last": 4031,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 4121,
+     "last": 4121,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 4244,
+     "last": 4244,
+     "type": "dissolve",
+     "score": null
+    }
+   ],
+   "score": {
+    "tp": 17,
+    "fp": 7,
+    "fn": 5,
+    "precision": 0.7083333333333334,
+    "recall": 0.7727272727272727,
+    "f1": 0.7391304347826086,
+    "tolerance_frames": 2,
+    "per_type": {
+     "other": {
+      "labelled": 2,
+      "found": 1
+     },
+     "dissolve": {
+      "labelled": 20,
+      "found": 16
+     }
+    },
+    "cut_boundary_errors": [],
+    "misses": [
+     {
+      "type": "other",
+      "first": 0,
+      "last": 33
+     },
+     {
+      "type": "dissolve",
+      "first": 787,
+      "last": 790
+     },
+     {
+      "type": "dissolve",
+      "first": 989,
+      "last": 992
+     },
+     {
+      "type": "dissolve",
+      "first": 3637,
+      "last": 3640
+     },
+     {
+      "type": "dissolve",
+      "first": 3944,
+      "last": 3947
+     }
+    ],
+    "false_alarms": [
+     {
+      "type": "cut",
+      "first": 2146,
+      "last": 2146,
+      "score": null
+     },
+     {
+      "type": "cut",
+      "first": 2158,
+      "last": 2158,
+      "score": null
+     },
+     {
+      "type": "cut",
+      "first": 2189,
+      "last": 2189,
+      "score": null
+     },
+     {
+      "type": "cut",
+      "first": 2197,
+      "last": 2197,
+      "score": null
+     },
+     {
+      "type": "cut",
+      "first": 2788,
+      "last": 2788,
+      "score": null
+     },
+     {
+      "type": "cut",
+      "first": 2864,
+      "last": 2864,
+      "score": null
+     },
+     {
+      "type": "cut",
+      "first": 2898,
+      "last": 2898,
+      "score": null
+     }
+    ]
+   },
+   "against_standalone": {
+    "only_workflow": [
+     [
+      259,
+      259,
+      "dissolve"
+     ],
+     [
+      2898,
+      2898,
+      "cut"
+     ]
+    ],
+    "only_standalone": [
+     [
+      260,
+      260,
+      "dissolve"
+     ],
+     [
+      2897,
+      2897,
+      "cut"
+     ]
+    ]
+   }
+  },
+  "Nt8198a0acA": {
+   "seconds": 7.3,
+   "frames": 3699,
+   "fps": 25.0,
+   "requests": 19,
+   "sent_mb": 39.6,
+   "decode_seconds": 5.4,
+   "workflow_seconds": 1.9,
+   "slowest_request_seconds": 0.11,
+   "transitions": [
+    {
+     "first": 506,
+     "last": 506,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 578,
+     "last": 578,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 947,
+     "last": 947,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 1228,
+     "last": 1228,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 1514,
+     "last": 1514,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 1934,
+     "last": 1934,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 2571,
+     "last": 2571,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 2859,
+     "last": 2859,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 3099,
+     "last": 3099,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 3354,
+     "last": 3354,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 3390,
+     "last": 3390,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 3436,
+     "last": 3436,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 3515,
+     "last": 3515,
+     "type": "cut",
+     "score": null
+    }
+   ],
+   "score": {
+    "tp": 13,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tolerance_frames": 2,
+    "per_type": {
+     "cut": {
+      "labelled": 13,
+      "found": 13
+     }
+    },
+    "cut_boundary_errors": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "misses": [],
+    "false_alarms": []
+   },
+   "against_standalone": {
+    "only_workflow": [],
+    "only_standalone": []
+   }
+  },
+  "PfofPAS4M2I": {
+   "seconds": 8.0,
+   "frames": 3687,
+   "fps": 59.94005994005994,
+   "requests": 19,
+   "sent_mb": 49.7,
+   "decode_seconds": 5.8,
+   "workflow_seconds": 2.2,
+   "slowest_request_seconds": 0.19,
+   "transitions": [
+    {
+     "first": 670,
+     "last": 670,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 1630,
+     "last": 1630,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 1875,
+     "last": 1875,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 2070,
+     "last": 2070,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 2505,
+     "last": 2505,
+     "type": "dissolve",
+     "score": null
+    },
+    {
+     "first": 2704,
+     "last": 2704,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 3033,
+     "last": 3033,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 3279,
+     "last": 3279,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 3398,
+     "last": 3398,
+     "type": "dissolve",
+     "score": null
+    },
+    {
+     "first": 3439,
+     "last": 3439,
+     "type": "cut",
+     "score": null
+    }
+   ],
+   "score": {
+    "tp": 9,
+    "fp": 1,
+    "fn": 2,
+    "precision": 0.9,
+    "recall": 0.8181818181818182,
+    "f1": 0.8571428571428571,
+    "tolerance_frames": 5,
+    "per_type": {
+     "cut": {
+      "labelled": 10,
+      "found": 8
+     },
+     "dissolve": {
+      "labelled": 1,
+      "found": 1
+     }
+    },
+    "cut_boundary_errors": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "misses": [
+     {
+      "type": "cut",
+      "first": 1075,
+      "last": 1075
+     },
+     {
+      "type": "cut",
+      "first": 1432,
+      "last": 1432
+     }
+    ],
+    "false_alarms": [
+     {
+      "type": "dissolve",
+      "first": 3398,
+      "last": 3398,
+      "score": null
+     }
+    ]
+   },
+   "against_standalone": {
+    "only_workflow": [
+     [
+      2505,
+      2505,
+      "dissolve"
+     ],
+     [
+      3398,
+      3398,
+      "dissolve"
+     ]
+    ],
+    "only_standalone": [
+     [
+      2504,
+      2504,
+      "dissolve"
+     ],
+     [
+      3399,
+      3399,
+      "dissolve"
+     ]
+    ]
+   }
+  },
+  "Y1YgnpYyQfc": {
+   "seconds": 4.3,
+   "frames": 3565,
+   "fps": 29.97002997002997,
+   "requests": 18,
+   "sent_mb": 49.0,
+   "decode_seconds": 2.4,
+   "workflow_seconds": 1.9,
+   "slowest_request_seconds": 0.11,
+   "transitions": [
+    {
+     "first": 81,
+     "last": 81,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 274,
+     "last": 274,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 307,
+     "last": 307,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 442,
+     "last": 442,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 452,
+     "last": 452,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 487,
+     "last": 487,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 539,
+     "last": 539,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 702,
+     "last": 702,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 774,
+     "last": 774,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 860,
+     "last": 860,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 944,
+     "last": 944,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 1172,
+     "last": 1172,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 1225,
+     "last": 1225,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 1286,
+     "last": 1286,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 1381,
+     "last": 1381,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 1834,
+     "last": 1834,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 2086,
+     "last": 2086,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 2225,
+     "last": 2225,
+     "type": "dissolve",
+     "score": null
+    },
+    {
+     "first": 2427,
+     "last": 2427,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 2556,
+     "last": 2556,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 2693,
+     "last": 2693,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 2919,
+     "last": 2919,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 3036,
+     "last": 3036,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 3174,
+     "last": 3174,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 3441,
+     "last": 3441,
+     "type": "cut",
+     "score": null
+    }
+   ],
+   "score": {
+    "tp": 24,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.96,
+    "recall": 1.0,
+    "f1": 0.9795918367346939,
+    "tolerance_frames": 2,
+    "per_type": {
+     "cut": {
+      "labelled": 23,
+      "found": 23
+     },
+     "dissolve": {
+      "labelled": 1,
+      "found": 1
+     }
+    },
+    "cut_boundary_errors": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "misses": [],
+    "false_alarms": [
+     {
+      "type": "cut",
+      "first": 452,
+      "last": 452,
+      "score": null
+     }
+    ]
+   },
+   "against_standalone": {
+    "only_workflow": [],
+    "only_standalone": []
+   }
+  },
+  "nQh0yHggxbQ": {
+   "seconds": 16.4,
+   "frames": 7754,
+   "fps": 50.0,
+   "requests": 39,
+   "sent_mb": 85.2,
+   "decode_seconds": 12.4,
+   "workflow_seconds": 4.0,
+   "slowest_request_seconds": 0.11,
+   "transitions": [
+    {
+     "first": 545,
+     "last": 545,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 637,
+     "last": 637,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 861,
+     "last": 861,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 1082,
+     "last": 1082,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 1782,
+     "last": 1782,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 2066,
+     "last": 2066,
+     "type": "dissolve",
+     "score": null
+    },
+    {
+     "first": 2414,
+     "last": 2414,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 3217,
+     "last": 3217,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 4025,
+     "last": 4025,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 4699,
+     "last": 4699,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 5312,
+     "last": 5312,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 7156,
+     "last": 7156,
+     "type": "cut",
+     "score": null
+    }
+   ],
+   "score": {
+    "tp": 12,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.9230769230769231,
+    "f1": 0.96,
+    "tolerance_frames": 4,
+    "per_type": {
+     "cut": {
+      "labelled": 10,
+      "found": 9
+     },
+     "dissolve": {
+      "labelled": 1,
+      "found": 1
+     },
+     "other": {
+      "labelled": 1,
+      "found": 1
+     },
+     "sting": {
+      "labelled": 1,
+      "found": 1
+     }
+    },
+    "cut_boundary_errors": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "misses": [
+     {
+      "type": "cut",
+      "first": 5945,
+      "last": 5945
+     }
+    ],
+    "false_alarms": []
+   },
+   "against_standalone": {
+    "only_workflow": [],
+    "only_standalone": []
+   }
+  },
+  "pulisic-bicycle-kick": {
+   "seconds": 10.8,
+   "frames": 5310,
+   "fps": 60.0,
+   "requests": 27,
+   "sent_mb": 73.4,
+   "decode_seconds": 7.9,
+   "workflow_seconds": 2.9,
+   "slowest_request_seconds": 0.12,
+   "transitions": [
+    {
+     "first": 524,
+     "last": 524,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 880,
+     "last": 880,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 1205,
+     "last": 1205,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 1380,
+     "last": 1380,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 1524,
+     "last": 1524,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 1846,
+     "last": 1846,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 1884,
+     "last": 1884,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 2802,
+     "last": 2802,
+     "type": "dissolve",
+     "score": null
+    },
+    {
+     "first": 3357,
+     "last": 3357,
+     "type": "dissolve",
+     "score": null
+    },
+    {
+     "first": 3791,
+     "last": 3791,
+     "type": "dissolve",
+     "score": null
+    },
+    {
+     "first": 4229,
+     "last": 4229,
+     "type": "dissolve",
+     "score": null
+    },
+    {
+     "first": 4589,
+     "last": 4589,
+     "type": "dissolve",
+     "score": null
+    },
+    {
+     "first": 4946,
+     "last": 4946,
+     "type": "dissolve",
+     "score": null
+    }
+   ],
+   "score": {
+    "tp": 12,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.9230769230769231,
+    "recall": 1.0,
+    "f1": 0.96,
+    "tolerance_frames": 5,
+    "per_type": {
+     "cut": {
+      "labelled": 5,
+      "found": 5
+     },
+     "sting": {
+      "labelled": 1,
+      "found": 1
+     },
+     "dissolve": {
+      "labelled": 6,
+      "found": 6
+     }
+    },
+    "cut_boundary_errors": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "misses": [],
+    "false_alarms": [
+     {
+      "type": "cut",
+      "first": 1846,
+      "last": 1846,
+      "score": null
+     }
+    ]
+   },
+   "against_standalone": {
+    "only_workflow": [
+     [
+      4589,
+      4589,
+      "dissolve"
+     ]
+    ],
+    "only_standalone": [
+     [
+      4585,
+      4585,
+      "dissolve"
+     ]
+    ]
+   }
+  },
+  "yfbTTmvIGG0": {
+   "seconds": 9.9,
+   "frames": 4743,
+   "fps": 59.94005994005994,
+   "requests": 24,
+   "sent_mb": 70.3,
+   "decode_seconds": 7.0,
+   "workflow_seconds": 2.8,
+   "slowest_request_seconds": 0.24,
+   "transitions": [
+    {
+     "first": 163,
+     "last": 163,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 770,
+     "last": 770,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 1048,
+     "last": 1048,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 1311,
+     "last": 1311,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 1701,
+     "last": 1701,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 2030,
+     "last": 2030,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 2228,
+     "last": 2228,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 2383,
+     "last": 2383,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 2763,
+     "last": 2763,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 3171,
+     "last": 3171,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 3521,
+     "last": 3521,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 4143,
+     "last": 4143,
+     "type": "cut",
+     "score": null
+    }
+   ],
+   "score": {
+    "tp": 12,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tolerance_frames": 5,
+    "per_type": {
+     "cut": {
+      "labelled": 12,
+      "found": 12
+     }
+    },
+    "cut_boundary_errors": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "misses": [],
+    "false_alarms": []
+   },
+   "against_standalone": {
+    "only_workflow": [],
+    "only_standalone": []
+   }
+  },
+  "7fq5-PfVlCg": {
+   "seconds": 12.6,
+   "frames": 6244,
+   "fps": 59.94005994005994,
+   "requests": 32,
+   "sent_mb": 79.2,
+   "decode_seconds": 9.2,
+   "workflow_seconds": 3.4,
+   "slowest_request_seconds": 0.12,
+   "transitions": [
+    {
+     "first": 164,
+     "last": 164,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 888,
+     "last": 888,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 1564,
+     "last": 1564,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 2133,
+     "last": 2133,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 2460,
+     "last": 2460,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 2861,
+     "last": 2861,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 3192,
+     "last": 3192,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 3597,
+     "last": 3597,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 3881,
+     "last": 3881,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 4199,
+     "last": 4199,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 4662,
+     "last": 4662,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 5092,
+     "last": 5092,
+     "type": "cut",
+     "score": null
+    },
+    {
+     "first": 5403,
+     "last": 5403,
+     "type": "dissolve",
+     "score": null
+    },
+    {
+     "first": 5644,
+     "last": 5644,
+     "type": "cut",
+     "score": null
+    }
+   ],
+   "score": {
+    "tp": 14,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tolerance_frames": 5,
+    "per_type": {
+     "cut": {
+      "labelled": 13,
+      "found": 13
+     },
+     "dissolve": {
+      "labelled": 1,
+      "found": 1
+     }
+    },
+    "cut_boundary_errors": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "misses": [],
+    "false_alarms": []
+   },
+   "against_standalone": {
+    "only_workflow": [],
+    "only_standalone": []
+   }
+  }
+ },
+ "totals": {
+  "eight development videos": {
+   "tp": 114,
+   "fp": 10,
+   "fn": 8,
+   "precision": 0.9193548387096774,
+   "recall": 0.9344262295081968,
+   "f1": 0.926829268292683,
+   "per_type": {
+    "cut": {
+     "labelled": 87,
+     "found": 84
+    },
+    "sting": {
+     "labelled": 3,
+     "found": 3
+    },
+    "other": {
+     "labelled": 3,
+     "found": 2
+    },
+    "dissolve": {
+     "labelled": 29,
+     "found": 25
+    }
+   },
+   "cut_boundary_errors": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "all nine": {
+   "tp": 128,
+   "fp": 10,
+   "fn": 8,
+   "precision": 0.927536231884058,
+   "recall": 0.9411764705882353,
+   "f1": 0.9343065693430657,
+   "per_type": {
+    "cut": {
+     "labelled": 100,
+     "found": 97
+    },
+    "sting": {
+     "labelled": 3,
+     "found": 3
+    },
+    "other": {
+     "labelled": 3,
+     "found": 2
+    },
+    "dissolve": {
+     "labelled": 30,
+     "found": 26
+    }
+   },
+   "cut_boundary_errors": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

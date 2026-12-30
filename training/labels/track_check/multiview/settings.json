@@ -1,0 +1,23 @@
+{
+ "note": "Fixed before any score was computed; its hash is copied into results.json.",
+ "runs": "yamal: live/out/cam-check-yamal; seriea, yfb (bellingham), rnvd (debruyne), pfof (vinicius), pulisic, ronaldo: live/out/cam-diagnosis/body-after/<clip>. Only their events.jsonl is read; nothing is recomputed.",
+ "matching": {
+  "motion": "the labelled frame is one the view shows in body3d_seq; of several instants showing it, the nearest by the view's clock. If the frame falls between two shown frames at most 10 apart, the pixels are interpolated between the two instants ('between': used for names, not for positions)",
+  "contact": "used only where the motion has nothing: the view is used in body3d and the frame is within 1 of its contact frame; positions only if it is the same frame",
+  "least": "a pair counts only if both its joints exist in 3D"
+ },
+ "naming": {
+  "groups": "knees + ankles, hips, arms (shoulders, elbows, wrists), as in the earlier check",
+  "answer": "exchange if the projected joints lie nearer the model's opposite joints than its same-named ones (sums over the group)",
+  "clear": "the two sums differ by at least 4% of his height per pair, and the better one is at most 10% of his height per joint; others are 'unclear'. The main table forces an answer everywhere; the clear ones are given beside it",
+  "height": "'tall' in proposals.json"
+ },
+ "positions": "only pictures with status done; joints he left as seen or hidden (not absent, not unsure); joints set by the AI review (labels/work/review_2026-12-24/applied.json) are taken out. Distance after giving the leg group the better of its two namings, so naming errors are not counted twice. Joints he moved are listed apart from those he confirmed where the model put them",
+ "mirror": {"known_kicking_foot": {"yamal": "left", "pulisic": "right", "ronaldo": "right"}, "rule": "the chain's foot: kicking_foot of body3d_seq. For the contact body: its ankle nearest the motion's kicking ankle at contact. If it differs from the known foot, arms and legs of that whole body are exchanged. No other clip may be flipped"},
+ "bar": {
+  "view_in_motion": true, "verdict": "good or rough", "view_miss_pct_at_most": 4, "views_at_instant_at_least": 3, "body_joints_at_least": 10, "left_is_left_check": "not failed",
+  "count": "different (view, frame) pairs, repeats of a frame counted once",
+  "far_from_upright": "hips-to-shoulders line in the picture more than 40 degrees from straight up (the limit propose.py uses to try turned pictures); over 90 = head below hips",
+  "not_for_training": "clip yamal, and the test views pulisic_front and ronaldo_side_slow, and frames within 2 of a labelled test picture"
+ }
+}

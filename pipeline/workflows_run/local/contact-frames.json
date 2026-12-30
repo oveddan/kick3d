@@ -1,0 +1,96 @@
+{
+ "version": "1.0",
+ "inputs": [
+  {
+   "type": "WorkflowParameter",
+   "name": "path"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "shot"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "coarse"
+  }
+ ],
+ "dynamic_blocks_definitions": [
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "ContactFrames",
+    "description": "Every picture round the rough contact frame, from the video file.",
+    "inputs": {
+     "path": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "shot": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "coarse": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     }
+    },
+    "outputs": {
+     "pictures": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "list_of_values"
+      ]
+     },
+     "numbers": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "list_of_values"
+      ]
+     }
+    },
+    "accepts_empty_values": true
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "import base64\n\n\nimport io\n\n\nfrom typing import Any, TypedDict\n\n\nimport cv2\n\n\nimport numpy as np\n\n\nfrom numpy.typing import NDArray\n\n\nFrameNumber = int\n\n\nPicture = NDArray[np.uint8]\n\n\nBlockOutput = dict[str, Any]\n\n\nSECONDS_BEFORE_ROUGH_CONTACT = 2.2\n\n\nSECONDS_AFTER_ROUGH_CONTACT = 0.6\n\n\nCONTACT_SIZES = ((1280, 80), (1280, 60), (960, 80), (960, 60))\n\n\nWIDEST_CONTACT_PICTURE = CONTACT_SIZES[0][0]\n\n\nMOST_CONTACT_BYTES_IN_REQUEST = 14e6\n\n\nBYTES_PER_BASE64_LETTER = 0.75\n\n\ndef _as_base64(picture: Picture, extension: str, *options: int) -> str:\n    \"\"\"The picture as a file of this kind (\".jpg\" or \".png\"), as base64 text.\"\"\"\n    encoded = cv2.imencode(extension, picture, list(options))[1]\n    return base64.b64encode(encoded.tobytes()).decode()\n\n\ndef _jpeg(picture: Picture, quality: int) -> dict[str, str]:\n    \"\"\"The picture as a JPEG, in the form a Workflow takes as an input.\"\"\"\n    text = _as_base64(picture, \".jpg\", cv2.IMWRITE_JPEG_QUALITY, quality)\n    return {\"type\": \"base64\", \"value\": text}\n\n\ndef _shrink_to_width(picture: Picture, width: int) -> Picture:\n    \"\"\"The picture made `width` pixels wide, its height in proportion.\"\"\"\n    old_height, old_width = picture.shape[:2]\n    height = round(old_height * width / old_width)\n    return cv2.resize(picture, (width, height), interpolation=cv2.INTER_AREA)\n\n\ndef run_contact_frames(self, path: str, shot: list[Any], coarse: FrameNumber) -> BlockOutput:\n    \"\"\"Every picture from 2.2 s before to 0.6 s after the rough contact frame `coarse`.\n\n    Returns the `pictures`, as large as one request takes, and their frame `numbers`.\n    \"\"\"\n    import kit\n    film = kit.film(path)\n    numbers = _frames_around_contact(coarse, shot, film.fps)\n    frames = film.grab(numbers, WIDEST_CONTACT_PICTURE)\n    pictures = _encode_as_large_as_fits([frames[number] for number in numbers])\n    return {\"pictures\": pictures, \"numbers\": numbers}\n\n\ndef _frames_around_contact(coarse: FrameNumber, shot: list[Any],\n                           pictures_per_second: float) -> list[FrameNumber]:\n    \"\"\"The frame numbers of the stretch round the rough contact frame, inside the shot.\"\"\"\n    first = _nearest_frame_in_shot(coarse - SECONDS_BEFORE_ROUGH_CONTACT * pictures_per_second,\n                                   shot)\n    last = _nearest_frame_in_shot(coarse + SECONDS_AFTER_ROUGH_CONTACT * pictures_per_second, shot)\n    return list(range(first, last + 1))\n\n\ndef _nearest_frame_in_shot(frame: float, shot: list[Any]) -> FrameNumber:\n    \"\"\"The nearest whole frame number that belongs to the shot.\"\"\"\n    return int(min(max(round(frame), shot[0]), shot[1]))\n\n\ndef _encode_as_large_as_fits(frames: list[Picture]) -> list[dict[str, str]]:\n    \"\"\"The frames as JPEG, in the best size that fits one request; the smallest one if none does.\"\"\"\n    for width, quality in CONTACT_SIZES:\n        pictures = []\n        for frame in frames:\n            is_too_wide = frame.shape[1] > width\n            fitting = _shrink_to_width(frame, width) if is_too_wide else frame\n            pictures.append(_jpeg(fitting, quality))\n        if _fits_one_request(pictures):\n            return pictures\n    return pictures\n\n\ndef _fits_one_request(pictures: list[dict[str, str]]) -> bool:\n    \"\"\"Whether Roboflow takes these pictures in one request.\"\"\"\n    letters = sum(len(picture[\"value\"]) for picture in pictures)\n    return letters * BYTES_PER_BASE64_LETTER <= MOST_CONTACT_BYTES_IN_REQUEST\n",
+    "run_function_name": "run_contact_frames",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "from roboflow_workflows.execution_engine.entities.base import WorkflowImageData, ImageParentMetadata"
+    ]
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": "ContactFrames",
+   "name": "step",
+   "path": "$inputs.path",
+   "shot": "$inputs.shot",
+   "coarse": "$inputs.coarse"
+  }
+ ],
+ "outputs": [
+  {
+   "type": "JsonField",
+   "name": "pictures",
+   "selector": "$steps.step.pictures"
+  },
+  {
+   "type": "JsonField",
+   "name": "numbers",
+   "selector": "$steps.step.numbers"
+  }
+ ]
+}

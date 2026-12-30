@@ -1,0 +1,4928 @@
+{
+ "rule": {
+  "low": 0.3,
+  "high": 0.7,
+  "flat": 0.2,
+  "spot": {
+   "n": 20,
+   "decided": 10,
+   "right": 8,
+   "ids": [
+    [
+     "pulisic_low_03642",
+     "behind",
+     -0.61,
+     0.12
+    ],
+    [
+     "pulisic_low_03646",
+     "unclear",
+     -0.68,
+     0.32
+    ],
+    [
+     "pulisic_low_03654",
+     "unclear",
+     -0.76,
+     0.65
+    ],
+    [
+     "pulisic_low_03672",
+     "behind",
+     -0.85,
+     0.04
+    ],
+    [
+     "pulisic_ingoal_03904",
+     "unclear",
+     0.42,
+     0.64
+    ],
+    [
+     "pulisic_ingoal_03908",
+     "unclear",
+     0.46,
+     0.66
+    ],
+    [
+     "pulisic_ingoal_03916",
+     "unclear",
+     0.5,
+     0.69
+    ],
+    [
+     "pulisic_live_00213",
+     "side-on",
+     -0.24,
+     0.1
+    ],
+    [
+     "pulisic_live_00269",
+     "front",
+     -0.34,
+     0.9
+    ],
+    [
+     "pulisic_side_03146",
+     "behind",
+     -0.68,
+     0.03
+    ],
+    [
+     "pulisic_side_03160",
+     "behind",
+     -0.71,
+     0.0
+    ],
+    [
+     "ronaldo_live_00419",
+     "unclear",
+     0.59,
+     0.55
+    ],
+    [
+     "ronaldo_high_wide_01169",
+     "behind",
+     -0.24,
+     0.0
+    ],
+    [
+     "ronaldo_behind_01453",
+     "unclear",
+     -0.3,
+     0.55
+    ],
+    [
+     "ronaldo_behind_01458",
+     "side-on",
+     0.09,
+     0.52
+    ],
+    [
+     "ronaldo_behind_01459",
+     "behind",
+     0.18,
+     0.22
+    ],
+    [
+     "ronaldo_behind_01465",
+     "side-on",
+     0.03,
+     0.09
+    ],
+    [
+     "ronaldo_pitch_level_03145",
+     "behind",
+     -0.77,
+     0.0
+    ],
+    [
+     "ronaldo_pitch_level_03157",
+     "behind",
+     -0.59,
+     0.0
+    ],
+    [
+     "ronaldo_pitch_level_03174",
+     "behind",
+     -0.51,
+     0.24
+    ]
+   ]
+  },
+  "every": {
+   "n": 35,
+   "decided": 18,
+   "right": 15
+  }
+ },
+ "clips": {
+  "Serie A": {
+   "pictures": 95,
+   "behind": 5,
+   "behind_upright": 5,
+   "front": 41,
+   "side_on": 19,
+   "unclear": 28,
+   "not_found": 2,
+   "label_turn_behind": 8,
+   "stock_n": 93,
+   "stock_all": 3,
+   "stock_part": 5,
+   "view_n": 46,
+   "view_disagrees": 1,
+   "behind_disagrees": 1,
+   "truth_n": 0,
+   "truth_all": 0,
+   "truth_part": 0
+  },
+  "Bellingham": {
+   "pictures": 80,
+   "behind": 23,
+   "behind_upright": 15,
+   "front": 23,
+   "side_on": 14,
+   "unclear": 19,
+   "not_found": 1,
+   "label_turn_behind": 42,
+   "stock_n": 79,
+   "stock_all": 5,
+   "stock_part": 13,
+   "view_n": 46,
+   "view_disagrees": 5,
+   "behind_disagrees": 0,
+   "truth_n": 0,
+   "truth_all": 0,
+   "truth_part": 0
+  },
+  "De Bruyne": {
+   "pictures": 48,
+   "behind": 14,
+   "behind_upright": 14,
+   "front": 15,
+   "side_on": 7,
+   "unclear": 12,
+   "not_found": 0,
+   "label_turn_behind": 22,
+   "stock_n": 48,
+   "stock_all": 1,
+   "stock_part": 5,
+   "view_n": 29,
+   "view_disagrees": 3,
+   "behind_disagrees": 3,
+   "truth_n": 0,
+   "truth_all": 0,
+   "truth_part": 0
+  },
+  "Vinicius": {
+   "pictures": 40,
+   "behind": 0,
+   "behind_upright": 0,
+   "front": 22,
+   "side_on": 8,
+   "unclear": 10,
+   "not_found": 0,
+   "label_turn_behind": 0,
+   "stock_n": 40,
+   "stock_all": 1,
+   "stock_part": 1,
+   "view_n": 22,
+   "view_disagrees": 0,
+   "behind_disagrees": 0,
+   "truth_n": 0,
+   "truth_all": 0,
+   "truth_part": 0
+  },
+  "Pulisic": {
+   "pictures": 29,
+   "behind": 18,
+   "behind_upright": 5,
+   "front": 1,
+   "side_on": 3,
+   "unclear": 7,
+   "not_found": 0,
+   "label_turn_behind": 20,
+   "stock_n": 29,
+   "stock_all": 1,
+   "stock_part": 5,
+   "view_n": 19,
+   "view_disagrees": 2,
+   "behind_disagrees": 1,
+   "truth_n": 19,
+   "truth_all": 0,
+   "truth_part": 1
+  },
+  "Ronaldo": {
+   "pictures": 29,
+   "behind": 11,
+   "behind_upright": 6,
+   "front": 5,
+   "side_on": 3,
+   "unclear": 10,
+   "not_found": 0,
+   "label_turn_behind": 10,
+   "stock_n": 29,
+   "stock_all": 2,
+   "stock_part": 3,
+   "view_n": 16,
+   "view_disagrees": 3,
+   "behind_disagrees": 3,
+   "truth_n": 16,
+   "truth_all": 3,
+   "truth_part": 2
+  }
+ },
+ "pictures": [
+  {
+   "id": "seriea_0_00258",
+   "clip": "seriea",
+   "turn": 0.09,
+   "upright": true,
+   "face": 0.46,
+   "stock": {
+    "all": false,
+    "arms": true,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "seriea_0_00262",
+   "clip": "seriea",
+   "turn": -0.07,
+   "upright": true,
+   "face": 0.58,
+   "stock": {
+    "all": false,
+    "arms": true,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "seriea_0_00266",
+   "clip": "seriea",
+   "turn": 0.08,
+   "upright": true,
+   "face": 0.63,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "seriea_0_00270",
+   "clip": "seriea",
+   "turn": -0.02,
+   "upright": true,
+   "face": 0.6,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": true
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "seriea_0_00274",
+   "clip": "seriea",
+   "turn": 0.04,
+   "upright": true,
+   "face": 0.66,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "seriea_0_00282",
+   "clip": "seriea",
+   "turn": 0.57,
+   "upright": true,
+   "face": 0.63,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "seriea_0_00288",
+   "clip": "seriea",
+   "turn": 0.55,
+   "upright": true,
+   "face": 0.74,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_0_00292",
+   "clip": "seriea",
+   "turn": 0.49,
+   "upright": true,
+   "face": 0.63,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "seriea_0_00296",
+   "clip": "seriea",
+   "turn": 0.35,
+   "upright": true,
+   "face": 0.79,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_2_01447",
+   "clip": "seriea",
+   "turn": 0.32,
+   "upright": true,
+   "face": 0.66,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": true
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "seriea_2_01459",
+   "clip": "seriea",
+   "turn": 0.37,
+   "upright": true,
+   "face": 0.98,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_2_01475",
+   "clip": "seriea",
+   "turn": 0.24,
+   "upright": true,
+   "face": 0.61,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "seriea_2_01483",
+   "clip": "seriea",
+   "turn": 0.28,
+   "upright": true,
+   "face": 0.58,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "seriea_2_01487",
+   "clip": "seriea",
+   "turn": 0.28,
+   "upright": true,
+   "face": 0.69,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "seriea_2_01497",
+   "clip": "seriea",
+   "turn": 0.66,
+   "upright": true,
+   "face": 0.95,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_2_01501",
+   "clip": "seriea",
+   "turn": 0.67,
+   "upright": true,
+   "face": 0.97,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_2_01507",
+   "clip": "seriea",
+   "turn": 0.53,
+   "upright": true,
+   "face": 0.92,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_2_01511",
+   "clip": "seriea",
+   "turn": 0.46,
+   "upright": true,
+   "face": 0.85,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_3_01725",
+   "clip": "seriea",
+   "turn": 0.59,
+   "upright": true,
+   "face": 0.81,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_3_01741",
+   "clip": "seriea",
+   "turn": 0.6,
+   "upright": true,
+   "face": 0.61,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "seriea_3_01753",
+   "clip": "seriea",
+   "turn": 0.57,
+   "upright": true,
+   "face": 0.65,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "seriea_3_01767",
+   "clip": "seriea",
+   "turn": 0.56,
+   "upright": true,
+   "face": 0.9,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_3_01771",
+   "clip": "seriea",
+   "turn": 0.63,
+   "upright": true,
+   "face": 0.78,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_3_01783",
+   "clip": "seriea",
+   "turn": 0.54,
+   "upright": true,
+   "face": 0.42,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "seriea_3_01787",
+   "clip": "seriea",
+   "turn": 0.49,
+   "upright": true,
+   "face": 0.5,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "seriea_3_01791",
+   "clip": "seriea",
+   "turn": 0.19,
+   "upright": true,
+   "face": 0.31,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "seriea_3_01797",
+   "clip": "seriea",
+   "turn": -0.39,
+   "upright": true,
+   "view": "not found"
+  },
+  {
+   "id": "seriea_4_01919",
+   "clip": "seriea",
+   "turn": 0.51,
+   "upright": true,
+   "face": 0.99,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_4_01957",
+   "clip": "seriea",
+   "turn": 0.43,
+   "upright": true,
+   "face": 1.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_4_01971",
+   "clip": "seriea",
+   "turn": 0.52,
+   "upright": true,
+   "face": 1.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_4_01981",
+   "clip": "seriea",
+   "turn": 0.54,
+   "upright": true,
+   "face": 1.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_4_02013",
+   "clip": "seriea",
+   "turn": 0.49,
+   "upright": true,
+   "face": 1.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_4_02023",
+   "clip": "seriea",
+   "turn": 0.57,
+   "upright": true,
+   "face": 1.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_4_02029",
+   "clip": "seriea",
+   "turn": 0.6,
+   "upright": true,
+   "face": 0.97,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_4_02041",
+   "clip": "seriea",
+   "turn": 0.35,
+   "upright": true,
+   "face": 1.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_4_02049",
+   "clip": "seriea",
+   "turn": 0.46,
+   "upright": true,
+   "face": 0.04,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": true
+  },
+  {
+   "id": "seriea_5_02265",
+   "clip": "seriea",
+   "turn": -0.49,
+   "upright": true,
+   "face": 0.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_5_02275",
+   "clip": "seriea",
+   "turn": -0.46,
+   "upright": true,
+   "face": 0.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_5_02285",
+   "clip": "seriea",
+   "turn": -0.51,
+   "upright": true,
+   "face": 0.66,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "seriea_5_02301",
+   "clip": "seriea",
+   "turn": -0.18,
+   "upright": true,
+   "face": 0.67,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "seriea_5_02311",
+   "clip": "seriea",
+   "turn": 0.03,
+   "upright": true,
+   "face": 0.67,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "seriea_5_02317",
+   "clip": "seriea",
+   "turn": 0.11,
+   "upright": true,
+   "face": 0.67,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "seriea_5_02339",
+   "clip": "seriea",
+   "turn": -0.3,
+   "upright": true,
+   "face": 0.65,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "seriea_5_02351",
+   "clip": "seriea",
+   "turn": -0.41,
+   "upright": true,
+   "face": 0.01,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_5_02361",
+   "clip": "seriea",
+   "turn": -0.57,
+   "upright": true,
+   "face": 0.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_6_02727",
+   "clip": "seriea",
+   "turn": 0.61,
+   "upright": true,
+   "face": 0.71,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_6_02743",
+   "clip": "seriea",
+   "turn": 0.62,
+   "upright": true,
+   "face": 0.73,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_6_02755",
+   "clip": "seriea",
+   "turn": 0.55,
+   "upright": true,
+   "face": 0.71,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_6_02769",
+   "clip": "seriea",
+   "turn": 0.57,
+   "upright": true,
+   "face": 0.85,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_6_02775",
+   "clip": "seriea",
+   "turn": 0.64,
+   "upright": true,
+   "face": 0.3,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "seriea_6_02787",
+   "clip": "seriea",
+   "turn": 0.55,
+   "upright": true,
+   "face": 0.5,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "seriea_6_02793",
+   "clip": "seriea",
+   "turn": 0.32,
+   "upright": true,
+   "face": 0.35,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "seriea_6_02799",
+   "clip": "seriea",
+   "turn": 0.38,
+   "upright": true,
+   "view": "not found"
+  },
+  {
+   "id": "seriea_6_02803",
+   "clip": "seriea",
+   "turn": -0.31,
+   "upright": true,
+   "face": 0.42,
+   "stock": {
+    "all": true,
+    "arms": false,
+    "legs": true
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "seriea_7_03147",
+   "clip": "seriea",
+   "turn": 0.42,
+   "upright": true,
+   "face": 0.78,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_7_03151",
+   "clip": "seriea",
+   "turn": 0.59,
+   "upright": true,
+   "face": 0.85,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_7_03155",
+   "clip": "seriea",
+   "turn": 0.47,
+   "upright": true,
+   "face": 0.73,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_7_03159",
+   "clip": "seriea",
+   "turn": 0.4,
+   "upright": true,
+   "face": 0.68,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "seriea_8_03552",
+   "clip": "seriea",
+   "turn": 0.32,
+   "upright": true,
+   "face": 0.74,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": true
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_8_03564",
+   "clip": "seriea",
+   "turn": 0.37,
+   "upright": true,
+   "face": 0.48,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "seriea_8_03578",
+   "clip": "seriea",
+   "turn": 0.25,
+   "upright": true,
+   "face": 0.65,
+   "stock": {
+    "all": true,
+    "arms": false,
+    "legs": true
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "seriea_8_03586",
+   "clip": "seriea",
+   "turn": 0.29,
+   "upright": true,
+   "face": 0.6,
+   "stock": {
+    "all": true,
+    "arms": false,
+    "legs": true
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "seriea_8_03590",
+   "clip": "seriea",
+   "turn": 0.26,
+   "upright": true,
+   "face": 0.49,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "seriea_8_03602",
+   "clip": "seriea",
+   "turn": 0.68,
+   "upright": true,
+   "face": 0.92,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_8_03606",
+   "clip": "seriea",
+   "turn": 0.7,
+   "upright": true,
+   "face": 0.97,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_8_03612",
+   "clip": "seriea",
+   "turn": 0.53,
+   "upright": true,
+   "face": 0.69,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "seriea_8_03616",
+   "clip": "seriea",
+   "turn": 0.46,
+   "upright": true,
+   "face": 0.81,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_11_04815",
+   "clip": "seriea",
+   "turn": 0.48,
+   "upright": true,
+   "face": 0.72,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_11_04831",
+   "clip": "seriea",
+   "turn": 0.38,
+   "upright": true,
+   "face": 1.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_11_04857",
+   "clip": "seriea",
+   "turn": 0.34,
+   "upright": true,
+   "face": 0.66,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "seriea_11_04861",
+   "clip": "seriea",
+   "turn": 0.32,
+   "upright": true,
+   "face": 0.65,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "seriea_11_04869",
+   "clip": "seriea",
+   "turn": 0.39,
+   "upright": true,
+   "face": 0.76,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_11_04873",
+   "clip": "seriea",
+   "turn": 0.35,
+   "upright": true,
+   "face": 0.82,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_11_04881",
+   "clip": "seriea",
+   "turn": 0.62,
+   "upright": true,
+   "face": 1.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_11_04891",
+   "clip": "seriea",
+   "turn": 0.52,
+   "upright": true,
+   "face": 0.98,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_11_04895",
+   "clip": "seriea",
+   "turn": 0.46,
+   "upright": true,
+   "face": 0.72,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_12_05533",
+   "clip": "seriea",
+   "turn": -0.09,
+   "upright": true,
+   "face": 0.67,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "seriea_12_05537",
+   "clip": "seriea",
+   "turn": -0.02,
+   "upright": true,
+   "face": 0.67,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "seriea_12_05541",
+   "clip": "seriea",
+   "turn": -0.0,
+   "upright": true,
+   "face": 0.68,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "seriea_12_05545",
+   "clip": "seriea",
+   "turn": 0.05,
+   "upright": true,
+   "face": 0.69,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "seriea_12_05549",
+   "clip": "seriea",
+   "turn": 0.08,
+   "upright": true,
+   "face": 0.73,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "seriea_12_05555",
+   "clip": "seriea",
+   "turn": 0.55,
+   "upright": true,
+   "face": 0.93,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_12_05559",
+   "clip": "seriea",
+   "turn": 0.63,
+   "upright": true,
+   "face": 0.77,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_12_05565",
+   "clip": "seriea",
+   "turn": 0.44,
+   "upright": true,
+   "face": 0.7,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "seriea_12_05569",
+   "clip": "seriea",
+   "turn": 0.32,
+   "upright": true,
+   "face": 0.73,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_13_05837",
+   "clip": "seriea",
+   "turn": 0.48,
+   "upright": true,
+   "face": 0.7,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "seriea_13_05875",
+   "clip": "seriea",
+   "turn": 0.47,
+   "upright": true,
+   "face": 0.99,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_13_05887",
+   "clip": "seriea",
+   "turn": 0.47,
+   "upright": true,
+   "face": 0.98,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "seriea_13_05913",
+   "clip": "seriea",
+   "turn": 0.5,
+   "upright": true,
+   "face": 0.69,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "seriea_13_05927",
+   "clip": "seriea",
+   "turn": 0.43,
+   "upright": true,
+   "face": 0.69,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "seriea_13_05941",
+   "clip": "seriea",
+   "turn": 0.19,
+   "upright": true,
+   "face": 0.67,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "seriea_13_05947",
+   "clip": "seriea",
+   "turn": 0.09,
+   "upright": true,
+   "face": 0.66,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "seriea_13_05967",
+   "clip": "seriea",
+   "turn": -0.14,
+   "upright": true,
+   "face": 0.67,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "seriea_13_05981",
+   "clip": "seriea",
+   "turn": -0.06,
+   "upright": true,
+   "face": 0.68,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "seriea_13_05989",
+   "clip": "seriea",
+   "turn": 0.03,
+   "upright": true,
+   "face": 0.65,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "yfb_1_00633",
+   "clip": "yfb",
+   "turn": -0.31,
+   "upright": true,
+   "face": 0.12,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false
+  },
+  {
+   "id": "yfb_1_00637",
+   "clip": "yfb",
+   "turn": -0.35,
+   "upright": true,
+   "face": 0.03,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false
+  },
+  {
+   "id": "yfb_1_00643",
+   "clip": "yfb",
+   "turn": -0.37,
+   "upright": false,
+   "face": 0.51,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": true
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "yfb_1_00649",
+   "clip": "yfb",
+   "turn": -0.14,
+   "upright": false,
+   "face": 0.03,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "yfb_1_00661",
+   "clip": "yfb",
+   "turn": -0.43,
+   "upright": false,
+   "face": 0.02,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": true
+   },
+   "view": "behind",
+   "view_disagrees": false
+  },
+  {
+   "id": "yfb_1_00667",
+   "clip": "yfb",
+   "turn": -0.38,
+   "upright": false,
+   "face": 0.01,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": true
+   },
+   "view": "behind",
+   "view_disagrees": false
+  },
+  {
+   "id": "yfb_1_00673",
+   "clip": "yfb",
+   "turn": -0.64,
+   "upright": false,
+   "face": 0.37,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "yfb_1_00677",
+   "clip": "yfb",
+   "turn": -0.62,
+   "upright": false,
+   "face": 0.05,
+   "stock": {
+    "all": true,
+    "arms": true,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false
+  },
+  {
+   "id": "yfb_2_00867",
+   "clip": "yfb",
+   "turn": -0.56,
+   "upright": true,
+   "face": 0.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false
+  },
+  {
+   "id": "yfb_2_00899",
+   "clip": "yfb",
+   "turn": -0.56,
+   "upright": true,
+   "face": 0.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false
+  },
+  {
+   "id": "yfb_2_00917",
+   "clip": "yfb",
+   "turn": -0.44,
+   "upright": true,
+   "face": 0.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false
+  },
+  {
+   "id": "yfb_2_00927",
+   "clip": "yfb",
+   "turn": -0.4,
+   "upright": true,
+   "face": 0.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false
+  },
+  {
+   "id": "yfb_2_00931",
+   "clip": "yfb",
+   "turn": -0.37,
+   "upright": true,
+   "face": 0.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false
+  },
+  {
+   "id": "yfb_2_00941",
+   "clip": "yfb",
+   "turn": -0.34,
+   "upright": false,
+   "face": 0.52,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": true
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "yfb_2_00945",
+   "clip": "yfb",
+   "turn": -0.38,
+   "upright": false,
+   "face": 0.56,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "yfb_2_00953",
+   "clip": "yfb",
+   "turn": -0.46,
+   "upright": false,
+   "face": 0.47,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "yfb_3_01125",
+   "clip": "yfb",
+   "turn": -0.17,
+   "upright": true,
+   "face": 0.52,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "yfb_3_01133",
+   "clip": "yfb",
+   "turn": -0.16,
+   "upright": true,
+   "face": 0.48,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "yfb_3_01145",
+   "clip": "yfb",
+   "turn": -0.0,
+   "upright": true,
+   "face": 0.53,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "yfb_3_01151",
+   "clip": "yfb",
+   "turn": -0.02,
+   "upright": true,
+   "face": 0.58,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "yfb_3_01163",
+   "clip": "yfb",
+   "turn": 0.38,
+   "upright": true,
+   "face": 0.52,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "yfb_3_01167",
+   "clip": "yfb",
+   "turn": 0.35,
+   "upright": true,
+   "face": 0.51,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "yfb_3_01175",
+   "clip": "yfb",
+   "turn": 0.33,
+   "upright": true,
+   "face": 0.7,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "yfb_3_01179",
+   "clip": "yfb",
+   "turn": 0.48,
+   "upright": true,
+   "face": 0.81,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "yfb_4_01325",
+   "clip": "yfb",
+   "turn": -0.55,
+   "upright": true,
+   "face": 0.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false
+  },
+  {
+   "id": "yfb_4_01339",
+   "clip": "yfb",
+   "turn": -0.54,
+   "upright": true,
+   "face": 0.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false
+  },
+  {
+   "id": "yfb_4_01365",
+   "clip": "yfb",
+   "turn": -0.25,
+   "upright": true,
+   "face": 0.47,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "yfb_4_01369",
+   "clip": "yfb",
+   "turn": -0.04,
+   "upright": true,
+   "face": 0.5,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "yfb_4_01381",
+   "clip": "yfb",
+   "turn": -0.09,
+   "upright": false,
+   "face": 0.61,
+   "stock": {
+    "all": true,
+    "arms": false,
+    "legs": true
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "yfb_4_01385",
+   "clip": "yfb",
+   "turn": -0.11,
+   "upright": false,
+   "face": 0.65,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "yfb_4_01395",
+   "clip": "yfb",
+   "turn": -0.38,
+   "upright": false,
+   "face": 0.51,
+   "stock": {
+    "all": false,
+    "arms": true,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "yfb_4_01401",
+   "clip": "yfb",
+   "turn": -0.28,
+   "upright": false,
+   "face": 0.19,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": true
+   },
+   "view": "behind",
+   "view_disagrees": false
+  },
+  {
+   "id": "yfb_6_02092",
+   "clip": "yfb",
+   "turn": -0.32,
+   "upright": true,
+   "face": 0.42,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "yfb_6_02096",
+   "clip": "yfb",
+   "turn": -0.22,
+   "upright": false,
+   "face": 0.44,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "yfb_6_02100",
+   "clip": "yfb",
+   "turn": -0.27,
+   "upright": false,
+   "face": 0.49,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": true
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "yfb_6_02104",
+   "clip": "yfb",
+   "turn": -0.1,
+   "upright": false,
+   "face": 0.35,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "yfb_6_02108",
+   "clip": "yfb",
+   "turn": -0.26,
+   "upright": false,
+   "face": 0.24,
+   "stock": {
+    "all": true,
+    "arms": true,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false
+  },
+  {
+   "id": "yfb_6_02112",
+   "clip": "yfb",
+   "turn": -0.4,
+   "upright": false,
+   "face": 0.38,
+   "stock": {
+    "all": true,
+    "arms": true,
+    "legs": true
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "yfb_6_02116",
+   "clip": "yfb",
+   "turn": -0.36,
+   "upright": false,
+   "face": 0.05,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": true
+   },
+   "view": "behind",
+   "view_disagrees": false
+  },
+  {
+   "id": "yfb_6_02120",
+   "clip": "yfb",
+   "turn": -0.36,
+   "upright": false,
+   "view": "not found"
+  },
+  {
+   "id": "yfb_7_02239",
+   "clip": "yfb",
+   "turn": -0.54,
+   "upright": true,
+   "face": 0.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false
+  },
+  {
+   "id": "yfb_7_02253",
+   "clip": "yfb",
+   "turn": -0.57,
+   "upright": true,
+   "face": 0.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false
+  },
+  {
+   "id": "yfb_7_02279",
+   "clip": "yfb",
+   "turn": -0.43,
+   "upright": true,
+   "face": 0.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false
+  },
+  {
+   "id": "yfb_7_02285",
+   "clip": "yfb",
+   "turn": -0.43,
+   "upright": true,
+   "face": 0.02,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false
+  },
+  {
+   "id": "yfb_7_02293",
+   "clip": "yfb",
+   "turn": 0.52,
+   "upright": true,
+   "face": 1.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "yfb_7_02299",
+   "clip": "yfb",
+   "turn": -0.35,
+   "upright": false,
+   "face": 0.99,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": true
+  },
+  {
+   "id": "yfb_7_02311",
+   "clip": "yfb",
+   "turn": -0.42,
+   "upright": false,
+   "face": 0.17,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false
+  },
+  {
+   "id": "yfb_7_02315",
+   "clip": "yfb",
+   "turn": -0.49,
+   "upright": false,
+   "face": 0.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false
+  },
+  {
+   "id": "yfb_8_02554",
+   "clip": "yfb",
+   "turn": 0.74,
+   "upright": false,
+   "face": 0.75,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "yfb_8_02562",
+   "clip": "yfb",
+   "turn": 0.69,
+   "upright": false,
+   "face": 0.3,
+   "stock": {
+    "all": true,
+    "arms": false,
+    "legs": true
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "yfb_8_02568",
+   "clip": "yfb",
+   "turn": 0.81,
+   "upright": false,
+   "face": 0.45,
+   "stock": {
+    "all": false,
+    "arms": true,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "yfb_8_02572",
+   "clip": "yfb",
+   "turn": -0.44,
+   "upright": true,
+   "face": 0.05,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false
+  },
+  {
+   "id": "yfb_8_02590",
+   "clip": "yfb",
+   "turn": -0.07,
+   "upright": true,
+   "face": 0.01,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": true
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "yfb_8_02604",
+   "clip": "yfb",
+   "turn": -0.15,
+   "upright": true,
+   "face": 0.02,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "yfb_8_02620",
+   "clip": "yfb",
+   "turn": -0.53,
+   "upright": true,
+   "face": 0.01,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false
+  },
+  {
+   "id": "yfb_8_02632",
+   "clip": "yfb",
+   "turn": -0.74,
+   "upright": true,
+   "face": 0.59,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "yfb_9_02827",
+   "clip": "yfb",
+   "turn": 0.16,
+   "upright": true,
+   "face": 0.62,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "yfb_9_02831",
+   "clip": "yfb",
+   "turn": 0.11,
+   "upright": true,
+   "face": 0.64,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "yfb_9_02847",
+   "clip": "yfb",
+   "turn": -0.07,
+   "upright": true,
+   "face": 0.64,
+   "stock": {
+    "all": false,
+    "arms": true,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "yfb_9_02853",
+   "clip": "yfb",
+   "turn": -0.28,
+   "upright": true,
+   "face": 1.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": true
+  },
+  {
+   "id": "yfb_9_02867",
+   "clip": "yfb",
+   "turn": -0.22,
+   "upright": false,
+   "face": 0.68,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": true
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "yfb_9_02879",
+   "clip": "yfb",
+   "turn": -0.23,
+   "upright": false,
+   "face": 1.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": true
+  },
+  {
+   "id": "yfb_9_02895",
+   "clip": "yfb",
+   "turn": -0.97,
+   "upright": false,
+   "face": 1.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": true
+  },
+  {
+   "id": "yfb_9_02905",
+   "clip": "yfb",
+   "turn": -0.61,
+   "upright": false,
+   "face": 1.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": true
+  },
+  {
+   "id": "yfb_10_03367",
+   "clip": "yfb",
+   "turn": 0.54,
+   "upright": true,
+   "face": 0.99,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "yfb_10_03371",
+   "clip": "yfb",
+   "turn": 0.52,
+   "upright": true,
+   "face": 0.98,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "yfb_10_03377",
+   "clip": "yfb",
+   "turn": 0.54,
+   "upright": false,
+   "face": 0.99,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "yfb_10_03385",
+   "clip": "yfb",
+   "turn": 0.56,
+   "upright": false,
+   "face": 0.99,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "yfb_10_03389",
+   "clip": "yfb",
+   "turn": 0.58,
+   "upright": false,
+   "face": 0.98,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": true
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "yfb_10_03393",
+   "clip": "yfb",
+   "turn": 0.67,
+   "upright": false,
+   "face": 0.95,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "yfb_10_03397",
+   "clip": "yfb",
+   "turn": 0.61,
+   "upright": false,
+   "face": 0.98,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "yfb_10_03403",
+   "clip": "yfb",
+   "turn": 0.58,
+   "upright": false,
+   "face": 0.93,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "yfb_11_03647",
+   "clip": "yfb",
+   "turn": 0.41,
+   "upright": false,
+   "face": 0.74,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "yfb_11_03661",
+   "clip": "yfb",
+   "turn": 0.46,
+   "upright": false,
+   "face": 0.7,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "yfb_11_03683",
+   "clip": "yfb",
+   "turn": 0.47,
+   "upright": false,
+   "face": 0.74,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "yfb_11_03693",
+   "clip": "yfb",
+   "turn": 0.37,
+   "upright": false,
+   "face": 0.71,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "yfb_11_03713",
+   "clip": "yfb",
+   "turn": 0.55,
+   "upright": false,
+   "face": 0.88,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "yfb_11_03723",
+   "clip": "yfb",
+   "turn": 0.51,
+   "upright": false,
+   "face": 0.93,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "yfb_11_03731",
+   "clip": "yfb",
+   "turn": 0.54,
+   "upright": false,
+   "face": 0.99,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "yfb_11_03743",
+   "clip": "yfb",
+   "turn": 0.52,
+   "upright": false,
+   "face": 1.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "pfof_0_00286",
+   "clip": "pfof",
+   "turn": 0.61,
+   "upright": true,
+   "face": 0.93,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "pfof_0_00292",
+   "clip": "pfof",
+   "turn": 0.6,
+   "upright": true,
+   "face": 0.94,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "pfof_0_00304",
+   "clip": "pfof",
+   "turn": 0.47,
+   "upright": true,
+   "face": 0.93,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "pfof_0_00312",
+   "clip": "pfof",
+   "turn": 0.53,
+   "upright": true,
+   "face": 0.84,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "pfof_0_00322",
+   "clip": "pfof",
+   "turn": 0.56,
+   "upright": true,
+   "face": 0.91,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "pfof_0_00330",
+   "clip": "pfof",
+   "turn": 0.62,
+   "upright": true,
+   "face": 0.99,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "pfof_0_00336",
+   "clip": "pfof",
+   "turn": 0.78,
+   "upright": true,
+   "face": 0.97,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "pfof_0_00344",
+   "clip": "pfof",
+   "turn": 0.76,
+   "upright": true,
+   "face": 0.92,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "pfof_0_00348",
+   "clip": "pfof",
+   "turn": 0.63,
+   "upright": true,
+   "face": 0.85,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "pfof_0_00352",
+   "clip": "pfof",
+   "turn": 0.45,
+   "upright": true,
+   "face": 0.72,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "pfof_0_00356",
+   "clip": "pfof",
+   "turn": 0.39,
+   "upright": true,
+   "face": 0.74,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "pfof_3_01955",
+   "clip": "pfof",
+   "turn": 0.56,
+   "upright": true,
+   "face": 0.86,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "pfof_3_01959",
+   "clip": "pfof",
+   "turn": 0.54,
+   "upright": true,
+   "face": 1.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "pfof_3_01963",
+   "clip": "pfof",
+   "turn": 0.61,
+   "upright": true,
+   "face": 1.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "pfof_3_01967",
+   "clip": "pfof",
+   "turn": 0.62,
+   "upright": true,
+   "face": 1.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "pfof_4_02402",
+   "clip": "pfof",
+   "turn": 0.39,
+   "upright": true,
+   "face": 0.95,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "pfof_4_02408",
+   "clip": "pfof",
+   "turn": 0.49,
+   "upright": true,
+   "face": 0.93,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "pfof_4_02414",
+   "clip": "pfof",
+   "turn": 0.55,
+   "upright": true,
+   "face": 0.75,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "pfof_4_02420",
+   "clip": "pfof",
+   "turn": 0.52,
+   "upright": true,
+   "face": 0.72,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "pfof_4_02424",
+   "clip": "pfof",
+   "turn": 0.48,
+   "upright": true,
+   "face": 0.69,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "pfof_4_02428",
+   "clip": "pfof",
+   "turn": 0.42,
+   "upright": true,
+   "face": 0.68,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "pfof_5_02566",
+   "clip": "pfof",
+   "turn": 0.28,
+   "upright": true,
+   "face": 0.78,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "pfof_5_02572",
+   "clip": "pfof",
+   "turn": 0.39,
+   "upright": true,
+   "face": 0.66,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "pfof_5_02578",
+   "clip": "pfof",
+   "turn": 0.38,
+   "upright": true,
+   "face": 0.66,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "pfof_5_02586",
+   "clip": "pfof",
+   "turn": 0.37,
+   "upright": true,
+   "face": 0.73,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "pfof_5_02590",
+   "clip": "pfof",
+   "turn": 0.39,
+   "upright": true,
+   "face": 0.51,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "pfof_5_02594",
+   "clip": "pfof",
+   "turn": 0.37,
+   "upright": true,
+   "face": 0.6,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "pfof_5_02600",
+   "clip": "pfof",
+   "turn": 0.26,
+   "upright": true,
+   "face": 0.47,
+   "stock": {
+    "all": true,
+    "arms": false,
+    "legs": true
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "pfof_5_02604",
+   "clip": "pfof",
+   "turn": 0.25,
+   "upright": true,
+   "face": 0.91,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "pfof_7_03038",
+   "clip": "pfof",
+   "turn": 0.24,
+   "upright": true,
+   "face": 0.7,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "pfof_7_03044",
+   "clip": "pfof",
+   "turn": 0.2,
+   "upright": true,
+   "face": 0.7,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "pfof_7_03056",
+   "clip": "pfof",
+   "turn": 0.02,
+   "upright": true,
+   "face": 0.7,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "pfof_7_03068",
+   "clip": "pfof",
+   "turn": -0.03,
+   "upright": true,
+   "face": 0.65,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": true
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "pfof_7_03076",
+   "clip": "pfof",
+   "turn": -0.14,
+   "upright": true,
+   "face": 0.67,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "pfof_7_03082",
+   "clip": "pfof",
+   "turn": -0.18,
+   "upright": true,
+   "face": 0.67,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "pfof_7_03088",
+   "clip": "pfof",
+   "turn": -0.04,
+   "upright": true,
+   "face": 0.68,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "pfof_7_03096",
+   "clip": "pfof",
+   "turn": 0.12,
+   "upright": true,
+   "face": 0.67,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "pfof_7_03104",
+   "clip": "pfof",
+   "turn": 0.11,
+   "upright": true,
+   "face": 0.65,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "pfof_7_03112",
+   "clip": "pfof",
+   "turn": 0.02,
+   "upright": true,
+   "face": 0.65,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "pfof_7_03118",
+   "clip": "pfof",
+   "turn": -0.2,
+   "upright": true,
+   "face": 0.46,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "rnvd_0_00080",
+   "clip": "rnvd",
+   "turn": 0.15,
+   "upright": true,
+   "face": 0.69,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": true
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "rnvd_0_00093",
+   "clip": "rnvd",
+   "turn": 0.14,
+   "upright": true,
+   "face": 0.64,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "rnvd_0_00100",
+   "clip": "rnvd",
+   "turn": -0.26,
+   "upright": true,
+   "face": 0.48,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "rnvd_0_00102",
+   "clip": "rnvd",
+   "turn": -0.31,
+   "upright": true,
+   "face": 0.66,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": true
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "rnvd_0_00105",
+   "clip": "rnvd",
+   "turn": -0.35,
+   "upright": true,
+   "face": 0.51,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "rnvd_0_00108",
+   "clip": "rnvd",
+   "turn": -0.11,
+   "upright": true,
+   "face": 0.01,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "rnvd_0_00109",
+   "clip": "rnvd",
+   "turn": -0.02,
+   "upright": true,
+   "face": 0.06,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "rnvd_0_00110",
+   "clip": "rnvd",
+   "turn": -0.15,
+   "upright": true,
+   "face": 0.11,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "rnvd_0_00112",
+   "clip": "rnvd",
+   "turn": 0.01,
+   "upright": true,
+   "face": 0.33,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "rnvd_3_00309",
+   "clip": "rnvd",
+   "turn": 0.51,
+   "upright": true,
+   "face": 1.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "rnvd_3_00328",
+   "clip": "rnvd",
+   "turn": 0.41,
+   "upright": true,
+   "face": 0.95,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "rnvd_3_00341",
+   "clip": "rnvd",
+   "turn": 0.41,
+   "upright": true,
+   "face": 0.75,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "rnvd_3_00347",
+   "clip": "rnvd",
+   "turn": 0.43,
+   "upright": true,
+   "face": 0.81,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "rnvd_3_00359",
+   "clip": "rnvd",
+   "turn": 0.47,
+   "upright": true,
+   "face": 0.86,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "rnvd_3_00365",
+   "clip": "rnvd",
+   "turn": 0.5,
+   "upright": true,
+   "face": 0.75,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "rnvd_3_00371",
+   "clip": "rnvd",
+   "turn": 0.41,
+   "upright": true,
+   "face": 0.69,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "rnvd_3_00375",
+   "clip": "rnvd",
+   "turn": 0.35,
+   "upright": true,
+   "face": 0.74,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "rnvd_3_00380",
+   "clip": "rnvd",
+   "turn": 0.4,
+   "upright": true,
+   "face": 0.87,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "rnvd_4_00547",
+   "clip": "rnvd",
+   "turn": -0.39,
+   "upright": true,
+   "face": 0.32,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "rnvd_4_00561",
+   "clip": "rnvd",
+   "turn": -0.37,
+   "upright": true,
+   "face": 0.37,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "rnvd_4_00580",
+   "clip": "rnvd",
+   "turn": -0.53,
+   "upright": true,
+   "face": 0.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false
+  },
+  {
+   "id": "rnvd_4_00587",
+   "clip": "rnvd",
+   "turn": -0.58,
+   "upright": true,
+   "face": 0.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false
+  },
+  {
+   "id": "rnvd_4_00593",
+   "clip": "rnvd",
+   "turn": -0.55,
+   "upright": true,
+   "face": 0.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false
+  },
+  {
+   "id": "rnvd_4_00602",
+   "clip": "rnvd",
+   "turn": -0.5,
+   "upright": true,
+   "face": 0.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false
+  },
+  {
+   "id": "rnvd_4_00604",
+   "clip": "rnvd",
+   "turn": -0.5,
+   "upright": true,
+   "face": 0.05,
+   "stock": {
+    "all": true,
+    "arms": false,
+    "legs": true
+   },
+   "view": "behind",
+   "view_disagrees": false
+  },
+  {
+   "id": "rnvd_4_00606",
+   "clip": "rnvd",
+   "turn": -0.48,
+   "upright": true,
+   "face": 0.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false
+  },
+  {
+   "id": "rnvd_4_00610",
+   "clip": "rnvd",
+   "turn": -0.34,
+   "upright": true,
+   "face": 0.04,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false
+  },
+  {
+   "id": "rnvd_4_00614",
+   "clip": "rnvd",
+   "turn": -0.07,
+   "upright": true,
+   "face": 0.12,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on"
+  },
+  {
+   "id": "rnvd_7_00832",
+   "clip": "rnvd",
+   "turn": -0.38,
+   "upright": true,
+   "face": 0.39,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "rnvd_7_00838",
+   "clip": "rnvd",
+   "turn": -0.4,
+   "upright": true,
+   "face": 0.49,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "rnvd_7_00841",
+   "clip": "rnvd",
+   "turn": -0.42,
+   "upright": true,
+   "face": 0.45,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "rnvd_7_00846",
+   "clip": "rnvd",
+   "turn": -0.42,
+   "upright": true,
+   "face": 0.42,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "rnvd_7_00852",
+   "clip": "rnvd",
+   "turn": -0.48,
+   "upright": true,
+   "face": 0.46,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "rnvd_7_00864",
+   "clip": "rnvd",
+   "turn": -0.49,
+   "upright": true,
+   "face": 0.18,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false
+  },
+  {
+   "id": "rnvd_7_00869",
+   "clip": "rnvd",
+   "turn": -0.45,
+   "upright": true,
+   "face": 0.4,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear"
+  },
+  {
+   "id": "rnvd_7_00873",
+   "clip": "rnvd",
+   "turn": -0.35,
+   "upright": true,
+   "face": 0.24,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": true
+   },
+   "view": "behind",
+   "view_disagrees": false
+  },
+  {
+   "id": "rnvd_7_00879",
+   "clip": "rnvd",
+   "turn": -0.35,
+   "upright": true,
+   "face": 0.03,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": true
+   },
+   "view": "behind",
+   "view_disagrees": false
+  },
+  {
+   "id": "rnvd_7_00883",
+   "clip": "rnvd",
+   "turn": -0.45,
+   "upright": true,
+   "face": 0.02,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": true
+   },
+   "view": "behind",
+   "view_disagrees": false
+  },
+  {
+   "id": "rnvd_8_00978",
+   "clip": "rnvd",
+   "turn": 0.65,
+   "upright": true,
+   "face": 0.29,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": true
+  },
+  {
+   "id": "rnvd_8_00992",
+   "clip": "rnvd",
+   "turn": 0.52,
+   "upright": true,
+   "face": 0.92,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "rnvd_8_01009",
+   "clip": "rnvd",
+   "turn": 0.55,
+   "upright": true,
+   "face": 1.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "rnvd_8_01011",
+   "clip": "rnvd",
+   "turn": 0.56,
+   "upright": true,
+   "face": 1.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "rnvd_8_01014",
+   "clip": "rnvd",
+   "turn": 0.54,
+   "upright": true,
+   "face": 1.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "rnvd_8_01020",
+   "clip": "rnvd",
+   "turn": 0.55,
+   "upright": true,
+   "face": 0.99,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "rnvd_8_01022",
+   "clip": "rnvd",
+   "turn": 0.53,
+   "upright": true,
+   "face": 0.98,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "rnvd_8_01024",
+   "clip": "rnvd",
+   "turn": 0.53,
+   "upright": true,
+   "face": 0.94,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false
+  },
+  {
+   "id": "rnvd_8_01028",
+   "clip": "rnvd",
+   "turn": 0.55,
+   "upright": true,
+   "face": 0.04,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": true
+  },
+  {
+   "id": "rnvd_8_01030",
+   "clip": "rnvd",
+   "turn": 0.54,
+   "upright": true,
+   "face": 0.1,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": true
+  },
+  {
+   "id": "pulisic_low_03642",
+   "clip": "pulisic",
+   "turn": -0.4,
+   "upright": true,
+   "face": 0.12,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false,
+   "truth": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "truth_turn": -0.25,
+   "facing": -0.61,
+   "camera": "good",
+   "stock_truth": false
+  },
+  {
+   "id": "pulisic_low_03646",
+   "clip": "pulisic",
+   "turn": 0.61,
+   "upright": true,
+   "face": 0.32,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear",
+   "truth": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "truth_turn": -0.28,
+   "facing": -0.68,
+   "camera": "good",
+   "stock_truth": false
+  },
+  {
+   "id": "pulisic_low_03650",
+   "clip": "pulisic",
+   "turn": -0.45,
+   "upright": false,
+   "face": 0.62,
+   "stock": {
+    "all": true,
+    "arms": true,
+    "legs": false
+   },
+   "view": "unclear",
+   "truth": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "truth_turn": -0.32,
+   "facing": -0.74,
+   "camera": "weak",
+   "stock_truth": true
+  },
+  {
+   "id": "pulisic_low_03654",
+   "clip": "pulisic",
+   "turn": -0.35,
+   "upright": false,
+   "face": 0.65,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear",
+   "truth": {
+    "all": false,
+    "arms": false,
+    "legs": true
+   },
+   "truth_turn": -0.38,
+   "facing": -0.76,
+   "camera": "weak",
+   "stock_truth": false
+  },
+  {
+   "id": "pulisic_low_03660",
+   "clip": "pulisic",
+   "turn": -0.47,
+   "upright": false,
+   "face": 0.18,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false,
+   "truth": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "truth_turn": -0.43,
+   "facing": -0.79,
+   "camera": "good",
+   "stock_truth": false
+  },
+  {
+   "id": "pulisic_low_03672",
+   "clip": "pulisic",
+   "turn": -0.41,
+   "upright": false,
+   "face": 0.04,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false,
+   "truth": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "truth_turn": -0.38,
+   "facing": -0.85,
+   "camera": "good",
+   "stock_truth": false
+  },
+  {
+   "id": "pulisic_ingoal_03900",
+   "clip": "pulisic",
+   "turn": 0.43,
+   "upright": false,
+   "face": 0.55,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear",
+   "truth": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "truth_turn": 0.23,
+   "facing": 0.33,
+   "camera": "weak",
+   "stock_truth": false
+  },
+  {
+   "id": "pulisic_ingoal_03904",
+   "clip": "pulisic",
+   "turn": 0.5,
+   "upright": false,
+   "face": 0.64,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear",
+   "truth": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "truth_turn": 0.32,
+   "facing": 0.42,
+   "camera": "weak",
+   "stock_truth": false
+  },
+  {
+   "id": "pulisic_ingoal_03908",
+   "clip": "pulisic",
+   "turn": 0.51,
+   "upright": false,
+   "face": 0.66,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear",
+   "truth": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "truth_turn": 0.47,
+   "facing": 0.46,
+   "camera": "weak",
+   "stock_truth": false
+  },
+  {
+   "id": "pulisic_ingoal_03912",
+   "clip": "pulisic",
+   "turn": 0.8,
+   "upright": false,
+   "face": 0.28,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": true,
+   "truth": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "truth_turn": 0.7,
+   "facing": 0.46,
+   "camera": "weak",
+   "stock_truth": false
+  },
+  {
+   "id": "pulisic_ingoal_03916",
+   "clip": "pulisic",
+   "turn": 0.72,
+   "upright": false,
+   "face": 0.69,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear",
+   "truth": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "truth_turn": 0.77,
+   "facing": 0.5,
+   "camera": "weak",
+   "stock_truth": false
+  },
+  {
+   "id": "pulisic_closeup_04353",
+   "clip": "pulisic",
+   "turn": -0.72,
+   "upright": false,
+   "face": 0.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false,
+   "truth": "no camera"
+  },
+  {
+   "id": "pulisic_closeup_04357",
+   "clip": "pulisic",
+   "turn": -0.74,
+   "upright": false,
+   "face": 0.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false,
+   "truth": "no camera"
+  },
+  {
+   "id": "pulisic_closeup_04361",
+   "clip": "pulisic",
+   "turn": -0.77,
+   "upright": false,
+   "face": 0.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false,
+   "truth": "no camera"
+  },
+  {
+   "id": "pulisic_closeup_04367",
+   "clip": "pulisic",
+   "turn": -0.69,
+   "upright": false,
+   "face": 0.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": true
+   },
+   "view": "behind",
+   "view_disagrees": false,
+   "truth": "no camera"
+  },
+  {
+   "id": "pulisic_closeup_04373",
+   "clip": "pulisic",
+   "turn": -0.75,
+   "upright": false,
+   "face": 0.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": true
+   },
+   "view": "behind",
+   "view_disagrees": false,
+   "truth": "no camera"
+  },
+  {
+   "id": "pulisic_closeup_04383",
+   "clip": "pulisic",
+   "turn": -0.96,
+   "upright": false,
+   "face": 0.01,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": true
+   },
+   "view": "behind",
+   "view_disagrees": false,
+   "truth": "no camera"
+  },
+  {
+   "id": "pulisic_closeup_04393",
+   "clip": "pulisic",
+   "turn": -0.89,
+   "upright": false,
+   "face": 0.02,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": true
+   },
+   "view": "behind",
+   "view_disagrees": false,
+   "truth": "no camera"
+  },
+  {
+   "id": "pulisic_closeup_04401",
+   "clip": "pulisic",
+   "turn": -0.53,
+   "upright": false,
+   "face": 0.05,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": true
+   },
+   "view": "behind",
+   "view_disagrees": false,
+   "truth": "no camera"
+  },
+  {
+   "id": "pulisic_closeup_04417",
+   "clip": "pulisic",
+   "turn": -0.54,
+   "upright": false,
+   "face": 0.16,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false,
+   "truth": "no camera"
+  },
+  {
+   "id": "pulisic_closeup_04433",
+   "clip": "pulisic",
+   "turn": -0.16,
+   "upright": false,
+   "face": 0.12,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on",
+   "truth": "no camera"
+  },
+  {
+   "id": "pulisic_live_00195",
+   "clip": "pulisic",
+   "turn": -0.41,
+   "upright": true,
+   "face": 0.03,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false,
+   "truth": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "truth_turn": -0.4,
+   "facing": -0.83,
+   "camera": "good",
+   "stock_truth": false
+  },
+  {
+   "id": "pulisic_live_00213",
+   "clip": "pulisic",
+   "turn": -0.13,
+   "upright": true,
+   "face": 0.1,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on",
+   "truth": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "truth_turn": -0.1,
+   "facing": -0.24,
+   "camera": "good",
+   "stock_truth": false
+  },
+  {
+   "id": "pulisic_live_00227",
+   "clip": "pulisic",
+   "turn": -0.03,
+   "upright": true,
+   "face": 0.07,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on",
+   "truth": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "truth_turn": -0.1,
+   "facing": -0.27,
+   "camera": "good",
+   "stock_truth": false
+  },
+  {
+   "id": "pulisic_live_00269",
+   "clip": "pulisic",
+   "turn": -0.48,
+   "upright": false,
+   "face": 0.9,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": true,
+   "truth": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "truth_turn": -0.24,
+   "facing": -0.34,
+   "camera": "good",
+   "stock_truth": false
+  },
+  {
+   "id": "pulisic_side_03128",
+   "clip": "pulisic",
+   "turn": -0.61,
+   "upright": true,
+   "face": 0.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false,
+   "truth": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "truth_turn": -0.47,
+   "facing": -0.97,
+   "camera": "good",
+   "stock_truth": false
+  },
+  {
+   "id": "pulisic_side_03146",
+   "clip": "pulisic",
+   "turn": -0.4,
+   "upright": true,
+   "face": 0.03,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false,
+   "truth": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "truth_turn": -0.26,
+   "facing": -0.68,
+   "camera": "good",
+   "stock_truth": false
+  },
+  {
+   "id": "pulisic_side_03160",
+   "clip": "pulisic",
+   "turn": -0.29,
+   "upright": true,
+   "face": 0.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false,
+   "truth": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "truth_turn": -0.25,
+   "facing": -0.71,
+   "camera": "good",
+   "stock_truth": false
+  },
+  {
+   "id": "pulisic_side_03212",
+   "clip": "pulisic",
+   "turn": -0.4,
+   "upright": false,
+   "face": 0.02,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false,
+   "truth": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "truth_turn": -0.37,
+   "facing": -0.67,
+   "camera": "good",
+   "stock_truth": false
+  },
+  {
+   "id": "ronaldo_live_00406",
+   "clip": "ronaldo",
+   "turn": -0.19,
+   "upright": true,
+   "face": 0.32,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on",
+   "truth": "no 3D body at this moment"
+  },
+  {
+   "id": "ronaldo_live_00419",
+   "clip": "ronaldo",
+   "turn": 0.35,
+   "upright": true,
+   "face": 0.55,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear",
+   "truth": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "truth_turn": 0.3,
+   "facing": 0.59,
+   "camera": "good",
+   "stock_truth": false
+  },
+  {
+   "id": "ronaldo_live_00420",
+   "clip": "ronaldo",
+   "turn": 0.4,
+   "upright": true,
+   "face": 0.59,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear",
+   "truth": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "truth_turn": 0.31,
+   "facing": 0.6,
+   "camera": "good",
+   "stock_truth": false
+  },
+  {
+   "id": "ronaldo_high_wide_01169",
+   "clip": "ronaldo",
+   "turn": -0.35,
+   "upright": true,
+   "face": 0.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false,
+   "truth": {
+    "all": false,
+    "arms": false,
+    "legs": true
+   },
+   "truth_turn": -0.1,
+   "facing": -0.24,
+   "camera": "good",
+   "stock_truth": false
+  },
+  {
+   "id": "ronaldo_behind_01439",
+   "clip": "ronaldo",
+   "turn": -0.57,
+   "upright": true,
+   "face": 0.36,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear",
+   "truth": "no 3D body at this moment"
+  },
+  {
+   "id": "ronaldo_behind_01446",
+   "clip": "ronaldo",
+   "turn": -0.69,
+   "upright": true,
+   "face": 0.65,
+   "stock": {
+    "all": true,
+    "arms": true,
+    "legs": true
+   },
+   "view": "unclear",
+   "truth": "no 3D body at this moment"
+  },
+  {
+   "id": "ronaldo_behind_01451",
+   "clip": "ronaldo",
+   "turn": 0.48,
+   "upright": true,
+   "face": 0.6,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear",
+   "truth": {
+    "all": true,
+    "arms": true,
+    "legs": false
+   },
+   "truth_turn": -0.49,
+   "facing": -0.53,
+   "camera": "good",
+   "stock_truth": false
+  },
+  {
+   "id": "ronaldo_behind_01453",
+   "clip": "ronaldo",
+   "turn": 0.89,
+   "upright": true,
+   "face": 0.55,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear",
+   "truth": {
+    "all": true,
+    "arms": true,
+    "legs": false
+   },
+   "truth_turn": -0.7,
+   "facing": -0.3,
+   "camera": "good",
+   "stock_truth": true
+  },
+  {
+   "id": "ronaldo_behind_01456",
+   "clip": "ronaldo",
+   "turn": 3.19,
+   "upright": false,
+   "face": 0.67,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear",
+   "truth": {
+    "all": true,
+    "arms": true,
+    "legs": false
+   },
+   "truth_turn": -2.72,
+   "facing": -0.15,
+   "camera": "good",
+   "stock_truth": false
+  },
+  {
+   "id": "ronaldo_behind_01458",
+   "clip": "ronaldo",
+   "turn": -0.15,
+   "upright": false,
+   "face": 0.52,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on",
+   "truth": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "truth_turn": 0.91,
+   "facing": 0.09,
+   "camera": "weak",
+   "stock_truth": false
+  },
+  {
+   "id": "ronaldo_behind_01459",
+   "clip": "ronaldo",
+   "turn": 0.47,
+   "upright": false,
+   "face": 0.22,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": true,
+   "truth": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "truth_turn": 0.95,
+   "facing": 0.18,
+   "camera": "good",
+   "stock_truth": false
+  },
+  {
+   "id": "ronaldo_behind_01463",
+   "clip": "ronaldo",
+   "turn": 0.44,
+   "upright": false,
+   "face": 0.31,
+   "stock": {
+    "all": true,
+    "arms": true,
+    "legs": true
+   },
+   "view": "unclear",
+   "truth": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "truth_turn": 0.08,
+   "facing": 0.03,
+   "camera": "good",
+   "stock_truth": true
+  },
+  {
+   "id": "ronaldo_behind_01465",
+   "clip": "ronaldo",
+   "turn": 0.18,
+   "upright": false,
+   "face": 0.09,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "side-on",
+   "truth": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "truth_turn": 0.03,
+   "facing": 0.03,
+   "camera": "good",
+   "stock_truth": false
+  },
+  {
+   "id": "ronaldo_pitch_level_03124",
+   "clip": "ronaldo",
+   "turn": -0.43,
+   "upright": true,
+   "face": 0.03,
+   "stock": {
+    "all": false,
+    "arms": true,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false,
+   "truth": "no 3D body at this moment"
+  },
+  {
+   "id": "ronaldo_pitch_level_03137",
+   "clip": "ronaldo",
+   "turn": -0.52,
+   "upright": true,
+   "face": 0.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false,
+   "truth": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "truth_turn": -0.43,
+   "facing": -0.82,
+   "camera": "good",
+   "stock_truth": false
+  },
+  {
+   "id": "ronaldo_pitch_level_03145",
+   "clip": "ronaldo",
+   "turn": -0.56,
+   "upright": true,
+   "face": 0.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false,
+   "truth": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "truth_turn": -0.47,
+   "facing": -0.77,
+   "camera": "good",
+   "stock_truth": false
+  },
+  {
+   "id": "ronaldo_pitch_level_03155",
+   "clip": "ronaldo",
+   "turn": -0.56,
+   "upright": false,
+   "face": 0.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false,
+   "truth": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "truth_turn": -0.45,
+   "facing": -0.68,
+   "camera": "good",
+   "stock_truth": false
+  },
+  {
+   "id": "ronaldo_pitch_level_03157",
+   "clip": "ronaldo",
+   "turn": -0.51,
+   "upright": false,
+   "face": 0.0,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false,
+   "truth": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "truth_turn": -0.4,
+   "facing": -0.59,
+   "camera": "good",
+   "stock_truth": false
+  },
+  {
+   "id": "ronaldo_pitch_level_03170",
+   "clip": "ronaldo",
+   "turn": -0.41,
+   "upright": false,
+   "face": 0.1,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false,
+   "truth": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "truth_turn": -0.25,
+   "facing": -0.39,
+   "camera": "good",
+   "stock_truth": false
+  },
+  {
+   "id": "ronaldo_pitch_level_03174",
+   "clip": "ronaldo",
+   "turn": -0.49,
+   "upright": false,
+   "face": 0.24,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": false,
+   "truth": {
+    "all": false,
+    "arms": false,
+    "legs": true
+   },
+   "truth_turn": -0.29,
+   "facing": -0.51,
+   "camera": "good",
+   "stock_truth": false
+  },
+  {
+   "id": "ronaldo_low_02903",
+   "clip": "ronaldo",
+   "turn": 0.34,
+   "upright": true,
+   "face": 0.07,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": true,
+   "truth": "no camera"
+  },
+  {
+   "id": "ronaldo_low_02907",
+   "clip": "ronaldo",
+   "turn": 0.42,
+   "upright": true,
+   "face": 0.1,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "behind",
+   "view_disagrees": true,
+   "truth": "no camera"
+  },
+  {
+   "id": "ronaldo_low_02911",
+   "clip": "ronaldo",
+   "turn": 0.31,
+   "upright": true,
+   "face": 0.56,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": true
+   },
+   "view": "unclear",
+   "truth": "no camera"
+  },
+  {
+   "id": "ronaldo_low_02915",
+   "clip": "ronaldo",
+   "turn": 0.26,
+   "upright": true,
+   "face": 0.79,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false,
+   "truth": "no camera"
+  },
+  {
+   "id": "ronaldo_low_02917",
+   "clip": "ronaldo",
+   "turn": 0.22,
+   "upright": true,
+   "face": 0.65,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "unclear",
+   "truth": "no camera"
+  },
+  {
+   "id": "ronaldo_low_02919",
+   "clip": "ronaldo",
+   "turn": 0.28,
+   "upright": true,
+   "face": 0.74,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": true
+   },
+   "view": "front",
+   "view_disagrees": false,
+   "truth": "no camera"
+  },
+  {
+   "id": "ronaldo_low_02924",
+   "clip": "ronaldo",
+   "turn": 0.86,
+   "upright": true,
+   "face": 0.93,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false,
+   "truth": "no camera"
+  },
+  {
+   "id": "ronaldo_low_02927",
+   "clip": "ronaldo",
+   "turn": 1.12,
+   "upright": true,
+   "face": 0.94,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false,
+   "truth": "no camera"
+  },
+  {
+   "id": "ronaldo_low_02930",
+   "clip": "ronaldo",
+   "turn": 1.39,
+   "upright": true,
+   "face": 0.86,
+   "stock": {
+    "all": false,
+    "arms": false,
+    "legs": false
+   },
+   "view": "front",
+   "view_disagrees": false,
+   "truth": "no camera"
+  }
+ ]
+}

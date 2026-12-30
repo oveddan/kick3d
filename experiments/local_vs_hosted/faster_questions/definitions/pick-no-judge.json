@@ -1,0 +1,83 @@
+{
+ "version": "1.0",
+ "inputs": [
+  {
+   "type": "WorkflowImage",
+   "name": "sheets"
+  }
+ ],
+ "dynamic_blocks_definitions": [
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "ReadLabel",
+    "description": "Reads and checks the model's description of one shot.",
+    "inputs": {
+     "answer": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     }
+    },
+    "outputs": {
+     "label": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "dictionary"
+      ]
+     },
+     "kick_seen": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "boolean"
+      ]
+     }
+    }
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "SHOT_KINDS = (\"live_play\", \"replay\", \"celebration\", \"crowd_bench\", \"graphic\", \"other\")\n\n\nENUMS = {\"kind\": SHOT_KINDS, \"framing\": (\"wide\", \"medium\", \"tight\"), \"pitch_lines_visible\": (\"none\", \"few\", \"many\")}\n\n\nimport json\n\n\nimport re\n\n\ndef _json(text):\n    try:\n        return json.loads(re.search(r\"\\{.*\\}\", str(text), re.S).group(0))\n    except (AttributeError, ValueError):\n        return {}\n\n\ndef run_label(self, answer):\n    \"\"\"What the model says one shot shows (the live picker's checks). An answer that breaks them is given back empty.\"\"\"\n    d = _json(answer)\n    tile = d.get(\"contact_tile\")\n    good = (all(d.get(k) in v for k, v in ENUMS.items()) and isinstance(d.get(\"kick_visible\"), bool) and isinstance(d.get(\"slow_motion\"), bool)\n            and isinstance(d.get(\"description\"), str) and (tile is None or tile in (1, 2, 3, 4, 5, 6)))\n    if not good:\n        return {\"label\": {}, \"kick_seen\": False}\n    return {\"label\": {k: d.get(k) for k in (\"description\", \"kind\", \"framing\", \"kick_visible\", \"contact_tile\", \"slow_motion\", \"confidence\")}, \"kick_seen\": bool(d[\"kick_visible\"] or tile is not None)}\n",
+    "run_function_name": "run_label",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "import supervision as sv"
+    ]
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": "roboflow_core/google_gemini@v8",
+   "name": "describe",
+   "images": "$inputs.sheets",
+   "task_type": "unconstrained",
+   "prompt": "This is a contact sheet of ONE shot from a football (soccer) highlight video: 6 frames evenly spaced in time, tiles numbered 1..6, left to right then top to bottom.\nDescribe only what this shot shows. You know nothing about the rest of the video; do not guess about it.\n\nReply with strict JSON only, no other text, with exactly these keys:\n{\"description\": \"factual, at most 40 words: who (kit colour, shirt number if readable) does what (type of kick or header, e.g. overhead kick, volley), where on the pitch, what happens to the ball\",\n \"kind\": \"live_play\" | \"replay\" | \"celebration\" | \"crowd_bench\" | \"graphic\" | \"other\",\n \"kick_visible\": true if a shot on goal, or a kick or header at the ball, happens in this shot, else false,\n \"framing\": \"wide\" | \"medium\" | \"tight\",\n \"pitch_lines_visible\": \"none\" | \"few\" | \"many\",\n \"main_player_visible_fraction\": number 0..1, the share of the 6 tiles showing the player this shot is mostly about (0 if nobody in particular),\n \"contact_tile\": the tile 1..6 nearest the moment the foot or head strikes the ball for the most important kick in this shot, or null if there is none,\n \"slow_motion\": true if it looks like slow motion (a guess), else false,\n \"confidence\": number 0..1 in the description}\nSay a goal was scored only if the frames show it.",
+   "model_version": "gemini-4-argon",
+   "thinking_level": "low",
+   "max_tokens": 6000,
+   "api_key": "rf_key:account",
+   "max_concurrent_requests": 32
+  },
+  {
+   "type": "ReadLabel",
+   "name": "label",
+   "answer": "$steps.describe.output"
+  }
+ ],
+ "outputs": [
+  {
+   "type": "JsonField",
+   "name": "label",
+   "selector": "$steps.label.label"
+  },
+  {
+   "type": "JsonField",
+   "name": "kick_seen",
+   "selector": "$steps.label.kick_seen"
+  }
+ ]
+}

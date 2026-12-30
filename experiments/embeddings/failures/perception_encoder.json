@@ -1,0 +1,17 @@
+{
+ "version": "1.0",
+ "inputs": [
+  {"type": "WorkflowImage", "name": "image"}
+ ],
+ "steps": [
+  {
+   "type": "roboflow_core/perception_encoder@v1",
+   "name": "embed",
+   "data": "$inputs.image",
+   "version": "PE-Core-L14-336"
+  }
+ ],
+ "outputs": [
+  {"type": "JsonField", "name": "embedding", "selector": "$steps.embed.embedding"}
+ ]
+}

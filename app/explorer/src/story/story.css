@@ -1,0 +1,79 @@
+/* The build-up, in the look of the project's first page: paper, ink, a serif for what is said and sans for what is labelled.
+   Sizes in rem: at 1280 x 720 one rem is 12.8 px (live.css), so 1.25rem is 16 px, the smallest text here. */
+body.story {
+  --paper: #f5f2eb; --ink: #17203a; --ink-2: #474f66; --rule: #cbc3b1; --accent: #d9482b; --accent-ink: #a93518; --sky: #f0ece1;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  display: block; padding: 0; margin: 0; height: 100%; overflow: hidden; background: var(--paper); color: var(--ink); font: 1.4rem/1.3 var(--sans);
+}
+.story #root { height: 100%; }
+#story { height: 100%; display: grid; grid-template: auto minmax(0, 1fr) auto / 21rem minmax(0, 1fr); font-variant-numeric: tabular-nums; }
+#views { justify-self: end; padding: .7rem 1rem .5rem 0; } #waiting #views { position: absolute; top: 0; right: 0; }
+#story aside { display: flex; flex-direction: column; min-height: 0; grid-row: 1 / 3; padding: 1.4rem .6rem 0 1.6rem; border-right: .1rem solid var(--rule); }
+#run-kind { margin: 0 0 1.5rem; display: flex; align-items: center; gap: .8rem; font-weight: 700; font-size: 1.25rem; line-height: 1; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-ink); }
+#run-kind::before { content: ''; width: 2.4rem; height: .25rem; background: var(--accent); }
+#stages { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.3rem; font-size: 1.6rem; }
+#stages li { display: grid; grid-template-columns: 2.1rem 1fr; line-height: 1.25; color: var(--ink-2); animation: arrive .6s ease-out; }
+#stages i { font-style: normal; color: #3f7a4a; }
+#stages .current { color: var(--ink); -webkit-text-stroke: .045em; } #stages .current i { color: var(--accent); }
+#stages .refused { color: var(--ink); font-weight: 700; } #stages .refused i { color: var(--accent-ink); }
+#stages .working i { animation: breathe 2.4s ease-in-out infinite alternate; } @keyframes breathe { from { opacity: 1; } to { opacity: .35; } }
+@keyframes arrive { from { opacity: 0; transform: translateY(.8rem); } }
+#story #scene { position: relative; min-width: 0; min-height: 0; overflow: hidden; touch-action: none; cursor: grab; display: block; background: var(--sky); }
+#story #scene canvas { display: block; width: 100%; height: 100%; }
+/* --sheet: the width that the sheet at the right takes; --room: how far the scene has moved aside for it */
+#caption { position: absolute; inset: 1rem calc(1rem + var(--sheet, 0px)) auto 1rem; margin: 0; text-align: center; font: 600 2.6rem/1.1 var(--serif); letter-spacing: -.012em; text-shadow: 0 0 .4rem var(--sky), 0 0 .8rem var(--sky), 0 0 1.4rem var(--sky); pointer-events: none; text-wrap: balance; }
+#moment { position: absolute; left: calc(50% - var(--room, 0px)); bottom: 1.1rem; min-width: 20rem; transform: translateX(-50%); text-align: center; font-size: 1.7rem; font-weight: 700; padding: .4rem 1.2rem; border-radius: 99rem; background: var(--paper); border: .15rem solid var(--ink); transition: opacity .3s; pointer-events: none; }
+#moment.contact { background: var(--accent); border-color: var(--accent); color: #fff; }
+#reading, #run-kind-alone { position: absolute; margin: 0; background: var(--paper); padding: .4rem 1rem; border-radius: .4rem; font-weight: 700; }
+#reading { left: 50%; bottom: 5rem; transform: translateX(-50%); } #run-kind-alone { left: 1.2rem; bottom: 1.2rem; }
+/* words in the scene */
+#labels { position: absolute; inset: 0; pointer-events: none; }
+#labels span { position: absolute; left: 0; top: 0; white-space: pre; font-size: 1.4rem; font-weight: 700; text-shadow: 0 0 .3rem var(--sky), 0 0 .6rem var(--sky); }
+#labels .dim { color: var(--ink-2); }
+#labels :is(.camera, .kick, .player, .measure) { text-shadow: none; border-radius: .3rem; padding: .05rem .6rem; }
+#labels .camera { font-size: 1.5rem; background: var(--ink); color: #fff; margin-top: -.5rem; }
+#labels .kick { font-size: 1.5rem; background: var(--accent); color: #fff; } #labels .player { font-size: 1.5rem; background: var(--ink); color: #fff; }
+#labels .measure { font: 600 2rem/1.25 var(--serif); font-variant-numeric: lining-nums tabular-nums; background: var(--paper); color: var(--ink); margin-top: .7rem; box-shadow: 0 .15rem .5rem #17203a40; }
+#labels .measure.above { margin-top: 0; } #labels .measure.small { font-size: 1.75rem; } #labels .hot { color: var(--accent-ink); }
+/* the sheet with the numbers and the chart */
+#measures { position: absolute; right: 1rem; top: .2rem; width: 28.4rem; box-sizing: border-box; padding: 1.2rem 1.3rem 1rem; background: #f5f2ebf2; border-radius: .7rem; box-shadow: 0 .6rem 2rem #17203a2b; opacity: 0; pointer-events: none; }
+#measures.narrow { width: 17rem; }
+#measures .numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1.4rem; } #measures .three { grid-template-columns: repeat(3, 1fr); gap: 1rem; } #measures:not(.narrow) .three b { font-size: 3.3rem; } #measures:not(.narrow) .three span { font-size: 1.3rem; } #measures .three :is(span, em) { white-space: nowrap; letter-spacing: -.01em; }
+#measures.narrow .numbers { grid-template-columns: 1fr; }
+#measures .numbers div { border-top: .18rem solid var(--ink); padding-top: .5rem; }
+#measures .numbers span { display: block; font-size: 1.4rem; line-height: 1.2; font-weight: 600; color: var(--ink-2); }
+#measures .numbers p { margin: .3rem 0 0; line-height: 1; white-space: nowrap; }
+#measures .numbers b { font: 600 4.1rem/1 var(--serif); font-variant-numeric: lining-nums tabular-nums; letter-spacing: -.02em; }
+#measures .numbers i { font-style: normal; font-size: 1.5rem; color: var(--ink-2); margin-left: .35rem; }
+#measures .numbers em { font-style: normal; font-weight: 600; font-size: 1.4rem; color: var(--accent-ink); }
+#measures .numbers .waits { opacity: .6; }
+#measures figure { margin: 1.3rem 0 0; } #measures h2 { margin: 0 0 .4rem; font: 600 1.9rem/1.1 var(--serif); letter-spacing: -.012em; }
+#measures svg { display: block; width: 100%; height: auto; } #measures svg text { font: 600 16px var(--sans); fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+#measures svg .contact { fill: var(--accent-ink); } #measures svg .peak { font-weight: 800; fill: var(--joint); paint-order: stroke; stroke: #f5f2eb; stroke-width: 4px; }
+#measures table { width: 100%; border-collapse: collapse; margin-top: .3rem; font-size: 1.45rem; line-height: 1.4; } #measures :is(th, td) { padding: 0; text-align: right; font-weight: 700; } #measures :is(th, td):first-child { text-align: left; }
+#measures th { font-size: 1.35rem; font-weight: 600; color: var(--ink-2); } #measures td:first-child::before { content: ''; display: inline-block; width: 1.4rem; height: .35rem; margin-right: .7rem; vertical-align: .3rem; border-radius: .2rem; background: var(--joint); }
+#measures figure p { margin: .4rem 0 0; font-size: 1.35rem; line-height: 1.25; color: var(--ink-2); }
+/* under the scene */
+#controls { grid-column: 1 / -1; display: flex; align-items: center; gap: .9rem; padding: .8rem 1.4rem 1rem; height: 4.6rem; box-sizing: border-box; border-top: .1rem solid var(--rule); }
+#controls button, #waiting button { font: inherit; font-size: 1.3rem; font-weight: 600; min-width: 5.4rem; white-space: nowrap; color: var(--ink); background: var(--paper); border: .12rem solid var(--ink); border-radius: 99rem; padding: .3rem .8rem; cursor: pointer; }
+#marks { display: flex; gap: .5rem; } #controls #marks button { min-width: 2.6rem; padding: .3rem 0; color: var(--ink-2); border-color: var(--rule); }
+#controls #marks .past { border-color: var(--ink-2); color: var(--ink); } #controls #marks [aria-current='true'] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+#scrubber { flex: 1; min-width: 6rem; accent-color: var(--ink); } #scrubber.away { visibility: hidden; }
+#story:has(#scene[data-side='before']) #sides .before, #story:has(#scene[data-side='after']) #sides .after, #controls #pace [aria-pressed='true'], #controls #trail[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+.choice { display: flex; } #controls .choice button { min-width: 5rem; border-radius: 0; } #controls .choice button:first-child { border-radius: 99rem 0 0 99rem; } #controls .choice button:last-child { border-radius: 0 99rem 99rem 0; border-left: 0; }
+#auto { min-width: 5.4rem; white-space: nowrap; font-size: 1.3rem; font-weight: 600; color: var(--ink-2); } #auto::before { content: ''; display: inline-block; width: .8rem; height: .8rem; margin-right: .5rem; border-radius: 50%; background: var(--rule); } #auto.on { color: #2f6b3c; } #auto.on::before { background: #3f7a4a; }
+#story.alone { grid-template: minmax(0, 1fr) / minmax(0, 1fr); } #story.alone aside, #story.alone #controls, #story.alone #views { display: none; }
+/* while a run is being made */
+#working { margin: auto 1rem 1rem 0; padding: 1rem 0 0; border-top: .18rem solid var(--ink); } #working p { margin: 0 0 .5rem; font-size: 2rem; font-weight: 700; display: flex; align-items: center; gap: .8rem; }
+#working span { font-size: 1.35rem; font-weight: 600; color: var(--ink-2); } #working ul { list-style: none; margin: 0; padding: 0; font-size: 1.45rem; line-height: 1.35; min-height: 5.9rem; } #working.over ul { display: none; } #working.over p { font-size: 1.5rem; }
+#working i { width: 1.5rem; height: 1.5rem; box-sizing: border-box; border: .3rem solid #d9482b40; border-top-color: var(--accent); border-radius: 50%; animation: turn 1.6s linear infinite; } @keyframes turn { to { transform: rotate(1turn); } }
+/* before there is anything to tell */
+#waiting { height: 100%; display: grid; place-content: center; justify-items: center; gap: 1.5rem; font-size: 1.9rem; text-align: center; }
+#waiting p { margin: 0; } #waiting video { position: static; display: block; width: 56rem; max-width: 80vw; height: auto; aspect-ratio: 16 / 9; object-fit: contain; transform: none; opacity: 1; border: .2rem solid var(--ink); } #wait-clock { margin-left: 1.4rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+#waiting #drop { display: grid; gap: 1.4rem; justify-items: center; padding: 4rem 6rem; border: .2rem dashed var(--ink-2); border-radius: 1rem; background: none; position: static; color: var(--ink); }
+#waiting #drop div { display: flex; gap: .8rem; } #waiting #drop strong { font: 600 2.9rem/1.1 var(--serif); }
+#waiting input, #waiting select { font: inherit; font-size: 1.4rem; color: var(--ink); background: #fff; border: .12rem solid var(--ink-2); border-radius: .5rem; padding: .5rem .9rem; } #waiting input { width: 26rem; }
+#over { position: fixed; inset: 0; display: grid; place-content: center; background: #f5f2ebe6; color: var(--ink); font: 600 3.4rem var(--serif); border: .5rem solid var(--accent); }
+#labels .ruler { transition: opacity .3s; }
+/* whose footage it is */
+#story { --credit: var(--ink-2); } #credit { margin: auto 0 1rem; } #credit-alone { position: absolute; right: 1.2rem; bottom: 1.2rem; margin: 0; }

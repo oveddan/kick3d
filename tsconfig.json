@@ -1,0 +1,30 @@
+{
+  // The demo page, app/explorer/show.html: app/explorer/src/**/*.ts becomes the .js files beside it that the page loads.
+  "compilerOptions": {
+    "rootDir": "app/explorer/src",
+    "outDir": "app/explorer",
+
+    // what the browser runs, as modules without a bundler: imports are written with their .js endings
+    "target": "es2024",
+    "lib": ["es2024", "dom", "dom.iterable"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "types": [],
+    "newLine": "lf",
+
+    "strict": true,
+    "noEmitOnError": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": ["app/explorer/src/**/*.ts"],
+  // without this line, tsc leaves out everything under outDir, and the sources are under it
+  // live_react and story are built by Vite: vite.config.mjs, tsconfig.react.json
+  "exclude": ["node_modules", "app/explorer/src/live_react", "app/explorer/src/story"]
+}

@@ -1,0 +1,3924 @@
+{
+ "note": "AFTER THE FACT, not in frozen.json: the frozen scores again with right and left exchanged in pictures where the person's own neighbouring marks show a\nnaming slip. The mark files are not changed. Writes posthoc.json.   uv run -q --with numpy python handmarks/score/posthoc.py",
+ "exchanged": [
+  "live_-012",
+  "side_-014"
+ ],
+ "doubtful": "side_+026 (legs crossed and blurred)",
+ "two_exchanged": {
+  "fit/ankle": {
+   "all": {
+    "n": 69,
+    "px_median": 3.0,
+    "px_median_ci": [
+     2.6,
+     3.5
+    ],
+    "px_p90": 11.9,
+    "px_p90_ci": [
+     5.7,
+     13.1
+    ],
+    "pct_median": 2.4,
+    "pct_median_ci": [
+     2.0,
+     3.0
+    ],
+    "pct_p90": 7.2,
+    "pct_p90_ci": [
+     4.7,
+     12.4
+    ],
+    "cm_median": 3.1,
+    "cm_median_ci": [
+     2.6,
+     3.8
+    ],
+    "cm_p90": 9.3,
+    "cm_p90_ci": [
+     6.0,
+     15.9
+    ],
+    "gross": 6
+   },
+   "live": {
+    "n": 22,
+    "px_median": 3.0,
+    "px_median_ci": [
+     2.9,
+     3.8
+    ],
+    "px_p90": 5.1,
+    "px_p90_ci": [
+     4.4,
+     5.8
+    ],
+    "pct_median": 3.0,
+    "pct_median_ci": [
+     2.8,
+     3.7
+    ],
+    "pct_p90": 5.0,
+    "pct_p90_ci": [
+     4.4,
+     5.7
+    ],
+    "cm_median": 3.9,
+    "cm_median_ci": [
+     3.6,
+     4.7
+    ],
+    "cm_p90": 6.4,
+    "cm_p90_ci": [
+     5.6,
+     7.3
+    ],
+    "gross": 0
+   },
+   "side": {
+    "n": 23,
+    "px_median": 1.8,
+    "px_median_ci": [
+     1.7,
+     3.0
+    ],
+    "px_p90": 12.5,
+    "px_p90_ci": [
+     3.3,
+     14.6
+    ],
+    "pct_median": 1.8,
+    "pct_median_ci": [
+     1.7,
+     3.0
+    ],
+    "pct_p90": 12.3,
+    "pct_p90_ci": [
+     3.3,
+     14.5
+    ],
+    "cm_median": 2.4,
+    "cm_median_ci": [
+     2.2,
+     3.8
+    ],
+    "cm_p90": 15.7,
+    "cm_p90_ci": [
+     4.2,
+     18.7
+    ],
+    "gross": 4
+   },
+   "front": {
+    "n": 24,
+    "px_median": 3.9,
+    "px_median_ci": [
+     2.8,
+     6.4
+    ],
+    "px_p90": 13.2,
+    "px_p90_ci": [
+     7.7,
+     22.1
+    ],
+    "pct_median": 2.2,
+    "pct_median_ci": [
+     1.7,
+     3.5
+    ],
+    "pct_p90": 7.3,
+    "pct_p90_ci": [
+     4.2,
+     12.1
+    ],
+    "cm_median": 2.8,
+    "cm_median_ci": [
+     2.1,
+     4.5
+    ],
+    "cm_p90": 9.3,
+    "cm_p90_ci": [
+     5.4,
+     15.6
+    ],
+    "gross": 2
+   },
+   "gross_list": [
+    [
+     "side_+002",
+     "right_ankle",
+     12
+    ],
+    [
+     "side_+002",
+     "left_ankle",
+     15
+    ],
+    [
+     "side_+026",
+     "right_ankle",
+     12
+    ],
+    [
+     "side_+026",
+     "left_ankle",
+     13
+    ],
+    [
+     "front_+008",
+     "right_ankle",
+     12
+    ],
+    [
+     "front_+014",
+     "left_ankle",
+     14
+    ]
+   ]
+  },
+  "v1/ankle": {
+   "all": {
+    "n": 69,
+    "px_median": 2.8,
+    "px_median_ci": [
+     2.5,
+     3.5
+    ],
+    "px_p90": 8.0,
+    "px_p90_ci": [
+     4.7,
+     9.7
+    ],
+    "pct_median": 2.3,
+    "pct_median_ci": [
+     2.0,
+     2.6
+    ],
+    "pct_p90": 4.8,
+    "pct_p90_ci": [
+     4.3,
+     8.3
+    ],
+    "cm_median": 3.0,
+    "cm_median_ci": [
+     2.5,
+     3.3
+    ],
+    "cm_p90": 6.2,
+    "cm_p90_ci": [
+     5.6,
+     10.6
+    ],
+    "gross": 2
+   },
+   "live": {
+    "n": 22,
+    "px_median": 2.8,
+    "px_median_ci": [
+     2.1,
+     4.2
+    ],
+    "px_p90": 4.6,
+    "px_p90_ci": [
+     4.2,
+     7.9
+    ],
+    "pct_median": 2.8,
+    "pct_median_ci": [
+     2.0,
+     4.2
+    ],
+    "pct_p90": 4.5,
+    "pct_p90_ci": [
+     4.1,
+     7.7
+    ],
+    "cm_median": 3.6,
+    "cm_median_ci": [
+     2.6,
+     5.3
+    ],
+    "cm_p90": 5.8,
+    "cm_p90_ci": [
+     5.3,
+     9.9
+    ],
+    "gross": 0
+   },
+   "side": {
+    "n": 23,
+    "px_median": 2.5,
+    "px_median_ci": [
+     1.6,
+     2.8
+    ],
+    "px_p90": 7.7,
+    "px_p90_ci": [
+     3.3,
+     15.9
+    ],
+    "pct_median": 2.5,
+    "pct_median_ci": [
+     1.6,
+     2.8
+    ],
+    "pct_p90": 7.6,
+    "pct_p90_ci": [
+     3.3,
+     15.7
+    ],
+    "cm_median": 3.2,
+    "cm_median_ci": [
+     2.1,
+     3.6
+    ],
+    "cm_p90": 9.7,
+    "cm_p90_ci": [
+     4.3,
+     20.1
+    ],
+    "gross": 2
+   },
+   "front": {
+    "n": 24,
+    "px_median": 3.4,
+    "px_median_ci": [
+     2.9,
+     4.3
+    ],
+    "px_p90": 8.4,
+    "px_p90_ci": [
+     5.3,
+     10.5
+    ],
+    "pct_median": 2.0,
+    "pct_median_ci": [
+     1.7,
+     2.4
+    ],
+    "pct_p90": 4.7,
+    "pct_p90_ci": [
+     2.9,
+     5.8
+    ],
+    "cm_median": 2.5,
+    "cm_median_ci": [
+     2.2,
+     3.0
+    ],
+    "cm_p90": 6.0,
+    "cm_p90_ci": [
+     3.7,
+     7.4
+    ],
+    "gross": 0
+   },
+   "gross_list": [
+    [
+     "side_+026",
+     "right_ankle",
+     18
+    ],
+    [
+     "side_+026",
+     "left_ankle",
+     10
+    ]
+   ]
+  },
+  "sam2d/ankle": {
+   "all": {
+    "n": 69,
+    "px_median": 2.5,
+    "px_median_ci": [
+     2.2,
+     3.3
+    ],
+    "px_p90": 17.5,
+    "px_p90_ci": [
+     7.4,
+     31.8
+    ],
+    "pct_median": 2.2,
+    "pct_median_ci": [
+     2.1,
+     2.6
+    ],
+    "pct_p90": 13.2,
+    "pct_p90_ci": [
+     6.1,
+     17.6
+    ],
+    "cm_median": 2.8,
+    "cm_median_ci": [
+     2.7,
+     3.4
+    ],
+    "cm_p90": 17.0,
+    "cm_p90_ci": [
+     7.8,
+     22.5
+    ],
+    "gross": 10
+   },
+   "live": {
+    "n": 22,
+    "px_median": 2.3,
+    "px_median_ci": [
+     2.1,
+     2.6
+    ],
+    "px_p90": 7.3,
+    "px_p90_ci": [
+     3.0,
+     17.1
+    ],
+    "pct_median": 2.3,
+    "pct_median_ci": [
+     2.1,
+     2.5
+    ],
+    "pct_p90": 7.2,
+    "pct_p90_ci": [
+     3.0,
+     16.8
+    ],
+    "cm_median": 3.0,
+    "cm_median_ci": [
+     2.7,
+     3.3
+    ],
+    "cm_p90": 9.3,
+    "cm_p90_ci": [
+     3.8,
+     21.6
+    ],
+    "gross": 2
+   },
+   "side": {
+    "n": 23,
+    "px_median": 2.1,
+    "px_median_ci": [
+     1.7,
+     3.9
+    ],
+    "px_p90": 14.8,
+    "px_p90_ci": [
+     4.0,
+     75.4
+    ],
+    "pct_median": 2.1,
+    "pct_median_ci": [
+     1.7,
+     3.9
+    ],
+    "pct_p90": 14.6,
+    "pct_p90_ci": [
+     4.0,
+     75.3
+    ],
+    "cm_median": 2.7,
+    "cm_median_ci": [
+     2.2,
+     5.0
+    ],
+    "cm_p90": 18.7,
+    "cm_p90_ci": [
+     5.1,
+     96.6
+    ],
+    "gross": 4
+   },
+   "front": {
+    "n": 24,
+    "px_median": 4.1,
+    "px_median_ci": [
+     2.4,
+     5.9
+    ],
+    "px_p90": 22.0,
+    "px_p90_ci": [
+     9.2,
+     31.7
+    ],
+    "pct_median": 2.3,
+    "pct_median_ci": [
+     1.4,
+     3.2
+    ],
+    "pct_p90": 12.1,
+    "pct_p90_ci": [
+     5.1,
+     17.4
+    ],
+    "cm_median": 2.9,
+    "cm_median_ci": [
+     1.8,
+     4.2
+    ],
+    "cm_p90": 15.6,
+    "cm_p90_ci": [
+     6.5,
+     22.4
+    ],
+    "gross": 4
+   },
+   "gross_list": [
+    [
+     "live_+004",
+     "left_ankle",
+     17
+    ],
+    [
+     "live_+008",
+     "right_ankle",
+     17
+    ],
+    [
+     "side_+002",
+     "right_ankle",
+     66
+    ],
+    [
+     "side_+002",
+     "left_ankle",
+     79
+    ],
+    [
+     "side_+026",
+     "right_ankle",
+     13
+    ],
+    [
+     "side_+026",
+     "left_ankle",
+     15
+    ],
+    [
+     "front_+000",
+     "right_ankle",
+     11
+    ],
+    [
+     "front_+008",
+     "right_ankle",
+     17
+    ],
+    [
+     "front_+008",
+     "left_ankle",
+     12
+    ],
+    [
+     "front_+014",
+     "left_ankle",
+     18
+    ]
+   ]
+  },
+  "rf_best/ankle": {
+   "all": {
+    "n": 69,
+    "px_median": 17.8,
+    "px_median_ci": [
+     3.5,
+     34.1
+    ],
+    "px_p90": 73.8,
+    "px_p90_ci": [
+     59.4,
+     92.6
+    ],
+    "pct_median": 9.8,
+    "pct_median_ci": [
+     2.2,
+     24.7
+    ],
+    "pct_p90": 66.3,
+    "pct_p90_ci": [
+     51.4,
+     91.5
+    ],
+    "cm_median": 12.6,
+    "cm_median_ci": [
+     2.8,
+     31.6
+    ],
+    "cm_p90": 85.0,
+    "cm_p90_ci": [
+     65.9,
+     117.4
+    ],
+    "gross": 34
+   },
+   "live": {
+    "n": 22,
+    "px_median": 22.3,
+    "px_median_ci": [
+     1.6,
+     46.8
+    ],
+    "px_p90": 68.2,
+    "px_p90_ci": [
+     55.5,
+     97.6
+    ],
+    "pct_median": 21.9,
+    "pct_median_ci": [
+     1.6,
+     46.1
+    ],
+    "pct_p90": 67.1,
+    "pct_p90_ci": [
+     55.0,
+     96.1
+    ],
+    "cm_median": 28.1,
+    "cm_median_ci": [
+     2.0,
+     59.1
+    ],
+    "cm_p90": 86.0,
+    "cm_p90_ci": [
+     70.5,
+     123.2
+    ],
+    "gross": 12
+   },
+   "side": {
+    "n": 23,
+    "px_median": 5.5,
+    "px_median_ci": [
+     1.9,
+     43.8
+    ],
+    "px_p90": 58.2,
+    "px_p90_ci": [
+     36.9,
+     93.9
+    ],
+    "pct_median": 5.4,
+    "pct_median_ci": [
+     2.0,
+     44.5
+    ],
+    "pct_p90": 58.8,
+    "pct_p90_ci": [
+     37.2,
+     93.8
+    ],
+    "cm_median": 7.0,
+    "cm_median_ci": [
+     2.6,
+     57.1
+    ],
+    "cm_p90": 75.5,
+    "cm_p90_ci": [
+     47.7,
+     120.3
+    ],
+    "gross": 11
+   },
+   "front": {
+    "n": 24,
+    "px_median": 12.9,
+    "px_median_ci": [
+     2.9,
+     37.9
+    ],
+    "px_p90": 76.1,
+    "px_p90_ci": [
+     40.7,
+     160.4
+    ],
+    "pct_median": 7.1,
+    "pct_median_ci": [
+     1.6,
+     20.9
+    ],
+    "pct_p90": 41.9,
+    "pct_p90_ci": [
+     22.3,
+     88.4
+    ],
+    "cm_median": 9.1,
+    "cm_median_ci": [
+     2.1,
+     26.8
+    ],
+    "cm_p90": 53.8,
+    "cm_p90_ci": [
+     28.6,
+     113.4
+    ],
+    "gross": 11
+   },
+   "gross_list": [
+    [
+     "live_-012",
+     "right_ankle",
+     59
+    ],
+    [
+     "live_-012",
+     "left_ankle",
+     54
+    ],
+    [
+     "live_+000",
+     "right_ankle",
+     101
+    ],
+    [
+     "live_+000",
+     "left_ankle",
+     23
+    ],
+    [
+     "live_+004",
+     "right_ankle",
+     66
+    ],
+    [
+     "live_+004",
+     "left_ankle",
+     67
+    ],
+    [
+     "live_+018",
+     "right_ankle",
+     29
+    ],
+    [
+     "live_+018",
+     "left_ankle",
+     21
+    ],
+    [
+     "live_+024",
+     "right_ankle",
+     38
+    ],
+    [
+     "live_+024",
+     "left_ankle",
+     64
+    ],
+    [
+     "live_+028",
+     "right_ankle",
+     25
+    ],
+    [
+     "live_+028",
+     "left_ankle",
+     76
+    ],
+    [
+     "side_-014",
+     "right_ankle",
+     49
+    ],
+    [
+     "side_-014",
+     "left_ankle",
+     45
+    ],
+    [
+     "side_-010",
+     "right_ankle",
+     59
+    ],
+    [
+     "side_-010",
+     "left_ankle",
+     57
+    ],
+    [
+     "side_-006",
+     "right_ankle",
+     37
+    ],
+    [
+     "side_-006",
+     "left_ankle",
+     34
+    ],
+    [
+     "side_+002",
+     "right_ankle",
+     95
+    ],
+    [
+     "side_+002",
+     "left_ankle",
+     92
+    ],
+    [
+     "side_+010",
+     "right_ankle",
+     25
+    ],
+    [
+     "side_+010",
+     "left_ankle",
+     51
+    ],
+    [
+     "side_+026",
+     "left_ankle",
+     30
+    ],
+    [
+     "front_-010",
+     "left_ankle",
+     17
+    ],
+    [
+     "front_-006",
+     "right_ankle",
+     21
+    ],
+    [
+     "front_+000",
+     "right_ankle",
+     88
+    ],
+    [
+     "front_+000",
+     "left_ankle",
+     28
+    ],
+    [
+     "front_+004",
+     "right_ankle",
+     100
+    ],
+    [
+     "front_+004",
+     "left_ankle",
+     40
+    ],
+    [
+     "front_+008",
+     "right_ankle",
+     43
+    ],
+    [
+     "front_+022",
+     "right_ankle",
+     23
+    ],
+    [
+     "front_+022",
+     "left_ankle",
+     19
+    ],
+    [
+     "front_+026",
+     "right_ankle",
+     38
+    ],
+    [
+     "front_+026",
+     "left_ankle",
+     21
+    ]
+   ]
+  },
+  "fit/toe": {
+   "all": {
+    "n": 60,
+    "px_median": 6.4,
+    "px_median_ci": [
+     5.2,
+     7.2
+    ],
+    "px_p90": 14.4,
+    "px_p90_ci": [
+     10.9,
+     27.6
+    ],
+    "pct_median": 5.1,
+    "pct_median_ci": [
+     4.2,
+     6.2
+    ],
+    "pct_p90": 13.6,
+    "pct_p90_ci": [
+     8.1,
+     15.6
+    ],
+    "cm_median": 6.5,
+    "cm_median_ci": [
+     5.4,
+     8.0
+    ],
+    "cm_p90": 17.4,
+    "cm_p90_ci": [
+     10.4,
+     20.0
+    ],
+    "gross": 9
+   },
+   "live": {
+    "n": 18,
+    "px_median": 6.3,
+    "px_median_ci": [
+     5.1,
+     7.4
+    ],
+    "px_p90": 10.7,
+    "px_p90_ci": [
+     8.1,
+     13.7
+    ],
+    "pct_median": 6.2,
+    "pct_median_ci": [
+     5.1,
+     7.3
+    ],
+    "pct_p90": 10.6,
+    "pct_p90_ci": [
+     8.0,
+     13.8
+    ],
+    "cm_median": 8.0,
+    "cm_median_ci": [
+     6.5,
+     9.4
+    ],
+    "cm_p90": 13.6,
+    "cm_p90_ci": [
+     10.2,
+     17.7
+    ],
+    "gross": 3
+   },
+   "side": {
+    "n": 21,
+    "px_median": 3.8,
+    "px_median_ci": [
+     3.0,
+     6.4
+    ],
+    "px_p90": 15.5,
+    "px_p90_ci": [
+     6.8,
+     27.6
+    ],
+    "pct_median": 3.9,
+    "pct_median_ci": [
+     3.1,
+     6.3
+    ],
+    "pct_p90": 15.2,
+    "pct_p90_ci": [
+     6.7,
+     27.6
+    ],
+    "cm_median": 5.0,
+    "cm_median_ci": [
+     4.0,
+     8.1
+    ],
+    "cm_p90": 19.5,
+    "cm_p90_ci": [
+     8.6,
+     35.4
+    ],
+    "gross": 3
+   },
+   "front": {
+    "n": 21,
+    "px_median": 8.4,
+    "px_median_ci": [
+     6.6,
+     11.9
+    ],
+    "px_p90": 24.6,
+    "px_p90_ci": [
+     12.1,
+     33.5
+    ],
+    "pct_median": 4.9,
+    "pct_median_ci": [
+     3.6,
+     6.5
+    ],
+    "pct_p90": 13.5,
+    "pct_p90_ci": [
+     6.7,
+     18.4
+    ],
+    "cm_median": 6.3,
+    "cm_median_ci": [
+     4.7,
+     8.4
+    ],
+    "cm_p90": 17.4,
+    "cm_p90_ci": [
+     8.5,
+     23.6
+    ],
+    "gross": 3
+   },
+   "gross_list": [
+    [
+     "live_-030",
+     "right_toe",
+     14
+    ],
+    [
+     "live_-016",
+     "left_toe",
+     10
+    ],
+    [
+     "live_+018",
+     "right_toe",
+     11
+    ],
+    [
+     "side_+002",
+     "left_toe",
+     28
+    ],
+    [
+     "side_+026",
+     "right_toe",
+     15
+    ],
+    [
+     "side_+026",
+     "left_toe",
+     17
+    ],
+    [
+     "front_+008",
+     "right_toe",
+     15
+    ],
+    [
+     "front_+008",
+     "left_toe",
+     19
+    ],
+    [
+     "front_+014",
+     "left_toe",
+     14
+    ]
+   ]
+  },
+  "fit_pushed/toe": {
+   "all": {
+    "n": 60,
+    "px_median": 6.3,
+    "px_median_ci": [
+     5.3,
+     7.0
+    ],
+    "px_p90": 15.0,
+    "px_p90_ci": [
+     10.3,
+     24.8
+    ],
+    "pct_median": 5.0,
+    "pct_median_ci": [
+     4.1,
+     5.9
+    ],
+    "pct_p90": 13.7,
+    "pct_p90_ci": [
+     7.8,
+     15.6
+    ],
+    "cm_median": 6.4,
+    "cm_median_ci": [
+     5.3,
+     7.6
+    ],
+    "cm_p90": 17.5,
+    "cm_p90_ci": [
+     10.0,
+     20.0
+    ],
+    "gross": 9
+   },
+   "live": {
+    "n": 18,
+    "px_median": 6.8,
+    "px_median_ci": [
+     6.5,
+     7.5
+    ],
+    "px_p90": 11.5,
+    "px_p90_ci": [
+     8.0,
+     15.0
+    ],
+    "pct_median": 6.8,
+    "pct_median_ci": [
+     6.4,
+     7.5
+    ],
+    "pct_p90": 11.3,
+    "pct_p90_ci": [
+     7.8,
+     15.0
+    ],
+    "cm_median": 8.7,
+    "cm_median_ci": [
+     8.2,
+     9.6
+    ],
+    "cm_p90": 14.5,
+    "cm_p90_ci": [
+     10.0,
+     19.2
+    ],
+    "gross": 3
+   },
+   "side": {
+    "n": 21,
+    "px_median": 3.2,
+    "px_median_ci": [
+     2.8,
+     5.1
+    ],
+    "px_p90": 15.7,
+    "px_p90_ci": [
+     5.5,
+     29.0
+    ],
+    "pct_median": 3.2,
+    "pct_median_ci": [
+     2.8,
+     5.0
+    ],
+    "pct_p90": 15.4,
+    "pct_p90_ci": [
+     5.5,
+     28.9
+    ],
+    "cm_median": 4.2,
+    "cm_median_ci": [
+     3.7,
+     6.4
+    ],
+    "cm_p90": 19.8,
+    "cm_p90_ci": [
+     7.1,
+     37.1
+    ],
+    "gross": 3
+   },
+   "front": {
+    "n": 21,
+    "px_median": 7.3,
+    "px_median_ci": [
+     6.1,
+     9.4
+    ],
+    "px_p90": 24.8,
+    "px_p90_ci": [
+     10.3,
+     32.5
+    ],
+    "pct_median": 4.0,
+    "pct_median_ci": [
+     3.4,
+     5.6
+    ],
+    "pct_p90": 13.7,
+    "pct_p90_ci": [
+     5.8,
+     17.9
+    ],
+    "cm_median": 5.1,
+    "cm_median_ci": [
+     4.4,
+     7.2
+    ],
+    "cm_p90": 17.5,
+    "cm_p90_ci": [
+     7.4,
+     23.0
+    ],
+    "gross": 3
+   },
+   "gross_list": [
+    [
+     "live_-030",
+     "right_toe",
+     15
+    ],
+    [
+     "live_-016",
+     "left_toe",
+     12
+    ],
+    [
+     "live_+018",
+     "right_toe",
+     11
+    ],
+    [
+     "side_+002",
+     "left_toe",
+     29
+    ],
+    [
+     "side_+026",
+     "right_toe",
+     17
+    ],
+    [
+     "side_+026",
+     "left_toe",
+     15
+    ],
+    [
+     "front_+008",
+     "right_toe",
+     14
+    ],
+    [
+     "front_+008",
+     "left_toe",
+     18
+    ],
+    [
+     "front_+014",
+     "left_toe",
+     14
+    ]
+   ]
+  },
+  "v1/toe": {
+   "all": {
+    "n": 60,
+    "px_median": 5.5,
+    "px_median_ci": [
+     4.4,
+     6.1
+    ],
+    "px_p90": 10.4,
+    "px_p90_ci": [
+     8.1,
+     13.8
+    ],
+    "pct_median": 4.2,
+    "pct_median_ci": [
+     3.7,
+     4.7
+    ],
+    "pct_p90": 8.1,
+    "pct_p90_ci": [
+     6.4,
+     13.6
+    ],
+    "cm_median": 5.4,
+    "cm_median_ci": [
+     4.7,
+     6.0
+    ],
+    "cm_p90": 10.4,
+    "cm_p90_ci": [
+     8.2,
+     17.4
+    ],
+    "gross": 3
+   },
+   "live": {
+    "n": 18,
+    "px_median": 4.7,
+    "px_median_ci": [
+     3.6,
+     6.0
+    ],
+    "px_p90": 7.1,
+    "px_p90_ci": [
+     6.3,
+     8.5
+    ],
+    "pct_median": 4.6,
+    "pct_median_ci": [
+     3.6,
+     5.9
+    ],
+    "pct_p90": 7.0,
+    "pct_p90_ci": [
+     6.2,
+     8.3
+    ],
+    "cm_median": 5.9,
+    "cm_median_ci": [
+     4.6,
+     7.6
+    ],
+    "cm_p90": 9.0,
+    "cm_p90_ci": [
+     7.9,
+     10.7
+    ],
+    "gross": 0
+   },
+   "side": {
+    "n": 21,
+    "px_median": 4.2,
+    "px_median_ci": [
+     2.8,
+     5.7
+    ],
+    "px_p90": 8.2,
+    "px_p90_ci": [
+     5.7,
+     19.5
+    ],
+    "pct_median": 4.2,
+    "pct_median_ci": [
+     2.8,
+     5.8
+    ],
+    "pct_p90": 8.1,
+    "pct_p90_ci": [
+     5.8,
+     19.1
+    ],
+    "cm_median": 5.4,
+    "cm_median_ci": [
+     3.6,
+     7.4
+    ],
+    "cm_p90": 10.4,
+    "cm_p90_ci": [
+     7.4,
+     24.5
+    ],
+    "gross": 2
+   },
+   "front": {
+    "n": 21,
+    "px_median": 7.1,
+    "px_median_ci": [
+     6.4,
+     8.0
+    ],
+    "px_p90": 13.1,
+    "px_p90_ci": [
+     8.4,
+     25.9
+    ],
+    "pct_median": 4.1,
+    "pct_median_ci": [
+     3.7,
+     4.4
+    ],
+    "pct_p90": 7.2,
+    "pct_p90_ci": [
+     5.0,
+     14.3
+    ],
+    "cm_median": 5.3,
+    "cm_median_ci": [
+     4.7,
+     5.6
+    ],
+    "cm_p90": 9.3,
+    "cm_p90_ci": [
+     6.4,
+     18.3
+    ],
+    "gross": 1
+   },
+   "gross_list": [
+    [
+     "side_+026",
+     "right_toe",
+     14
+    ],
+    [
+     "side_+026",
+     "left_toe",
+     20
+    ],
+    [
+     "front_-006",
+     "left_toe",
+     15
+    ]
+   ]
+  },
+  "v1_pushed/toe": {
+   "all": {
+    "n": 60,
+    "px_median": 5.1,
+    "px_median_ci": [
+     4.7,
+     5.6
+    ],
+    "px_p90": 11.3,
+    "px_p90_ci": [
+     9.0,
+     15.4
+    ],
+    "pct_median": 4.7,
+    "pct_median_ci": [
+     3.6,
+     5.2
+    ],
+    "pct_p90": 8.4,
+    "pct_p90_ci": [
+     6.7,
+     13.7
+    ],
+    "cm_median": 6.0,
+    "cm_median_ci": [
+     4.6,
+     6.7
+    ],
+    "cm_p90": 10.8,
+    "cm_p90_ci": [
+     8.6,
+     17.6
+    ],
+    "gross": 5
+   },
+   "live": {
+    "n": 18,
+    "px_median": 5.2,
+    "px_median_ci": [
+     3.8,
+     5.6
+    ],
+    "px_p90": 8.1,
+    "px_p90_ci": [
+     6.2,
+     10.1
+    ],
+    "pct_median": 5.1,
+    "pct_median_ci": [
+     3.7,
+     5.6
+    ],
+    "pct_p90": 8.0,
+    "pct_p90_ci": [
+     6.1,
+     10.0
+    ],
+    "cm_median": 6.6,
+    "cm_median_ci": [
+     4.7,
+     7.2
+    ],
+    "cm_p90": 10.3,
+    "cm_p90_ci": [
+     7.8,
+     12.8
+    ],
+    "gross": 1
+   },
+   "side": {
+    "n": 21,
+    "px_median": 4.3,
+    "px_median_ci": [
+     2.6,
+     5.6
+    ],
+    "px_p90": 7.1,
+    "px_p90_ci": [
+     5.6,
+     19.2
+    ],
+    "pct_median": 4.4,
+    "pct_median_ci": [
+     2.6,
+     5.6
+    ],
+    "pct_p90": 7.3,
+    "pct_p90_ci": [
+     5.6,
+     18.9
+    ],
+    "cm_median": 5.6,
+    "cm_median_ci": [
+     3.3,
+     7.2
+    ],
+    "cm_p90": 9.3,
+    "cm_p90_ci": [
+     7.2,
+     24.2
+    ],
+    "gross": 2
+   },
+   "front": {
+    "n": 21,
+    "px_median": 7.4,
+    "px_median_ci": [
+     4.9,
+     10.0
+    ],
+    "px_p90": 15.4,
+    "px_p90_ci": [
+     10.5,
+     28.0
+    ],
+    "pct_median": 4.1,
+    "pct_median_ci": [
+     2.7,
+     5.5
+    ],
+    "pct_p90": 8.5,
+    "pct_p90_ci": [
+     6.0,
+     15.4
+    ],
+    "cm_median": 5.3,
+    "cm_median_ci": [
+     3.4,
+     7.0
+    ],
+    "cm_p90": 10.9,
+    "cm_p90_ci": [
+     7.7,
+     19.8
+    ],
+    "gross": 2
+   },
+   "gross_list": [
+    [
+     "live_-016",
+     "left_toe",
+     10
+    ],
+    [
+     "side_+026",
+     "right_toe",
+     14
+    ],
+    [
+     "side_+026",
+     "left_toe",
+     19
+    ],
+    [
+     "front_-010",
+     "left_toe",
+     10
+    ],
+    [
+     "front_-006",
+     "left_toe",
+     16
+    ]
+   ]
+  },
+  "sam2d/toe": {
+   "all": {
+    "n": 60,
+    "px_median": 5.1,
+    "px_median_ci": [
+     4.5,
+     5.8
+    ],
+    "px_p90": 18.2,
+    "px_p90_ci": [
+     12.6,
+     31.7
+    ],
+    "pct_median": 4.4,
+    "pct_median_ci": [
+     3.8,
+     5.3
+    ],
+    "pct_p90": 17.2,
+    "pct_p90_ci": [
+     9.9,
+     18.4
+    ],
+    "cm_median": 5.6,
+    "cm_median_ci": [
+     4.9,
+     6.7
+    ],
+    "cm_p90": 22.1,
+    "cm_p90_ci": [
+     12.8,
+     23.5
+    ],
+    "gross": 11
+   },
+   "live": {
+    "n": 18,
+    "px_median": 5.3,
+    "px_median_ci": [
+     3.8,
+     7.9
+    ],
+    "px_p90": 17.6,
+    "px_p90_ci": [
+     11.1,
+     38.1
+    ],
+    "pct_median": 5.2,
+    "pct_median_ci": [
+     3.8,
+     7.8
+    ],
+    "pct_p90": 17.3,
+    "pct_p90_ci": [
+     10.8,
+     37.5
+    ],
+    "cm_median": 6.6,
+    "cm_median_ci": [
+     4.9,
+     10.0
+    ],
+    "cm_p90": 22.2,
+    "cm_p90_ci": [
+     13.9,
+     48.1
+    ],
+    "gross": 5
+   },
+   "side": {
+    "n": 21,
+    "px_median": 4.5,
+    "px_median_ci": [
+     3.8,
+     5.3
+    ],
+    "px_p90": 15.2,
+    "px_p90_ci": [
+     5.2,
+     107.2
+    ],
+    "pct_median": 4.5,
+    "pct_median_ci": [
+     3.8,
+     5.3
+    ],
+    "pct_p90": 15.0,
+    "pct_p90_ci": [
+     5.3,
+     107.1
+    ],
+    "cm_median": 5.7,
+    "cm_median_ci": [
+     4.9,
+     6.8
+    ],
+    "cm_p90": 19.2,
+    "cm_p90_ci": [
+     6.8,
+     137.3
+    ],
+    "gross": 3
+   },
+   "front": {
+    "n": 21,
+    "px_median": 6.1,
+    "px_median_ci": [
+     5.3,
+     9.9
+    ],
+    "px_p90": 29.8,
+    "px_p90_ci": [
+     9.4,
+     33.1
+    ],
+    "pct_median": 3.4,
+    "pct_median_ci": [
+     3.1,
+     5.5
+    ],
+    "pct_p90": 16.4,
+    "pct_p90_ci": [
+     5.3,
+     18.2
+    ],
+    "cm_median": 4.3,
+    "cm_median_ci": [
+     4.0,
+     7.0
+    ],
+    "cm_p90": 21.0,
+    "cm_p90_ci": [
+     6.8,
+     23.4
+    ],
+    "gross": 3
+   },
+   "gross_list": [
+    [
+     "live_-030",
+     "right_toe",
+     12
+    ],
+    [
+     "live_+000",
+     "left_toe",
+     17
+    ],
+    [
+     "live_+004",
+     "left_toe",
+     37
+    ],
+    [
+     "live_+008",
+     "right_toe",
+     18
+    ],
+    [
+     "live_+018",
+     "right_toe",
+     11
+    ],
+    [
+     "side_+002",
+     "left_toe",
+     107
+    ],
+    [
+     "side_+026",
+     "right_toe",
+     15
+    ],
+    [
+     "side_+026",
+     "left_toe",
+     20
+    ],
+    [
+     "front_+008",
+     "right_toe",
+     17
+    ],
+    [
+     "front_+008",
+     "left_toe",
+     18
+    ],
+    [
+     "front_+014",
+     "left_toe",
+     16
+    ]
+   ]
+  },
+  "sam2d_pushed/toe": {
+   "all": {
+    "n": 60,
+    "px_median": 5.0,
+    "px_median_ci": [
+     4.7,
+     5.6
+    ],
+    "px_p90": 17.3,
+    "px_p90_ci": [
+     13.4,
+     30.6
+    ],
+    "pct_median": 4.5,
+    "pct_median_ci": [
+     3.8,
+     5.2
+    ],
+    "pct_p90": 16.7,
+    "pct_p90_ci": [
+     11.2,
+     17.8
+    ],
+    "cm_median": 5.8,
+    "cm_median_ci": [
+     4.8,
+     6.6
+    ],
+    "cm_p90": 21.4,
+    "cm_p90_ci": [
+     14.4,
+     22.8
+    ],
+    "gross": 12
+   },
+   "live": {
+    "n": 18,
+    "px_median": 5.3,
+    "px_median_ci": [
+     5.0,
+     8.6
+    ],
+    "px_p90": 16.9,
+    "px_p90_ci": [
+     12.1,
+     39.8
+    ],
+    "pct_median": 5.3,
+    "pct_median_ci": [
+     4.9,
+     8.4
+    ],
+    "pct_p90": 16.6,
+    "pct_p90_ci": [
+     12.0,
+     39.2
+    ],
+    "cm_median": 6.8,
+    "cm_median_ci": [
+     6.3,
+     10.8
+    ],
+    "cm_p90": 21.3,
+    "cm_p90_ci": [
+     15.4,
+     50.2
+    ],
+    "gross": 6
+   },
+   "side": {
+    "n": 21,
+    "px_median": 4.0,
+    "px_median_ci": [
+     3.3,
+     5.5
+    ],
+    "px_p90": 17.0,
+    "px_p90_ci": [
+     5.8,
+     109.4
+    ],
+    "pct_median": 4.0,
+    "pct_median_ci": [
+     3.3,
+     5.6
+    ],
+    "pct_p90": 16.7,
+    "pct_p90_ci": [
+     5.9,
+     109.3
+    ],
+    "cm_median": 5.1,
+    "cm_median_ci": [
+     4.2,
+     7.2
+    ],
+    "cm_p90": 21.4,
+    "cm_p90_ci": [
+     7.6,
+     140.2
+    ],
+    "gross": 3
+   },
+   "front": {
+    "n": 21,
+    "px_median": 5.4,
+    "px_median_ci": [
+     4.2,
+     9.0
+    ],
+    "px_p90": 27.6,
+    "px_p90_ci": [
+     9.0,
+     31.9
+    ],
+    "pct_median": 3.1,
+    "pct_median_ci": [
+     2.4,
+     4.9
+    ],
+    "pct_p90": 15.2,
+    "pct_p90_ci": [
+     4.9,
+     17.6
+    ],
+    "cm_median": 3.9,
+    "cm_median_ci": [
+     3.0,
+     6.3
+    ],
+    "cm_p90": 19.5,
+    "cm_p90_ci": [
+     6.3,
+     22.5
+    ],
+    "gross": 3
+   },
+   "gross_list": [
+    [
+     "live_-030",
+     "right_toe",
+     13
+    ],
+    [
+     "live_-016",
+     "left_toe",
+     12
+    ],
+    [
+     "live_+000",
+     "left_toe",
+     17
+    ],
+    [
+     "live_+004",
+     "left_toe",
+     39
+    ],
+    [
+     "live_+008",
+     "right_toe",
+     16
+    ],
+    [
+     "live_+018",
+     "right_toe",
+     11
+    ],
+    [
+     "side_+002",
+     "left_toe",
+     109
+    ],
+    [
+     "side_+026",
+     "right_toe",
+     17
+    ],
+    [
+     "side_+026",
+     "left_toe",
+     18
+    ],
+    [
+     "front_+008",
+     "right_toe",
+     15
+    ],
+    [
+     "front_+008",
+     "left_toe",
+     17
+    ],
+    [
+     "front_+014",
+     "left_toe",
+     18
+    ]
+   ]
+  },
+  "v1 minus fit/ankle": {
+   "median_pct": -0.32,
+   "ci": [
+    -1.0,
+    0.2
+   ],
+   "better": 39,
+   "n": 69
+  },
+  "v1_pushed minus fit_pushed/toe": {
+   "median_pct": -0.5,
+   "ci": [
+    -1.9,
+    0.2
+   ],
+   "better": 34,
+   "n": 60
+  },
+  "sam2d minus fit/ankle": {
+   "median_pct": 0.13,
+   "ci": [
+    -0.1,
+    0.3
+   ],
+   "better": 31,
+   "n": 69
+  },
+  "sam2d_pushed minus fit_pushed/toe": {
+   "median_pct": -0.07,
+   "ci": [
+    -0.9,
+    0.8
+   ],
+   "better": 30,
+   "n": 60
+  },
+  "rf_best minus fit/ankle": {
+   "median_pct": 3.94,
+   "ci": [
+    0.7,
+    21.3
+   ],
+   "better": 19,
+   "n": 69
+  },
+  "fit_pushed minus fit/toe": {
+   "median_pct": -0.4,
+   "ci": [
+    -0.7,
+    -0.0
+   ],
+   "better": 36,
+   "n": 60
+  }
+ },
+ "three_exchanged": {
+  "fit/ankle": {
+   "all": {
+    "n": 69,
+    "px_median": 2.9,
+    "px_median_ci": [
+     2.5,
+     3.3
+    ],
+    "px_p90": 8.9,
+    "px_p90_ci": [
+     5.6,
+     13.1
+    ],
+    "pct_median": 2.3,
+    "pct_median_ci": [
+     1.9,
+     2.8
+    ],
+    "pct_p90": 5.7,
+    "pct_p90_ci": [
+     4.6,
+     11.7
+    ],
+    "cm_median": 3.0,
+    "cm_median_ci": [
+     2.5,
+     3.6
+    ],
+    "cm_p90": 7.3,
+    "cm_p90_ci": [
+     5.9,
+     15.0
+    ],
+    "gross": 4
+   },
+   "live": {
+    "n": 22,
+    "px_median": 3.0,
+    "px_median_ci": [
+     2.9,
+     3.8
+    ],
+    "px_p90": 5.1,
+    "px_p90_ci": [
+     4.4,
+     5.8
+    ],
+    "pct_median": 3.0,
+    "pct_median_ci": [
+     2.8,
+     3.7
+    ],
+    "pct_p90": 5.0,
+    "pct_p90_ci": [
+     4.4,
+     5.7
+    ],
+    "cm_median": 3.9,
+    "cm_median_ci": [
+     3.6,
+     4.7
+    ],
+    "cm_p90": 6.4,
+    "cm_p90_ci": [
+     5.6,
+     7.3
+    ],
+    "gross": 0
+   },
+   "side": {
+    "n": 23,
+    "px_median": 1.7,
+    "px_median_ci": [
+     1.4,
+     2.0
+    ],
+    "px_p90": 4.2,
+    "px_p90_ci": [
+     2.3,
+     14.2
+    ],
+    "pct_median": 1.8,
+    "pct_median_ci": [
+     1.4,
+     2.1
+    ],
+    "pct_p90": 4.2,
+    "pct_p90_ci": [
+     2.3,
+     14.2
+    ],
+    "cm_median": 2.3,
+    "cm_median_ci": [
+     1.8,
+     2.7
+    ],
+    "cm_p90": 5.4,
+    "cm_p90_ci": [
+     3.0,
+     18.2
+    ],
+    "gross": 2
+   },
+   "front": {
+    "n": 24,
+    "px_median": 3.9,
+    "px_median_ci": [
+     2.8,
+     6.4
+    ],
+    "px_p90": 13.2,
+    "px_p90_ci": [
+     7.7,
+     22.1
+    ],
+    "pct_median": 2.2,
+    "pct_median_ci": [
+     1.7,
+     3.5
+    ],
+    "pct_p90": 7.3,
+    "pct_p90_ci": [
+     4.2,
+     12.1
+    ],
+    "cm_median": 2.8,
+    "cm_median_ci": [
+     2.1,
+     4.5
+    ],
+    "cm_p90": 9.3,
+    "cm_p90_ci": [
+     5.4,
+     15.6
+    ],
+    "gross": 2
+   },
+   "gross_list": [
+    [
+     "side_+002",
+     "right_ankle",
+     12
+    ],
+    [
+     "side_+002",
+     "left_ankle",
+     15
+    ],
+    [
+     "front_+008",
+     "right_ankle",
+     12
+    ],
+    [
+     "front_+014",
+     "left_ankle",
+     14
+    ]
+   ]
+  },
+  "v1/ankle": {
+   "all": {
+    "n": 69,
+    "px_median": 2.8,
+    "px_median_ci": [
+     2.5,
+     3.5
+    ],
+    "px_p90": 5.9,
+    "px_p90_ci": [
+     4.7,
+     8.4
+    ],
+    "pct_median": 2.3,
+    "pct_median_ci": [
+     2.0,
+     2.6
+    ],
+    "pct_p90": 4.7,
+    "pct_p90_ci": [
+     4.3,
+     5.6
+    ],
+    "cm_median": 3.0,
+    "cm_median_ci": [
+     2.5,
+     3.3
+    ],
+    "cm_p90": 6.0,
+    "cm_p90_ci": [
+     5.5,
+     7.1
+    ],
+    "gross": 0
+   },
+   "live": {
+    "n": 22,
+    "px_median": 2.8,
+    "px_median_ci": [
+     2.1,
+     4.2
+    ],
+    "px_p90": 4.6,
+    "px_p90_ci": [
+     4.2,
+     7.9
+    ],
+    "pct_median": 2.8,
+    "pct_median_ci": [
+     2.0,
+     4.2
+    ],
+    "pct_p90": 4.5,
+    "pct_p90_ci": [
+     4.1,
+     7.7
+    ],
+    "cm_median": 3.6,
+    "cm_median_ci": [
+     2.6,
+     5.3
+    ],
+    "cm_p90": 5.8,
+    "cm_p90_ci": [
+     5.3,
+     9.9
+    ],
+    "gross": 0
+   },
+   "side": {
+    "n": 23,
+    "px_median": 2.5,
+    "px_median_ci": [
+     1.6,
+     2.8
+    ],
+    "px_p90": 4.9,
+    "px_p90_ci": [
+     3.3,
+     8.0
+    ],
+    "pct_median": 2.5,
+    "pct_median_ci": [
+     1.6,
+     2.8
+    ],
+    "pct_p90": 4.8,
+    "pct_p90_ci": [
+     3.3,
+     7.9
+    ],
+    "cm_median": 3.2,
+    "cm_median_ci": [
+     2.1,
+     3.6
+    ],
+    "cm_p90": 6.2,
+    "cm_p90_ci": [
+     4.3,
+     10.1
+    ],
+    "gross": 0
+   },
+   "front": {
+    "n": 24,
+    "px_median": 3.4,
+    "px_median_ci": [
+     2.9,
+     4.3
+    ],
+    "px_p90": 8.4,
+    "px_p90_ci": [
+     5.3,
+     10.5
+    ],
+    "pct_median": 2.0,
+    "pct_median_ci": [
+     1.7,
+     2.4
+    ],
+    "pct_p90": 4.7,
+    "pct_p90_ci": [
+     2.9,
+     5.8
+    ],
+    "cm_median": 2.5,
+    "cm_median_ci": [
+     2.2,
+     3.0
+    ],
+    "cm_p90": 6.0,
+    "cm_p90_ci": [
+     3.7,
+     7.4
+    ],
+    "gross": 0
+   },
+   "gross_list": []
+  },
+  "sam2d/ankle": {
+   "all": {
+    "n": 69,
+    "px_median": 2.4,
+    "px_median_ci": [
+     2.2,
+     3.2
+    ],
+    "px_p90": 17.5,
+    "px_p90_ci": [
+     6.2,
+     31.8
+    ],
+    "pct_median": 2.2,
+    "pct_median_ci": [
+     2.1,
+     2.5
+    ],
+    "pct_p90": 11.5,
+    "pct_p90_ci": [
+     5.6,
+     17.6
+    ],
+    "cm_median": 2.8,
+    "cm_median_ci": [
+     2.7,
+     3.2
+    ],
+    "cm_p90": 14.8,
+    "cm_p90_ci": [
+     7.2,
+     22.5
+    ],
+    "gross": 8
+   },
+   "live": {
+    "n": 22,
+    "px_median": 2.3,
+    "px_median_ci": [
+     2.1,
+     2.6
+    ],
+    "px_p90": 7.3,
+    "px_p90_ci": [
+     3.0,
+     17.1
+    ],
+    "pct_median": 2.3,
+    "pct_median_ci": [
+     2.1,
+     2.5
+    ],
+    "pct_p90": 7.2,
+    "pct_p90_ci": [
+     3.0,
+     16.8
+    ],
+    "cm_median": 3.0,
+    "cm_median_ci": [
+     2.7,
+     3.3
+    ],
+    "cm_p90": 9.3,
+    "cm_p90_ci": [
+     3.8,
+     21.6
+    ],
+    "gross": 2
+   },
+   "side": {
+    "n": 23,
+    "px_median": 2.1,
+    "px_median_ci": [
+     1.7,
+     3.3
+    ],
+    "px_p90": 5.4,
+    "px_p90_ci": [
+     3.4,
+     75.4
+    ],
+    "pct_median": 2.1,
+    "pct_median_ci": [
+     1.7,
+     3.3
+    ],
+    "pct_p90": 5.4,
+    "pct_p90_ci": [
+     3.3,
+     75.3
+    ],
+    "cm_median": 2.7,
+    "cm_median_ci": [
+     2.2,
+     4.2
+    ],
+    "cm_p90": 6.9,
+    "cm_p90_ci": [
+     4.3,
+     96.6
+    ],
+    "gross": 2
+   },
+   "front": {
+    "n": 24,
+    "px_median": 4.1,
+    "px_median_ci": [
+     2.4,
+     5.9
+    ],
+    "px_p90": 22.0,
+    "px_p90_ci": [
+     9.2,
+     31.7
+    ],
+    "pct_median": 2.3,
+    "pct_median_ci": [
+     1.4,
+     3.2
+    ],
+    "pct_p90": 12.1,
+    "pct_p90_ci": [
+     5.1,
+     17.4
+    ],
+    "cm_median": 2.9,
+    "cm_median_ci": [
+     1.8,
+     4.2
+    ],
+    "cm_p90": 15.6,
+    "cm_p90_ci": [
+     6.5,
+     22.4
+    ],
+    "gross": 4
+   },
+   "gross_list": [
+    [
+     "live_+004",
+     "left_ankle",
+     17
+    ],
+    [
+     "live_+008",
+     "right_ankle",
+     17
+    ],
+    [
+     "side_+002",
+     "right_ankle",
+     66
+    ],
+    [
+     "side_+002",
+     "left_ankle",
+     79
+    ],
+    [
+     "front_+000",
+     "right_ankle",
+     11
+    ],
+    [
+     "front_+008",
+     "right_ankle",
+     17
+    ],
+    [
+     "front_+008",
+     "left_ankle",
+     12
+    ],
+    [
+     "front_+014",
+     "left_ankle",
+     18
+    ]
+   ]
+  },
+  "rf_best/ankle": {
+   "all": {
+    "n": 69,
+    "px_median": 17.8,
+    "px_median_ci": [
+     3.5,
+     34.1
+    ],
+    "px_p90": 73.8,
+    "px_p90_ci": [
+     59.4,
+     92.6
+    ],
+    "pct_median": 13.0,
+    "pct_median_ci": [
+     2.2,
+     24.7
+    ],
+    "pct_p90": 66.3,
+    "pct_p90_ci": [
+     51.4,
+     91.5
+    ],
+    "cm_median": 16.6,
+    "cm_median_ci": [
+     2.8,
+     31.6
+    ],
+    "cm_p90": 85.0,
+    "cm_p90_ci": [
+     65.9,
+     117.4
+    ],
+    "gross": 35
+   },
+   "live": {
+    "n": 22,
+    "px_median": 22.3,
+    "px_median_ci": [
+     1.6,
+     46.8
+    ],
+    "px_p90": 68.2,
+    "px_p90_ci": [
+     55.5,
+     97.6
+    ],
+    "pct_median": 21.9,
+    "pct_median_ci": [
+     1.6,
+     46.1
+    ],
+    "pct_p90": 67.1,
+    "pct_p90_ci": [
+     55.0,
+     96.1
+    ],
+    "cm_median": 28.1,
+    "cm_median_ci": [
+     2.0,
+     59.1
+    ],
+    "cm_p90": 86.0,
+    "cm_p90_ci": [
+     70.5,
+     123.2
+    ],
+    "gross": 12
+   },
+   "side": {
+    "n": 23,
+    "px_median": 13.2,
+    "px_median_ci": [
+     1.9,
+     43.8
+    ],
+    "px_p90": 58.2,
+    "px_p90_ci": [
+     36.9,
+     93.9
+    ],
+    "pct_median": 13.0,
+    "pct_median_ci": [
+     2.0,
+     44.5
+    ],
+    "pct_p90": 58.8,
+    "pct_p90_ci": [
+     37.2,
+     93.8
+    ],
+    "cm_median": 16.6,
+    "cm_median_ci": [
+     2.6,
+     57.1
+    ],
+    "cm_p90": 75.5,
+    "cm_p90_ci": [
+     47.7,
+     120.3
+    ],
+    "gross": 12
+   },
+   "front": {
+    "n": 24,
+    "px_median": 12.9,
+    "px_median_ci": [
+     2.9,
+     37.9
+    ],
+    "px_p90": 76.1,
+    "px_p90_ci": [
+     40.7,
+     160.4
+    ],
+    "pct_median": 7.1,
+    "pct_median_ci": [
+     1.6,
+     20.9
+    ],
+    "pct_p90": 41.9,
+    "pct_p90_ci": [
+     22.3,
+     88.4
+    ],
+    "cm_median": 9.1,
+    "cm_median_ci": [
+     2.1,
+     26.8
+    ],
+    "cm_p90": 53.8,
+    "cm_p90_ci": [
+     28.6,
+     113.4
+    ],
+    "gross": 11
+   },
+   "gross_list": [
+    [
+     "live_-012",
+     "right_ankle",
+     59
+    ],
+    [
+     "live_-012",
+     "left_ankle",
+     54
+    ],
+    [
+     "live_+000",
+     "right_ankle",
+     101
+    ],
+    [
+     "live_+000",
+     "left_ankle",
+     23
+    ],
+    [
+     "live_+004",
+     "right_ankle",
+     66
+    ],
+    [
+     "live_+004",
+     "left_ankle",
+     67
+    ],
+    [
+     "live_+018",
+     "right_ankle",
+     29
+    ],
+    [
+     "live_+018",
+     "left_ankle",
+     21
+    ],
+    [
+     "live_+024",
+     "right_ankle",
+     38
+    ],
+    [
+     "live_+024",
+     "left_ankle",
+     64
+    ],
+    [
+     "live_+028",
+     "right_ankle",
+     25
+    ],
+    [
+     "live_+028",
+     "left_ankle",
+     76
+    ],
+    [
+     "side_-014",
+     "right_ankle",
+     49
+    ],
+    [
+     "side_-014",
+     "left_ankle",
+     45
+    ],
+    [
+     "side_-010",
+     "right_ankle",
+     59
+    ],
+    [
+     "side_-010",
+     "left_ankle",
+     57
+    ],
+    [
+     "side_-006",
+     "right_ankle",
+     37
+    ],
+    [
+     "side_-006",
+     "left_ankle",
+     34
+    ],
+    [
+     "side_+002",
+     "right_ankle",
+     95
+    ],
+    [
+     "side_+002",
+     "left_ankle",
+     92
+    ],
+    [
+     "side_+010",
+     "right_ankle",
+     25
+    ],
+    [
+     "side_+010",
+     "left_ankle",
+     51
+    ],
+    [
+     "side_+026",
+     "right_ankle",
+     13
+    ],
+    [
+     "side_+026",
+     "left_ankle",
+     33
+    ],
+    [
+     "front_-010",
+     "left_ankle",
+     17
+    ],
+    [
+     "front_-006",
+     "right_ankle",
+     21
+    ],
+    [
+     "front_+000",
+     "right_ankle",
+     88
+    ],
+    [
+     "front_+000",
+     "left_ankle",
+     28
+    ],
+    [
+     "front_+004",
+     "right_ankle",
+     100
+    ],
+    [
+     "front_+004",
+     "left_ankle",
+     40
+    ],
+    [
+     "front_+008",
+     "right_ankle",
+     43
+    ],
+    [
+     "front_+022",
+     "right_ankle",
+     23
+    ],
+    [
+     "front_+022",
+     "left_ankle",
+     19
+    ],
+    [
+     "front_+026",
+     "right_ankle",
+     38
+    ],
+    [
+     "front_+026",
+     "left_ankle",
+     21
+    ]
+   ]
+  },
+  "fit/toe": {
+   "all": {
+    "n": 60,
+    "px_median": 6.2,
+    "px_median_ci": [
+     5.0,
+     6.8
+    ],
+    "px_p90": 12.6,
+    "px_p90_ci": [
+     10.1,
+     27.6
+    ],
+    "pct_median": 4.9,
+    "pct_median_ci": [
+     4.1,
+     6.0
+    ],
+    "pct_p90": 10.5,
+    "pct_p90_ci": [
+     7.9,
+     15.3
+    ],
+    "cm_median": 6.3,
+    "cm_median_ci": [
+     5.2,
+     7.6
+    ],
+    "cm_p90": 13.5,
+    "cm_p90_ci": [
+     10.2,
+     19.6
+    ],
+    "gross": 7
+   },
+   "live": {
+    "n": 18,
+    "px_median": 6.3,
+    "px_median_ci": [
+     5.1,
+     7.4
+    ],
+    "px_p90": 10.7,
+    "px_p90_ci": [
+     8.1,
+     13.7
+    ],
+    "pct_median": 6.2,
+    "pct_median_ci": [
+     5.1,
+     7.3
+    ],
+    "pct_p90": 10.6,
+    "pct_p90_ci": [
+     8.0,
+     13.8
+    ],
+    "cm_median": 8.0,
+    "cm_median_ci": [
+     6.5,
+     9.4
+    ],
+    "cm_p90": 13.6,
+    "cm_p90_ci": [
+     10.2,
+     17.7
+    ],
+    "gross": 3
+   },
+   "side": {
+    "n": 21,
+    "px_median": 3.8,
+    "px_median_ci": [
+     3.0,
+     5.1
+    ],
+    "px_p90": 7.9,
+    "px_p90_ci": [
+     4.8,
+     27.6
+    ],
+    "pct_median": 3.7,
+    "pct_median_ci": [
+     3.1,
+     5.1
+    ],
+    "pct_p90": 7.9,
+    "pct_p90_ci": [
+     4.9,
+     27.6
+    ],
+    "cm_median": 4.8,
+    "cm_median_ci": [
+     4.0,
+     6.6
+    ],
+    "cm_p90": 10.2,
+    "cm_p90_ci": [
+     6.2,
+     35.4
+    ],
+    "gross": 1
+   },
+   "front": {
+    "n": 21,
+    "px_median": 8.4,
+    "px_median_ci": [
+     6.6,
+     11.9
+    ],
+    "px_p90": 24.6,
+    "px_p90_ci": [
+     12.1,
+     33.5
+    ],
+    "pct_median": 4.9,
+    "pct_median_ci": [
+     3.6,
+     6.5
+    ],
+    "pct_p90": 13.5,
+    "pct_p90_ci": [
+     6.7,
+     18.4
+    ],
+    "cm_median": 6.3,
+    "cm_median_ci": [
+     4.7,
+     8.4
+    ],
+    "cm_p90": 17.4,
+    "cm_p90_ci": [
+     8.5,
+     23.6
+    ],
+    "gross": 3
+   },
+   "gross_list": [
+    [
+     "live_-030",
+     "right_toe",
+     14
+    ],
+    [
+     "live_-016",
+     "left_toe",
+     10
+    ],
+    [
+     "live_+018",
+     "right_toe",
+     11
+    ],
+    [
+     "side_+002",
+     "left_toe",
+     28
+    ],
+    [
+     "front_+008",
+     "right_toe",
+     15
+    ],
+    [
+     "front_+008",
+     "left_toe",
+     19
+    ],
+    [
+     "front_+014",
+     "left_toe",
+     14
+    ]
+   ]
+  },
+  "fit_pushed/toe": {
+   "all": {
+    "n": 60,
+    "px_median": 6.0,
+    "px_median_ci": [
+     5.0,
+     6.7
+    ],
+    "px_p90": 12.5,
+    "px_p90_ci": [
+     9.4,
+     24.8
+    ],
+    "pct_median": 4.6,
+    "pct_median_ci": [
+     4.0,
+     5.6
+    ],
+    "pct_p90": 11.0,
+    "pct_p90_ci": [
+     7.6,
+     13.9
+    ],
+    "cm_median": 5.8,
+    "cm_median_ci": [
+     5.1,
+     7.2
+    ],
+    "cm_p90": 14.1,
+    "cm_p90_ci": [
+     9.7,
+     17.9
+    ],
+    "gross": 7
+   },
+   "live": {
+    "n": 18,
+    "px_median": 6.8,
+    "px_median_ci": [
+     6.5,
+     7.5
+    ],
+    "px_p90": 11.5,
+    "px_p90_ci": [
+     8.0,
+     15.0
+    ],
+    "pct_median": 6.8,
+    "pct_median_ci": [
+     6.4,
+     7.5
+    ],
+    "pct_p90": 11.3,
+    "pct_p90_ci": [
+     7.8,
+     15.0
+    ],
+    "cm_median": 8.7,
+    "cm_median_ci": [
+     8.2,
+     9.6
+    ],
+    "cm_p90": 14.5,
+    "cm_p90_ci": [
+     10.0,
+     19.2
+    ],
+    "gross": 3
+   },
+   "side": {
+    "n": 21,
+    "px_median": 3.2,
+    "px_median_ci": [
+     2.8,
+     4.3
+    ],
+    "px_p90": 6.9,
+    "px_p90_ci": [
+     4.7,
+     29.0
+    ],
+    "pct_median": 3.2,
+    "pct_median_ci": [
+     2.8,
+     4.4
+    ],
+    "pct_p90": 6.8,
+    "pct_p90_ci": [
+     4.9,
+     28.9
+    ],
+    "cm_median": 4.1,
+    "cm_median_ci": [
+     3.6,
+     5.6
+    ],
+    "cm_p90": 8.7,
+    "cm_p90_ci": [
+     6.2,
+     37.1
+    ],
+    "gross": 1
+   },
+   "front": {
+    "n": 21,
+    "px_median": 7.3,
+    "px_median_ci": [
+     6.1,
+     9.4
+    ],
+    "px_p90": 24.8,
+    "px_p90_ci": [
+     10.3,
+     32.5
+    ],
+    "pct_median": 4.0,
+    "pct_median_ci": [
+     3.4,
+     5.6
+    ],
+    "pct_p90": 13.7,
+    "pct_p90_ci": [
+     5.8,
+     17.9
+    ],
+    "cm_median": 5.1,
+    "cm_median_ci": [
+     4.4,
+     7.2
+    ],
+    "cm_p90": 17.5,
+    "cm_p90_ci": [
+     7.4,
+     23.0
+    ],
+    "gross": 3
+   },
+   "gross_list": [
+    [
+     "live_-030",
+     "right_toe",
+     15
+    ],
+    [
+     "live_-016",
+     "left_toe",
+     12
+    ],
+    [
+     "live_+018",
+     "right_toe",
+     11
+    ],
+    [
+     "side_+002",
+     "left_toe",
+     29
+    ],
+    [
+     "front_+008",
+     "right_toe",
+     14
+    ],
+    [
+     "front_+008",
+     "left_toe",
+     18
+    ],
+    [
+     "front_+014",
+     "left_toe",
+     14
+    ]
+   ]
+  },
+  "v1/toe": {
+   "all": {
+    "n": 60,
+    "px_median": 5.3,
+    "px_median_ci": [
+     4.3,
+     6.0
+    ],
+    "px_p90": 8.2,
+    "px_p90_ci": [
+     7.8,
+     10.7
+    ],
+    "pct_median": 4.2,
+    "pct_median_ci": [
+     3.6,
+     4.5
+    ],
+    "pct_p90": 7.1,
+    "pct_p90_ci": [
+     6.1,
+     8.1
+    ],
+    "cm_median": 5.3,
+    "cm_median_ci": [
+     4.6,
+     5.7
+    ],
+    "cm_p90": 9.1,
+    "cm_p90_ci": [
+     7.8,
+     10.4
+    ],
+    "gross": 1
+   },
+   "live": {
+    "n": 18,
+    "px_median": 4.7,
+    "px_median_ci": [
+     3.6,
+     6.0
+    ],
+    "px_p90": 7.1,
+    "px_p90_ci": [
+     6.3,
+     8.5
+    ],
+    "pct_median": 4.6,
+    "pct_median_ci": [
+     3.6,
+     5.9
+    ],
+    "pct_p90": 7.0,
+    "pct_p90_ci": [
+     6.2,
+     8.3
+    ],
+    "cm_median": 5.9,
+    "cm_median_ci": [
+     4.6,
+     7.6
+    ],
+    "cm_p90": 9.0,
+    "cm_p90_ci": [
+     7.9,
+     10.7
+    ],
+    "gross": 0
+   },
+   "side": {
+    "n": 21,
+    "px_median": 3.6,
+    "px_median_ci": [
+     2.6,
+     4.9
+    ],
+    "px_p90": 6.2,
+    "px_p90_ci": [
+     5.7,
+     8.1
+    ],
+    "pct_median": 3.7,
+    "pct_median_ci": [
+     2.6,
+     4.9
+    ],
+    "pct_p90": 6.4,
+    "pct_p90_ci": [
+     5.7,
+     8.0
+    ],
+    "cm_median": 4.7,
+    "cm_median_ci": [
+     3.4,
+     6.2
+    ],
+    "cm_p90": 8.2,
+    "cm_p90_ci": [
+     7.3,
+     10.3
+    ],
+    "gross": 0
+   },
+   "front": {
+    "n": 21,
+    "px_median": 7.1,
+    "px_median_ci": [
+     6.4,
+     8.0
+    ],
+    "px_p90": 13.1,
+    "px_p90_ci": [
+     8.4,
+     25.9
+    ],
+    "pct_median": 4.1,
+    "pct_median_ci": [
+     3.7,
+     4.4
+    ],
+    "pct_p90": 7.2,
+    "pct_p90_ci": [
+     5.0,
+     14.3
+    ],
+    "cm_median": 5.3,
+    "cm_median_ci": [
+     4.7,
+     5.6
+    ],
+    "cm_p90": 9.3,
+    "cm_p90_ci": [
+     6.4,
+     18.3
+    ],
+    "gross": 1
+   },
+   "gross_list": [
+    [
+     "front_-006",
+     "left_toe",
+     15
+    ]
+   ]
+  },
+  "v1_pushed/toe": {
+   "all": {
+    "n": 60,
+    "px_median": 5.0,
+    "px_median_ci": [
+     4.6,
+     5.4
+    ],
+    "px_p90": 10.1,
+    "px_p90_ci": [
+     8.9,
+     12.7
+    ],
+    "pct_median": 4.5,
+    "pct_median_ci": [
+     3.3,
+     5.1
+    ],
+    "pct_p90": 7.3,
+    "pct_p90_ci": [
+     6.4,
+     8.5
+    ],
+    "cm_median": 5.8,
+    "cm_median_ci": [
+     4.3,
+     6.6
+    ],
+    "cm_p90": 9.4,
+    "cm_p90_ci": [
+     8.2,
+     10.9
+    ],
+    "gross": 3
+   },
+   "live": {
+    "n": 18,
+    "px_median": 5.2,
+    "px_median_ci": [
+     3.8,
+     5.6
+    ],
+    "px_p90": 8.1,
+    "px_p90_ci": [
+     6.2,
+     10.1
+    ],
+    "pct_median": 5.1,
+    "pct_median_ci": [
+     3.7,
+     5.6
+    ],
+    "pct_p90": 8.0,
+    "pct_p90_ci": [
+     6.1,
+     10.0
+    ],
+    "cm_median": 6.6,
+    "cm_median_ci": [
+     4.7,
+     7.2
+    ],
+    "cm_p90": 10.3,
+    "cm_p90_ci": [
+     7.8,
+     12.8
+    ],
+    "gross": 1
+   },
+   "side": {
+    "n": 21,
+    "px_median": 4.2,
+    "px_median_ci": [
+     2.1,
+     4.8
+    ],
+    "px_p90": 6.0,
+    "px_p90_ci": [
+     5.1,
+     7.1
+    ],
+    "pct_median": 4.3,
+    "pct_median_ci": [
+     2.1,
+     4.7
+    ],
+    "pct_p90": 6.2,
+    "pct_p90_ci": [
+     5.1,
+     7.3
+    ],
+    "cm_median": 5.6,
+    "cm_median_ci": [
+     2.7,
+     6.0
+    ],
+    "cm_p90": 7.9,
+    "cm_p90_ci": [
+     6.5,
+     9.3
+    ],
+    "gross": 0
+   },
+   "front": {
+    "n": 21,
+    "px_median": 7.4,
+    "px_median_ci": [
+     4.9,
+     10.0
+    ],
+    "px_p90": 15.4,
+    "px_p90_ci": [
+     10.5,
+     28.0
+    ],
+    "pct_median": 4.1,
+    "pct_median_ci": [
+     2.7,
+     5.5
+    ],
+    "pct_p90": 8.5,
+    "pct_p90_ci": [
+     6.0,
+     15.4
+    ],
+    "cm_median": 5.3,
+    "cm_median_ci": [
+     3.4,
+     7.0
+    ],
+    "cm_p90": 10.9,
+    "cm_p90_ci": [
+     7.7,
+     19.8
+    ],
+    "gross": 2
+   },
+   "gross_list": [
+    [
+     "live_-016",
+     "left_toe",
+     10
+    ],
+    [
+     "front_-010",
+     "left_toe",
+     10
+    ],
+    [
+     "front_-006",
+     "left_toe",
+     16
+    ]
+   ]
+  },
+  "sam2d/toe": {
+   "all": {
+    "n": 60,
+    "px_median": 4.8,
+    "px_median_ci": [
+     4.4,
+     5.5
+    ],
+    "px_p90": 17.5,
+    "px_p90_ci": [
+     11.1,
+     31.7
+    ],
+    "pct_median": 4.2,
+    "pct_median_ci": [
+     3.8,
+     4.6
+    ],
+    "pct_p90": 16.5,
+    "pct_p90_ci": [
+     8.6,
+     17.7
+    ],
+    "cm_median": 5.4,
+    "cm_median_ci": [
+     4.9,
+     6.0
+    ],
+    "cm_p90": 21.1,
+    "cm_p90_ci": [
+     11.0,
+     22.7
+    ],
+    "gross": 9
+   },
+   "live": {
+    "n": 18,
+    "px_median": 5.3,
+    "px_median_ci": [
+     3.8,
+     7.9
+    ],
+    "px_p90": 17.6,
+    "px_p90_ci": [
+     11.1,
+     38.1
+    ],
+    "pct_median": 5.2,
+    "pct_median_ci": [
+     3.8,
+     7.8
+    ],
+    "pct_p90": 17.3,
+    "pct_p90_ci": [
+     10.8,
+     37.5
+    ],
+    "cm_median": 6.6,
+    "cm_median_ci": [
+     4.9,
+     10.0
+    ],
+    "cm_p90": 22.2,
+    "cm_p90_ci": [
+     13.9,
+     48.1
+    ],
+    "gross": 5
+   },
+   "side": {
+    "n": 21,
+    "px_median": 4.4,
+    "px_median_ci": [
+     3.4,
+     4.7
+    ],
+    "px_p90": 5.8,
+    "px_p90_ci": [
+     5.0,
+     107.2
+    ],
+    "pct_median": 4.4,
+    "pct_median_ci": [
+     3.5,
+     4.6
+    ],
+    "pct_p90": 5.8,
+    "pct_p90_ci": [
+     5.1,
+     107.1
+    ],
+    "cm_median": 5.7,
+    "cm_median_ci": [
+     4.5,
+     6.0
+    ],
+    "cm_p90": 7.4,
+    "cm_p90_ci": [
+     6.6,
+     137.3
+    ],
+    "gross": 1
+   },
+   "front": {
+    "n": 21,
+    "px_median": 6.1,
+    "px_median_ci": [
+     5.3,
+     9.9
+    ],
+    "px_p90": 29.8,
+    "px_p90_ci": [
+     9.4,
+     33.1
+    ],
+    "pct_median": 3.4,
+    "pct_median_ci": [
+     3.1,
+     5.5
+    ],
+    "pct_p90": 16.4,
+    "pct_p90_ci": [
+     5.3,
+     18.2
+    ],
+    "cm_median": 4.3,
+    "cm_median_ci": [
+     4.0,
+     7.0
+    ],
+    "cm_p90": 21.0,
+    "cm_p90_ci": [
+     6.8,
+     23.4
+    ],
+    "gross": 3
+   },
+   "gross_list": [
+    [
+     "live_-030",
+     "right_toe",
+     12
+    ],
+    [
+     "live_+000",
+     "left_toe",
+     17
+    ],
+    [
+     "live_+004",
+     "left_toe",
+     37
+    ],
+    [
+     "live_+008",
+     "right_toe",
+     18
+    ],
+    [
+     "live_+018",
+     "right_toe",
+     11
+    ],
+    [
+     "side_+002",
+     "left_toe",
+     107
+    ],
+    [
+     "front_+008",
+     "right_toe",
+     17
+    ],
+    [
+     "front_+008",
+     "left_toe",
+     18
+    ],
+    [
+     "front_+014",
+     "left_toe",
+     16
+    ]
+   ]
+  },
+  "sam2d_pushed/toe": {
+   "all": {
+    "n": 60,
+    "px_median": 5.0,
+    "px_median_ci": [
+     4.1,
+     5.4
+    ],
+    "px_p90": 16.7,
+    "px_p90_ci": [
+     12.0,
+     30.6
+    ],
+    "pct_median": 4.0,
+    "pct_median_ci": [
+     3.3,
+     4.9
+    ],
+    "pct_p90": 15.3,
+    "pct_p90_ci": [
+     8.3,
+     17.0
+    ],
+    "cm_median": 5.2,
+    "cm_median_ci": [
+     4.2,
+     6.3
+    ],
+    "cm_p90": 19.7,
+    "cm_p90_ci": [
+     10.7,
+     21.9
+    ],
+    "gross": 10
+   },
+   "live": {
+    "n": 18,
+    "px_median": 5.3,
+    "px_median_ci": [
+     5.0,
+     8.6
+    ],
+    "px_p90": 16.9,
+    "px_p90_ci": [
+     12.1,
+     39.8
+    ],
+    "pct_median": 5.3,
+    "pct_median_ci": [
+     4.9,
+     8.4
+    ],
+    "pct_p90": 16.6,
+    "pct_p90_ci": [
+     12.0,
+     39.2
+    ],
+    "cm_median": 6.8,
+    "cm_median_ci": [
+     6.3,
+     10.8
+    ],
+    "cm_p90": 21.3,
+    "cm_p90_ci": [
+     15.4,
+     50.2
+    ],
+    "gross": 6
+   },
+   "side": {
+    "n": 21,
+    "px_median": 3.7,
+    "px_median_ci": [
+     2.8,
+     4.0
+    ],
+    "px_p90": 6.0,
+    "px_p90_ci": [
+     5.4,
+     109.4
+    ],
+    "pct_median": 3.8,
+    "pct_median_ci": [
+     2.8,
+     4.0
+    ],
+    "pct_p90": 6.0,
+    "pct_p90_ci": [
+     5.5,
+     109.3
+    ],
+    "cm_median": 4.9,
+    "cm_median_ci": [
+     3.6,
+     5.1
+    ],
+    "cm_p90": 7.7,
+    "cm_p90_ci": [
+     7.0,
+     140.2
+    ],
+    "gross": 1
+   },
+   "front": {
+    "n": 21,
+    "px_median": 5.4,
+    "px_median_ci": [
+     4.2,
+     9.0
+    ],
+    "px_p90": 27.6,
+    "px_p90_ci": [
+     9.0,
+     31.9
+    ],
+    "pct_median": 3.1,
+    "pct_median_ci": [
+     2.4,
+     4.9
+    ],
+    "pct_p90": 15.2,
+    "pct_p90_ci": [
+     4.9,
+     17.6
+    ],
+    "cm_median": 3.9,
+    "cm_median_ci": [
+     3.0,
+     6.3
+    ],
+    "cm_p90": 19.5,
+    "cm_p90_ci": [
+     6.3,
+     22.5
+    ],
+    "gross": 3
+   },
+   "gross_list": [
+    [
+     "live_-030",
+     "right_toe",
+     13
+    ],
+    [
+     "live_-016",
+     "left_toe",
+     12
+    ],
+    [
+     "live_+000",
+     "left_toe",
+     17
+    ],
+    [
+     "live_+004",
+     "left_toe",
+     39
+    ],
+    [
+     "live_+008",
+     "right_toe",
+     16
+    ],
+    [
+     "live_+018",
+     "right_toe",
+     11
+    ],
+    [
+     "side_+002",
+     "left_toe",
+     109
+    ],
+    [
+     "front_+008",
+     "right_toe",
+     15
+    ],
+    [
+     "front_+008",
+     "left_toe",
+     17
+    ],
+    [
+     "front_+014",
+     "left_toe",
+     18
+    ]
+   ]
+  },
+  "v1 minus fit/ankle": {
+   "median_pct": -0.23,
+   "ci": [
+    -0.9,
+    0.3
+   ],
+   "better": 38,
+   "n": 69
+  },
+  "v1_pushed minus fit_pushed/toe": {
+   "median_pct": -0.5,
+   "ci": [
+    -1.7,
+    0.2
+   ],
+   "better": 34,
+   "n": 60
+  },
+  "sam2d minus fit/ankle": {
+   "median_pct": 0.13,
+   "ci": [
+    -0.1,
+    0.4
+   ],
+   "better": 31,
+   "n": 69
+  },
+  "sam2d_pushed minus fit_pushed/toe": {
+   "median_pct": -0.13,
+   "ci": [
+    -0.9,
+    0.8
+   ],
+   "better": 30,
+   "n": 60
+  },
+  "rf_best minus fit/ankle": {
+   "median_pct": 11.71,
+   "ci": [
+    0.9,
+    21.6
+   ],
+   "better": 18,
+   "n": 69
+  },
+  "fit_pushed minus fit/toe": {
+   "median_pct": -0.41,
+   "ci": [
+    -0.7,
+    -0.1
+   ],
+   "better": 37,
+   "n": 60
+  }
+ },
+ "ai_marks_two_exchanged": {
+  "ankle": {
+   "n": 24,
+   "px_median": 2.4,
+   "px_median_ci": [
+    1.7,
+    2.9
+   ],
+   "px_p90": 8.0,
+   "px_p90_ci": [
+    4.9,
+    14.1
+   ],
+   "pct_median": 1.7,
+   "pct_median_ci": [
+    1.4,
+    2.1
+   ],
+   "pct_p90": 4.9,
+   "pct_p90_ci": [
+    3.7,
+    7.9
+   ],
+   "cm_median": 2.2,
+   "cm_median_ci": [
+    1.8,
+    2.7
+   ],
+   "cm_p90": 6.2,
+   "cm_p90_ci": [
+    4.8,
+    10.1
+   ],
+   "gross": 1
+  },
+  "toe": {
+   "n": 17,
+   "px_median": 3.0,
+   "px_median_ci": [
+    2.7,
+    5.4
+   ],
+   "px_p90": 18.0,
+   "px_p90_ci": [
+    7.7,
+    31.4
+   ],
+   "pct_median": 2.9,
+   "pct_median_ci": [
+    2.7,
+    5.4
+   ],
+   "pct_p90": 10.8,
+   "pct_p90_ci": [
+    6.9,
+    17.3
+   ],
+   "cm_median": 3.8,
+   "cm_median_ci": [
+    3.5,
+    6.9
+   ],
+   "cm_p90": 13.8,
+   "cm_p90_ci": [
+    8.9,
+    22.2
+   ],
+   "gross": 2
+  }
+ },
+ "fit_against_v1_pct": {
+  "ankle": [
+   2.8,
+   7.3
+  ],
+  "toe": [
+   5.4,
+   10.9
+  ]
+ }
+}

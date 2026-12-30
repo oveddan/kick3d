@@ -1,0 +1,190 @@
+"""Tests on a made-up player seen by three made-up cameras: no stored run is needed.
+
+    pipeline/workflow/.venv/bin/python -B -m unittest discover -s pipeline/body_solver
+"""
+import sys
+import unittest
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import body  # noqa: E402
+import solver  # noqa: E402
+from evidence import MIRRORED_LEGS, Cameras, ViewEvidence  # noqa: E402
+from fit import event_of_solver  # noqa: E402
+from own_checks import SPEEDS_CHECK, check_fitted_body  # noqa: E402
+
+COUNT, STEP = 21, 0.02
+TIMES = (np.arange(COUNT) - 10) * STEP
+GRASS_TO_HIPS = 0.95
+
+
+def made_up_pose() -> body.Pose:
+    """A player who runs along x, and swings and bends his right leg."""
+    still = np.zeros((COUNT, 19, 3))
+    left, up = np.array([0, 1.0, 0]), np.array([0, 0, 1.0])
+    middle = np.array([10.0, 0, GRASS_TO_HIPS])
+    for side, sign in ((0, 1), (1, -1)):
+        still[:, body.HIPS[side]] = middle + 0.1 * sign * left
+        still[:, body.KNEE_POINTS[side]] = middle + 0.1 * sign * left - 0.42 * up
+        still[:, body.ANKLES[side]] = middle + 0.1 * sign * left - 0.84 * up
+        still[:, body.TOES[side]] = still[:, body.ANKLES[side]] + [-0.17, 0, -0.08]
+        still[:, body.SHOULDERS[side]] = middle + 0.18 * sign * left + 0.5 * up
+        still[:, body.ELBOW_POINTS[side]] = middle + 0.25 * sign * left + 0.23 * up
+        still[:, body.WRISTS[side]] = middle + 0.25 * sign * left + [-0.1, 0, 0.0]
+    still[:, 0:5] = middle + 0.75 * up
+    pose = body.pose_from_points(still)
+    step = np.zeros((COUNT, body.COLUMNS))
+    step[:, 0] = -4 * TIMES
+    phase = np.linspace(0, np.pi, COUNT)
+    step[:, body.TURN_COLUMNS.start + 3 * (body.LEFT_HIP + 1) + 1] = 0.6 * np.cos(phase)
+    step[:, body.ANGLE_COLUMNS.start + body.KNEES[1]] = 1.2 * np.sin(phase)
+    return pose.moved(step)
+
+
+def looking_at(position: np.ndarray, target: np.ndarray) -> np.ndarray:
+    """Rows right, down, forward."""
+    forward = (target - position) / np.linalg.norm(target - position)
+    right = np.cross(forward, [0, 0, 1.0])
+    right /= np.linalg.norm(right)
+    return np.stack([right, np.cross(forward, right), forward])
+
+
+def made_up_views(points: np.ndarray) -> list[ViewEvidence]:
+    """What three cameras see of the points, exactly."""
+    views = []
+    for number, place in enumerate(([10, 25, 6], [-15, -12, 5], [30, -18, 7])):
+        position = np.array(place, float)
+        cameras = Cameras(np.tile(position, (COUNT, 1)),
+                          np.tile(looking_at(position, np.array([10, 0, 1.0])), (COUNT, 1, 1)),
+                          np.full(COUNT, 4000.0), np.zeros(COUNT))
+        views.append(ViewEvidence(shot=number, score=1.0, offsets=np.arange(COUNT) - 10,
+                                  times=TIMES.copy(), cameras=cameras,
+                                  pixels=cameras.project(points), confidence=np.ones((COUNT, 19))))
+    return views
+
+
+class TestBody(unittest.TestCase):
+    """body.py"""
+
+    def test_slopes_are_those_of_the_points(self) -> None:
+        """The written-out slopes against small moves."""
+        pose, move = made_up_pose(), np.random.default_rng(0).normal(size=(COUNT, body.COLUMNS))
+        _, by_pose, by_length = body.points_of(pose, body.USUAL_LENGTHS, True)
+        ahead, back = (body.points_of(pose.moved(sign * 1e-6 * move), body.USUAL_LENGTHS)
+                       for sign in (1, -1))
+        np.testing.assert_allclose((by_pose @ move[:, None, :, None])[..., 0],
+                                   (ahead - back) / 2e-6, atol=1e-6)
+        longer = np.random.default_rng(1).normal(size=len(body.USUAL_LENGTHS))
+        ahead, back = (body.points_of(pose, body.USUAL_LENGTHS + sign * 1e-6 * longer)
+                       for sign in (1, -1))
+        np.testing.assert_allclose(by_length @ longer, (ahead - back) / 2e-6, atol=1e-6)
+
+
+class TestSolver(unittest.TestCase):
+    """solver.py on a body whose truth is known."""
+
+    def setUp(self) -> None:
+        self.truth = body.points_of(made_up_pose(), body.USUAL_LENGTHS)
+        self.views = made_up_views(self.truth)
+
+    def assert_true(self, solved: solver.Solved) -> None:
+        """Legs within 1 cm at every instant, arms within 5: the pull to a usual posture moves
+        shoulders and elbows by up to 3 cm even from the true start."""
+        off = np.linalg.norm(solved.points - self.truth, axis=-1)
+        self.assertLess(off[:, 13:].max(), 0.01)
+        self.assertLess(off[:, 5:].max(), 0.05)
+
+    def test_finds_the_body(self) -> None:
+        """From starts that jitter by 5 cm: an arm must not end up twisted, nor the arms exchanged."""
+        for seed in range(2, 6):
+            noise = np.random.default_rng(seed).normal(scale=0.03, size=self.truth.shape)
+            self.assert_true(solver.solve(self.views, TIMES, self.truth + noise))
+
+    def test_lengths_are_held(self) -> None:
+        """Whatever the pictures say."""
+        noise = np.random.default_rng(3).normal(scale=8, size=(COUNT, 19, 2))
+        self.views[1].pixels = self.views[1].pixels + noise
+        points = solver.solve(self.views, TIMES, self.truth).points
+        for upper, lower in ((11, 13), (13, 15), (12, 14), (14, 16), (5, 7), (7, 9)):
+            length = np.linalg.norm(points[:, upper] - points[:, lower], axis=1)
+            self.assertLess(np.ptp(length), 1e-9)
+
+    def test_exchanged_legs_are_found(self) -> None:
+        """One view calls the left leg right in seven pictures."""
+        wrong = slice(3, 10)
+        self.views[2].pixels[wrong] = self.views[2].pixels[wrong][:, MIRRORED_LEGS]
+        solved = solver.solve(self.views, TIMES, self.truth)
+        self.assertEqual(solved.exchanged[2]["legs"], list(range(-7, 0)))
+        self.assertEqual(solved.exchanged[0]["legs"], [])
+        self.assert_true(solved)
+
+    def test_a_broken_start_is_mended(self) -> None:
+        """A hip and a foot a metre off for some instants, and a foot that is missing."""
+        start = self.truth.copy()
+        start[14:, 12] += [1.0, 0, 0]
+        start[4:8, 16] += [0, 1.0, 0]
+        start[12:16, 15] = np.nan
+        self.assert_true(solver.solve(self.views, TIMES, start))
+
+    def test_knees_do_not_bend_forward(self) -> None:
+        """The pictures show a knee bent the wrong way: the body does not follow."""
+        pose = made_up_pose()
+        pose.angles[:, body.KNEES[0]] = -0.8
+        views = made_up_views(body.points_of(pose, body.USUAL_LENGTHS))
+        solved = solver.solve(views, TIMES, self.truth)
+        self.assertGreater(solved.pose.angles[:, body.KNEES[0]].min(), np.radians(-15))
+
+    def test_unseen_joint_is_not_called_measured(self) -> None:
+        """An ankle that one view alone sees."""
+        for view in self.views[1:]:
+            view.confidence[:, [16, 18]] = 0
+        solved = solver.solve(self.views, TIMES, self.truth)
+        self.assertFalse(solved.measured[:, 16].any())
+        self.assertTrue(solved.measured[:, 15].all())
+
+
+class TestOwnChecks(unittest.TestCase):
+    """own_checks.py"""
+
+    def setUp(self) -> None:
+        """The made-up player, fitted to three exact views."""
+        truth = body.points_of(made_up_pose(), body.USUAL_LENGTHS)
+        self.views = made_up_views(truth)
+        self.solved = solver.solve(self.views, TIMES, truth)
+        self.at_contact = truth[COUNT // 2, :17]
+
+    def failed(self) -> list[str]:
+        """The checks that the fitted body fails."""
+        motion = dict(n_views=[3] * COUNT, fps=1 / STEP, kicking_foot="right_ankle",
+                      checks={SPEEDS_CHECK: dict(ok=True)},
+                      views=[dict(shot=view.shot, speed=1.0, shift=0.0) for view in self.views])
+        given = [dict(shot=view.shot, clock={str(offset): offset for offset in view.offsets})
+                 for view in self.views]
+        checks = check_fitted_body(self.solved, self.views, motion, given, self.at_contact)[2]
+        return [name.split(",")[0] for name, check in checks.items() if check["ok"] is False]
+
+    def test_a_view_that_does_not_fit_is_found(self) -> None:
+        """The body stays, and one view shows him elsewhere."""
+        self.assertNotIn("miss against the pictures", self.failed())
+        self.views[1].pixels = self.views[1].pixels + 60
+        self.assertIn("miss against the pictures", self.failed())
+
+    def test_another_body_at_contact_is_found(self) -> None:
+        """20 cm away."""
+        self.assertNotIn("same body as at contact", self.failed())
+        self.at_contact = self.at_contact + [0.2, 0, 0]
+        self.assertIn("same body as at contact", self.failed())
+
+
+class TestEvent(unittest.TestCase):
+    """fit.py"""
+
+    def test_refused_motion_gives_nothing(self) -> None:
+        """Then there is no body to start from."""
+        self.assertIsNone(event_of_solver(dict(verdict="refused", joints=[]), []))
+
+
+if __name__ == "__main__":
+    unittest.main()

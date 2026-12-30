@@ -1,0 +1,414 @@
+{
+ "c_against_run_C": {
+  "pictures": {
+   "train": [
+    281,
+    253
+   ],
+   "valid": [
+    40,
+    40
+   ]
+  },
+  "only_in_c": [],
+  "not_in_c": [
+   "pulisic_closeup_04367",
+   "pulisic_low_03642",
+   "pulisic_low_03646",
+   "rnvd_0_00080",
+   "rnvd_0_00102",
+   "rnvd_8_00978",
+   "rnvd_8_01030",
+   "ronaldo_behind_01446",
+   "ronaldo_behind_01451",
+   "ronaldo_behind_01453",
+   "ronaldo_behind_01456",
+   "ronaldo_behind_01458",
+   "ronaldo_behind_01459",
+   "ronaldo_behind_01463",
+   "ronaldo_low_02903",
+   "ronaldo_low_02907",
+   "ronaldo_low_02911",
+   "ronaldo_pitch_level_03155",
+   "ronaldo_pitch_level_03157",
+   "seriea_0_00258",
+   "seriea_0_00270",
+   "seriea_8_03586",
+   "yfb_1_00633",
+   "yfb_2_00927",
+   "yfb_4_01381",
+   "yfb_6_02092",
+   "yfb_6_02100",
+   "yfb_8_02568"
+  ],
+  "joints_in_both": 4981,
+  "renamed": {
+   "ronaldo_high_wide_01169": [
+    "left_hip",
+    "right_hip"
+   ],
+   "yfb_1_00649": [
+    "left_hip",
+    "right_hip",
+    "left_knee",
+    "right_knee",
+    "left_ankle",
+    "right_ankle"
+   ],
+   "yfb_2_00953": [
+    "left_knee",
+    "right_knee",
+    "left_ankle",
+    "right_ankle"
+   ],
+   "yfb_4_01385": [
+    "left_knee",
+    "right_knee",
+    "left_ankle",
+    "right_ankle"
+   ],
+   "yfb_4_01395": [
+    "left_knee",
+    "right_knee",
+    "left_ankle",
+    "right_ankle"
+   ],
+   "yfb_6_02104": [
+    "left_hip",
+    "right_hip",
+    "left_knee",
+    "right_knee",
+    "left_ankle",
+    "right_ankle"
+   ],
+   "yfb_6_02108": [
+    "left_hip",
+    "right_hip",
+    "left_knee",
+    "right_knee",
+    "left_ankle",
+    "right_ankle"
+   ]
+  },
+  "moved": {
+   "pfof_5_02600": [
+    "right_wrist"
+   ],
+   "pulisic_low_03650": [
+    "right_knee"
+   ],
+   "ronaldo_low_02919": [
+    "right_ankle"
+   ],
+   "seriea_11_04881": [
+    "left_ankle"
+   ],
+   "seriea_2_01497": [
+    "left_ankle"
+   ],
+   "seriea_6_02793": [
+    "right_ankle"
+   ],
+   "seriea_8_03602": [
+    "left_ankle"
+   ],
+   "yfb_2_00953": [
+    "left_hip",
+    "right_hip"
+   ],
+   "yfb_3_01179": [
+    "right_ankle"
+   ],
+   "yfb_4_01385": [
+    "left_hip",
+    "right_hip"
+   ],
+   "yfb_7_02299": [
+    "left_knee",
+    "right_knee",
+    "right_ankle"
+   ],
+   "yfb_8_02562": [
+    "left_ankle"
+   ]
+  },
+  "re_marked": {
+   "pfof_5_02600": [
+    [
+     "right_wrist",
+     "seen -> hidden"
+    ]
+   ],
+   "pulisic_low_03650": [
+    [
+     "right_ankle",
+     "seen -> not labelled"
+    ]
+   ],
+   "seriea_0_00282": [
+    [
+     "right_wrist",
+     "seen -> not labelled"
+    ]
+   ],
+   "seriea_11_04881": [
+    [
+     "left_ankle",
+     "seen -> hidden"
+    ]
+   ],
+   "seriea_13_05947": [
+    [
+     "left_ankle",
+     "seen -> hidden"
+    ]
+   ],
+   "seriea_2_01497": [
+    [
+     "left_ankle",
+     "seen -> hidden"
+    ]
+   ],
+   "seriea_4_02029": [
+    [
+     "left_ankle",
+     "seen -> hidden"
+    ]
+   ],
+   "seriea_7_03147": [
+    [
+     "left_ankle",
+     "seen -> hidden"
+    ]
+   ],
+   "yfb_2_00953": [
+    [
+     "left_hip",
+     "seen -> hidden"
+    ]
+   ],
+   "yfb_3_01179": [
+    [
+     "left_ankle",
+     "seen -> not labelled"
+    ]
+   ],
+   "yfb_6_02096": [
+    [
+     "left_elbow",
+     "seen -> hidden"
+    ],
+    [
+     "left_wrist",
+     "seen -> not labelled"
+    ]
+   ],
+   "yfb_7_02299": [
+    [
+     "left_knee",
+     "seen -> hidden"
+    ],
+    [
+     "left_ankle",
+     "seen -> not labelled"
+    ]
+   ],
+   "yfb_8_02562": [
+    [
+     "nose",
+     "seen -> not labelled"
+    ],
+    [
+     "right_ear",
+     "seen -> not labelled"
+    ],
+    [
+     "left_shoulder",
+     "seen -> not labelled"
+    ],
+    [
+     "right_shoulder",
+     "seen -> hidden"
+    ],
+    [
+     "left_elbow",
+     "seen -> not labelled"
+    ],
+    [
+     "left_wrist",
+     "seen -> not labelled"
+    ],
+    [
+     "left_knee",
+     "seen -> not labelled"
+    ]
+   ],
+   "yfb_9_02879": [
+    [
+     "left_shoulder",
+     "seen -> hidden"
+    ]
+   ]
+  },
+  "counts": {
+   "renamed": [
+    32,
+    7
+   ],
+   "moved": [
+    16,
+    12
+   ],
+   "re_marked": [
+    22,
+    14
+   ]
+  },
+  "joints_differing": 65
+ },
+ "c_against_a_and_b": {
+  "pictures": {
+   "train": [
+    257,
+    253
+   ],
+   "valid": [
+    39,
+    40
+   ]
+  },
+  "only_in_c": [
+   "pfof_5_02600"
+  ],
+  "not_in_c": [
+   "pulisic_low_03646",
+   "ronaldo_pitch_level_03157",
+   "seriea_8_03586",
+   "yfb_6_02092"
+  ],
+  "joints_in_both": 4964,
+  "renamed": {
+   "ronaldo_low_02919": [
+    "left_hip",
+    "right_hip",
+    "left_knee",
+    "right_knee",
+    "left_ankle",
+    "right_ankle"
+   ],
+   "yfb_1_00649": [
+    "left_hip",
+    "right_hip",
+    "left_knee",
+    "right_knee",
+    "left_ankle",
+    "right_ankle"
+   ],
+   "yfb_2_00953": [
+    "left_knee",
+    "right_knee",
+    "left_ankle",
+    "right_ankle"
+   ],
+   "yfb_4_01385": [
+    "left_knee",
+    "right_knee",
+    "left_ankle",
+    "right_ankle"
+   ],
+   "yfb_6_02104": [
+    "left_hip",
+    "right_hip",
+    "left_knee",
+    "right_knee",
+    "left_ankle",
+    "right_ankle"
+   ]
+  },
+  "moved": {
+   "yfb_2_00953": [
+    "left_hip",
+    "right_hip"
+   ],
+   "yfb_4_01385": [
+    "left_hip",
+    "right_hip"
+   ],
+   "yfb_7_02299": [
+    "left_knee",
+    "right_ankle"
+   ]
+  },
+  "re_marked": {
+   "seriea_4_02029": [
+    [
+     "left_ankle",
+     "seen -> hidden"
+    ]
+   ],
+   "yfb_2_00953": [
+    [
+     "left_hip",
+     "seen -> hidden"
+    ]
+   ],
+   "yfb_6_02096": [
+    [
+     "left_elbow",
+     "seen -> hidden"
+    ],
+    [
+     "left_wrist",
+     "seen -> not labelled"
+    ]
+   ],
+   "yfb_7_02299": [
+    [
+     "left_knee",
+     "seen -> hidden"
+    ],
+    [
+     "left_ankle",
+     "seen -> not labelled"
+    ],
+    [
+     "right_ankle",
+     "hidden -> seen"
+    ]
+   ],
+   "yfb_8_02562": [
+    [
+     "right_shoulder",
+     "seen -> hidden"
+    ],
+    [
+     "left_elbow",
+     "seen -> not labelled"
+    ],
+    [
+     "left_wrist",
+     "seen -> not labelled"
+    ],
+    [
+     "left_ankle",
+     "not labelled -> seen"
+    ]
+   ]
+  },
+  "counts": {
+   "renamed": [
+    26,
+    5
+   ],
+   "moved": [
+    6,
+    3
+   ],
+   "re_marked": [
+    11,
+    5
+   ]
+  },
+  "joints_differing": 40
+ }
+}

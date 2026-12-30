@@ -1,0 +1,158 @@
+{
+ "clusters": [
+  {
+   "id": 1,
+   "shots": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "action": "Long pass from midfield to #11 Pulisic in red-and-black stripes, who controls ahead of white defender #5 and shoots past the orange goalkeeper to score."
+  }
+ ],
+ "main_cluster": 1,
+ "main_action": "Long pass from midfield to #11 Pulisic in red-and-black stripes, who controls ahead of white defender #5 and shoots past the orange goalkeeper to score.",
+ "main_shots": [
+  0,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13
+ ],
+ "shots": {
+  "0": {
+   "kind": "live",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Original live broadcast of the long pass and Pulisic's goal."
+  },
+  "1": {
+   "kind": "celebration",
+   "shows_main_action": false,
+   "confidence": 1.0,
+   "reason": "Pulisic (#11) and Chukwueze (#21) celebrating after the goal."
+  },
+  "2": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Wide replay of the same long pass and goal."
+  },
+  "3": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "High behind-the-goal tactical replay of the same goal."
+  },
+  "4": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Medium replay showing #11 Pulisic against #5 and the orange goalkeeper."
+  },
+  "5": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Behind-the-play replay of #11 shooting past the orange keeper under pressure from #5."
+  },
+  "6": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Another tactical overhead replay of the same long pass and goal."
+  },
+  "7": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Close replay of the shot past the diving orange keeper into the net."
+  },
+  "8": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Wide broadcast-angle replay of the same goal."
+  },
+  "9": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Wide replay focusing on the long pass from the center circle leading to the goal."
+  },
+  "10": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "High side angle replay of #11 pressured by #5 shooting past the orange keeper."
+  },
+  "11": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Pitch-level side replay of the goal and immediate aftermath."
+  },
+  "12": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Medium angle replay of #11 controlling ahead of #5 and scoring."
+  },
+  "13": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Behind-the-goal pitch-level replay of #11 controlling the dropping ball and scoring."
+  },
+  "14": {
+   "kind": "celebration",
+   "shows_main_action": false,
+   "confidence": 1.0,
+   "reason": "Slow-motion replay of #11 Pulisic and teammates celebrating."
+  },
+  "15": {
+   "kind": "graphic",
+   "shows_main_action": false,
+   "confidence": 1.0,
+   "reason": "End screen subscribe graphic."
+  }
+ },
+ "model": "google/gemini-4-argon",
+ "input": "9e4348ca92c4",
+ "ranges": {
+  "0": "0-535",
+  "1": "536-1255",
+  "2": "1256-1612",
+  "3": "1613-1896",
+  "4": "1897-2165",
+  "5": "2166-2520",
+  "6": "2521-3030",
+  "7": "3031-3273",
+  "8": "3274-4037",
+  "9": "4038-4423",
+  "10": "4424-4666",
+  "11": "4667-5437",
+  "12": "5438-5680",
+  "13": "5681-6295",
+  "14": "6296-6770",
+  "15": "6795-7518"
+ }
+}

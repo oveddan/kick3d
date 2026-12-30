@@ -1,0 +1,30 @@
+{
+ "note": "Fixed before any score was computed. The file's hash is copied into results.json.",
+ "observations": {
+  "sparse": "the proposals (labels/proposals.json) of the shot's labelled pictures, nothing else",
+  "dense": "the same proposals at labelled frames, plus the local ViTPose service on every other frame from 5 before the first to 5 after the last labelled picture of the shot. His box is taken from labels/work/tracks.json (interpolated over holes of at most 4 frames). Of the service's answers (upright, upside down) the one nearest that track is taken, names ignored; one further than 0.35 body sizes from it, or scoring under 0.35, is dropped (limits of live/sequence.py follow)",
+  "shots": "only shots with at least one of his answers (truth or cannot tell)"
+ },
+ "groups": {"legs": "knees + ankles", "hips": "hips", "arms": "shoulders + elbows + wrists"},
+ "main": {
+  "position": "joints relative to the middle of the 12 body joints, divided by the shot's median body size (diagonal of the 12 joints)",
+  "cost": "sum over joints of min(distance moved, cap); not divided by the time between pictures",
+  "cap": 0.4,
+  "lean_to_model_names": 0.0,
+  "naming": "each path is called left or right once per shot: the side that the model's own names give it, each picture weighted by the mean over pairs of the smaller of the two confidences"
+ },
+ "live": "Track.steady of live/sequence.py called unchanged (hips with legs, no centring, movement divided by frames, cap 0.4, lean 0.1 per picture); frame numbers as its clock; no vote afterwards",
+ "clear": {
+  "link_margin_per_pair": 0.10,
+  "vote": 0.5,
+  "least_pictures": 3,
+  "text": "main method only. The path is cut where keeping and exchanging differ by less than 0.10 body sizes per joint pair. A picture has a clear name if its piece holds at least 3 pictures and the piece's own weighted vote is at least 0.5 (of 1) one way, and that way is the shot's naming"
+ },
+ "truth": {
+  "pictures": "status done, or status open with sides done; not when sides is dropped",
+  "pair": "exchanged if his two joints are nearer the model's opposite ones than its same-named ones (sum of the two distances)",
+  "legs": "majority of knee, ankle, big toe, heel; split votes are listed",
+  "arms": "majority of shoulder, elbow, wrist",
+  "hips": "the hip pair alone"
+ }
+}

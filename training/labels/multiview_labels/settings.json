@@ -1,0 +1,22 @@
+{
+ "note": "Fixed before any picture was cut or any count was read. What was changed later, after looking at the pictures, is listed in manifest.json under by_eye.",
+ "runs": "the stored runs of labels/track_check/multiview/settings.json",
+ "bar": "as measured there: motion not refused, view used, view miss at most 4% of his height, 3 or more views at the instant, 10 or more of 12 body joints, 'left is left' not failed",
+ "legs_kept": "An instant is broken if a knee or an ankle, left or right, is missing in the 3D or has no view behind it, or if the two knees or the two ankles are within 0.10 m of each other (the chain's own TOUCH: one limb drawn twice). Only the longest unbroken stretch of the window is kept, for all views (they share one 3D body); ties: the one nearest contact. Shorter than 5 instants: nothing is kept. Why not 'until the end': the names are voted once for the whole window, so the longest stretch is the one the vote speaks for, on whichever side of the crossing it lies.",
+ "arms_kept": "The same rule with elbows and wrists. Outside that stretch elbows and wrists are not labelled; the picture stays.",
+ "touch_m": 0.10, "least_instants": 5,
+ "points": "ViTPose+ huge from the local service, asked again on the same frame: the run did not store its 2D joints for the motion. His box is drawn round the projected 3D joints (live/sequence.py around), so another player cannot be followed. Of its two answers the one nearest the 3D, names ignored; score under 0.35 is refused.",
+ "names": "per group (hips; knees and ankles; shoulders, elbows and wrists): the exchange that puts the 2D joints nearest the projected 3D joints",
+ "far_pct": 8.0,
+ "far": "a 2D joint more than 8% of his height from its own projected 3D joint, or whose 3D joint is missing, is not labelled (0). 8% is the limit labels/ already uses for two models apart. His height in the picture: 1.80 m at his distance, as the chain's own miss is counted.",
+ "face": "nose as any joint. Eyes and ears are never labelled: run C takes them from the hosted stock model (kick_pose_v7 face_rule), which is not asked here, and ViTPose places hidden ones with high confidence.",
+ "least_joints": 8,
+ "least": "a picture with fewer than 8 of the 12 body joints labelled is not written",
+ "picture": "box, crop and size as labels/select.py (body_box over ViTPose joints above 0.3, then cut_out); JPEG quality 98 as run C; joints at (v - corner + 0.5) * scale, as labels/export.py; flag 2 or 0, never 1",
+ "never": {
+  "clips": ["yamal", "pfof"], "shots": ["pulisic_front", "ronaldo_side_slow"],
+  "within_2_frames": "of the 36 hand-marked pictures, any picture with a file in labels/corrections, the 91 test pictures, run v1's 31 Pulisic front pictures, its 25 Ronaldo test frames, and all by-eye marked Ronaldo frames",
+  "same_frame": "as one of the 321 training pictures: it is there already"
+ },
+ "look": "every picture leaning over 40 degrees and 40 of the others, seed 20261224"
+}

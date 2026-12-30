@@ -1,0 +1,179 @@
+{
+ "version": "1.0",
+ "inputs": [
+  {
+   "type": "WorkflowParameter",
+   "name": "path"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "view"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "seen"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "failed"
+  }
+ ],
+ "dynamic_blocks_definitions": [
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "ViewNumbers",
+    "description": "One view in numbers: cameras, clock, people.",
+    "inputs": {
+     "path": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "view": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "seen": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "failed": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     }
+    },
+    "outputs": {
+     "numbers": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "dictionary"
+      ]
+     },
+     "him": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "dictionary"
+      ]
+     }
+    },
+    "accepts_empty_values": true
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "import base64\n\n\nimport io\n\n\nfrom typing import Any, TypedDict\n\n\nimport cv2\n\n\nimport numpy as np\n\n\nfrom numpy.typing import NDArray\n\n\nFrameNumber = int\n\n\nOffset = int\n\n\nKickerJoints = tuple[NDArray[np.float64], NDArray[np.float64]]\n\n\nBox = Any\n\n\nCamera = dict[str, Any]\n\n\nBlockOutput = dict[str, Any]\n\n\nclass Person(TypedDict, total=False):\n    \"\"\"Somebody the pose model saw.\"\"\"\n\n    xy: list[list[float]]  # 17 joints, x then y, in pixels of the picture or crop he was seen in\n    conf: list[float]  # 17 confidences\n    score: float\n    turn: int\n\n\nclass Look(TypedDict):\n    \"\"\"What the pose model saw in one crop.\"\"\"\n\n    offset: Offset\n    corner: list[int]  # where the crop's top left lies in the whole picture\n    expected: list[float]  # the box the kicker was expected in\n    people: list[Person]\n\n\nclass View(TypedDict):\n    \"\"\"One shot with a camera, as `run_view` makes it.\"\"\"\n\n    shot: int\n    contact: FrameNumber\n    range: list[FrameNumber]  # first and last frame of the shot\n    camera: Camera  # of the contact picture\n    score: float  # of that camera\n    box: list[float]\n\n\nFIRST_BODY_JOINT = 5\n\n\nLOWEST_PERSON_SCORE = 0.05\n\n\nFURTHEST_FROM_BOX = 0.6\n\n\nSMALLEST_BODY, LARGEST_BODY = 0.45, 1.9\n\n\nDISTANCE_COST = 0.8\n\n\ndef _as_plain_values(value: Any) -> Any:\n    \"\"\"Any value with numpy arrays and numbers made plain, keys made text, and nan made None.\"\"\"\n    if isinstance(value, dict):\n        return {str(key): _as_plain_values(item) for key, item in value.items()}\n    if isinstance(value, (list, tuple, set)):\n        return [_as_plain_values(item) for item in value]\n    if isinstance(value, np.ndarray):\n        return _as_plain_values(value.tolist())\n    number = value.item() if isinstance(value, np.generic) else value\n    is_nan = isinstance(number, float) and number != number\n    return None if is_nan else number\n\n\ndef _middle_of_box(box: Box) -> tuple[float, float]:\n    \"\"\"The middle (x, y) of a box.\"\"\"\n    return (box[0] + box[2]) / 2, (box[1] + box[3]) / 2\n\n\ndef _longer_side(box: Box) -> float:\n    \"\"\"The width or the height of a box, whichever is more.\"\"\"\n    return max(box[2] - box[0], box[3] - box[1])\n\n\ndef _people_and_kicker_by_offset(\n        seen: list[Look]) -> tuple[dict[Offset, list[Person]], dict[Offset, KickerJoints]]:\n    \"\"\"Everybody the pose model saw, put back in the whole picture, and which of them is the kicker.\n\n    Returns {offset: people} and {offset: the kicker's joints}, the second only where he was found.\n    \"\"\"\n    people, joints = {}, {}\n    for look in seen:\n        offset = look[\"offset\"]\n        people[offset] = _people_in_whole_picture(look)\n        kicker = _find_kicker(people[offset], look[\"expected\"])\n        if kicker is not None:\n            joints[offset] = _joints_as_arrays(kicker)\n    return people, joints\n\n\ndef _people_in_whole_picture(look: Look) -> list[Person]:\n    \"\"\"The people of one look, their joints in pixels of the whole picture instead of the crop.\"\"\"\n    return [dict(person, xy=(np.array(person[\"xy\"]) + look[\"corner\"]).round(2).tolist())\n            for person in look[\"people\"]]\n\n\ndef _joints_as_arrays(person: Person) -> KickerJoints:\n    \"\"\"His 17 joints and their confidences, as arrays.\"\"\"\n    return np.array(person[\"xy\"], float), np.array(person[\"conf\"], float)\n\n\ndef _find_kicker(people: list[Person], expected: Box) -> Person | None:\n    \"\"\"The person who best fits the box he is expected in, or None.\n\n    Only places crops, toes and the patch the clock looks at: kick3d-motion follows him by itself.\n    \"\"\"\n    best, best_rank = None, -np.inf\n    for person in people:\n        distance, size = _distance_and_size_in_box(person, expected)\n        could_be_kicker = (person[\"score\"] >= LOWEST_PERSON_SCORE and distance <= FURTHEST_FROM_BOX\n                           and SMALLEST_BODY < size < LARGEST_BODY)\n        rank = person[\"score\"] - DISTANCE_COST * distance\n        if could_be_kicker and rank > best_rank:\n            best, best_rank = person, rank\n    return best\n\n\ndef _distance_and_size_in_box(person: Person, box: Box) -> tuple[float, float]:\n    \"\"\"How far his joints are from the middle of the box, and his size, in longer sides of it.\"\"\"\n    body = np.array(person[\"xy\"], float)[FIRST_BODY_JOINT:]\n    box_size = _longer_side(box)\n    distance = np.linalg.norm(np.median(body, 0) - np.array(_middle_of_box(box))) / box_size\n    size = np.linalg.norm(np.ptp(body, axis=0)) / box_size\n    return distance, size\n\n\ndef run_view_numbers(self, path: str, view: View, seen: list[Look], failed: str) -> BlockOutput:\n    \"\"\"One view as kick3d-motion wants it: cameras, clock and people, only numbers.\n\n    failed: why the view could not be followed, or \"\". If it failed, only contact has a camera.\n    Returns the `numbers`, and `him`: {offset: the kicker's joints and confidences}.\n    \"\"\"\n    people, joints = _people_and_kicker_by_offset(seen)\n    contact_numbers = _contact_numbers(view, seen)\n    if failed:\n        numbers_at_contact_only = dict(cameras={\"0\": contact_numbers[\"camera\"]}, clock={\"0\": 0},\n                                       people=people)\n        return {\n            \"numbers\": _as_plain_values(dict(contact_numbers, **numbers_at_contact_only)),\n            \"him\": {}\n        }\n    followed = _followed_numbers(path, view, people, joints)\n    kicker_joints = {\n        offset: found\n        for offset, found in joints.items()\n        if offset in followed[\"cameras\"]\n    }\n    return {\n        \"numbers\": _as_plain_values(dict(contact_numbers, **followed)),\n        \"him\": _as_plain_values(kicker_joints)\n    }\n\n\ndef _contact_numbers(view: View, seen: list[Look]) -> dict[str, Any]:\n    \"\"\"What is known of a view from its contact picture, and how many pictures were looked at.\"\"\"\n    look_counts = dict(asked=len(seen), had_people=sum(bool(look[\"people\"]) for look in seen))\n    return dict(shot=view[\"shot\"], contact=view[\"contact\"], score=view[\"score\"],\n                camera=_packed_camera(view[\"camera\"]), box=view[\"box\"], looked=look_counts)\n\n\ndef _packed_camera(camera: Camera) -> list[float]:\n    \"\"\"Position 3, rotation by rows 9, focal length, lens bend: 14 numbers.\"\"\"\n    numbers = (*camera[\"position\"], *np.ravel(camera[\"rotation\"]), camera[\"focal\"], camera[\"k1\"])\n    return [float(number) for number in numbers]\n\n\ndef _followed_numbers(\n    path: str, view: View, people: dict[Offset, list[Person]], joints: dict[Offset, KickerJoints]\n) -> dict[str, Any]:\n    \"\"\"Cameras pulled onto the painted lines, the clock, and the people in pictures with a camera.\n\n    The clock counts new pictures since contact; pictures the film shows twice are in `repeated`.\n    \"\"\"\n    import kit\n    import ptz_track\n    held_shot = kit.view(path, view)\n    # the clock looks at the patch round these\n    held_shot.joints = joints or _box_as_joints(view[\"box\"])\n    clock, repeated = held_shot.clock()\n    settled = held_shot.settled()[0]\n    cameras = {\n        offset: _packed_camera(ptz_track.to_json(settled[offset]))\n        for offset in sorted(settled)\n    }\n    people_with_camera = {offset: found for offset, found in people.items() if offset in cameras}\n    return dict(cameras=cameras, clock=clock, repeated=sorted(repeated), people=people_with_camera)\n\n\ndef _box_as_joints(box: Box) -> dict[Offset, tuple[NDArray[np.float64], None]]:\n    \"\"\"Where he was never found: two corners of his box at contact stand in for his joints.\"\"\"\n    corners = np.array(box, float).reshape(2, 2)\n    return {0: (corners, None)}\n",
+    "run_function_name": "run_view_numbers",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "from roboflow_workflows.execution_engine.entities.base import WorkflowImageData, ImageParentMetadata"
+    ]
+   }
+  },
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "ViewToes",
+    "description": "The tips of his boots, from ViTPose on this machine.",
+    "inputs": {
+     "path": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "view": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "numbers": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "him": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     }
+    },
+    "outputs": {
+     "numbers": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "dictionary"
+      ]
+     },
+     "note": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "string"
+      ]
+     }
+    },
+    "accepts_empty_values": true
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "import base64\n\n\nimport io\n\n\nfrom typing import Any, TypedDict\n\n\nimport cv2\n\n\nimport numpy as np\n\n\nfrom numpy.typing import NDArray\n\n\nFrameNumber = int\n\n\nOffset = int\n\n\nKickerJoints = tuple[NDArray[np.float64], NDArray[np.float64]]\n\n\nCamera = dict[str, Any]\n\n\nBlockOutput = dict[str, Any]\n\n\nHeldShot = Any\n\n\nclass View(TypedDict):\n    \"\"\"One shot with a camera, as `run_view` makes it.\"\"\"\n\n    shot: int\n    contact: FrameNumber\n    range: list[FrameNumber]  # first and last frame of the shot\n    camera: Camera  # of the contact picture\n    score: float  # of that camera\n    box: list[float]\n\n\nANKLES = slice(15, 17)\n\n\nLEAST_ANKLE_CONFIDENCE = 0.10\n\n\nEITHER_WAY_UP = None\n\n\nLONGEST_NOTE = 200\n\n\ndef _as_plain_values(value: Any) -> Any:\n    \"\"\"Any value with numpy arrays and numbers made plain, keys made text, and nan made None.\"\"\"\n    if isinstance(value, dict):\n        return {str(key): _as_plain_values(item) for key, item in value.items()}\n    if isinstance(value, (list, tuple, set)):\n        return [_as_plain_values(item) for item in value]\n    if isinstance(value, np.ndarray):\n        return _as_plain_values(value.tolist())\n    number = value.item() if isinstance(value, np.generic) else value\n    is_nan = isinstance(number, float) and number != number\n    return None if is_nan else number\n\n\ndef run_view_toes(\n    self, path: str, view: View, numbers: dict[str, Any], him: dict[str, list[list[Any]]]\n) -> BlockOutput:\n    \"\"\"The tips of his boots in the same pictures, from ViTPose on this machine (port 8782).\n\n    Never at the cost of the body: without the service there are none, and `note` says so.\n    numbers, him: from `run_view_numbers`. Returns the `numbers` with `toes` added.\n    \"\"\"\n    import kit\n    try:\n        held_shot = kit.view(path, view)\n        joints = {int(offset): (np.array(xy, float), np.array(confidence, float))\n                  for offset, (xy, confidence) in him.items()}\n        _find_missing_toes(held_shot, joints)\n        toes = {offset: held_shot.toes[offset] for offset in joints if offset in held_shot.toes}\n        return {\"numbers\": dict(numbers, toes=_as_plain_values(toes)), \"note\": \"\"}\n    except Exception as error:  # noqa: BLE001\n        return {\"numbers\": numbers, \"note\": str(error)[:LONGEST_NOTE]}\n\n\ndef _find_missing_toes(held_shot: HeldShot, joints: dict[Offset, KickerJoints]) -> None:\n    \"\"\"Asks for the toes of all pictures with an ankle and no toes yet, and keeps them in the shot.\n\n    All or none: if one answer cannot be used, nothing is kept.\n    \"\"\"\n    import joints as joints_module\n    import kit\n    import sequence\n    offsets_without_toes = [offset for offset in joints if offset not in held_shot.toes]\n    offsets_to_ask = [\n        offset for offset in offsets_without_toes\n        if joints[offset][1][ANKLES].max() >= LEAST_ANKLE_CONFIDENCE\n    ]\n    if not offsets_to_ask:\n        return\n    with kit.toes_one_at_a_time:\n        feet_by_picture = joints_module.toes([\n            (held_shot.keep[offset], sequence.around(*joints[offset]), EITHER_WAY_UP)\n            for offset in offsets_to_ask\n        ])\n    held_shot.toes.update({\n        offset: joints_module.own_toes(*joints[offset], feet)\n        for offset, feet in zip(offsets_to_ask, feet_by_picture)\n    })\n",
+    "run_function_name": "run_view_toes",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "from roboflow_workflows.execution_engine.entities.base import WorkflowImageData, ImageParentMetadata"
+    ]
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": "ViewNumbers",
+   "name": "numbers",
+   "path": "$inputs.path",
+   "view": "$inputs.view",
+   "seen": "$inputs.seen",
+   "failed": "$inputs.failed"
+  },
+  {
+   "type": "ViewToes",
+   "name": "toes",
+   "path": "$inputs.path",
+   "view": "$inputs.view",
+   "numbers": "$steps.numbers.numbers",
+   "him": "$steps.numbers.him"
+  }
+ ],
+ "outputs": [
+  {
+   "type": "JsonField",
+   "name": "numbers",
+   "selector": "$steps.toes.numbers"
+  },
+  {
+   "type": "JsonField",
+   "name": "toe_note",
+   "selector": "$steps.toes.note"
+  }
+ ]
+}

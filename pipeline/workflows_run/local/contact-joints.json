@@ -1,0 +1,73 @@
+{
+ "version": "1.0",
+ "inputs": [
+  {
+   "type": "WorkflowParameter",
+   "name": "path"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "view"
+  }
+ ],
+ "dynamic_blocks_definitions": [
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "ContactJoints",
+    "description": "The kicker's joints and toes in the contact picture, in one look by ViTPose on this machine.",
+    "inputs": {
+     "path": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "view": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     }
+    },
+    "outputs": {
+     "people": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "list_of_values"
+      ]
+     }
+    },
+    "accepts_empty_values": true
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "import base64\n\n\nimport io\n\n\nfrom typing import Any, TypedDict\n\n\nimport cv2\n\n\nimport numpy as np\n\n\nfrom numpy.typing import NDArray\n\n\nFrameNumber = int\n\n\nKickerJoints = tuple[NDArray[np.float64], NDArray[np.float64]]\n\n\nCamera = dict[str, Any]\n\n\nBlockOutput = dict[str, Any]\n\n\nclass Person(TypedDict, total=False):\n    \"\"\"Somebody the pose model saw.\"\"\"\n\n    xy: list[list[float]]  # 17 joints, x then y, in pixels of the picture or crop he was seen in\n    conf: list[float]  # 17 confidences\n    score: float\n    turn: int\n\n\nclass View(TypedDict):\n    \"\"\"One shot with a camera, as `run_view` makes it.\"\"\"\n\n    shot: int\n    contact: FrameNumber\n    range: list[FrameNumber]  # first and last frame of the shot\n    camera: Camera  # of the contact picture\n    score: float  # of that camera\n    box: list[float]\n\n\nANKLES = slice(15, 17)\n\n\ndef _as_plain_values(value: Any) -> Any:\n    \"\"\"Any value with numpy arrays and numbers made plain, keys made text, and nan made None.\"\"\"\n    if isinstance(value, dict):\n        return {str(key): _as_plain_values(item) for key, item in value.items()}\n    if isinstance(value, (list, tuple, set)):\n        return [_as_plain_values(item) for item in value]\n    if isinstance(value, np.ndarray):\n        return _as_plain_values(value.tolist())\n    number = value.item() if isinstance(value, np.generic) else value\n    is_nan = isinstance(number, float) and number != number\n    return None if is_nan else number\n\n\ndef _joints_as_arrays(person: Person) -> KickerJoints:\n    \"\"\"His 17 joints and their confidences, as arrays.\"\"\"\n    return np.array(person[\"xy\"], float), np.array(person[\"conf\"], float)\n\n\ndef _add_toes(person: Person, feet: dict[str, Any]) -> dict[str, Any]:\n    \"\"\"The person with the toes that hang on his own ankles. feet: ViTPose's answer.\"\"\"\n    import joints as joints_module\n    toes, confidence = joints_module.own_toes(*_joints_as_arrays(person), feet)\n    return dict(person, toes=toes, toe_conf=confidence)\n\n\ndef run_contact_joints(self, path: str, view: View) -> BlockOutput:\n    \"\"\"The kicker in the contact picture: his joints and toes, as `run_contact_toes` gives them.\"\"\"\n    import kit\n    picture = kit.pictures(path, [view[\"contact\"]])[view[\"contact\"]]\n    people = kit.look_at_person(picture, view[\"box\"])\n    return {\"people\": _as_plain_values([_add_toes(person, _own_feet(person)) for person in people])}\n\n\ndef _own_feet(person: Person) -> dict[str, Any]:\n    \"\"\"His toes and ankles in the form of live/joints.py `toes`.\"\"\"\n    return dict(toes=person[\"toes\"], conf=person[\"toe_conf\"], ankles=person[\"xy\"][ANKLES])\n",
+    "run_function_name": "run_contact_joints",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "from roboflow_workflows.execution_engine.entities.base import WorkflowImageData, ImageParentMetadata"
+    ]
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": "ContactJoints",
+   "name": "step",
+   "path": "$inputs.path",
+   "view": "$inputs.view"
+  }
+ ],
+ "outputs": [
+  {
+   "type": "JsonField",
+   "name": "people",
+   "selector": "$steps.step.people"
+  }
+ ]
+}

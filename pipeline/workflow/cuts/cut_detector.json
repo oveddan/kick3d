@@ -1,0 +1,216 @@
+{
+ "version": "1.0",
+ "inputs": [
+  {
+   "type": "WorkflowImage",
+   "name": "image"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "hist_threshold",
+   "default_value": 0.25
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "grey_threshold",
+   "default_value": 0.07
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "min_shot_seconds",
+   "default_value": 0.2
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "span_seconds",
+   "default_value": 0.1
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "span_hist_threshold",
+   "default_value": 0.45
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "span_grey_threshold",
+   "default_value": 0.1
+  }
+ ],
+ "dynamic_blocks_definitions": [
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "CutDetector",
+    "description": "Shot index and cut flag per frame (state per video).",
+    "inputs": {
+     "image": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_image"
+      ]
+     },
+     "hist_threshold": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter"
+      ],
+      "value_types": [
+       "float",
+       "integer"
+      ],
+      "has_default_value": true,
+      "default_value": 0.25,
+      "is_optional": true
+     },
+     "grey_threshold": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter"
+      ],
+      "value_types": [
+       "float",
+       "integer"
+      ],
+      "has_default_value": true,
+      "default_value": 0.07,
+      "is_optional": true
+     },
+     "min_shot_seconds": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter"
+      ],
+      "value_types": [
+       "float",
+       "integer"
+      ],
+      "has_default_value": true,
+      "default_value": 0.2,
+      "is_optional": true
+     },
+     "span_seconds": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter"
+      ],
+      "value_types": [
+       "float",
+       "integer"
+      ],
+      "has_default_value": true,
+      "default_value": 0.1,
+      "is_optional": true
+     },
+     "span_hist_threshold": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter"
+      ],
+      "value_types": [
+       "float",
+       "integer"
+      ],
+      "has_default_value": true,
+      "default_value": 0.45,
+      "is_optional": true
+     },
+     "span_grey_threshold": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter"
+      ],
+      "value_types": [
+       "float",
+       "integer"
+      ],
+      "has_default_value": true,
+      "default_value": 0.1,
+      "is_optional": true
+     }
+    },
+    "outputs": {
+     "shot_index": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "integer"
+      ]
+     },
+     "is_cut": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "boolean"
+      ]
+     },
+     "frames_in_shot": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "integer"
+      ]
+     },
+     "change_score": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "float"
+      ]
+     },
+     "cut_kind": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "string"
+      ]
+     }
+    }
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "\"\"\"Pieces shared by the cut-detector blocks (pasted ahead of each block's run function by build_cut_workflow.py).\"\"\"\n\nimport cv2\nimport numpy as np\n\n\ndef fingerprint(bgr):\n    \"\"\"(colour histogram summing to 1, grey picture 0..1) of a frame shrunk to 64x36.\"\"\"\n    small = cv2.resize(bgr, (64, 36), interpolation=cv2.INTER_AREA)\n    hist = cv2.calcHist([small], [0, 1, 2], None, [8, 8, 8], [0, 256] * 3).ravel()\n    return hist / hist.sum(), cv2.cvtColor(small, cv2.COLOR_BGR2GRAY).astype(np.float32) / 255.0\n\n\ndef hist_dist(a, b):\n    return 0.5 * np.abs(a - b).sum(-1)  # 0 identical .. 1 disjoint; works on one pair or stacks of pairs\n\n\ndef grey_dist(a, b):\n    return np.abs(a - b).mean((-1, -2))  # 0 identical .. 1 black against white\n\n\ndef blend_residual(grey, c, s):\n    \"\"\"How badly frame mid-points between c-s and c+s fail to be a cross-fade of the two ends: ~0 for a dissolve,\n    large for pans and zooms (measured: dissolves 0.2-0.4, pans/zooms 0.57-0.68).\"\"\"\n    a, d = grey[c - s], grey[c + s] - grey[c - s]\n    out = []\n    for k in range(c - s + 2, c + s - 1, 2):\n        m = grey[k] - a\n        alpha = np.clip((m * d).sum() / max(float((d * d).sum()), 1e-6), 0, 1)\n        out.append(np.abs(m - alpha * d).mean() / max(float(np.abs(d).mean()), 1e-6))\n    return float(np.mean(out)) if out else 1.0\n\n\ndef frames_for(seconds, fps, floor=2):\n    return max(floor, int(round(seconds * (fps or 25.0))))\n\n\ndef video_state(self, image, make):\n    \"\"\"House pattern (byte_tracker v3, frame_delay): one state per video_identifier on self; a frame number that goes\n    backwards means the identifier was reused by a new stream, so that video starts again.\"\"\"\n    md = image.video_metadata\n    states = getattr(self, \"cut_states\", None)\n    if states is None:\n        states = self.cut_states = {}\n    fn = getattr(md, \"frame_number\", None)\n    st = states.get(md.video_identifier)\n    if st is None or (fn is not None and st[\"last_frame\"] is not None and fn < st[\"last_frame\"]):\n        st = states[md.video_identifier] = make()\n        st[\"fresh\"] = True\n    else:\n        st[\"fresh\"] = False\n    st[\"last_frame\"] = fn\n    return st, getattr(md, \"fps\", None)\n\n\n\n\"\"\"Frame-by-frame cut detector, in the house pattern of Roboflow's video blocks (byte_tracker v3, frame_delay): one state per\nvideo_identifier on self, fps from the frame's video_metadata, state restarts when frame_number goes backwards.\n\nA frame is a cut when BOTH its colour histogram and grey picture jumped (histogram alone fires on lighting, grey alone on\npans): against the previous frame (hard cut), or, for a dissolve, against the frame 2*span back with the frames between\npassing the cross-fade test. Seconds in the parameters are turned into frames with the video's fps. Pasted after cut_common.\n\"\"\"\n\ntry:  # when imported as a module (tests); inside the Workflow the shared source is pasted in front instead\n    from cut_common import *  # noqa: F401,F403\nexcept ImportError:\n    pass\n\n\ndef run_cut_detector(self, image, hist_threshold=0.25, grey_threshold=0.07, min_shot_seconds=0.2, span_seconds=0.1,\n                     span_hist_threshold=0.45, span_grey_threshold=0.10, blend_limit=0.45):\n    st, fps = video_state(self, image, lambda: {\"past\": [], \"shot\": 0, \"length\": 0})\n    s, min_len = frames_for(span_seconds, fps, 3), frames_for(min_shot_seconds, fps, 3)\n    cur = fingerprint(image.numpy_image)\n    score = 0.0\n    if st[\"past\"]:\n        score = min(float(hist_dist(cur[0], st[\"past\"][-1][0])) / hist_threshold,\n                    float(grey_dist(cur[1], st[\"past\"][-1][1])) / grey_threshold)\n    kind = \"cut\"\n    if score < 1.0 and len(st[\"past\"]) >= 2 * s and st[\"length\"] >= 4 * s:  # dissolve over the last 2*span frames; wait out one that just fired\n        old = st[\"past\"][-2 * s]\n        far = min(float(hist_dist(cur[0], old[0])) / span_hist_threshold, float(grey_dist(cur[1], old[1])) / span_grey_threshold)\n        window = np.array([g for _, g in st[\"past\"][-2 * s:]] + [cur[1]])\n        resid = blend_residual(window, s, s) if far >= 1.0 else 9\n        if far >= 1.0 and resid < blend_limit:\n            score, kind = far, \"dissolve\"\n        else:\n            score = max(score, 0.0) if far < 1.0 else min(score, 0.99)\n    is_cut = (not st[\"fresh\"]) and score >= 1.0 and st[\"length\"] >= min_len\n    if is_cut:\n        st[\"shot\"], st[\"length\"] = st[\"shot\"] + 1, 0\n    st[\"length\"] += 1\n    st[\"past\"] = (st[\"past\"] + [cur])[-(2 * s):]\n    return {\"shot_index\": st[\"shot\"], \"is_cut\": bool(is_cut), \"frames_in_shot\": st[\"length\"], \"change_score\": float(score),\n            \"cut_kind\": kind if is_cut else \"\"}\n",
+    "run_function_name": "run_cut_detector",
+    "imports": [
+     "import cv2",
+     "import numpy as np"
+    ]
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": "CutDetector",
+   "name": "cut",
+   "image": "$inputs.image",
+   "hist_threshold": "$inputs.hist_threshold",
+   "grey_threshold": "$inputs.grey_threshold",
+   "min_shot_seconds": "$inputs.min_shot_seconds",
+   "span_seconds": "$inputs.span_seconds",
+   "span_hist_threshold": "$inputs.span_hist_threshold",
+   "span_grey_threshold": "$inputs.span_grey_threshold"
+  }
+ ],
+ "outputs": [
+  {
+   "type": "JsonField",
+   "name": "shot_index",
+   "selector": "$steps.cut.shot_index"
+  },
+  {
+   "type": "JsonField",
+   "name": "is_cut",
+   "selector": "$steps.cut.is_cut"
+  },
+  {
+   "type": "JsonField",
+   "name": "frames_in_shot",
+   "selector": "$steps.cut.frames_in_shot"
+  },
+  {
+   "type": "JsonField",
+   "name": "change_score",
+   "selector": "$steps.cut.change_score"
+  },
+  {
+   "type": "JsonField",
+   "name": "cut_kind",
+   "selector": "$steps.cut.cut_kind"
+  }
+ ]
+}

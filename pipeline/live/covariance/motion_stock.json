@@ -1,0 +1,1011 @@
+{
+ "model": "STOCK RF-DETR keypoint preview, local; not our fine-tune",
+ "pulisic-hand plain 0": {
+  "verdict": "rough",
+  "instants": 33,
+  "foot": "right_ankle",
+  "fastest": 5.5,
+  "drift_cm": 4.3,
+  "miss_cm": [
+   1.2,
+   7.7,
+   1.4
+  ],
+  "shake": [
+   1.0,
+   6.1
+  ],
+  "found": 96,
+  "person": "0 of 0",
+  "by_hand": {
+   "middle": 6.1,
+   "nine_in_ten": 18.3,
+   "worst": 123.8,
+   "ankle_middle": 3.0,
+   "ankle_worst": 123.8,
+   "ankle_missing": 5,
+   "fastest": 5.4
+  },
+  "from_vitpose": 0,
+  "why": [
+   "length, s: [-0.5, 0.03] (should be from -0.30 or before to 0.10 or after)",
+   "limbs keep their length: {'upper arm': [[0.297, 1.9], [0.266, 4.9]], 'forearm': [[0.252, 2.3], [0.208, 6.9]], 'thigh': [[0.422, 4.9], [0.404",
+   "speed of each view is clear: ['low'] (should be no other speed more than 1.6 times apart fits nearly as well)",
+   "kicking foot at its fastest, m/s: 5.5 (should be 6 to 30, from 0.10 s before contact)",
+   "left and right may be exchanged for a stretch: {'arms': [[0.18, 0.25]], 'legs': [[-0.22, -0.17], [0.18, 0.25]]}"
+  ],
+  "toe_note": null
+ },
+ "pulisic-hand flat 0": {
+  "verdict": "rough",
+  "instants": 33,
+  "foot": "left_ankle",
+  "fastest": 11.0,
+  "drift_cm": 4.5,
+  "miss_cm": [
+   1.2,
+   7.3,
+   1.6
+  ],
+  "shake": [
+   1.0,
+   5.7
+  ],
+  "found": 96,
+  "person": "0 of 0",
+  "by_hand": {
+   "middle": 6.1,
+   "nine_in_ten": 19.7,
+   "worst": 123.8,
+   "ankle_middle": 3.0,
+   "ankle_worst": 123.8,
+   "ankle_missing": 4,
+   "fastest": 8.3
+  },
+  "from_vitpose": 0,
+  "why": [
+   "length, s: [-0.5, 0.03] (should be from -0.30 or before to 0.10 or after)",
+   "limbs keep their length: {'upper arm': [[0.297, 1.9], [0.267, 4.1]], 'forearm': [[0.252, 2.3], [0.224, 7.3]], 'thigh': [[0.424, 4.9], [0.404",
+   "speed of each view is clear: ['low'] (should be no other speed more than 1.6 times apart fits nearly as well)",
+   "left and right may be exchanged for a stretch: {'arms': [[0.18, 0.25]], 'legs': [[-0.22, -0.17], [0.18, 0.25]]}"
+  ],
+  "toe_note": null
+ },
+ "pulisic-hand cov 0": {
+  "verdict": "rough",
+  "instants": 33,
+  "foot": "right_ankle",
+  "fastest": 9.2,
+  "drift_cm": 5.2,
+  "miss_cm": [
+   1.1,
+   5.4,
+   1.6
+  ],
+  "shake": [
+   1.0,
+   7.9
+  ],
+  "found": 94,
+  "person": "0 of 0",
+  "by_hand": {
+   "middle": 6.0,
+   "nine_in_ten": 20.1,
+   "worst": 75.2,
+   "ankle_middle": 2.9,
+   "ankle_worst": 75.2,
+   "ankle_missing": 6,
+   "fastest": 9.2
+  },
+  "from_vitpose": 0,
+  "why": [
+   "length, s: [-0.5, 0.03] (should be from -0.30 or before to 0.10 or after)",
+   "limbs keep their length: {'upper arm': [[0.289, 2.6], [0.265, 2.8]], 'forearm': [[0.253, 2.1], [0.246, 7.4]], 'thigh': [[0.431, 3.7], [0.406",
+   "speed of each view is clear: ['low'] (should be no other speed more than 1.6 times apart fits nearly as well)",
+   "left and right may be exchanged for a stretch: {'arms': [[0.18, 0.25]], 'legs': [[-0.22, -0.17], [0.18, 0.25]]}"
+  ],
+  "toe_note": null
+ },
+ "pulisic-hand cov-all 0": {
+  "verdict": "rough",
+  "instants": 24,
+  "foot": "right_ankle",
+  "fastest": 9.3,
+  "drift_cm": 7.3,
+  "miss_cm": [
+   1.1,
+   1.2
+  ],
+  "shake": [
+   1.8,
+   8.0
+  ],
+  "found": 86,
+  "person": "0 of 0",
+  "by_hand": {
+   "middle": 317.4,
+   "nine_in_ten": 352.6,
+   "worst": 424.6,
+   "ankle_middle": 347.1,
+   "ankle_worst": 377.3,
+   "ankle_missing": 12,
+   "fastest": 9.3
+  },
+  "from_vitpose": 5,
+  "why": [
+   "length, s: [-0.38, 0.0] (should be from -0.30 or before to 0.10 or after)",
+   "views at each instant: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2] (should be 3 or more at 7 in 10 instants)",
+   "joints found: 86 (should be 92% or more)",
+   "limbs keep their length: {'upper arm': [[0.318, 8.3], [0.349, 6.5]], 'forearm': [[0.286, 11.4], [0.288, 13.5]], 'thigh': [[0.434, 3.4], [0.4",
+   "same body as at contact: {'as named': 303, 'legs swapped': 302, 'arms swapped': 291, 'both swapped': 286} (should be within 10 cm of the one",
+   "left and right may be exchanged for a stretch: {'legs': [[-0.45, -0.37]]}"
+  ],
+  "toe_note": null
+ },
+ "pulisic-hand drop 0": {
+  "verdict": "refused",
+  "instants": 0,
+  "foot": null,
+  "fastest": null,
+  "drift_cm": null,
+  "miss_cm": [],
+  "shake": null,
+  "found": null,
+  "person": "0 of 0",
+  "by_hand": null,
+  "from_vitpose": 5,
+  "why": [
+   "no body at contact in the sequence",
+   "left and right may be exchanged for a stretch: {'legs': [[-0.22, -0.13]]}"
+  ],
+  "toe_note": null
+ },
+ "pulisic-hand shuffled 0": {
+  "verdict": "rough",
+  "instants": 33,
+  "foot": "right_ankle",
+  "fastest": 10.9,
+  "drift_cm": 4.4,
+  "miss_cm": [
+   1.0,
+   6.1,
+   1.7
+  ],
+  "shake": [
+   1.2,
+   6.5
+  ],
+  "found": 95,
+  "person": "0 of 0",
+  "by_hand": {
+   "middle": 6.3,
+   "nine_in_ten": 19.5,
+   "worst": 76.7,
+   "ankle_middle": 3.3,
+   "ankle_worst": 76.7,
+   "ankle_missing": 4,
+   "fastest": 10.9
+  },
+  "from_vitpose": 0,
+  "why": [
+   "length, s: [-0.5, 0.03] (should be from -0.30 or before to 0.10 or after)",
+   "limbs keep their length: {'upper arm': [[0.294, 3.4], [0.258, 3.5]], 'forearm': [[0.25, 2.4], [0.239, 8.0]], 'thigh': [[0.43, 4.5], [0.406, ",
+   "speed of each view is clear: ['low'] (should be no other speed more than 1.6 times apart fits nearly as well)",
+   "left and right may be exchanged for a stretch: {'arms': [[0.18, 0.25]], 'legs': [[-0.22, -0.15], [0.18, 0.25]]}"
+  ],
+  "toe_note": null
+ },
+ "pulisic-hand shuffled 1": {
+  "verdict": "rough",
+  "instants": 33,
+  "foot": "left_ankle",
+  "fastest": 11.4,
+  "drift_cm": 4.6,
+  "miss_cm": [
+   0.9,
+   6.3,
+   1.4
+  ],
+  "shake": [
+   1.1,
+   7.7
+  ],
+  "found": 96,
+  "person": "0 of 0",
+  "by_hand": {
+   "middle": 6.1,
+   "nine_in_ten": 19.9,
+   "worst": 76.5,
+   "ankle_middle": 2.6,
+   "ankle_worst": 76.5,
+   "ankle_missing": 4,
+   "fastest": 8.5
+  },
+  "from_vitpose": 0,
+  "why": [
+   "length, s: [-0.5, 0.03] (should be from -0.30 or before to 0.10 or after)",
+   "limbs keep their length: {'upper arm': [[0.296, 2.5], [0.264, 3.6]], 'forearm': [[0.256, 2.2], [0.221, 6.9]], 'thigh': [[0.423, 4.5], [0.407",
+   "speed of each view is clear: ['low'] (should be no other speed more than 1.6 times apart fits nearly as well)",
+   "left and right may be exchanged for a stretch: {'arms': [[0.18, 0.25]], 'legs': [[-0.22, -0.17], [0.18, 0.25]]}"
+  ],
+  "toe_note": null
+ },
+ "pulisic-hand shuffled 2": {
+  "verdict": "rough",
+  "instants": 33,
+  "foot": "left_ankle",
+  "fastest": 11.8,
+  "drift_cm": 4.2,
+  "miss_cm": [
+   1.1,
+   8.0,
+   1.3
+  ],
+  "shake": [
+   1.2,
+   7.5
+  ],
+  "found": 96,
+  "person": "0 of 0",
+  "by_hand": {
+   "middle": 6.6,
+   "nine_in_ten": 20.7,
+   "worst": 76.0,
+   "ankle_middle": 2.9,
+   "ankle_worst": 76.0,
+   "ankle_missing": 5,
+   "fastest": 11.2
+  },
+  "from_vitpose": 0,
+  "why": [
+   "length, s: [-0.5, 0.03] (should be from -0.30 or before to 0.10 or after)",
+   "limbs keep their length: {'upper arm': [[0.3, 2.4], [0.267, 4.8]], 'forearm': [[0.244, 2.7], [0.222, 6.9]], 'thigh': [[0.422, 3.5], [0.399, ",
+   "speed of each view is clear: ['low'] (should be no other speed more than 1.6 times apart fits nearly as well)",
+   "left and right may be exchanged for a stretch: {'arms': [[0.18, 0.25]], 'legs': [[-0.22, -0.17], [0.18, 0.25]]}"
+  ],
+  "toe_note": null
+ },
+ "yamal plain 0": {
+  "verdict": "rough",
+  "instants": 46,
+  "foot": "left_ankle",
+  "fastest": 12.5,
+  "drift_cm": 4.5,
+  "miss_cm": [
+   2.7,
+   3.6,
+   3.5,
+   5.7
+  ],
+  "shake": [
+   1.3,
+   6.5
+  ],
+  "found": 99,
+  "person": "8 of 9",
+  "by_hand": null,
+  "from_vitpose": 4,
+  "why": [
+   "limbs keep their length: {'upper arm': [[0.251, 3.6], [0.248, 3.4]], 'forearm': [[0.237, 5.6], [0.218, 4.1]], 'thigh': [[0.387, 5.5], [0.412",
+   "speed of each view is clear: [6] (should be no other speed more than 1.6 times apart fits nearly as well)",
+   "left and right may be exchanged for a stretch: {'legs': [[0.12, 0.25]]}"
+  ],
+  "toe_note": null
+ },
+ "yamal flat 0": {
+  "verdict": "rough",
+  "instants": 46,
+  "foot": "left_ankle",
+  "fastest": 12.4,
+  "drift_cm": 4.6,
+  "miss_cm": [
+   2.6,
+   3.7,
+   3.4,
+   5.7
+  ],
+  "shake": [
+   1.3,
+   6.2
+  ],
+  "found": 99,
+  "person": "8 of 9",
+  "by_hand": null,
+  "from_vitpose": 4,
+  "why": [
+   "limbs keep their length: {'upper arm': [[0.252, 3.2], [0.243, 4.0]], 'forearm': [[0.236, 5.5], [0.214, 3.7]], 'thigh': [[0.388, 5.8], [0.411",
+   "speed of each view is clear: [6] (should be no other speed more than 1.6 times apart fits nearly as well)",
+   "left and right may be exchanged for a stretch: {'legs': [[0.12, 0.25]]}"
+  ],
+  "toe_note": null
+ },
+ "yamal cov 0": {
+  "verdict": "rough",
+  "instants": 46,
+  "foot": "left_ankle",
+  "fastest": 16.7,
+  "drift_cm": 4.7,
+  "miss_cm": [
+   2.0,
+   3.3,
+   4.0,
+   6.6
+  ],
+  "shake": [
+   1.2,
+   6.2
+  ],
+  "found": 99,
+  "person": "8 of 9",
+  "by_hand": null,
+  "from_vitpose": 4,
+  "why": [
+   "limbs keep their length: {'upper arm': [[0.239, 3.0], [0.24, 3.6]], 'forearm': [[0.264, 7.5], [0.21, 6.7]], 'thigh': [[0.417, 4.5], [0.432, ",
+   "speed of each view is clear: [6] (should be no other speed more than 1.6 times apart fits nearly as well)",
+   "left and right may be exchanged for a stretch: {'legs': [[0.12, 0.25]]}"
+  ],
+  "toe_note": null
+ },
+ "yamal drop 0": {
+  "verdict": "rough",
+  "instants": 46,
+  "foot": "left_ankle",
+  "fastest": 16.1,
+  "drift_cm": 5.0,
+  "miss_cm": [
+   2.9,
+   3.6,
+   3.3,
+   6.1
+  ],
+  "shake": [
+   1.1,
+   4.9
+  ],
+  "found": 97,
+  "person": "8 of 9",
+  "by_hand": null,
+  "from_vitpose": 4,
+  "why": [
+   "limbs keep their length: {'upper arm': [[0.254, 3.6], [0.244, 3.8]], 'forearm': [[0.246, 7.4], [0.209, 6.4]], 'thigh': [[0.398, 6.4], [0.412",
+   "left and right may be exchanged for a stretch: {'legs': [[0.1, 0.25]]}"
+  ],
+  "toe_note": null
+ },
+ "yamal shuffled 0": {
+  "verdict": "rough",
+  "instants": 46,
+  "foot": "left_ankle",
+  "fastest": 12.7,
+  "drift_cm": 4.8,
+  "miss_cm": [
+   2.1,
+   3.1,
+   4.7,
+   6.7
+  ],
+  "shake": [
+   1.8,
+   8.1
+  ],
+  "found": 99,
+  "person": "8 of 9",
+  "by_hand": null,
+  "from_vitpose": 4,
+  "why": [
+   "limbs keep their length: {'upper arm': [[0.239, 3.7], [0.254, 3.6]], 'forearm': [[0.216, 5.7], [0.203, 5.1]], 'thigh': [[0.409, 5.2], [0.421",
+   "speed of each view is clear: [6] (should be no other speed more than 1.6 times apart fits nearly as well)",
+   "left and right may be exchanged for a stretch: {'legs': [[0.12, 0.25]]}"
+  ],
+  "toe_note": null
+ },
+ "pulisic plain 0": {
+  "verdict": "refused",
+  "instants": 27,
+  "foot": "left_ankle",
+  "fastest": 10.8,
+  "drift_cm": 7.3,
+  "miss_cm": [
+   1.6,
+   3.2
+  ],
+  "shake": [
+   1.3,
+   9.1
+  ],
+  "found": 80,
+  "person": "0 of 0",
+  "by_hand": null,
+  "from_vitpose": 0,
+  "why": [
+   "limbs change their length",
+   "length, s: [-0.2, 0.23] (should be from -0.30 or before to 0.10 or after)",
+   "views at each instant: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2] (should be 3 or more at 7 in 10 ins",
+   "joints found: 80 (should be 92% or more)",
+   "limbs keep their length: {'upper arm': [[0.299, 5.1], [0.297, 8.6]], 'forearm': [[0.271, 3.3], [0.219, 9.7]], 'thigh': [[0.388, 8.6], [0.384",
+   "speed of each view is clear: [8] (should be no other speed more than 1.6 times apart fits nearly as well)",
+   "same body as at contact: {'as named': 13, 'legs swapped': 7, 'arms swapped': 25, 'both swapped': 28} (should be within 10 cm of the one 3D b",
+   "left and right may be exchanged for a stretch: {'legs': [[-0.23, 0.0]]}"
+  ],
+  "toe_note": null
+ },
+ "pulisic flat 0": {
+  "verdict": "refused",
+  "instants": 27,
+  "foot": "left_ankle",
+  "fastest": 11.1,
+  "drift_cm": 7.2,
+  "miss_cm": [
+   1.4,
+   3.4
+  ],
+  "shake": [
+   1.3,
+   9.1
+  ],
+  "found": 79,
+  "person": "0 of 0",
+  "by_hand": null,
+  "from_vitpose": 0,
+  "why": [
+   "limbs change their length",
+   "length, s: [-0.2, 0.23] (should be from -0.30 or before to 0.10 or after)",
+   "views at each instant: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2] (should be 3 or more at 7 in 10 ins",
+   "joints found: 79 (should be 92% or more)",
+   "limbs keep their length: {'upper arm': [[0.299, 5.1], [0.319, 8.6]], 'forearm': [[0.27, 3.4], [0.219, 8.0]], 'thigh': [[0.388, 8.6], [0.382,",
+   "speed of each view is clear: [8] (should be no other speed more than 1.6 times apart fits nearly as well)",
+   "same body as at contact: {'as named': 13, 'legs swapped': 7, 'arms swapped': 25, 'both swapped': 28} (should be within 10 cm of the one 3D b",
+   "left and right may be exchanged for a stretch: {'legs': [[-0.23, 0.0]]}"
+  ],
+  "toe_note": null
+ },
+ "pulisic cov 0": {
+  "verdict": "refused",
+  "instants": 27,
+  "foot": "left_ankle",
+  "fastest": 11.7,
+  "drift_cm": 7.4,
+  "miss_cm": [
+   1.7,
+   1.7
+  ],
+  "shake": [
+   1.4,
+   9.9
+  ],
+  "found": 78,
+  "person": "0 of 0",
+  "by_hand": null,
+  "from_vitpose": 0,
+  "why": [
+   "limbs change their length",
+   "length, s: [-0.2, 0.23] (should be from -0.30 or before to 0.10 or after)",
+   "views at each instant: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2] (should be 3 or more at 7 in 10 ins",
+   "joints found: 78 (should be 92% or more)",
+   "limbs keep their length: {'upper arm': [[0.3, 5.8], [0.274, 6.1]], 'forearm': [[0.271, 4.4], [0.226, 5.0]], 'thigh': [[0.387, 9.5], [0.442, ",
+   "left and right limbs alike: ['shin'] (should be within 25%)",
+   "speed of each view is clear: [8] (should be no other speed more than 1.6 times apart fits nearly as well)",
+   "same body as at contact: {'as named': 17, 'legs swapped': 9, 'arms swapped': 26, 'both swapped': 20} (should be within 10 cm of the one 3D b",
+   "left and right may be exchanged for a stretch: {'legs': [[-0.23, 0.0]]}"
+  ],
+  "toe_note": null
+ },
+ "pulisic drop 0": {
+  "verdict": "refused",
+  "instants": 1,
+  "foot": "left_ankle",
+  "fastest": 0.0,
+  "drift_cm": 0.0,
+  "miss_cm": [
+   1.4,
+   1.8
+  ],
+  "shake": [
+   NaN,
+   NaN
+  ],
+  "found": 67,
+  "person": "0 of 0",
+  "by_hand": null,
+  "from_vitpose": 0,
+  "why": [
+   "too short: 0.00 s",
+   "length, s: [-0.02, -0.02] (should be from -0.30 or before to 0.10 or after)",
+   "views at each instant: [2] (should be 3 or more at 7 in 10 instants)",
+   "joints found: 67 (should be 92% or more)",
+   "limbs keep their length: {'upper arm': [[0.402, 0.0], None], 'forearm': [[0.297, 0.0], None], 'thigh': [None, [0.378, 0.0]], 'shin': [None, ",
+   "shaking before smoothing, cm: [nan, nan] (should be middle at most 3, 9 in 10 within 10)",
+   "left is left: {'names, arms': 0.9, 'names, legs': 0.15, 'face': 0.8, 'knees': 0.94, 'shoulders with hips': 0.2} (should be names with face, ",
+   "speed of each view is clear: [8] (should be no other speed more than 1.6 times apart fits nearly as well)",
+   "kicking foot at its fastest, m/s: 0.0 (should be 6 to 30, from 0.10 s before contact)",
+   "left and right may be exchanged for a stretch: {'legs': [[0.17, 0.25]]}"
+  ],
+  "toe_note": null
+ },
+ "pulisic shuffled 0": {
+  "verdict": "refused",
+  "instants": 27,
+  "foot": "left_ankle",
+  "fastest": 10.2,
+  "drift_cm": 7.1,
+  "miss_cm": [
+   1.2,
+   1.8
+  ],
+  "shake": [
+   2.3,
+   13.7
+  ],
+  "found": 79,
+  "person": "0 of 0",
+  "by_hand": null,
+  "from_vitpose": 0,
+  "why": [
+   "limbs change their length",
+   "length, s: [-0.2, 0.23] (should be from -0.30 or before to 0.10 or after)",
+   "views at each instant: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2] (should be 3 or more at 7 in 10 ins",
+   "joints found: 79 (should be 92% or more)",
+   "limbs keep their length: {'upper arm': [[0.292, 4.3], [0.317, 10.4]], 'forearm': [[0.272, 3.7], [0.225, 5.4]], 'thigh': [[0.392, 5.6], [0.41",
+   "shaking before smoothing, cm: [2.3, 13.7] (should be middle at most 3, 9 in 10 within 10)",
+   "speed of each view is clear: [8] (should be no other speed more than 1.6 times apart fits nearly as well)",
+   "same body as at contact: {'as named': 17, 'legs swapped': 6, 'arms swapped': 27, 'both swapped': 24} (should be within 10 cm of the one 3D b",
+   "left and right may be exchanged for a stretch: {'legs': [[-0.23, -0.02]]}"
+  ],
+  "toe_note": null
+ },
+ "ronaldo plain 0": {
+  "verdict": "refused",
+  "instants": 1,
+  "foot": "left_ankle",
+  "fastest": 0.0,
+  "drift_cm": 0.0,
+  "miss_cm": [
+   1.3,
+   8.3,
+   1.4
+  ],
+  "shake": [
+   NaN,
+   NaN
+  ],
+  "found": 75,
+  "person": "0 of 0",
+  "by_hand": null,
+  "from_vitpose": 4,
+  "why": [
+   "too short: 0.00 s",
+   "length, s: [-0.04, -0.04] (should be from -0.30 or before to 0.10 or after)",
+   "joints found: 75 (should be 92% or more)",
+   "left and right limbs alike: ['thigh'] (should be within 25%)",
+   "shaking before smoothing, cm: [nan, nan] (should be middle at most 3, 9 in 10 within 10)",
+   "speed of each view is clear: [4, 9] (should be no other speed more than 1.6 times apart fits nearly as well)",
+   "kicking foot at its fastest, m/s: 0.0 (should be 6 to 30, from 0.10 s before contact)",
+   "same body as at contact: {'as named': 32, 'legs swapped': 31, 'arms swapped': 46, 'both swapped': 42} (should be within 10 cm of the one 3D ",
+   "feet not below the grass, m: nan (should be ankles above -0.10)"
+  ],
+  "toe_note": null
+ },
+ "ronaldo flat 0": {
+  "verdict": "refused",
+  "instants": 1,
+  "foot": "left_ankle",
+  "fastest": 0.0,
+  "drift_cm": 0.0,
+  "miss_cm": [
+   1.0,
+   8.1,
+   1.8
+  ],
+  "shake": [
+   NaN,
+   NaN
+  ],
+  "found": 75,
+  "person": "0 of 0",
+  "by_hand": null,
+  "from_vitpose": 4,
+  "why": [
+   "too short: 0.00 s",
+   "length, s: [-0.04, -0.04] (should be from -0.30 or before to 0.10 or after)",
+   "joints found: 75 (should be 92% or more)",
+   "left and right limbs alike: ['thigh'] (should be within 25%)",
+   "shaking before smoothing, cm: [nan, nan] (should be middle at most 3, 9 in 10 within 10)",
+   "speed of each view is clear: [4, 9] (should be no other speed more than 1.6 times apart fits nearly as well)",
+   "kicking foot at its fastest, m/s: 0.0 (should be 6 to 30, from 0.10 s before contact)",
+   "same body as at contact: {'as named': 32, 'legs swapped': 31, 'arms swapped': 46, 'both swapped': 42} (should be within 10 cm of the one 3D ",
+   "feet not below the grass, m: nan (should be ankles above -0.10)",
+   "left and right may be exchanged for a stretch: {'arms': [[0.12, 0.24]]}"
+  ],
+  "toe_note": null
+ },
+ "ronaldo cov 0": {
+  "verdict": "refused",
+  "instants": 1,
+  "foot": "left_ankle",
+  "fastest": 0.0,
+  "drift_cm": 0.0,
+  "miss_cm": [
+   2.1,
+   6.5,
+   0.9
+  ],
+  "shake": [
+   NaN,
+   NaN
+  ],
+  "found": 75,
+  "person": "0 of 0",
+  "by_hand": null,
+  "from_vitpose": 4,
+  "why": [
+   "too short: 0.00 s",
+   "length, s: [-0.04, -0.04] (should be from -0.30 or before to 0.10 or after)",
+   "joints found: 75 (should be 92% or more)",
+   "left and right limbs alike: ['thigh'] (should be within 25%)",
+   "shaking before smoothing, cm: [nan, nan] (should be middle at most 3, 9 in 10 within 10)",
+   "speed of each view is clear: [4, 9] (should be no other speed more than 1.6 times apart fits nearly as well)",
+   "kicking foot at its fastest, m/s: 0.0 (should be 6 to 30, from 0.10 s before contact)",
+   "same body as at contact: {'as named': 31, 'legs swapped': 31, 'arms swapped': 45, 'both swapped': 43} (should be within 10 cm of the one 3D ",
+   "feet not below the grass, m: nan (should be ankles above -0.10)",
+   "left and right may be exchanged for a stretch: {'arms': [[0.12, 0.24]]}"
+  ],
+  "toe_note": null
+ },
+ "ronaldo drop 0": {
+  "verdict": "refused",
+  "instants": 0,
+  "foot": null,
+  "fastest": null,
+  "drift_cm": null,
+  "miss_cm": [],
+  "shake": null,
+  "found": null,
+  "person": "0 of 0",
+  "by_hand": null,
+  "from_vitpose": 4,
+  "why": [
+   "no body at contact in the sequence"
+  ],
+  "toe_note": null
+ },
+ "ronaldo shuffled 0": {
+  "verdict": "refused",
+  "instants": 0,
+  "foot": null,
+  "fastest": null,
+  "drift_cm": null,
+  "miss_cm": [],
+  "shake": null,
+  "found": null,
+  "person": "0 of 0",
+  "by_hand": null,
+  "from_vitpose": 4,
+  "why": [
+   "no body at contact in the sequence",
+   "left and right may be exchanged for a stretch: {'arms': [[0.12, 0.24]]}"
+  ],
+  "toe_note": null
+ },
+ "seriea plain 0": {
+  "verdict": "rough",
+  "instants": 35,
+  "foot": "left_ankle",
+  "fastest": 15.9,
+  "drift_cm": 5.5,
+  "miss_cm": [
+   9.0,
+   1.2,
+   7.9,
+   4.4
+  ],
+  "shake": [
+   3.5,
+   13.2
+  ],
+  "found": 96,
+  "person": "4 of 5",
+  "by_hand": null,
+  "from_vitpose": 0,
+  "why": [
+   "limbs keep their length: {'upper arm': [[0.286, 7.3], [0.249, 4.5]], 'forearm': [[0.199, 9.0], [0.215, 7.3]], 'thigh': [[0.375, 3.3], [0.366",
+   "shaking before smoothing, cm: [3.5, 13.2] (should be middle at most 3, 9 in 10 within 10)",
+   "left is left: {'names, arms': 0.51, 'names, legs': 0.59, 'face': 0.57, 'knees': 0.24, 'shoulders with hips': 0.12} (should be names with fac",
+   "same body as at contact: {'as named': 15, 'legs swapped': 39, 'arms swapped': 23, 'both swapped': 41} (should be within 10 cm of the one 3D "
+  ],
+  "toe_note": null
+ },
+ "seriea flat 0": {
+  "verdict": "rough",
+  "instants": 35,
+  "foot": "left_ankle",
+  "fastest": 15.9,
+  "drift_cm": 5.7,
+  "miss_cm": [
+   9.7,
+   1.4,
+   10.1,
+   3.4
+  ],
+  "shake": [
+   3.8,
+   13.6
+  ],
+  "found": 97,
+  "person": "4 of 5",
+  "by_hand": null,
+  "from_vitpose": 0,
+  "why": [
+   "limbs keep their length: {'upper arm': [[0.291, 7.5], [0.247, 4.9]], 'forearm': [[0.196, 8.3], [0.199, 7.3]], 'thigh': [[0.376, 3.0], [0.37,",
+   "shaking before smoothing, cm: [3.8, 13.6] (should be middle at most 3, 9 in 10 within 10)",
+   "same body as at contact: {'as named': 16, 'legs swapped': 37, 'arms swapped': 22, 'both swapped': 42} (should be within 10 cm of the one 3D "
+  ],
+  "toe_note": null
+ },
+ "seriea cov 0": {
+  "verdict": "rough",
+  "instants": 35,
+  "foot": "left_ankle",
+  "fastest": 15.2,
+  "drift_cm": 6.3,
+  "miss_cm": [
+   6.7,
+   0.7,
+   10.8,
+   6.5
+  ],
+  "shake": [
+   3.9,
+   17.1
+  ],
+  "found": 94,
+  "person": "4 of 5",
+  "by_hand": null,
+  "from_vitpose": 0,
+  "why": [
+   "limbs keep their length: {'upper arm': [[0.278, 7.9], [0.247, 4.8]], 'forearm': [[0.197, 10.9], [0.215, 5.9]], 'thigh': [[0.378, 3.4], [0.34",
+   "shaking before smoothing, cm: [3.9, 17.1] (should be middle at most 3, 9 in 10 within 10)",
+   "same body as at contact: {'as named': 14, 'legs swapped': 40, 'arms swapped': 20, 'both swapped': 42} (should be within 10 cm of the one 3D "
+  ],
+  "toe_note": null
+ },
+ "seriea drop 0": {
+  "verdict": "rough",
+  "instants": 37,
+  "foot": "left_ankle",
+  "fastest": 12.1,
+  "drift_cm": 6.7,
+  "miss_cm": [
+   5.8,
+   1.2,
+   6.7,
+   6.5
+  ],
+  "shake": [
+   2.7,
+   9.7
+  ],
+  "found": 93,
+  "person": "4 of 5",
+  "by_hand": null,
+  "from_vitpose": 0,
+  "why": [
+   "limbs keep their length: {'upper arm': [[0.29, 4.5], [0.284, 7.2]], 'forearm': [[0.187, 8.3], [0.247, 13.2]], 'thigh': [[0.371, 5.5], [0.377",
+   "same body as at contact: {'as named': 17, 'legs swapped': 30, 'arms swapped': 25, 'both swapped': 38} (should be within 10 cm of the one 3D ",
+   "left and right may be exchanged for a stretch: {'arms': [[-0.48, -0.32], [-0.26, -0.04]]}"
+  ],
+  "toe_note": null
+ },
+ "seriea shuffled 0": {
+  "verdict": "rough",
+  "instants": 35,
+  "foot": "left_ankle",
+  "fastest": 15.7,
+  "drift_cm": 6.2,
+  "miss_cm": [
+   7.1,
+   0.7,
+   11.4,
+   6.3
+  ],
+  "shake": [
+   5.5,
+   21.7
+  ],
+  "found": 93,
+  "person": "4 of 5",
+  "by_hand": null,
+  "from_vitpose": 0,
+  "why": [
+   "limbs keep their length: {'upper arm': [[0.298, 9.5], [0.241, 4.4]], 'forearm': [[0.204, 9.4], [0.217, 7.0]], 'thigh': [[0.379, 4.0], [0.358",
+   "shaking before smoothing, cm: [5.5, 21.7] (should be middle at most 3, 9 in 10 within 10)",
+   "left is left: {'names, arms': 0.53, 'names, legs': 0.63, 'face': 0.28, 'knees': 0.13, 'shoulders with hips': 0.18} (should be names with fac",
+   "same body as at contact: {'as named': 13, 'legs swapped': 39, 'arms swapped': 22, 'both swapped': 42} (should be within 10 cm of the one 3D "
+  ],
+  "toe_note": null
+ },
+ "bellingham plain 0": {
+  "verdict": "refused",
+  "why": [
+   "failed: 'picture -33 is missing'"
+  ]
+ },
+ "bellingham flat 0": {
+  "verdict": "refused",
+  "why": [
+   "failed: 'picture -33 is missing'"
+  ]
+ },
+ "bellingham cov 0": {
+  "verdict": "refused",
+  "why": [
+   "failed: 'picture -33 is missing'"
+  ]
+ },
+ "bellingham drop 0": {
+  "verdict": "refused",
+  "why": [
+   "failed: 'picture -33 is missing'"
+  ]
+ },
+ "bellingham shuffled 0": {
+  "verdict": "refused",
+  "why": [
+   "failed: 'picture -33 is missing'"
+  ]
+ },
+ "debruyne plain 0": {
+  "verdict": "rough",
+  "instants": 19,
+  "foot": "left_ankle",
+  "fastest": 3.1,
+  "drift_cm": 4.5,
+  "miss_cm": [
+   4.2,
+   2.1,
+   11.5,
+   3.1
+  ],
+  "shake": [
+   5.4,
+   14.2
+  ],
+  "found": 97,
+  "person": "2 of 3",
+  "by_hand": null,
+  "from_vitpose": 0,
+  "why": [
+   "limbs keep their length: {'upper arm': [[0.25, 3.6], [0.258, 4.0]], 'forearm': [[0.235, 4.5], [0.252, 4.0]], 'thigh': [[0.44, 5.1], [0.399, ",
+   "shaking before smoothing, cm: [5.4, 14.2] (should be middle at most 3, 9 in 10 within 10)",
+   "left is left: {'names, arms': 0.79, 'names, legs': -0.05, 'face': 0.72, 'knees': 0.22, 'shoulders with hips': 0.16} (should be names with fa",
+   "kicking foot at its fastest, m/s: 3.1 (should be 6 to 30, from 0.10 s before contact)",
+   "same body as at contact: {'as named': 14, 'legs swapped': 15, 'arms swapped': 28, 'both swapped': 40} (should be within 10 cm of the one 3D ",
+   "left and right may be exchanged for a stretch: {'legs': [[-0.48, -0.36], [0.0, 0.24]]}"
+  ],
+  "toe_note": null
+ },
+ "debruyne flat 0": {
+  "verdict": "rough",
+  "instants": 19,
+  "foot": "left_ankle",
+  "fastest": 3.1,
+  "drift_cm": 5.1,
+  "miss_cm": [
+   3.9,
+   2.4,
+   11.8,
+   2.7
+  ],
+  "shake": [
+   5.3,
+   14.8
+  ],
+  "found": 98,
+  "person": "2 of 3",
+  "by_hand": null,
+  "from_vitpose": 0,
+  "why": [
+   "limbs keep their length: {'upper arm': [[0.246, 3.6], [0.26, 5.5]], 'forearm': [[0.234, 4.8], [0.252, 3.2]], 'thigh': [[0.422, 9.5], [0.401,",
+   "shaking before smoothing, cm: [5.3, 14.8] (should be middle at most 3, 9 in 10 within 10)",
+   "left is left: {'names, arms': 0.79, 'names, legs': -0.06, 'face': 0.72, 'knees': 0.23, 'shoulders with hips': 0.16} (should be names with fa",
+   "kicking foot at its fastest, m/s: 3.1 (should be 6 to 30, from 0.10 s before contact)",
+   "same body as at contact: {'as named': 15, 'legs swapped': 18, 'arms swapped': 29, 'both swapped': 32} (should be within 10 cm of the one 3D ",
+   "left and right may be exchanged for a stretch: {'legs': [[-0.48, -0.36], [0.0, 0.24]]}"
+  ],
+  "toe_note": null
+ },
+ "debruyne cov 0": {
+  "verdict": "rough",
+  "instants": 19,
+  "foot": "right_ankle",
+  "fastest": 13.1,
+  "drift_cm": 4.6,
+  "miss_cm": [
+   3.0,
+   1.2,
+   12.1,
+   6.1
+  ],
+  "shake": [
+   5.1,
+   12.6
+  ],
+  "found": 97,
+  "person": "2 of 3",
+  "by_hand": null,
+  "from_vitpose": 0,
+  "why": [
+   "limbs keep their length: {'upper arm': [[0.257, 1.8], [0.265, 3.1]], 'forearm': [[0.233, 5.1], [0.251, 3.3]], 'thigh': [[0.437, 4.0], [0.413",
+   "shaking before smoothing, cm: [5.1, 12.6] (should be middle at most 3, 9 in 10 within 10)",
+   "left is left: {'names, arms': 0.8, 'names, legs': -0.11, 'face': 0.73, 'knees': 0.09, 'shoulders with hips': 0.07} (should be names with fac",
+   "same body as at contact: {'as named': 15, 'legs swapped': 19, 'arms swapped': 38, 'both swapped': 38} (should be within 10 cm of the one 3D ",
+   "left and right may be exchanged for a stretch: {'legs': [[0.0, 0.24]]}"
+  ],
+  "toe_note": null
+ },
+ "debruyne drop 0": {
+  "verdict": "rough",
+  "instants": 18,
+  "foot": "left_ankle",
+  "fastest": 0.0,
+  "drift_cm": 3.9,
+  "miss_cm": [
+   5.4,
+   1.7,
+   12.7,
+   2.2
+  ],
+  "shake": [
+   4.0,
+   11.9
+  ],
+  "found": 92,
+  "person": "1 of 3",
+  "by_hand": null,
+  "from_vitpose": 0,
+  "why": [
+   "limbs keep their length: {'upper arm': [[0.257, 2.1], [0.268, 3.2]], 'forearm': [[0.255, 4.2], [0.246, 2.6]], 'thigh': [[0.373, 5.7], [0.418",
+   "shaking before smoothing, cm: [4.0, 11.9] (should be middle at most 3, 9 in 10 within 10)",
+   "left is left: {'names, arms': 0.79, 'names, legs': 0.11, 'face': 0.84, 'knees': 0.12, 'shoulders with hips': -0.09} (should be names with fa",
+   "kicking foot at its fastest, m/s: 0.0 (should be 6 to 30, from 0.10 s before contact)",
+   "same body as at contact: {'as named': 22, 'legs swapped': 22, 'arms swapped': 32, 'both swapped': 28} (should be within 10 cm of the one 3D ",
+   "left and right may be exchanged for a stretch: {'legs': [[-0.36, -0.04]]}"
+  ],
+  "toe_note": null
+ },
+ "debruyne shuffled 0": {
+  "verdict": "rough",
+  "instants": 19,
+  "foot": "right_ankle",
+  "fastest": 5.3,
+  "drift_cm": 5.5,
+  "miss_cm": [
+   2.4,
+   1.6,
+   12.3,
+   6.1
+  ],
+  "shake": [
+   5.8,
+   15.2
+  ],
+  "found": 97,
+  "person": "2 of 3",
+  "by_hand": null,
+  "from_vitpose": 0,
+  "why": [
+   "limbs keep their length: {'upper arm': [[0.242, 4.8], [0.274, 5.4]], 'forearm': [[0.253, 5.9], [0.242, 4.4]], 'thigh': [[0.447, 7.0], [0.416",
+   "shaking before smoothing, cm: [5.8, 15.2] (should be middle at most 3, 9 in 10 within 10)",
+   "left is left: {'names, arms': 0.79, 'names, legs': -0.05, 'face': 0.71, 'knees': 0.15, 'shoulders with hips': 0.1} (should be names with fac",
+   "kicking foot at its fastest, m/s: 5.3 (should be 6 to 30, from 0.10 s before contact)",
+   "same body as at contact: {'as named': 14, 'legs swapped': 20, 'arms swapped': 47, 'both swapped': 50} (should be within 10 cm of the one 3D ",
+   "left and right may be exchanged for a stretch: {'legs': [[-0.48, -0.36], [0.04, 0.24]]}"
+  ],
+  "toe_note": null
+ },
+ "vinicius": {
+  "verdict": "refused",
+  "why": [
+   "only 1 view with a camera gave joints; at least 2 are needed"
+  ]
+ }
+}

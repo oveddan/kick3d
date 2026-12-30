@@ -1,0 +1,4529 @@
+{
+ "units": "median miss, % of his height; n joints; over10 = more than 10 % off",
+ "warning": "Every joint he did not move agrees with ViTPose by construction.",
+ "clips": {
+  "pulisic": {
+   "pictures": 1,
+   "trained_on_by_run_C": true,
+   "joints": {
+    "seen": 17,
+    "unsure": 2
+   },
+   "moved": 2,
+   "seen_all": {
+    "ankles": {
+     "proposal": {
+      "n": 1,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 1,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "stock": {
+      "n": 1,
+      "median": 0.9,
+      "p90": 0.9,
+      "over10": 0
+     },
+     "runC": {
+      "n": 1,
+      "median": 1.4,
+      "p90": 1.4,
+      "over10": 0
+     },
+     "a": {
+      "n": 1,
+      "median": 66.8,
+      "p90": 66.8,
+      "over10": 1
+     },
+     "b": {
+      "n": 1,
+      "median": 65.7,
+      "p90": 65.7,
+      "over10": 1
+     }
+    },
+    "toes": {
+     "proposal": {
+      "n": 1,
+      "median": 2.7,
+      "p90": 2.7,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 1,
+      "median": 2.7,
+      "p90": 2.7,
+      "over10": 0
+     },
+     "stock": {
+      "n": 0
+     },
+     "runC": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     }
+    },
+    "knees_hips": {
+     "proposal": {
+      "n": 4,
+      "median": 0.0,
+      "p90": 4.4,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 4,
+      "median": 0.0,
+      "p90": 4.4,
+      "over10": 0
+     },
+     "stock": {
+      "n": 4,
+      "median": 9.9,
+      "p90": 41.0,
+      "over10": 1
+     },
+     "runC": {
+      "n": 4,
+      "median": 3.6,
+      "p90": 5.8,
+      "over10": 0
+     },
+     "a": {
+      "n": 4,
+      "median": 6.1,
+      "p90": 32.1,
+      "over10": 1
+     },
+     "b": {
+      "n": 4,
+      "median": 5.3,
+      "p90": 31.3,
+      "over10": 1
+     }
+    },
+    "upper_body": {
+     "proposal": {
+      "n": 6,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 6,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "stock": {
+      "n": 6,
+      "median": 49.7,
+      "p90": 71.6,
+      "over10": 6
+     },
+     "runC": {
+      "n": 6,
+      "median": 0.9,
+      "p90": 10.7,
+      "over10": 1
+     },
+     "a": {
+      "n": 6,
+      "median": 0.7,
+      "p90": 9.6,
+      "over10": 1
+     },
+     "b": {
+      "n": 6,
+      "median": 1.1,
+      "p90": 10.6,
+      "over10": 1
+     }
+    },
+    "head": {
+     "proposal": {
+      "n": 5,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 5,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "stock": {
+      "n": 5,
+      "median": 1.3,
+      "p90": 8.0,
+      "over10": 1
+     },
+     "runC": {
+      "n": 5,
+      "median": 1.0,
+      "p90": 1.8,
+      "over10": 0
+     },
+     "a": {
+      "n": 5,
+      "median": 1.2,
+      "p90": 1.7,
+      "over10": 0
+     },
+     "b": {
+      "n": 5,
+      "median": 0.9,
+      "p90": 1.5,
+      "over10": 0
+     }
+    },
+    "shoulders_to_ankles": {
+     "proposal": {
+      "n": 11,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 11,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "stock": {
+      "n": 11,
+      "median": 22.6,
+      "p90": 61.4,
+      "over10": 7
+     },
+     "runC": {
+      "n": 11,
+      "median": 1.4,
+      "p90": 6.2,
+      "over10": 1
+     },
+     "a": {
+      "n": 11,
+      "median": 3.5,
+      "p90": 43.0,
+      "over10": 3
+     },
+     "b": {
+      "n": 11,
+      "median": 3.6,
+      "p90": 42.5,
+      "over10": 3
+     }
+    }
+   },
+   "seen_moved": {
+    "ankles": {
+     "proposal": {
+      "n": 0
+     },
+     "vitpose": {
+      "n": 0
+     },
+     "stock": {
+      "n": 0
+     },
+     "runC": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     }
+    },
+    "toes": {
+     "proposal": {
+      "n": 1,
+      "median": 2.7,
+      "p90": 2.7,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 1,
+      "median": 2.7,
+      "p90": 2.7,
+      "over10": 0
+     },
+     "stock": {
+      "n": 0
+     },
+     "runC": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     }
+    },
+    "knees_hips": {
+     "proposal": {
+      "n": 1,
+      "median": 6.3,
+      "p90": 6.3,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 1,
+      "median": 6.3,
+      "p90": 6.3,
+      "over10": 0
+     },
+     "stock": {
+      "n": 1,
+      "median": 54.3,
+      "p90": 54.3,
+      "over10": 1
+     },
+     "runC": {
+      "n": 1,
+      "median": 6.2,
+      "p90": 6.2,
+      "over10": 0
+     },
+     "a": {
+      "n": 1,
+      "median": 6.7,
+      "p90": 6.7,
+      "over10": 0
+     },
+     "b": {
+      "n": 1,
+      "median": 5.3,
+      "p90": 5.3,
+      "over10": 0
+     }
+    },
+    "upper_body": {
+     "proposal": {
+      "n": 0
+     },
+     "vitpose": {
+      "n": 0
+     },
+     "stock": {
+      "n": 0
+     },
+     "runC": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     }
+    },
+    "head": {
+     "proposal": {
+      "n": 0
+     },
+     "vitpose": {
+      "n": 0
+     },
+     "stock": {
+      "n": 0
+     },
+     "runC": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     }
+    },
+    "shoulders_to_ankles": {
+     "proposal": {
+      "n": 1,
+      "median": 6.3,
+      "p90": 6.3,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 1,
+      "median": 6.3,
+      "p90": 6.3,
+      "over10": 0
+     },
+     "stock": {
+      "n": 1,
+      "median": 54.3,
+      "p90": 54.3,
+      "over10": 1
+     },
+     "runC": {
+      "n": 1,
+      "median": 6.2,
+      "p90": 6.2,
+      "over10": 0
+     },
+     "a": {
+      "n": 1,
+      "median": 6.7,
+      "p90": 6.7,
+      "over10": 0
+     },
+     "b": {
+      "n": 1,
+      "median": 5.3,
+      "p90": 5.3,
+      "over10": 0
+     }
+    }
+   },
+   "seen_not_moved": {
+    "ankles": {
+     "proposal": {
+      "n": 1,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 1,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "stock": {
+      "n": 1,
+      "median": 0.9,
+      "p90": 0.9,
+      "over10": 0
+     },
+     "runC": {
+      "n": 1,
+      "median": 1.4,
+      "p90": 1.4,
+      "over10": 0
+     },
+     "a": {
+      "n": 1,
+      "median": 66.8,
+      "p90": 66.8,
+      "over10": 1
+     },
+     "b": {
+      "n": 1,
+      "median": 65.7,
+      "p90": 65.7,
+      "over10": 1
+     }
+    },
+    "toes": {
+     "proposal": {
+      "n": 0
+     },
+     "vitpose": {
+      "n": 0
+     },
+     "stock": {
+      "n": 0
+     },
+     "runC": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     }
+    },
+    "knees_hips": {
+     "proposal": {
+      "n": 3,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 3,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "stock": {
+      "n": 3,
+      "median": 9.7,
+      "p90": 9.9,
+      "over10": 0
+     },
+     "runC": {
+      "n": 3,
+      "median": 2.3,
+      "p90": 4.4,
+      "over10": 0
+     },
+     "a": {
+      "n": 3,
+      "median": 5.5,
+      "p90": 35.5,
+      "over10": 1
+     },
+     "b": {
+      "n": 3,
+      "median": 5.3,
+      "p90": 35.0,
+      "over10": 1
+     }
+    },
+    "upper_body": {
+     "proposal": {
+      "n": 6,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 6,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "stock": {
+      "n": 6,
+      "median": 49.7,
+      "p90": 71.6,
+      "over10": 6
+     },
+     "runC": {
+      "n": 6,
+      "median": 0.9,
+      "p90": 10.7,
+      "over10": 1
+     },
+     "a": {
+      "n": 6,
+      "median": 0.7,
+      "p90": 9.6,
+      "over10": 1
+     },
+     "b": {
+      "n": 6,
+      "median": 1.1,
+      "p90": 10.6,
+      "over10": 1
+     }
+    },
+    "head": {
+     "proposal": {
+      "n": 5,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 5,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "stock": {
+      "n": 5,
+      "median": 1.3,
+      "p90": 8.0,
+      "over10": 1
+     },
+     "runC": {
+      "n": 5,
+      "median": 1.0,
+      "p90": 1.8,
+      "over10": 0
+     },
+     "a": {
+      "n": 5,
+      "median": 1.2,
+      "p90": 1.7,
+      "over10": 0
+     },
+     "b": {
+      "n": 5,
+      "median": 0.9,
+      "p90": 1.5,
+      "over10": 0
+     }
+    },
+    "shoulders_to_ankles": {
+     "proposal": {
+      "n": 10,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 10,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "stock": {
+      "n": 10,
+      "median": 19.4,
+      "p90": 63.4,
+      "over10": 6
+     },
+     "runC": {
+      "n": 10,
+      "median": 1.3,
+      "p90": 6.2,
+      "over10": 1
+     },
+     "a": {
+      "n": 10,
+      "median": 2.8,
+      "p90": 45.4,
+      "over10": 3
+     },
+     "b": {
+      "n": 10,
+      "median": 2.9,
+      "p90": 44.8,
+      "over10": 3
+     }
+    }
+   },
+   "hidden": {
+    "ankles": {
+     "proposal": {
+      "n": 0
+     },
+     "vitpose": {
+      "n": 0
+     },
+     "stock": {
+      "n": 0
+     },
+     "runC": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     }
+    },
+    "toes": {
+     "proposal": {
+      "n": 0
+     },
+     "vitpose": {
+      "n": 0
+     },
+     "stock": {
+      "n": 0
+     },
+     "runC": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     }
+    },
+    "knees_hips": {
+     "proposal": {
+      "n": 0
+     },
+     "vitpose": {
+      "n": 0
+     },
+     "stock": {
+      "n": 0
+     },
+     "runC": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     }
+    },
+    "upper_body": {
+     "proposal": {
+      "n": 0
+     },
+     "vitpose": {
+      "n": 0
+     },
+     "stock": {
+      "n": 0
+     },
+     "runC": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     }
+    },
+    "head": {
+     "proposal": {
+      "n": 0
+     },
+     "vitpose": {
+      "n": 0
+     },
+     "stock": {
+      "n": 0
+     },
+     "runC": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     }
+    },
+    "shoulders_to_ankles": {
+     "proposal": {
+      "n": 0
+     },
+     "vitpose": {
+      "n": 0
+     },
+     "stock": {
+      "n": 0
+     },
+     "runC": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     }
+    }
+   },
+   "hidden_moved": 0,
+   "swapped": {
+    "proposal": [],
+    "vitpose": [],
+    "stock": [
+     "pulisic_low_03650"
+    ],
+    "runC": [],
+    "a": [],
+    "b": []
+   },
+   "not_found": {
+    "proposal": [],
+    "vitpose": [],
+    "stock": [],
+    "runC": [],
+    "a": [],
+    "b": []
+   },
+   "moves": [
+    [
+     "pulisic_low_03650",
+     "right_knee",
+     "seen",
+     6.3
+    ],
+    [
+     "pulisic_low_03650",
+     "left_toe",
+     "seen",
+     2.7
+    ]
+   ],
+   "moved_rows": [
+    {
+     "id": "pulisic_low_03650",
+     "clip": "pulisic",
+     "joint": "right_knee",
+     "state": "seen",
+     "moved": true,
+     "vitpose": 6.3,
+     "stock": 54.3,
+     "runC": 6.2,
+     "a": 6.7,
+     "b": 5.3,
+     "proposal": 6.3
+    },
+    {
+     "id": "pulisic_low_03650",
+     "clip": "pulisic",
+     "joint": "left_toe",
+     "state": "seen",
+     "moved": true,
+     "vitpose": 2.7,
+     "stock": null,
+     "runC": null,
+     "a": null,
+     "b": null,
+     "proposal": 2.7
+    }
+   ],
+   "paired_shoulders_to_ankles_seen": {
+    "runC_minus_stock": {
+     "points": 11,
+     "pictures": 1,
+     "median": -21.9,
+     "ci90": [
+      -21.9,
+      -21.9
+     ],
+     "verdict": "better"
+    },
+    "a_minus_runC": {
+     "points": 11,
+     "pictures": 1,
+     "median": -0.2,
+     "ci90": [
+      -0.2,
+      -0.2
+     ],
+     "verdict": "better"
+    },
+    "b_minus_runC": {
+     "points": 11,
+     "pictures": 1,
+     "median": 0.1,
+     "ci90": [
+      0.1,
+      0.1
+     ],
+     "verdict": "worse"
+    },
+    "a_minus_b": {
+     "points": 11,
+     "pictures": 1,
+     "median": -0.0,
+     "ci90": [
+      -0.0,
+      -0.0
+     ],
+     "verdict": "better"
+    }
+   }
+  },
+  "seriea": {
+   "pictures": 11,
+   "trained_on_by_run_C": true,
+   "joints": {
+    "seen": 196,
+    "unsure": 3,
+    "hidden": 10
+   },
+   "moved": 9,
+   "seen_all": {
+    "ankles": {
+     "proposal": {
+      "n": 17,
+      "median": 0.0,
+      "p90": 0.2,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 17,
+      "median": 0.0,
+      "p90": 0.8,
+      "over10": 0
+     },
+     "stock": {
+      "n": 17,
+      "median": 1.5,
+      "p90": 5.1,
+      "over10": 1
+     },
+     "runC": {
+      "n": 17,
+      "median": 1.2,
+      "p90": 2.3,
+      "over10": 0
+     },
+     "a": {
+      "n": 17,
+      "median": 1.0,
+      "p90": 2.4,
+      "over10": 0
+     },
+     "b": {
+      "n": 17,
+      "median": 1.1,
+      "p90": 2.8,
+      "over10": 0
+     }
+    },
+    "toes": {
+     "proposal": {
+      "n": 15,
+      "median": 0.0,
+      "p90": 1.7,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 15,
+      "median": 0.1,
+      "p90": 1.7,
+      "over10": 0
+     },
+     "stock": {
+      "n": 0
+     },
+     "runC": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     }
+    },
+    "knees_hips": {
+     "proposal": {
+      "n": 44,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 44,
+      "median": 0.0,
+      "p90": 0.1,
+      "over10": 0
+     },
+     "stock": {
+      "n": 44,
+      "median": 1.4,
+      "p90": 4.7,
+      "over10": 1
+     },
+     "runC": {
+      "n": 44,
+      "median": 1.1,
+      "p90": 3.3,
+      "over10": 1
+     },
+     "a": {
+      "n": 44,
+      "median": 1.2,
+      "p90": 3.3,
+      "over10": 1
+     },
+     "b": {
+      "n": 44,
+      "median": 1.2,
+      "p90": 3.2,
+      "over10": 1
+     }
+    },
+    "upper_body": {
+     "proposal": {
+      "n": 65,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 65,
+      "median": 0.0,
+      "p90": 0.2,
+      "over10": 0
+     },
+     "stock": {
+      "n": 65,
+      "median": 2.1,
+      "p90": 17.3,
+      "over10": 12
+     },
+     "runC": {
+      "n": 65,
+      "median": 1.5,
+      "p90": 5.5,
+      "over10": 3
+     },
+     "a": {
+      "n": 65,
+      "median": 1.4,
+      "p90": 5.5,
+      "over10": 3
+     },
+     "b": {
+      "n": 65,
+      "median": 1.4,
+      "p90": 5.1,
+      "over10": 3
+     }
+    },
+    "head": {
+     "proposal": {
+      "n": 55,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 55,
+      "median": 0.0,
+      "p90": 0.1,
+      "over10": 0
+     },
+     "stock": {
+      "n": 55,
+      "median": 1.4,
+      "p90": 6.5,
+      "over10": 2
+     },
+     "runC": {
+      "n": 55,
+      "median": 1.3,
+      "p90": 5.8,
+      "over10": 0
+     },
+     "a": {
+      "n": 55,
+      "median": 1.8,
+      "p90": 5.3,
+      "over10": 0
+     },
+     "b": {
+      "n": 55,
+      "median": 1.7,
+      "p90": 5.3,
+      "over10": 0
+     }
+    },
+    "shoulders_to_ankles": {
+     "proposal": {
+      "n": 126,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 126,
+      "median": 0.0,
+      "p90": 0.3,
+      "over10": 0
+     },
+     "stock": {
+      "n": 126,
+      "median": 1.8,
+      "p90": 11.0,
+      "over10": 14
+     },
+     "runC": {
+      "n": 126,
+      "median": 1.3,
+      "p90": 3.6,
+      "over10": 4
+     },
+     "a": {
+      "n": 126,
+      "median": 1.2,
+      "p90": 4.3,
+      "over10": 4
+     },
+     "b": {
+      "n": 126,
+      "median": 1.2,
+      "p90": 3.9,
+      "over10": 4
+     }
+    }
+   },
+   "seen_moved": {
+    "ankles": {
+     "proposal": {
+      "n": 2,
+      "median": 1.3,
+      "p90": 1.8,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 2,
+      "median": 0.9,
+      "p90": 1.2,
+      "over10": 0
+     },
+     "stock": {
+      "n": 2,
+      "median": 10.8,
+      "p90": 18.5,
+      "over10": 1
+     },
+     "runC": {
+      "n": 2,
+      "median": 1.2,
+      "p90": 1.3,
+      "over10": 0
+     },
+     "a": {
+      "n": 2,
+      "median": 1.7,
+      "p90": 2.2,
+      "over10": 0
+     },
+     "b": {
+      "n": 2,
+      "median": 1.7,
+      "p90": 2.2,
+      "over10": 0
+     }
+    },
+    "toes": {
+     "proposal": {
+      "n": 3,
+      "median": 2.2,
+      "p90": 4.1,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 3,
+      "median": 2.3,
+      "p90": 3.2,
+      "over10": 0
+     },
+     "stock": {
+      "n": 0
+     },
+     "runC": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     }
+    },
+    "knees_hips": {
+     "proposal": {
+      "n": 0
+     },
+     "vitpose": {
+      "n": 0
+     },
+     "stock": {
+      "n": 0
+     },
+     "runC": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     }
+    },
+    "upper_body": {
+     "proposal": {
+      "n": 0
+     },
+     "vitpose": {
+      "n": 0
+     },
+     "stock": {
+      "n": 0
+     },
+     "runC": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     }
+    },
+    "head": {
+     "proposal": {
+      "n": 0
+     },
+     "vitpose": {
+      "n": 0
+     },
+     "stock": {
+      "n": 0
+     },
+     "runC": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     }
+    },
+    "shoulders_to_ankles": {
+     "proposal": {
+      "n": 2,
+      "median": 1.3,
+      "p90": 1.8,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 2,
+      "median": 0.9,
+      "p90": 1.2,
+      "over10": 0
+     },
+     "stock": {
+      "n": 2,
+      "median": 10.8,
+      "p90": 18.5,
+      "over10": 1
+     },
+     "runC": {
+      "n": 2,
+      "median": 1.2,
+      "p90": 1.3,
+      "over10": 0
+     },
+     "a": {
+      "n": 2,
+      "median": 1.7,
+      "p90": 2.2,
+      "over10": 0
+     },
+     "b": {
+      "n": 2,
+      "median": 1.7,
+      "p90": 2.2,
+      "over10": 0
+     }
+    }
+   },
+   "seen_not_moved": {
+    "ankles": {
+     "proposal": {
+      "n": 15,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 15,
+      "median": 0.0,
+      "p90": 0.1,
+      "over10": 0
+     },
+     "stock": {
+      "n": 15,
+      "median": 1.5,
+      "p90": 3.7,
+      "over10": 0
+     },
+     "runC": {
+      "n": 15,
+      "median": 1.2,
+      "p90": 2.3,
+      "over10": 0
+     },
+     "a": {
+      "n": 15,
+      "median": 0.9,
+      "p90": 2.5,
+      "over10": 0
+     },
+     "b": {
+      "n": 15,
+      "median": 0.8,
+      "p90": 3.0,
+      "over10": 0
+     }
+    },
+    "toes": {
+     "proposal": {
+      "n": 12,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 12,
+      "median": 0.1,
+      "p90": 0.1,
+      "over10": 0
+     },
+     "stock": {
+      "n": 0
+     },
+     "runC": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     }
+    },
+    "knees_hips": {
+     "proposal": {
+      "n": 44,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 44,
+      "median": 0.0,
+      "p90": 0.1,
+      "over10": 0
+     },
+     "stock": {
+      "n": 44,
+      "median": 1.4,
+      "p90": 4.7,
+      "over10": 1
+     },
+     "runC": {
+      "n": 44,
+      "median": 1.1,
+      "p90": 3.3,
+      "over10": 1
+     },
+     "a": {
+      "n": 44,
+      "median": 1.2,
+      "p90": 3.3,
+      "over10": 1
+     },
+     "b": {
+      "n": 44,
+      "median": 1.2,
+      "p90": 3.2,
+      "over10": 1
+     }
+    },
+    "upper_body": {
+     "proposal": {
+      "n": 65,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 65,
+      "median": 0.0,
+      "p90": 0.2,
+      "over10": 0
+     },
+     "stock": {
+      "n": 65,
+      "median": 2.1,
+      "p90": 17.3,
+      "over10": 12
+     },
+     "runC": {
+      "n": 65,
+      "median": 1.5,
+      "p90": 5.5,
+      "over10": 3
+     },
+     "a": {
+      "n": 65,
+      "median": 1.4,
+      "p90": 5.5,
+      "over10": 3
+     },
+     "b": {
+      "n": 65,
+      "median": 1.4,
+      "p90": 5.1,
+      "over10": 3
+     }
+    },
+    "head": {
+     "proposal": {
+      "n": 55,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 55,
+      "median": 0.0,
+      "p90": 0.1,
+      "over10": 0
+     },
+     "stock": {
+      "n": 55,
+      "median": 1.4,
+      "p90": 6.5,
+      "over10": 2
+     },
+     "runC": {
+      "n": 55,
+      "median": 1.3,
+      "p90": 5.8,
+      "over10": 0
+     },
+     "a": {
+      "n": 55,
+      "median": 1.8,
+      "p90": 5.3,
+      "over10": 0
+     },
+     "b": {
+      "n": 55,
+      "median": 1.7,
+      "p90": 5.3,
+      "over10": 0
+     }
+    },
+    "shoulders_to_ankles": {
+     "proposal": {
+      "n": 124,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 124,
+      "median": 0.0,
+      "p90": 0.2,
+      "over10": 0
+     },
+     "stock": {
+      "n": 124,
+      "median": 1.8,
+      "p90": 10.6,
+      "over10": 13
+     },
+     "runC": {
+      "n": 124,
+      "median": 1.3,
+      "p90": 3.6,
+      "over10": 4
+     },
+     "a": {
+      "n": 124,
+      "median": 1.2,
+      "p90": 4.5,
+      "over10": 4
+     },
+     "b": {
+      "n": 124,
+      "median": 1.2,
+      "p90": 3.9,
+      "over10": 4
+     }
+    }
+   },
+   "hidden": {
+    "ankles": {
+     "proposal": {
+      "n": 5,
+      "median": 0.0,
+      "p90": 2.4,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 5,
+      "median": 0.4,
+      "p90": 2.4,
+      "over10": 0
+     },
+     "stock": {
+      "n": 5,
+      "median": 4.2,
+      "p90": 17.7,
+      "over10": 2
+     },
+     "runC": {
+      "n": 5,
+      "median": 3.6,
+      "p90": 4.3,
+      "over10": 0
+     },
+     "a": {
+      "n": 5,
+      "median": 2.2,
+      "p90": 9.4,
+      "over10": 1
+     },
+     "b": {
+      "n": 5,
+      "median": 2.7,
+      "p90": 7.2,
+      "over10": 0
+     }
+    },
+    "toes": {
+     "proposal": {
+      "n": 5,
+      "median": 0.0,
+      "p90": 5.7,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 5,
+      "median": 0.6,
+      "p90": 5.8,
+      "over10": 0
+     },
+     "stock": {
+      "n": 0
+     },
+     "runC": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     }
+    },
+    "knees_hips": {
+     "proposal": {
+      "n": 0
+     },
+     "vitpose": {
+      "n": 0
+     },
+     "stock": {
+      "n": 0
+     },
+     "runC": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     }
+    },
+    "upper_body": {
+     "proposal": {
+      "n": 0
+     },
+     "vitpose": {
+      "n": 0
+     },
+     "stock": {
+      "n": 0
+     },
+     "runC": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     }
+    },
+    "head": {
+     "proposal": {
+      "n": 0
+     },
+     "vitpose": {
+      "n": 0
+     },
+     "stock": {
+      "n": 0
+     },
+     "runC": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     }
+    },
+    "shoulders_to_ankles": {
+     "proposal": {
+      "n": 5,
+      "median": 0.0,
+      "p90": 2.4,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 5,
+      "median": 0.4,
+      "p90": 2.4,
+      "over10": 0
+     },
+     "stock": {
+      "n": 5,
+      "median": 4.2,
+      "p90": 17.7,
+      "over10": 2
+     },
+     "runC": {
+      "n": 5,
+      "median": 3.6,
+      "p90": 4.3,
+      "over10": 0
+     },
+     "a": {
+      "n": 5,
+      "median": 2.2,
+      "p90": 9.4,
+      "over10": 1
+     },
+     "b": {
+      "n": 5,
+      "median": 2.7,
+      "p90": 7.2,
+      "over10": 0
+     }
+    }
+   },
+   "hidden_moved": 4,
+   "swapped": {
+    "proposal": [],
+    "vitpose": [],
+    "stock": [],
+    "runC": [],
+    "a": [],
+    "b": []
+   },
+   "not_found": {
+    "proposal": [],
+    "vitpose": [],
+    "stock": [],
+    "runC": [],
+    "a": [],
+    "b": []
+   },
+   "moves": [
+    [
+     "seriea_11_04881",
+     "left_ankle",
+     "hidden",
+     2.4
+    ],
+    [
+     "seriea_11_04881",
+     "left_toe",
+     "hidden",
+     1.3
+    ],
+    [
+     "seriea_11_04881",
+     "right_toe",
+     "seen",
+     1.0
+    ],
+    [
+     "seriea_2_01497",
+     "left_ankle",
+     "hidden",
+     2.4
+    ],
+    [
+     "seriea_4_02029",
+     "right_toe",
+     "seen",
+     2.2
+    ],
+    [
+     "seriea_6_02793",
+     "right_ankle",
+     "seen",
+     2.0
+    ],
+    [
+     "seriea_6_02793",
+     "right_toe",
+     "seen",
+     4.6
+    ],
+    [
+     "seriea_8_03602",
+     "left_ankle",
+     "seen",
+     0.6
+    ],
+    [
+     "seriea_8_03602",
+     "left_toe",
+     "hidden",
+     8.7
+    ]
+   ],
+   "moved_rows": [
+    {
+     "id": "seriea_11_04881",
+     "clip": "seriea",
+     "joint": "left_ankle",
+     "state": "hidden",
+     "moved": true,
+     "vitpose": 2.4,
+     "stock": 2.2,
+     "runC": 2.7,
+     "a": 2.2,
+     "b": 2.7,
+     "proposal": 2.4
+    },
+    {
+     "id": "seriea_11_04881",
+     "clip": "seriea",
+     "joint": "left_toe",
+     "state": "hidden",
+     "moved": true,
+     "vitpose": 1.3,
+     "stock": null,
+     "runC": null,
+     "a": null,
+     "b": null,
+     "proposal": 1.3
+    },
+    {
+     "id": "seriea_11_04881",
+     "clip": "seriea",
+     "joint": "right_toe",
+     "state": "seen",
+     "moved": true,
+     "vitpose": 0.9,
+     "stock": null,
+     "runC": null,
+     "a": null,
+     "b": null,
+     "proposal": 1.0
+    },
+    {
+     "id": "seriea_2_01497",
+     "clip": "seriea",
+     "joint": "left_ankle",
+     "state": "hidden",
+     "moved": true,
+     "vitpose": 2.4,
+     "stock": 16.6,
+     "runC": 4.8,
+     "a": 3.2,
+     "b": 3.2,
+     "proposal": 2.4
+    },
+    {
+     "id": "seriea_4_02029",
+     "clip": "seriea",
+     "joint": "right_toe",
+     "state": "seen",
+     "moved": true,
+     "vitpose": 2.3,
+     "stock": null,
+     "runC": null,
+     "a": null,
+     "b": null,
+     "proposal": 2.2
+    },
+    {
+     "id": "seriea_6_02793",
+     "clip": "seriea",
+     "joint": "right_ankle",
+     "state": "seen",
+     "moved": true,
+     "vitpose": 1.2,
+     "stock": 1.1,
+     "runC": 1.1,
+     "a": 1.1,
+     "b": 1.1,
+     "proposal": 2.0
+    },
+    {
+     "id": "seriea_6_02793",
+     "clip": "seriea",
+     "joint": "right_toe",
+     "state": "seen",
+     "moved": true,
+     "vitpose": 3.4,
+     "stock": null,
+     "runC": null,
+     "a": null,
+     "b": null,
+     "proposal": 4.6
+    },
+    {
+     "id": "seriea_8_03602",
+     "clip": "seriea",
+     "joint": "left_ankle",
+     "state": "seen",
+     "moved": true,
+     "vitpose": 0.6,
+     "stock": 20.4,
+     "runC": 1.3,
+     "a": 2.3,
+     "b": 2.3,
+     "proposal": 0.6
+    },
+    {
+     "id": "seriea_8_03602",
+     "clip": "seriea",
+     "joint": "left_toe",
+     "state": "hidden",
+     "moved": true,
+     "vitpose": 8.7,
+     "stock": null,
+     "runC": null,
+     "a": null,
+     "b": null,
+     "proposal": 8.7
+    }
+   ],
+   "paired_shoulders_to_ankles_seen": {
+    "runC_minus_stock": {
+     "points": 126,
+     "pictures": 11,
+     "median": -0.4,
+     "ci90": [
+      -0.8,
+      -0.2
+     ],
+     "verdict": "better"
+    },
+    "a_minus_runC": {
+     "points": 126,
+     "pictures": 11,
+     "median": 0.0,
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "b_minus_runC": {
+     "points": 126,
+     "pictures": 11,
+     "median": 0.0,
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "a_minus_b": {
+     "points": 126,
+     "pictures": 11,
+     "median": 0.0,
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    }
+   }
+  },
+  "yamal": {
+   "pictures": 25,
+   "trained_on_by_run_C": false,
+   "joints": {
+    "seen": 448,
+    "absent": 2,
+    "hidden": 17,
+    "unsure": 8
+   },
+   "moved": 23,
+   "seen_all": {
+    "ankles": {
+     "proposal": {
+      "n": 46,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 46,
+      "median": 0.0,
+      "p90": 0.4,
+      "over10": 0
+     },
+     "stock": {
+      "n": 46,
+      "median": 1.2,
+      "p90": 39.5,
+      "over10": 11
+     },
+     "runC": {
+      "n": 46,
+      "median": 0.7,
+      "p90": 5.2,
+      "over10": 4
+     },
+     "a": {
+      "n": 46,
+      "median": 1.0,
+      "p90": 22.1,
+      "over10": 5
+     },
+     "b": {
+      "n": 46,
+      "median": 1.0,
+      "p90": 14.8,
+      "over10": 5
+     }
+    },
+    "toes": {
+     "proposal": {
+      "n": 45,
+      "median": 0.0,
+      "p90": 4.6,
+      "over10": 2
+     },
+     "vitpose": {
+      "n": 45,
+      "median": 0.1,
+      "p90": 4.6,
+      "over10": 2
+     },
+     "stock": {
+      "n": 0
+     },
+     "runC": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     }
+    },
+    "knees_hips": {
+     "proposal": {
+      "n": 99,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 99,
+      "median": 0.0,
+      "p90": 0.1,
+      "over10": 0
+     },
+     "stock": {
+      "n": 99,
+      "median": 1.8,
+      "p90": 7.6,
+      "over10": 7
+     },
+     "runC": {
+      "n": 99,
+      "median": 1.2,
+      "p90": 3.7,
+      "over10": 7
+     },
+     "a": {
+      "n": 99,
+      "median": 1.4,
+      "p90": 3.1,
+      "over10": 5
+     },
+     "b": {
+      "n": 99,
+      "median": 1.2,
+      "p90": 2.9,
+      "over10": 6
+     }
+    },
+    "upper_body": {
+     "proposal": {
+      "n": 133,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 133,
+      "median": 0.0,
+      "p90": 0.1,
+      "over10": 0
+     },
+     "stock": {
+      "n": 133,
+      "median": 1.1,
+      "p90": 4.8,
+      "over10": 4
+     },
+     "runC": {
+      "n": 133,
+      "median": 0.8,
+      "p90": 2.1,
+      "over10": 0
+     },
+     "a": {
+      "n": 133,
+      "median": 0.9,
+      "p90": 2.2,
+      "over10": 0
+     },
+     "b": {
+      "n": 133,
+      "median": 0.8,
+      "p90": 2.3,
+      "over10": 0
+     }
+    },
+    "head": {
+     "proposal": {
+      "n": 125,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 125,
+      "median": 0.0,
+      "p90": 0.1,
+      "over10": 0
+     },
+     "stock": {
+      "n": 125,
+      "median": 1.1,
+      "p90": 2.8,
+      "over10": 0
+     },
+     "runC": {
+      "n": 125,
+      "median": 1.0,
+      "p90": 2.5,
+      "over10": 0
+     },
+     "a": {
+      "n": 125,
+      "median": 1.3,
+      "p90": 2.5,
+      "over10": 1
+     },
+     "b": {
+      "n": 125,
+      "median": 1.3,
+      "p90": 2.6,
+      "over10": 2
+     }
+    },
+    "shoulders_to_ankles": {
+     "proposal": {
+      "n": 278,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 278,
+      "median": 0.0,
+      "p90": 0.1,
+      "over10": 0
+     },
+     "stock": {
+      "n": 278,
+      "median": 1.2,
+      "p90": 7.9,
+      "over10": 22
+     },
+     "runC": {
+      "n": 278,
+      "median": 1.0,
+      "p90": 2.8,
+      "over10": 11
+     },
+     "a": {
+      "n": 278,
+      "median": 1.0,
+      "p90": 2.8,
+      "over10": 10
+     },
+     "b": {
+      "n": 278,
+      "median": 1.0,
+      "p90": 2.8,
+      "over10": 11
+     }
+    }
+   },
+   "seen_moved": {
+    "ankles": {
+     "proposal": {
+      "n": 3,
+      "median": 3.0,
+      "p90": 4.5,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 3,
+      "median": 3.1,
+      "p90": 4.5,
+      "over10": 0
+     },
+     "stock": {
+      "n": 3,
+      "median": 2.5,
+      "p90": 33.7,
+      "over10": 1
+     },
+     "runC": {
+      "n": 3,
+      "median": 2.5,
+      "p90": 32.6,
+      "over10": 1
+     },
+     "a": {
+      "n": 3,
+      "median": 3.5,
+      "p90": 32.8,
+      "over10": 1
+     },
+     "b": {
+      "n": 3,
+      "median": 3.5,
+      "p90": 32.8,
+      "over10": 1
+     }
+    },
+    "toes": {
+     "proposal": {
+      "n": 17,
+      "median": 2.3,
+      "p90": 10.3,
+      "over10": 2
+     },
+     "vitpose": {
+      "n": 17,
+      "median": 2.2,
+      "p90": 10.2,
+      "over10": 2
+     },
+     "stock": {
+      "n": 0
+     },
+     "runC": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     }
+    },
+    "knees_hips": {
+     "proposal": {
+      "n": 0
+     },
+     "vitpose": {
+      "n": 0
+     },
+     "stock": {
+      "n": 0
+     },
+     "runC": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     }
+    },
+    "upper_body": {
+     "proposal": {
+      "n": 1,
+      "median": 2.3,
+      "p90": 2.3,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 1,
+      "median": 2.3,
+      "p90": 2.3,
+      "over10": 0
+     },
+     "stock": {
+      "n": 1,
+      "median": 3.6,
+      "p90": 3.6,
+      "over10": 0
+     },
+     "runC": {
+      "n": 1,
+      "median": 4.2,
+      "p90": 4.2,
+      "over10": 0
+     },
+     "a": {
+      "n": 1,
+      "median": 3.2,
+      "p90": 3.2,
+      "over10": 0
+     },
+     "b": {
+      "n": 1,
+      "median": 3.2,
+      "p90": 3.2,
+      "over10": 0
+     }
+    },
+    "head": {
+     "proposal": {
+      "n": 1,
+      "median": 2.7,
+      "p90": 2.7,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 1,
+      "median": 2.6,
+      "p90": 2.6,
+      "over10": 0
+     },
+     "stock": {
+      "n": 1,
+      "median": 2.1,
+      "p90": 2.1,
+      "over10": 0
+     },
+     "runC": {
+      "n": 1,
+      "median": 2.1,
+      "p90": 2.1,
+      "over10": 0
+     },
+     "a": {
+      "n": 1,
+      "median": 2.4,
+      "p90": 2.4,
+      "over10": 0
+     },
+     "b": {
+      "n": 1,
+      "median": 2.4,
+      "p90": 2.4,
+      "over10": 0
+     }
+    },
+    "shoulders_to_ankles": {
+     "proposal": {
+      "n": 4,
+      "median": 2.7,
+      "p90": 4.3,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 4,
+      "median": 2.7,
+      "p90": 4.4,
+      "over10": 0
+     },
+     "stock": {
+      "n": 4,
+      "median": 3.0,
+      "p90": 30.1,
+      "over10": 1
+     },
+     "runC": {
+      "n": 4,
+      "median": 3.3,
+      "p90": 29.3,
+      "over10": 1
+     },
+     "a": {
+      "n": 4,
+      "median": 3.3,
+      "p90": 29.1,
+      "over10": 1
+     },
+     "b": {
+      "n": 4,
+      "median": 3.3,
+      "p90": 29.1,
+      "over10": 1
+     }
+    }
+   },
+   "seen_not_moved": {
+    "ankles": {
+     "proposal": {
+      "n": 43,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 43,
+      "median": 0.0,
+      "p90": 0.1,
+      "over10": 0
+     },
+     "stock": {
+      "n": 43,
+      "median": 1.2,
+      "p90": 37.2,
+      "over10": 10
+     },
+     "runC": {
+      "n": 43,
+      "median": 0.6,
+      "p90": 4.5,
+      "over10": 3
+     },
+     "a": {
+      "n": 43,
+      "median": 0.9,
+      "p90": 5.4,
+      "over10": 4
+     },
+     "b": {
+      "n": 43,
+      "median": 0.9,
+      "p90": 6.0,
+      "over10": 4
+     }
+    },
+    "toes": {
+     "proposal": {
+      "n": 28,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 28,
+      "median": 0.0,
+      "p90": 0.2,
+      "over10": 0
+     },
+     "stock": {
+      "n": 0
+     },
+     "runC": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     }
+    },
+    "knees_hips": {
+     "proposal": {
+      "n": 99,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 99,
+      "median": 0.0,
+      "p90": 0.1,
+      "over10": 0
+     },
+     "stock": {
+      "n": 99,
+      "median": 1.8,
+      "p90": 7.6,
+      "over10": 7
+     },
+     "runC": {
+      "n": 99,
+      "median": 1.2,
+      "p90": 3.7,
+      "over10": 7
+     },
+     "a": {
+      "n": 99,
+      "median": 1.4,
+      "p90": 3.1,
+      "over10": 5
+     },
+     "b": {
+      "n": 99,
+      "median": 1.2,
+      "p90": 2.9,
+      "over10": 6
+     }
+    },
+    "upper_body": {
+     "proposal": {
+      "n": 132,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 132,
+      "median": 0.0,
+      "p90": 0.1,
+      "over10": 0
+     },
+     "stock": {
+      "n": 132,
+      "median": 1.0,
+      "p90": 4.8,
+      "over10": 4
+     },
+     "runC": {
+      "n": 132,
+      "median": 0.8,
+      "p90": 2.0,
+      "over10": 0
+     },
+     "a": {
+      "n": 132,
+      "median": 0.9,
+      "p90": 2.1,
+      "over10": 0
+     },
+     "b": {
+      "n": 132,
+      "median": 0.8,
+      "p90": 2.2,
+      "over10": 0
+     }
+    },
+    "head": {
+     "proposal": {
+      "n": 124,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 124,
+      "median": 0.0,
+      "p90": 0.1,
+      "over10": 0
+     },
+     "stock": {
+      "n": 124,
+      "median": 1.1,
+      "p90": 2.8,
+      "over10": 0
+     },
+     "runC": {
+      "n": 124,
+      "median": 1.0,
+      "p90": 2.5,
+      "over10": 0
+     },
+     "a": {
+      "n": 124,
+      "median": 1.3,
+      "p90": 2.5,
+      "over10": 1
+     },
+     "b": {
+      "n": 124,
+      "median": 1.3,
+      "p90": 2.6,
+      "over10": 2
+     }
+    },
+    "shoulders_to_ankles": {
+     "proposal": {
+      "n": 274,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 274,
+      "median": 0.0,
+      "p90": 0.1,
+      "over10": 0
+     },
+     "stock": {
+      "n": 274,
+      "median": 1.2,
+      "p90": 7.8,
+      "over10": 21
+     },
+     "runC": {
+      "n": 274,
+      "median": 0.9,
+      "p90": 2.7,
+      "over10": 10
+     },
+     "a": {
+      "n": 274,
+      "median": 1.0,
+      "p90": 2.6,
+      "over10": 9
+     },
+     "b": {
+      "n": 274,
+      "median": 1.0,
+      "p90": 2.7,
+      "over10": 10
+     }
+    }
+   },
+   "hidden": {
+    "ankles": {
+     "proposal": {
+      "n": 2,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 2,
+      "median": 0.1,
+      "p90": 0.1,
+      "over10": 0
+     },
+     "stock": {
+      "n": 2,
+      "median": 1.9,
+      "p90": 2.0,
+      "over10": 0
+     },
+     "runC": {
+      "n": 2,
+      "median": 2.4,
+      "p90": 3.4,
+      "over10": 0
+     },
+     "a": {
+      "n": 2,
+      "median": 2.4,
+      "p90": 3.2,
+      "over10": 0
+     },
+     "b": {
+      "n": 2,
+      "median": 2.0,
+      "p90": 2.6,
+      "over10": 0
+     }
+    },
+    "toes": {
+     "proposal": {
+      "n": 2,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 2,
+      "median": 0.1,
+      "p90": 0.1,
+      "over10": 0
+     },
+     "stock": {
+      "n": 0
+     },
+     "runC": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     }
+    },
+    "knees_hips": {
+     "proposal": {
+      "n": 0
+     },
+     "vitpose": {
+      "n": 0
+     },
+     "stock": {
+      "n": 0
+     },
+     "runC": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     }
+    },
+    "upper_body": {
+     "proposal": {
+      "n": 13,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 1
+     },
+     "vitpose": {
+      "n": 13,
+      "median": 0.2,
+      "p90": 13.8,
+      "over10": 2
+     },
+     "stock": {
+      "n": 13,
+      "median": 9.5,
+      "p90": 17.8,
+      "over10": 5
+     },
+     "runC": {
+      "n": 13,
+      "median": 5.5,
+      "p90": 16.8,
+      "over10": 4
+     },
+     "a": {
+      "n": 13,
+      "median": 4.1,
+      "p90": 12.8,
+      "over10": 2
+     },
+     "b": {
+      "n": 13,
+      "median": 5.8,
+      "p90": 21.9,
+      "over10": 3
+     }
+    },
+    "head": {
+     "proposal": {
+      "n": 0
+     },
+     "vitpose": {
+      "n": 0
+     },
+     "stock": {
+      "n": 0
+     },
+     "runC": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     }
+    },
+    "shoulders_to_ankles": {
+     "proposal": {
+      "n": 15,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 1
+     },
+     "vitpose": {
+      "n": 15,
+      "median": 0.1,
+      "p90": 12.1,
+      "over10": 2
+     },
+     "stock": {
+      "n": 15,
+      "median": 7.7,
+      "p90": 16.9,
+      "over10": 5
+     },
+     "runC": {
+      "n": 15,
+      "median": 5.3,
+      "p90": 16.5,
+      "over10": 4
+     },
+     "a": {
+      "n": 15,
+      "median": 3.4,
+      "p90": 12.0,
+      "over10": 2
+     },
+     "b": {
+      "n": 15,
+      "median": 4.5,
+      "p90": 21.6,
+      "over10": 3
+     }
+    }
+   },
+   "hidden_moved": 1,
+   "swapped": {
+    "proposal": [],
+    "vitpose": [],
+    "stock": [
+     "yamal_8_03741"
+    ],
+    "runC": [
+     "yamal_6_03083",
+     "yamal_8_03741"
+    ],
+    "a": [
+     "yamal_6_03083",
+     "yamal_8_03741"
+    ],
+    "b": [
+     "yamal_6_03083",
+     "yamal_8_03741"
+    ]
+   },
+   "not_found": {
+    "proposal": [],
+    "vitpose": [],
+    "stock": [],
+    "runC": [],
+    "a": [],
+    "b": []
+   },
+   "moves": [
+    [
+     "yamal_11_04723",
+     "right_wrist",
+     "hidden",
+     18.5
+    ],
+    [
+     "yamal_11_04723",
+     "left_toe",
+     "seen",
+     2.0
+    ],
+    [
+     "yamal_11_04739",
+     "right_toe",
+     "seen",
+     1.8
+    ],
+    [
+     "yamal_11_04747",
+     "right_toe",
+     "seen",
+     0.9
+    ],
+    [
+     "yamal_1_00688",
+     "nose",
+     "seen",
+     2.7
+    ],
+    [
+     "yamal_1_00734",
+     "left_ankle",
+     "seen",
+     3.0
+    ],
+    [
+     "yamal_1_00734",
+     "left_toe",
+     "seen",
+     9.9
+    ],
+    [
+     "yamal_1_00734",
+     "right_toe",
+     "seen",
+     5.4
+    ],
+    [
+     "yamal_3_01832",
+     "left_toe",
+     "seen",
+     2.8
+    ],
+    [
+     "yamal_3_01832",
+     "right_toe",
+     "seen",
+     0.7
+    ],
+    [
+     "yamal_3_01846",
+     "left_toe",
+     "seen",
+     2.0
+    ],
+    [
+     "yamal_4_02309",
+     "right_ankle",
+     "seen",
+     4.9
+    ],
+    [
+     "yamal_4_02309",
+     "right_toe",
+     "seen",
+     0.9
+    ],
+    [
+     "yamal_6_03055",
+     "right_toe",
+     "seen",
+     2.3
+    ],
+    [
+     "yamal_6_03067",
+     "right_toe",
+     "seen",
+     6.3
+    ],
+    [
+     "yamal_7_03230",
+     "left_toe",
+     "seen",
+     2.8
+    ],
+    [
+     "yamal_7_03252",
+     "right_toe",
+     "seen",
+     1.7
+    ],
+    [
+     "yamal_7_03260",
+     "right_toe",
+     "seen",
+     1.6
+    ],
+    [
+     "yamal_8_03719",
+     "right_toe",
+     "seen",
+     3.3
+    ],
+    [
+     "yamal_8_03737",
+     "right_toe",
+     "seen",
+     10.8
+    ],
+    [
+     "yamal_8_03741",
+     "left_wrist",
+     "seen",
+     2.3
+    ],
+    [
+     "yamal_8_03741",
+     "left_ankle",
+     "seen",
+     0.8
+    ],
+    [
+     "yamal_8_03741",
+     "left_toe",
+     "seen",
+     48.9
+    ]
+   ],
+   "moved_rows": [
+    {
+     "id": "yamal_11_04723",
+     "clip": "yamal",
+     "joint": "right_wrist",
+     "state": "hidden",
+     "moved": true,
+     "vitpose": 18.6,
+     "stock": 14.2,
+     "runC": 17.1,
+     "a": 4.1,
+     "b": 33.3,
+     "proposal": 18.5
+    },
+    {
+     "id": "yamal_11_04723",
+     "clip": "yamal",
+     "joint": "left_toe",
+     "state": "seen",
+     "moved": true,
+     "vitpose": 2.0,
+     "stock": null,
+     "runC": null,
+     "a": null,
+     "b": null,
+     "proposal": 2.0
+    },
+    {
+     "id": "yamal_11_04739",
+     "clip": "yamal",
+     "joint": "right_toe",
+     "state": "seen",
+     "moved": true,
+     "vitpose": 1.8,
+     "stock": null,
+     "runC": null,
+     "a": null,
+     "b": null,
+     "proposal": 1.8
+    },
+    {
+     "id": "yamal_11_04747",
+     "clip": "yamal",
+     "joint": "right_toe",
+     "state": "seen",
+     "moved": true,
+     "vitpose": 0.8,
+     "stock": null,
+     "runC": null,
+     "a": null,
+     "b": null,
+     "proposal": 0.9
+    },
+    {
+     "id": "yamal_1_00688",
+     "clip": "yamal",
+     "joint": "nose",
+     "state": "seen",
+     "moved": true,
+     "vitpose": 2.6,
+     "stock": 2.1,
+     "runC": 2.1,
+     "a": 2.4,
+     "b": 2.4,
+     "proposal": 2.7
+    },
+    {
+     "id": "yamal_1_00734",
+     "clip": "yamal",
+     "joint": "left_ankle",
+     "state": "seen",
+     "moved": true,
+     "vitpose": 3.1,
+     "stock": 2.5,
+     "runC": 1.9,
+     "a": 1.9,
+     "b": 1.9,
+     "proposal": 3.0
+    },
+    {
+     "id": "yamal_1_00734",
+     "clip": "yamal",
+     "joint": "left_toe",
+     "state": "seen",
+     "moved": true,
+     "vitpose": 9.9,
+     "stock": null,
+     "runC": null,
+     "a": null,
+     "b": null,
+     "proposal": 9.9
+    },
+    {
+     "id": "yamal_1_00734",
+     "clip": "yamal",
+     "joint": "right_toe",
+     "state": "seen",
+     "moved": true,
+     "vitpose": 5.4,
+     "stock": null,
+     "runC": null,
+     "a": null,
+     "b": null,
+     "proposal": 5.4
+    },
+    {
+     "id": "yamal_3_01832",
+     "clip": "yamal",
+     "joint": "left_toe",
+     "state": "seen",
+     "moved": true,
+     "vitpose": 2.8,
+     "stock": null,
+     "runC": null,
+     "a": null,
+     "b": null,
+     "proposal": 2.8
+    },
+    {
+     "id": "yamal_3_01832",
+     "clip": "yamal",
+     "joint": "right_toe",
+     "state": "seen",
+     "moved": true,
+     "vitpose": 0.7,
+     "stock": null,
+     "runC": null,
+     "a": null,
+     "b": null,
+     "proposal": 0.7
+    },
+    {
+     "id": "yamal_3_01846",
+     "clip": "yamal",
+     "joint": "left_toe",
+     "state": "seen",
+     "moved": true,
+     "vitpose": 2.0,
+     "stock": null,
+     "runC": null,
+     "a": null,
+     "b": null,
+     "proposal": 2.0
+    },
+    {
+     "id": "yamal_4_02309",
+     "clip": "yamal",
+     "joint": "right_ankle",
+     "state": "seen",
+     "moved": true,
+     "vitpose": 4.9,
+     "stock": 0.5,
+     "runC": 2.5,
+     "a": 3.5,
+     "b": 3.5,
+     "proposal": 4.9
+    },
+    {
+     "id": "yamal_4_02309",
+     "clip": "yamal",
+     "joint": "right_toe",
+     "state": "seen",
+     "moved": true,
+     "vitpose": 0.9,
+     "stock": null,
+     "runC": null,
+     "a": null,
+     "b": null,
+     "proposal": 0.9
+    },
+    {
+     "id": "yamal_6_03055",
+     "clip": "yamal",
+     "joint": "right_toe",
+     "state": "seen",
+     "moved": true,
+     "vitpose": 2.2,
+     "stock": null,
+     "runC": null,
+     "a": null,
+     "b": null,
+     "proposal": 2.3
+    },
+    {
+     "id": "yamal_6_03067",
+     "clip": "yamal",
+     "joint": "right_toe",
+     "state": "seen",
+     "moved": true,
+     "vitpose": 6.3,
+     "stock": null,
+     "runC": null,
+     "a": null,
+     "b": null,
+     "proposal": 6.3
+    },
+    {
+     "id": "yamal_7_03230",
+     "clip": "yamal",
+     "joint": "left_toe",
+     "state": "seen",
+     "moved": true,
+     "vitpose": 2.9,
+     "stock": null,
+     "runC": null,
+     "a": null,
+     "b": null,
+     "proposal": 2.8
+    },
+    {
+     "id": "yamal_7_03252",
+     "clip": "yamal",
+     "joint": "right_toe",
+     "state": "seen",
+     "moved": true,
+     "vitpose": 1.7,
+     "stock": null,
+     "runC": null,
+     "a": null,
+     "b": null,
+     "proposal": 1.7
+    },
+    {
+     "id": "yamal_7_03260",
+     "clip": "yamal",
+     "joint": "right_toe",
+     "state": "seen",
+     "moved": true,
+     "vitpose": 1.6,
+     "stock": null,
+     "runC": null,
+     "a": null,
+     "b": null,
+     "proposal": 1.6
+    },
+    {
+     "id": "yamal_8_03719",
+     "clip": "yamal",
+     "joint": "right_toe",
+     "state": "seen",
+     "moved": true,
+     "vitpose": 3.3,
+     "stock": null,
+     "runC": null,
+     "a": null,
+     "b": null,
+     "proposal": 3.3
+    },
+    {
+     "id": "yamal_8_03737",
+     "clip": "yamal",
+     "joint": "right_toe",
+     "state": "seen",
+     "moved": true,
+     "vitpose": 10.8,
+     "stock": null,
+     "runC": null,
+     "a": null,
+     "b": null,
+     "proposal": 10.8
+    },
+    {
+     "id": "yamal_8_03741",
+     "clip": "yamal",
+     "joint": "left_wrist",
+     "state": "seen",
+     "moved": true,
+     "vitpose": 2.3,
+     "stock": 3.6,
+     "runC": 4.2,
+     "a": 3.2,
+     "b": 3.2,
+     "proposal": 2.3
+    },
+    {
+     "id": "yamal_8_03741",
+     "clip": "yamal",
+     "joint": "left_ankle",
+     "state": "seen",
+     "moved": true,
+     "vitpose": 0.8,
+     "stock": 41.5,
+     "runC": 40.1,
+     "a": 40.1,
+     "b": 40.1,
+     "proposal": 0.8
+    },
+    {
+     "id": "yamal_8_03741",
+     "clip": "yamal",
+     "joint": "left_toe",
+     "state": "seen",
+     "moved": true,
+     "vitpose": 48.9,
+     "stock": null,
+     "runC": null,
+     "a": null,
+     "b": null,
+     "proposal": 48.9
+    }
+   ],
+   "paired_shoulders_to_ankles_seen": {
+    "runC_minus_stock": {
+     "points": 278,
+     "pictures": 25,
+     "median": -0.2,
+     "ci90": [
+      -0.4,
+      -0.1
+     ],
+     "verdict": "better"
+    },
+    "a_minus_runC": {
+     "points": 278,
+     "pictures": 25,
+     "median": 0.0,
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "b_minus_runC": {
+     "points": 278,
+     "pictures": 25,
+     "median": 0.0,
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    },
+    "a_minus_b": {
+     "points": 278,
+     "pictures": 25,
+     "median": 0.0,
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "verdict": "cannot tell"
+    }
+   }
+  },
+  "yfb": {
+   "pictures": 4,
+   "trained_on_by_run_C": true,
+   "joints": {
+    "seen": 59,
+    "unsure": 14,
+    "hidden": 3
+   },
+   "moved": 9,
+   "seen_all": {
+    "ankles": {
+     "proposal": {
+      "n": 7,
+      "median": 9.6,
+      "p90": 111.1,
+      "over10": 3
+     },
+     "vitpose": {
+      "n": 7,
+      "median": 9.9,
+      "p90": 100.9,
+      "over10": 3
+     },
+     "stock": {
+      "n": 7,
+      "median": 43.3,
+      "p90": 114.7,
+      "over10": 6
+     },
+     "runC": {
+      "n": 7,
+      "median": 2.4,
+      "p90": 89.3,
+      "over10": 3
+     },
+     "a": {
+      "n": 7,
+      "median": 3.1,
+      "p90": 89.0,
+      "over10": 3
+     },
+     "b": {
+      "n": 7,
+      "median": 2.5,
+      "p90": 91.0,
+      "over10": 2
+     }
+    },
+    "toes": {
+     "proposal": {
+      "n": 4,
+      "median": 7.7,
+      "p90": 65.1,
+      "over10": 2
+     },
+     "vitpose": {
+      "n": 4,
+      "median": 7.0,
+      "p90": 64.7,
+      "over10": 2
+     },
+     "stock": {
+      "n": 0
+     },
+     "runC": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     }
+    },
+    "knees_hips": {
+     "proposal": {
+      "n": 14,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 14,
+      "median": 1.2,
+      "p90": 15.2,
+      "over10": 2
+     },
+     "stock": {
+      "n": 14,
+      "median": 15.7,
+      "p90": 65.1,
+      "over10": 8
+     },
+     "runC": {
+      "n": 14,
+      "median": 3.2,
+      "p90": 8.1,
+      "over10": 1
+     },
+     "a": {
+      "n": 14,
+      "median": 3.2,
+      "p90": 8.1,
+      "over10": 1
+     },
+     "b": {
+      "n": 14,
+      "median": 2.6,
+      "p90": 7.9,
+      "over10": 1
+     }
+    },
+    "upper_body": {
+     "proposal": {
+      "n": 19,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 19,
+      "median": 1.2,
+      "p90": 4.0,
+      "over10": 0
+     },
+     "stock": {
+      "n": 19,
+      "median": 23.4,
+      "p90": 82.6,
+      "over10": 13
+     },
+     "runC": {
+      "n": 19,
+      "median": 1.4,
+      "p90": 6.4,
+      "over10": 1
+     },
+     "a": {
+      "n": 19,
+      "median": 1.3,
+      "p90": 10.6,
+      "over10": 3
+     },
+     "b": {
+      "n": 19,
+      "median": 1.2,
+      "p90": 8.6,
+      "over10": 0
+     }
+    },
+    "head": {
+     "proposal": {
+      "n": 15,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 15,
+      "median": 1.8,
+      "p90": 42.1,
+      "over10": 3
+     },
+     "stock": {
+      "n": 15,
+      "median": 62.2,
+      "p90": 82.3,
+      "over10": 10
+     },
+     "runC": {
+      "n": 15,
+      "median": 2.3,
+      "p90": 3.4,
+      "over10": 0
+     },
+     "a": {
+      "n": 15,
+      "median": 2.3,
+      "p90": 2.9,
+      "over10": 0
+     },
+     "b": {
+      "n": 15,
+      "median": 2.3,
+      "p90": 3.4,
+      "over10": 0
+     }
+    },
+    "shoulders_to_ankles": {
+     "proposal": {
+      "n": 40,
+      "median": 0.0,
+      "p90": 3.6,
+      "over10": 3
+     },
+     "vitpose": {
+      "n": 40,
+      "median": 1.2,
+      "p90": 17.9,
+      "over10": 5
+     },
+     "stock": {
+      "n": 40,
+      "median": 33.0,
+      "p90": 82.3,
+      "over10": 27
+     },
+     "runC": {
+      "n": 40,
+      "median": 1.9,
+      "p90": 10.9,
+      "over10": 5
+     },
+     "a": {
+      "n": 40,
+      "median": 2.5,
+      "p90": 17.7,
+      "over10": 7
+     },
+     "b": {
+      "n": 40,
+      "median": 2.0,
+      "p90": 9.2,
+      "over10": 3
+     }
+    }
+   },
+   "seen_moved": {
+    "ankles": {
+     "proposal": {
+      "n": 4,
+      "median": 53.9,
+      "p90": 128.3,
+      "over10": 3
+     },
+     "vitpose": {
+      "n": 4,
+      "median": 46.3,
+      "p90": 121.7,
+      "over10": 3
+     },
+     "stock": {
+      "n": 4,
+      "median": 58.5,
+      "p90": 121.2,
+      "over10": 3
+     },
+     "runC": {
+      "n": 4,
+      "median": 44.3,
+      "p90": 104.3,
+      "over10": 3
+     },
+     "a": {
+      "n": 4,
+      "median": 47.2,
+      "p90": 104.4,
+      "over10": 3
+     },
+     "b": {
+      "n": 4,
+      "median": 39.3,
+      "p90": 105.3,
+      "over10": 2
+     }
+    },
+    "toes": {
+     "proposal": {
+      "n": 3,
+      "median": 12.1,
+      "p90": 72.7,
+      "over10": 2
+     },
+     "vitpose": {
+      "n": 3,
+      "median": 10.8,
+      "p90": 72.4,
+      "over10": 2
+     },
+     "stock": {
+      "n": 0
+     },
+     "runC": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     }
+    },
+    "knees_hips": {
+     "proposal": {
+      "n": 1,
+      "median": 2.9,
+      "p90": 2.9,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 1,
+      "median": 69.4,
+      "p90": 69.4,
+      "over10": 1
+     },
+     "stock": {
+      "n": 1,
+      "median": 65.5,
+      "p90": 65.5,
+      "over10": 1
+     },
+     "runC": {
+      "n": 1,
+      "median": 1.7,
+      "p90": 1.7,
+      "over10": 0
+     },
+     "a": {
+      "n": 1,
+      "median": 0.6,
+      "p90": 0.6,
+      "over10": 0
+     },
+     "b": {
+      "n": 1,
+      "median": 2.1,
+      "p90": 2.1,
+      "over10": 0
+     }
+    },
+    "upper_body": {
+     "proposal": {
+      "n": 0
+     },
+     "vitpose": {
+      "n": 0
+     },
+     "stock": {
+      "n": 0
+     },
+     "runC": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     }
+    },
+    "head": {
+     "proposal": {
+      "n": 0
+     },
+     "vitpose": {
+      "n": 0
+     },
+     "stock": {
+      "n": 0
+     },
+     "runC": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     }
+    },
+    "shoulders_to_ankles": {
+     "proposal": {
+      "n": 5,
+      "median": 19.5,
+      "p90": 122.5,
+      "over10": 3
+     },
+     "vitpose": {
+      "n": 5,
+      "median": 69.4,
+      "p90": 114.8,
+      "over10": 4
+     },
+     "stock": {
+      "n": 5,
+      "median": 65.5,
+      "p90": 114.4,
+      "over10": 4
+     },
+     "runC": {
+      "n": 5,
+      "median": 19.1,
+      "p90": 99.3,
+      "over10": 3
+     },
+     "a": {
+      "n": 5,
+      "median": 25.9,
+      "p90": 99.3,
+      "over10": 3
+     },
+     "b": {
+      "n": 5,
+      "median": 6.6,
+      "p90": 100.6,
+      "over10": 2
+     }
+    }
+   },
+   "seen_not_moved": {
+    "ankles": {
+     "proposal": {
+      "n": 3,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 3,
+      "median": 0.6,
+      "p90": 1.1,
+      "over10": 0
+     },
+     "stock": {
+      "n": 3,
+      "median": 41.3,
+      "p90": 85.6,
+      "over10": 3
+     },
+     "runC": {
+      "n": 3,
+      "median": 1.3,
+      "p90": 1.4,
+      "over10": 0
+     },
+     "a": {
+      "n": 3,
+      "median": 2.4,
+      "p90": 3.0,
+      "over10": 0
+     },
+     "b": {
+      "n": 3,
+      "median": 1.6,
+      "p90": 1.9,
+      "over10": 0
+     }
+    },
+    "toes": {
+     "proposal": {
+      "n": 1,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 1,
+      "median": 1.4,
+      "p90": 1.4,
+      "over10": 0
+     },
+     "stock": {
+      "n": 0
+     },
+     "runC": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     }
+    },
+    "knees_hips": {
+     "proposal": {
+      "n": 13,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 13,
+      "median": 1.2,
+      "p90": 8.1,
+      "over10": 1
+     },
+     "stock": {
+      "n": 13,
+      "median": 12.4,
+      "p90": 60.6,
+      "over10": 7
+     },
+     "runC": {
+      "n": 13,
+      "median": 3.3,
+      "p90": 8.2,
+      "over10": 1
+     },
+     "a": {
+      "n": 13,
+      "median": 3.2,
+      "p90": 8.3,
+      "over10": 1
+     },
+     "b": {
+      "n": 13,
+      "median": 3.0,
+      "p90": 8.0,
+      "over10": 1
+     }
+    },
+    "upper_body": {
+     "proposal": {
+      "n": 19,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 19,
+      "median": 1.2,
+      "p90": 4.0,
+      "over10": 0
+     },
+     "stock": {
+      "n": 19,
+      "median": 23.4,
+      "p90": 82.6,
+      "over10": 13
+     },
+     "runC": {
+      "n": 19,
+      "median": 1.4,
+      "p90": 6.4,
+      "over10": 1
+     },
+     "a": {
+      "n": 19,
+      "median": 1.3,
+      "p90": 10.6,
+      "over10": 3
+     },
+     "b": {
+      "n": 19,
+      "median": 1.2,
+      "p90": 8.6,
+      "over10": 0
+     }
+    },
+    "head": {
+     "proposal": {
+      "n": 15,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 15,
+      "median": 1.8,
+      "p90": 42.1,
+      "over10": 3
+     },
+     "stock": {
+      "n": 15,
+      "median": 62.2,
+      "p90": 82.3,
+      "over10": 10
+     },
+     "runC": {
+      "n": 15,
+      "median": 2.3,
+      "p90": 3.4,
+      "over10": 0
+     },
+     "a": {
+      "n": 15,
+      "median": 2.3,
+      "p90": 2.9,
+      "over10": 0
+     },
+     "b": {
+      "n": 15,
+      "median": 2.3,
+      "p90": 3.4,
+      "over10": 0
+     }
+    },
+    "shoulders_to_ankles": {
+     "proposal": {
+      "n": 35,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 35,
+      "median": 1.2,
+      "p90": 4.3,
+      "over10": 1
+     },
+     "stock": {
+      "n": 35,
+      "median": 23.4,
+      "p90": 80.6,
+      "over10": 23
+     },
+     "runC": {
+      "n": 35,
+      "median": 1.8,
+      "p90": 7.6,
+      "over10": 2
+     },
+     "a": {
+      "n": 35,
+      "median": 2.5,
+      "p90": 9.6,
+      "over10": 4
+     },
+     "b": {
+      "n": 35,
+      "median": 1.8,
+      "p90": 8.3,
+      "over10": 1
+     }
+    }
+   },
+   "hidden": {
+    "ankles": {
+     "proposal": {
+      "n": 0
+     },
+     "vitpose": {
+      "n": 0
+     },
+     "stock": {
+      "n": 0
+     },
+     "runC": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     }
+    },
+    "toes": {
+     "proposal": {
+      "n": 0
+     },
+     "vitpose": {
+      "n": 0
+     },
+     "stock": {
+      "n": 0
+     },
+     "runC": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     }
+    },
+    "knees_hips": {
+     "proposal": {
+      "n": 1,
+      "median": 19.1,
+      "p90": 19.1,
+      "over10": 1
+     },
+     "vitpose": {
+      "n": 1,
+      "median": 20.5,
+      "p90": 20.5,
+      "over10": 1
+     },
+     "stock": {
+      "n": 1,
+      "median": 23.7,
+      "p90": 23.7,
+      "over10": 1
+     },
+     "runC": {
+      "n": 1,
+      "median": 21.7,
+      "p90": 21.7,
+      "over10": 1
+     },
+     "a": {
+      "n": 1,
+      "median": 61.5,
+      "p90": 61.5,
+      "over10": 1
+     },
+     "b": {
+      "n": 1,
+      "median": 62.0,
+      "p90": 62.0,
+      "over10": 1
+     }
+    },
+    "upper_body": {
+     "proposal": {
+      "n": 2,
+      "median": 0.0,
+      "p90": 0.0,
+      "over10": 0
+     },
+     "vitpose": {
+      "n": 2,
+      "median": 1.5,
+      "p90": 2.7,
+      "over10": 0
+     },
+     "stock": {
+      "n": 2,
+      "median": 56.6,
+      "p90": 86.3,
+      "over10": 2
+     },
+     "runC": {
+      "n": 2,
+      "median": 9.3,
+      "p90": 14.7,
+      "over10": 1
+     },
+     "a": {
+      "n": 2,
+      "median": 8.5,
+      "p90": 13.9,
+      "over10": 1
+     },
+     "b": {
+      "n": 2,
+      "median": 3.1,
+      "p90": 3.5,
+      "over10": 0
+     }
+    },
+    "head": {
+     "proposal": {
+      "n": 0
+     },
+     "vitpose": {
+      "n": 0
+     },
+     "stock": {
+      "n": 0
+     },
+     "runC": {
+      "n": 0
+     },
+     "a": {
+      "n": 0
+     },
+     "b": {
+      "n": 0
+     }
+    },
+    "shoulders_to_ankles": {
+     "proposal": {
+      "n": 3,
+      "median": 0.0,
+      "p90": 15.3,
+      "over10": 1
+     },
+     "vitpose": {
+      "n": 3,
+      "median": 3.0,
+      "p90": 17.0,
+      "over10": 1
+     },
+     "stock": {
+      "n": 3,
+      "median": 23.7,
+      "p90": 79.8,
+      "over10": 3
+     },
+     "runC": {
+      "n": 3,
+      "median": 16.1,
+      "p90": 20.6,
+      "over10": 2
+     },
+     "a": {
+      "n": 3,
+      "median": 15.2,
+      "p90": 52.3,
+      "over10": 2
+     },
+     "b": {
+      "n": 3,
+      "median": 3.7,
+      "p90": 50.3,
+      "over10": 1
+     }
+    }
+   },
+   "hidden_moved": 1,
+   "swapped": {
+    "proposal": [],
+    "vitpose": [],
+    "stock": [
+     "yfb_8_02562"
+    ],
+    "runC": [],
+    "a": [],
+    "b": []
+   },
+   "not_found": {
+    "proposal": [],
+    "vitpose": [],
+    "stock": [],
+    "runC": [],
+    "a": [],
+    "b": []
+   },
+   "moves": [
+    [
+     "yfb_3_01179",
+     "right_ankle",
+     "seen",
+     9.6
+    ],
+    [
+     "yfb_7_02299",
+     "left_knee",
+     "hidden",
+     19.1
+    ],
+    [
+     "yfb_7_02299",
+     "right_knee",
+     "seen",
+     2.9
+    ],
+    [
+     "yfb_7_02299",
+     "left_ankle",
+     "seen",
+     88.3
+    ],
+    [
+     "yfb_7_02299",
+     "right_ankle",
+     "seen",
+     145.4
+    ],
+    [
+     "yfb_7_02299",
+     "left_toe",
+     "seen",
+     87.8
+    ],
+    [
+     "yfb_8_02562",
+     "left_ankle",
+     "seen",
+     19.5
+    ],
+    [
+     "yfb_8_02562",
+     "right_toe",
+     "seen",
+     3.2
+    ],
+    [
+     "yfb_9_02879",
+     "right_toe",
+     "seen",
+     12.1
+    ]
+   ],
+   "moved_rows": [
+    {
+     "id": "yfb_3_01179",
+     "clip": "yfb",
+     "joint": "right_ankle",
+     "state": "seen",
+     "moved": true,
+     "vitpose": 9.9,
+     "stock": 5.1,
+     "runC": 2.4,
+     "a": 2.4,
+     "b": 2.5,
+     "proposal": 9.6
+    },
+    {
+     "id": "yfb_7_02299",
+     "clip": "yfb",
+     "joint": "left_knee",
+     "state": "hidden",
+     "moved": true,
+     "vitpose": 20.5,
+     "stock": 23.7,
+     "runC": 21.7,
+     "a": 61.5,
+     "b": 62.0,
+     "proposal": 19.1
+    },
+    {
+     "id": "yfb_7_02299",
+     "clip": "yfb",
+     "joint": "right_knee",
+     "state": "seen",
+     "moved": true,
+     "vitpose": 69.4,
+     "stock": 65.5,
+     "runC": 1.7,
+     "a": 0.6,
+     "b": 2.1,
+     "proposal": 2.9
+    },
+    {
+     "id": "yfb_7_02299",
+     "clip": "yfb",
+     "joint": "left_ankle",
+     "state": "seen",
+     "moved": true,
+     "vitpose": 73.0,
+     "stock": 73.7,
+     "runC": 119.2,
+     "a": 119.8,
+     "b": 119.7,
+     "proposal": 88.3
+    },
+    {
+     "id": "yfb_7_02299",
+     "clip": "yfb",
+     "joint": "right_ankle",
+     "state": "seen",
+     "moved": true,
+     "vitpose": 142.6,
+     "stock": 141.6,
+     "runC": 69.4,
+     "a": 68.5,
+     "b": 71.9,
+     "proposal": 145.4
+    },
+    {
+     "id": "yfb_7_02299",
+     "clip": "yfb",
+     "joint": "left_toe",
+     "state": "seen",
+     "moved": true,
+     "vitpose": 87.8,
+     "stock": null,
+     "runC": null,
+     "a": null,
+     "b": null,
+     "proposal": 87.8
+    },
+    {
+     "id": "yfb_8_02562",
+     "clip": "yfb",
+     "joint": "left_ankle",
+     "state": "seen",
+     "moved": true,
+     "vitpose": 19.5,
+     "stock": 43.3,
+     "runC": 19.1,
+     "a": 25.9,
+     "b": 6.6,
+     "proposal": 19.5
+    },
+    {
+     "id": "yfb_8_02562",
+     "clip": "yfb",
+     "joint": "right_toe",
+     "state": "seen",
+     "moved": true,
+     "vitpose": 3.2,
+     "stock": null,
+     "runC": null,
+     "a": null,
+     "b": null,
+     "proposal": 3.2
+    },
+    {
+     "id": "yfb_9_02879",
+     "clip": "yfb",
+     "joint": "right_toe",
+     "state": "seen",
+     "moved": true,
+     "vitpose": 10.8,
+     "stock": null,
+     "runC": null,
+     "a": null,
+     "b": null,
+     "proposal": 12.1
+    }
+   ],
+   "paired_shoulders_to_ankles_seen": {
+    "runC_minus_stock": {
+     "points": 40,
+     "pictures": 4,
+     "median": -23.2,
+     "ci90": [
+      -50.2,
+      0.3
+     ],
+     "verdict": "cannot tell"
+    },
+    "a_minus_runC": {
+     "points": 40,
+     "pictures": 4,
+     "median": 0.0,
+     "ci90": [
+      0.0,
+      0.7
+     ],
+     "verdict": "cannot tell"
+    },
+    "b_minus_runC": {
+     "points": 40,
+     "pictures": 4,
+     "median": 0.0,
+     "ci90": [
+      0.0,
+      0.2
+     ],
+     "verdict": "cannot tell"
+    },
+    "a_minus_b": {
+     "points": 40,
+     "pictures": 4,
+     "median": 0.2,
+     "ci90": [
+      0.0,
+      0.4
+     ],
+     "verdict": "cannot tell"
+    }
+   }
+  }
+ },
+ "hand_marked_36": {
+  "note": "crop as shown to him, no turning; views other than front are in training at other frames",
+  "all": {
+   "ankles": {
+    "vitpose": {
+     "n": 69,
+     "median": 1.5,
+     "p90": 13.1,
+     "over10": 8
+    },
+    "stock": {
+     "n": 69,
+     "median": 22.4,
+     "p90": 78.2,
+     "over10": 39
+    },
+    "runC": {
+     "n": 69,
+     "median": 2.3,
+     "p90": 38.6,
+     "over10": 16
+    },
+    "a": {
+     "n": 69,
+     "median": 2.3,
+     "p90": 37.9,
+     "over10": 14
+    },
+    "b": {
+     "n": 69,
+     "median": 1.9,
+     "p90": 38.7,
+     "over10": 11
+    }
+   },
+   "toes": {
+    "vitpose": {
+     "n": 60,
+     "median": 2.8,
+     "p90": 14.8,
+     "over10": 11
+    },
+    "stock": {
+     "n": 0
+    },
+    "runC": {
+     "n": 0
+    },
+    "a": {
+     "n": 0
+    },
+    "b": {
+     "n": 0
+    }
+   }
+  },
+  "front": {
+   "ankles": {
+    "vitpose": {
+     "n": 24,
+     "median": 1.5,
+     "p90": 3.8,
+     "over10": 0
+    },
+    "stock": {
+     "n": 24,
+     "median": 8.4,
+     "p90": 69.2,
+     "over10": 11
+    },
+    "runC": {
+     "n": 24,
+     "median": 1.9,
+     "p90": 7.9,
+     "over10": 2
+    },
+    "a": {
+     "n": 24,
+     "median": 1.9,
+     "p90": 7.5,
+     "over10": 2
+    },
+    "b": {
+     "n": 24,
+     "median": 1.5,
+     "p90": 5.0,
+     "over10": 1
+    }
+   },
+   "toes": {
+    "vitpose": {
+     "n": 21,
+     "median": 3.1,
+     "p90": 11.5,
+     "over10": 3
+    },
+    "stock": {
+     "n": 0
+    },
+    "runC": {
+     "n": 0
+    },
+    "a": {
+     "n": 0
+    },
+    "b": {
+     "n": 0
+    }
+   }
+  },
+  "live": {
+   "ankles": {
+    "vitpose": {
+     "n": 22,
+     "median": 1.6,
+     "p90": 3.8,
+     "over10": 2
+    },
+    "stock": {
+     "n": 22,
+     "median": 19.2,
+     "p90": 76.7,
+     "over10": 12
+    },
+    "runC": {
+     "n": 22,
+     "median": 2.8,
+     "p90": 48.3,
+     "over10": 8
+    },
+    "a": {
+     "n": 22,
+     "median": 2.7,
+     "p90": 47.5,
+     "over10": 7
+    },
+    "b": {
+     "n": 22,
+     "median": 2.4,
+     "p90": 48.9,
+     "over10": 5
+    }
+   },
+   "toes": {
+    "vitpose": {
+     "n": 18,
+     "median": 3.3,
+     "p90": 11.4,
+     "over10": 3
+    },
+    "stock": {
+     "n": 0
+    },
+    "runC": {
+     "n": 0
+    },
+    "a": {
+     "n": 0
+    },
+    "b": {
+     "n": 0
+    }
+   }
+  },
+  "side": {
+   "ankles": {
+    "vitpose": {
+     "n": 23,
+     "median": 1.4,
+     "p90": 46.0,
+     "over10": 6
+    },
+    "stock": {
+     "n": 23,
+     "median": 45.8,
+     "p90": 72.3,
+     "over10": 16
+    },
+    "runC": {
+     "n": 23,
+     "median": 2.5,
+     "p90": 42.9,
+     "over10": 6
+    },
+    "a": {
+     "n": 23,
+     "median": 1.6,
+     "p90": 38.1,
+     "over10": 5
+    },
+    "b": {
+     "n": 23,
+     "median": 1.9,
+     "p90": 38.1,
+     "over10": 5
+    }
+   },
+   "toes": {
+    "vitpose": {
+     "n": 21,
+     "median": 2.4,
+     "p90": 50.0,
+     "over10": 5
+    },
+    "stock": {
+     "n": 0
+    },
+    "runC": {
+     "n": 0
+    },
+    "a": {
+     "n": 0
+    },
+    "b": {
+     "n": 0
+    }
+   }
+  },
+  "ankles_better_if_exchanged": {
+   "vitpose": [
+    "live_-012",
+    "side_-014",
+    "side_+002",
+    "side_+026"
+   ],
+   "runC": [
+    "live_-012",
+    "live_+028",
+    "side_-014",
+    "side_+026"
+   ],
+   "a": [
+    "live_-012",
+    "side_-014",
+    "side_+026"
+   ],
+   "b": [
+    "live_-012",
+    "side_-014",
+    "side_+026"
+   ],
+   "stock": [
+    "live_+018",
+    "live_+028",
+    "side_-014",
+    "side_-010",
+    "side_-006",
+    "side_+002",
+    "side_+014",
+    "side_+018",
+    "front_+004"
+   ]
+  },
+  "not_found": {},
+  "paired_ankles": {
+   "runC_minus_stock": {
+    "points": 69,
+    "pictures": 36,
+    "median": -1.0,
+    "ci90": [
+     -20.8,
+     -0.4
+    ],
+    "verdict": "better"
+   },
+   "vitpose_minus_runC": {
+    "points": 69,
+    "pictures": 36,
+    "median": -0.3,
+    "ci90": [
+     -0.6,
+     -0.1
+    ],
+    "verdict": "better"
+   },
+   "a_minus_runC": {
+    "points": 69,
+    "pictures": 36,
+    "median": 0.0,
+    "ci90": [
+     0.0,
+     0.0
+    ],
+    "verdict": "cannot tell"
+   },
+   "b_minus_runC": {
+    "points": 69,
+    "pictures": 36,
+    "median": 0.0,
+    "ci90": [
+     0.0,
+     0.0
+    ],
+    "verdict": "cannot tell"
+   },
+   "a_minus_b": {
+    "points": 69,
+    "pictures": 36,
+    "median": 0.0,
+    "ci90": [
+     0.0,
+     0.0
+    ],
+    "verdict": "cannot tell"
+   }
+  }
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "note": "Audit of step1/testset. No label is added or removed. The originals are untouched.",
+ "boundary_edits": [
+  {"video_id": "6VGnwUTpIVg", "type": "dissolve", "old": [2287, 2301], "new": [2286, 2301], "reason": "touchline of the next shot already faintly visible bottom left in 2286"},
+  {"video_id": "6VGnwUTpIVg", "type": "dissolve", "old": [3637, 3640], "new": [3636, 3640], "reason": "next shot's striped shirt already visible on the referee's shorts in 3636"},
+  {"video_id": "PfofPAS4M2I", "type": "dissolve", "old": [2503, 2513], "new": [2502, 2513], "reason": "next shot's dark post already faintly visible in 2502"}
+ ],
+ "added": [],
+ "removed": [],
+ "convention_choices": [
+  {"video_id": "6VGnwUTpIVg", "label": [0, 33], "choice": "optional", "reason": "real fade in from black, but at the start of the file: it separates no two shots"},
+  {"video_id": "6VGnwUTpIVg", "label": [4229, 4268], "choice": "optional", "reason": "real fade out to black, but at the end of the file: it separates no two shots"},
+  {"video_id": "pulisic-bicycle-kick", "label": [1842, 1889], "choice": "a second detection inside the span is not a false alarm", "reason": "the logo sting has two edges; the project's older reference listed it as two cuts, 1846 and 1884"}
+ ]
+}

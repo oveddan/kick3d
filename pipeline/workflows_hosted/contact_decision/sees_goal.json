@@ -1,0 +1,37 @@
+{
+ "clip": "ronaldo",
+ "contact": 2704,
+ "question": "Is a goal frame with a net visible in this picture?",
+ "answers": {
+  "-60": {
+   "status": 200,
+   "answer": {
+    "probability": 0.9940221426689999,
+    "decision": true,
+    "error_status": false,
+    "input_tokens": 1176,
+    "output_tokens": 0
+   }
+  },
+  "+6": {
+   "status": 200,
+   "answer": {
+    "probability": 0.009953638368827926,
+    "decision": false,
+    "error_status": false,
+    "input_tokens": 1176,
+    "output_tokens": 0
+   }
+  },
+  "grey": {
+   "status": 200,
+   "answer": {
+    "probability": 0.0805992471184635,
+    "decision": false,
+    "error_status": false,
+    "input_tokens": 1176,
+    "output_tokens": 0
+   }
+  }
+ }
+}

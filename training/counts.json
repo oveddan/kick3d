@@ -1,0 +1,201 @@
+{
+ "thresholds": {
+  "off_outline": 0.03,
+  "fast": 3.0,
+  "toe_push": 0.15
+ },
+ "note": "a joint can have several reasons, so reason counts add to more than joints_left_out; only_reason counts joints with just that one",
+ "pulisic": {
+  "pictures": 93,
+  "dropped": {},
+  "usable_pictures": 93,
+  "joints_labelled": 1226,
+  "joints_left_out": 262,
+  "reasons": {
+   "off_outline": 120,
+   "blurred_no_sharp_view": 210,
+   "fit_overrides_this_view": 33,
+   "depth_unobserved": 8,
+   "known_wrong_or_no_depth": 12,
+   "foot_no_second_shot": 4
+  },
+  "only_reason": {
+   "off_outline": 41,
+   "blurred_no_sharp_view": 129,
+   "fit_overrides_this_view": 4
+  },
+  "reasons_by_group": {
+   "feet": {
+    "off_outline": 120,
+    "blurred_no_sharp_view": 210,
+    "fit_overrides_this_view": 33,
+    "depth_unobserved": 8,
+    "known_wrong_or_no_depth": 12,
+    "foot_no_second_shot": 4
+   },
+   "body": {}
+  },
+  "labelled_hidden_behind_player": 0,
+  "labelled_where_fit_overrides_model": 31,
+  "by_joint": {
+   "head": 93,
+   "neck": 93,
+   "left_shoulder": 93,
+   "right_shoulder": 93,
+   "left_elbow": 93,
+   "right_elbow": 93,
+   "left_wrist": 93,
+   "right_wrist": 93,
+   "left_hip": 93,
+   "right_hip": 93,
+   "left_knee": 93,
+   "right_knee": 93,
+   "left_ankle": 41,
+   "right_ankle": 37,
+   "left_toe": 15,
+   "right_toe": 17
+  },
+  "pictures_with_left_out": {
+   "0": 1,
+   "1": 6,
+   "2": 28,
+   "3": 32,
+   "4": 26
+  },
+  "shots": {
+   "live": {
+    "pictures": 31,
+    "usable": 31,
+    "joints_labelled": 408,
+    "joints_left_out": 88,
+    "feet_labelled": 36,
+    "feet_total": 124
+   },
+   "side": {
+    "pictures": 31,
+    "usable": 31,
+    "joints_labelled": 421,
+    "joints_left_out": 75,
+    "feet_labelled": 49,
+    "feet_total": 124
+   },
+   "front": {
+    "pictures": 31,
+    "usable": 31,
+    "joints_labelled": 397,
+    "joints_left_out": 99,
+    "feet_labelled": 25,
+    "feet_total": 124
+   }
+  }
+ },
+ "ronaldo": {
+  "pictures": 210,
+  "dropped": {
+   "test_set_frame": 25,
+   "camera_fail": 1
+  },
+  "usable_pictures": 184,
+  "joints_labelled": 2714,
+  "joints_left_out": 230,
+  "reasons": {
+   "blurred_pending_39": 96,
+   "off_outline": 98,
+   "fit_overrides_this_view": 85,
+   "depth_unobserved": 4,
+   "blurred_no_sharp_view": 4,
+   "foot_no_second_shot": 2
+  },
+  "only_reason": {
+   "blurred_pending_39": 57,
+   "off_outline": 68,
+   "fit_overrides_this_view": 46,
+   "blurred_no_sharp_view": 3,
+   "depth_unobserved": 2,
+   "foot_no_second_shot": 1
+  },
+  "reasons_by_group": {
+   "feet": {
+    "blurred_pending_39": 96,
+    "off_outline": 98,
+    "fit_overrides_this_view": 85,
+    "depth_unobserved": 2,
+    "blurred_no_sharp_view": 4,
+    "foot_no_second_shot": 2
+   },
+   "body": {
+    "depth_unobserved": 2
+   }
+  },
+  "labelled_hidden_behind_player": 207,
+  "labelled_where_fit_overrides_model": 72,
+  "by_joint": {
+   "head": 184,
+   "neck": 184,
+   "left_shoulder": 184,
+   "right_shoulder": 184,
+   "left_elbow": 183,
+   "right_elbow": 184,
+   "left_wrist": 183,
+   "right_wrist": 184,
+   "left_hip": 184,
+   "right_hip": 184,
+   "left_knee": 184,
+   "right_knee": 184,
+   "left_ankle": 138,
+   "right_ankle": 144,
+   "left_toe": 110,
+   "right_toe": 116
+  },
+  "pictures_with_left_out": {
+   "0": 73,
+   "1": 42,
+   "2": 41,
+   "3": 8,
+   "4": 19,
+   "6": 1
+  },
+  "shots": {
+   "live": {
+    "pictures": 25,
+    "usable": 22,
+    "joints_labelled": 285,
+    "joints_left_out": 67,
+    "feet_labelled": 21,
+    "feet_total": 88
+   },
+   "high_wide": {
+    "pictures": 25,
+    "usable": 22,
+    "joints_labelled": 293,
+    "joints_left_out": 59,
+    "feet_labelled": 31,
+    "feet_total": 88
+   },
+   "behind": {
+    "pictures": 25,
+    "usable": 24,
+    "joints_labelled": 348,
+    "joints_left_out": 36,
+    "feet_labelled": 60,
+    "feet_total": 96
+   },
+   "side_slow": {
+    "pictures": 62,
+    "usable": 45,
+    "joints_labelled": 703,
+    "joints_left_out": 17,
+    "feet_labelled": 163,
+    "feet_total": 180
+   },
+   "pitch_level": {
+    "pictures": 73,
+    "usable": 71,
+    "joints_labelled": 1085,
+    "joints_left_out": 51,
+    "feet_labelled": 233,
+    "feet_total": 284
+   }
+  }
+ }
+}

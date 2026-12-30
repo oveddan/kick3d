@@ -1,0 +1,85 @@
+{
+ "version": "1.0",
+ "inputs": [
+  {
+   "type": "WorkflowImage",
+   "name": "frames"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "numbers"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "words",
+   "default_value": ""
+  }
+ ],
+ "dynamic_blocks_definitions": [
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "KickerFrames",
+    "description": "Six frames on one picture, and the question where the kicker is.",
+    "inputs": {
+     "frames": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ],
+      "is_dimensionality_reference": true
+     },
+     "words": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     }
+    },
+    "outputs": {
+     "picture": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "image"
+      ]
+     },
+     "prompt": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "string"
+      ]
+     }
+    },
+    "output_dimensionality_offset": -1
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "BOXES = \"\"\"This picture shows %(k)d frames of one shot of a football (soccer) video, in time order, tiles numbered 1..%(k)d, left to right then top to bottom. In this shot one player makes the main kick, usually a shot at goal.%(about)s\nFind that player (the kicker: the one who strikes the ball, not a defender or the goalkeeper) and follow the same player through the tiles.\nFor each tile give a box around his whole body, and the ball if it is at his feet.\nReply with strict JSON only: {\"boxes\": [one entry per tile, in order: [ymin, xmin, ymax, xmax] in 0..1000 of this whole picture with all its tiles, or null if he is not in that tile]}\"\"\"\n\n\ndef about(words):\n    return '\\nA viewer who saw 6 frames of the whole shot described it so (it may be wrong): \"%s\"' % words if words else \"\"\n\n\ndef columns(k):\n    return {1: 1, 2: 1, 3: 1, 4: 2, 5: 2, 6: 2, 7: 3, 8: 3, 9: 3}.get(k, 4 if k <= 16 else 6)\n\n\ndef grid(tiles, size, across):\n    \"\"\"numbered tiles on one picture\"\"\"\n    out = []\n    for k, p in enumerate(tiles):\n        t = cv2.resize(p, (size[0] - 4, size[1] - 4), interpolation=cv2.INTER_AREA if p.shape[1] > size[0] else cv2.INTER_CUBIC)\n        cv2.rectangle(t, (0, 0), (44, 24), (0, 0, 0), -1)\n        cv2.putText(t, str(k + 1), (5, 19), cv2.FONT_HERSHEY_SIMPLEX, 0.65, (0, 255, 255), 2, cv2.LINE_AA)\n        out.append(cv2.copyMakeBorder(t, 2, 2, 2, 2, cv2.BORDER_CONSTANT, value=(255, 255, 255)))\n    out += [np.zeros_like(out[0])] * (-len(out) % across)\n    return np.vstack([np.hstack(out[j:j + across]) for j in range(0, len(out), across)])\n\n\nimport json\n\n\nimport re\n\n\ndef _spread(n, k):\n    \"\"\"k places spread over 0..n-1, both ends included\"\"\"\n    return sorted({round((n - 1) * i / (k - 1)) for i in range(k)})\n\n\ndef run_boxes(self, frames, words):\n    at = _spread(len(frames), 6)\n    return {\"picture\": WorkflowImageData.copy_and_replace(origin_image_data=frames[0], numpy_image=grid([frames[p].numpy_image for p in at], (960, 540), columns(len(at)))),\n            \"prompt\": BOXES % dict(k=len(at), about=about(words))}\n",
+    "run_function_name": "run_boxes",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "import supervision as sv"
+    ]
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": "KickerFrames",
+   "name": "kicker_frames",
+   "frames": "$inputs.frames",
+   "words": "$inputs.words"
+  }
+ ],
+ "outputs": [
+  {
+   "type": "JsonField",
+   "name": "prompt",
+   "selector": "$steps.kicker_frames.prompt"
+  }
+ ]
+}

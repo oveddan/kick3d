@@ -1,0 +1,10 @@
+# Recorded answers of the golden tests: GitHub folds these away in a review.
+tests/golden/fixtures/** linguist-generated=true
+tests/workflow_fixtures/*.json linguist-generated=true
+
+# Workflow definitions, written by the build.py beside them from the Python blocks.
+pipeline/workflows_run/hosted/*.json linguist-generated=true
+pipeline/workflows_run/local/*.json linguist-generated=true
+pipeline/workflows_local/*.json linguist-generated=true
+pipeline/workflows_hosted/**/kick3d-*.json linguist-generated=true
+experiments/contact/evals/contact/kick3d-*.json linguist-generated=true

@@ -1,0 +1,130 @@
+{
+ "clusters": [
+  {
+   "id": 1,
+   "shots": [
+    0,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "action": "USA #10 (Pulisic) scores a goal with an acrobatic overhead volley inside the penalty area from a right-wing cross."
+  }
+ ],
+ "main_cluster": 1,
+ "main_action": "USA #10 (Pulisic) scores a goal with an acrobatic overhead volley inside the penalty area from a right-wing cross.",
+ "main_shots": [
+  0,
+  7,
+  8,
+  9,
+  10,
+  11
+ ],
+ "shots": {
+  "0": {
+   "kind": "live",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Live broadcast angle showing the cross, acrobatic finish into the net, and start of the celebration."
+  },
+  "1": {
+   "kind": "celebration",
+   "shows_main_action": false,
+   "confidence": 1.0,
+   "reason": "Pulisic (#10) runs to the corner flag and hugs teammates after scoring."
+  },
+  "2": {
+   "kind": "celebration",
+   "shows_main_action": false,
+   "confidence": 1.0,
+   "reason": "Group hug celebration by the USA players near the touchline."
+  },
+  "3": {
+   "kind": "crowd_bench",
+   "shows_main_action": false,
+   "confidence": 1.0,
+   "reason": "USA fans cheering and waving flags in the stands."
+  },
+  "4": {
+   "kind": "other",
+   "shows_main_action": false,
+   "confidence": 0.95,
+   "reason": "Close-up reaction of the opposing goalkeeper in orange after conceding the goal."
+  },
+  "5": {
+   "kind": "celebration",
+   "shows_main_action": false,
+   "confidence": 1.0,
+   "reason": "USA players hugging and celebrating on the pitch."
+  },
+  "6": {
+   "kind": "graphic",
+   "shows_main_action": false,
+   "confidence": 1.0,
+   "reason": "Full-screen USA crest replay transition graphic."
+  },
+  "7": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 0.95,
+   "reason": "Slow-motion replay showing the full build-up and goal from an elevated angle."
+  },
+  "8": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 0.95,
+   "reason": "Wide broadcast angle replay of the build-up, cross, and overhead kick goal."
+  },
+  "9": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Medium slow-motion replay of #10's acrobatic volley looping into the net."
+  },
+  "10": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "In-goal camera replay showing the ball flying past the orange goalkeeper into the net."
+  },
+  "11": {
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "confidence": 1.0,
+   "reason": "Close-up replay isolated on #10 (Pulisic) executing the overhead kick and landing."
+  },
+  "12": {
+   "kind": "celebration",
+   "shows_main_action": false,
+   "confidence": 1.0,
+   "reason": "Slow-motion close-up of the goal celebration hug."
+  },
+  "13": {
+   "kind": "crowd_bench",
+   "shows_main_action": false,
+   "confidence": 1.0,
+   "reason": "Spectators and coaching/VIP box reacting and celebrating in the stands."
+  }
+ },
+ "model": "google/gemini-4-argon",
+ "input": "7d3f8f230d2f",
+ "ranges": {
+  "0": "0-523",
+  "1": "524-879",
+  "2": "880-1204",
+  "3": "1205-1379",
+  "4": "1380-1523",
+  "5": "1524-1845",
+  "6": "1846-1883",
+  "7": "1884-2801",
+  "8": "2802-3356",
+  "9": "3357-3790",
+  "10": "3791-4228",
+  "11": "4229-4584",
+  "12": "4585-4945",
+  "13": "4946-5309"
+ }
+}

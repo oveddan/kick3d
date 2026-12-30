@@ -1,0 +1,95 @@
+{
+ "version": "1.0",
+ "inputs": [
+  {
+   "type": "WorkflowParameter",
+   "name": "path"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "most"
+  }
+ ],
+ "dynamic_blocks_definitions": [
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "VideoPieces",
+    "description": "A video file cut at key frames into pieces a hosted request can take. Nothing is decoded.",
+    "inputs": {
+     "path": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "most": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     }
+    },
+    "outputs": {
+     "pieces": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "list_of_values"
+      ]
+     },
+     "fps": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "float"
+      ]
+     },
+     "frames": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "integer"
+      ]
+     }
+    },
+    "accepts_empty_values": true
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "import base64\n\n\nimport io\n\n\nfrom typing import Any, TypedDict\n\n\nimport cv2\n\n\nimport numpy as np\n\n\nfrom numpy.typing import NDArray\n\n\nFrameNumber = int\n\n\nBlockOutput = dict[str, Any]\n\n\nOVERLAP_PICTURES = 40\n\n\nclass _VideoPackets:\n    \"\"\"The compressed pictures of a video, in the order of the file. Nothing is decoded.\n\n    times: when each is shown. sizes: bytes. key_frames: positions at which decoding can begin.\n    \"\"\"\n\n    def __init__(self, path: str) -> None:\n        \"\"\"path: of the video file.\"\"\"\n        import av\n        with av.open(path) as video:\n            stream = video.streams.video[0]\n            self.pictures_per_second = float(stream.average_rate)\n            picture_facts = [(packet.pts, packet.size, packet.is_keyframe)\n                             for packet in video.demux(stream)\n                             if _holds_picture(packet)]\n        self.times = [time for time, _, _ in picture_facts]\n        self.sizes = [size for _, size, _ in picture_facts]\n        self.key_frames = [\n            position for position, (_, _, is_key_frame) in enumerate(picture_facts) if is_key_frame\n        ]\n        self.number_by_time = {time: number for number, time in enumerate(sorted(self.times))}\n\n    def __len__(self) -> int:\n        \"\"\"How many pictures the video has.\"\"\"\n        return len(self.times)\n\n    def frame_number(self, position: int) -> FrameNumber:\n        \"\"\"Which picture of the video is at this position; past the end, the number of pictures.\"\"\"\n        return self.number_by_time[self.times[position]] if position < len(self) else len(self)\n\n    def end_of_key_stretch(self, key_number: int) -> int:\n        \"\"\"The position after the last picture that needs key frame number `key`.\"\"\"\n        following = key_number + 1\n        return self.key_frames[following] if following < len(self.key_frames) else len(self)\n\n    def end_with_overlap(self, key_number: int) -> int:\n        \"\"\"The same, with the pictures that come along after it.\"\"\"\n        return min(self.end_of_key_stretch(key_number) + OVERLAP_PICTURES, len(self))\n\n    def start_of_piece(self, first_key: int) -> int:\n        \"\"\"The position at which a piece begins: one key frame before its core.\"\"\"\n        return self.key_frames[max(first_key - 1, 0)]\n\n\ndef _holds_picture(packet: Any) -> bool:\n    \"\"\"Whether a packet of the av library holds a picture: the last one of a file is empty.\"\"\"\n    return packet.dts is not None\n\n\ndef run_pieces(self, path: str, most: int) -> BlockOutput:\n    \"\"\"The file cut at key frames into pieces of at most `most` bytes, without decoding it.\n\n    Pieces overlap: each judges only its own core of frames, `core_start` up to `core_end`.\n    \"\"\"\n    packets = _VideoPackets(path)\n    pieces = [\n        _make_piece(path, packets, first_key, last_key)\n        for first_key, last_key in _split_into_cores(packets, most)\n    ]\n    return {\"pieces\": pieces, \"fps\": packets.pictures_per_second, \"frames\": len(packets)}\n\n\ndef _split_into_cores(packets: _VideoPackets, most: int) -> list[tuple[int, int]]:\n    \"\"\"The cores, one after another, each as long as a piece of `most` bytes can judge.\n\n    Each by the numbers of its first and its last key frame.\n    \"\"\"\n    cores, first_key = [], 0\n    while first_key < len(packets.key_frames):\n        last_key = _last_key_that_fits(packets, first_key, most)\n        cores.append((first_key, last_key))\n        first_key = last_key + 1\n    return cores\n\n\ndef _last_key_that_fits(packets: _VideoPackets, first_key: int, most: int) -> int:\n    \"\"\"The last key frame a piece of `most` bytes can judge: always one, however large that is.\"\"\"\n    start = packets.start_of_piece(first_key)\n    for key_number in range(first_key + 1, len(packets.key_frames)):\n        if sum(packets.sizes[start:packets.end_with_overlap(key_number)]) > most:\n            return key_number - 1\n    return len(packets.key_frames) - 1\n\n\ndef _make_piece(path: str, packets: _VideoPackets, first_key: int, last_key: int) -> dict[str, Any]:\n    \"\"\"One piece of the video as text, and which frames it holds and judges.\"\"\"\n    start, stop = packets.start_of_piece(first_key), packets.end_with_overlap(last_key)\n    core_start = packets.frame_number(packets.key_frames[first_key]) if first_key else 0\n    data = _copy_packets(path, start, stop)\n    return dict(\n        video=base64.b64encode(data).decode(),\n        first_frame=packets.frame_number(start),\n        core_start=core_start,\n        core_end=packets.frame_number(packets.end_of_key_stretch(last_key)),\n        fps=packets.pictures_per_second,\n        bytes=len(data),\n        frames=stop - start,\n    )\n\n\ndef _copy_packets(path: str, start: int, stop: int) -> bytes:\n    \"\"\"An MP4 file of the pictures at positions `start` up to `stop` of the video.\"\"\"\n    import av\n    file = io.BytesIO()\n    with av.open(path) as video, av.open(file, \"w\", format=\"mp4\") as piece:\n        source = video.streams.video[0]\n        target = piece.add_stream_from_template(source, opaque=True)\n        pictures = (packet for packet in video.demux(source) if _holds_picture(packet))\n        first_time = None\n        for position, packet in enumerate(pictures):\n            if not start <= position < stop:\n                continue\n            if first_time is None:\n                first_time = packet.pts\n            packet.pts -= first_time  # the piece's own clock begins at its first picture\n            packet.dts -= first_time\n            packet.stream = target\n            piece.mux(packet)\n    return file.getvalue()\n",
+    "run_function_name": "run_pieces",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "from roboflow_workflows.execution_engine.entities.base import WorkflowImageData, ImageParentMetadata"
+    ]
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": "VideoPieces",
+   "name": "step",
+   "path": "$inputs.path",
+   "most": "$inputs.most"
+  }
+ ],
+ "outputs": [
+  {
+   "type": "JsonField",
+   "name": "pieces",
+   "selector": "$steps.step.pieces"
+  },
+  {
+   "type": "JsonField",
+   "name": "fps",
+   "selector": "$steps.step.fps"
+  },
+  {
+   "type": "JsonField",
+   "name": "frames",
+   "selector": "$steps.step.frames"
+  }
+ ]
+}

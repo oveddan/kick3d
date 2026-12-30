@@ -1,0 +1,7532 @@
+{
+ "clip": "Pulisic",
+ "units": "% of his height (H_px of handmarks/score); near = within 6 video frames of contact",
+ "note": "Only one clip has human hand marks. Ronaldo's marks in this project were read by eye by the AI and are not used.",
+ "toes": "not scored: the ViTPose COCO head has no toe or foot points and the usyd-community ports expose only 17",
+ "pictures": 36,
+ "joints_dragged": {
+  "ankle": 2,
+  "knee": 2,
+  "wrist": 3
+ },
+ "main": {
+  "rf_upright": {
+   "ankle/all": {
+    "n": 69,
+    "missed": 0,
+    "pictures": 36,
+    "median": 21.08,
+    "p90": 73.29,
+    "over10": 39,
+    "swaps": 30,
+    "swaps_of": 66,
+    "best_side": {
+     "n": 69,
+     "missed": 0,
+     "pictures": 36,
+     "median": 3.01,
+     "p90": 52.42,
+     "over10": 24
+    }
+   },
+   "ankle/near": {
+    "n": 15,
+    "missed": 0,
+    "pictures": 8,
+    "median": 44.92,
+    "p90": 97.8,
+    "over10": 15,
+    "swaps": 10,
+    "swaps_of": 14,
+    "best_side": {
+     "n": 15,
+     "missed": 0,
+     "pictures": 8,
+     "median": 22.95,
+     "p90": 60.28,
+     "over10": 10
+    }
+   },
+   "ankle/rest": {
+    "n": 54,
+    "missed": 0,
+    "pictures": 28,
+    "median": 5.44,
+    "p90": 65.3,
+    "over10": 24,
+    "swaps": 20,
+    "swaps_of": 52,
+    "best_side": {
+     "n": 54,
+     "missed": 0,
+     "pictures": 28,
+     "median": 2.07,
+     "p90": 38.17,
+     "over10": 14
+    }
+   },
+   "knee/all": {
+    "n": 16,
+    "missed": 0,
+    "pictures": 8,
+    "median": 16.98,
+    "p90": 50.0,
+    "over10": 9,
+    "swaps": 7,
+    "swaps_of": 16,
+    "best_side": {
+     "n": 16,
+     "missed": 0,
+     "pictures": 8,
+     "median": 4.92,
+     "p90": 38.9,
+     "over10": 6
+    }
+   },
+   "knee/near": {
+    "n": 6,
+    "missed": 0,
+    "pictures": 3,
+    "median": 22.17,
+    "p90": 50.0,
+    "over10": 4,
+    "swaps": 2,
+    "swaps_of": 6,
+    "best_side": {
+     "n": 6,
+     "missed": 0,
+     "pictures": 3,
+     "median": 17.39,
+     "p90": 33.65,
+     "over10": 4
+    }
+   },
+   "knee/rest": {
+    "n": 10,
+    "missed": 0,
+    "pictures": 5,
+    "median": 11.75,
+    "p90": 45.14,
+    "over10": 5,
+    "swaps": 5,
+    "swaps_of": 10,
+    "best_side": {
+     "n": 10,
+     "missed": 0,
+     "pictures": 5,
+     "median": 3.93,
+     "p90": 41.41,
+     "over10": 2
+    }
+   },
+   "wrist/all": {
+    "n": 15,
+    "missed": 0,
+    "pictures": 8,
+    "median": 8.99,
+    "p90": 62.31,
+    "over10": 7,
+    "swaps": 5,
+    "swaps_of": 14,
+    "best_side": {
+     "n": 15,
+     "missed": 0,
+     "pictures": 8,
+     "median": 8.0,
+     "p90": 38.16,
+     "over10": 6
+    }
+   },
+   "wrist/near": {
+    "n": 6,
+    "missed": 0,
+    "pictures": 3,
+    "median": 19.17,
+    "p90": 49.36,
+    "over10": 3,
+    "swaps": 1,
+    "swaps_of": 6,
+    "best_side": {
+     "n": 6,
+     "missed": 0,
+     "pictures": 3,
+     "median": 5.79,
+     "p90": 35.56,
+     "over10": 2
+    }
+   },
+   "wrist/rest": {
+    "n": 9,
+    "missed": 0,
+    "pictures": 5,
+    "median": 8.0,
+    "p90": 58.74,
+    "over10": 4,
+    "swaps": 4,
+    "swaps_of": 8,
+    "best_side": {
+     "n": 9,
+     "missed": 0,
+     "pictures": 5,
+     "median": 8.0,
+     "p90": 40.8,
+     "over10": 4
+    }
+   },
+   "kicking_ankle/all": {
+    "n": 35,
+    "missed": 0,
+    "pictures": 35,
+    "median": 29.23,
+    "p90": 91.08,
+    "over10": 20,
+    "swaps": 19,
+    "swaps_of": 33,
+    "best_side": {
+     "n": 35,
+     "missed": 0,
+     "pictures": 35,
+     "median": 3.01,
+     "p90": 60.28,
+     "over10": 15
+    }
+   },
+   "kicking_ankle/near": {
+    "n": 7,
+    "missed": 0,
+    "pictures": 7,
+    "median": 88.39,
+    "p90": 100.33,
+    "over10": 7,
+    "swaps": 7,
+    "swaps_of": 7,
+    "best_side": {
+     "n": 7,
+     "missed": 0,
+     "pictures": 7,
+     "median": 30.68,
+     "p90": 64.44,
+     "over10": 6
+    }
+   },
+   "kicking_ankle/rest": {
+    "n": 28,
+    "missed": 0,
+    "pictures": 28,
+    "median": 4.58,
+    "p90": 61.68,
+    "over10": 13,
+    "swaps": 12,
+    "swaps_of": 26,
+    "best_side": {
+     "n": 28,
+     "missed": 0,
+     "pictures": 28,
+     "median": 1.82,
+     "p90": 52.57,
+     "over10": 9
+    }
+   },
+   "standing_ankle/all": {
+    "n": 34,
+    "missed": 0,
+    "pictures": 34,
+    "median": 18.75,
+    "p90": 66.88,
+    "over10": 19,
+    "swaps": 11,
+    "swaps_of": 33,
+    "best_side": {
+     "n": 34,
+     "missed": 0,
+     "pictures": 34,
+     "median": 2.94,
+     "p90": 27.67,
+     "over10": 9
+    }
+   },
+   "standing_ankle/near": {
+    "n": 8,
+    "missed": 0,
+    "pictures": 8,
+    "median": 34.35,
+    "p90": 74.49,
+    "over10": 8,
+    "swaps": 3,
+    "swaps_of": 7,
+    "best_side": {
+     "n": 8,
+     "missed": 0,
+     "pictures": 8,
+     "median": 7.73,
+     "p90": 35.72,
+     "over10": 4
+    }
+   },
+   "standing_ankle/rest": {
+    "n": 26,
+    "missed": 0,
+    "pictures": 26,
+    "median": 6.85,
+    "p90": 65.32,
+    "over10": 11,
+    "swaps": 8,
+    "swaps_of": 26,
+    "best_side": {
+     "n": 26,
+     "missed": 0,
+     "pictures": 26,
+     "median": 2.22,
+     "p90": 20.55,
+     "over10": 5
+    }
+   }
+  },
+  "rf_best": {
+   "ankle/all": {
+    "n": 69,
+    "missed": 0,
+    "pictures": 36,
+    "median": 5.19,
+    "p90": 66.26,
+    "over10": 30,
+    "swaps": 23,
+    "swaps_of": 66,
+    "best_side": {
+     "n": 69,
+     "missed": 0,
+     "pictures": 36,
+     "median": 2.9,
+     "p90": 33.96,
+     "over10": 19
+    }
+   },
+   "ankle/near": {
+    "n": 15,
+    "missed": 0,
+    "pictures": 8,
+    "median": 40.2,
+    "p90": 97.8,
+    "over10": 13,
+    "swaps": 10,
+    "swaps_of": 14,
+    "best_side": {
+     "n": 15,
+     "missed": 0,
+     "pictures": 8,
+     "median": 14.48,
+     "p90": 60.28,
+     "over10": 8
+    }
+   },
+   "ankle/rest": {
+    "n": 54,
+    "missed": 0,
+    "pictures": 28,
+    "median": 2.22,
+    "p90": 41.37,
+    "over10": 17,
+    "swaps": 13,
+    "swaps_of": 52,
+    "best_side": {
+     "n": 54,
+     "missed": 0,
+     "pictures": 28,
+     "median": 2.02,
+     "p90": 27.03,
+     "over10": 11
+    }
+   },
+   "knee/all": {
+    "n": 16,
+    "missed": 0,
+    "pictures": 8,
+    "median": 16.83,
+    "p90": 50.0,
+    "over10": 9,
+    "swaps": 8,
+    "swaps_of": 16,
+    "best_side": {
+     "n": 16,
+     "missed": 0,
+     "pictures": 8,
+     "median": 4.11,
+     "p90": 33.65,
+     "over10": 6
+    }
+   },
+   "knee/near": {
+    "n": 6,
+    "missed": 0,
+    "pictures": 3,
+    "median": 22.01,
+    "p90": 50.0,
+    "over10": 4,
+    "swaps": 3,
+    "swaps_of": 6,
+    "best_side": {
+     "n": 6,
+     "missed": 0,
+     "pictures": 3,
+     "median": 17.24,
+     "p90": 33.65,
+     "over10": 4
+    }
+   },
+   "knee/rest": {
+    "n": 10,
+    "missed": 0,
+    "pictures": 5,
+    "median": 10.89,
+    "p90": 29.37,
+    "over10": 5,
+    "swaps": 5,
+    "swaps_of": 10,
+    "best_side": {
+     "n": 10,
+     "missed": 0,
+     "pictures": 5,
+     "median": 3.54,
+     "p90": 24.54,
+     "over10": 2
+    }
+   },
+   "wrist/all": {
+    "n": 15,
+    "missed": 0,
+    "pictures": 8,
+    "median": 7.45,
+    "p90": 52.8,
+    "over10": 7,
+    "swaps": 4,
+    "swaps_of": 14,
+    "best_side": {
+     "n": 15,
+     "missed": 0,
+     "pictures": 8,
+     "median": 3.67,
+     "p90": 35.07,
+     "over10": 6
+    }
+   },
+   "wrist/near": {
+    "n": 6,
+    "missed": 0,
+    "pictures": 3,
+    "median": 21.84,
+    "p90": 49.36,
+    "over10": 4,
+    "swaps": 1,
+    "swaps_of": 6,
+    "best_side": {
+     "n": 6,
+     "missed": 0,
+     "pictures": 3,
+     "median": 8.62,
+     "p90": 35.56,
+     "over10": 3
+    }
+   },
+   "wrist/rest": {
+    "n": 9,
+    "missed": 0,
+    "pictures": 5,
+    "median": 3.67,
+    "p90": 36.35,
+    "over10": 3,
+    "swaps": 3,
+    "swaps_of": 8,
+    "best_side": {
+     "n": 9,
+     "missed": 0,
+     "pictures": 5,
+     "median": 3.67,
+     "p90": 18.44,
+     "over10": 3
+    }
+   },
+   "kicking_ankle/all": {
+    "n": 35,
+    "missed": 0,
+    "pictures": 35,
+    "median": 5.19,
+    "p90": 79.45,
+    "over10": 15,
+    "swaps": 14,
+    "swaps_of": 33,
+    "best_side": {
+     "n": 35,
+     "missed": 0,
+     "pictures": 35,
+     "median": 4.06,
+     "p90": 53.0,
+     "over10": 12
+    }
+   },
+   "kicking_ankle/near": {
+    "n": 7,
+    "missed": 0,
+    "pictures": 7,
+    "median": 88.39,
+    "p90": 100.33,
+    "over10": 7,
+    "swaps": 7,
+    "swaps_of": 7,
+    "best_side": {
+     "n": 7,
+     "missed": 0,
+     "pictures": 7,
+     "median": 22.95,
+     "p90": 64.44,
+     "over10": 6
+    }
+   },
+   "kicking_ankle/rest": {
+    "n": 28,
+    "missed": 0,
+    "pictures": 28,
+    "median": 2.68,
+    "p90": 38.28,
+    "over10": 8,
+    "swaps": 7,
+    "swaps_of": 26,
+    "best_side": {
+     "n": 28,
+     "missed": 0,
+     "pictures": 28,
+     "median": 1.96,
+     "p90": 32.19,
+     "over10": 6
+    }
+   },
+   "standing_ankle/all": {
+    "n": 34,
+    "missed": 0,
+    "pictures": 34,
+    "median": 4.94,
+    "p90": 62.18,
+    "over10": 15,
+    "swaps": 9,
+    "swaps_of": 33,
+    "best_side": {
+     "n": 34,
+     "missed": 0,
+     "pictures": 34,
+     "median": 2.54,
+     "p90": 27.5,
+     "over10": 7
+    }
+   },
+   "standing_ankle/near": {
+    "n": 8,
+    "missed": 0,
+    "pictures": 8,
+    "median": 31.38,
+    "p90": 74.49,
+    "over10": 6,
+    "swaps": 3,
+    "swaps_of": 7,
+    "best_side": {
+     "n": 8,
+     "missed": 0,
+     "pictures": 8,
+     "median": 3.09,
+     "p90": 30.07,
+     "over10": 2
+    }
+   },
+   "standing_ankle/rest": {
+    "n": 26,
+    "missed": 0,
+    "pictures": 26,
+    "median": 2.22,
+    "p90": 54.09,
+    "over10": 9,
+    "swaps": 6,
+    "swaps_of": 26,
+    "best_side": {
+     "n": 26,
+     "missed": 0,
+     "pictures": 26,
+     "median": 2.22,
+     "p90": 20.55,
+     "over10": 5
+    }
+   }
+  },
+  "sam3d": {
+   "ankle/all": {
+    "n": 69,
+    "missed": 0,
+    "pictures": 36,
+    "median": 2.41,
+    "p90": 17.58,
+    "over10": 14,
+    "swaps": 8,
+    "swaps_of": 66,
+    "best_side": {
+     "n": 69,
+     "missed": 0,
+     "pictures": 36,
+     "median": 2.2,
+     "p90": 11.53,
+     "over10": 8
+    }
+   },
+   "ankle/near": {
+    "n": 15,
+    "missed": 0,
+    "pictures": 8,
+    "median": 4.42,
+    "p90": 46.63,
+    "over10": 4,
+    "swaps": 2,
+    "swaps_of": 14,
+    "best_side": {
+     "n": 15,
+     "missed": 0,
+     "pictures": 8,
+     "median": 4.42,
+     "p90": 17.18,
+     "over10": 4
+    }
+   },
+   "ankle/rest": {
+    "n": 54,
+    "missed": 0,
+    "pictures": 28,
+    "median": 2.08,
+    "p90": 17.22,
+    "over10": 10,
+    "swaps": 6,
+    "swaps_of": 52,
+    "best_side": {
+     "n": 54,
+     "missed": 0,
+     "pictures": 28,
+     "median": 2.08,
+     "p90": 5.26,
+     "over10": 4
+    }
+   },
+   "knee/all": {
+    "n": 16,
+    "missed": 0,
+    "pictures": 8,
+    "median": 1.91,
+    "p90": 4.0,
+    "over10": 0,
+    "swaps": 0,
+    "swaps_of": 16,
+    "best_side": {
+     "n": 16,
+     "missed": 0,
+     "pictures": 8,
+     "median": 1.91,
+     "p90": 4.0,
+     "over10": 0
+    }
+   },
+   "knee/near": {
+    "n": 6,
+    "missed": 0,
+    "pictures": 3,
+    "median": 2.88,
+    "p90": 4.0,
+    "over10": 0,
+    "swaps": 0,
+    "swaps_of": 6,
+    "best_side": {
+     "n": 6,
+     "missed": 0,
+     "pictures": 3,
+     "median": 2.88,
+     "p90": 4.0,
+     "over10": 0
+    }
+   },
+   "knee/rest": {
+    "n": 10,
+    "missed": 0,
+    "pictures": 5,
+    "median": 1.84,
+    "p90": 3.51,
+    "over10": 0,
+    "swaps": 0,
+    "swaps_of": 10,
+    "best_side": {
+     "n": 10,
+     "missed": 0,
+     "pictures": 5,
+     "median": 1.84,
+     "p90": 3.51,
+     "over10": 0
+    }
+   },
+   "wrist/all": {
+    "n": 15,
+    "missed": 0,
+    "pictures": 8,
+    "median": 2.6,
+    "p90": 7.84,
+    "over10": 0,
+    "swaps": 1,
+    "swaps_of": 14,
+    "best_side": {
+     "n": 15,
+     "missed": 0,
+     "pictures": 8,
+     "median": 2.6,
+     "p90": 7.84,
+     "over10": 0
+    }
+   },
+   "wrist/near": {
+    "n": 6,
+    "missed": 0,
+    "pictures": 3,
+    "median": 2.3,
+    "p90": 6.11,
+    "over10": 0,
+    "swaps": 0,
+    "swaps_of": 6,
+    "best_side": {
+     "n": 6,
+     "missed": 0,
+     "pictures": 3,
+     "median": 2.3,
+     "p90": 6.11,
+     "over10": 0
+    }
+   },
+   "wrist/rest": {
+    "n": 9,
+    "missed": 0,
+    "pictures": 5,
+    "median": 2.94,
+    "p90": 7.72,
+    "over10": 0,
+    "swaps": 1,
+    "swaps_of": 8,
+    "best_side": {
+     "n": 9,
+     "missed": 0,
+     "pictures": 5,
+     "median": 2.94,
+     "p90": 7.72,
+     "over10": 0
+    }
+   },
+   "kicking_ankle/all": {
+    "n": 35,
+    "missed": 0,
+    "pictures": 35,
+    "median": 2.12,
+    "p90": 17.14,
+    "over10": 7,
+    "swaps": 4,
+    "swaps_of": 33,
+    "best_side": {
+     "n": 35,
+     "missed": 0,
+     "pictures": 35,
+     "median": 2.12,
+     "p90": 10.61,
+     "over10": 4
+    }
+   },
+   "kicking_ankle/near": {
+    "n": 7,
+    "missed": 0,
+    "pictures": 7,
+    "median": 3.97,
+    "p90": 33.21,
+    "over10": 2,
+    "swaps": 1,
+    "swaps_of": 7,
+    "best_side": {
+     "n": 7,
+     "missed": 0,
+     "pictures": 7,
+     "median": 3.97,
+     "p90": 13.5,
+     "over10": 2
+    }
+   },
+   "kicking_ankle/rest": {
+    "n": 28,
+    "missed": 0,
+    "pictures": 28,
+    "median": 2.08,
+    "p90": 16.91,
+    "over10": 5,
+    "swaps": 3,
+    "swaps_of": 26,
+    "best_side": {
+     "n": 28,
+     "missed": 0,
+     "pictures": 28,
+     "median": 2.08,
+     "p90": 4.24,
+     "over10": 2
+    }
+   },
+   "standing_ankle/all": {
+    "n": 34,
+    "missed": 0,
+    "pictures": 34,
+    "median": 2.69,
+    "p90": 17.88,
+    "over10": 7,
+    "swaps": 4,
+    "swaps_of": 33,
+    "best_side": {
+     "n": 34,
+     "missed": 0,
+     "pictures": 34,
+     "median": 2.5,
+     "p90": 10.94,
+     "over10": 4
+    }
+   },
+   "standing_ankle/near": {
+    "n": 8,
+    "missed": 0,
+    "pictures": 8,
+    "median": 5.16,
+    "p90": 35.98,
+    "over10": 2,
+    "swaps": 1,
+    "swaps_of": 7,
+    "best_side": {
+     "n": 8,
+     "missed": 0,
+     "pictures": 8,
+     "median": 5.16,
+     "p90": 26.84,
+     "over10": 2
+    }
+   },
+   "standing_ankle/rest": {
+    "n": 26,
+    "missed": 0,
+    "pictures": 26,
+    "median": 2.2,
+    "p90": 16.54,
+    "over10": 5,
+    "swaps": 3,
+    "swaps_of": 26,
+    "best_side": {
+     "n": 26,
+     "missed": 0,
+     "pictures": 26,
+     "median": 2.06,
+     "p90": 5.05,
+     "over10": 2
+    }
+   }
+  },
+  "vit_base": {
+   "ankle/all": {
+    "n": 69,
+    "missed": 0,
+    "pictures": 36,
+    "median": 2.4,
+    "p90": 60.6,
+    "over10": 23,
+    "swaps": 20,
+    "swaps_of": 66,
+    "best_side": {
+     "n": 69,
+     "missed": 0,
+     "pictures": 36,
+     "median": 1.92,
+     "p90": 29.39,
+     "over10": 11
+    }
+   },
+   "ankle/near": {
+    "n": 15,
+    "missed": 0,
+    "pictures": 8,
+    "median": 4.75,
+    "p90": 39.05,
+    "over10": 6,
+    "swaps": 4,
+    "swaps_of": 14,
+    "best_side": {
+     "n": 15,
+     "missed": 0,
+     "pictures": 8,
+     "median": 2.81,
+     "p90": 37.5,
+     "over10": 4
+    }
+   },
+   "ankle/rest": {
+    "n": 54,
+    "missed": 0,
+    "pictures": 28,
+    "median": 1.92,
+    "p90": 62.69,
+    "over10": 17,
+    "swaps": 16,
+    "swaps_of": 52,
+    "best_side": {
+     "n": 54,
+     "missed": 0,
+     "pictures": 28,
+     "median": 1.6,
+     "p90": 23.7,
+     "over10": 7
+    }
+   },
+   "knee/all": {
+    "n": 16,
+    "missed": 0,
+    "pictures": 8,
+    "median": 3.75,
+    "p90": 7.69,
+    "over10": 1,
+    "swaps": 3,
+    "swaps_of": 16,
+    "best_side": {
+     "n": 16,
+     "missed": 0,
+     "pictures": 8,
+     "median": 3.67,
+     "p90": 6.3,
+     "over10": 1
+    }
+   },
+   "knee/near": {
+    "n": 6,
+    "missed": 0,
+    "pictures": 3,
+    "median": 6.4,
+    "p90": 11.61,
+    "over10": 1,
+    "swaps": 2,
+    "swaps_of": 6,
+    "best_side": {
+     "n": 6,
+     "missed": 0,
+     "pictures": 3,
+     "median": 4.85,
+     "p90": 10.53,
+     "over10": 1
+    }
+   },
+   "knee/rest": {
+    "n": 10,
+    "missed": 0,
+    "pictures": 5,
+    "median": 3.53,
+    "p90": 4.44,
+    "over10": 0,
+    "swaps": 1,
+    "swaps_of": 10,
+    "best_side": {
+     "n": 10,
+     "missed": 0,
+     "pictures": 5,
+     "median": 3.53,
+     "p90": 4.44,
+     "over10": 0
+    }
+   },
+   "wrist/all": {
+    "n": 15,
+    "missed": 0,
+    "pictures": 8,
+    "median": 3.35,
+    "p90": 18.72,
+    "over10": 4,
+    "swaps": 2,
+    "swaps_of": 14,
+    "best_side": {
+     "n": 15,
+     "missed": 0,
+     "pictures": 8,
+     "median": 3.35,
+     "p90": 18.59,
+     "over10": 4
+    }
+   },
+   "wrist/near": {
+    "n": 6,
+    "missed": 0,
+    "pictures": 3,
+    "median": 1.39,
+    "p90": 21.04,
+    "over10": 1,
+    "swaps": 0,
+    "swaps_of": 6,
+    "best_side": {
+     "n": 6,
+     "missed": 0,
+     "pictures": 3,
+     "median": 1.39,
+     "p90": 21.04,
+     "over10": 1
+    }
+   },
+   "wrist/rest": {
+    "n": 9,
+    "missed": 0,
+    "pictures": 5,
+    "median": 4.77,
+    "p90": 17.05,
+    "over10": 3,
+    "swaps": 2,
+    "swaps_of": 8,
+    "best_side": {
+     "n": 9,
+     "missed": 0,
+     "pictures": 5,
+     "median": 4.45,
+     "p90": 17.0,
+     "over10": 3
+    }
+   },
+   "kicking_ankle/all": {
+    "n": 35,
+    "missed": 0,
+    "pictures": 35,
+    "median": 1.96,
+    "p90": 64.25,
+    "over10": 13,
+    "swaps": 11,
+    "swaps_of": 33,
+    "best_side": {
+     "n": 35,
+     "missed": 0,
+     "pictures": 35,
+     "median": 1.91,
+     "p90": 26.64,
+     "over10": 7
+    }
+   },
+   "kicking_ankle/near": {
+    "n": 7,
+    "missed": 0,
+    "pictures": 7,
+    "median": 17.4,
+    "p90": 57.26,
+    "over10": 4,
+    "swaps": 3,
+    "swaps_of": 7,
+    "best_side": {
+     "n": 7,
+     "missed": 0,
+     "pictures": 7,
+     "median": 4.75,
+     "p90": 54.83,
+     "over10": 3
+    }
+   },
+   "kicking_ankle/rest": {
+    "n": 28,
+    "missed": 0,
+    "pictures": 28,
+    "median": 1.91,
+    "p90": 62.0,
+    "over10": 9,
+    "swaps": 8,
+    "swaps_of": 26,
+    "best_side": {
+     "n": 28,
+     "missed": 0,
+     "pictures": 28,
+     "median": 1.52,
+     "p90": 23.39,
+     "over10": 4
+    }
+   },
+   "standing_ankle/all": {
+    "n": 34,
+    "missed": 0,
+    "pictures": 34,
+    "median": 2.53,
+    "p90": 55.13,
+    "over10": 10,
+    "swaps": 9,
+    "swaps_of": 33,
+    "best_side": {
+     "n": 34,
+     "missed": 0,
+     "pictures": 34,
+     "median": 2.03,
+     "p90": 29.85,
+     "over10": 4
+    }
+   },
+   "standing_ankle/near": {
+    "n": 8,
+    "missed": 0,
+    "pictures": 8,
+    "median": 3.2,
+    "p90": 37.05,
+    "over10": 2,
+    "swaps": 1,
+    "swaps_of": 7,
+    "best_side": {
+     "n": 8,
+     "missed": 0,
+     "pictures": 8,
+     "median": 2.46,
+     "p90": 15.8,
+     "over10": 1
+    }
+   },
+   "standing_ankle/rest": {
+    "n": 26,
+    "missed": 0,
+    "pictures": 26,
+    "median": 2.35,
+    "p90": 60.56,
+    "over10": 8,
+    "swaps": 8,
+    "swaps_of": 26,
+    "best_side": {
+     "n": 26,
+     "missed": 0,
+     "pictures": 26,
+     "median": 1.77,
+     "p90": 23.59,
+     "over10": 3
+    }
+   }
+  },
+  "vit_base_rot": {
+   "ankle/all": {
+    "n": 69,
+    "missed": 0,
+    "pictures": 36,
+    "median": 2.36,
+    "p90": 46.71,
+    "over10": 18,
+    "swaps": 17,
+    "swaps_of": 66,
+    "best_side": {
+     "n": 69,
+     "missed": 0,
+     "pictures": 36,
+     "median": 1.92,
+     "p90": 4.85,
+     "over10": 5
+    }
+   },
+   "ankle/near": {
+    "n": 15,
+    "missed": 0,
+    "pictures": 8,
+    "median": 3.92,
+    "p90": 80.58,
+    "over10": 6,
+    "swaps": 5,
+    "swaps_of": 14,
+    "best_side": {
+     "n": 15,
+     "missed": 0,
+     "pictures": 8,
+     "median": 3.74,
+     "p90": 35.79,
+     "over10": 5
+    }
+   },
+   "ankle/rest": {
+    "n": 54,
+    "missed": 0,
+    "pictures": 28,
+    "median": 1.94,
+    "p90": 43.56,
+    "over10": 12,
+    "swaps": 12,
+    "swaps_of": 52,
+    "best_side": {
+     "n": 54,
+     "missed": 0,
+     "pictures": 28,
+     "median": 1.61,
+     "p90": 3.48,
+     "over10": 0
+    }
+   },
+   "knee/all": {
+    "n": 16,
+    "missed": 0,
+    "pictures": 8,
+    "median": 4.23,
+    "p90": 35.44,
+    "over10": 3,
+    "swaps": 3,
+    "swaps_of": 16,
+    "best_side": {
+     "n": 16,
+     "missed": 0,
+     "pictures": 8,
+     "median": 3.96,
+     "p90": 11.38,
+     "over10": 2
+    }
+   },
+   "knee/near": {
+    "n": 6,
+    "missed": 0,
+    "pictures": 3,
+    "median": 18.75,
+    "p90": 43.55,
+    "over10": 3,
+    "swaps": 2,
+    "swaps_of": 6,
+    "best_side": {
+     "n": 6,
+     "missed": 0,
+     "pictures": 3,
+     "median": 3.62,
+     "p90": 27.73,
+     "over10": 2
+    }
+   },
+   "knee/rest": {
+    "n": 10,
+    "missed": 0,
+    "pictures": 5,
+    "median": 3.96,
+    "p90": 4.62,
+    "over10": 0,
+    "swaps": 1,
+    "swaps_of": 10,
+    "best_side": {
+     "n": 10,
+     "missed": 0,
+     "pictures": 5,
+     "median": 3.96,
+     "p90": 4.62,
+     "over10": 0
+    }
+   },
+   "wrist/all": {
+    "n": 15,
+    "missed": 0,
+    "pictures": 8,
+    "median": 2.47,
+    "p90": 13.91,
+    "over10": 3,
+    "swaps": 1,
+    "swaps_of": 14,
+    "best_side": {
+     "n": 15,
+     "missed": 0,
+     "pictures": 8,
+     "median": 2.47,
+     "p90": 13.91,
+     "over10": 3
+    }
+   },
+   "wrist/near": {
+    "n": 6,
+    "missed": 0,
+    "pictures": 3,
+    "median": 2.27,
+    "p90": 21.07,
+    "over10": 1,
+    "swaps": 0,
+    "swaps_of": 6,
+    "best_side": {
+     "n": 6,
+     "missed": 0,
+     "pictures": 3,
+     "median": 2.27,
+     "p90": 21.07,
+     "over10": 1
+    }
+   },
+   "wrist/rest": {
+    "n": 9,
+    "missed": 0,
+    "pictures": 5,
+    "median": 3.31,
+    "p90": 12.74,
+    "over10": 2,
+    "swaps": 1,
+    "swaps_of": 8,
+    "best_side": {
+     "n": 9,
+     "missed": 0,
+     "pictures": 5,
+     "median": 3.31,
+     "p90": 12.74,
+     "over10": 2
+    }
+   },
+   "kicking_ankle/all": {
+    "n": 35,
+    "missed": 0,
+    "pictures": 35,
+    "median": 2.26,
+    "p90": 50.38,
+    "over10": 10,
+    "swaps": 10,
+    "swaps_of": 33,
+    "best_side": {
+     "n": 35,
+     "missed": 0,
+     "pictures": 35,
+     "median": 1.67,
+     "p90": 21.25,
+     "over10": 4
+    }
+   },
+   "kicking_ankle/near": {
+    "n": 7,
+    "missed": 0,
+    "pictures": 7,
+    "median": 33.17,
+    "p90": 92.17,
+    "over10": 4,
+    "swaps": 4,
+    "swaps_of": 7,
+    "best_side": {
+     "n": 7,
+     "missed": 0,
+     "pictures": 7,
+     "median": 30.19,
+     "p90": 57.46,
+     "over10": 4
+    }
+   },
+   "kicking_ankle/rest": {
+    "n": 28,
+    "missed": 0,
+    "pictures": 28,
+    "median": 1.94,
+    "p90": 40.95,
+    "over10": 6,
+    "swaps": 6,
+    "swaps_of": 26,
+    "best_side": {
+     "n": 28,
+     "missed": 0,
+     "pictures": 28,
+     "median": 1.46,
+     "p90": 3.8,
+     "over10": 0
+    }
+   },
+   "standing_ankle/all": {
+    "n": 34,
+    "missed": 0,
+    "pictures": 34,
+    "median": 2.4,
+    "p90": 44.4,
+    "over10": 8,
+    "swaps": 7,
+    "swaps_of": 33,
+    "best_side": {
+     "n": 34,
+     "missed": 0,
+     "pictures": 34,
+     "median": 2.21,
+     "p90": 3.86,
+     "over10": 1
+    }
+   },
+   "standing_ankle/near": {
+    "n": 8,
+    "missed": 0,
+    "pictures": 8,
+    "median": 3.83,
+    "p90": 34.36,
+    "over10": 2,
+    "swaps": 1,
+    "swaps_of": 7,
+    "best_side": {
+     "n": 8,
+     "missed": 0,
+     "pictures": 8,
+     "median": 3.39,
+     "p90": 9.4,
+     "over10": 1
+    }
+   },
+   "standing_ankle/rest": {
+    "n": 26,
+    "missed": 0,
+    "pictures": 26,
+    "median": 2.1,
+    "p90": 43.06,
+    "over10": 6,
+    "swaps": 6,
+    "swaps_of": 26,
+    "best_side": {
+     "n": 26,
+     "missed": 0,
+     "pictures": 26,
+     "median": 1.85,
+     "p90": 3.15,
+     "over10": 0
+    }
+   }
+  },
+  "vit_base_pickconf": {
+   "ankle/all": {
+    "n": 69,
+    "missed": 0,
+    "pictures": 36,
+    "median": 2.26,
+    "p90": 41.35,
+    "over10": 16,
+    "swaps": 14,
+    "swaps_of": 66,
+    "best_side": {
+     "n": 69,
+     "missed": 0,
+     "pictures": 36,
+     "median": 1.92,
+     "p90": 5.78,
+     "over10": 6
+    }
+   },
+   "ankle/near": {
+    "n": 15,
+    "missed": 0,
+    "pictures": 8,
+    "median": 3.74,
+    "p90": 39.05,
+    "over10": 5,
+    "swaps": 4,
+    "swaps_of": 14,
+    "best_side": {
+     "n": 15,
+     "missed": 0,
+     "pictures": 8,
+     "median": 2.58,
+     "p90": 37.5,
+     "over10": 3
+    }
+   },
+   "ankle/rest": {
+    "n": 54,
+    "missed": 0,
+    "pictures": 28,
+    "median": 1.92,
+    "p90": 43.56,
+    "over10": 11,
+    "swaps": 10,
+    "swaps_of": 52,
+    "best_side": {
+     "n": 54,
+     "missed": 0,
+     "pictures": 28,
+     "median": 1.64,
+     "p90": 4.08,
+     "over10": 3
+    }
+   },
+   "knee/all": {
+    "n": 16,
+    "missed": 0,
+    "pictures": 8,
+    "median": 4.23,
+    "p90": 7.69,
+    "over10": 1,
+    "swaps": 3,
+    "swaps_of": 16,
+    "best_side": {
+     "n": 16,
+     "missed": 0,
+     "pictures": 8,
+     "median": 3.96,
+     "p90": 6.3,
+     "over10": 1
+    }
+   },
+   "knee/near": {
+    "n": 6,
+    "missed": 0,
+    "pictures": 3,
+    "median": 6.4,
+    "p90": 11.61,
+    "over10": 1,
+    "swaps": 2,
+    "swaps_of": 6,
+    "best_side": {
+     "n": 6,
+     "missed": 0,
+     "pictures": 3,
+     "median": 4.85,
+     "p90": 10.53,
+     "over10": 1
+    }
+   },
+   "knee/rest": {
+    "n": 10,
+    "missed": 0,
+    "pictures": 5,
+    "median": 3.96,
+    "p90": 4.62,
+    "over10": 0,
+    "swaps": 1,
+    "swaps_of": 10,
+    "best_side": {
+     "n": 10,
+     "missed": 0,
+     "pictures": 5,
+     "median": 3.96,
+     "p90": 4.62,
+     "over10": 0
+    }
+   },
+   "wrist/all": {
+    "n": 15,
+    "missed": 0,
+    "pictures": 8,
+    "median": 2.47,
+    "p90": 13.91,
+    "over10": 3,
+    "swaps": 1,
+    "swaps_of": 14,
+    "best_side": {
+     "n": 15,
+     "missed": 0,
+     "pictures": 8,
+     "median": 2.47,
+     "p90": 13.91,
+     "over10": 3
+    }
+   },
+   "wrist/near": {
+    "n": 6,
+    "missed": 0,
+    "pictures": 3,
+    "median": 1.39,
+    "p90": 21.04,
+    "over10": 1,
+    "swaps": 0,
+    "swaps_of": 6,
+    "best_side": {
+     "n": 6,
+     "missed": 0,
+     "pictures": 3,
+     "median": 1.39,
+     "p90": 21.04,
+     "over10": 1
+    }
+   },
+   "wrist/rest": {
+    "n": 9,
+    "missed": 0,
+    "pictures": 5,
+    "median": 3.31,
+    "p90": 12.74,
+    "over10": 2,
+    "swaps": 1,
+    "swaps_of": 8,
+    "best_side": {
+     "n": 9,
+     "missed": 0,
+     "pictures": 5,
+     "median": 3.31,
+     "p90": 12.74,
+     "over10": 2
+    }
+   },
+   "kicking_ankle/all": {
+    "n": 35,
+    "missed": 0,
+    "pictures": 35,
+    "median": 2.03,
+    "p90": 42.1,
+    "over10": 9,
+    "swaps": 8,
+    "swaps_of": 33,
+    "best_side": {
+     "n": 35,
+     "missed": 0,
+     "pictures": 35,
+     "median": 1.71,
+     "p90": 17.04,
+     "over10": 4
+    }
+   },
+   "kicking_ankle/near": {
+    "n": 7,
+    "missed": 0,
+    "pictures": 7,
+    "median": 4.75,
+    "p90": 57.26,
+    "over10": 3,
+    "swaps": 3,
+    "swaps_of": 7,
+    "best_side": {
+     "n": 7,
+     "missed": 0,
+     "pictures": 7,
+     "median": 2.81,
+     "p90": 54.83,
+     "over10": 2
+    }
+   },
+   "kicking_ankle/rest": {
+    "n": 28,
+    "missed": 0,
+    "pictures": 28,
+    "median": 1.94,
+    "p90": 39.77,
+    "over10": 6,
+    "swaps": 5,
+    "swaps_of": 26,
+    "best_side": {
+     "n": 28,
+     "missed": 0,
+     "pictures": 28,
+     "median": 1.52,
+     "p90": 5.27,
+     "over10": 2
+    }
+   },
+   "standing_ankle/all": {
+    "n": 34,
+    "missed": 0,
+    "pictures": 34,
+    "median": 2.31,
+    "p90": 40.18,
+    "over10": 7,
+    "swaps": 6,
+    "swaps_of": 33,
+    "best_side": {
+     "n": 34,
+     "missed": 0,
+     "pictures": 34,
+     "median": 1.96,
+     "p90": 4.44,
+     "over10": 2
+    }
+   },
+   "standing_ankle/near": {
+    "n": 8,
+    "missed": 0,
+    "pictures": 8,
+    "median": 3.18,
+    "p90": 37.05,
+    "over10": 2,
+    "swaps": 1,
+    "swaps_of": 7,
+    "best_side": {
+     "n": 8,
+     "missed": 0,
+     "pictures": 8,
+     "median": 2.46,
+     "p90": 15.8,
+     "over10": 1
+    }
+   },
+   "standing_ankle/rest": {
+    "n": 26,
+    "missed": 0,
+    "pictures": 26,
+    "median": 1.85,
+    "p90": 43.06,
+    "over10": 5,
+    "swaps": 5,
+    "swaps_of": 26,
+    "best_side": {
+     "n": 26,
+     "missed": 0,
+     "pictures": 26,
+     "median": 1.78,
+     "p90": 3.25,
+     "over10": 1
+    }
+   }
+  },
+  "vit_huge": {
+   "ankle/all": {
+    "n": 69,
+    "missed": 0,
+    "pictures": 36,
+    "median": 1.52,
+    "p90": 45.68,
+    "over10": 12,
+    "swaps": 12,
+    "swaps_of": 66,
+    "best_side": {
+     "n": 69,
+     "missed": 0,
+     "pictures": 36,
+     "median": 1.45,
+     "p90": 2.97,
+     "over10": 0
+    }
+   },
+   "ankle/near": {
+    "n": 15,
+    "missed": 0,
+    "pictures": 8,
+    "median": 2.26,
+    "p90": 58.66,
+    "over10": 2,
+    "swaps": 2,
+    "swaps_of": 14,
+    "best_side": {
+     "n": 15,
+     "missed": 0,
+     "pictures": 8,
+     "median": 2.15,
+     "p90": 3.87,
+     "over10": 0
+    }
+   },
+   "ankle/rest": {
+    "n": 54,
+    "missed": 0,
+    "pictures": 28,
+    "median": 1.47,
+    "p90": 42.65,
+    "over10": 10,
+    "swaps": 10,
+    "swaps_of": 52,
+    "best_side": {
+     "n": 54,
+     "missed": 0,
+     "pictures": 28,
+     "median": 1.32,
+     "p90": 2.19,
+     "over10": 0
+    }
+   },
+   "knee/all": {
+    "n": 16,
+    "missed": 0,
+    "pictures": 8,
+    "median": 3.59,
+    "p90": 4.28,
+    "over10": 0,
+    "swaps": 0,
+    "swaps_of": 16,
+    "best_side": {
+     "n": 16,
+     "missed": 0,
+     "pictures": 8,
+     "median": 3.59,
+     "p90": 4.28,
+     "over10": 0
+    }
+   },
+   "knee/near": {
+    "n": 6,
+    "missed": 0,
+    "pictures": 3,
+    "median": 4.06,
+    "p90": 4.82,
+    "over10": 0,
+    "swaps": 0,
+    "swaps_of": 6,
+    "best_side": {
+     "n": 6,
+     "missed": 0,
+     "pictures": 3,
+     "median": 4.06,
+     "p90": 4.82,
+     "over10": 0
+    }
+   },
+   "knee/rest": {
+    "n": 10,
+    "missed": 0,
+    "pictures": 5,
+    "median": 3.45,
+    "p90": 4.07,
+    "over10": 0,
+    "swaps": 0,
+    "swaps_of": 10,
+    "best_side": {
+     "n": 10,
+     "missed": 0,
+     "pictures": 5,
+     "median": 3.45,
+     "p90": 4.07,
+     "over10": 0
+    }
+   },
+   "wrist/all": {
+    "n": 15,
+    "missed": 0,
+    "pictures": 8,
+    "median": 1.78,
+    "p90": 8.56,
+    "over10": 1,
+    "swaps": 1,
+    "swaps_of": 14,
+    "best_side": {
+     "n": 15,
+     "missed": 0,
+     "pictures": 8,
+     "median": 1.78,
+     "p90": 8.56,
+     "over10": 1
+    }
+   },
+   "wrist/near": {
+    "n": 6,
+    "missed": 0,
+    "pictures": 3,
+    "median": 1.52,
+    "p90": 5.02,
+    "over10": 0,
+    "swaps": 0,
+    "swaps_of": 6,
+    "best_side": {
+     "n": 6,
+     "missed": 0,
+     "pictures": 3,
+     "median": 1.52,
+     "p90": 5.02,
+     "over10": 0
+    }
+   },
+   "wrist/rest": {
+    "n": 9,
+    "missed": 0,
+    "pictures": 5,
+    "median": 1.83,
+    "p90": 9.69,
+    "over10": 1,
+    "swaps": 1,
+    "swaps_of": 8,
+    "best_side": {
+     "n": 9,
+     "missed": 0,
+     "pictures": 5,
+     "median": 1.83,
+     "p90": 9.69,
+     "over10": 1
+    }
+   },
+   "kicking_ankle/all": {
+    "n": 35,
+    "missed": 0,
+    "pictures": 35,
+    "median": 1.67,
+    "p90": 41.11,
+    "over10": 6,
+    "swaps": 6,
+    "swaps_of": 33,
+    "best_side": {
+     "n": 35,
+     "missed": 0,
+     "pictures": 35,
+     "median": 1.5,
+     "p90": 3.03,
+     "over10": 0
+    }
+   },
+   "kicking_ankle/near": {
+    "n": 7,
+    "missed": 0,
+    "pictures": 7,
+    "median": 3.11,
+    "p90": 41.04,
+    "over10": 1,
+    "swaps": 1,
+    "swaps_of": 7,
+    "best_side": {
+     "n": 7,
+     "missed": 0,
+     "pictures": 7,
+     "median": 2.75,
+     "p90": 4.37,
+     "over10": 0
+    }
+   },
+   "kicking_ankle/rest": {
+    "n": 28,
+    "missed": 0,
+    "pictures": 28,
+    "median": 1.5,
+    "p90": 37.77,
+    "over10": 5,
+    "swaps": 5,
+    "swaps_of": 26,
+    "best_side": {
+     "n": 28,
+     "missed": 0,
+     "pictures": 28,
+     "median": 1.21,
+     "p90": 2.41,
+     "over10": 0
+    }
+   },
+   "standing_ankle/all": {
+    "n": 34,
+    "missed": 0,
+    "pictures": 34,
+    "median": 1.39,
+    "p90": 43.05,
+    "over10": 6,
+    "swaps": 6,
+    "swaps_of": 33,
+    "best_side": {
+     "n": 34,
+     "missed": 0,
+     "pictures": 34,
+     "median": 1.34,
+     "p90": 2.24,
+     "over10": 0
+    }
+   },
+   "standing_ankle/near": {
+    "n": 8,
+    "missed": 0,
+    "pictures": 8,
+    "median": 1.48,
+    "p90": 31.06,
+    "over10": 1,
+    "swaps": 1,
+    "swaps_of": 7,
+    "best_side": {
+     "n": 8,
+     "missed": 0,
+     "pictures": 8,
+     "median": 1.48,
+     "p90": 3.46,
+     "over10": 0
+    }
+   },
+   "standing_ankle/rest": {
+    "n": 26,
+    "missed": 0,
+    "pictures": 26,
+    "median": 1.39,
+    "p90": 41.0,
+    "over10": 5,
+    "swaps": 5,
+    "swaps_of": 26,
+    "best_side": {
+     "n": 26,
+     "missed": 0,
+     "pictures": 26,
+     "median": 1.34,
+     "p90": 1.99,
+     "over10": 0
+    }
+   }
+  },
+  "vit_huge_rot": {
+   "ankle/all": {
+    "n": 69,
+    "missed": 0,
+    "pictures": 36,
+    "median": 1.52,
+    "p90": 18.48,
+    "over10": 9,
+    "swaps": 9,
+    "swaps_of": 66,
+    "best_side": {
+     "n": 69,
+     "missed": 0,
+     "pictures": 36,
+     "median": 1.44,
+     "p90": 3.42,
+     "over10": 1
+    }
+   },
+   "ankle/near": {
+    "n": 15,
+    "missed": 0,
+    "pictures": 8,
+    "median": 3.69,
+    "p90": 37.71,
+    "over10": 3,
+    "swaps": 3,
+    "swaps_of": 14,
+    "best_side": {
+     "n": 15,
+     "missed": 0,
+     "pictures": 8,
+     "median": 2.83,
+     "p90": 5.3,
+     "over10": 1
+    }
+   },
+   "ankle/rest": {
+    "n": 54,
+    "missed": 0,
+    "pictures": 28,
+    "median": 1.41,
+    "p90": 10.09,
+    "over10": 6,
+    "swaps": 6,
+    "swaps_of": 52,
+    "best_side": {
+     "n": 54,
+     "missed": 0,
+     "pictures": 28,
+     "median": 1.37,
+     "p90": 2.09,
+     "over10": 0
+    }
+   },
+   "knee/all": {
+    "n": 16,
+    "missed": 0,
+    "pictures": 8,
+    "median": 4.11,
+    "p90": 12.79,
+    "over10": 2,
+    "swaps": 2,
+    "swaps_of": 16,
+    "best_side": {
+     "n": 16,
+     "missed": 0,
+     "pictures": 8,
+     "median": 3.77,
+     "p90": 13.87,
+     "over10": 3
+    }
+   },
+   "knee/near": {
+    "n": 6,
+    "missed": 0,
+    "pictures": 3,
+    "median": 7.78,
+    "p90": 32.98,
+    "over10": 2,
+    "swaps": 2,
+    "swaps_of": 6,
+    "best_side": {
+     "n": 6,
+     "missed": 0,
+     "pictures": 3,
+     "median": 8.18,
+     "p90": 32.39,
+     "over10": 3
+    }
+   },
+   "knee/rest": {
+    "n": 10,
+    "missed": 0,
+    "pictures": 5,
+    "median": 3.45,
+    "p90": 4.56,
+    "over10": 0,
+    "swaps": 0,
+    "swaps_of": 10,
+    "best_side": {
+     "n": 10,
+     "missed": 0,
+     "pictures": 5,
+     "median": 3.45,
+     "p90": 4.56,
+     "over10": 0
+    }
+   },
+   "wrist/all": {
+    "n": 15,
+    "missed": 0,
+    "pictures": 8,
+    "median": 1.4,
+    "p90": 10.09,
+    "over10": 2,
+    "swaps": 1,
+    "swaps_of": 14,
+    "best_side": {
+     "n": 15,
+     "missed": 0,
+     "pictures": 8,
+     "median": 1.4,
+     "p90": 10.09,
+     "over10": 2
+    }
+   },
+   "wrist/near": {
+    "n": 6,
+    "missed": 0,
+    "pictures": 3,
+    "median": 1.13,
+    "p90": 20.15,
+    "over10": 1,
+    "swaps": 0,
+    "swaps_of": 6,
+    "best_side": {
+     "n": 6,
+     "missed": 0,
+     "pictures": 3,
+     "median": 1.13,
+     "p90": 20.15,
+     "over10": 1
+    }
+   },
+   "wrist/rest": {
+    "n": 9,
+    "missed": 0,
+    "pictures": 5,
+    "median": 1.63,
+    "p90": 9.68,
+    "over10": 1,
+    "swaps": 1,
+    "swaps_of": 8,
+    "best_side": {
+     "n": 9,
+     "missed": 0,
+     "pictures": 5,
+     "median": 1.63,
+     "p90": 9.68,
+     "over10": 1
+    }
+   },
+   "kicking_ankle/all": {
+    "n": 35,
+    "missed": 0,
+    "pictures": 35,
+    "median": 1.49,
+    "p90": 28.07,
+    "over10": 5,
+    "swaps": 5,
+    "swaps_of": 33,
+    "best_side": {
+     "n": 35,
+     "missed": 0,
+     "pictures": 35,
+     "median": 1.41,
+     "p90": 3.29,
+     "over10": 1
+    }
+   },
+   "kicking_ankle/near": {
+    "n": 7,
+    "missed": 0,
+    "pictures": 7,
+    "median": 4.96,
+    "p90": 55.45,
+    "over10": 2,
+    "swaps": 2,
+    "swaps_of": 7,
+    "best_side": {
+     "n": 7,
+     "missed": 0,
+     "pictures": 7,
+     "median": 3.59,
+     "p90": 36.17,
+     "over10": 1
+    }
+   },
+   "kicking_ankle/rest": {
+    "n": 28,
+    "missed": 0,
+    "pictures": 28,
+    "median": 1.36,
+    "p90": 5.68,
+    "over10": 3,
+    "swaps": 3,
+    "swaps_of": 26,
+    "best_side": {
+     "n": 28,
+     "missed": 0,
+     "pictures": 28,
+     "median": 1.1,
+     "p90": 1.98,
+     "over10": 0
+    }
+   },
+   "standing_ankle/all": {
+    "n": 34,
+    "missed": 0,
+    "pictures": 34,
+    "median": 1.63,
+    "p90": 10.29,
+    "over10": 4,
+    "swaps": 4,
+    "swaps_of": 33,
+    "best_side": {
+     "n": 34,
+     "missed": 0,
+     "pictures": 34,
+     "median": 1.5,
+     "p90": 3.24,
+     "over10": 0
+    }
+   },
+   "standing_ankle/near": {
+    "n": 8,
+    "missed": 0,
+    "pictures": 8,
+    "median": 2.66,
+    "p90": 14.16,
+    "over10": 1,
+    "swaps": 1,
+    "swaps_of": 7,
+    "best_side": {
+     "n": 8,
+     "missed": 0,
+     "pictures": 8,
+     "median": 2.01,
+     "p90": 3.96,
+     "over10": 0
+    }
+   },
+   "standing_ankle/rest": {
+    "n": 26,
+    "missed": 0,
+    "pictures": 26,
+    "median": 1.54,
+    "p90": 8.17,
+    "over10": 3,
+    "swaps": 3,
+    "swaps_of": 26,
+    "best_side": {
+     "n": 26,
+     "missed": 0,
+     "pictures": 26,
+     "median": 1.42,
+     "p90": 2.16,
+     "over10": 0
+    }
+   }
+  },
+  "vit_huge_pickconf": {
+   "ankle/all": {
+    "n": 69,
+    "missed": 0,
+    "pictures": 36,
+    "median": 1.5,
+    "p90": 13.12,
+    "over10": 8,
+    "swaps": 8,
+    "swaps_of": 66,
+    "best_side": {
+     "n": 69,
+     "missed": 0,
+     "pictures": 36,
+     "median": 1.45,
+     "p90": 2.8,
+     "over10": 0
+    }
+   },
+   "ankle/near": {
+    "n": 15,
+    "missed": 0,
+    "pictures": 8,
+    "median": 2.75,
+    "p90": 58.66,
+    "over10": 2,
+    "swaps": 2,
+    "swaps_of": 14,
+    "best_side": {
+     "n": 15,
+     "missed": 0,
+     "pictures": 8,
+     "median": 2.26,
+     "p90": 4.0,
+     "over10": 0
+    }
+   },
+   "ankle/rest": {
+    "n": 54,
+    "missed": 0,
+    "pictures": 28,
+    "median": 1.4,
+    "p90": 10.17,
+    "over10": 6,
+    "swaps": 6,
+    "swaps_of": 52,
+    "best_side": {
+     "n": 54,
+     "missed": 0,
+     "pictures": 28,
+     "median": 1.36,
+     "p90": 2.0,
+     "over10": 0
+    }
+   },
+   "knee/all": {
+    "n": 16,
+    "missed": 0,
+    "pictures": 8,
+    "median": 3.59,
+    "p90": 4.74,
+    "over10": 0,
+    "swaps": 0,
+    "swaps_of": 16,
+    "best_side": {
+     "n": 16,
+     "missed": 0,
+     "pictures": 8,
+     "median": 3.59,
+     "p90": 4.74,
+     "over10": 0
+    }
+   },
+   "knee/near": {
+    "n": 6,
+    "missed": 0,
+    "pictures": 3,
+    "median": 4.06,
+    "p90": 4.82,
+    "over10": 0,
+    "swaps": 0,
+    "swaps_of": 6,
+    "best_side": {
+     "n": 6,
+     "missed": 0,
+     "pictures": 3,
+     "median": 4.06,
+     "p90": 4.82,
+     "over10": 0
+    }
+   },
+   "knee/rest": {
+    "n": 10,
+    "missed": 0,
+    "pictures": 5,
+    "median": 3.45,
+    "p90": 4.24,
+    "over10": 0,
+    "swaps": 0,
+    "swaps_of": 10,
+    "best_side": {
+     "n": 10,
+     "missed": 0,
+     "pictures": 5,
+     "median": 3.45,
+     "p90": 4.24,
+     "over10": 0
+    }
+   },
+   "wrist/all": {
+    "n": 15,
+    "missed": 0,
+    "pictures": 8,
+    "median": 1.78,
+    "p90": 8.56,
+    "over10": 1,
+    "swaps": 1,
+    "swaps_of": 14,
+    "best_side": {
+     "n": 15,
+     "missed": 0,
+     "pictures": 8,
+     "median": 1.78,
+     "p90": 8.56,
+     "over10": 1
+    }
+   },
+   "wrist/near": {
+    "n": 6,
+    "missed": 0,
+    "pictures": 3,
+    "median": 1.52,
+    "p90": 5.02,
+    "over10": 0,
+    "swaps": 0,
+    "swaps_of": 6,
+    "best_side": {
+     "n": 6,
+     "missed": 0,
+     "pictures": 3,
+     "median": 1.52,
+     "p90": 5.02,
+     "over10": 0
+    }
+   },
+   "wrist/rest": {
+    "n": 9,
+    "missed": 0,
+    "pictures": 5,
+    "median": 1.83,
+    "p90": 9.68,
+    "over10": 1,
+    "swaps": 1,
+    "swaps_of": 8,
+    "best_side": {
+     "n": 9,
+     "missed": 0,
+     "pictures": 5,
+     "median": 1.83,
+     "p90": 9.68,
+     "over10": 1
+    }
+   },
+   "kicking_ankle/all": {
+    "n": 35,
+    "missed": 0,
+    "pictures": 35,
+    "median": 1.58,
+    "p90": 10.06,
+    "over10": 4,
+    "swaps": 4,
+    "swaps_of": 33,
+    "best_side": {
+     "n": 35,
+     "missed": 0,
+     "pictures": 35,
+     "median": 1.52,
+     "p90": 2.77,
+     "over10": 0
+    }
+   },
+   "kicking_ankle/near": {
+    "n": 7,
+    "missed": 0,
+    "pictures": 7,
+    "median": 2.83,
+    "p90": 41.04,
+    "over10": 1,
+    "swaps": 1,
+    "swaps_of": 7,
+    "best_side": {
+     "n": 7,
+     "missed": 0,
+     "pictures": 7,
+     "median": 2.75,
+     "p90": 4.37,
+     "over10": 0
+    }
+   },
+   "kicking_ankle/rest": {
+    "n": 28,
+    "missed": 0,
+    "pictures": 28,
+    "median": 1.43,
+    "p90": 5.5,
+    "over10": 3,
+    "swaps": 3,
+    "swaps_of": 26,
+    "best_side": {
+     "n": 28,
+     "missed": 0,
+     "pictures": 28,
+     "median": 1.36,
+     "p90": 2.05,
+     "over10": 0
+    }
+   },
+   "standing_ankle/all": {
+    "n": 34,
+    "missed": 0,
+    "pictures": 34,
+    "median": 1.42,
+    "p90": 10.48,
+    "over10": 4,
+    "swaps": 4,
+    "swaps_of": 33,
+    "best_side": {
+     "n": 34,
+     "missed": 0,
+     "pictures": 34,
+     "median": 1.39,
+     "p90": 2.92,
+     "over10": 0
+    }
+   },
+   "standing_ankle/near": {
+    "n": 8,
+    "missed": 0,
+    "pictures": 8,
+    "median": 2.02,
+    "p90": 31.06,
+    "over10": 1,
+    "swaps": 1,
+    "swaps_of": 7,
+    "best_side": {
+     "n": 8,
+     "missed": 0,
+     "pictures": 8,
+     "median": 2.02,
+     "p90": 3.96,
+     "over10": 0
+    }
+   },
+   "standing_ankle/rest": {
+    "n": 26,
+    "missed": 0,
+    "pictures": 26,
+    "median": 1.39,
+    "p90": 8.31,
+    "over10": 3,
+    "swaps": 3,
+    "swaps_of": 26,
+    "best_side": {
+     "n": 26,
+     "missed": 0,
+     "pictures": 26,
+     "median": 1.36,
+     "p90": 1.94,
+     "over10": 0
+    }
+   }
+  }
+ },
+ "per_view": {
+  "rf_upright": {
+   "ankle/live": {
+    "n": 22,
+    "missed": 0,
+    "pictures": 12,
+    "median": 13.77,
+    "p90": 74.97,
+    "over10": 11,
+    "swaps": 9,
+    "swaps_of": 20,
+    "best_side": {
+     "n": 22,
+     "missed": 0,
+     "pictures": 12,
+     "median": 6.52,
+     "p90": 53.44,
+     "over10": 9
+    }
+   },
+   "ankle/side": {
+    "n": 23,
+    "missed": 0,
+    "pictures": 12,
+    "median": 44.92,
+    "p90": 71.35,
+    "over10": 17,
+    "swaps": 15,
+    "swaps_of": 22,
+    "best_side": {
+     "n": 23,
+     "missed": 0,
+     "pictures": 12,
+     "median": 2.47,
+     "p90": 22.39,
+     "over10": 5
+    }
+   },
+   "ankle/front": {
+    "n": 24,
+    "missed": 0,
+    "pictures": 12,
+    "median": 9.53,
+    "p90": 62.52,
+    "over10": 11,
+    "swaps": 6,
+    "swaps_of": 24,
+    "best_side": {
+     "n": 24,
+     "missed": 0,
+     "pictures": 12,
+     "median": 3.99,
+     "p90": 50.44,
+     "over10": 10
+    }
+   }
+  },
+  "rf_best": {
+   "ankle/live": {
+    "n": 22,
+    "missed": 0,
+    "pictures": 12,
+    "median": 6.31,
+    "p90": 67.07,
+    "over10": 10,
+    "swaps": 9,
+    "swaps_of": 20,
+    "best_side": {
+     "n": 22,
+     "missed": 0,
+     "pictures": 12,
+     "median": 6.31,
+     "p90": 50.1,
+     "over10": 8
+    }
+   },
+   "ankle/side": {
+    "n": 23,
+    "missed": 0,
+    "pictures": 12,
+    "median": 4.32,
+    "p90": 58.84,
+    "over10": 9,
+    "swaps": 7,
+    "swaps_of": 22,
+    "best_side": {
+     "n": 23,
+     "missed": 0,
+     "pictures": 12,
+     "median": 2.31,
+     "p90": 23.25,
+     "over10": 4
+    }
+   },
+   "ankle/front": {
+    "n": 24,
+    "missed": 0,
+    "pictures": 12,
+    "median": 7.11,
+    "p90": 41.92,
+    "over10": 11,
+    "swaps": 7,
+    "swaps_of": 24,
+    "best_side": {
+     "n": 24,
+     "missed": 0,
+     "pictures": 12,
+     "median": 2.51,
+     "p90": 38.17,
+     "over10": 7
+    }
+   }
+  },
+  "sam3d": {
+   "ankle/live": {
+    "n": 22,
+    "missed": 0,
+    "pictures": 12,
+    "median": 2.42,
+    "p90": 17.35,
+    "over10": 4,
+    "swaps": 2,
+    "swaps_of": 20,
+    "best_side": {
+     "n": 22,
+     "missed": 0,
+     "pictures": 12,
+     "median": 2.3,
+     "p90": 7.23,
+     "over10": 2
+    }
+   },
+   "ankle/side": {
+    "n": 23,
+    "missed": 0,
+    "pictures": 12,
+    "median": 2.12,
+    "p90": 45.77,
+    "over10": 6,
+    "swaps": 6,
+    "swaps_of": 22,
+    "best_side": {
+     "n": 23,
+     "missed": 0,
+     "pictures": 12,
+     "median": 2.12,
+     "p90": 5.37,
+     "over10": 2
+    }
+   },
+   "ankle/front": {
+    "n": 24,
+    "missed": 0,
+    "pictures": 12,
+    "median": 2.28,
+    "p90": 12.14,
+    "over10": 4,
+    "swaps": 0,
+    "swaps_of": 24,
+    "best_side": {
+     "n": 24,
+     "missed": 0,
+     "pictures": 12,
+     "median": 2.28,
+     "p90": 12.14,
+     "over10": 4
+    }
+   }
+  },
+  "vit_base": {
+   "ankle/live": {
+    "n": 22,
+    "missed": 0,
+    "pictures": 12,
+    "median": 2.09,
+    "p90": 47.18,
+    "over10": 7,
+    "swaps": 5,
+    "swaps_of": 20,
+    "best_side": {
+     "n": 22,
+     "missed": 0,
+     "pictures": 12,
+     "median": 1.77,
+     "p90": 26.39,
+     "over10": 3
+    }
+   },
+   "ankle/side": {
+    "n": 23,
+    "missed": 0,
+    "pictures": 12,
+    "median": 7.47,
+    "p90": 66.58,
+    "over10": 10,
+    "swaps": 11,
+    "swaps_of": 22,
+    "best_side": {
+     "n": 23,
+     "missed": 0,
+     "pictures": 12,
+     "median": 2.01,
+     "p90": 5.89,
+     "over10": 2
+    }
+   },
+   "ankle/front": {
+    "n": 24,
+    "missed": 0,
+    "pictures": 12,
+    "median": 2.27,
+    "p90": 58.98,
+    "over10": 6,
+    "swaps": 4,
+    "swaps_of": 24,
+    "best_side": {
+     "n": 24,
+     "missed": 0,
+     "pictures": 12,
+     "median": 2.22,
+     "p90": 39.47,
+     "over10": 6
+    }
+   }
+  },
+  "vit_base_rot": {
+   "ankle/live": {
+    "n": 22,
+    "missed": 0,
+    "pictures": 12,
+    "median": 2.15,
+    "p90": 17.56,
+    "over10": 3,
+    "swaps": 2,
+    "swaps_of": 20,
+    "best_side": {
+     "n": 22,
+     "missed": 0,
+     "pictures": 12,
+     "median": 1.98,
+     "p90": 4.14,
+     "over10": 1
+    }
+   },
+   "ankle/side": {
+    "n": 23,
+    "missed": 0,
+    "pictures": 12,
+    "median": 1.96,
+    "p90": 33.51,
+    "over10": 5,
+    "swaps": 5,
+    "swaps_of": 22,
+    "best_side": {
+     "n": 23,
+     "missed": 0,
+     "pictures": 12,
+     "median": 1.71,
+     "p90": 3.63,
+     "over10": 1
+    }
+   },
+   "ankle/front": {
+    "n": 24,
+    "missed": 0,
+    "pictures": 12,
+    "median": 4.25,
+    "p90": 82.78,
+    "over10": 10,
+    "swaps": 10,
+    "swaps_of": 24,
+    "best_side": {
+     "n": 24,
+     "missed": 0,
+     "pictures": 12,
+     "median": 2.19,
+     "p90": 22.71,
+     "over10": 3
+    }
+   }
+  },
+  "vit_base_pickconf": {
+   "ankle/live": {
+    "n": 22,
+    "missed": 0,
+    "pictures": 12,
+    "median": 1.98,
+    "p90": 36.76,
+    "over10": 3,
+    "swaps": 2,
+    "swaps_of": 20,
+    "best_side": {
+     "n": 22,
+     "missed": 0,
+     "pictures": 12,
+     "median": 1.85,
+     "p90": 4.1,
+     "over10": 1
+    }
+   },
+   "ankle/side": {
+    "n": 23,
+    "missed": 0,
+    "pictures": 12,
+    "median": 1.96,
+    "p90": 36.76,
+    "over10": 6,
+    "swaps": 6,
+    "swaps_of": 22,
+    "best_side": {
+     "n": 23,
+     "missed": 0,
+     "pictures": 12,
+     "median": 1.71,
+     "p90": 3.08,
+     "over10": 0
+    }
+   },
+   "ankle/front": {
+    "n": 24,
+    "missed": 0,
+    "pictures": 12,
+    "median": 2.79,
+    "p90": 51.94,
+    "over10": 7,
+    "swaps": 6,
+    "swaps_of": 24,
+    "best_side": {
+     "n": 24,
+     "missed": 0,
+     "pictures": 12,
+     "median": 2.49,
+     "p90": 30.4,
+     "over10": 5
+    }
+   }
+  },
+  "vit_huge": {
+   "ankle/live": {
+    "n": 22,
+    "missed": 0,
+    "pictures": 12,
+    "median": 1.63,
+    "p90": 35.71,
+    "over10": 4,
+    "swaps": 4,
+    "swaps_of": 20,
+    "best_side": {
+     "n": 22,
+     "missed": 0,
+     "pictures": 12,
+     "median": 1.51,
+     "p90": 2.92,
+     "over10": 0
+    }
+   },
+   "ankle/side": {
+    "n": 23,
+    "missed": 0,
+    "pictures": 12,
+    "median": 1.53,
+    "p90": 74.57,
+    "over10": 8,
+    "swaps": 8,
+    "swaps_of": 22,
+    "best_side": {
+     "n": 23,
+     "missed": 0,
+     "pictures": 12,
+     "median": 1.32,
+     "p90": 2.12,
+     "over10": 0
+    }
+   },
+   "ankle/front": {
+    "n": 24,
+    "missed": 0,
+    "pictures": 12,
+    "median": 1.47,
+    "p90": 3.53,
+    "over10": 0,
+    "swaps": 0,
+    "swaps_of": 24,
+    "best_side": {
+     "n": 24,
+     "missed": 0,
+     "pictures": 12,
+     "median": 1.47,
+     "p90": 3.53,
+     "over10": 0
+    }
+   }
+  },
+  "vit_huge_rot": {
+   "ankle/live": {
+    "n": 22,
+    "missed": 0,
+    "pictures": 12,
+    "median": 1.58,
+    "p90": 46.53,
+    "over10": 3,
+    "swaps": 3,
+    "swaps_of": 20,
+    "best_side": {
+     "n": 22,
+     "missed": 0,
+     "pictures": 12,
+     "median": 1.54,
+     "p90": 2.83,
+     "over10": 1
+    }
+   },
+   "ankle/side": {
+    "n": 23,
+    "missed": 0,
+    "pictures": 12,
+    "median": 1.44,
+    "p90": 37.72,
+    "over10": 6,
+    "swaps": 6,
+    "swaps_of": 22,
+    "best_side": {
+     "n": 23,
+     "missed": 0,
+     "pictures": 12,
+     "median": 1.35,
+     "p90": 2.21,
+     "over10": 0
+    }
+   },
+   "ankle/front": {
+    "n": 24,
+    "missed": 0,
+    "pictures": 12,
+    "median": 1.53,
+    "p90": 3.91,
+    "over10": 0,
+    "swaps": 0,
+    "swaps_of": 24,
+    "best_side": {
+     "n": 24,
+     "missed": 0,
+     "pictures": 12,
+     "median": 1.53,
+     "p90": 3.91,
+     "over10": 0
+    }
+   }
+  },
+  "vit_huge_pickconf": {
+   "ankle/live": {
+    "n": 22,
+    "missed": 0,
+    "pictures": 12,
+    "median": 1.58,
+    "p90": 3.81,
+    "over10": 2,
+    "swaps": 2,
+    "swaps_of": 20,
+    "best_side": {
+     "n": 22,
+     "missed": 0,
+     "pictures": 12,
+     "median": 1.54,
+     "p90": 2.79,
+     "over10": 0
+    }
+   },
+   "ankle/side": {
+    "n": 23,
+    "missed": 0,
+    "pictures": 12,
+    "median": 1.44,
+    "p90": 46.02,
+    "over10": 6,
+    "swaps": 6,
+    "swaps_of": 22,
+    "best_side": {
+     "n": 23,
+     "missed": 0,
+     "pictures": 12,
+     "median": 1.35,
+     "p90": 2.12,
+     "over10": 0
+    }
+   },
+   "ankle/front": {
+    "n": 24,
+    "missed": 0,
+    "pictures": 12,
+    "median": 1.5,
+    "p90": 3.53,
+    "over10": 0,
+    "swaps": 0,
+    "swaps_of": 24,
+    "best_side": {
+     "n": 24,
+     "missed": 0,
+     "pictures": 12,
+     "median": 1.5,
+     "p90": 3.53,
+     "over10": 0
+    }
+   }
+  }
+ },
+ "common_with_rf_upright": {
+  "rf_upright": {
+   "ankle/all": {
+    "n": 69,
+    "missed": 0,
+    "pictures": 36,
+    "median": 21.08,
+    "p90": 73.29,
+    "over10": 39
+   },
+   "ankle/near": {
+    "n": 15,
+    "missed": 0,
+    "pictures": 8,
+    "median": 44.92,
+    "p90": 97.8,
+    "over10": 15
+   },
+   "ankle/rest": {
+    "n": 54,
+    "missed": 0,
+    "pictures": 28,
+    "median": 5.44,
+    "p90": 65.3,
+    "over10": 24
+   },
+   "kicking_ankle/all": {
+    "n": 35,
+    "missed": 0,
+    "pictures": 35,
+    "median": 29.23,
+    "p90": 91.08,
+    "over10": 20
+   },
+   "kicking_ankle/near": {
+    "n": 7,
+    "missed": 0,
+    "pictures": 7,
+    "median": 88.39,
+    "p90": 100.33,
+    "over10": 7
+   },
+   "kicking_ankle/rest": {
+    "n": 28,
+    "missed": 0,
+    "pictures": 28,
+    "median": 4.58,
+    "p90": 61.68,
+    "over10": 13
+   }
+  },
+  "rf_best": {
+   "ankle/all": {
+    "n": 69,
+    "missed": 0,
+    "pictures": 36,
+    "median": 5.19,
+    "p90": 66.26,
+    "over10": 30
+   },
+   "ankle/near": {
+    "n": 15,
+    "missed": 0,
+    "pictures": 8,
+    "median": 40.2,
+    "p90": 97.8,
+    "over10": 13
+   },
+   "ankle/rest": {
+    "n": 54,
+    "missed": 0,
+    "pictures": 28,
+    "median": 2.22,
+    "p90": 41.37,
+    "over10": 17
+   },
+   "kicking_ankle/all": {
+    "n": 35,
+    "missed": 0,
+    "pictures": 35,
+    "median": 5.19,
+    "p90": 79.45,
+    "over10": 15
+   },
+   "kicking_ankle/near": {
+    "n": 7,
+    "missed": 0,
+    "pictures": 7,
+    "median": 88.39,
+    "p90": 100.33,
+    "over10": 7
+   },
+   "kicking_ankle/rest": {
+    "n": 28,
+    "missed": 0,
+    "pictures": 28,
+    "median": 2.68,
+    "p90": 38.28,
+    "over10": 8
+   }
+  },
+  "sam3d": {
+   "ankle/all": {
+    "n": 69,
+    "missed": 0,
+    "pictures": 36,
+    "median": 2.41,
+    "p90": 17.58,
+    "over10": 14
+   },
+   "ankle/near": {
+    "n": 15,
+    "missed": 0,
+    "pictures": 8,
+    "median": 4.42,
+    "p90": 46.63,
+    "over10": 4
+   },
+   "ankle/rest": {
+    "n": 54,
+    "missed": 0,
+    "pictures": 28,
+    "median": 2.08,
+    "p90": 17.22,
+    "over10": 10
+   },
+   "kicking_ankle/all": {
+    "n": 35,
+    "missed": 0,
+    "pictures": 35,
+    "median": 2.12,
+    "p90": 17.14,
+    "over10": 7
+   },
+   "kicking_ankle/near": {
+    "n": 7,
+    "missed": 0,
+    "pictures": 7,
+    "median": 3.97,
+    "p90": 33.21,
+    "over10": 2
+   },
+   "kicking_ankle/rest": {
+    "n": 28,
+    "missed": 0,
+    "pictures": 28,
+    "median": 2.08,
+    "p90": 16.91,
+    "over10": 5
+   }
+  },
+  "vit_base": {
+   "ankle/all": {
+    "n": 69,
+    "missed": 0,
+    "pictures": 36,
+    "median": 2.4,
+    "p90": 60.6,
+    "over10": 23
+   },
+   "ankle/near": {
+    "n": 15,
+    "missed": 0,
+    "pictures": 8,
+    "median": 4.75,
+    "p90": 39.05,
+    "over10": 6
+   },
+   "ankle/rest": {
+    "n": 54,
+    "missed": 0,
+    "pictures": 28,
+    "median": 1.92,
+    "p90": 62.69,
+    "over10": 17
+   },
+   "kicking_ankle/all": {
+    "n": 35,
+    "missed": 0,
+    "pictures": 35,
+    "median": 1.96,
+    "p90": 64.25,
+    "over10": 13
+   },
+   "kicking_ankle/near": {
+    "n": 7,
+    "missed": 0,
+    "pictures": 7,
+    "median": 17.4,
+    "p90": 57.26,
+    "over10": 4
+   },
+   "kicking_ankle/rest": {
+    "n": 28,
+    "missed": 0,
+    "pictures": 28,
+    "median": 1.91,
+    "p90": 62.0,
+    "over10": 9
+   }
+  },
+  "vit_base_rot": {
+   "ankle/all": {
+    "n": 69,
+    "missed": 0,
+    "pictures": 36,
+    "median": 2.36,
+    "p90": 46.71,
+    "over10": 18
+   },
+   "ankle/near": {
+    "n": 15,
+    "missed": 0,
+    "pictures": 8,
+    "median": 3.92,
+    "p90": 80.58,
+    "over10": 6
+   },
+   "ankle/rest": {
+    "n": 54,
+    "missed": 0,
+    "pictures": 28,
+    "median": 1.94,
+    "p90": 43.56,
+    "over10": 12
+   },
+   "kicking_ankle/all": {
+    "n": 35,
+    "missed": 0,
+    "pictures": 35,
+    "median": 2.26,
+    "p90": 50.38,
+    "over10": 10
+   },
+   "kicking_ankle/near": {
+    "n": 7,
+    "missed": 0,
+    "pictures": 7,
+    "median": 33.17,
+    "p90": 92.17,
+    "over10": 4
+   },
+   "kicking_ankle/rest": {
+    "n": 28,
+    "missed": 0,
+    "pictures": 28,
+    "median": 1.94,
+    "p90": 40.95,
+    "over10": 6
+   }
+  },
+  "vit_base_pickconf": {
+   "ankle/all": {
+    "n": 69,
+    "missed": 0,
+    "pictures": 36,
+    "median": 2.26,
+    "p90": 41.35,
+    "over10": 16
+   },
+   "ankle/near": {
+    "n": 15,
+    "missed": 0,
+    "pictures": 8,
+    "median": 3.74,
+    "p90": 39.05,
+    "over10": 5
+   },
+   "ankle/rest": {
+    "n": 54,
+    "missed": 0,
+    "pictures": 28,
+    "median": 1.92,
+    "p90": 43.56,
+    "over10": 11
+   },
+   "kicking_ankle/all": {
+    "n": 35,
+    "missed": 0,
+    "pictures": 35,
+    "median": 2.03,
+    "p90": 42.1,
+    "over10": 9
+   },
+   "kicking_ankle/near": {
+    "n": 7,
+    "missed": 0,
+    "pictures": 7,
+    "median": 4.75,
+    "p90": 57.26,
+    "over10": 3
+   },
+   "kicking_ankle/rest": {
+    "n": 28,
+    "missed": 0,
+    "pictures": 28,
+    "median": 1.94,
+    "p90": 39.77,
+    "over10": 6
+   }
+  },
+  "vit_huge": {
+   "ankle/all": {
+    "n": 69,
+    "missed": 0,
+    "pictures": 36,
+    "median": 1.52,
+    "p90": 45.68,
+    "over10": 12
+   },
+   "ankle/near": {
+    "n": 15,
+    "missed": 0,
+    "pictures": 8,
+    "median": 2.26,
+    "p90": 58.66,
+    "over10": 2
+   },
+   "ankle/rest": {
+    "n": 54,
+    "missed": 0,
+    "pictures": 28,
+    "median": 1.47,
+    "p90": 42.65,
+    "over10": 10
+   },
+   "kicking_ankle/all": {
+    "n": 35,
+    "missed": 0,
+    "pictures": 35,
+    "median": 1.67,
+    "p90": 41.11,
+    "over10": 6
+   },
+   "kicking_ankle/near": {
+    "n": 7,
+    "missed": 0,
+    "pictures": 7,
+    "median": 3.11,
+    "p90": 41.04,
+    "over10": 1
+   },
+   "kicking_ankle/rest": {
+    "n": 28,
+    "missed": 0,
+    "pictures": 28,
+    "median": 1.5,
+    "p90": 37.77,
+    "over10": 5
+   }
+  },
+  "vit_huge_rot": {
+   "ankle/all": {
+    "n": 69,
+    "missed": 0,
+    "pictures": 36,
+    "median": 1.52,
+    "p90": 18.48,
+    "over10": 9
+   },
+   "ankle/near": {
+    "n": 15,
+    "missed": 0,
+    "pictures": 8,
+    "median": 3.69,
+    "p90": 37.71,
+    "over10": 3
+   },
+   "ankle/rest": {
+    "n": 54,
+    "missed": 0,
+    "pictures": 28,
+    "median": 1.41,
+    "p90": 10.09,
+    "over10": 6
+   },
+   "kicking_ankle/all": {
+    "n": 35,
+    "missed": 0,
+    "pictures": 35,
+    "median": 1.49,
+    "p90": 28.07,
+    "over10": 5
+   },
+   "kicking_ankle/near": {
+    "n": 7,
+    "missed": 0,
+    "pictures": 7,
+    "median": 4.96,
+    "p90": 55.45,
+    "over10": 2
+   },
+   "kicking_ankle/rest": {
+    "n": 28,
+    "missed": 0,
+    "pictures": 28,
+    "median": 1.36,
+    "p90": 5.68,
+    "over10": 3
+   }
+  },
+  "vit_huge_pickconf": {
+   "ankle/all": {
+    "n": 69,
+    "missed": 0,
+    "pictures": 36,
+    "median": 1.5,
+    "p90": 13.12,
+    "over10": 8
+   },
+   "ankle/near": {
+    "n": 15,
+    "missed": 0,
+    "pictures": 8,
+    "median": 2.75,
+    "p90": 58.66,
+    "over10": 2
+   },
+   "ankle/rest": {
+    "n": 54,
+    "missed": 0,
+    "pictures": 28,
+    "median": 1.4,
+    "p90": 10.17,
+    "over10": 6
+   },
+   "kicking_ankle/all": {
+    "n": 35,
+    "missed": 0,
+    "pictures": 35,
+    "median": 1.58,
+    "p90": 10.06,
+    "over10": 4
+   },
+   "kicking_ankle/near": {
+    "n": 7,
+    "missed": 0,
+    "pictures": 7,
+    "median": 2.83,
+    "p90": 41.04,
+    "over10": 1
+   },
+   "kicking_ankle/rest": {
+    "n": 28,
+    "missed": 0,
+    "pictures": 28,
+    "median": 1.43,
+    "p90": 5.5,
+    "over10": 3
+   }
+  }
+ },
+ "paired": {
+  "vit_base minus rf_upright/ankle/all": {
+   "n": 69,
+   "pictures": 36,
+   "median_diff": -0.12,
+   "median_diff_ci90": [
+    -1.03,
+    0.3
+   ],
+   "a_closer": 35,
+   "a_misses": 23,
+   "b_misses": 39,
+   "miss_share_diff_ci90": [
+    -0.362,
+    -0.103
+   ]
+  },
+  "vit_base minus rf_upright/ankle/near": {
+   "n": 15,
+   "pictures": 8,
+   "median_diff": -26.8,
+   "median_diff_ci90": [
+    -63.22,
+    -10.54
+   ],
+   "a_closer": 13,
+   "a_misses": 6,
+   "b_misses": 15,
+   "miss_share_diff_ci90": [
+    -0.786,
+    -0.4
+   ]
+  },
+  "vit_base minus rf_upright/kicking_ankle/all": {
+   "n": 35,
+   "pictures": 35,
+   "median_diff": -0.12,
+   "median_diff_ci90": [
+    -0.8,
+    0.35
+   ],
+   "a_closer": 18,
+   "a_misses": 13,
+   "b_misses": 20,
+   "miss_share_diff_ci90": [
+    -0.343,
+    -0.086
+   ]
+  },
+  "vit_base minus rf_upright/kicking_ankle/near": {
+   "n": 7,
+   "pictures": 7,
+   "median_diff": -63.22,
+   "median_diff_ci90": [
+    -95.04,
+    -0.81
+   ],
+   "a_closer": 6,
+   "a_misses": 4,
+   "b_misses": 7,
+   "miss_share_diff_ci90": [
+    -0.714,
+    -0.143
+   ]
+  },
+  "vit_base minus rf_upright/knee/all": {
+   "n": 16,
+   "pictures": 8,
+   "median_diff": -10.88,
+   "median_diff_ci90": [
+    -24.09,
+    0.29
+   ],
+   "a_closer": 11,
+   "a_misses": 1,
+   "b_misses": 9,
+   "miss_share_diff_ci90": [
+    -0.75,
+    -0.25
+   ]
+  },
+  "vit_base minus rf_upright/knee/near": {
+   "n": 6,
+   "pictures": 3,
+   "median_diff": -16.06,
+   "median_diff_ci90": [
+    -33.48,
+    -3.05
+   ],
+   "a_closer": 4,
+   "a_misses": 1,
+   "b_misses": 4,
+   "miss_share_diff_ci90": [
+    -0.833,
+    -0.167
+   ]
+  },
+  "vit_base minus rf_upright/wrist/all": {
+   "n": 15,
+   "pictures": 8,
+   "median_diff": -1.65,
+   "median_diff_ci90": [
+    -20.22,
+    0.15
+   ],
+   "a_closer": 9,
+   "a_misses": 4,
+   "b_misses": 7,
+   "miss_share_diff_ci90": [
+    -0.429,
+    0.0
+   ]
+  },
+  "vit_base minus rf_upright/wrist/near": {
+   "n": 6,
+   "pictures": 3,
+   "median_diff": -4.41,
+   "median_diff_ci90": [
+    -28.65,
+    0.02
+   ],
+   "a_closer": 4,
+   "a_misses": 1,
+   "b_misses": 3,
+   "miss_share_diff_ci90": [
+    -0.667,
+    0.0
+   ]
+  },
+  "vit_base minus rf_best/ankle/all": {
+   "n": 69,
+   "pictures": 36,
+   "median_diff": 0.18,
+   "median_diff_ci90": [
+    -0.92,
+    0.6
+   ],
+   "a_closer": 32,
+   "a_misses": 23,
+   "b_misses": 30,
+   "miss_share_diff_ci90": [
+    -0.25,
+    0.057
+   ]
+  },
+  "vit_base minus rf_best/ankle/near": {
+   "n": 15,
+   "pictures": 8,
+   "median_diff": -25.87,
+   "median_diff_ci90": [
+    -63.22,
+    -0.19
+   ],
+   "a_closer": 12,
+   "a_misses": 6,
+   "b_misses": 13,
+   "miss_share_diff_ci90": [
+    -0.688,
+    -0.25
+   ]
+  },
+  "vit_base minus rf_best/kicking_ankle/all": {
+   "n": 35,
+   "pictures": 35,
+   "median_diff": 0.18,
+   "median_diff_ci90": [
+    -0.59,
+    0.49
+   ],
+   "a_closer": 16,
+   "a_misses": 13,
+   "b_misses": 15,
+   "miss_share_diff_ci90": [
+    -0.2,
+    0.086
+   ]
+  },
+  "vit_base minus rf_best/kicking_ankle/near": {
+   "n": 7,
+   "pictures": 7,
+   "median_diff": -63.22,
+   "median_diff_ci90": [
+    -95.04,
+    -0.19
+   ],
+   "a_closer": 6,
+   "a_misses": 4,
+   "b_misses": 7,
+   "miss_share_diff_ci90": [
+    -0.714,
+    -0.143
+   ]
+  },
+  "vit_base minus rf_best/knee/all": {
+   "n": 16,
+   "pictures": 8,
+   "median_diff": -10.72,
+   "median_diff_ci90": [
+    -22.9,
+    0.43
+   ],
+   "a_closer": 10,
+   "a_misses": 1,
+   "b_misses": 9,
+   "miss_share_diff_ci90": [
+    -0.75,
+    -0.25
+   ]
+  },
+  "vit_base minus rf_best/knee/near": {
+   "n": 6,
+   "pictures": 3,
+   "median_diff": -15.9,
+   "median_diff_ci90": [
+    -33.48,
+    -2.63
+   ],
+   "a_closer": 4,
+   "a_misses": 1,
+   "b_misses": 4,
+   "miss_share_diff_ci90": [
+    -0.833,
+    -0.167
+   ]
+  },
+  "vit_base minus rf_best/wrist/all": {
+   "n": 15,
+   "pictures": 8,
+   "median_diff": -0.36,
+   "median_diff_ci90": [
+    -12.65,
+    1.38
+   ],
+   "a_closer": 8,
+   "a_misses": 4,
+   "b_misses": 7,
+   "miss_share_diff_ci90": [
+    -0.467,
+    0.067
+   ]
+  },
+  "vit_base minus rf_best/wrist/near": {
+   "n": 6,
+   "pictures": 3,
+   "median_diff": -7.24,
+   "median_diff_ci90": [
+    -28.65,
+    0.02
+   ],
+   "a_closer": 4,
+   "a_misses": 1,
+   "b_misses": 4,
+   "miss_share_diff_ci90": [
+    -0.833,
+    -0.167
+   ]
+  },
+  "vit_base minus sam3d/ankle/all": {
+   "n": 69,
+   "pictures": 36,
+   "median_diff": 0.08,
+   "median_diff_ci90": [
+    -0.59,
+    0.56
+   ],
+   "a_closer": 33,
+   "a_misses": 23,
+   "b_misses": 14,
+   "miss_share_diff_ci90": [
+    0.014,
+    0.254
+   ]
+  },
+  "vit_base minus sam3d/ankle/near": {
+   "n": 15,
+   "pictures": 8,
+   "median_diff": -0.99,
+   "median_diff_ci90": [
+    -3.33,
+    22.96
+   ],
+   "a_closer": 10,
+   "a_misses": 6,
+   "b_misses": 4,
+   "miss_share_diff_ci90": [
+    -0.125,
+    0.4
+   ]
+  },
+  "vit_base minus sam3d/kicking_ankle/all": {
+   "n": 35,
+   "pictures": 35,
+   "median_diff": -0.25,
+   "median_diff_ci90": [
+    -0.8,
+    0.2
+   ],
+   "a_closer": 19,
+   "a_misses": 13,
+   "b_misses": 7,
+   "miss_share_diff_ci90": [
+    0.029,
+    0.314
+   ]
+  },
+  "vit_base minus sam3d/kicking_ankle/near": {
+   "n": 7,
+   "pictures": 7,
+   "median_diff": -0.25,
+   "median_diff_ci90": [
+    -4.85,
+    33.07
+   ],
+   "a_closer": 4,
+   "a_misses": 4,
+   "b_misses": 2,
+   "miss_share_diff_ci90": [
+    0.0,
+    0.571
+   ]
+  },
+  "vit_base minus sam3d/knee/all": {
+   "n": 16,
+   "pictures": 8,
+   "median_diff": 2.22,
+   "median_diff_ci90": [
+    0.39,
+    2.76
+   ],
+   "a_closer": 3,
+   "a_misses": 1,
+   "b_misses": 0,
+   "miss_share_diff_ci90": [
+    0.0,
+    0.188
+   ]
+  },
+  "vit_base minus sam3d/knee/near": {
+   "n": 6,
+   "pictures": 3,
+   "median_diff": 2.5,
+   "median_diff_ci90": [
+    0.32,
+    4.74
+   ],
+   "a_closer": 1,
+   "a_misses": 1,
+   "b_misses": 0,
+   "miss_share_diff_ci90": [
+    0.0,
+    0.333
+   ]
+  },
+  "vit_base minus sam3d/wrist/all": {
+   "n": 15,
+   "pictures": 8,
+   "median_diff": 0.33,
+   "median_diff_ci90": [
+    -0.51,
+    3.04
+   ],
+   "a_closer": 7,
+   "a_misses": 4,
+   "b_misses": 0,
+   "miss_share_diff_ci90": [
+    0.125,
+    0.4
+   ]
+  },
+  "vit_base minus sam3d/wrist/near": {
+   "n": 6,
+   "pictures": 3,
+   "median_diff": -1.09,
+   "median_diff_ci90": [
+    -1.51,
+    -0.6
+   ],
+   "a_closer": 5,
+   "a_misses": 1,
+   "b_misses": 0,
+   "miss_share_diff_ci90": [
+    0.0,
+    0.333
+   ]
+  },
+  "vit_huge minus rf_upright/ankle/all": {
+   "n": 69,
+   "pictures": 36,
+   "median_diff": -1.21,
+   "median_diff_ci90": [
+    -21.96,
+    -0.22
+   ],
+   "a_closer": 49,
+   "a_misses": 12,
+   "b_misses": 39,
+   "miss_share_diff_ci90": [
+    -0.536,
+    -0.246
+   ]
+  },
+  "vit_huge minus rf_upright/ankle/near": {
+   "n": 15,
+   "pictures": 8,
+   "median_diff": -32.88,
+   "median_diff_ci90": [
+    -62.93,
+    -24.23
+   ],
+   "a_closer": 14,
+   "a_misses": 2,
+   "b_misses": 15,
+   "miss_share_diff_ci90": [
+    -1.0,
+    -0.625
+   ]
+  },
+  "vit_huge minus rf_upright/kicking_ankle/all": {
+   "n": 35,
+   "pictures": 35,
+   "median_diff": -1.03,
+   "median_diff_ci90": [
+    -32.88,
+    -0.15
+   ],
+   "a_closer": 27,
+   "a_misses": 6,
+   "b_misses": 20,
+   "miss_share_diff_ci90": [
+    -0.543,
+    -0.257
+   ]
+  },
+  "vit_huge minus rf_upright/kicking_ankle/near": {
+   "n": 7,
+   "pictures": 7,
+   "median_diff": -62.93,
+   "median_diff_ci90": [
+    -97.91,
+    -28.68
+   ],
+   "a_closer": 7,
+   "a_misses": 1,
+   "b_misses": 7,
+   "miss_share_diff_ci90": [
+    -1.0,
+    -0.571
+   ]
+  },
+  "vit_huge minus rf_upright/knee/all": {
+   "n": 16,
+   "pictures": 8,
+   "median_diff": -12.98,
+   "median_diff_ci90": [
+    -23.47,
+    -0.54
+   ],
+   "a_closer": 12,
+   "a_misses": 0,
+   "b_misses": 9,
+   "miss_share_diff_ci90": [
+    -0.75,
+    -0.312
+   ]
+  },
+  "vit_huge minus rf_upright/knee/near": {
+   "n": 6,
+   "pictures": 3,
+   "median_diff": -18.11,
+   "median_diff_ci90": [
+    -33.87,
+    -10.18
+   ],
+   "a_closer": 5,
+   "a_misses": 0,
+   "b_misses": 4,
+   "miss_share_diff_ci90": [
+    -0.833,
+    -0.5
+   ]
+  },
+  "vit_huge minus rf_upright/wrist/all": {
+   "n": 15,
+   "pictures": 8,
+   "median_diff": -6.22,
+   "median_diff_ci90": [
+    -27.97,
+    -2.97
+   ],
+   "a_closer": 13,
+   "a_misses": 1,
+   "b_misses": 7,
+   "miss_share_diff_ci90": [
+    -0.6,
+    -0.2
+   ]
+  },
+  "vit_huge minus rf_upright/wrist/near": {
+   "n": 6,
+   "pictures": 3,
+   "median_diff": -18.34,
+   "median_diff_ci90": [
+    -28.65,
+    -4.83
+   ],
+   "a_closer": 5,
+   "a_misses": 0,
+   "b_misses": 3,
+   "miss_share_diff_ci90": [
+    -0.833,
+    -0.167
+   ]
+  },
+  "vit_huge minus rf_best/ankle/all": {
+   "n": 69,
+   "pictures": 36,
+   "median_diff": -0.96,
+   "median_diff_ci90": [
+    -4.66,
+    -0.24
+   ],
+   "a_closer": 49,
+   "a_misses": 12,
+   "b_misses": 30,
+   "miss_share_diff_ci90": [
+    -0.414,
+    -0.101
+   ]
+  },
+  "vit_huge minus rf_best/ankle/near": {
+   "n": 15,
+   "pictures": 8,
+   "median_diff": -32.0,
+   "median_diff_ci90": [
+    -62.93,
+    -7.92
+   ],
+   "a_closer": 14,
+   "a_misses": 2,
+   "b_misses": 13,
+   "miss_share_diff_ci90": [
+    -0.938,
+    -0.5
+   ]
+  },
+  "vit_huge minus rf_best/kicking_ankle/all": {
+   "n": 35,
+   "pictures": 35,
+   "median_diff": -0.89,
+   "median_diff_ci90": [
+    -4.66,
+    -0.13
+   ],
+   "a_closer": 26,
+   "a_misses": 6,
+   "b_misses": 15,
+   "miss_share_diff_ci90": [
+    -0.429,
+    -0.086
+   ]
+  },
+  "vit_huge minus rf_best/kicking_ankle/near": {
+   "n": 7,
+   "pictures": 7,
+   "median_diff": -62.93,
+   "median_diff_ci90": [
+    -97.91,
+    -15.33
+   ],
+   "a_closer": 7,
+   "a_misses": 1,
+   "b_misses": 7,
+   "miss_share_diff_ci90": [
+    -1.0,
+    -0.571
+   ]
+  },
+  "vit_huge minus rf_best/knee/all": {
+   "n": 16,
+   "pictures": 8,
+   "median_diff": -12.82,
+   "median_diff_ci90": [
+    -22.67,
+    -0.54
+   ],
+   "a_closer": 12,
+   "a_misses": 0,
+   "b_misses": 9,
+   "miss_share_diff_ci90": [
+    -0.75,
+    -0.312
+   ]
+  },
+  "vit_huge minus rf_best/knee/near": {
+   "n": 6,
+   "pictures": 3,
+   "median_diff": -17.95,
+   "median_diff_ci90": [
+    -33.87,
+    -10.03
+   ],
+   "a_closer": 5,
+   "a_misses": 0,
+   "b_misses": 4,
+   "miss_share_diff_ci90": [
+    -0.833,
+    -0.5
+   ]
+  },
+  "vit_huge minus rf_best/wrist/all": {
+   "n": 15,
+   "pictures": 8,
+   "median_diff": -4.31,
+   "median_diff_ci90": [
+    -22.72,
+    -0.69
+   ],
+   "a_closer": 11,
+   "a_misses": 1,
+   "b_misses": 7,
+   "miss_share_diff_ci90": [
+    -0.6,
+    -0.2
+   ]
+  },
+  "vit_huge minus rf_best/wrist/near": {
+   "n": 6,
+   "pictures": 3,
+   "median_diff": -21.01,
+   "median_diff_ci90": [
+    -28.65,
+    -7.66
+   ],
+   "a_closer": 5,
+   "a_misses": 0,
+   "b_misses": 4,
+   "miss_share_diff_ci90": [
+    -0.833,
+    -0.5
+   ]
+  },
+  "vit_huge minus sam3d/ankle/all": {
+   "n": 69,
+   "pictures": 36,
+   "median_diff": -0.13,
+   "median_diff_ci90": [
+    -0.86,
+    0.22
+   ],
+   "a_closer": 36,
+   "a_misses": 12,
+   "b_misses": 14,
+   "miss_share_diff_ci90": [
+    -0.118,
+    0.071
+   ]
+  },
+  "vit_huge minus sam3d/ankle/near": {
+   "n": 15,
+   "pictures": 8,
+   "median_diff": -1.81,
+   "median_diff_ci90": [
+    -3.34,
+    0.38
+   ],
+   "a_closer": 9,
+   "a_misses": 2,
+   "b_misses": 4,
+   "miss_share_diff_ci90": [
+    -0.267,
+    0.0
+   ]
+  },
+  "vit_huge minus sam3d/kicking_ankle/all": {
+   "n": 35,
+   "pictures": 35,
+   "median_diff": -0.18,
+   "median_diff_ci90": [
+    -0.92,
+    0.26
+   ],
+   "a_closer": 19,
+   "a_misses": 6,
+   "b_misses": 7,
+   "miss_share_diff_ci90": [
+    -0.143,
+    0.086
+   ]
+  },
+  "vit_huge minus sam3d/kicking_ankle/near": {
+   "n": 7,
+   "pictures": 7,
+   "median_diff": 0.05,
+   "median_diff_ci90": [
+    -7.69,
+    2.38
+   ],
+   "a_closer": 3,
+   "a_misses": 1,
+   "b_misses": 2,
+   "miss_share_diff_ci90": [
+    -0.429,
+    0.0
+   ]
+  },
+  "vit_huge minus sam3d/knee/all": {
+   "n": 16,
+   "pictures": 8,
+   "median_diff": 1.08,
+   "median_diff_ci90": [
+    0.48,
+    1.88
+   ],
+   "a_closer": 3,
+   "a_misses": 0,
+   "b_misses": 0,
+   "miss_share_diff_ci90": [
+    0.0,
+    0.0
+   ]
+  },
+  "vit_huge minus sam3d/knee/near": {
+   "n": 6,
+   "pictures": 3,
+   "median_diff": 0.53,
+   "median_diff_ci90": [
+    0.26,
+    0.92
+   ],
+   "a_closer": 1,
+   "a_misses": 0,
+   "b_misses": 0,
+   "miss_share_diff_ci90": [
+    0.0,
+    0.0
+   ]
+  },
+  "vit_huge minus sam3d/wrist/all": {
+   "n": 15,
+   "pictures": 8,
+   "median_diff": -0.34,
+   "median_diff_ci90": [
+    -1.34,
+    0.61
+   ],
+   "a_closer": 9,
+   "a_misses": 1,
+   "b_misses": 0,
+   "miss_share_diff_ci90": [
+    0.0,
+    0.188
+   ]
+  },
+  "vit_huge minus sam3d/wrist/near": {
+   "n": 6,
+   "pictures": 3,
+   "median_diff": -1.53,
+   "median_diff_ci90": [
+    -1.74,
+    -1.02
+   ],
+   "a_closer": 5,
+   "a_misses": 0,
+   "b_misses": 0,
+   "miss_share_diff_ci90": [
+    0.0,
+    0.0
+   ]
+  },
+  "vit_huge minus vit_base/ankle/all": {
+   "n": 69,
+   "pictures": 36,
+   "median_diff": -0.38,
+   "median_diff_ci90": [
+    -0.64,
+    -0.25
+   ],
+   "a_closer": 45,
+   "a_misses": 12,
+   "b_misses": 23,
+   "miss_share_diff_ci90": [
+    -0.271,
+    -0.045
+   ]
+  },
+  "vit_huge minus vit_base/kicking_ankle/all": {
+   "n": 35,
+   "pictures": 35,
+   "median_diff": -0.37,
+   "median_diff_ci90": [
+    -0.64,
+    -0.11
+   ],
+   "a_closer": 24,
+   "a_misses": 6,
+   "b_misses": 13,
+   "miss_share_diff_ci90": [
+    -0.343,
+    -0.086
+   ]
+  }
+ },
+ "confidence": {
+  "base/ankle": {
+   "n": 69,
+   "spearman": -0.5,
+   "p": 1e-05,
+   "below_05": {
+    "n": 17,
+    "misses": 9
+   },
+   "above_05": {
+    "n": 52,
+    "misses": 14
+   }
+  },
+  "base/all_scored": {
+   "n": 100,
+   "spearman": -0.52,
+   "p": 3.6e-08,
+   "below_05": {
+    "n": 20,
+    "misses": 11
+   },
+   "above_05": {
+    "n": 80,
+    "misses": 17
+   }
+  },
+  "huge/ankle": {
+   "n": 69,
+   "spearman": -0.27,
+   "p": 0.026,
+   "below_05": {
+    "n": 4,
+    "misses": 0
+   },
+   "above_05": {
+    "n": 65,
+    "misses": 12
+   }
+  },
+  "huge/all_scored": {
+   "n": 100,
+   "spearman": -0.26,
+   "p": 0.0097,
+   "below_05": {
+    "n": 6,
+    "misses": 1
+   },
+   "above_05": {
+    "n": 94,
+    "misses": 12
+   }
+  }
+ },
+ "turned": {
+  "vit_base": {
+   "ankle": {
+    "n": 35,
+    "missed": 0,
+    "pictures": 19,
+    "median": 8.12,
+    "p90": 70.7,
+    "over10": 17,
+    "swaps": 14,
+    "swaps_of": 32,
+    "best_side": {
+     "n": 35,
+     "missed": 0,
+     "pictures": 19,
+     "median": 2.4,
+     "p90": 41.46,
+     "over10": 9
+    }
+   },
+   "knee": {
+    "n": 10,
+    "missed": 0,
+    "pictures": 5,
+    "median": 4.04,
+    "p90": 9.33,
+    "over10": 1,
+    "swaps": 3,
+    "swaps_of": 10,
+    "best_side": {
+     "n": 10,
+     "missed": 0,
+     "pictures": 5,
+     "median": 3.59,
+     "p90": 7.39,
+     "over10": 1
+    }
+   },
+   "wrist": {
+    "n": 10,
+    "missed": 0,
+    "pictures": 5,
+    "median": 5.59,
+    "p90": 21.72,
+    "over10": 3,
+    "swaps": 1,
+    "swaps_of": 10,
+    "best_side": {
+     "n": 10,
+     "missed": 0,
+     "pictures": 5,
+     "median": 5.43,
+     "p90": 21.51,
+     "over10": 3
+    }
+   },
+   "kicking_ankle": {
+    "n": 18,
+    "missed": 0,
+    "pictures": 18,
+    "median": 12.76,
+    "p90": 68.97,
+    "over10": 9,
+    "swaps": 7,
+    "swaps_of": 16,
+    "best_side": {
+     "n": 18,
+     "missed": 0,
+     "pictures": 18,
+     "median": 2.31,
+     "p90": 25.28,
+     "over10": 5
+    }
+   },
+   "standing_ankle": {
+    "n": 17,
+    "missed": 0,
+    "pictures": 17,
+    "median": 7.47,
+    "p90": 68.3,
+    "over10": 8,
+    "swaps": 7,
+    "swaps_of": 16,
+    "best_side": {
+     "n": 17,
+     "missed": 0,
+     "pictures": 17,
+     "median": 2.4,
+     "p90": 45.44,
+     "over10": 4
+    }
+   },
+   "kicking_ankle_near": {
+    "n": 5,
+    "missed": 0,
+    "pictures": 5,
+    "median": 4.75,
+    "p90": 29.18,
+    "over10": 2,
+    "swaps": 1,
+    "swaps_of": 5,
+    "best_side": {
+     "n": 5,
+     "missed": 0,
+     "pictures": 5,
+     "median": 2.81,
+     "p90": 12.34,
+     "over10": 1
+    }
+   }
+  },
+  "vit_base_rot": {
+   "ankle": {
+    "n": 35,
+    "missed": 0,
+    "pictures": 19,
+    "median": 3.53,
+    "p90": 57.94,
+    "over10": 12,
+    "swaps": 11,
+    "swaps_of": 32,
+    "best_side": {
+     "n": 35,
+     "missed": 0,
+     "pictures": 19,
+     "median": 2.47,
+     "p90": 4.06,
+     "over10": 3
+    }
+   },
+   "knee": {
+    "n": 10,
+    "missed": 0,
+    "pictures": 5,
+    "median": 4.59,
+    "p90": 39.11,
+    "over10": 3,
+    "swaps": 3,
+    "swaps_of": 10,
+    "best_side": {
+     "n": 10,
+     "missed": 0,
+     "pictures": 5,
+     "median": 4.49,
+     "p90": 19.52,
+     "over10": 2
+    }
+   },
+   "wrist": {
+    "n": 10,
+    "missed": 0,
+    "pictures": 5,
+    "median": 2.39,
+    "p90": 17.28,
+    "over10": 2,
+    "swaps": 0,
+    "swaps_of": 10,
+    "best_side": {
+     "n": 10,
+     "missed": 0,
+     "pictures": 5,
+     "median": 2.39,
+     "p90": 17.28,
+     "over10": 2
+    }
+   },
+   "kicking_ankle": {
+    "n": 18,
+    "missed": 0,
+    "pictures": 18,
+    "median": 3.63,
+    "p90": 52.31,
+    "over10": 6,
+    "swaps": 6,
+    "swaps_of": 16,
+    "best_side": {
+     "n": 18,
+     "missed": 0,
+     "pictures": 18,
+     "median": 2.43,
+     "p90": 11.97,
+     "over10": 2
+    }
+   },
+   "standing_ankle": {
+    "n": 17,
+    "missed": 0,
+    "pictures": 17,
+    "median": 3.53,
+    "p90": 51.87,
+    "over10": 6,
+    "swaps": 5,
+    "swaps_of": 16,
+    "best_side": {
+     "n": 17,
+     "missed": 0,
+     "pictures": 17,
+     "median": 2.47,
+     "p90": 3.81,
+     "over10": 1
+    }
+   },
+   "kicking_ankle_near": {
+    "n": 5,
+    "missed": 0,
+    "pictures": 5,
+    "median": 3.5,
+    "p90": 74.91,
+    "over10": 2,
+    "swaps": 2,
+    "swaps_of": 5,
+    "best_side": {
+     "n": 5,
+     "missed": 0,
+     "pictures": 5,
+     "median": 3.5,
+     "p90": 34.6,
+     "over10": 2
+    }
+   }
+  },
+  "vit_base_pickconf": {
+   "ankle": {
+    "n": 35,
+    "missed": 0,
+    "pictures": 19,
+    "median": 3.2,
+    "p90": 38.81,
+    "over10": 10,
+    "swaps": 8,
+    "swaps_of": 32,
+    "best_side": {
+     "n": 35,
+     "missed": 0,
+     "pictures": 19,
+     "median": 2.36,
+     "p90": 15.8,
+     "over10": 4
+    }
+   },
+   "knee": {
+    "n": 10,
+    "missed": 0,
+    "pictures": 5,
+    "median": 4.92,
+    "p90": 9.33,
+    "over10": 1,
+    "swaps": 3,
+    "swaps_of": 10,
+    "best_side": {
+     "n": 10,
+     "missed": 0,
+     "pictures": 5,
+     "median": 4.49,
+     "p90": 7.39,
+     "over10": 1
+    }
+   },
+   "wrist": {
+    "n": 10,
+    "missed": 0,
+    "pictures": 5,
+    "median": 2.22,
+    "p90": 16.94,
+    "over10": 2,
+    "swaps": 0,
+    "swaps_of": 10,
+    "best_side": {
+     "n": 10,
+     "missed": 0,
+     "pictures": 5,
+     "median": 2.22,
+     "p90": 16.94,
+     "over10": 2
+    }
+   },
+   "kicking_ankle": {
+    "n": 18,
+    "missed": 0,
+    "pictures": 18,
+    "median": 3.54,
+    "p90": 37.16,
+    "over10": 5,
+    "swaps": 4,
+    "swaps_of": 16,
+    "best_side": {
+     "n": 18,
+     "missed": 0,
+     "pictures": 18,
+     "median": 2.7,
+     "p90": 10.27,
+     "over10": 2
+    }
+   },
+   "standing_ankle": {
+    "n": 17,
+    "missed": 0,
+    "pictures": 17,
+    "median": 2.4,
+    "p90": 39.99,
+    "over10": 5,
+    "swaps": 4,
+    "swaps_of": 16,
+    "best_side": {
+     "n": 17,
+     "missed": 0,
+     "pictures": 17,
+     "median": 2.15,
+     "p90": 18.39,
+     "over10": 2
+    }
+   },
+   "kicking_ankle_near": {
+    "n": 5,
+    "missed": 0,
+    "pictures": 5,
+    "median": 2.81,
+    "p90": 24.12,
+    "over10": 1,
+    "swaps": 1,
+    "swaps_of": 5,
+    "best_side": {
+     "n": 5,
+     "missed": 0,
+     "pictures": 5,
+     "median": 2.58,
+     "p90": 3.97,
+     "over10": 0
+    }
+   }
+  },
+  "rf_upright": {
+   "ankle": {
+    "n": 35,
+    "missed": 0,
+    "pictures": 19,
+    "median": 44.92,
+    "p90": 92.34,
+    "over10": 30,
+    "swaps": 24,
+    "swaps_of": 32,
+    "best_side": {
+     "n": 35,
+     "missed": 0,
+     "pictures": 19,
+     "median": 17.87,
+     "p90": 56.6,
+     "over10": 19
+    }
+   },
+   "knee": {
+    "n": 10,
+    "missed": 0,
+    "pictures": 5,
+    "median": 22.36,
+    "p90": 50.86,
+    "over10": 7,
+    "swaps": 5,
+    "swaps_of": 10,
+    "best_side": {
+     "n": 10,
+     "missed": 0,
+     "pictures": 5,
+     "median": 17.39,
+     "p90": 41.41,
+     "over10": 6
+    }
+   },
+   "wrist": {
+    "n": 10,
+    "missed": 0,
+    "pictures": 5,
+    "median": 28.68,
+    "p90": 66.86,
+    "over10": 6,
+    "swaps": 4,
+    "swaps_of": 10,
+    "best_side": {
+     "n": 10,
+     "missed": 0,
+     "pictures": 5,
+     "median": 9.77,
+     "p90": 40.63,
+     "over10": 5
+    }
+   },
+   "kicking_ankle": {
+    "n": 18,
+    "missed": 0,
+    "pictures": 18,
+    "median": 44.97,
+    "p90": 96.3,
+    "over10": 16,
+    "swaps": 15,
+    "swaps_of": 16,
+    "best_side": {
+     "n": 18,
+     "missed": 0,
+     "pictures": 18,
+     "median": 23.49,
+     "p90": 61.87,
+     "over10": 12
+    }
+   },
+   "standing_ankle": {
+    "n": 17,
+    "missed": 0,
+    "pictures": 17,
+    "median": 44.92,
+    "p90": 73.93,
+    "over10": 14,
+    "swaps": 9,
+    "swaps_of": 16,
+    "best_side": {
+     "n": 17,
+     "missed": 0,
+     "pictures": 17,
+     "median": 9.53,
+     "p90": 37.04,
+     "over10": 7
+    }
+   },
+   "kicking_ankle_near": {
+    "n": 5,
+    "missed": 0,
+    "pictures": 5,
+    "median": 94.81,
+    "p90": 100.61,
+    "over10": 5,
+    "swaps": 5,
+    "swaps_of": 5,
+    "best_side": {
+     "n": 5,
+     "missed": 0,
+     "pictures": 5,
+     "median": 22.95,
+     "p90": 60.28,
+     "over10": 4
+    }
+   }
+  },
+  "rf_best": {
+   "ankle": {
+    "n": 35,
+    "missed": 0,
+    "pictures": 19,
+    "median": 25.45,
+    "p90": 85.25,
+    "over10": 24,
+    "swaps": 19,
+    "swaps_of": 32,
+    "best_side": {
+     "n": 35,
+     "missed": 0,
+     "pictures": 19,
+     "median": 8.25,
+     "p90": 51.84,
+     "over10": 16
+    }
+   },
+   "knee": {
+    "n": 10,
+    "missed": 0,
+    "pictures": 5,
+    "median": 19.92,
+    "p90": 50.86,
+    "over10": 7,
+    "swaps": 6,
+    "swaps_of": 10,
+    "best_side": {
+     "n": 10,
+     "missed": 0,
+     "pictures": 5,
+     "median": 17.24,
+     "p90": 37.13,
+     "over10": 6
+    }
+   },
+   "wrist": {
+    "n": 10,
+    "missed": 0,
+    "pictures": 5,
+    "median": 21.16,
+    "p90": 66.86,
+    "over10": 6,
+    "swaps": 3,
+    "swaps_of": 10,
+    "best_side": {
+     "n": 10,
+     "missed": 0,
+     "pictures": 5,
+     "median": 9.0,
+     "p90": 37.19,
+     "over10": 5
+    }
+   },
+   "kicking_ankle": {
+    "n": 18,
+    "missed": 0,
+    "pictures": 18,
+    "median": 27.34,
+    "p90": 96.3,
+    "over10": 12,
+    "swaps": 11,
+    "swaps_of": 16,
+    "best_side": {
+     "n": 18,
+     "missed": 0,
+     "pictures": 18,
+     "median": 16.33,
+     "p90": 55.05,
+     "over10": 10
+    }
+   },
+   "standing_ankle": {
+    "n": 17,
+    "missed": 0,
+    "pictures": 17,
+    "median": 22.68,
+    "p90": 70.65,
+    "over10": 12,
+    "swaps": 8,
+    "swaps_of": 16,
+    "best_side": {
+     "n": 17,
+     "missed": 0,
+     "pictures": 17,
+     "median": 7.05,
+     "p90": 30.77,
+     "over10": 6
+    }
+   },
+   "kicking_ankle_near": {
+    "n": 5,
+    "missed": 0,
+    "pictures": 5,
+    "median": 94.81,
+    "p90": 100.61,
+    "over10": 5,
+    "swaps": 5,
+    "swaps_of": 5,
+    "best_side": {
+     "n": 5,
+     "missed": 0,
+     "pictures": 5,
+     "median": 22.95,
+     "p90": 60.28,
+     "over10": 4
+    }
+   }
+  },
+  "sam3d": {
+   "ankle": {
+    "n": 35,
+    "missed": 0,
+    "pictures": 19,
+    "median": 3.01,
+    "p90": 17.44,
+    "over10": 9,
+    "swaps": 4,
+    "swaps_of": 32,
+    "best_side": {
+     "n": 35,
+     "missed": 0,
+     "pictures": 19,
+     "median": 2.65,
+     "p90": 17.18,
+     "over10": 7
+    }
+   },
+   "knee": {
+    "n": 10,
+    "missed": 0,
+    "pictures": 5,
+    "median": 2.49,
+    "p90": 3.97,
+    "over10": 0,
+    "swaps": 0,
+    "swaps_of": 10,
+    "best_side": {
+     "n": 10,
+     "missed": 0,
+     "pictures": 5,
+     "median": 2.49,
+     "p90": 3.97,
+     "over10": 0
+    }
+   },
+   "wrist": {
+    "n": 10,
+    "missed": 0,
+    "pictures": 5,
+    "median": 2.53,
+    "p90": 8.1,
+    "over10": 0,
+    "swaps": 0,
+    "swaps_of": 10,
+    "best_side": {
+     "n": 10,
+     "missed": 0,
+     "pictures": 5,
+     "median": 2.53,
+     "p90": 8.1,
+     "over10": 0
+    }
+   },
+   "kicking_ankle": {
+    "n": 18,
+    "missed": 0,
+    "pictures": 18,
+    "median": 2.28,
+    "p90": 16.91,
+    "over10": 4,
+    "swaps": 2,
+    "swaps_of": 16,
+    "best_side": {
+     "n": 18,
+     "missed": 0,
+     "pictures": 18,
+     "median": 2.18,
+     "p90": 16.72,
+     "over10": 3
+    }
+   },
+   "standing_ankle": {
+    "n": 17,
+    "missed": 0,
+    "pictures": 17,
+    "median": 3.33,
+    "p90": 17.69,
+    "over10": 5,
+    "swaps": 2,
+    "swaps_of": 16,
+    "best_side": {
+     "n": 17,
+     "missed": 0,
+     "pictures": 17,
+     "median": 3.31,
+     "p90": 17.69,
+     "over10": 4
+    }
+   },
+   "kicking_ankle_near": {
+    "n": 5,
+    "missed": 0,
+    "pictures": 5,
+    "median": 3.97,
+    "p90": 43.5,
+    "over10": 1,
+    "swaps": 1,
+    "swaps_of": 5,
+    "best_side": {
+     "n": 5,
+     "missed": 0,
+     "pictures": 5,
+     "median": 3.97,
+     "p90": 13.93,
+     "over10": 1
+    }
+   }
+  },
+  "vit_huge": {
+   "ankle": {
+    "n": 35,
+    "missed": 0,
+    "pictures": 19,
+    "median": 1.78,
+    "p90": 57.99,
+    "over10": 8,
+    "swaps": 8,
+    "swaps_of": 32,
+    "best_side": {
+     "n": 35,
+     "missed": 0,
+     "pictures": 19,
+     "median": 1.5,
+     "p90": 2.86,
+     "over10": 0
+    }
+   },
+   "knee": {
+    "n": 10,
+    "missed": 0,
+    "pictures": 5,
+    "median": 3.83,
+    "p90": 4.49,
+    "over10": 0,
+    "swaps": 0,
+    "swaps_of": 10,
+    "best_side": {
+     "n": 10,
+     "missed": 0,
+     "pictures": 5,
+     "median": 3.83,
+     "p90": 4.49,
+     "over10": 0
+    }
+   },
+   "wrist": {
+    "n": 10,
+    "missed": 0,
+    "pictures": 5,
+    "median": 2.22,
+    "p90": 7.51,
+    "over10": 1,
+    "swaps": 0,
+    "swaps_of": 10,
+    "best_side": {
+     "n": 10,
+     "missed": 0,
+     "pictures": 5,
+     "median": 2.22,
+     "p90": 7.51,
+     "over10": 1
+    }
+   },
+   "kicking_ankle": {
+    "n": 18,
+    "missed": 0,
+    "pictures": 18,
+    "median": 2.15,
+    "p90": 45.92,
+    "over10": 4,
+    "swaps": 4,
+    "swaps_of": 16,
+    "best_side": {
+     "n": 18,
+     "missed": 0,
+     "pictures": 18,
+     "median": 1.74,
+     "p90": 2.98,
+     "over10": 0
+    }
+   },
+   "standing_ankle": {
+    "n": 17,
+    "missed": 0,
+    "pictures": 17,
+    "median": 1.49,
+    "p90": 51.52,
+    "over10": 4,
+    "swaps": 4,
+    "swaps_of": 16,
+    "best_side": {
+     "n": 17,
+     "missed": 0,
+     "pictures": 17,
+     "median": 1.23,
+     "p90": 2.11,
+     "over10": 0
+    }
+   },
+   "kicking_ankle_near": {
+    "n": 5,
+    "missed": 0,
+    "pictures": 5,
+    "median": 2.75,
+    "p90": 57.82,
+    "over10": 1,
+    "swaps": 1,
+    "swaps_of": 5,
+    "best_side": {
+     "n": 5,
+     "missed": 0,
+     "pictures": 5,
+     "median": 2.15,
+     "p90": 2.96,
+     "over10": 0
+    }
+   }
+  },
+  "vit_huge_rot": {
+   "ankle": {
+    "n": 35,
+    "missed": 0,
+    "pictures": 19,
+    "median": 1.74,
+    "p90": 13.4,
+    "over10": 5,
+    "swaps": 5,
+    "swaps_of": 32,
+    "best_side": {
+     "n": 35,
+     "missed": 0,
+     "pictures": 19,
+     "median": 1.62,
+     "p90": 3.38,
+     "over10": 1
+    }
+   },
+   "knee": {
+    "n": 10,
+    "missed": 0,
+    "pictures": 5,
+    "median": 4.9,
+    "p90": 19.49,
+    "over10": 2,
+    "swaps": 2,
+    "swaps_of": 10,
+    "best_side": {
+     "n": 10,
+     "missed": 0,
+     "pictures": 5,
+     "median": 4.62,
+     "p90": 19.37,
+     "over10": 3
+    }
+   },
+   "wrist": {
+    "n": 10,
+    "missed": 0,
+    "pictures": 5,
+    "median": 1.17,
+    "p90": 13.33,
+    "over10": 2,
+    "swaps": 0,
+    "swaps_of": 10,
+    "best_side": {
+     "n": 10,
+     "missed": 0,
+     "pictures": 5,
+     "median": 1.17,
+     "p90": 13.33,
+     "over10": 2
+    }
+   },
+   "kicking_ankle": {
+    "n": 18,
+    "missed": 0,
+    "pictures": 18,
+    "median": 1.66,
+    "p90": 20.88,
+    "over10": 3,
+    "swaps": 3,
+    "swaps_of": 16,
+    "best_side": {
+     "n": 18,
+     "missed": 0,
+     "pictures": 18,
+     "median": 1.53,
+     "p90": 3.47,
+     "over10": 1
+    }
+   },
+   "standing_ankle": {
+    "n": 17,
+    "missed": 0,
+    "pictures": 17,
+    "median": 1.84,
+    "p90": 7.54,
+    "over10": 2,
+    "swaps": 2,
+    "swaps_of": 16,
+    "best_side": {
+     "n": 17,
+     "missed": 0,
+     "pictures": 17,
+     "median": 1.67,
+     "p90": 3.22,
+     "over10": 0
+    }
+   },
+   "kicking_ankle_near": {
+    "n": 5,
+    "missed": 0,
+    "pictures": 5,
+    "median": 4.96,
+    "p90": 64.35,
+    "over10": 2,
+    "swaps": 2,
+    "swaps_of": 5,
+    "best_side": {
+     "n": 5,
+     "missed": 0,
+     "pictures": 5,
+     "median": 2.83,
+     "p90": 51.27,
+     "over10": 1
+    }
+   }
+  },
+  "vit_huge_pickconf": {
+   "ankle": {
+    "n": 35,
+    "missed": 0,
+    "pictures": 19,
+    "median": 1.73,
+    "p90": 9.42,
+    "over10": 4,
+    "swaps": 4,
+    "swaps_of": 32,
+    "best_side": {
+     "n": 35,
+     "missed": 0,
+     "pictures": 19,
+     "median": 1.67,
+     "p90": 2.55,
+     "over10": 0
+    }
+   },
+   "knee": {
+    "n": 10,
+    "missed": 0,
+    "pictures": 5,
+    "median": 3.87,
+    "p90": 5.09,
+    "over10": 0,
+    "swaps": 0,
+    "swaps_of": 10,
+    "best_side": {
+     "n": 10,
+     "missed": 0,
+     "pictures": 5,
+     "median": 3.87,
+     "p90": 5.09,
+     "over10": 0
+    }
+   },
+   "wrist": {
+    "n": 10,
+    "missed": 0,
+    "pictures": 5,
+    "median": 2.22,
+    "p90": 7.51,
+    "over10": 1,
+    "swaps": 0,
+    "swaps_of": 10,
+    "best_side": {
+     "n": 10,
+     "missed": 0,
+     "pictures": 5,
+     "median": 2.22,
+     "p90": 7.51,
+     "over10": 1
+    }
+   },
+   "kicking_ankle": {
+    "n": 18,
+    "missed": 0,
+    "pictures": 18,
+    "median": 1.81,
+    "p90": 5.91,
+    "over10": 2,
+    "swaps": 2,
+    "swaps_of": 16,
+    "best_side": {
+     "n": 18,
+     "missed": 0,
+     "pictures": 18,
+     "median": 1.74,
+     "p90": 2.33,
+     "over10": 0
+    }
+   },
+   "standing_ankle": {
+    "n": 17,
+    "missed": 0,
+    "pictures": 17,
+    "median": 1.49,
+    "p90": 7.65,
+    "over10": 2,
+    "swaps": 2,
+    "swaps_of": 16,
+    "best_side": {
+     "n": 17,
+     "missed": 0,
+     "pictures": 17,
+     "median": 1.4,
+     "p90": 2.64,
+     "over10": 0
+    }
+   },
+   "kicking_ankle_near": {
+    "n": 5,
+    "missed": 0,
+    "pictures": 5,
+    "median": 2.75,
+    "p90": 57.71,
+    "over10": 1,
+    "swaps": 1,
+    "swaps_of": 5,
+    "best_side": {
+     "n": 5,
+     "missed": 0,
+     "pictures": 5,
+     "median": 2.15,
+     "p90": 2.8,
+     "over10": 0
+    }
+   }
+  }
+ },
+ "upside_down": {
+  "vit_base": {
+   "ankle": {
+    "n": 8,
+    "missed": 0,
+    "pictures": 4,
+    "median": 42.7,
+    "p90": 72.71,
+    "over10": 6,
+    "swaps": 5,
+    "swaps_of": 8,
+    "best_side": {
+     "n": 8,
+     "missed": 0,
+     "pictures": 4,
+     "median": 1.98,
+     "p90": 60.88,
+     "over10": 2
+    }
+   },
+   "knee": {
+    "n": 0,
+    "missed": 0,
+    "pictures": 0,
+    "swaps": 0,
+    "swaps_of": 0,
+    "best_side": {
+     "n": 0,
+     "missed": 0,
+     "pictures": 0
+    }
+   },
+   "wrist": {
+    "n": 0,
+    "missed": 0,
+    "pictures": 0,
+    "swaps": 0,
+    "swaps_of": 0,
+    "best_side": {
+     "n": 0,
+     "missed": 0,
+     "pictures": 0
+    }
+   },
+   "kicking_ankle": {
+    "n": 4,
+    "missed": 0,
+    "pictures": 4,
+    "median": 18.23,
+    "p90": 57.43,
+    "over10": 2,
+    "swaps": 2,
+    "swaps_of": 4,
+    "best_side": {
+     "n": 4,
+     "missed": 0,
+     "pictures": 4,
+     "median": 1.46,
+     "p90": 2.0,
+     "over10": 0
+    }
+   },
+   "standing_ankle": {
+    "n": 4,
+    "missed": 0,
+    "pictures": 4,
+    "median": 57.14,
+    "p90": 79.01,
+    "over10": 4,
+    "swaps": 3,
+    "swaps_of": 4,
+    "best_side": {
+     "n": 4,
+     "missed": 0,
+     "pictures": 4,
+     "median": 26.8,
+     "p90": 74.93,
+     "over10": 2
+    }
+   },
+   "kicking_ankle_near": {
+    "n": 0,
+    "missed": 0,
+    "pictures": 0,
+    "swaps": 0,
+    "swaps_of": 0,
+    "best_side": {
+     "n": 0,
+     "missed": 0,
+     "pictures": 0
+    }
+   }
+  },
+  "vit_base_rot": {
+   "ankle": {
+    "n": 8,
+    "missed": 0,
+    "pictures": 4,
+    "median": 2.07,
+    "p90": 38.13,
+    "over10": 2,
+    "swaps": 2,
+    "swaps_of": 8,
+    "best_side": {
+     "n": 8,
+     "missed": 0,
+     "pictures": 4,
+     "median": 1.74,
+     "p90": 3.11,
+     "over10": 0
+    }
+   },
+   "knee": {
+    "n": 0,
+    "missed": 0,
+    "pictures": 0,
+    "swaps": 0,
+    "swaps_of": 0,
+    "best_side": {
+     "n": 0,
+     "missed": 0,
+     "pictures": 0
+    }
+   },
+   "wrist": {
+    "n": 0,
+    "missed": 0,
+    "pictures": 0,
+    "swaps": 0,
+    "swaps_of": 0,
+    "best_side": {
+     "n": 0,
+     "missed": 0,
+     "pictures": 0
+    }
+   },
+   "kicking_ankle": {
+    "n": 4,
+    "missed": 0,
+    "pictures": 4,
+    "median": 2.8,
+    "p90": 27.38,
+    "over10": 1,
+    "swaps": 1,
+    "swaps_of": 4,
+    "best_side": {
+     "n": 4,
+     "missed": 0,
+     "pictures": 4,
+     "median": 1.57,
+     "p90": 3.24,
+     "over10": 0
+    }
+   },
+   "standing_ankle": {
+    "n": 4,
+    "missed": 0,
+    "pictures": 4,
+    "median": 2.07,
+    "p90": 28.51,
+    "over10": 1,
+    "swaps": 1,
+    "swaps_of": 4,
+    "best_side": {
+     "n": 4,
+     "missed": 0,
+     "pictures": 4,
+     "median": 2.07,
+     "p90": 2.65,
+     "over10": 0
+    }
+   },
+   "kicking_ankle_near": {
+    "n": 0,
+    "missed": 0,
+    "pictures": 0,
+    "swaps": 0,
+    "swaps_of": 0,
+    "best_side": {
+     "n": 0,
+     "missed": 0,
+     "pictures": 0
+    }
+   }
+  },
+  "vit_base_pickconf": {
+   "ankle": {
+    "n": 8,
+    "missed": 0,
+    "pictures": 4,
+    "median": 2.07,
+    "p90": 38.13,
+    "over10": 2,
+    "swaps": 2,
+    "swaps_of": 8,
+    "best_side": {
+     "n": 8,
+     "missed": 0,
+     "pictures": 4,
+     "median": 1.74,
+     "p90": 3.11,
+     "over10": 0
+    }
+   },
+   "knee": {
+    "n": 0,
+    "missed": 0,
+    "pictures": 0,
+    "swaps": 0,
+    "swaps_of": 0,
+    "best_side": {
+     "n": 0,
+     "missed": 0,
+     "pictures": 0
+    }
+   },
+   "wrist": {
+    "n": 0,
+    "missed": 0,
+    "pictures": 0,
+    "swaps": 0,
+    "swaps_of": 0,
+    "best_side": {
+     "n": 0,
+     "missed": 0,
+     "pictures": 0
+    }
+   },
+   "kicking_ankle": {
+    "n": 4,
+    "missed": 0,
+    "pictures": 4,
+    "median": 2.8,
+    "p90": 27.38,
+    "over10": 1,
+    "swaps": 1,
+    "swaps_of": 4,
+    "best_side": {
+     "n": 4,
+     "missed": 0,
+     "pictures": 4,
+     "median": 1.57,
+     "p90": 3.24,
+     "over10": 0
+    }
+   },
+   "standing_ankle": {
+    "n": 4,
+    "missed": 0,
+    "pictures": 4,
+    "median": 2.07,
+    "p90": 28.51,
+    "over10": 1,
+    "swaps": 1,
+    "swaps_of": 4,
+    "best_side": {
+     "n": 4,
+     "missed": 0,
+     "pictures": 4,
+     "median": 2.07,
+     "p90": 2.65,
+     "over10": 0
+    }
+   },
+   "kicking_ankle_near": {
+    "n": 0,
+    "missed": 0,
+    "pictures": 0,
+    "swaps": 0,
+    "swaps_of": 0,
+    "best_side": {
+     "n": 0,
+     "missed": 0,
+     "pictures": 0
+    }
+   }
+  },
+  "rf_upright": {
+   "ankle": {
+    "n": 8,
+    "missed": 0,
+    "pictures": 4,
+    "median": 38.26,
+    "p90": 65.8,
+    "over10": 6,
+    "swaps": 6,
+    "swaps_of": 8,
+    "best_side": {
+     "n": 8,
+     "missed": 0,
+     "pictures": 4,
+     "median": 3.45,
+     "p90": 12.12,
+     "over10": 1
+    }
+   },
+   "knee": {
+    "n": 0,
+    "missed": 0,
+    "pictures": 0,
+    "swaps": 0,
+    "swaps_of": 0,
+    "best_side": {
+     "n": 0,
+     "missed": 0,
+     "pictures": 0
+    }
+   },
+   "wrist": {
+    "n": 0,
+    "missed": 0,
+    "pictures": 0,
+    "swaps": 0,
+    "swaps_of": 0,
+    "best_side": {
+     "n": 0,
+     "missed": 0,
+     "pictures": 0
+    }
+   },
+   "kicking_ankle": {
+    "n": 4,
+    "missed": 0,
+    "pictures": 4,
+    "median": 38.26,
+    "p90": 60.14,
+    "over10": 3,
+    "swaps": 3,
+    "swaps_of": 4,
+    "best_side": {
+     "n": 4,
+     "missed": 0,
+     "pictures": 4,
+     "median": 2.04,
+     "p90": 13.46,
+     "over10": 1
+    }
+   },
+   "standing_ankle": {
+    "n": 4,
+    "missed": 0,
+    "pictures": 4,
+    "median": 34.3,
+    "p90": 60.56,
+    "over10": 3,
+    "swaps": 3,
+    "swaps_of": 4,
+    "best_side": {
+     "n": 4,
+     "missed": 0,
+     "pictures": 4,
+     "median": 5.74,
+     "p90": 8.78,
+     "over10": 0
+    }
+   },
+   "kicking_ankle_near": {
+    "n": 0,
+    "missed": 0,
+    "pictures": 0,
+    "swaps": 0,
+    "swaps_of": 0,
+    "best_side": {
+     "n": 0,
+     "missed": 0,
+     "pictures": 0
+    }
+   }
+  },
+  "rf_best": {
+   "ankle": {
+    "n": 8,
+    "missed": 0,
+    "pictures": 4,
+    "median": 4.81,
+    "p90": 23.53,
+    "over10": 2,
+    "swaps": 2,
+    "swaps_of": 8,
+    "best_side": {
+     "n": 8,
+     "missed": 0,
+     "pictures": 4,
+     "median": 4.81,
+     "p90": 10.39,
+     "over10": 1
+    }
+   },
+   "knee": {
+    "n": 0,
+    "missed": 0,
+    "pictures": 0,
+    "swaps": 0,
+    "swaps_of": 0,
+    "best_side": {
+     "n": 0,
+     "missed": 0,
+     "pictures": 0
+    }
+   },
+   "wrist": {
+    "n": 0,
+    "missed": 0,
+    "pictures": 0,
+    "swaps": 0,
+    "swaps_of": 0,
+    "best_side": {
+     "n": 0,
+     "missed": 0,
+     "pictures": 0
+    }
+   },
+   "kicking_ankle": {
+    "n": 4,
+    "missed": 0,
+    "pictures": 4,
+    "median": 3.49,
+    "p90": 22.02,
+    "over10": 1,
+    "swaps": 1,
+    "swaps_of": 4,
+    "best_side": {
+     "n": 4,
+     "missed": 0,
+     "pictures": 4,
+     "median": 3.49,
+     "p90": 14.28,
+     "over10": 1
+    }
+   },
+   "standing_ankle": {
+    "n": 4,
+    "missed": 0,
+    "pictures": 4,
+    "median": 4.93,
+    "p90": 16.39,
+    "over10": 1,
+    "swaps": 1,
+    "swaps_of": 4,
+    "best_side": {
+     "n": 4,
+     "missed": 0,
+     "pictures": 4,
+     "median": 4.93,
+     "p90": 6.56,
+     "over10": 0
+    }
+   },
+   "kicking_ankle_near": {
+    "n": 0,
+    "missed": 0,
+    "pictures": 0,
+    "swaps": 0,
+    "swaps_of": 0,
+    "best_side": {
+     "n": 0,
+     "missed": 0,
+     "pictures": 0
+    }
+   }
+  },
+  "sam3d": {
+   "ankle": {
+    "n": 8,
+    "missed": 0,
+    "pictures": 4,
+    "median": 1.6,
+    "p90": 9.33,
+    "over10": 1,
+    "swaps": 0,
+    "swaps_of": 8,
+    "best_side": {
+     "n": 8,
+     "missed": 0,
+     "pictures": 4,
+     "median": 1.6,
+     "p90": 9.33,
+     "over10": 1
+    }
+   },
+   "knee": {
+    "n": 0,
+    "missed": 0,
+    "pictures": 0,
+    "swaps": 0,
+    "swaps_of": 0,
+    "best_side": {
+     "n": 0,
+     "missed": 0,
+     "pictures": 0
+    }
+   },
+   "wrist": {
+    "n": 0,
+    "missed": 0,
+    "pictures": 0,
+    "swaps": 0,
+    "swaps_of": 0,
+    "best_side": {
+     "n": 0,
+     "missed": 0,
+     "pictures": 0
+    }
+   },
+   "kicking_ankle": {
+    "n": 4,
+    "missed": 0,
+    "pictures": 4,
+    "median": 1.02,
+    "p90": 1.23,
+    "over10": 0,
+    "swaps": 0,
+    "swaps_of": 4,
+    "best_side": {
+     "n": 4,
+     "missed": 0,
+     "pictures": 4,
+     "median": 1.02,
+     "p90": 1.23,
+     "over10": 0
+    }
+   },
+   "standing_ankle": {
+    "n": 4,
+    "missed": 0,
+    "pictures": 4,
+    "median": 4.11,
+    "p90": 14.33,
+    "over10": 1,
+    "swaps": 0,
+    "swaps_of": 4,
+    "best_side": {
+     "n": 4,
+     "missed": 0,
+     "pictures": 4,
+     "median": 4.11,
+     "p90": 14.33,
+     "over10": 1
+    }
+   },
+   "kicking_ankle_near": {
+    "n": 0,
+    "missed": 0,
+    "pictures": 0,
+    "swaps": 0,
+    "swaps_of": 0,
+    "best_side": {
+     "n": 0,
+     "missed": 0,
+     "pictures": 0
+    }
+   }
+  },
+  "vit_huge": {
+   "ankle": {
+    "n": 8,
+    "missed": 0,
+    "pictures": 4,
+    "median": 1.52,
+    "p90": 34.85,
+    "over10": 2,
+    "swaps": 2,
+    "swaps_of": 8,
+    "best_side": {
+     "n": 8,
+     "missed": 0,
+     "pictures": 4,
+     "median": 1.26,
+     "p90": 1.64,
+     "over10": 0
+    }
+   },
+   "knee": {
+    "n": 0,
+    "missed": 0,
+    "pictures": 0,
+    "swaps": 0,
+    "swaps_of": 0,
+    "best_side": {
+     "n": 0,
+     "missed": 0,
+     "pictures": 0
+    }
+   },
+   "wrist": {
+    "n": 0,
+    "missed": 0,
+    "pictures": 0,
+    "swaps": 0,
+    "swaps_of": 0,
+    "best_side": {
+     "n": 0,
+     "missed": 0,
+     "pictures": 0
+    }
+   },
+   "kicking_ankle": {
+    "n": 4,
+    "missed": 0,
+    "pictures": 4,
+    "median": 1.52,
+    "p90": 24.56,
+    "over10": 1,
+    "swaps": 1,
+    "swaps_of": 4,
+    "best_side": {
+     "n": 4,
+     "missed": 0,
+     "pictures": 4,
+     "median": 1.2,
+     "p90": 1.52,
+     "over10": 0
+    }
+   },
+   "standing_ankle": {
+    "n": 4,
+    "missed": 0,
+    "pictures": 4,
+    "median": 1.49,
+    "p90": 25.67,
+    "over10": 1,
+    "swaps": 1,
+    "swaps_of": 4,
+    "best_side": {
+     "n": 4,
+     "missed": 0,
+     "pictures": 4,
+     "median": 1.26,
+     "p90": 1.77,
+     "over10": 0
+    }
+   },
+   "kicking_ankle_near": {
+    "n": 0,
+    "missed": 0,
+    "pictures": 0,
+    "swaps": 0,
+    "swaps_of": 0,
+    "best_side": {
+     "n": 0,
+     "missed": 0,
+     "pictures": 0
+    }
+   }
+  },
+  "vit_huge_rot": {
+   "ankle": {
+    "n": 8,
+    "missed": 0,
+    "pictures": 4,
+    "median": 1.4,
+    "p90": 1.99,
+    "over10": 0,
+    "swaps": 0,
+    "swaps_of": 8,
+    "best_side": {
+     "n": 8,
+     "missed": 0,
+     "pictures": 4,
+     "median": 1.4,
+     "p90": 1.99,
+     "over10": 0
+    }
+   },
+   "knee": {
+    "n": 0,
+    "missed": 0,
+    "pictures": 0,
+    "swaps": 0,
+    "swaps_of": 0,
+    "best_side": {
+     "n": 0,
+     "missed": 0,
+     "pictures": 0
+    }
+   },
+   "wrist": {
+    "n": 0,
+    "missed": 0,
+    "pictures": 0,
+    "swaps": 0,
+    "swaps_of": 0,
+    "best_side": {
+     "n": 0,
+     "missed": 0,
+     "pictures": 0
+    }
+   },
+   "kicking_ankle": {
+    "n": 4,
+    "missed": 0,
+    "pictures": 4,
+    "median": 1.01,
+    "p90": 1.8,
+    "over10": 0,
+    "swaps": 0,
+    "swaps_of": 4,
+    "best_side": {
+     "n": 4,
+     "missed": 0,
+     "pictures": 4,
+     "median": 1.01,
+     "p90": 1.8,
+     "over10": 0
+    }
+   },
+   "standing_ankle": {
+    "n": 4,
+    "missed": 0,
+    "pictures": 4,
+    "median": 1.63,
+    "p90": 1.97,
+    "over10": 0,
+    "swaps": 0,
+    "swaps_of": 4,
+    "best_side": {
+     "n": 4,
+     "missed": 0,
+     "pictures": 4,
+     "median": 1.63,
+     "p90": 1.97,
+     "over10": 0
+    }
+   },
+   "kicking_ankle_near": {
+    "n": 0,
+    "missed": 0,
+    "pictures": 0,
+    "swaps": 0,
+    "swaps_of": 0,
+    "best_side": {
+     "n": 0,
+     "missed": 0,
+     "pictures": 0
+    }
+   }
+  },
+  "vit_huge_pickconf": {
+   "ankle": {
+    "n": 8,
+    "missed": 0,
+    "pictures": 4,
+    "median": 1.23,
+    "p90": 1.89,
+    "over10": 0,
+    "swaps": 0,
+    "swaps_of": 8,
+    "best_side": {
+     "n": 8,
+     "missed": 0,
+     "pictures": 4,
+     "median": 1.23,
+     "p90": 1.89,
+     "over10": 0
+    }
+   },
+   "knee": {
+    "n": 0,
+    "missed": 0,
+    "pictures": 0,
+    "swaps": 0,
+    "swaps_of": 0,
+    "best_side": {
+     "n": 0,
+     "missed": 0,
+     "pictures": 0
+    }
+   },
+   "wrist": {
+    "n": 0,
+    "missed": 0,
+    "pictures": 0,
+    "swaps": 0,
+    "swaps_of": 0,
+    "best_side": {
+     "n": 0,
+     "missed": 0,
+     "pictures": 0
+    }
+   },
+   "kicking_ankle": {
+    "n": 4,
+    "missed": 0,
+    "pictures": 4,
+    "median": 1.06,
+    "p90": 1.83,
+    "over10": 0,
+    "swaps": 0,
+    "swaps_of": 4,
+    "best_side": {
+     "n": 4,
+     "missed": 0,
+     "pictures": 4,
+     "median": 1.06,
+     "p90": 1.83,
+     "over10": 0
+    }
+   },
+   "standing_ankle": {
+    "n": 4,
+    "missed": 0,
+    "pictures": 4,
+    "median": 1.23,
+    "p90": 1.72,
+    "over10": 0,
+    "swaps": 0,
+    "swaps_of": 4,
+    "best_side": {
+     "n": 4,
+     "missed": 0,
+     "pictures": 4,
+     "median": 1.23,
+     "p90": 1.72,
+     "over10": 0
+    }
+   },
+   "kicking_ankle_near": {
+    "n": 0,
+    "missed": 0,
+    "pictures": 0,
+    "swaps": 0,
+    "swaps_of": 0,
+    "best_side": {
+     "n": 0,
+     "missed": 0,
+     "pictures": 0
+    }
+   }
+  }
+ },
+ "without_2_likely_mark_slips": {
+  "pictures_left_out": [
+   "live_-012",
+   "side_-014"
+  ],
+  "rf_upright": {
+   "ankle/all": {
+    "n": 65,
+    "missed": 0,
+    "pictures": 34,
+    "median": 21.08,
+    "p90": 74.56,
+    "over10": 37,
+    "swaps": 28,
+    "swaps_of": 62,
+    "best_side": {
+     "n": 65,
+     "missed": 0,
+     "pictures": 34,
+     "median": 3.01,
+     "p90": 53.0,
+     "over10": 23
+    }
+   },
+   "ankle/near": {
+    "n": 15,
+    "missed": 0,
+    "pictures": 8,
+    "median": 44.92,
+    "p90": 97.8,
+    "over10": 15,
+    "swaps": 10,
+    "swaps_of": 14,
+    "best_side": {
+     "n": 15,
+     "missed": 0,
+     "pictures": 8,
+     "median": 22.95,
+     "p90": 60.28,
+     "over10": 10
+    }
+   },
+   "ankle/rest": {
+    "n": 50,
+    "missed": 0,
+    "pictures": 26,
+    "median": 3.57,
+    "p90": 65.7,
+    "over10": 22,
+    "swaps": 18,
+    "swaps_of": 48,
+    "best_side": {
+     "n": 50,
+     "missed": 0,
+     "pictures": 26,
+     "median": 2.07,
+     "p90": 43.6,
+     "over10": 13
+    }
+   },
+   "kicking_ankle/all": {
+    "n": 33,
+    "missed": 0,
+    "pictures": 33,
+    "median": 29.23,
+    "p90": 91.98,
+    "over10": 19,
+    "swaps": 18,
+    "swaps_of": 31,
+    "best_side": {
+     "n": 33,
+     "missed": 0,
+     "pictures": 33,
+     "median": 2.71,
+     "p90": 60.88,
+     "over10": 14
+    }
+   },
+   "kicking_ankle/near": {
+    "n": 7,
+    "missed": 0,
+    "pictures": 7,
+    "median": 88.39,
+    "p90": 100.33,
+    "over10": 7,
+    "swaps": 7,
+    "swaps_of": 7,
+    "best_side": {
+     "n": 7,
+     "missed": 0,
+     "pictures": 7,
+     "median": 30.68,
+     "p90": 64.44,
+     "over10": 6
+    }
+   },
+   "kicking_ankle/rest": {
+    "n": 26,
+    "missed": 0,
+    "pictures": 26,
+    "median": 2.37,
+    "p90": 62.81,
+    "over10": 12,
+    "swaps": 11,
+    "swaps_of": 24,
+    "best_side": {
+     "n": 26,
+     "missed": 0,
+     "pictures": 26,
+     "median": 1.61,
+     "p90": 52.86,
+     "over10": 8
+    }
+   }
+  },
+  "rf_best": {
+   "ankle/all": {
+    "n": 65,
+    "missed": 0,
+    "pictures": 34,
+    "median": 5.44,
+    "p90": 66.73,
+    "over10": 30,
+    "swaps": 23,
+    "swaps_of": 62,
+    "best_side": {
+     "n": 65,
+     "missed": 0,
+     "pictures": 34,
+     "median": 2.9,
+     "p90": 38.31,
+     "over10": 19
+    }
+   },
+   "ankle/near": {
+    "n": 15,
+    "missed": 0,
+    "pictures": 8,
+    "median": 40.2,
+    "p90": 97.8,
+    "over10": 13,
+    "swaps": 10,
+    "swaps_of": 14,
+    "best_side": {
+     "n": 15,
+     "missed": 0,
+     "pictures": 8,
+     "median": 14.48,
+     "p90": 60.28,
+     "over10": 8
+    }
+   },
+   "ankle/rest": {
+    "n": 50,
+    "missed": 0,
+    "pictures": 26,
+    "median": 2.22,
+    "p90": 43.53,
+    "over10": 17,
+    "swaps": 13,
+    "swaps_of": 48,
+    "best_side": {
+     "n": 50,
+     "missed": 0,
+     "pictures": 26,
+     "median": 2.02,
+     "p90": 27.95,
+     "over10": 11
+    }
+   },
+   "kicking_ankle/all": {
+    "n": 33,
+    "missed": 0,
+    "pictures": 33,
+    "median": 5.19,
+    "p90": 83.92,
+    "over10": 15,
+    "swaps": 14,
+    "swaps_of": 31,
+    "best_side": {
+     "n": 33,
+     "missed": 0,
+     "pictures": 33,
+     "median": 4.06,
+     "p90": 53.29,
+     "over10": 12
+    }
+   },
+   "kicking_ankle/near": {
+    "n": 7,
+    "missed": 0,
+    "pictures": 7,
+    "median": 88.39,
+    "p90": 100.33,
+    "over10": 7,
+    "swaps": 7,
+    "swaps_of": 7,
+    "best_side": {
+     "n": 7,
+     "missed": 0,
+     "pictures": 7,
+     "median": 22.95,
+     "p90": 64.44,
+     "over10": 6
+    }
+   },
+   "kicking_ankle/rest": {
+    "n": 26,
+    "missed": 0,
+    "pictures": 26,
+    "median": 2.02,
+    "p90": 38.3,
+    "over10": 8,
+    "swaps": 7,
+    "swaps_of": 24,
+    "best_side": {
+     "n": 26,
+     "missed": 0,
+     "pictures": 26,
+     "median": 1.85,
+     "p90": 35.18,
+     "over10": 6
+    }
+   }
+  },
+  "sam3d": {
+   "ankle/all": {
+    "n": 65,
+    "missed": 0,
+    "pictures": 34,
+    "median": 2.14,
+    "p90": 14.12,
+    "over10": 10,
+    "swaps": 4,
+    "swaps_of": 62,
+    "best_side": {
+     "n": 65,
+     "missed": 0,
+     "pictures": 34,
+     "median": 2.14,
+     "p90": 12.01,
+     "over10": 8
+    }
+   },
+   "ankle/near": {
+    "n": 15,
+    "missed": 0,
+    "pictures": 8,
+    "median": 4.42,
+    "p90": 46.63,
+    "over10": 4,
+    "swaps": 2,
+    "swaps_of": 14,
+    "best_side": {
+     "n": 15,
+     "missed": 0,
+     "pictures": 8,
+     "median": 4.42,
+     "p90": 17.18,
+     "over10": 4
+    }
+   },
+   "ankle/rest": {
+    "n": 50,
+    "missed": 0,
+    "pictures": 26,
+    "median": 1.92,
+    "p90": 12.53,
+    "over10": 6,
+    "swaps": 2,
+    "swaps_of": 48,
+    "best_side": {
+     "n": 50,
+     "missed": 0,
+     "pictures": 26,
+     "median": 1.92,
+     "p90": 4.64,
+     "over10": 4
+    }
+   },
+   "kicking_ankle/all": {
+    "n": 33,
+    "missed": 0,
+    "pictures": 33,
+    "median": 2.11,
+    "p90": 12.49,
+    "over10": 5,
+    "swaps": 2,
+    "swaps_of": 31,
+    "best_side": {
+     "n": 33,
+     "missed": 0,
+     "pictures": 33,
+     "median": 2.11,
+     "p90": 10.95,
+     "over10": 4
+    }
+   },
+   "kicking_ankle/near": {
+    "n": 7,
+    "missed": 0,
+    "pictures": 7,
+    "median": 3.97,
+    "p90": 33.21,
+    "over10": 2,
+    "swaps": 1,
+    "swaps_of": 7,
+    "best_side": {
+     "n": 7,
+     "missed": 0,
+     "pictures": 7,
+     "median": 3.97,
+     "p90": 13.5,
+     "over10": 2
+    }
+   },
+   "kicking_ankle/rest": {
+    "n": 26,
+    "missed": 0,
+    "pictures": 26,
+    "median": 1.96,
+    "p90": 7.99,
+    "over10": 3,
+    "swaps": 1,
+    "swaps_of": 24,
+    "best_side": {
+     "n": 26,
+     "missed": 0,
+     "pictures": 26,
+     "median": 1.96,
+     "p90": 2.8,
+     "over10": 2
+    }
+   }
+  },
+  "vit_base": {
+   "ankle/all": {
+    "n": 65,
+    "missed": 0,
+    "pictures": 34,
+    "median": 2.26,
+    "p90": 62.27,
+    "over10": 19,
+    "swaps": 16,
+    "swaps_of": 62,
+    "best_side": {
+     "n": 65,
+     "missed": 0,
+     "pictures": 34,
+     "median": 1.92,
+     "p90": 31.28,
+     "over10": 11
+    }
+   },
+   "ankle/near": {
+    "n": 15,
+    "missed": 0,
+    "pictures": 8,
+    "median": 4.75,
+    "p90": 39.05,
+    "over10": 6,
+    "swaps": 4,
+    "swaps_of": 14,
+    "best_side": {
+     "n": 15,
+     "missed": 0,
+     "pictures": 8,
+     "median": 2.81,
+     "p90": 37.5,
+     "over10": 4
+    }
+   },
+   "ankle/rest": {
+    "n": 50,
+    "missed": 0,
+    "pictures": 26,
+    "median": 1.91,
+    "p90": 64.28,
+    "over10": 13,
+    "swaps": 12,
+    "swaps_of": 48,
+    "best_side": {
+     "n": 50,
+     "missed": 0,
+     "pictures": 26,
+     "median": 1.6,
+     "p90": 24.38,
+     "over10": 7
+    }
+   },
+   "kicking_ankle/all": {
+    "n": 33,
+    "missed": 0,
+    "pictures": 33,
+    "median": 1.92,
+    "p90": 65.74,
+    "over10": 11,
+    "swaps": 9,
+    "swaps_of": 31,
+    "best_side": {
+     "n": 33,
+     "missed": 0,
+     "pictures": 33,
+     "median": 1.91,
+     "p90": 27.55,
+     "over10": 7
+    }
+   },
+   "kicking_ankle/near": {
+    "n": 7,
+    "missed": 0,
+    "pictures": 7,
+    "median": 17.4,
+    "p90": 57.26,
+    "over10": 4,
+    "swaps": 3,
+    "swaps_of": 7,
+    "best_side": {
+     "n": 7,
+     "missed": 0,
+     "pictures": 7,
+     "median": 4.75,
+     "p90": 54.83,
+     "over10": 3
+    }
+   },
+   "kicking_ankle/rest": {
+    "n": 26,
+    "missed": 0,
+    "pictures": 26,
+    "median": 1.74,
+    "p90": 63.5,
+    "over10": 7,
+    "swaps": 6,
+    "swaps_of": 24,
+    "best_side": {
+     "n": 26,
+     "missed": 0,
+     "pictures": 26,
+     "median": 1.52,
+     "p90": 23.55,
+     "over10": 4
+    }
+   }
+  },
+  "vit_base_rot": {
+   "ankle/all": {
+    "n": 65,
+    "missed": 0,
+    "pictures": 34,
+    "median": 2.27,
+    "p90": 39.46,
+    "over10": 14,
+    "swaps": 13,
+    "swaps_of": 62,
+    "best_side": {
+     "n": 65,
+     "missed": 0,
+     "pictures": 34,
+     "median": 1.92,
+     "p90": 4.51,
+     "over10": 5
+    }
+   },
+   "ankle/near": {
+    "n": 15,
+    "missed": 0,
+    "pictures": 8,
+    "median": 3.92,
+    "p90": 80.58,
+    "over10": 6,
+    "swaps": 5,
+    "swaps_of": 14,
+    "best_side": {
+     "n": 15,
+     "missed": 0,
+     "pictures": 8,
+     "median": 3.74,
+     "p90": 35.79,
+     "over10": 5
+    }
+   },
+   "ankle/rest": {
+    "n": 50,
+    "missed": 0,
+    "pictures": 26,
+    "median": 1.85,
+    "p90": 37.61,
+    "over10": 8,
+    "swaps": 8,
+    "swaps_of": 48,
+    "best_side": {
+     "n": 50,
+     "missed": 0,
+     "pictures": 26,
+     "median": 1.61,
+     "p90": 3.36,
+     "over10": 0
+    }
+   },
+   "kicking_ankle/all": {
+    "n": 33,
+    "missed": 0,
+    "pictures": 33,
+    "median": 2.03,
+    "p90": 39.05,
+    "over10": 8,
+    "swaps": 8,
+    "swaps_of": 31,
+    "best_side": {
+     "n": 33,
+     "missed": 0,
+     "pictures": 33,
+     "median": 1.67,
+     "p90": 24.98,
+     "over10": 4
+    }
+   },
+   "kicking_ankle/near": {
+    "n": 7,
+    "missed": 0,
+    "pictures": 7,
+    "median": 33.17,
+    "p90": 92.17,
+    "over10": 4,
+    "swaps": 4,
+    "swaps_of": 7,
+    "best_side": {
+     "n": 7,
+     "missed": 0,
+     "pictures": 7,
+     "median": 30.19,
+     "p90": 57.46,
+     "over10": 4
+    }
+   },
+   "kicking_ankle/rest": {
+    "n": 26,
+    "missed": 0,
+    "pictures": 26,
+    "median": 1.81,
+    "p90": 24.13,
+    "over10": 4,
+    "swaps": 4,
+    "swaps_of": 24,
+    "best_side": {
+     "n": 26,
+     "missed": 0,
+     "pictures": 26,
+     "median": 1.46,
+     "p90": 3.54,
+     "over10": 0
+    }
+   }
+  },
+  "vit_base_pickconf": {
+   "ankle/all": {
+    "n": 65,
+    "missed": 0,
+    "pictures": 34,
+    "median": 1.96,
+    "p90": 36.47,
+    "over10": 12,
+    "swaps": 10,
+    "swaps_of": 62,
+    "best_side": {
+     "n": 65,
+     "missed": 0,
+     "pictures": 34,
+     "median": 1.92,
+     "p90": 5.06,
+     "over10": 6
+    }
+   },
+   "ankle/near": {
+    "n": 15,
+    "missed": 0,
+    "pictures": 8,
+    "median": 3.74,
+    "p90": 39.05,
+    "over10": 5,
+    "swaps": 4,
+    "swaps_of": 14,
+    "best_side": {
+     "n": 15,
+     "missed": 0,
+     "pictures": 8,
+     "median": 2.58,
+     "p90": 37.5,
+     "over10": 3
+    }
+   },
+   "ankle/rest": {
+    "n": 50,
+    "missed": 0,
+    "pictures": 26,
+    "median": 1.78,
+    "p90": 13.71,
+    "over10": 7,
+    "swaps": 6,
+    "swaps_of": 48,
+    "best_side": {
+     "n": 50,
+     "missed": 0,
+     "pictures": 26,
+     "median": 1.64,
+     "p90": 3.93,
+     "over10": 3
+    }
+   },
+   "kicking_ankle/all": {
+    "n": 33,
+    "missed": 0,
+    "pictures": 33,
+    "median": 1.96,
+    "p90": 36.27,
+    "over10": 7,
+    "swaps": 6,
+    "swaps_of": 31,
+    "best_side": {
+     "n": 33,
+     "missed": 0,
+     "pictures": 33,
+     "median": 1.71,
+     "p90": 19.48,
+     "over10": 4
+    }
+   },
+   "kicking_ankle/near": {
+    "n": 7,
+    "missed": 0,
+    "pictures": 7,
+    "median": 4.75,
+    "p90": 57.26,
+    "over10": 3,
+    "swaps": 3,
+    "swaps_of": 7,
+    "best_side": {
+     "n": 7,
+     "missed": 0,
+     "pictures": 7,
+     "median": 2.81,
+     "p90": 54.83,
+     "over10": 2
+    }
+   },
+   "kicking_ankle/rest": {
+    "n": 26,
+    "missed": 0,
+    "pictures": 26,
+    "median": 1.81,
+    "p90": 16.99,
+    "over10": 4,
+    "swaps": 3,
+    "swaps_of": 24,
+    "best_side": {
+     "n": 26,
+     "missed": 0,
+     "pictures": 26,
+     "median": 1.52,
+     "p90": 4.03,
+     "over10": 2
+    }
+   }
+  },
+  "vit_huge": {
+   "ankle/all": {
+    "n": 65,
+    "missed": 0,
+    "pictures": 34,
+    "median": 1.5,
+    "p90": 13.18,
+    "over10": 8,
+    "swaps": 8,
+    "swaps_of": 62,
+    "best_side": {
+     "n": 65,
+     "missed": 0,
+     "pictures": 34,
+     "median": 1.44,
+     "p90": 3.03,
+     "over10": 0
+    }
+   },
+   "ankle/near": {
+    "n": 15,
+    "missed": 0,
+    "pictures": 8,
+    "median": 2.26,
+    "p90": 58.66,
+    "over10": 2,
+    "swaps": 2,
+    "swaps_of": 14,
+    "best_side": {
+     "n": 15,
+     "missed": 0,
+     "pictures": 8,
+     "median": 2.15,
+     "p90": 3.87,
+     "over10": 0
+    }
+   },
+   "ankle/rest": {
+    "n": 50,
+    "missed": 0,
+    "pictures": 26,
+    "median": 1.39,
+    "p90": 13.1,
+    "over10": 6,
+    "swaps": 6,
+    "swaps_of": 48,
+    "best_side": {
+     "n": 50,
+     "missed": 0,
+     "pictures": 26,
+     "median": 1.3,
+     "p90": 2.16,
+     "over10": 0
+    }
+   },
+   "kicking_ankle/all": {
+    "n": 33,
+    "missed": 0,
+    "pictures": 33,
+    "median": 1.53,
+    "p90": 11.58,
+    "over10": 4,
+    "swaps": 4,
+    "swaps_of": 31,
+    "best_side": {
+     "n": 33,
+     "missed": 0,
+     "pictures": 33,
+     "median": 1.5,
+     "p90": 3.07,
+     "over10": 0
+    }
+   },
+   "kicking_ankle/near": {
+    "n": 7,
+    "missed": 0,
+    "pictures": 7,
+    "median": 3.11,
+    "p90": 41.04,
+    "over10": 1,
+    "swaps": 1,
+    "swaps_of": 7,
+    "best_side": {
+     "n": 7,
+     "missed": 0,
+     "pictures": 7,
+     "median": 2.75,
+     "p90": 4.37,
+     "over10": 0
+    }
+   },
+   "kicking_ankle/rest": {
+    "n": 26,
+    "missed": 0,
+    "pictures": 26,
+    "median": 1.48,
+    "p90": 8.09,
+    "over10": 3,
+    "swaps": 3,
+    "swaps_of": 24,
+    "best_side": {
+     "n": 26,
+     "missed": 0,
+     "pictures": 26,
+     "median": 1.21,
+     "p90": 2.2,
+     "over10": 0
+    }
+   }
+  },
+  "vit_huge_rot": {
+   "ankle/all": {
+    "n": 65,
+    "missed": 0,
+    "pictures": 34,
+    "median": 1.45,
+    "p90": 4.59,
+    "over10": 5,
+    "swaps": 5,
+    "swaps_of": 62,
+    "best_side": {
+     "n": 65,
+     "missed": 0,
+     "pictures": 34,
+     "median": 1.41,
+     "p90": 3.51,
+     "over10": 1
+    }
+   },
+   "ankle/near": {
+    "n": 15,
+    "missed": 0,
+    "pictures": 8,
+    "median": 3.69,
+    "p90": 37.71,
+    "over10": 3,
+    "swaps": 3,
+    "swaps_of": 14,
+    "best_side": {
+     "n": 15,
+     "missed": 0,
+     "pictures": 8,
+     "median": 2.83,
+     "p90": 5.3,
+     "over10": 1
+    }
+   },
+   "ankle/rest": {
+    "n": 50,
+    "missed": 0,
+    "pictures": 26,
+    "median": 1.39,
+    "p90": 2.21,
+    "over10": 2,
+    "swaps": 2,
+    "swaps_of": 48,
+    "best_side": {
+     "n": 50,
+     "missed": 0,
+     "pictures": 26,
+     "median": 1.36,
+     "p90": 2.03,
+     "over10": 0
+    }
+   },
+   "kicking_ankle/all": {
+    "n": 33,
+    "missed": 0,
+    "pictures": 33,
+    "median": 1.45,
+    "p90": 5.42,
+    "over10": 3,
+    "swaps": 3,
+    "swaps_of": 31,
+    "best_side": {
+     "n": 33,
+     "missed": 0,
+     "pictures": 33,
+     "median": 1.41,
+     "p90": 3.44,
+     "over10": 1
+    }
+   },
+   "kicking_ankle/near": {
+    "n": 7,
+    "missed": 0,
+    "pictures": 7,
+    "median": 4.96,
+    "p90": 55.45,
+    "over10": 2,
+    "swaps": 2,
+    "swaps_of": 7,
+    "best_side": {
+     "n": 7,
+     "missed": 0,
+     "pictures": 7,
+     "median": 3.59,
+     "p90": 36.17,
+     "over10": 1
+    }
+   },
+   "kicking_ankle/rest": {
+    "n": 26,
+    "missed": 0,
+    "pictures": 26,
+    "median": 1.21,
+    "p90": 1.99,
+    "over10": 1,
+    "swaps": 1,
+    "swaps_of": 24,
+    "best_side": {
+     "n": 26,
+     "missed": 0,
+     "pictures": 26,
+     "median": 1.1,
+     "p90": 1.86,
+     "over10": 0
+    }
+   }
+  },
+  "vit_huge_pickconf": {
+   "ankle/all": {
+    "n": 65,
+    "missed": 0,
+    "pictures": 34,
+    "median": 1.45,
+    "p90": 3.79,
+    "over10": 4,
+    "swaps": 4,
+    "swaps_of": 62,
+    "best_side": {
+     "n": 65,
+     "missed": 0,
+     "pictures": 34,
+     "median": 1.44,
+     "p90": 2.8,
+     "over10": 0
+    }
+   },
+   "ankle/near": {
+    "n": 15,
+    "missed": 0,
+    "pictures": 8,
+    "median": 2.75,
+    "p90": 58.66,
+    "over10": 2,
+    "swaps": 2,
+    "swaps_of": 14,
+    "best_side": {
+     "n": 15,
+     "missed": 0,
+     "pictures": 8,
+     "median": 2.26,
+     "p90": 4.0,
+     "over10": 0
+    }
+   },
+   "ankle/rest": {
+    "n": 50,
+    "missed": 0,
+    "pictures": 26,
+    "median": 1.36,
+    "p90": 2.16,
+    "over10": 2,
+    "swaps": 2,
+    "swaps_of": 48,
+    "best_side": {
+     "n": 50,
+     "missed": 0,
+     "pictures": 26,
+     "median": 1.34,
+     "p90": 1.98,
+     "over10": 0
+    }
+   },
+   "kicking_ankle/all": {
+    "n": 33,
+    "missed": 0,
+    "pictures": 33,
+    "median": 1.52,
+    "p90": 3.44,
+    "over10": 2,
+    "swaps": 2,
+    "swaps_of": 31,
+    "best_side": {
+     "n": 33,
+     "missed": 0,
+     "pictures": 33,
+     "median": 1.52,
+     "p90": 2.65,
+     "over10": 0
+    }
+   },
+   "kicking_ankle/near": {
+    "n": 7,
+    "missed": 0,
+    "pictures": 7,
+    "median": 2.83,
+    "p90": 41.04,
+    "over10": 1,
+    "swaps": 1,
+    "swaps_of": 7,
+    "best_side": {
+     "n": 7,
+     "missed": 0,
+     "pictures": 7,
+     "median": 2.75,
+     "p90": 4.37,
+     "over10": 0
+    }
+   },
+   "kicking_ankle/rest": {
+    "n": 26,
+    "missed": 0,
+    "pictures": 26,
+    "median": 1.36,
+    "p90": 2.08,
+    "over10": 1,
+    "swaps": 1,
+    "swaps_of": 24,
+    "best_side": {
+     "n": 26,
+     "missed": 0,
+     "pictures": 26,
+     "median": 1.36,
+     "p90": 1.99,
+     "over10": 0
+    }
+   }
+  }
+ },
+ "turned_pictures": [
+  "live_+000",
+  "live_+004",
+  "live_+008",
+  "live_+012",
+  "live_+018",
+  "live_+024",
+  "live_+028",
+  "side_-006",
+  "side_-002",
+  "side_+002",
+  "side_+010",
+  "side_+014",
+  "side_+018",
+  "side_+026",
+  "front_+004",
+  "front_+008",
+  "front_+014",
+  "front_+022",
+  "front_+026"
+ ],
+ "upside_down_pictures": [
+  "live_+018",
+  "side_+014",
+  "side_+018",
+  "front_+014"
+ ],
+ "kicking_ankle_by_picture": {
+  "live_-030": {
+   "rf_upright": 1.3,
+   "rf_best": 1.3,
+   "sam3d": 2.2,
+   "vit_base": 0.8,
+   "vit_base_rot": 0.8,
+   "vit_base_pickconf": 0.8,
+   "vit_huge": 1.5,
+   "vit_huge_rot": 1.5,
+   "vit_huge_pickconf": 1.5
+  },
+  "live_-026": {
+   "rf_upright": 1.6,
+   "rf_best": 1.6,
+   "sam3d": 2.1,
+   "vit_base": 2.3,
+   "vit_base_rot": 2.3,
+   "vit_base_pickconf": 2.3,
+   "vit_huge": 2.3,
+   "vit_huge_rot": 2.3,
+   "vit_huge_pickconf": 2.3
+  },
+  "live_-020": {
+   "rf_upright": 1.6,
+   "rf_best": 1.6,
+   "sam3d": 3.2,
+   "vit_base": 1.9,
+   "vit_base_rot": 1.9,
+   "vit_base_pickconf": 1.9,
+   "vit_huge": 1.0,
+   "vit_huge_rot": 1.0,
+   "vit_huge_pickconf": 1.0
+  },
+  "live_-016": {
+   "rf_upright": 1.3,
+   "rf_best": 1.3,
+   "sam3d": 2.4,
+   "vit_base": 1.5,
+   "vit_base_rot": 1.5,
+   "vit_base_pickconf": 1.5,
+   "vit_huge": 0.3,
+   "vit_huge_rot": 0.3,
+   "vit_huge_pickconf": 0.3
+  },
+  "live_-012": {
+   "rf_upright": 6.5,
+   "rf_best": 6.5,
+   "sam3d": 54.4,
+   "vit_base": 53.8,
+   "vit_base_rot": 53.8,
+   "vit_base_pickconf": 53.8,
+   "vit_huge": 53.5,
+   "vit_huge_rot": 53.5,
+   "vit_huge_pickconf": 53.5
+  },
+  "live_+000": {
+   "rf_upright": 101.2,
+   "rf_best": 101.2,
+   "sam3d": 2.5,
+   "vit_base": 1.5,
+   "vit_base_rot": 3.5,
+   "vit_base_pickconf": 1.5,
+   "vit_huge": 2.7,
+   "vit_huge_rot": 82.1,
+   "vit_huge_pickconf": 2.7
+  },
+  "live_+004": {
+   "rf_upright": 66.0,
+   "rf_best": 66.0,
+   "sam3d": 3.1,
+   "vit_base": 2.8,
+   "vit_base_rot": 2.8,
+   "vit_base_pickconf": 2.8,
+   "vit_huge": 3.1,
+   "vit_huge_rot": 2.8,
+   "vit_huge_pickconf": 2.8
+  },
+  "live_+008": {
+   "rf_upright": 2.7,
+   "rf_best": 6.2,
+   "sam3d": 16.7,
+   "vit_base": 1.9,
+   "vit_base_rot": 3.3,
+   "vit_base_pickconf": 3.3,
+   "vit_huge": 1.5,
+   "vit_huge_rot": 0.3,
+   "vit_huge_pickconf": 0.3
+  },
+  "live_+012": {
+   "rf_upright": 92.9,
+   "rf_best": 4.1,
+   "sam3d": 2.4,
+   "vit_base": 92.8,
+   "vit_base_rot": 0.8,
+   "vit_base_pickconf": 0.8,
+   "vit_huge": 3.1,
+   "vit_huge_rot": 1.1,
+   "vit_huge_pickconf": 1.1
+  },
+  "live_+018": {
+   "rf_upright": 29.2,
+   "rf_best": 29.2,
+   "sam3d": 1.0,
+   "vit_base": 34.5,
+   "vit_base_rot": 0.6,
+   "vit_base_pickconf": 0.6,
+   "vit_huge": 34.4,
+   "vit_huge_rot": 0.6,
+   "vit_huge_pickconf": 0.6
+  },
+  "live_+024": {
+   "rf_upright": 38.2,
+   "rf_best": 38.2,
+   "sam3d": 2.1,
+   "vit_base": 1.3,
+   "vit_base_rot": 4.2,
+   "vit_base_pickconf": 4.2,
+   "vit_huge": 1.1,
+   "vit_huge_rot": 1.7,
+   "vit_huge_pickconf": 1.7
+  },
+  "live_+028": {
+   "rf_upright": 24.7,
+   "rf_best": 24.7,
+   "sam3d": 1.4,
+   "vit_base": 28.2,
+   "vit_base_rot": 2.0,
+   "vit_base_pickconf": 2.0,
+   "vit_huge": 2.9,
+   "vit_huge_rot": 1.4,
+   "vit_huge_pickconf": 1.4
+  },
+  "side_-030": {
+   "rf_upright": 0.7,
+   "rf_best": 2.0,
+   "sam3d": 1.5,
+   "vit_base": 0.3,
+   "vit_base_rot": 0.3,
+   "vit_base_pickconf": 0.3,
+   "vit_huge": 0.5,
+   "vit_huge_rot": 0.5,
+   "vit_huge_pickconf": 0.5
+  },
+  "side_-026": {
+   "rf_upright": 1.3,
+   "rf_best": 1.3,
+   "sam3d": 2.1,
+   "vit_base": 2.0,
+   "vit_base_rot": 2.0,
+   "vit_base_pickconf": 2.0,
+   "vit_huge": 1.3,
+   "vit_huge_rot": 1.3,
+   "vit_huge_pickconf": 1.3
+  },
+  "side_-020": {
+   "rf_upright": 0.7,
+   "rf_best": 0.7,
+   "sam3d": 2.1,
+   "vit_base": 0.9,
+   "vit_base_rot": 0.9,
+   "vit_base_pickconf": 0.9,
+   "vit_huge": 0.5,
+   "vit_huge_rot": 0.5,
+   "vit_huge_pickconf": 0.5
+  },
+  "side_-014": {
+   "rf_upright": 44.8,
+   "rf_best": 3.3,
+   "sam3d": 46.3,
+   "vit_base": 45.2,
+   "vit_base_rot": 45.2,
+   "vit_base_pickconf": 45.2,
+   "vit_huge": 45.6,
+   "vit_huge_rot": 45.6,
+   "vit_huge_pickconf": 45.6
+  },
+  "side_-010": {
+   "rf_upright": 60.0,
+   "rf_best": 59.4,
+   "sam3d": 2.1,
+   "vit_base": 1.1,
+   "vit_base_rot": 1.1,
+   "vit_base_pickconf": 1.1,
+   "vit_huge": 0.1,
+   "vit_huge_rot": 0.1,
+   "vit_huge_pickconf": 0.1
+  },
+  "side_-006": {
+   "rf_upright": 35.0,
+   "rf_best": 37.2,
+   "sam3d": 4.0,
+   "vit_base": 37.0,
+   "vit_base_rot": 38.7,
+   "vit_base_pickconf": 37.0,
+   "vit_huge": 2.2,
+   "vit_huge_rot": 37.7,
+   "vit_huge_pickconf": 2.2
+  },
+  "side_+002": {
+   "rf_upright": 94.8,
+   "rf_best": 94.8,
+   "sam3d": 66.1,
+   "vit_base": 17.4,
+   "vit_base_rot": 0.5,
+   "vit_base_pickconf": 0.5,
+   "vit_huge": 94.3,
+   "vit_huge_rot": 1.8,
+   "vit_huge_pickconf": 94.3
+  },
+  "side_+010": {
+   "rf_upright": 58.7,
+   "rf_best": 25.4,
+   "sam3d": 1.0,
+   "vit_base": 73.0,
+   "vit_base_rot": 3.2,
+   "vit_base_pickconf": 3.2,
+   "vit_huge": 72.7,
+   "vit_huge_rot": 2.0,
+   "vit_huge_pickconf": 2.0
+  },
+  "side_+014": {
+   "rf_upright": 65.6,
+   "rf_best": 1.8,
+   "sam3d": 1.0,
+   "vit_base": 67.2,
+   "vit_base_rot": 1.7,
+   "vit_base_pickconf": 1.7,
+   "vit_huge": 0.9,
+   "vit_huge_rot": 0.4,
+   "vit_huge_pickconf": 0.4
+  },
+  "side_+018": {
+   "rf_upright": 47.3,
+   "rf_best": 5.2,
+   "sam3d": 1.3,
+   "vit_base": 1.0,
+   "vit_base_rot": 3.9,
+   "vit_base_pickconf": 3.9,
+   "vit_huge": 1.5,
+   "vit_huge_rot": 2.0,
+   "vit_huge_pickconf": 2.0
+  },
+  "side_+026": {
+   "rf_upright": 15.6,
+   "rf_best": 4.3,
+   "sam3d": 12.8,
+   "vit_base": 8.1,
+   "vit_base_rot": 10.8,
+   "vit_base_pickconf": 10.8,
+   "vit_huge": 13.1,
+   "vit_huge_rot": 13.7,
+   "vit_huge_pickconf": 13.1
+  },
+  "front_-030": {
+   "rf_upright": 0.6,
+   "rf_best": 0.6,
+   "sam3d": 1.3,
+   "vit_base": 1.1,
+   "vit_base_rot": 1.1,
+   "vit_base_pickconf": 1.1,
+   "vit_huge": 1.1,
+   "vit_huge_rot": 1.1,
+   "vit_huge_pickconf": 1.1
+  },
+  "front_-026": {
+   "rf_upright": 0.8,
+   "rf_best": 0.8,
+   "sam3d": 0.4,
+   "vit_base": 1.1,
+   "vit_base_rot": 1.1,
+   "vit_base_pickconf": 1.1,
+   "vit_huge": 0.8,
+   "vit_huge_rot": 0.8,
+   "vit_huge_pickconf": 0.8
+  },
+  "front_-020": {
+   "rf_upright": 2.0,
+   "rf_best": 2.0,
+   "sam3d": 1.4,
+   "vit_base": 1.6,
+   "vit_base_rot": 1.6,
+   "vit_base_pickconf": 1.6,
+   "vit_huge": 1.7,
+   "vit_huge_rot": 1.7,
+   "vit_huge_pickconf": 1.7
+  },
+  "front_-016": {
+   "rf_upright": 0.9,
+   "rf_best": 0.9,
+   "sam3d": 0.3,
+   "vit_base": 0.3,
+   "vit_base_rot": 0.3,
+   "vit_base_pickconf": 0.3,
+   "vit_huge": 1.5,
+   "vit_huge_rot": 1.5,
+   "vit_huge_pickconf": 1.5
+  },
+  "front_-010": {
+   "rf_upright": 1.2,
+   "rf_best": 1.2,
+   "sam3d": 2.1,
+   "vit_base": 1.4,
+   "vit_base_rot": 1.4,
+   "vit_base_pickconf": 1.4,
+   "vit_huge": 1.1,
+   "vit_huge_rot": 1.1,
+   "vit_huge_pickconf": 1.1
+  },
+  "front_-006": {
+   "rf_upright": 34.2,
+   "rf_best": 20.9,
+   "sam3d": 3.2,
+   "vit_base": 33.2,
+   "vit_base_rot": 33.2,
+   "vit_base_pickconf": 33.2,
+   "vit_huge": 5.5,
+   "vit_huge_rot": 5.5,
+   "vit_huge_pickconf": 5.5
+  },
+  "front_+000": {
+   "rf_upright": 88.4,
+   "rf_best": 88.4,
+   "sam3d": 11.3,
+   "vit_base": 87.6,
+   "vit_base_rot": 87.6,
+   "vit_base_pickconf": 87.6,
+   "vit_huge": 3.6,
+   "vit_huge_rot": 3.6,
+   "vit_huge_pickconf": 3.6
+  },
+  "front_+004": {
+   "rf_upright": 99.8,
+   "rf_best": 99.8,
+   "sam3d": 9.6,
+   "vit_base": 4.7,
+   "vit_base_rot": 99.0,
+   "vit_base_pickconf": 4.7,
+   "vit_huge": 1.9,
+   "vit_huge_rot": 5.0,
+   "vit_huge_pickconf": 1.9
+  },
+  "front_+008": {
+   "rf_upright": 42.7,
+   "rf_best": 42.7,
+   "sam3d": 17.4,
+   "vit_base": 59.8,
+   "vit_base_rot": 83.1,
+   "vit_base_pickconf": 59.8,
+   "vit_huge": 1.7,
+   "vit_huge_rot": 1.5,
+   "vit_huge_pickconf": 1.7
+  },
+  "front_+014": {
+   "rf_upright": 1.6,
+   "rf_best": 1.6,
+   "sam3d": 0.7,
+   "vit_base": 1.9,
+   "vit_base_rot": 37.4,
+   "vit_base_pickconf": 37.4,
+   "vit_huge": 1.5,
+   "vit_huge_rot": 1.4,
+   "vit_huge_pickconf": 1.5
+  },
+  "front_+022": {
+   "rf_upright": 71.0,
+   "rf_best": 23.0,
+   "sam3d": 1.2,
+   "vit_base": 1.4,
+   "vit_base_rot": 3.8,
+   "vit_base_pickconf": 3.8,
+   "vit_huge": 1.1,
+   "vit_huge_rot": 1.6,
+   "vit_huge_pickconf": 1.6
+  },
+  "front_+026": {
+   "rf_upright": 38.4,
+   "rf_best": 38.4,
+   "sam3d": 1.8,
+   "vit_base": 23.2,
+   "vit_base_rot": 39.1,
+   "vit_base_pickconf": 23.2,
+   "vit_huge": 2.2,
+   "vit_huge_rot": 0.2,
+   "vit_huge_pickconf": 2.2
+  }
+ },
+ "speed": {
+  "base": {
+   "device": "mps",
+   "median_s": 0.0167,
+   "p90_s": 0.0179
+  },
+  "huge": {
+   "device": "mps",
+   "median_s": 0.0523,
+   "p90_s": 0.0534
+  }
+ },
+ "compare": {
+  "pictures": [
+   "side_+002",
+   "front_+000",
+   "live_+004",
+   "front_+004",
+   "side_-006",
+   "live_+000"
+  ],
+  "chosen_by": "largest mean ankle error over RF-DETR best, SAM 3D Body, ViTPose base, huge",
+  "vitpose_drawn": "vit_huge"
+ }
+}

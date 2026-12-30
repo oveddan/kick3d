@@ -1,0 +1,1638 @@
+{
+ "video_id": "Y1YgnpYyQfc",
+ "shot_source": "testset",
+ "based_on": "model answers and measures (25 of 25 shots described, 25 judged)",
+ "main_action": {
+  "google/gemini-4-argon": {
+   "main_action": "Brazil #20 crosses from the left wing to #9 who controls the ball high and scores an acrobatic bicycle kick.",
+   "main_shots": [
+    1,
+    2,
+    3,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    22,
+    23
+   ],
+   "clusters": [
+    {
+     "id": 1,
+     "shots": [
+      1,
+      2,
+      3,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      22,
+      23
+     ],
+     "action": "Brazil #20 crosses from the left wing to #9 who controls the ball high and scores an acrobatic bicycle kick."
+    }
+   ]
+  }
+ },
+ "shortlist": [
+  18,
+  3,
+  23,
+  2,
+  19,
+  16,
+  14,
+  20,
+  17,
+  15,
+  22,
+  1
+ ],
+ "ranked": [
+  {
+   "n": 18,
+   "start": 2427,
+   "end": 2555,
+   "seconds": 4.3,
+   "motion": 0.0012,
+   "green": 0.982,
+   "line_count": 8.0,
+   "line_length": 2.88,
+   "measure_score": 1.0,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "wide",
+      "pitch_lines_visible": "many",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": 3,
+      "slow_motion": true,
+      "confidence": 0.95,
+      "description": "In the penalty area, a player in a yellow shirt and blue shorts controls the ball in the air and executes an acrobatic volley past the diving goalkeeper in green into the net for a goal.",
+      "shot": 18,
+      "input": "8e101cd8e2a9",
+      "sheet": "78fe25f965c0"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "High overhead angle replay of the bicycle kick goal.",
+      "number": 18,
+      "main_shots": [
+       1,
+       2,
+       3,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       22,
+       23
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "In the penalty area, a player in a yellow shirt and blue shorts controls the ball in the air and executes an acrobatic volley past the diving goalkeeper in green into the net for a goal.",
+   "contact_frame": 2480,
+   "note": null,
+   "score": 1.0,
+   "in_shortlist": true
+  },
+  {
+   "n": 3,
+   "start": 307,
+   "end": 441,
+   "seconds": 4.5,
+   "motion": 0.0051,
+   "green": 0.662,
+   "line_count": 4.0,
+   "line_length": 0.94,
+   "measure_score": 0.985,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "live_play",
+      "kick_visible": true,
+      "framing": "wide",
+      "pitch_lines_visible": "many",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": 4,
+      "slow_motion": false,
+      "confidence": 0.95,
+      "description": "A player in yellow and blue on the left wing crosses the ball into the penalty area, where another player in yellow and blue controls it into the air and scores with an acrobatic scissor kick past the diving green goalkeeper.",
+      "shot": 3,
+      "input": "5f41ea66a5b9",
+      "sheet": "f58407b1353d"
+     },
+     "verdict": {
+      "kind": "live",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "Live wide shot of the cross and bicycle kick goal.",
+      "number": 3,
+      "main_shots": [
+       1,
+       2,
+       3,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       22,
+       23
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "live",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "A player in yellow and blue on the left wing crosses the ball into the penalty area, where another player in yellow and blue controls it into the air and scores with an acrobatic scissor kick past the diving green goalkeeper.",
+   "contact_frame": 385,
+   "note": null,
+   "score": 0.998,
+   "in_shortlist": true
+  },
+  {
+   "n": 23,
+   "start": 3174,
+   "end": 3440,
+   "seconds": 8.91,
+   "motion": 0.0167,
+   "green": 0.413,
+   "line_count": 1.0,
+   "line_length": 0.26,
+   "measure_score": 0.719,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "medium",
+      "pitch_lines_visible": "few",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": 3,
+      "slow_motion": true,
+      "confidence": 0.9,
+      "description": "A player in a yellow shirt and blue shorts (number 9) leaps to perform an acrobatic scissor kick near the penalty area, partially obscured by defenders in red kits (numbers 2, 5, 20), before landing on the grass.",
+      "shot": 23,
+      "input": "46c278091a3b",
+      "sheet": "dec28ee741ac"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "Low-angle close replay of #9's bicycle kick behind red defenders.",
+      "number": 23,
+      "main_shots": [
+       1,
+       2,
+       3,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       22,
+       23
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "A player in a yellow shirt and blue shorts (number 9) leaps to perform an acrobatic scissor kick near the penalty area, partially obscured by defenders in red kits (numbers 2, 5, 20), before landing on the grass.",
+   "contact_frame": 3285,
+   "note": null,
+   "score": 0.958,
+   "in_shortlist": true
+  },
+  {
+   "n": 2,
+   "start": 274,
+   "end": 306,
+   "seconds": 1.1,
+   "motion": 0.0285,
+   "green": 0.542,
+   "line_count": 2.0,
+   "line_length": 0.25,
+   "measure_score": 0.686,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "live_play",
+      "kick_visible": false,
+      "framing": "medium",
+      "pitch_lines_visible": "few",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": null,
+      "slow_motion": false,
+      "confidence": 0.9,
+      "description": "A player in a yellow shirt and blue shorts dribbles the ball forward near the edge of the penalty area while a defender in a red kit backs away.",
+      "shot": 2,
+      "input": "dc9844115ec7",
+      "sheet": "83b2f9214dda"
+     },
+     "verdict": {
+      "kind": "live",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "Live medium shot of the winger dribbling just before the cross.",
+      "number": 2,
+      "main_shots": [
+       1,
+       2,
+       3,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       22,
+       23
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "live",
+   "shows_main_action": true,
+   "kick_visible": false,
+   "description": "A player in a yellow shirt and blue shorts dribbles the ball forward near the edge of the penalty area while a defender in a red kit backs away.",
+   "contact_frame": null,
+   "note": null,
+   "score": 0.953,
+   "in_shortlist": true
+  },
+  {
+   "n": 19,
+   "start": 2556,
+   "end": 2692,
+   "seconds": 4.57,
+   "motion": 0.0465,
+   "green": 0.223,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.445,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "medium",
+      "pitch_lines_visible": "none",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": 3,
+      "slow_motion": true,
+      "confidence": 0.95,
+      "description": "A player in a yellow shirt and blue shorts (#9) executes an acrobatic bicycle kick while surrounded by opponents in red kits (including #20 and #2). The ball goes out of frame to the right as the player lands.",
+      "shot": 19,
+      "input": "b597f5e1876a",
+      "sheet": "30169487e86b"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "Reverse angle replay of #9 executing the bicycle kick.",
+      "number": 19,
+      "main_shots": [
+       1,
+       2,
+       3,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       22,
+       23
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "A player in a yellow shirt and blue shorts (#9) executes an acrobatic bicycle kick while surrounded by opponents in red kits (including #20 and #2). The ball goes out of frame to the right as the player lands.",
+   "contact_frame": 2613,
+   "note": null,
+   "score": 0.917,
+   "in_shortlist": true
+  },
+  {
+   "n": 16,
+   "start": 2086,
+   "end": 2221,
+   "seconds": 4.54,
+   "motion": 0.0143,
+   "green": 0.338,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.572,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "tight",
+      "pitch_lines_visible": "few",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": 5,
+      "slow_motion": true,
+      "confidence": 0.9,
+      "description": "Close-up of a player in a yellow shirt and blue shorts dribbling near the touchline past a defender in a red kit (number 2 visible on shorts), kicking the ball left along the ground.",
+      "shot": 16,
+      "input": "85e45a6a3a11",
+      "sheet": "0efb50bbb0fb"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 0.95,
+      "reason": "Close-up replay of the outside-of-the-foot cross by #20 against red #2.",
+      "number": 16,
+      "main_shots": [
+       1,
+       2,
+       3,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       22,
+       23
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "Close-up of a player in a yellow shirt and blue shorts dribbling near the touchline past a defender in a red kit (number 2 visible on shorts), kicking the ball left along the ground.",
+   "contact_frame": 2188,
+   "note": null,
+   "score": 0.915,
+   "in_shortlist": true
+  },
+  {
+   "n": 14,
+   "start": 1381,
+   "end": 1833,
+   "seconds": 15.12,
+   "motion": 0.0233,
+   "green": 0.555,
+   "line_count": 2.0,
+   "line_length": 0.56,
+   "measure_score": 0.89,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "medium",
+      "pitch_lines_visible": "few",
+      "main_player_visible_fraction": 0.5,
+      "contact_tile": 5,
+      "slow_motion": true,
+      "confidence": 0.9,
+      "description": "In the penalty area, player #20 in yellow and blue crosses the ball from the left. Another player in yellow and blue controls it high and hits an acrobatic volley past the diving green goalkeeper into the net for a goal.",
+      "shot": 14,
+      "input": "e78d6950e212",
+      "sheet": "2973de702154"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "Slow-motion replay of the cross from #20 and bicycle kick goal.",
+      "number": 14,
+      "main_shots": [
+       1,
+       2,
+       3,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       22,
+       23
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "In the penalty area, player #20 in yellow and blue crosses the ball from the left. Another player in yellow and blue controls it high and hits an acrobatic volley past the diving green goalkeeper into the net for a goal.",
+   "contact_frame": 1720,
+   "note": null,
+   "score": 0.899,
+   "in_shortlist": true
+  },
+  {
+   "n": 20,
+   "start": 2693,
+   "end": 2918,
+   "seconds": 7.54,
+   "motion": 0.0262,
+   "green": 0.676,
+   "line_count": 5.0,
+   "line_length": 1.6,
+   "measure_score": 1.0,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "wide",
+      "pitch_lines_visible": "many",
+      "main_player_visible_fraction": 0.33,
+      "contact_tile": 4,
+      "slow_motion": true,
+      "confidence": 0.95,
+      "description": "A player in a yellow shirt and blue shorts crosses from the left wing into the penalty area, where a teammate in yellow and blue performs an acrobatic overhead kick, scoring past the green goalkeeper #23 into the net.",
+      "shot": 20,
+      "input": "cc052419cdee",
+      "sheet": "966040c172a2"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "High angle replay behind the attack showing the cross and bicycle kick.",
+      "number": 20,
+      "main_shots": [
+       1,
+       2,
+       3,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       22,
+       23
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "A player in a yellow shirt and blue shorts crosses from the left wing into the penalty area, where a teammate in yellow and blue performs an acrobatic overhead kick, scoring past the green goalkeeper #23 into the net.",
+   "contact_frame": 2824,
+   "note": null,
+   "score": 0.886,
+   "in_shortlist": true
+  },
+  {
+   "n": 17,
+   "start": 2233,
+   "end": 2426,
+   "seconds": 6.47,
+   "motion": 0.0515,
+   "green": 0.349,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.584,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "medium",
+      "pitch_lines_visible": "none",
+      "main_player_visible_fraction": 0.67,
+      "contact_tile": 3,
+      "slow_motion": true,
+      "confidence": 0.95,
+      "description": "A player in a yellow shirt and blue shorts (#9) controls the ball in front of the goal, pops it up, and performs an acrobatic scissor/overhead kick past a diving green goalkeeper into the net for a goal.",
+      "shot": 17,
+      "input": "0fc10c47fb88",
+      "sheet": "c6ad593da0e7"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "Slow-motion replay of #9's touch and bicycle kick goal.",
+      "number": 17,
+      "main_shots": [
+       1,
+       2,
+       3,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       22,
+       23
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "A player in a yellow shirt and blue shorts (#9) controls the ball in front of the goal, pops it up, and performs an acrobatic scissor/overhead kick past a diving green goalkeeper into the net for a goal.",
+   "contact_frame": 2313,
+   "note": null,
+   "score": 0.881,
+   "in_shortlist": true
+  },
+  {
+   "n": 15,
+   "start": 1834,
+   "end": 2085,
+   "seconds": 8.41,
+   "motion": 0.0421,
+   "green": 0.284,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.512,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "medium",
+      "pitch_lines_visible": "few",
+      "main_player_visible_fraction": 0.5,
+      "contact_tile": 4,
+      "slow_motion": true,
+      "confidence": 0.9,
+      "description": "A player in a yellow shirt and blue shorts controls the ball in the air and hits an acrobatic volley/overhead kick near the red #7 player; the ball flies into the goal past the diving goalkeeper in green.",
+      "shot": 15,
+      "input": "7148cc8f34b5",
+      "sheet": "5f766d3bd2cc"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "Slow-motion replay from field level showing the bicycle kick goal.",
+      "number": 15,
+      "main_shots": [
+       1,
+       2,
+       3,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       22,
+       23
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "A player in a yellow shirt and blue shorts controls the ball in the air and hits an acrobatic volley/overhead kick near the red #7 player; the ball flies into the goal past the diving goalkeeper in green.",
+   "contact_frame": 1981,
+   "note": null,
+   "score": 0.842,
+   "in_shortlist": true
+  },
+  {
+   "n": 22,
+   "start": 3036,
+   "end": 3173,
+   "seconds": 4.6,
+   "motion": 0.041,
+   "green": 0.262,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.488,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "medium",
+      "pitch_lines_visible": "none",
+      "main_player_visible_fraction": 0.5,
+      "contact_tile": 2,
+      "slow_motion": true,
+      "confidence": 0.95,
+      "description": "A player in a yellow shirt and blue shorts performs an acrobatic overhead kick near the goal, watched by red-shirted defenders (#7, #2), sending the ball past the diving green-shirted goalkeeper into the net for a goal.",
+      "shot": 22,
+      "input": "54f3295d34ad",
+      "sheet": "8b5add8d17bd"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "Field-level replay of the bicycle kick going into the net.",
+      "number": 22,
+      "main_shots": [
+       1,
+       2,
+       3,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       22,
+       23
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "A player in a yellow shirt and blue shorts performs an acrobatic overhead kick near the goal, watched by red-shirted defenders (#7, #2), sending the ball past the diving green-shirted goalkeeper into the net for a goal.",
+   "contact_frame": 3070,
+   "note": null,
+   "score": 0.838,
+   "in_shortlist": true
+  },
+  {
+   "n": 1,
+   "start": 81,
+   "end": 273,
+   "seconds": 6.44,
+   "motion": 0.0049,
+   "green": 0.735,
+   "line_count": 3.0,
+   "line_length": 1.18,
+   "measure_score": 1.0,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "live_play",
+      "kick_visible": true,
+      "framing": "wide",
+      "pitch_lines_visible": "many",
+      "main_player_visible_fraction": 0,
+      "contact_tile": 5,
+      "slow_motion": false,
+      "confidence": 0.9,
+      "description": "Players in yellow shirts and blue shorts pass the ball along the left wing in the attacking half against defenders in red kits.",
+      "shot": 1,
+      "input": "5d3cd1890f9c",
+      "sheet": "dc2df4c031c6"
+     },
+     "verdict": {
+      "kind": "live",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "Live wide shot of the build-up along the left wing.",
+      "number": 1,
+      "main_shots": [
+       1,
+       2,
+       3,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       22,
+       23
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "live",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "Players in yellow shirts and blue shorts pass the ball along the left wing in the attacking half against defenders in red kits.",
+   "contact_frame": 225,
+   "note": null,
+   "score": 0.83,
+   "in_shortlist": true
+  },
+  {
+   "n": 21,
+   "start": 2919,
+   "end": 3035,
+   "seconds": 3.9,
+   "motion": 0.0942,
+   "green": 0.242,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.466,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "celebration",
+      "kick_visible": false,
+      "framing": "tight",
+      "pitch_lines_visible": "none",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": null,
+      "slow_motion": true,
+      "confidence": 0.95,
+      "description": "A player in a yellow shirt with number 9 runs near the goal net to celebrate, followed by a smiling teammate in yellow, while opponents in red and the referee walk by.",
+      "shot": 21,
+      "input": "20d2d7b5022b",
+      "sheet": "fed2dd07e3f1"
+     },
+     "verdict": {
+      "kind": "celebration",
+      "shows_main_action": false,
+      "confidence": 1.0,
+      "reason": "Slow-motion replay of #9's immediate post-goal celebration.",
+      "number": 21,
+      "main_shots": [
+       1,
+       2,
+       3,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       22,
+       23
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "celebration",
+   "shows_main_action": false,
+   "kick_visible": false,
+   "description": "A player in a yellow shirt with number 9 runs near the goal net to celebrate, followed by a smiling teammate in yellow, while opponents in red and the referee walk by.",
+   "contact_frame": null,
+   "note": null,
+   "score": 0.278,
+   "in_shortlist": false
+  },
+  {
+   "n": 4,
+   "start": 442,
+   "end": 486,
+   "seconds": 1.5,
+   "motion": 0.1115,
+   "green": 0.284,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.412,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "celebration",
+      "kick_visible": false,
+      "framing": "tight",
+      "pitch_lines_visible": "none",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": null,
+      "slow_motion": false,
+      "confidence": 0.95,
+      "description": "A close-up shot shows a player in a yellow shirt (number 9) running across the pitch near the goal net, celebrating, while another teammate in yellow smiles behind him.",
+      "shot": 4,
+      "input": "557eda4ca813",
+      "sheet": "07b3b69994eb"
+     },
+     "verdict": {
+      "kind": "celebration",
+      "shows_main_action": false,
+      "confidence": 1.0,
+      "reason": "Close-up of #9 running to celebrate after scoring.",
+      "number": 4,
+      "main_shots": [
+       1,
+       2,
+       3,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       22,
+       23
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "celebration",
+   "shows_main_action": false,
+   "kick_visible": false,
+   "description": "A close-up shot shows a player in a yellow shirt (number 9) running across the pitch near the goal net, celebrating, while another teammate in yellow smiles behind him.",
+   "contact_frame": null,
+   "note": null,
+   "score": 0.27,
+   "in_shortlist": false
+  },
+  {
+   "n": 5,
+   "start": 487,
+   "end": 538,
+   "seconds": 1.74,
+   "motion": 0.0643,
+   "green": 0.165,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.297,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "celebration",
+      "kick_visible": false,
+      "framing": "tight",
+      "pitch_lines_visible": "none",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": null,
+      "slow_motion": false,
+      "confidence": 0.95,
+      "description": "A close-up of a player in a yellow Brazil kit (number 9) with blonde hair walking and running across the pitch, looking around with teammates in yellow briefly visible in the background. The ball is not visible.",
+      "shot": 5,
+      "input": "0daace7b0e9f",
+      "sheet": "077f94980432"
+     },
+     "verdict": {
+      "kind": "celebration",
+      "shows_main_action": false,
+      "confidence": 1.0,
+      "reason": "Close-up of #9 celebrating as he runs toward the touchline.",
+      "number": 5,
+      "main_shots": [
+       1,
+       2,
+       3,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       22,
+       23
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "celebration",
+   "shows_main_action": false,
+   "kick_visible": false,
+   "description": "A close-up of a player in a yellow Brazil kit (number 9) with blonde hair walking and running across the pitch, looking around with teammates in yellow briefly visible in the background. The ball is not visible.",
+   "contact_frame": null,
+   "note": null,
+   "score": 0.253,
+   "in_shortlist": false
+  },
+  {
+   "n": 6,
+   "start": 539,
+   "end": 701,
+   "seconds": 5.44,
+   "motion": 0.0544,
+   "green": 0.377,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.615,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "celebration",
+      "kick_visible": false,
+      "framing": "medium",
+      "pitch_lines_visible": "few",
+      "main_player_visible_fraction": 0.67,
+      "contact_tile": null,
+      "slow_motion": false,
+      "confidence": 0.95,
+      "description": "A player in a yellow shirt and blue shorts slides on his knees along the touchline near the corner flag to celebrate, where he is quickly mobbed and hugged by teammates and substitutes wearing yellow bibs.",
+      "shot": 6,
+      "input": "3e9ce3113bcd",
+      "sheet": "d372848e8801"
+     },
+     "verdict": {
+      "kind": "celebration",
+      "shows_main_action": false,
+      "confidence": 1.0,
+      "reason": "Goalscorer slides on knees and is mobbed by teammates.",
+      "number": 6,
+      "main_shots": [
+       1,
+       2,
+       3,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       22,
+       23
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "celebration",
+   "shows_main_action": false,
+   "kick_visible": false,
+   "description": "A player in a yellow shirt and blue shorts slides on his knees along the touchline near the corner flag to celebrate, where he is quickly mobbed and hugged by teammates and substitutes wearing yellow bibs.",
+   "contact_frame": null,
+   "note": null,
+   "score": 0.244,
+   "in_shortlist": false
+  },
+  {
+   "n": 10,
+   "start": 944,
+   "end": 1171,
+   "seconds": 7.61,
+   "motion": 0.0149,
+   "green": 0.267,
+   "line_count": 1.0,
+   "line_length": 0.42,
+   "measure_score": 0.599,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "celebration",
+      "kick_visible": false,
+      "framing": "wide",
+      "pitch_lines_visible": "many",
+      "main_player_visible_fraction": 0,
+      "contact_tile": null,
+      "slow_motion": false,
+      "confidence": 0.95,
+      "description": "Players in yellow shirts and blue shorts gather at the corner flag to celebrate in front of the cheering stadium crowd, while three teammates jog over to join the group.",
+      "shot": 10,
+      "input": "2e08d11c3952",
+      "sheet": "4cf8bdc926da"
+     },
+     "verdict": {
+      "kind": "celebration",
+      "shows_main_action": false,
+      "confidence": 1.0,
+      "reason": "Wide shot of players celebrating near the corner flag.",
+      "number": 10,
+      "main_shots": [
+       1,
+       2,
+       3,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       22,
+       23
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "celebration",
+   "shows_main_action": false,
+   "kick_visible": false,
+   "description": "Players in yellow shirts and blue shorts gather at the corner flag to celebrate in front of the cheering stadium crowd, while three teammates jog over to join the group.",
+   "contact_frame": null,
+   "note": null,
+   "score": 0.128,
+   "in_shortlist": false
+  },
+  {
+   "n": 7,
+   "start": 702,
+   "end": 773,
+   "seconds": 2.4,
+   "motion": 0.106,
+   "green": 0.304,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.494,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "celebration",
+      "kick_visible": false,
+      "framing": "tight",
+      "pitch_lines_visible": "none",
+      "main_player_visible_fraction": 0,
+      "contact_tile": null,
+      "slow_motion": false,
+      "confidence": 0.95,
+      "description": "Several players in yellow Brazil kits, including Raphinha (#11) and Paqueta, and substitutes in bibs hug and celebrate together in a tight group.",
+      "shot": 7,
+      "input": "c9df7fe4850c",
+      "sheet": "89947d9507f7"
+     },
+     "verdict": {
+      "kind": "celebration",
+      "shows_main_action": false,
+      "confidence": 1.0,
+      "reason": "Tight shot of Brazil players hugging in celebration.",
+      "number": 7,
+      "main_shots": [
+       1,
+       2,
+       3,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       22,
+       23
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "celebration",
+   "shows_main_action": false,
+   "kick_visible": false,
+   "description": "Several players in yellow Brazil kits, including Raphinha (#11) and Paqueta, and substitutes in bibs hug and celebrate together in a tight group.",
+   "contact_frame": null,
+   "note": null,
+   "score": 0.112,
+   "in_shortlist": false
+  },
+  {
+   "n": 13,
+   "start": 1286,
+   "end": 1380,
+   "seconds": 3.17,
+   "motion": 0.0675,
+   "green": 0.155,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.371,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "celebration",
+      "kick_visible": false,
+      "framing": "tight",
+      "pitch_lines_visible": "none",
+      "main_player_visible_fraction": 0,
+      "contact_tile": null,
+      "slow_motion": false,
+      "confidence": 0.95,
+      "description": "Brazil players in yellow kits and yellow substitute bibs, including number 6 Alex Sandro, hug and celebrate together in a tight group huddle.",
+      "shot": 13,
+      "input": "6a20d3e9e2ce",
+      "sheet": "54e7dd26c45d"
+     },
+     "verdict": {
+      "kind": "celebration",
+      "shows_main_action": false,
+      "confidence": 1.0,
+      "reason": "Tight shot of players hugging in celebration.",
+      "number": 13,
+      "main_shots": [
+       1,
+       2,
+       3,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       22,
+       23
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "celebration",
+   "shows_main_action": false,
+   "kick_visible": false,
+   "description": "Brazil players in yellow kits and yellow substitute bibs, including number 6 Alex Sandro, hug and celebrate together in a tight group huddle.",
+   "contact_frame": null,
+   "note": null,
+   "score": 0.094,
+   "in_shortlist": false
+  },
+  {
+   "n": 11,
+   "start": 1172,
+   "end": 1224,
+   "seconds": 1.77,
+   "motion": 0.0298,
+   "green": 0.232,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.373,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "crowd_bench",
+      "kick_visible": false,
+      "framing": "tight",
+      "pitch_lines_visible": "none",
+      "main_player_visible_fraction": 0,
+      "contact_tile": null,
+      "slow_motion": false,
+      "confidence": 0.98,
+      "description": "Two fans in yellow Brazil shirts celebrate in the stadium stands, embracing and cheering with raised fists.",
+      "shot": 11,
+      "input": "caa862bfc499",
+      "sheet": "06c98fd8b46e"
+     },
+     "verdict": {
+      "kind": "crowd_bench",
+      "shows_main_action": false,
+      "confidence": 1.0,
+      "reason": "Fans celebrating in the stands.",
+      "number": 11,
+      "main_shots": [
+       1,
+       2,
+       3,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       22,
+       23
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "crowd_bench",
+   "shows_main_action": false,
+   "kick_visible": false,
+   "description": "Two fans in yellow Brazil shirts celebrate in the stadium stands, embracing and cheering with raised fists.",
+   "contact_frame": null,
+   "note": null,
+   "score": 0.075,
+   "in_shortlist": false
+  },
+  {
+   "n": 12,
+   "start": 1225,
+   "end": 1285,
+   "seconds": 2.04,
+   "motion": 0.043,
+   "green": 0.181,
+   "line_count": 1.0,
+   "line_length": 0.14,
+   "measure_score": 0.37,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "crowd_bench",
+      "kick_visible": false,
+      "framing": "medium",
+      "pitch_lines_visible": "none",
+      "main_player_visible_fraction": 0.0,
+      "contact_tile": null,
+      "slow_motion": false,
+      "confidence": 0.95,
+      "description": "Brazil fans in yellow and blue shirts celebrate in the stands, with one fan holding up a replica World Cup trophy.",
+      "shot": 12,
+      "input": "10d996307924",
+      "sheet": "79d1483540b6"
+     },
+     "verdict": {
+      "kind": "crowd_bench",
+      "shows_main_action": false,
+      "confidence": 1.0,
+      "reason": "Fans celebrating in the stands with a replica trophy.",
+      "number": 12,
+      "main_shots": [
+       1,
+       2,
+       3,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       22,
+       23
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "crowd_bench",
+   "shows_main_action": false,
+   "kick_visible": false,
+   "description": "Brazil fans in yellow and blue shirts celebrate in the stands, with one fan holding up a replica World Cup trophy.",
+   "contact_frame": null,
+   "note": null,
+   "score": 0.075,
+   "in_shortlist": false
+  },
+  {
+   "n": 9,
+   "start": 860,
+   "end": 943,
+   "seconds": 2.8,
+   "motion": 0.0201,
+   "green": 0.148,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.349,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "crowd_bench",
+      "kick_visible": false,
+      "framing": "wide",
+      "pitch_lines_visible": "none",
+      "main_player_visible_fraction": 0,
+      "contact_tile": null,
+      "slow_motion": false,
+      "confidence": 0.98,
+      "description": "A large crowd of supporters in yellow and green shirts cheers and celebrates in the stadium stands, with a fan holding up a yellow drum.",
+      "shot": 9,
+      "input": "1d07ba8356e7",
+      "sheet": "5e247ce6bed7"
+     },
+     "verdict": {
+      "kind": "crowd_bench",
+      "shows_main_action": false,
+      "confidence": 1.0,
+      "reason": "Wide shot of cheering Brazil fans in the stands.",
+      "number": 9,
+      "main_shots": [
+       1,
+       2,
+       3,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       22,
+       23
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "crowd_bench",
+   "shows_main_action": false,
+   "kick_visible": false,
+   "description": "A large crowd of supporters in yellow and green shirts cheers and celebrates in the stadium stands, with a fan holding up a yellow drum.",
+   "contact_frame": null,
+   "note": null,
+   "score": 0.072,
+   "in_shortlist": false
+  },
+  {
+   "n": 24,
+   "start": 3441,
+   "end": 3564,
+   "seconds": 4.14,
+   "motion": 0.0263,
+   "green": 0.019,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.221,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "crowd_bench",
+      "kick_visible": false,
+      "framing": "tight",
+      "pitch_lines_visible": "none",
+      "main_player_visible_fraction": 0,
+      "contact_tile": null,
+      "slow_motion": false,
+      "confidence": 0.95,
+      "description": "A shirtless male spectator with a mustache in the stands reacts with wide eyes and an open mouth alongside cheering Brazil fans wearing yellow and green.",
+      "shot": 24,
+      "input": "e8ecb625687d",
+      "sheet": "55a64252e0a9"
+     },
+     "verdict": {
+      "kind": "crowd_bench",
+      "shows_main_action": false,
+      "confidence": 1.0,
+      "reason": "Close-up of amazed fan reacting in the stands.",
+      "number": 24,
+      "main_shots": [
+       1,
+       2,
+       3,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       22,
+       23
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "crowd_bench",
+   "shows_main_action": false,
+   "kick_visible": false,
+   "description": "A shirtless male spectator with a mustache in the stands reacts with wide eyes and an open mouth alongside cheering Brazil fans wearing yellow and green.",
+   "contact_frame": null,
+   "note": null,
+   "score": 0.052,
+   "in_shortlist": false
+  },
+  {
+   "n": 8,
+   "start": 774,
+   "end": 859,
+   "seconds": 2.87,
+   "motion": 0.0073,
+   "green": 0.019,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.212,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "crowd_bench",
+      "kick_visible": false,
+      "framing": "tight",
+      "pitch_lines_visible": "none",
+      "main_player_visible_fraction": 0,
+      "contact_tile": null,
+      "slow_motion": false,
+      "confidence": 0.95,
+      "description": "A close-up of a team manager in a white collared shirt on the touchline looking out toward the pitch, spitting, and speaking while the scoreboard shows BRA 2-0 SRB at 73 minutes.",
+      "shot": 8,
+      "input": "7699ecf5564e",
+      "sheet": "dee192e3c86a"
+     },
+     "verdict": {
+      "kind": "crowd_bench",
+      "shows_main_action": false,
+      "confidence": 1.0,
+      "reason": "Close-up of the manager on the touchline.",
+      "number": 8,
+      "main_shots": [
+       1,
+       2,
+       3,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       22,
+       23
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "crowd_bench",
+   "shows_main_action": false,
+   "kick_visible": false,
+   "description": "A close-up of a team manager in a white collared shirt on the touchline looking out toward the pitch, spitting, and speaking while the scoreboard shows BRA 2-0 SRB at 73 minutes.",
+   "contact_frame": null,
+   "note": null,
+   "score": 0.051,
+   "in_shortlist": false
+  },
+  {
+   "n": 0,
+   "start": 0,
+   "end": 80,
+   "seconds": 2.7,
+   "motion": 0.0039,
+   "green": 0.001,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.181,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "graphic",
+      "kick_visible": false,
+      "framing": "medium",
+      "pitch_lines_visible": "none",
+      "main_player_visible_fraction": 0,
+      "contact_tile": null,
+      "slow_motion": false,
+      "confidence": 1.0,
+      "description": "A broadcast transition graphic displaying the gold FOX SPORTS logo against a dark blue patterned background, with a light glowing behind the logo.",
+      "shot": 0,
+      "input": "e143eb611380",
+      "sheet": "eb89fbe2af6f"
+     },
+     "verdict": {
+      "kind": "graphic",
+      "shows_main_action": false,
+      "confidence": 1.0,
+      "reason": "Broadcast transition graphic with Fox Sports logo.",
+      "number": 0,
+      "main_shots": [
+       1,
+       2,
+       3,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       22,
+       23
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "graphic",
+   "shows_main_action": false,
+   "kick_visible": false,
+   "description": "A broadcast transition graphic displaying the gold FOX SPORTS logo against a dark blue patterned background, with a light glowing behind the logo.",
+   "contact_frame": null,
+   "note": null,
+   "score": 0.027,
+   "in_shortlist": false
+  }
+ ],
+ "evaluation": {
+  "true_shots": 12,
+  "found": 12,
+  "recall": 1.0,
+  "missed_contacts": [],
+  "true_in_top_n": 12,
+  "shortlisted": 12,
+  "false_candidates": 0,
+  "false_shots": [],
+  "contact_errors": [
+   {
+    "shot": 3,
+    "true": 388,
+    "guess": 385,
+    "error": -3
+   },
+   {
+    "shot": 14,
+    "true": 1712,
+    "guess": 1720,
+    "error": 8
+   },
+   {
+    "shot": 15,
+    "true": 1948,
+    "guess": 1981,
+    "error": 33
+   },
+   {
+    "shot": 17,
+    "true": 2324,
+    "guess": 2313,
+    "error": -11
+   },
+   {
+    "shot": 18,
+    "true": 2507,
+    "guess": 2480,
+    "error": -27
+   },
+   {
+    "shot": 19,
+    "true": 2616,
+    "guess": 2613,
+    "error": -3
+   },
+   {
+    "shot": 20,
+    "true": 2824,
+    "guess": 2824,
+    "error": 0
+   },
+   {
+    "shot": 22,
+    "true": 3093,
+    "guess": 3070,
+    "error": -23
+   },
+   {
+    "shot": 23,
+    "true": 3318,
+    "guess": 3285,
+    "error": -33
+   }
+  ],
+  "contact": {
+   "found_with_true_contact": 9,
+   "with_guess": 9,
+   "found_without_guess": 0,
+   "missed": 0
+  },
+  "median_abs_contact_error_frames": 11.0,
+  "truth": "step1/testset"
+ },
+ "picture_baseline": {
+  "true_shots": 12,
+  "found": 12,
+  "recall": 1.0,
+  "missed_contacts": [],
+  "true_in_top_n": 10,
+  "shortlisted": 21,
+  "false_candidates": 9,
+  "false_shots": [
+   6,
+   10,
+   7,
+   21,
+   4,
+   11,
+   13,
+   12,
+   9
+  ],
+  "contact_errors": [],
+  "contact": {
+   "found_with_true_contact": 9,
+   "with_guess": 0,
+   "found_without_guess": 9,
+   "missed": 0
+  },
+  "median_abs_contact_error_frames": null
+ },
+ "model_vs_picture_baseline": "better"
+}

@@ -1,0 +1,7 @@
+// The one rule for a ball that was not measured but worked out from its flight, for every page: such a ball is drawn hollow, and
+// the way to and from such a point dashed.
+export type BallKind = 'measured' | 'fitted';
+
+// Returns what the ball is between two points that follow one another: measured only if both of them were.
+export const kindBetween = (before: BallKind, after: BallKind): BallKind => (before === 'measured' && after === 'measured' ? 'measured' : 'fitted');
+export const FITTED_WORDS = 'Ball worked out from its flight, not measured';

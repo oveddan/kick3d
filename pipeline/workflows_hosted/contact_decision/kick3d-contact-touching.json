@@ -1,0 +1,118 @@
+{
+ "version": "1.0",
+ "inputs": [
+  {
+   "type": "WorkflowImage",
+   "name": "pictures"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "numbers"
+  }
+ ],
+ "dynamic_blocks_definitions": [
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "OneFrame",
+    "description": "Many answers, one a picture, to one contact frame.",
+    "inputs": {
+     "probabilities": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ],
+      "is_dimensionality_reference": true
+     },
+     "numbers": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     }
+    },
+    "outputs": {
+     "frame": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "integer"
+      ]
+     },
+     "confidence": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "float"
+      ]
+     },
+     "answers": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "list_of_values"
+      ]
+     },
+     "why": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "string"
+      ]
+     }
+    },
+    "output_dimensionality_offset": -1,
+    "accepts_empty_values": true
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "def run_reduce(self, probabilities, numbers):\n    \"\"\"The run of neighbouring pictures round the highest answer, down to 0.9 of it; the frame is their weighted middle. No frame if the highest answer is under 0.5.\"\"\"\n    p = [None if v is None else float(v) for v in probabilities]\n    kept = [round(v, 4) if v is not None else None for v in p]\n    if len(p) != len(numbers) or all(v is None for v in p):\n        return {\"frame\": None, \"confidence\": 0.0, \"answers\": kept, \"why\": \"%d answers for %d pictures\" % (sum(v is not None for v in p), len(numbers))}\n    v = np.array([-1.0 if x is None else x for x in p])\n    top = int(np.argmax(v))\n    if v[top] < 0.5:\n        return {\"frame\": None, \"confidence\": float(v[top]), \"answers\": kept, \"why\": \"no picture got a yes\"}\n    a = b = top\n    while a > 0 and v[a - 1] >= 0.9 * v[top]:\n        a -= 1\n    while b < len(v) - 1 and v[b + 1] >= 0.9 * v[top]:\n        b += 1\n    at = np.array(numbers[a:b + 1], dtype=float)\n    return {\"frame\": int(round(float((at * v[a:b + 1]).sum() / v[a:b + 1].sum()))), \"confidence\": float(v[top]), \"answers\": kept, \"why\": None}\n",
+    "run_function_name": "run_reduce",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "import supervision as sv"
+    ]
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": "roboflow_core/decision_model@v1",
+   "name": "ask",
+   "media": "$inputs.pictures",
+   "model_version": "gemini-decision-2",
+   "question_type": "predicate",
+   "question": "This is one video frame of a football (soccer) match, cropped around one player. Is this player's foot touching the ball in this picture?",
+   "api_key": "rf_key:account",
+   "max_concurrent_requests": 16
+  },
+  {
+   "type": "OneFrame",
+   "name": "reduce",
+   "probabilities": "$steps.ask.probability",
+   "numbers": "$inputs.numbers"
+  }
+ ],
+ "outputs": [
+  {
+   "type": "JsonField",
+   "name": "frame",
+   "selector": "$steps.reduce.frame"
+  },
+  {
+   "type": "JsonField",
+   "name": "confidence",
+   "selector": "$steps.reduce.confidence"
+  },
+  {
+   "type": "JsonField",
+   "name": "answers",
+   "selector": "$steps.reduce.answers"
+  },
+  {
+   "type": "JsonField",
+   "name": "why",
+   "selector": "$steps.reduce.why"
+  }
+ ]
+}

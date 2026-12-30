@@ -1,0 +1,96 @@
+{
+ "version": "1.0",
+ "inputs": [
+  {
+   "type": "WorkflowParameter",
+   "name": "path"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "n"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "shot"
+  }
+ ],
+ "dynamic_blocks_definitions": [
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "SheetFrames",
+    "description": "Of one shot: the pictures its two sheets are made of, from the video file.",
+    "inputs": {
+     "path": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "n": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "shot": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     }
+    },
+    "outputs": {
+     "pictures": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "list_of_values"
+      ]
+     },
+     "row": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "dictionary"
+      ]
+     }
+    },
+    "accepts_empty_values": true
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "import base64\n\n\nimport io\n\n\nfrom typing import Any, TypedDict\n\n\nimport cv2\n\n\nimport numpy as np\n\n\nfrom numpy.typing import NDArray\n\n\nFrameNumber = int\n\n\nPicture = NDArray[np.uint8]\n\n\nBlockOutput = dict[str, Any]\n\n\nROUGH_TILES = 36\n\n\nLARGER_TILES = 6\n\n\nMEASURED_PICTURES = 5\n\n\nCELL_WIDTH, CELL_HEIGHT, CELL_BORDER = 480, 270, 2\n\n\nROUGH_TILE_SIZE = (CELL_WIDTH - 2 * CELL_BORDER, CELL_HEIGHT - 2 * CELL_BORDER)\n\n\nMEASURED_WIDTH = 960\n\n\nMEASURED_QUALITY = 95\n\n\ndef _as_base64(picture: Picture, extension: str, *options: int) -> str:\n    \"\"\"The picture as a file of this kind (\".jpg\" or \".png\"), as base64 text.\"\"\"\n    encoded = cv2.imencode(extension, picture, list(options))[1]\n    return base64.b64encode(encoded.tobytes()).decode()\n\n\ndef _jpeg(picture: Picture, quality: int) -> dict[str, str]:\n    \"\"\"The picture as a JPEG, in the form a Workflow takes as an input.\"\"\"\n    text = _as_base64(picture, \".jpg\", cv2.IMWRITE_JPEG_QUALITY, quality)\n    return {\"type\": \"base64\", \"value\": text}\n\n\ndef _shrink_to_width(picture: Picture, width: int) -> Picture:\n    \"\"\"The picture made `width` pixels wide, its height in proportion.\"\"\"\n    old_height, old_width = picture.shape[:2]\n    height = round(old_height * width / old_width)\n    return cv2.resize(picture, (width, height), interpolation=cv2.INTER_AREA)\n\n\ndef run_sheet_frames(self, path: str, n: int, shot: list[Any]) -> BlockOutput:\n    \"\"\"The pictures for the two sheets of shot number `n`, already in the size they are used in.\n\n    shot: [first frame, last frame, ...]. Returns `pictures`, base64 text: 36 tiles, 6 larger ones\n    and 5 to measure; and `row`, as `_choose_sheet_frames` makes it.\n    \"\"\"\n    import kit\n    film = kit.film(path)\n    row = _choose_sheet_frames(n, shot, film.fps)\n    frames = film.grab(row[\"frames\"] + row[\"six\"] + row[\"sample\"])\n    # What Gemini gets to see goes as PNG, without loss: tiles sent as JPEG moved the rough contact\n    # by up to 160 frames (README.md). The pictures that are only measured go as JPEG.\n    rough_tiles = [_rough_tile(frames[number]) for number in row[\"frames\"]]\n    larger_tiles = [_larger_tile(frames[number]) for number in row[\"six\"]]\n    measured = [_jpeg(_shrink_to_width(frames[number], MEASURED_WIDTH), MEASURED_QUALITY)[\"value\"]\n                for number in row[\"sample\"]]\n    return {\"pictures\": rough_tiles + larger_tiles + measured, \"row\": row}\n\n\ndef _choose_sheet_frames(n: int, shot: list[Any], pictures_per_second: float) -> dict[str, Any]:\n    \"\"\"Which frames of the shot go where, and how long it is in seconds.\n\n    frames: tiles for the rough contact frame. six: larger tiles. sample: only measured.\n    \"\"\"\n    first, last = shot[0], shot[1]\n    return dict(\n        n=n,\n        start=first,\n        end=last,\n        frames=_evenly_spread(first, last, ROUGH_TILES),\n        six=_evenly_spread(first, last, LARGER_TILES),\n        sample=_evenly_spread(first, last, MEASURED_PICTURES),\n        seconds=round((last - first + 1) / pictures_per_second, 2),\n    )\n\n\ndef _evenly_spread(first: FrameNumber, last: FrameNumber, count: int) -> list[FrameNumber]:\n    \"\"\"`count` frame numbers: the shot is cut into so many equal parts; each gives its middle.\"\"\"\n    length = last - first + 1\n    return [first + int(length * (part + 0.5) / count) for part in range(count)]\n\n\ndef _rough_tile(picture: Picture) -> str:\n    \"\"\"A tile of the sheet the rough contact frame is picked from, as PNG.\"\"\"\n    tile = cv2.resize(picture, ROUGH_TILE_SIZE, interpolation=cv2.INTER_AREA)\n    return _as_base64(tile, \".png\")\n\n\ndef _larger_tile(picture: Picture) -> str:\n    \"\"\"A tile of the sheet that describes the shot, as PNG. Shrunk in two steps, as in live/.\"\"\"\n    tile = _shrink_to_width(_shrink_to_width(picture, MEASURED_WIDTH), CELL_WIDTH)\n    return _as_base64(tile, \".png\")\n",
+    "run_function_name": "run_sheet_frames",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "from roboflow_workflows.execution_engine.entities.base import WorkflowImageData, ImageParentMetadata"
+    ]
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": "SheetFrames",
+   "name": "step",
+   "path": "$inputs.path",
+   "n": "$inputs.n",
+   "shot": "$inputs.shot"
+  }
+ ],
+ "outputs": [
+  {
+   "type": "JsonField",
+   "name": "pictures",
+   "selector": "$steps.step.pictures"
+  },
+  {
+   "type": "JsonField",
+   "name": "row",
+   "selector": "$steps.step.row"
+  }
+ ]
+}

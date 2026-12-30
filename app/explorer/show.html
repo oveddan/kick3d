@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>One kick, in 3D</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="show.css">
+</head>
+<body class="show new-look">
+<header>
+  <h1 id="title">One kick, in 3D</h1>
+  <select id="clip-menu" aria-label="Clip"></select>
+  <select id="run-menu" aria-label="Stored run of this clip"></select>
+  <div id="views" class="switches" role="group" aria-label="View">
+    <button type="button" value="single">One video</button>
+    <button type="button" value="tiles" title="T">All angles</button>
+    <button type="button" value="3d" title="F">3D</button>
+  </div>
+  <p id="stored"></p>
+  <button type="button" id="style-switch"></button>
+</header>
+<main>
+  <div id="stage-room">
+  <section id="stage">
+    <video id="video" muted playsinline preload="auto"></video>
+    <canvas id="drawing"></canvas>
+    <audio id="sound" preload="auto"></audio>
+    <div id="stage-mark" role="status"></div>
+    <div id="display-note"></div>
+    <div id="viewpoints" role="group" aria-label="Where to look from" hidden></div>
+    <button type="button" id="fly" title="F">Fly into 3D</button>
+    <div id="problem" role="alert" hidden></div>
+  </section>
+  </div>
+  <section id="wall" hidden>
+    <div id="tile-bar"><div id="shots-shown">Angles shown <div id="tile-choices" class="switches" role="group" aria-label="Angles shown"></div></div><span id="tile-remark" role="status"></span></div>
+    <div id="tile-room"></div>
+  </section>
+  <aside id="panel">
+    <div id="speeds"></div>
+    <div id="chart-title">Foot speed through the swing<span id="chart-legend"><i class="ankle"></i>ankle <span id="toe-legend"><i class="toe"></i>toe</span></span></div>
+    <svg id="speed-chart" role="img" aria-label="Foot speed over time" hidden></svg>
+    <div id="tiles"></div>
+    <p id="story-hint">Click a player, here or in the picture, for his own curves.</p>
+    <button type="button" id="about" aria-expanded="false">About these numbers</button>
+    <div id="notes">
+      <p id="note"></p>
+      <p id="story-note"></p>
+    </div>
+  </aside>
+</main>
+<section id="story">
+  <header id="story-head">
+    <h2 id="story-title"></h2>
+    <button type="button" id="story-back" title="Back to the curves of the whole move" hidden>Whole move</button>
+    <div id="story-legend"></div>
+  </header>
+  <svg id="story-chart" role="img" aria-label="Speeds over the whole clip"></svg>
+</section>
+<section id="controls">
+  <button type="button" id="play" aria-label="Play" title="Space"></button>
+  <output id="now"></output>
+  <div id="track">
+    <div id="marks"></div>
+    <div id="coverage" aria-hidden="true"></div>
+    <input type="range" id="timeline" aria-label="Seconds from contact">
+  </div>
+  <div id="rates" class="switches" role="group" aria-label="Speed"></div>
+  <div id="switches" class="switches" role="group" aria-label="Show">
+    <button type="button" id="switch-pose">Pose</button>
+    <button type="button" id="more" aria-expanded="false" title="More switches">More</button>
+    <div id="more-switches">
+    <button type="button" id="switch-names" title="The players’ names over them, in a whole move">Names</button>
+    <button type="button" id="switch-face" title="Where each player faces, from his ears to his nose">Face</button>
+    <button type="button" id="switch-smooth" title="The poses smoothed over time, for display only">Smooth</button>
+    <button type="button" id="switch-repair" title="Joints that jump away for a moment, put back between their neighbours, for display only">Repair</button>
+    <button type="button" id="switch-show_weak" title="What the limits and the repair take out, drawn faint where it was measured">Weak</button>
+    <button type="button" id="switch-unseen" title="On a video: players whom this camera does not see itself, drawn faint and without their names">Unseen</button>
+    <button type="button" id="switch-lines" title="The pitch lines, drawn through the solved camera">Lines</button>
+    <button type="button" id="switch-footprint" title="In the 3D: what the chosen camera sees of the pitch. Point at another camera to see its own">Footprint</button>
+    <button type="button" id="switch-blend" title="In slow motion, a fade between the video’s own pictures">Blend</button>
+    </div>
+    <button type="button" id="switch-close">Close-up</button>
+    <button type="button" id="switch-sound">Sound</button>
+  </div>
+</section>
+<div id="angles" role="group" aria-label="Replay angles"></div>
+<script type="module" src="show.js"></script>
+</body>
+</html>

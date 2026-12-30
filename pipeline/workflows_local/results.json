@@ -1,0 +1,1098 @@
+{
+ "workflows": {
+  "cut_chunk": {
+   "yamal": {
+    "requests": 13,
+    "pictures": 528,
+    "model_calls": 0,
+    "refused": [],
+    "not_200": [],
+    "local_s": [
+     0.11,
+     0.04,
+     0.04,
+     0.04,
+     0.04,
+     0.04,
+     0.04,
+     0.03,
+     0.03,
+     0.04,
+     0.04,
+     0.03,
+     0.02
+    ],
+    "hosted_s": [
+     0.93,
+     1.17,
+     1.16,
+     0.77,
+     0.86,
+     0.92,
+     64.73,
+     1.17,
+     0.87,
+     0.98,
+     0.9,
+     0.98,
+     0.84
+    ],
+    "same": {
+     "numbers": 6325,
+     "different": 6206,
+     "largest": [
+      [
+       0.137,
+       "[8][0].change_scores[355]"
+      ],
+      [
+       0.13,
+       "[8][0].change_scores[455]"
+      ],
+      [
+       0.13,
+       "[6][0].change_scores[337]"
+      ],
+      [
+       0.128,
+       "[6][0].change_scores[347]"
+      ]
+     ],
+     "other": [],
+     "others": 0
+    },
+    "cuts": {
+     "local": [
+      [
+       164,
+       "cut"
+      ],
+      [
+       888,
+       "cut"
+      ],
+      [
+       1564,
+       "cut"
+      ],
+      [
+       2133,
+       "cut"
+      ],
+      [
+       2460,
+       "cut"
+      ],
+      [
+       2861,
+       "cut"
+      ],
+      [
+       3192,
+       "cut"
+      ],
+      [
+       3597,
+       "cut"
+      ],
+      [
+       3881,
+       "cut"
+      ],
+      [
+       4199,
+       "cut"
+      ],
+      [
+       4662,
+       "cut"
+      ],
+      [
+       5092,
+       "cut"
+      ],
+      [
+       5403,
+       "dissolve"
+      ],
+      [
+       5644,
+       "cut"
+      ]
+     ],
+     "hosted": [
+      [
+       164,
+       "cut"
+      ],
+      [
+       888,
+       "cut"
+      ],
+      [
+       1564,
+       "cut"
+      ],
+      [
+       2133,
+       "cut"
+      ],
+      [
+       2460,
+       "cut"
+      ],
+      [
+       2861,
+       "cut"
+      ],
+      [
+       3192,
+       "cut"
+      ],
+      [
+       3597,
+       "cut"
+      ],
+      [
+       3881,
+       "cut"
+      ],
+      [
+       4199,
+       "cut"
+      ],
+      [
+       4662,
+       "cut"
+      ],
+      [
+       5092,
+       "cut"
+      ],
+      [
+       5403,
+       "dissolve"
+      ],
+      [
+       5644,
+       "cut"
+      ]
+     ]
+    }
+   },
+   "pulisic": {
+    "requests": 11,
+    "pictures": 528,
+    "model_calls": 0,
+    "refused": [],
+    "not_200": [],
+    "local_s": [
+     0.12,
+     0.04,
+     0.04,
+     0.04,
+     0.04,
+     0.04,
+     0.04,
+     0.04,
+     0.04,
+     0.04,
+     0.02
+    ],
+    "hosted_s": [
+     0.95,
+     1.22,
+     0.89,
+     1.02,
+     1.07,
+     1.19,
+     1.01,
+     0.87,
+     1.04,
+     1.09,
+     1.06
+    ],
+    "same": {
+     "numbers": 5388,
+     "different": 5270,
+     "largest": [
+      [
+       4,
+       "[9][0].shots[1][0]"
+      ],
+      [
+       4,
+       "[9][0].shots[0][1]"
+      ],
+      [
+       4,
+       "[9][0].candidates[0][0]"
+      ],
+      [
+       2,
+       "[3][0].shots[3][0]"
+      ]
+     ],
+     "other": [
+      "[3][0].candidates: 10 / 9 long"
+     ],
+     "others": 1
+    },
+    "cuts": {
+     "local": [
+      [
+       524,
+       "cut"
+      ],
+      [
+       880,
+       "cut"
+      ],
+      [
+       1205,
+       "cut"
+      ],
+      [
+       1380,
+       "cut"
+      ],
+      [
+       1524,
+       "cut"
+      ],
+      [
+       1846,
+       "cut"
+      ],
+      [
+       1884,
+       "cut"
+      ],
+      [
+       2802,
+       "dissolve"
+      ],
+      [
+       3357,
+       "dissolve"
+      ],
+      [
+       3791,
+       "dissolve"
+      ],
+      [
+       4229,
+       "dissolve"
+      ],
+      [
+       4585,
+       "dissolve"
+      ],
+      [
+       4946,
+       "dissolve"
+      ]
+     ],
+     "hosted": [
+      [
+       524,
+       "cut"
+      ],
+      [
+       880,
+       "cut"
+      ],
+      [
+       1205,
+       "cut"
+      ],
+      [
+       1380,
+       "cut"
+      ],
+      [
+       1524,
+       "cut"
+      ],
+      [
+       1846,
+       "cut"
+      ],
+      [
+       1886,
+       "cut"
+      ],
+      [
+       2802,
+       "dissolve"
+      ],
+      [
+       3356,
+       "dissolve"
+      ],
+      [
+       3791,
+       "dissolve"
+      ],
+      [
+       4229,
+       "dissolve"
+      ],
+      [
+       4589,
+       "dissolve"
+      ],
+      [
+       4946,
+       "dissolve"
+      ]
+     ]
+    }
+   }
+  },
+  "kick3d-pick": {
+   "yamal": {
+    "requests": 1,
+    "pictures": 15,
+    "local_error": "StepExecutionError: Unauthorized access to roboflow API - check API key regarding correctness and required scopes. Visit https://docs.roboflow.com/api-reference/authentication#retrieve-an-api-key to learn how to retrieve one.",
+    "model_calls": 13,
+    "refused": [
+     "POST https://api.roboflow.com/apiproxy/gemini: key helper: host not in the allowlist"
+    ],
+    "not_200": [],
+    "hosted_seconds_from": "run1, middle of 1 requests",
+    "local_s": [],
+    "hosted_s": [
+     44.77
+    ]
+   },
+   "pulisic": {
+    "requests": 1,
+    "pictures": 14,
+    "local_error": "StepExecutionError: Unauthorized access to roboflow API - check API key regarding correctness and required scopes. Visit https://docs.roboflow.com/api-reference/authentication#retrieve-an-api-key to learn how to retrieve one.",
+    "model_calls": 14,
+    "refused": [
+     "POST https://api.roboflow.com/apiproxy/gemini: key helper: host not in the allowlist"
+    ],
+    "not_200": [],
+    "hosted_seconds_from": "run1, middle of 1 requests",
+    "local_s": [],
+    "hosted_s": [
+     63.89
+    ]
+   }
+  },
+  "kick3d-contact": {
+   "yamal": {
+    "requests": 1,
+    "pictures": 1,
+    "local_error": "StepExecutionError: Unauthorized access to roboflow API - check API key regarding correctness and required scopes. Visit https://docs.roboflow.com/api-reference/authentication#retrieve-an-api-key to learn how to retrieve one.",
+    "model_calls": 1,
+    "refused": [
+     "POST https://api.roboflow.com/apiproxy/gemini: key helper: host not in the allowlist"
+    ],
+    "not_200": [],
+    "hosted_seconds_from": "run1, middle of 15 requests",
+    "local_s": [],
+    "hosted_s": [
+     6.17
+    ]
+   },
+   "pulisic": {
+    "requests": 1,
+    "pictures": 1,
+    "local_error": "StepExecutionError: Unauthorized access to roboflow API - check API key regarding correctness and required scopes. Visit https://docs.roboflow.com/api-reference/authentication#retrieve-an-api-key to learn how to retrieve one.",
+    "model_calls": 1,
+    "refused": [
+     "POST https://api.roboflow.com/apiproxy/gemini: key helper: host not in the allowlist"
+    ],
+    "not_200": [],
+    "hosted_seconds_from": "run1, middle of 14 requests",
+    "local_s": [],
+    "hosted_s": [
+     5.2
+    ]
+   }
+  },
+  "kick3d-contact-exact": {
+   "yamal": {
+    "requests": 1,
+    "pictures": 33,
+    "local_error": "StepExecutionError: Unauthorized access to roboflow API - check API key regarding correctness and required scopes. Visit https://docs.roboflow.com/api-reference/authentication#retrieve-an-api-key to learn how to retrieve one.",
+    "model_calls": 1,
+    "refused": [
+     "POST https://api.roboflow.com/apiproxy/gemini: key helper: host not in the allowlist"
+    ],
+    "not_200": [],
+    "hosted_seconds_from": "run1, middle of 10 requests",
+    "local_s": [],
+    "hosted_s": [
+     24.93
+    ]
+   },
+   "pulisic": {
+    "requests": 1,
+    "pictures": 33,
+    "local_error": "StepExecutionError: Unauthorized access to roboflow API - check API key regarding correctness and required scopes. Visit https://docs.roboflow.com/api-reference/authentication#retrieve-an-api-key to learn how to retrieve one.",
+    "model_calls": 1,
+    "refused": [
+     "POST https://api.roboflow.com/apiproxy/gemini: key helper: host not in the allowlist"
+    ],
+    "not_200": [],
+    "hosted_seconds_from": "run1, middle of 6 requests",
+    "local_s": [],
+    "hosted_s": [
+     25.16
+    ]
+   }
+  },
+  "kick3d-picture": {
+   "yamal": {
+    "requests": 5,
+    "pictures": 1,
+    "model_calls": 27,
+    "refused": [],
+    "not_200": [],
+    "local_s": [
+     1.53,
+     0.84,
+     0.99,
+     0.8,
+     1.39
+    ],
+    "hosted_s": [
+     4.39,
+     1.24,
+     1.13,
+     1.13,
+     1.83
+    ],
+    "same": {
+     "numbers": 1607,
+     "different": 7,
+     "largest": [
+      [
+       0.4,
+       "[2][0].people[1].xy[1][1]"
+      ],
+      [
+       0.4,
+       "[2][0].people[2].xy[15][0]"
+      ],
+      [
+       0.3,
+       "[0][0].people[2].xy[15][1]"
+      ],
+      [
+       0.001,
+       "[4][0].people[4].conf[2]"
+      ]
+     ],
+     "other": [],
+     "others": 0
+    }
+   },
+   "pulisic": {
+    "requests": 4,
+    "pictures": 1,
+    "model_calls": 20,
+    "refused": [],
+    "not_200": [],
+    "local_s": [
+     1.3,
+     0.84,
+     0.85,
+     0.85
+    ],
+    "hosted_s": [
+     1.44,
+     1.19,
+     1.19,
+     1.27
+    ],
+    "same": {
+     "numbers": 1210,
+     "different": 4,
+     "largest": [
+      [
+       0.3,
+       "[0][0].people[1].xy[14][1]"
+      ],
+      [
+       0.001,
+       "[0][0].people[4].conf[2]"
+      ],
+      [
+       0.001,
+       "[0][0].people[4].conf[1]"
+      ],
+      [
+       0.001,
+       "[0][0].people[2].score"
+      ]
+     ],
+     "other": [],
+     "others": 0
+    }
+   }
+  },
+  "kick3d-body": {
+   "yamal": {
+    "requests": 1,
+    "pictures": 0,
+    "model_calls": 0,
+    "refused": [],
+    "not_200": [],
+    "local_s": [
+     1.44
+    ],
+    "hosted_s": [
+     6.25
+    ],
+    "same": {
+     "numbers": 471,
+     "different": 0,
+     "largest": [],
+     "other": [],
+     "others": 0
+    }
+   },
+   "pulisic": {
+    "requests": 1,
+    "pictures": 0,
+    "model_calls": 0,
+    "refused": [],
+    "not_200": [],
+    "local_s": [
+     1.1
+    ],
+    "hosted_s": [
+     4.77
+    ],
+    "same": {
+     "numbers": 391,
+     "different": 0,
+     "largest": [],
+     "other": [],
+     "others": 0
+    }
+   }
+  },
+  "kick3d-views-to-body": {
+   "yamal": {
+    "requests": 1,
+    "pictures": 5,
+    "model_calls": 27,
+    "refused": [],
+    "not_200": [],
+    "local_s": [
+     3.45
+    ],
+    "hosted_s": [
+     10.34
+    ],
+    "same": {
+     "numbers": 3962,
+     "different": 1,
+     "largest": [
+      [
+       0.4,
+       "[0][2].people[2].xy[15][0]"
+      ]
+     ],
+     "other": [],
+     "others": 0
+    }
+   },
+   "pulisic": {
+    "requests": 1,
+    "pictures": 4,
+    "model_calls": 20,
+    "refused": [],
+    "not_200": [],
+    "local_s": [
+     2.66
+    ],
+    "hosted_s": [
+     6.53
+    ],
+    "same": {
+     "numbers": 2774,
+     "different": 15,
+     "largest": [
+      [
+       0.4,
+       "[0][3].body.views[1].xy[16][1]"
+      ],
+      [
+       0.4,
+       "[0][2].body.views[1].xy[16][1]"
+      ],
+      [
+       0.4,
+       "[0][1].people[0].xy[16][1]"
+      ],
+      [
+       0.4,
+       "[0][1].kicker.xy[16][1]"
+      ]
+     ],
+     "other": [],
+     "others": 0
+    }
+   }
+  },
+  "kick3d-motion-joints": {
+   "yamal": {
+    "requests": 1,
+    "pictures": 12,
+    "model_calls": 48,
+    "refused": [],
+    "not_200": [],
+    "local_s": [
+     2.23
+    ],
+    "hosted_s": [
+     1.89
+    ],
+    "same": {
+     "numbers": 5406,
+     "different": 209,
+     "largest": [
+      [
+       0.32,
+       "[0][4].people[4].xy[15][1]"
+      ],
+      [
+       0.32,
+       "[0][5].people[8].xy[8][1]"
+      ],
+      [
+       0.32,
+       "[0][2].people[9].xy[1][1]"
+      ],
+      [
+       0.32,
+       "[0][1].people[7].xy[8][1]"
+      ]
+     ],
+     "other": [],
+     "others": 0
+    }
+   },
+   "pulisic": {
+    "requests": 1,
+    "pictures": 12,
+    "model_calls": 48,
+    "refused": [],
+    "not_200": [],
+    "local_s": [
+     1.79
+    ],
+    "hosted_s": [
+     1.87
+    ],
+    "same": {
+     "numbers": 4770,
+     "different": 157,
+     "largest": [
+      [
+       63.0,
+       "[0][6].people[4].xy[8][1]"
+      ],
+      [
+       31.92,
+       "[0][6].people[4].xy[8][0]"
+      ],
+      [
+       0.43,
+       "[0][9].people[1].xy[12][1]"
+      ],
+      [
+       0.43,
+       "[0][9].people[1].xy[16][1]"
+      ]
+     ],
+     "other": [],
+     "others": 0
+    }
+   }
+  },
+  "kick3d-motion": {
+   "yamal": {
+    "requests": 1,
+    "pictures": 0,
+    "model_calls": 0,
+    "refused": [],
+    "not_200": [],
+    "local_s": [
+     4.45
+    ],
+    "hosted_s": [
+     13.28
+    ],
+    "same": {
+     "numbers": 7971,
+     "different": 0,
+     "largest": [],
+     "other": [],
+     "others": 0
+    }
+   },
+   "pulisic": {
+    "requests": 1,
+    "pictures": 0,
+    "model_calls": 0,
+    "refused": [],
+    "not_200": [],
+    "local_s": [
+     3.61
+    ],
+    "hosted_s": [
+     13.52
+    ],
+    "same": {
+     "numbers": 7008,
+     "different": 0,
+     "largest": [],
+     "other": [],
+     "others": 0
+    }
+   }
+  },
+  "kick3d-ball-pictures": {
+   "yamal": {
+    "requests": 1,
+    "pictures": 19,
+    "model_calls": 29,
+    "refused": [],
+    "not_200": [],
+    "local_s": [
+     2.1
+    ],
+    "hosted_s": [
+     5.0
+    ],
+    "same": {
+     "numbers": 931,
+     "different": 0,
+     "largest": [],
+     "other": [],
+     "others": 0
+    }
+   },
+   "pulisic": {
+    "requests": 1,
+    "pictures": 16,
+    "model_calls": 17,
+    "refused": [],
+    "not_200": [],
+    "local_s": [
+     1.25
+    ],
+    "hosted_s": [
+     3.94
+    ],
+    "same": {
+     "numbers": 126,
+     "different": 0,
+     "largest": [],
+     "other": [],
+     "others": 0
+    }
+   }
+  },
+  "kick3d-ball": {
+   "yamal": {
+    "requests": 2,
+    "pictures": 0,
+    "model_calls": 0,
+    "refused": [],
+    "not_200": [],
+    "local_s": [
+     0.11,
+     0.45
+    ],
+    "hosted_s": [
+     1.18,
+     3.13
+    ],
+    "same": {
+     "numbers": 3369,
+     "different": 11,
+     "largest": [
+      [
+       0.0,
+       "[0][0].flight.velocity[0]"
+      ],
+      [
+       0.0,
+       "[1][0].flight.velocity[0]"
+      ],
+      [
+       0.0,
+       "[0][0].flight.velocity[2]"
+      ],
+      [
+       0.0,
+       "[1][0].flight.velocity[1]"
+      ]
+     ],
+     "other": [],
+     "others": 0
+    }
+   },
+   "pulisic": {
+    "requests": 2,
+    "pictures": 0,
+    "model_calls": 0,
+    "refused": [],
+    "not_200": [],
+    "local_s": [
+     0.11,
+     0.14
+    ],
+    "hosted_s": [
+     1.75,
+     1.67
+    ],
+    "same": {
+     "numbers": 3044,
+     "different": 12,
+     "largest": [
+      [
+       0.0,
+       "[1][0].flight.velocity[0]"
+      ],
+      [
+       0.0,
+       "[0][0].flight.velocity[0]"
+      ],
+      [
+       0.0,
+       "[0][0].flight.velocity[1]"
+      ],
+      [
+       0.0,
+       "[1][0].flight.velocity[1]"
+      ]
+     ],
+     "other": [],
+     "others": 0
+    }
+   }
+  },
+  "kick3d-ball-streaks": {
+   "yamal": {
+    "requests": 1,
+    "pictures": 67,
+    "model_calls": 0,
+    "refused": [],
+    "not_200": [],
+    "local_s": [
+     0.15
+    ],
+    "hosted_s": [
+     1.17
+    ],
+    "same": {
+     "numbers": 278,
+     "different": 73,
+     "largest": [
+      [
+       0.632782,
+       "[0][0].streaks[1].found[0].xy[1]"
+      ],
+      [
+       0.579895,
+       "[0][0].streaks[38].found[1].xy[0]"
+      ],
+      [
+       0.279755,
+       "[0][0].streaks[2].found[0].xy[1]"
+      ],
+      [
+       0.234924,
+       "[0][0].streaks[17].found[0].xy[1]"
+      ]
+     ],
+     "other": [],
+     "others": 0
+    }
+   },
+   "pulisic": {
+    "requests": 1,
+    "pictures": 56,
+    "model_calls": 0,
+    "refused": [],
+    "not_200": [],
+    "local_s": [
+     0.43
+    ],
+    "hosted_s": [
+     2.44
+    ],
+    "same": {
+     "numbers": 76,
+     "different": 22,
+     "largest": [
+      [
+       4.34198,
+       "[0][0].streaks[2].found[0].xy[1]"
+      ],
+      [
+       0.56604,
+       "[0][0].streaks[2].found[0].xy[0]"
+      ],
+      [
+       0.504089,
+       "[0][0].streaks[0].found[0].xy[0]"
+      ],
+      [
+       0.218466,
+       "[0][0].streaks[2].found[0].short"
+      ]
+     ],
+     "other": [
+      "[0][0].streaks: 13 / 12 long"
+     ],
+     "others": 1
+    }
+   }
+  }
+ },
+ "gaps": {
+  "bc_frame": {
+   "yamal": {
+    "shot": 6,
+    "frame": 3066,
+    "workflow_seconds": 10.15,
+    "requests_through_helper": 0,
+    "camera": {
+     "accepted": true,
+     "why": [],
+     "score": 0.797,
+     "live_accepted": true,
+     "live_score": 0.797,
+     "live_method": "learned",
+     "from_live": {
+      "px": 0.0,
+      "m": 0.0
+     },
+     "load_s": 2.45,
+     "networks_s": 0.11,
+     "solve_s": 7.22
+    },
+    "toes": {
+     "live_pose": "vitpose",
+     "joints_from_live_px": {
+      "middle": 0.04,
+      "worst": 0.06
+     },
+     "toes_from_live_px": [
+      0.01,
+      0.04
+     ],
+     "toe_conf": [
+      0.54,
+      0.55
+     ]
+    }
+   },
+   "pulisic": {
+    "shot": 7,
+    "frame": 2664,
+    "workflow_seconds": 7.33,
+    "requests_through_helper": 0,
+    "camera": {
+     "accepted": true,
+     "why": [],
+     "score": 0.825,
+     "live_accepted": true,
+     "live_score": 0.825,
+     "live_method": "learned",
+     "from_live": {
+      "px": 0.0,
+      "m": 0.0
+     },
+     "load_s": 0.0,
+     "networks_s": 0.19,
+     "solve_s": 7.07
+    },
+    "toes": {
+     "live_pose": "vitpose",
+     "joints_from_live_px": {
+      "middle": 0.04,
+      "worst": 0.07
+     },
+     "toes_from_live_px": [
+      0.04,
+      0.04
+     ],
+     "toe_conf": [
+      0.72,
+      0.46
+     ]
+    }
+   }
+  },
+  "a_video": {
+   "yamal": {
+    "frames": 6244,
+    "shots": 15,
+    "pipeline": {
+     "seconds": 11.1,
+     "times_called": 6244,
+     "frames_remembered": 6244,
+     "done": true,
+     "shots": 15,
+     "same_as_live": true
+    },
+    "one_block": {
+     "seconds": 2.9,
+     "shots": 15,
+     "same_as_live": true
+    }
+   },
+   "pulisic": {
+    "frames": 5310,
+    "shots": 14,
+    "pipeline": {
+     "seconds": 9.3,
+     "times_called": 5310,
+     "frames_remembered": 5310,
+     "done": true,
+     "shots": 14,
+     "same_as_live": true
+    },
+    "one_block": {
+     "seconds": 2.3,
+     "shots": 14,
+     "same_as_live": true
+    }
+   }
+  },
+  "streaks": {
+   "yamal": {
+    "speed_with_local_streaks": 23.4,
+    "speed_with_hosted_streaks": 23.3,
+    "with_hosted_jpeg_imitated": {
+     "numbers": 278,
+     "different": 57,
+     "largest": 0.200012,
+     "other": 0
+    }
+   },
+   "pulisic": {
+    "speed_with_local_streaks": 19.3,
+    "speed_with_hosted_streaks": 19.3,
+    "with_hosted_jpeg_imitated": {
+     "numbers": 76,
+     "different": 19,
+     "largest": 4.34198,
+     "other": 0
+    }
+   }
+  }
+ }
+}

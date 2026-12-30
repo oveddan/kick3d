@@ -1,0 +1,271 @@
+{
+ "schema": 1,
+ "picture": "live_+024",
+ "view": "live",
+ "offset": 24,
+ "video_frame": 297,
+ "frames_sha256": "c96dd130e55dc9cea211ce1045f9bdbbab91cf9c50b56263b771478146bdb14a",
+ "proposals_body_sha256": "f3305b4b8fcc9e7a2b3894e92016254b99bb2852a11f5fc9252613a0bb9e3865",
+ "coordinates": "original 1920x1080 frame, pixel index: a whole number is the centre of a pixel",
+ "rev": 7,
+ "stage": "check",
+ "skipped": true,
+ "who": [
+  "crut"
+ ],
+ "started_at": "2026-12-22T23:51:12.459+00:00",
+ "locked_at": "2026-12-22T23:51:23.971+00:00",
+ "finished_at": null,
+ "reopened": [],
+ "blind": {
+  "locked_at": "2026-12-22T23:51:23.971+00:00",
+  "marks": {
+   "right_ankle": {
+    "joint": "right_ankle",
+    "x": 497.97,
+    "y": 567.26,
+    "status": "placed",
+    "stage": 1,
+    "origin": "clicked",
+    "seconds": 1.26,
+    "zoom": 5.523,
+    "at": "2026-12-22T23:51:17.584+00:00",
+    "who": "crut"
+   },
+   "right_toe": {
+    "joint": "right_toe",
+    "x": null,
+    "y": null,
+    "status": "cant_tell",
+    "stage": 1,
+    "origin": "button",
+    "seconds": 2.19,
+    "zoom": 5.523,
+    "at": "2026-12-22T23:51:19.780+00:00",
+    "who": "crut"
+   },
+   "left_ankle": {
+    "joint": "left_ankle",
+    "x": 525.18,
+    "y": 580.6,
+    "status": "placed",
+    "stage": 1,
+    "origin": "clicked",
+    "seconds": 1.43,
+    "zoom": 5.523,
+    "at": "2026-12-22T23:51:21.227+00:00",
+    "who": "crut"
+   },
+   "left_toe": {
+    "joint": "left_toe",
+    "x": null,
+    "y": null,
+    "status": "cant_tell",
+    "stage": 1,
+    "origin": "button",
+    "seconds": 0.54,
+    "zoom": 5.523,
+    "at": "2026-12-22T23:51:21.780+00:00",
+    "who": "crut"
+   }
+  }
+ },
+ "marks": {
+  "right_ankle": {
+   "joint": "right_ankle",
+   "x": 497.97,
+   "y": 567.26,
+   "status": "placed",
+   "stage": 1,
+   "origin": "clicked",
+   "seconds": 1.26,
+   "zoom": 5.523,
+   "at": "2026-12-22T23:51:17.584+00:00",
+   "who": "crut"
+  },
+  "right_toe": {
+   "joint": "right_toe",
+   "x": null,
+   "y": null,
+   "status": "cant_tell",
+   "stage": 1,
+   "origin": "button",
+   "seconds": 2.19,
+   "zoom": 5.523,
+   "at": "2026-12-22T23:51:19.780+00:00",
+   "who": "crut"
+  },
+  "left_ankle": {
+   "joint": "left_ankle",
+   "x": 525.18,
+   "y": 580.6,
+   "status": "placed",
+   "stage": 1,
+   "origin": "clicked",
+   "seconds": 1.43,
+   "zoom": 5.523,
+   "at": "2026-12-22T23:51:21.227+00:00",
+   "who": "crut"
+  },
+  "left_toe": {
+   "joint": "left_toe",
+   "x": null,
+   "y": null,
+   "status": "cant_tell",
+   "stage": 1,
+   "origin": "button",
+   "seconds": 0.54,
+   "zoom": 5.523,
+   "at": "2026-12-22T23:51:21.780+00:00",
+   "who": "crut"
+  }
+ },
+ "history": [
+  {
+   "n": 0,
+   "at": "2026-12-22T23:51:12.459+00:00",
+   "who": "crut",
+   "stage": "blind",
+   "type": "marks",
+   "before": {
+    "right_ankle": null
+   },
+   "after": {
+    "right_ankle": {
+     "joint": "right_ankle",
+     "x": null,
+     "y": null,
+     "status": "cant_tell",
+     "stage": 1,
+     "origin": "button",
+     "seconds": 3.57,
+     "zoom": 5.523,
+     "at": "2026-12-22T23:51:12.459+00:00",
+     "who": "crut"
+    }
+   }
+  },
+  {
+   "n": 1,
+   "at": "2026-12-22T23:51:17.584+00:00",
+   "who": "crut",
+   "stage": "blind",
+   "type": "marks",
+   "before": {
+    "right_ankle": {
+     "joint": "right_ankle",
+     "x": null,
+     "y": null,
+     "status": "cant_tell",
+     "stage": 1,
+     "origin": "button",
+     "seconds": 3.57,
+     "zoom": 5.523,
+     "at": "2026-12-22T23:51:12.459+00:00",
+     "who": "crut"
+    }
+   },
+   "after": {
+    "right_ankle": {
+     "joint": "right_ankle",
+     "x": 497.97,
+     "y": 567.26,
+     "status": "placed",
+     "stage": 1,
+     "origin": "clicked",
+     "seconds": 1.26,
+     "zoom": 5.523,
+     "at": "2026-12-22T23:51:17.584+00:00",
+     "who": "crut"
+    }
+   }
+  },
+  {
+   "n": 2,
+   "at": "2026-12-22T23:51:19.780+00:00",
+   "who": "crut",
+   "stage": "blind",
+   "type": "marks",
+   "before": {
+    "right_toe": null
+   },
+   "after": {
+    "right_toe": {
+     "joint": "right_toe",
+     "x": null,
+     "y": null,
+     "status": "cant_tell",
+     "stage": 1,
+     "origin": "button",
+     "seconds": 2.19,
+     "zoom": 5.523,
+     "at": "2026-12-22T23:51:19.780+00:00",
+     "who": "crut"
+    }
+   }
+  },
+  {
+   "n": 3,
+   "at": "2026-12-22T23:51:21.227+00:00",
+   "who": "crut",
+   "stage": "blind",
+   "type": "marks",
+   "before": {
+    "left_ankle": null
+   },
+   "after": {
+    "left_ankle": {
+     "joint": "left_ankle",
+     "x": 525.18,
+     "y": 580.6,
+     "status": "placed",
+     "stage": 1,
+     "origin": "clicked",
+     "seconds": 1.43,
+     "zoom": 5.523,
+     "at": "2026-12-22T23:51:21.227+00:00",
+     "who": "crut"
+    }
+   }
+  },
+  {
+   "n": 4,
+   "at": "2026-12-22T23:51:21.780+00:00",
+   "who": "crut",
+   "stage": "blind",
+   "type": "marks",
+   "before": {
+    "left_toe": null
+   },
+   "after": {
+    "left_toe": {
+     "joint": "left_toe",
+     "x": null,
+     "y": null,
+     "status": "cant_tell",
+     "stage": 1,
+     "origin": "button",
+     "seconds": 0.54,
+     "zoom": 5.523,
+     "at": "2026-12-22T23:51:21.780+00:00",
+     "who": "crut"
+    }
+   }
+  },
+  {
+   "n": 5,
+   "at": "2026-12-22T23:51:23.971+00:00",
+   "who": "crut",
+   "stage": "check",
+   "type": "lock"
+  },
+  {
+   "n": 6,
+   "at": "2026-12-22T23:51:26.467+00:00",
+   "who": "crut",
+   "stage": "check",
+   "type": "skip"
+  }
+ ],
+ "updated_at": "2026-12-22T23:51:26.467+00:00"
+}

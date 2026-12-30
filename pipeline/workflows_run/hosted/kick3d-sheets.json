@@ -1,0 +1,95 @@
+{
+ "version": "1.0",
+ "inputs": [
+  {
+   "type": "WorkflowParameter",
+   "name": "pictures"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "row"
+  }
+ ],
+ "dynamic_blocks_definitions": [
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "Sheets",
+    "description": "The two sheets of a shot, and how much grass and paint is in it.",
+    "inputs": {
+     "pictures": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "row": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     }
+    },
+    "outputs": {
+     "sheet": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "string"
+      ]
+     },
+     "coarse": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "string"
+      ]
+     },
+     "shot": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "dictionary"
+      ]
+     }
+    },
+    "accepts_empty_values": true
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "def green_mask(bgr):\n    hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)\n    return cv2.inRange(hsv, (32, 50, 40), (90, 255, 255))\n\n\ndef pitch_lines(bgr):\n    \"\"\"(number, total length / picture width) of long bright thin lines lying on green.\"\"\"\n    small = cv2.resize(bgr, (960, round(bgr.shape[0] * 960 / bgr.shape[1])), interpolation=cv2.INTER_AREA)\n    green = green_mask(small)\n    # close over the lines themselves, then pull back from the edge of the pitch (ad boards, crowd)\n    pitch = cv2.erode(cv2.morphologyEx(green, cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8)), np.ones((11, 11), np.uint8))\n    grey = cv2.cvtColor(small, cv2.COLOR_BGR2GRAY)\n    ridge = cv2.morphologyEx(grey, cv2.MORPH_TOPHAT, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11)))\n    mask = cv2.bitwise_and(((ridge > 25) * 255).astype(np.uint8), pitch)\n    found = cv2.HoughLinesP(mask, 1, np.pi / 180, threshold=60, minLineLength=100, maxLineGap=8)\n    segments = [] if found is None else found.reshape(-1, 4)\n    kept = []  # both edges of one painted line, and broken pieces of it, count once\n    for x1, y1, x2, y2 in sorted(segments, key=lambda s: -np.hypot(s[2] - s[0], s[3] - s[1])):\n        d = np.array([x2 - x1, y2 - y1], float)\n        length = float(np.linalg.norm(d))\n        normal = np.array([-d[1], d[0]]) / length\n        mid = np.array([(x1 + x2) / 2, (y1 + y2) / 2])\n        if not any(abs(float(normal @ k[0])) < 0.09 and abs(float((mid - k[1]) @ normal)) < 12 for k in kept):\n            kept.append((d / length, mid, length))\n    return len(kept), sum(k[2] for k in kept) / small.shape[1]\n\n\ndef tile(frame, width, text):\n    out = cv2.resize(frame, (width, round(frame.shape[0] * width / frame.shape[1])), interpolation=cv2.INTER_AREA)\n    (w, h), _ = cv2.getTextSize(text, cv2.FONT_HERSHEY_SIMPLEX, 0.6, 2)\n    cv2.rectangle(out, (0, 0), (w + 10, h + 12), (0, 0, 0), -1)\n    cv2.putText(out, text, (5, h + 5), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 255), 2, cv2.LINE_AA)\n    return cv2.copyMakeBorder(out, 2, 2, 2, 2, cv2.BORDER_CONSTANT, value=(255, 255, 255))\n\n\ndef grid(tiles, columns):\n    tiles = tiles + [np.zeros_like(tiles[0])] * (-len(tiles) % columns)\n    return np.vstack([np.hstack(tiles[i:i + columns]) for i in range(0, len(tiles), columns)])\n\n\nimport base64\n\n\nfrom typing import Any\n\n\nimport cv2\n\n\nimport numpy as np\n\n\nfrom numpy.typing import NDArray\n\n\nPicture = NDArray[np.uint8]\n\n\nAnswer = dict[str, Any]\n\n\nSHEET_TILE_WIDTH, SHEET_COLUMNS = 480, 2\n\n\nCOARSE_COLUMNS = 6\n\n\nSHEET_QUALITY, COARSE_QUALITY = 85, 88\n\n\nTILE_BORDER = 2\n\n\nBLACK, WHITE, YELLOW = (0, 0, 0), (255, 255, 255), (0, 255, 255)\n\n\ndef run_sheets(self, pictures: list[str], row: Answer) -> Answer:\n    \"\"\"The two sheets of a shot, and what the picker's rule measures.\n\n    Drawn as live/ and workflows_hosted/clips.py draw them. pictures: JPEGs as text, because a\n    picture input is made a JPEG once more on its way in; first those of the coarse sheet, then the\n    six of the picker's sheet, then those to measure. row: numbers of the shot, with `frames` and\n    `six`, the frame numbers of the first two groups.\n    \"\"\"\n    decoded = [cv2.imdecode(np.frombuffer(base64.b64decode(text), np.uint8), cv2.IMREAD_COLOR)\n               for text in pictures]\n    six_start = len(row[\"frames\"])\n    measured_start = six_start + len(row[\"six\"])\n    tiles = [tile(picture, SHEET_TILE_WIDTH, \"tile %d  frame %d\" % (number, frame))\n             for number, (picture, frame)\n             in enumerate(zip(decoded[six_start:measured_start], row[\"six\"]), start=1)]\n    numbered = [_draw_number(picture, number)\n                for number, picture in enumerate(decoded[:six_start], start=1)]\n    coarse_rows = [np.hstack(numbered[first:first + COARSE_COLUMNS])\n                   for first in range(0, len(numbered), COARSE_COLUMNS)]\n    facts = {name: row[name] for name in (\"n\", \"start\", \"end\", \"seconds\")}\n    return {\"sheet\": _jpeg_text(grid(tiles, SHEET_COLUMNS), SHEET_QUALITY),\n            \"coarse\": _jpeg_text(np.vstack(coarse_rows), COARSE_QUALITY),\n            \"shot\": {**facts, **_measure_pitch(decoded[measured_start:])}}\n\n\ndef _draw_number(picture: Picture, number: int) -> Picture:\n    \"\"\"A copy with its number in the top left corner and a white border.\"\"\"\n    drawn = picture.copy()\n    cv2.rectangle(drawn, (0, 0), (44, 24), BLACK, -1)\n    cv2.putText(drawn, str(number), (5, 19), cv2.FONT_HERSHEY_SIMPLEX, 0.65, YELLOW, 2, cv2.LINE_AA)\n    return cv2.copyMakeBorder(drawn, TILE_BORDER, TILE_BORDER, TILE_BORDER, TILE_BORDER,\n                              cv2.BORDER_CONSTANT, value=WHITE)\n\n\ndef _jpeg_text(picture: Picture, quality: int) -> str:\n    \"\"\"The picture as a JPEG in base64.\"\"\"\n    _, jpeg = cv2.imencode(\".jpg\", picture, [cv2.IMWRITE_JPEG_QUALITY, quality])\n    return base64.b64encode(jpeg.tobytes()).decode()\n\n\ndef _measure_pitch(pictures: list[Picture]) -> dict[str, float]:\n    \"\"\"green: the mean part of a picture that is grass. line_length: of its paint, the middle one.\n\n    Of an even number of pictures the middle one is the upper of the two.\n    \"\"\"\n    green = [float((green_mask(picture) > 0).mean()) for picture in pictures]\n    line_lengths = sorted(pitch_lines(picture)[1] for picture in pictures)\n    return {\"green\": sum(green) / len(green),\n            \"line_length\": float(line_lengths[len(line_lengths) // 2])}\n",
+    "run_function_name": "run_sheets",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "from roboflow_workflows.execution_engine.entities.base import WorkflowImageData, ImageParentMetadata"
+    ]
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": "Sheets",
+   "name": "step",
+   "pictures": "$inputs.pictures",
+   "row": "$inputs.row"
+  }
+ ],
+ "outputs": [
+  {
+   "type": "JsonField",
+   "name": "sheet",
+   "selector": "$steps.step.sheet"
+  },
+  {
+   "type": "JsonField",
+   "name": "coarse",
+   "selector": "$steps.step.coarse"
+  },
+  {
+   "type": "JsonField",
+   "name": "shot",
+   "selector": "$steps.step.shot"
+  }
+ ]
+}

@@ -1,0 +1,859 @@
+{
+ "video_id": "pulisic-bicycle-kick",
+ "shot_source": "cuts",
+ "based_on": "model answers and measures (14 of 14 shots described, 14 judged)",
+ "main_action": {
+  "google/gemini-4-argon": {
+   "main_action": "USA #10 (Pulisic) scores a goal with an acrobatic overhead volley inside the penalty area from a right-wing cross.",
+   "main_shots": [
+    0,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "clusters": [
+    {
+     "id": 1,
+     "shots": [
+      0,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "action": "USA #10 (Pulisic) scores a goal with an acrobatic overhead volley inside the penalty area from a right-wing cross."
+    }
+   ]
+  }
+ },
+ "shortlist": [
+  0,
+  10,
+  8,
+  11,
+  7,
+  9
+ ],
+ "ranked": [
+  {
+   "n": 0,
+   "start": 0,
+   "end": 523,
+   "seconds": 8.73,
+   "motion": 0.0039,
+   "green": 0.574,
+   "line_count": 8.0,
+   "line_length": 1.94,
+   "measure_score": 1.0,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "live_play",
+      "kick_visible": true,
+      "framing": "wide",
+      "pitch_lines_visible": "many",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": 4,
+      "slow_motion": false,
+      "confidence": 0.9,
+      "description": "A player in dark blue crosses from the right side of the penalty area, and after a scramble near the six-yard box, another player in dark blue shoots the ball into the net for a goal.",
+      "shot": 0,
+      "input": "107970959e78",
+      "sheet": "6b84956be269"
+     },
+     "verdict": {
+      "kind": "live",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "Live broadcast angle showing the cross, acrobatic finish into the net, and start of the celebration.",
+      "number": 0,
+      "main_shots": [
+       0,
+       7,
+       8,
+       9,
+       10,
+       11
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "live",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "A player in dark blue crosses from the right side of the penalty area, and after a scramble near the six-yard box, another player in dark blue shoots the ball into the net for a goal.",
+   "contact_frame": 305,
+   "note": null,
+   "score": 1.0,
+   "in_shortlist": true
+  },
+  {
+   "n": 10,
+   "start": 3791,
+   "end": 4228,
+   "seconds": 7.3,
+   "motion": 0.0121,
+   "green": 0.637,
+   "line_count": 22.0,
+   "line_length": 5.09,
+   "measure_score": 1.0,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "wide",
+      "pitch_lines_visible": "many",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": 3,
+      "slow_motion": true,
+      "confidence": 0.85,
+      "description": "In a replay from an in-goal camera, a player in a dark kit inside the penalty area strikes the ball in the air past the orange-kit goalkeeper (#1) and white-kit defenders (#5, #6), scoring into the net.",
+      "shot": 10,
+      "input": "f1bce92f8ccf",
+      "sheet": "7a858f582c18"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "In-goal camera replay showing the ball flying past the orange goalkeeper into the net.",
+      "number": 10,
+      "main_shots": [
+       0,
+       7,
+       8,
+       9,
+       10,
+       11
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "In a replay from an in-goal camera, a player in a dark kit inside the penalty area strikes the ball in the air past the orange-kit goalkeeper (#1) and white-kit defenders (#5, #6), scoring into the net.",
+   "contact_frame": 3973,
+   "note": null,
+   "score": 1.0,
+   "in_shortlist": true
+  },
+  {
+   "n": 8,
+   "start": 2802,
+   "end": 3356,
+   "seconds": 9.25,
+   "motion": 0.0027,
+   "green": 0.745,
+   "line_count": 7.0,
+   "line_length": 1.73,
+   "measure_score": 1.0,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "live_play",
+      "kick_visible": true,
+      "framing": "wide",
+      "pitch_lines_visible": "many",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": 5,
+      "slow_motion": false,
+      "confidence": 0.9,
+      "description": "A player in a dark kit passes the ball into the right side of the penalty area, it is crossed into the centre, and another player in a dark kit attempts an overhead kick near the penalty spot, sending the ball wide left of the goal.",
+      "shot": 8,
+      "input": "178934e5a738",
+      "sheet": "a37018596b43"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 0.95,
+      "reason": "Wide broadcast angle replay of the build-up, cross, and overhead kick goal.",
+      "number": 8,
+      "main_shots": [
+       0,
+       7,
+       8,
+       9,
+       10,
+       11
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "A player in a dark kit passes the ball into the right side of the penalty area, it is crossed into the centre, and another player in a dark kit attempts an overhead kick near the penalty spot, sending the ball wide left of the goal.",
+   "contact_frame": 3218,
+   "note": null,
+   "score": 0.979,
+   "in_shortlist": true
+  },
+  {
+   "n": 11,
+   "start": 4229,
+   "end": 4584,
+   "seconds": 5.93,
+   "motion": 0.0225,
+   "green": 0.515,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.75,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "medium",
+      "pitch_lines_visible": "few",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": 3,
+      "slow_motion": true,
+      "confidence": 0.9,
+      "description": "A player in a dark blue kit, number 10 (Pulisic), attempts an overhead kick inside the penalty box while watched by a defender in white (#17), then lands on his back and gets up. The ball is not clearly visible.",
+      "shot": 11,
+      "input": "cdb2677dd131",
+      "sheet": "fb8f675c4c65"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "Close-up replay isolated on #10 (Pulisic) executing the overhead kick and landing.",
+      "number": 11,
+      "main_shots": [
+       0,
+       7,
+       8,
+       9,
+       10,
+       11
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "A player in a dark blue kit, number 10 (Pulisic), attempts an overhead kick inside the penalty box while watched by a defender in white (#17), then lands on his back and gets up. The ball is not clearly visible.",
+   "contact_frame": 4377,
+   "note": null,
+   "score": 0.962,
+   "in_shortlist": true
+  },
+  {
+   "n": 7,
+   "start": 1884,
+   "end": 2801,
+   "seconds": 15.3,
+   "motion": 0.0208,
+   "green": 0.501,
+   "line_count": 3.0,
+   "line_length": 0.55,
+   "measure_score": 0.887,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "wide",
+      "pitch_lines_visible": "many",
+      "main_player_visible_fraction": 0.83,
+      "contact_tile": 5,
+      "slow_motion": true,
+      "confidence": 0.9,
+      "description": "A player in a dark kit (#10) dribbles from the touchline across the penalty area to the right side of the box and kicks the yellow ball into the top-right corner of the goal.",
+      "shot": 7,
+      "input": "197a8dcb0d55",
+      "sheet": "eae43e35725e"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 0.95,
+      "reason": "Slow-motion replay showing the full build-up and goal from an elevated angle.",
+      "number": 7,
+      "main_shots": [
+       0,
+       7,
+       8,
+       9,
+       10,
+       11
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "A player in a dark kit (#10) dribbles from the touchline across the penalty area to the right side of the box and kicks the yellow ball into the top-right corner of the goal.",
+   "contact_frame": 2572,
+   "note": null,
+   "score": 0.934,
+   "in_shortlist": true
+  },
+  {
+   "n": 9,
+   "start": 3357,
+   "end": 3790,
+   "seconds": 7.23,
+   "motion": 0.0315,
+   "green": 0.341,
+   "line_count": 1.0,
+   "line_length": 0.27,
+   "measure_score": 0.643,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "replay",
+      "kick_visible": true,
+      "framing": "medium",
+      "pitch_lines_visible": "few",
+      "main_player_visible_fraction": 0.83,
+      "contact_tile": 5,
+      "slow_motion": true,
+      "confidence": 0.85,
+      "description": "Players in white kits and dark kits run into the penalty area. The ball loops high into the air, and player #10 in a dark kit attempts an acrobatic volley inside the box, with the ball going into the goal.",
+      "shot": 9,
+      "input": "2df92a4e1cb0",
+      "sheet": "aa40791c25d8"
+     },
+     "verdict": {
+      "kind": "replay_main_action",
+      "shows_main_action": true,
+      "confidence": 1.0,
+      "reason": "Medium slow-motion replay of #10's acrobatic volley looping into the net.",
+      "number": 9,
+      "main_shots": [
+       0,
+       7,
+       8,
+       9,
+       10,
+       11
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "replay_main_action",
+   "shows_main_action": true,
+   "kick_visible": true,
+   "description": "Players in white kits and dark kits run into the penalty area. The ball loops high into the air, and player #10 in a dark kit attempts an acrobatic volley inside the box, with the ball going into the goal.",
+   "contact_frame": 3682,
+   "note": null,
+   "score": 0.917,
+   "in_shortlist": true
+  },
+  {
+   "n": 4,
+   "start": 1380,
+   "end": 1523,
+   "seconds": 2.4,
+   "motion": 0.0367,
+   "green": 0.0,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.16,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "other",
+      "kick_visible": false,
+      "framing": "tight",
+      "pitch_lines_visible": "none",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": null,
+      "slow_motion": false,
+      "confidence": 0.95,
+      "description": "Close-up of a player in an orange and red patterned shirt walking and reacting, looking right and opening his mouth, with a blurred crowd in the background.",
+      "shot": 4,
+      "input": "d71f583986d6",
+      "sheet": "363364880a1b"
+     },
+     "verdict": {
+      "kind": "other",
+      "shows_main_action": false,
+      "confidence": 0.95,
+      "reason": "Close-up reaction of the opposing goalkeeper in orange after conceding the goal.",
+      "number": 4,
+      "main_shots": [
+       0,
+       7,
+       8,
+       9,
+       10,
+       11
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "other",
+   "shows_main_action": false,
+   "kick_visible": false,
+   "description": "Close-up of a player in an orange and red patterned shirt walking and reacting, looking right and opening his mouth, with a blurred crowd in the background.",
+   "contact_frame": null,
+   "note": null,
+   "score": 0.298,
+   "in_shortlist": false
+  },
+  {
+   "n": 1,
+   "start": 524,
+   "end": 879,
+   "seconds": 5.93,
+   "motion": 0.0576,
+   "green": 0.1,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.31,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "celebration",
+      "kick_visible": false,
+      "framing": "tight",
+      "pitch_lines_visible": "few",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": null,
+      "slow_motion": false,
+      "confidence": 0.98,
+      "description": "A player in a dark blue kit, number 10 (Pulisic), shouts and celebrates as he runs past the corner flag and advertising boards, then hugs two teammates. The ball is not visible.",
+      "shot": 1,
+      "input": "80428490452b",
+      "sheet": "da8d4feb8055"
+     },
+     "verdict": {
+      "kind": "celebration",
+      "shows_main_action": false,
+      "confidence": 1.0,
+      "reason": "Pulisic (#10) runs to the corner flag and hugs teammates after scoring.",
+      "number": 1,
+      "main_shots": [
+       0,
+       7,
+       8,
+       9,
+       10,
+       11
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "celebration",
+   "shows_main_action": false,
+   "kick_visible": false,
+   "description": "A player in a dark blue kit, number 10 (Pulisic), shouts and celebrates as he runs past the corner flag and advertising boards, then hugs two teammates. The ball is not visible.",
+   "contact_frame": null,
+   "note": null,
+   "score": 0.255,
+   "in_shortlist": false
+  },
+  {
+   "n": 2,
+   "start": 880,
+   "end": 1204,
+   "seconds": 5.42,
+   "motion": 0.0297,
+   "green": 0.087,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.296,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "celebration",
+      "kick_visible": false,
+      "framing": "medium",
+      "pitch_lines_visible": "few",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": null,
+      "slow_motion": false,
+      "confidence": 0.95,
+      "description": "Players in dark navy kits, including numbers 9, 6, and 14, embrace in a group hug near the touchline and advertising boards while celebrating in front of the crowd. No ball is visible.",
+      "shot": 2,
+      "input": "72d6c128ea5b",
+      "sheet": "09a0bb42b173"
+     },
+     "verdict": {
+      "kind": "celebration",
+      "shows_main_action": false,
+      "confidence": 1.0,
+      "reason": "Group hug celebration by the USA players near the touchline.",
+      "number": 2,
+      "main_shots": [
+       0,
+       7,
+       8,
+       9,
+       10,
+       11
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "celebration",
+   "shows_main_action": false,
+   "kick_visible": false,
+   "description": "Players in dark navy kits, including numbers 9, 6, and 14, embrace in a group hug near the touchline and advertising boards while celebrating in front of the crowd. No ball is visible.",
+   "contact_frame": null,
+   "note": null,
+   "score": 0.253,
+   "in_shortlist": false
+  },
+  {
+   "n": 5,
+   "start": 1524,
+   "end": 1845,
+   "seconds": 5.37,
+   "motion": 0.0216,
+   "green": 0.049,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.254,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "celebration",
+      "kick_visible": false,
+      "framing": "tight",
+      "pitch_lines_visible": "few",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": null,
+      "slow_motion": false,
+      "confidence": 0.95,
+      "description": "Players in dark kits, including number 9 and number 10 (Pulisic), hug and celebrate together on the pitch near the penalty area.",
+      "shot": 5,
+      "input": "8bdd7c0e701c",
+      "sheet": "b6af688e2352"
+     },
+     "verdict": {
+      "kind": "celebration",
+      "shows_main_action": false,
+      "confidence": 1.0,
+      "reason": "USA players hugging and celebrating on the pitch.",
+      "number": 5,
+      "main_shots": [
+       0,
+       7,
+       8,
+       9,
+       10,
+       11
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "celebration",
+   "shows_main_action": false,
+   "kick_visible": false,
+   "description": "Players in dark kits, including number 9 and number 10 (Pulisic), hug and celebrate together on the pitch near the penalty area.",
+   "contact_frame": null,
+   "note": null,
+   "score": 0.246,
+   "in_shortlist": false
+  },
+  {
+   "n": 12,
+   "start": 4585,
+   "end": 4945,
+   "seconds": 6.02,
+   "motion": 0.0179,
+   "green": 0.001,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.201,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "celebration",
+      "kick_visible": false,
+      "framing": "tight",
+      "pitch_lines_visible": "none",
+      "main_player_visible_fraction": 1.0,
+      "contact_tile": null,
+      "slow_motion": true,
+      "confidence": 0.95,
+      "description": "Players in dark blue kits with silver numbers 10, 5 (Robinson), and 9 embrace and shout in celebration near the crowd, with no ball or pitch visible.",
+      "shot": 12,
+      "input": "368a54339c4d",
+      "sheet": "8a3b254d7c3b"
+     },
+     "verdict": {
+      "kind": "celebration",
+      "shows_main_action": false,
+      "confidence": 1.0,
+      "reason": "Slow-motion close-up of the goal celebration hug.",
+      "number": 12,
+      "main_shots": [
+       0,
+       7,
+       8,
+       9,
+       10,
+       11
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "celebration",
+   "shows_main_action": false,
+   "kick_visible": false,
+   "description": "Players in dark blue kits with silver numbers 10, 5 (Robinson), and 9 embrace and shout in celebration near the crowd, with no ball or pitch visible.",
+   "contact_frame": null,
+   "note": null,
+   "score": 0.238,
+   "in_shortlist": false
+  },
+  {
+   "n": 3,
+   "start": 1205,
+   "end": 1379,
+   "seconds": 2.92,
+   "motion": 0.0165,
+   "green": 0.003,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.198,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "crowd_bench",
+      "kick_visible": false,
+      "framing": "medium",
+      "pitch_lines_visible": "none",
+      "main_player_visible_fraction": 0,
+      "contact_tile": null,
+      "slow_motion": false,
+      "confidence": 0.95,
+      "description": "USA fans in the stadium stands cheer and wave American flags.",
+      "shot": 3,
+      "input": "15e1c217686a",
+      "sheet": "60c46d0491f1"
+     },
+     "verdict": {
+      "kind": "crowd_bench",
+      "shows_main_action": false,
+      "confidence": 1.0,
+      "reason": "USA fans cheering and waving flags in the stands.",
+      "number": 3,
+      "main_shots": [
+       0,
+       7,
+       8,
+       9,
+       10,
+       11
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "crowd_bench",
+   "shows_main_action": false,
+   "kick_visible": false,
+   "description": "USA fans in the stadium stands cheer and wave American flags.",
+   "contact_frame": null,
+   "note": null,
+   "score": 0.049,
+   "in_shortlist": false
+  },
+  {
+   "n": 13,
+   "start": 4946,
+   "end": 5309,
+   "seconds": 6.07,
+   "motion": 0.0094,
+   "green": 0.001,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.201,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "crowd_bench",
+      "kick_visible": false,
+      "framing": "medium",
+      "pitch_lines_visible": "none",
+      "main_player_visible_fraction": 0,
+      "contact_tile": null,
+      "slow_motion": false,
+      "confidence": 0.95,
+      "description": "A man in a black vest in the stands watches the match with his hands on his hips, then raises both arms in celebration and claps alongside other USA fans.",
+      "shot": 13,
+      "input": "9cf7a180dedb",
+      "sheet": "88cf319edc5a"
+     },
+     "verdict": {
+      "kind": "crowd_bench",
+      "shows_main_action": false,
+      "confidence": 1.0,
+      "reason": "Spectators and coaching/VIP box reacting and celebrating in the stands.",
+      "number": 13,
+      "main_shots": [
+       0,
+       7,
+       8,
+       9,
+       10,
+       11
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "crowd_bench",
+   "shows_main_action": false,
+   "kick_visible": false,
+   "description": "A man in a black vest in the stands watches the match with his hands on his hips, then raises both arms in celebration and claps alongside other USA fans.",
+   "contact_frame": null,
+   "note": null,
+   "score": 0.049,
+   "in_shortlist": false
+  },
+  {
+   "n": 6,
+   "start": 1846,
+   "end": 1883,
+   "seconds": 0.63,
+   "motion": 0.0423,
+   "green": 0.017,
+   "line_count": 0.0,
+   "line_length": 0.0,
+   "measure_score": 0.061,
+   "models": {
+    "google/gemini-4-argon": {
+     "facts": {
+      "kind": "graphic",
+      "kick_visible": false,
+      "framing": "tight",
+      "pitch_lines_visible": "none",
+      "main_player_visible_fraction": 0,
+      "contact_tile": null,
+      "slow_motion": false,
+      "confidence": 1.0,
+      "description": "A full-screen animated broadcast transition graphic displaying the USA crest inside a red, white, and blue tunnel pattern, briefly showing players in dark kits on the pitch in tile 1.",
+      "shot": 6,
+      "input": "cf1c93ee34ea",
+      "sheet": "b60de6a30801"
+     },
+     "verdict": {
+      "kind": "graphic",
+      "shows_main_action": false,
+      "confidence": 1.0,
+      "reason": "Full-screen USA crest replay transition graphic.",
+      "number": 6,
+      "main_shots": [
+       0,
+       7,
+       8,
+       9,
+       10,
+       11
+      ]
+     },
+     "refined": null
+    }
+   },
+   "kind": "graphic",
+   "shows_main_action": false,
+   "kick_visible": false,
+   "description": "A full-screen animated broadcast transition graphic displaying the USA crest inside a red, white, and blue tunnel pattern, briefly showing players in dark kits on the pitch in tile 1.",
+   "contact_frame": null,
+   "note": null,
+   "score": 0.009,
+   "in_shortlist": false
+  }
+ ],
+ "evaluation": {
+  "true_shots": 6,
+  "found": 6,
+  "recall": 1.0,
+  "missed_contacts": [],
+  "true_in_top_n": 6,
+  "shortlisted": 6,
+  "false_candidates": 0,
+  "false_shots": [],
+  "contact_errors": [
+   {
+    "shot": 0,
+    "true": 274,
+    "guess": 305,
+    "error": 31
+   },
+   {
+    "shot": 7,
+    "true": 2664,
+    "guess": 2572,
+    "error": -92
+   },
+   {
+    "shot": 8,
+    "true": 3202,
+    "guess": 3218,
+    "error": 16
+   },
+   {
+    "shot": 9,
+    "true": 3659,
+    "guess": 3682,
+    "error": 23
+   },
+   {
+    "shot": 10,
+    "true": 3918,
+    "guess": 3973,
+    "error": 55
+   },
+   {
+    "shot": 11,
+    "true": 4358,
+    "guess": 4377,
+    "error": 19
+   }
+  ],
+  "contact": {
+   "found_with_true_contact": 6,
+   "with_guess": 6,
+   "found_without_guess": 0,
+   "missed": 0
+  },
+  "median_abs_contact_error_frames": 27.0,
+  "truth": "step1/testset"
+ },
+ "picture_baseline": {
+  "true_shots": 6,
+  "found": 6,
+  "recall": 1.0,
+  "missed_contacts": [],
+  "true_in_top_n": 6,
+  "shortlisted": 6,
+  "false_candidates": 0,
+  "false_shots": [],
+  "contact_errors": [],
+  "contact": {
+   "found_with_true_contact": 6,
+   "with_guess": 0,
+   "found_without_guess": 6,
+   "missed": 0
+  },
+  "median_abs_contact_error_frames": null
+ },
+ "model_vs_picture_baseline": "same"
+}

@@ -1,0 +1,73 @@
+{
+ "version": "1.0",
+ "inputs": [
+  {
+   "type": "WorkflowParameter",
+   "name": "path"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "looks"
+  }
+ ],
+ "dynamic_blocks_definitions": [
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "BallCrops",
+    "description": "Pictures cut where the ball is looked for.",
+    "inputs": {
+     "path": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "looks": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     }
+    },
+    "outputs": {
+     "rows": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "list_of_values"
+      ]
+     }
+    },
+    "accepts_empty_values": true
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "import base64\n\n\nimport io\n\n\nfrom typing import Any, TypedDict\n\n\nimport cv2\n\n\nimport numpy as np\n\n\nfrom numpy.typing import NDArray\n\n\nFrameNumber = int\n\n\nPicture = NDArray[np.uint8]\n\n\nBox = Any\n\n\nBlockOutput = dict[str, Any]\n\n\nclass BallLook(TypedDict, total=False):\n    \"\"\"A place in one picture where the ball is looked for.\"\"\"\n\n    shot: int\n    frame: FrameNumber\n    n: int  # pictures of real time from contact\n    crop: list[int]\n\n\nCROP_QUALITY = 95\n\n\nROUNDING_UP = 0.999\n\n\nSAM3_FIRST, SAM3_LAST = 0, 2\n\n\ndef _as_base64(picture: Picture, extension: str, *options: int) -> str:\n    \"\"\"The picture as a file of this kind (\".jpg\" or \".png\"), as base64 text.\"\"\"\n    encoded = cv2.imencode(extension, picture, list(options))[1]\n    return base64.b64encode(encoded.tobytes()).decode()\n\n\ndef _jpeg(picture: Picture, quality: int) -> dict[str, str]:\n    \"\"\"The picture as a JPEG, in the form a Workflow takes as an input.\"\"\"\n    text = _as_base64(picture, \".jpg\", cv2.IMWRITE_JPEG_QUALITY, quality)\n    return {\"type\": \"base64\", \"value\": text}\n\n\ndef _as_plain_values(value: Any) -> Any:\n    \"\"\"Any value with numpy arrays and numbers made plain, keys made text, and nan made None.\"\"\"\n    if isinstance(value, dict):\n        return {str(key): _as_plain_values(item) for key, item in value.items()}\n    if isinstance(value, (list, tuple, set)):\n        return [_as_plain_values(item) for item in value]\n    if isinstance(value, np.ndarray):\n        return _as_plain_values(value.tolist())\n    number = value.item() if isinstance(value, np.generic) else value\n    is_nan = isinstance(number, float) and number != number\n    return None if is_nan else number\n\n\ndef _cut_out_box(picture: Picture, box: Box) -> tuple[dict[str, str], list[int]]:\n    \"\"\"The part of the picture inside the box, as JPEG, and its top left corner [x, y].\"\"\"\n    height, width = picture.shape[:2]\n    rounded_up = [box[0], box[1], box[2] + ROUNDING_UP, box[3] + ROUNDING_UP]\n    left, top, right, bottom = (int(edge) for edge in np.clip(rounded_up, 0, [width, height] * 2))\n    return _jpeg(picture[top:bottom, left:right], CROP_QUALITY), [left, top]\n\n\ndef run_ball_crops(self, path: str, looks: list[BallLook]) -> BlockOutput:\n    \"\"\"The parts of the pictures in which the ball is looked for, one row a look.\"\"\"\n    import kit\n    pictures = kit.pictures(path, [look[\"frame\"] for look in looks])\n    return {\n        \"rows\": _as_plain_values(\n            [_make_ball_crop_row(pictures[look[\"frame\"]], look) for look in looks])\n    }\n\n\ndef _make_ball_crop_row(picture: Picture, look: BallLook) -> dict[str, Any]:\n    \"\"\"One look at the ball: its crop, where that lies, and whether SAM 3 may look too.\"\"\"\n    left, top, right, bottom = look[\"crop\"]\n    image, corner = _cut_out_box(picture, look[\"crop\"])\n    return dict(\n        image=image,\n        corner=corner,\n        crop=[0, 0, right - left, bottom - top],\n        rule=\"if nothing\" if SAM3_FIRST <= look[\"n\"] <= SAM3_LAST else \"never\",\n        place=dict(shot=look[\"shot\"], frame=look[\"frame\"]),\n        look=dict(look, corner=corner),\n    )\n",
+    "run_function_name": "run_ball_crops",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "from roboflow_workflows.execution_engine.entities.base import WorkflowImageData, ImageParentMetadata"
+    ]
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": "BallCrops",
+   "name": "step",
+   "path": "$inputs.path",
+   "looks": "$inputs.looks"
+  }
+ ],
+ "outputs": [
+  {
+   "type": "JsonField",
+   "name": "rows",
+   "selector": "$steps.step.rows"
+  }
+ ]
+}

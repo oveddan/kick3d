@@ -1,0 +1,79 @@
+{
+ "version": "1.0",
+ "inputs": [
+  {
+   "type": "WorkflowParameter",
+   "name": "path"
+  }
+ ],
+ "dynamic_blocks_definitions": [
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "ReadShots",
+    "description": "Reads a video file and finds its shots.",
+    "inputs": {
+     "path": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter"
+      ]
+     }
+    },
+    "outputs": {
+     "shots": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "list_of_values"
+      ]
+     },
+     "fps": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "float"
+      ]
+     },
+     "frames": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "integer"
+      ]
+     }
+    }
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "\ndef read_shots(self, path):\n    \"\"\"The whole file in one block: the live chain's reader and cut finder.\"\"\"\n    from video import Video\n    from cut_clip import find_shots\n    v = Video(path)\n    for hist, grey in v.scan():\n        pass\n    return {\"shots\": [[int(a), int(b), k] for a, b, k in find_shots(hist, grey, v.fps)[0]], \"fps\": v.fps, \"frames\": len(hist)}\n",
+    "run_function_name": "read_shots",
+    "imports": [
+     "from roboflow_workflows.execution_engine.entities.base import WorkflowImageData, ImageParentMetadata"
+    ]
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": "ReadShots",
+   "name": "read",
+   "path": "$inputs.path"
+  }
+ ],
+ "outputs": [
+  {
+   "type": "JsonField",
+   "name": "shots",
+   "selector": "$steps.read.shots"
+  },
+  {
+   "type": "JsonField",
+   "name": "fps",
+   "selector": "$steps.read.fps"
+  },
+  {
+   "type": "JsonField",
+   "name": "frames",
+   "selector": "$steps.read.frames"
+  }
+ ]
+}

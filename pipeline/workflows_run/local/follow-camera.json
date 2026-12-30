@@ -1,0 +1,108 @@
+{
+ "version": "1.0",
+ "inputs": [
+  {
+   "type": "WorkflowParameter",
+   "name": "path"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "view"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "reach"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "asked"
+  }
+ ],
+ "dynamic_blocks_definitions": [
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "FollowCamera",
+    "description": "The camera of every picture round contact, and which pictures to ask the pose model about.",
+    "inputs": {
+     "path": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "view": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "reach": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "asked": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     }
+    },
+    "outputs": {
+     "rings": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "list_of_values"
+      ]
+     },
+     "failed": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "string"
+      ]
+     }
+    },
+    "accepts_empty_values": true
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "import base64\n\n\nimport io\n\n\nfrom typing import Any, TypedDict\n\n\nimport cv2\n\n\nimport numpy as np\n\n\nfrom numpy.typing import NDArray\n\n\nFrameNumber = int\n\n\nOffset = int\n\n\nCamera = dict[str, Any]\n\n\nBlockOutput = dict[str, Any]\n\n\nclass View(TypedDict):\n    \"\"\"One shot with a camera, as `run_view` makes it.\"\"\"\n\n    shot: int\n    contact: FrameNumber\n    range: list[FrameNumber]  # first and last frame of the shot\n    camera: Camera  # of the contact picture\n    score: float  # of that camera\n    box: list[float]\n\n\nRING_EDGES = (-1, 6, 18, 36, 60, 90, 130, 200, 10 ** 6)\n\n\ndef run_follow(\n    self, path: str, view: View, reach: list[Offset], asked: list[Offset] | None\n) -> BlockOutput:\n    \"\"\"The camera of every picture out to `reach` (`Shot.look` in live/sequence.py).\n\n    Turn and zoom follow the background; the far ends are checked on the painted lines.\n    reach: [offset back, offset ahead], or [] for the usual window. asked: offsets the pose model\n    has seen already. Returns the offsets it is to see now, in `rings` outwards, and why it\n    `failed`, or \"\".\n    \"\"\"\n    import kit\n    import sequence\n    held_shot = kit.view(path, view)\n    first_offset, last_offset = reach or _usual_first_and_last_offset(kit.film(path).fps)\n    wanted = sequence.offsets(max(first_offset, held_shot.lo), min(last_offset, held_shot.hi))\n    held_shot.look(first_offset, last_offset, set(wanted))\n    if held_shot.failed:\n        return {\"rings\": [], \"failed\": held_shot.failed}\n    not_asked = [offset for offset in wanted if offset not in (asked or [])]\n    offsets_to_look_at = [\n        offset for offset in not_asked if offset in held_shot.cams and offset in held_shot.keep\n    ]\n    return {\"rings\": _sort_into_rings(offsets_to_look_at), \"failed\": \"\"}\n\n\ndef _usual_first_and_last_offset(pictures_per_second: float) -> tuple[Offset, Offset]:\n    \"\"\"The offsets of the first and last picture of the usual window round contact.\"\"\"\n    import sequence\n    first_offset = -round(sequence.BEFORE * pictures_per_second)\n    last_offset = round(sequence.AFTER * pictures_per_second)\n    return first_offset, last_offset\n\n\ndef _sort_into_rings(offsets: list[Offset]) -> list[list[Offset]]:\n    \"\"\"The offsets sorted into rings by their distance from contact, empty rings left out.\"\"\"\n    rings = []\n    for inner, outer in zip(RING_EDGES, RING_EDGES[1:]):\n        rings.append([offset for offset in offsets if inner < abs(offset) <= outer])\n    return [ring for ring in rings if ring]\n",
+    "run_function_name": "run_follow",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "from roboflow_workflows.execution_engine.entities.base import WorkflowImageData, ImageParentMetadata"
+    ]
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": "FollowCamera",
+   "name": "step",
+   "path": "$inputs.path",
+   "view": "$inputs.view",
+   "reach": "$inputs.reach",
+   "asked": "$inputs.asked"
+  }
+ ],
+ "outputs": [
+  {
+   "type": "JsonField",
+   "name": "rings",
+   "selector": "$steps.step.rings"
+  },
+  {
+   "type": "JsonField",
+   "name": "failed",
+   "selector": "$steps.step.failed"
+  }
+ ]
+}

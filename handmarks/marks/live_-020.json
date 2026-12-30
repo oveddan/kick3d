@@ -1,0 +1,632 @@
+{
+ "schema": 1,
+ "picture": "live_-020",
+ "view": "live",
+ "offset": -20,
+ "video_frame": 253,
+ "frames_sha256": "c96dd130e55dc9cea211ce1045f9bdbbab91cf9c50b56263b771478146bdb14a",
+ "proposals_body_sha256": "f3305b4b8fcc9e7a2b3894e92016254b99bb2852a11f5fc9252613a0bb9e3865",
+ "coordinates": "original 1920x1080 frame, pixel index: a whole number is the centre of a pixel",
+ "rev": 7,
+ "stage": "check",
+ "skipped": false,
+ "who": [
+  "crut"
+ ],
+ "started_at": "2026-12-22T23:44:55.169+00:00",
+ "locked_at": "2026-12-22T23:45:02.706+00:00",
+ "finished_at": "2026-12-22T23:45:09.058+00:00",
+ "reopened": [],
+ "blind": {
+  "locked_at": "2026-12-22T23:45:02.706+00:00",
+  "marks": {
+   "right_ankle": {
+    "joint": "right_ankle",
+    "x": 486.15,
+    "y": 631.38,
+    "status": "placed",
+    "stage": 1,
+    "origin": "clicked",
+    "seconds": 3.7,
+    "zoom": 4.088,
+    "at": "2026-12-22T23:44:55.169+00:00",
+    "who": "crut"
+   },
+   "right_toe": {
+    "joint": "right_toe",
+    "x": 489.27,
+    "y": 640.71,
+    "status": "placed",
+    "stage": 1,
+    "origin": "clicked",
+    "seconds": 1.74,
+    "zoom": 4.088,
+    "at": "2026-12-22T23:44:56.916+00:00",
+    "who": "crut"
+   },
+   "left_ankle": {
+    "joint": "left_ankle",
+    "x": 506.57,
+    "y": 620.54,
+    "status": "placed",
+    "stage": 1,
+    "origin": "clicked",
+    "seconds": 1.79,
+    "zoom": 4.088,
+    "at": "2026-12-22T23:44:58.721+00:00",
+    "who": "crut"
+   },
+   "left_toe": {
+    "joint": "left_toe",
+    "x": 515.45,
+    "y": 631.74,
+    "status": "placed",
+    "stage": 1,
+    "origin": "clicked",
+    "seconds": 0.9,
+    "zoom": 4.088,
+    "at": "2026-12-22T23:44:59.631+00:00",
+    "who": "crut"
+   }
+  }
+ },
+ "marks": {
+  "right_ankle": {
+   "joint": "right_ankle",
+   "x": 486.15,
+   "y": 631.38,
+   "status": "placed",
+   "stage": 1,
+   "origin": "clicked",
+   "seconds": 3.7,
+   "zoom": 4.088,
+   "at": "2026-12-22T23:44:55.169+00:00",
+   "who": "crut"
+  },
+  "right_toe": {
+   "joint": "right_toe",
+   "x": 489.27,
+   "y": 640.71,
+   "status": "placed",
+   "stage": 1,
+   "origin": "clicked",
+   "seconds": 1.74,
+   "zoom": 4.088,
+   "at": "2026-12-22T23:44:56.916+00:00",
+   "who": "crut"
+  },
+  "left_ankle": {
+   "joint": "left_ankle",
+   "x": 506.57,
+   "y": 620.54,
+   "status": "placed",
+   "stage": 1,
+   "origin": "clicked",
+   "seconds": 1.79,
+   "zoom": 4.088,
+   "at": "2026-12-22T23:44:58.721+00:00",
+   "who": "crut"
+  },
+  "left_toe": {
+   "joint": "left_toe",
+   "x": 515.45,
+   "y": 631.74,
+   "status": "placed",
+   "stage": 1,
+   "origin": "clicked",
+   "seconds": 0.9,
+   "zoom": 4.088,
+   "at": "2026-12-22T23:44:59.631+00:00",
+   "who": "crut"
+  },
+  "head": {
+   "joint": "head",
+   "x": 478.38,
+   "y": 528.28,
+   "status": "placed",
+   "stage": 2,
+   "origin": "accepted",
+   "seconds": 5.42,
+   "zoom": 4.088,
+   "at": "2026-12-22T23:45:08.135+00:00",
+   "who": "crut",
+   "accepted_together": 11,
+   "proposal": [
+    478.38,
+    528.28
+   ]
+  },
+  "right_shoulder": {
+   "joint": "right_shoulder",
+   "x": 475.35,
+   "y": 543.32,
+   "status": "placed",
+   "stage": 2,
+   "origin": "accepted",
+   "seconds": 5.42,
+   "zoom": 4.088,
+   "at": "2026-12-22T23:45:08.135+00:00",
+   "who": "crut",
+   "accepted_together": 11,
+   "proposal": [
+    475.35,
+    543.32
+   ]
+  },
+  "left_shoulder": {
+   "joint": "left_shoulder",
+   "x": 482.58,
+   "y": 542.29,
+   "status": "placed",
+   "stage": 2,
+   "origin": "accepted",
+   "seconds": 5.42,
+   "zoom": 4.088,
+   "at": "2026-12-22T23:45:08.135+00:00",
+   "who": "crut",
+   "accepted_together": 11,
+   "proposal": [
+    482.58,
+    542.29
+   ]
+  },
+  "right_elbow": {
+   "joint": "right_elbow",
+   "x": 479.83,
+   "y": 552.63,
+   "status": "placed",
+   "stage": 2,
+   "origin": "accepted",
+   "seconds": 5.42,
+   "zoom": 4.088,
+   "at": "2026-12-22T23:45:08.135+00:00",
+   "who": "crut",
+   "accepted_together": 11,
+   "proposal": [
+    479.83,
+    552.63
+   ]
+  },
+  "left_elbow": {
+   "joint": "left_elbow",
+   "x": 487.86,
+   "y": 554.61,
+   "status": "placed",
+   "stage": 2,
+   "origin": "accepted",
+   "seconds": 5.42,
+   "zoom": 4.088,
+   "at": "2026-12-22T23:45:08.135+00:00",
+   "who": "crut",
+   "accepted_together": 11,
+   "proposal": [
+    487.86,
+    554.61
+   ]
+  },
+  "right_wrist": {
+   "joint": "right_wrist",
+   "x": 490.29,
+   "y": 554.54,
+   "status": "placed",
+   "stage": 2,
+   "origin": "accepted",
+   "seconds": 5.42,
+   "zoom": 4.088,
+   "at": "2026-12-22T23:45:08.135+00:00",
+   "who": "crut",
+   "accepted_together": 11,
+   "proposal": [
+    490.29,
+    554.54
+   ]
+  },
+  "left_wrist": {
+   "joint": "left_wrist",
+   "x": 502.91,
+   "y": 560.52,
+   "status": "placed",
+   "stage": 2,
+   "origin": "accepted",
+   "seconds": 5.42,
+   "zoom": 4.088,
+   "at": "2026-12-22T23:45:08.135+00:00",
+   "who": "crut",
+   "accepted_together": 11,
+   "proposal": [
+    502.91,
+    560.52
+   ]
+  },
+  "right_hip": {
+   "joint": "right_hip",
+   "x": 483.66,
+   "y": 583.96,
+   "status": "placed",
+   "stage": 2,
+   "origin": "accepted",
+   "seconds": 5.42,
+   "zoom": 4.088,
+   "at": "2026-12-22T23:45:08.135+00:00",
+   "who": "crut",
+   "accepted_together": 11,
+   "proposal": [
+    483.66,
+    583.96
+   ]
+  },
+  "left_hip": {
+   "joint": "left_hip",
+   "x": 491.62,
+   "y": 582.96,
+   "status": "placed",
+   "stage": 2,
+   "origin": "accepted",
+   "seconds": 5.42,
+   "zoom": 4.088,
+   "at": "2026-12-22T23:45:08.135+00:00",
+   "who": "crut",
+   "accepted_together": 11,
+   "proposal": [
+    491.62,
+    582.96
+   ]
+  },
+  "right_knee": {
+   "joint": "right_knee",
+   "x": 494.02,
+   "y": 604.09,
+   "status": "placed",
+   "stage": 2,
+   "origin": "accepted",
+   "seconds": 5.42,
+   "zoom": 4.088,
+   "at": "2026-12-22T23:45:08.135+00:00",
+   "who": "crut",
+   "accepted_together": 11,
+   "proposal": [
+    494.02,
+    604.09
+   ]
+  },
+  "left_knee": {
+   "joint": "left_knee",
+   "x": 519.38,
+   "y": 598.35,
+   "status": "placed",
+   "stage": 2,
+   "origin": "accepted",
+   "seconds": 5.42,
+   "zoom": 4.088,
+   "at": "2026-12-22T23:45:08.135+00:00",
+   "who": "crut",
+   "accepted_together": 11,
+   "proposal": [
+    519.38,
+    598.35
+   ]
+  }
+ },
+ "history": [
+  {
+   "n": 0,
+   "at": "2026-12-22T23:44:55.169+00:00",
+   "who": "crut",
+   "stage": "blind",
+   "type": "marks",
+   "before": {
+    "right_ankle": null
+   },
+   "after": {
+    "right_ankle": {
+     "joint": "right_ankle",
+     "x": 486.15,
+     "y": 631.38,
+     "status": "placed",
+     "stage": 1,
+     "origin": "clicked",
+     "seconds": 3.7,
+     "zoom": 4.088,
+     "at": "2026-12-22T23:44:55.169+00:00",
+     "who": "crut"
+    }
+   }
+  },
+  {
+   "n": 1,
+   "at": "2026-12-22T23:44:56.916+00:00",
+   "who": "crut",
+   "stage": "blind",
+   "type": "marks",
+   "before": {
+    "right_toe": null
+   },
+   "after": {
+    "right_toe": {
+     "joint": "right_toe",
+     "x": 489.27,
+     "y": 640.71,
+     "status": "placed",
+     "stage": 1,
+     "origin": "clicked",
+     "seconds": 1.74,
+     "zoom": 4.088,
+     "at": "2026-12-22T23:44:56.916+00:00",
+     "who": "crut"
+    }
+   }
+  },
+  {
+   "n": 2,
+   "at": "2026-12-22T23:44:58.721+00:00",
+   "who": "crut",
+   "stage": "blind",
+   "type": "marks",
+   "before": {
+    "left_ankle": null
+   },
+   "after": {
+    "left_ankle": {
+     "joint": "left_ankle",
+     "x": 506.57,
+     "y": 620.54,
+     "status": "placed",
+     "stage": 1,
+     "origin": "clicked",
+     "seconds": 1.79,
+     "zoom": 4.088,
+     "at": "2026-12-22T23:44:58.721+00:00",
+     "who": "crut"
+    }
+   }
+  },
+  {
+   "n": 3,
+   "at": "2026-12-22T23:44:59.631+00:00",
+   "who": "crut",
+   "stage": "blind",
+   "type": "marks",
+   "before": {
+    "left_toe": null
+   },
+   "after": {
+    "left_toe": {
+     "joint": "left_toe",
+     "x": 515.45,
+     "y": 631.74,
+     "status": "placed",
+     "stage": 1,
+     "origin": "clicked",
+     "seconds": 0.9,
+     "zoom": 4.088,
+     "at": "2026-12-22T23:44:59.631+00:00",
+     "who": "crut"
+    }
+   }
+  },
+  {
+   "n": 4,
+   "at": "2026-12-22T23:45:02.706+00:00",
+   "who": "crut",
+   "stage": "check",
+   "type": "lock"
+  },
+  {
+   "n": 5,
+   "at": "2026-12-22T23:45:08.135+00:00",
+   "who": "crut",
+   "stage": "check",
+   "type": "marks",
+   "before": {
+    "head": null,
+    "right_shoulder": null,
+    "left_shoulder": null,
+    "right_elbow": null,
+    "left_elbow": null,
+    "right_wrist": null,
+    "left_wrist": null,
+    "right_hip": null,
+    "left_hip": null,
+    "right_knee": null,
+    "left_knee": null
+   },
+   "after": {
+    "head": {
+     "joint": "head",
+     "x": 478.38,
+     "y": 528.28,
+     "status": "placed",
+     "stage": 2,
+     "origin": "accepted",
+     "seconds": 5.42,
+     "zoom": 4.088,
+     "at": "2026-12-22T23:45:08.135+00:00",
+     "who": "crut",
+     "accepted_together": 11,
+     "proposal": [
+      478.38,
+      528.28
+     ]
+    },
+    "right_shoulder": {
+     "joint": "right_shoulder",
+     "x": 475.35,
+     "y": 543.32,
+     "status": "placed",
+     "stage": 2,
+     "origin": "accepted",
+     "seconds": 5.42,
+     "zoom": 4.088,
+     "at": "2026-12-22T23:45:08.135+00:00",
+     "who": "crut",
+     "accepted_together": 11,
+     "proposal": [
+      475.35,
+      543.32
+     ]
+    },
+    "left_shoulder": {
+     "joint": "left_shoulder",
+     "x": 482.58,
+     "y": 542.29,
+     "status": "placed",
+     "stage": 2,
+     "origin": "accepted",
+     "seconds": 5.42,
+     "zoom": 4.088,
+     "at": "2026-12-22T23:45:08.135+00:00",
+     "who": "crut",
+     "accepted_together": 11,
+     "proposal": [
+      482.58,
+      542.29
+     ]
+    },
+    "right_elbow": {
+     "joint": "right_elbow",
+     "x": 479.83,
+     "y": 552.63,
+     "status": "placed",
+     "stage": 2,
+     "origin": "accepted",
+     "seconds": 5.42,
+     "zoom": 4.088,
+     "at": "2026-12-22T23:45:08.135+00:00",
+     "who": "crut",
+     "accepted_together": 11,
+     "proposal": [
+      479.83,
+      552.63
+     ]
+    },
+    "left_elbow": {
+     "joint": "left_elbow",
+     "x": 487.86,
+     "y": 554.61,
+     "status": "placed",
+     "stage": 2,
+     "origin": "accepted",
+     "seconds": 5.42,
+     "zoom": 4.088,
+     "at": "2026-12-22T23:45:08.135+00:00",
+     "who": "crut",
+     "accepted_together": 11,
+     "proposal": [
+      487.86,
+      554.61
+     ]
+    },
+    "right_wrist": {
+     "joint": "right_wrist",
+     "x": 490.29,
+     "y": 554.54,
+     "status": "placed",
+     "stage": 2,
+     "origin": "accepted",
+     "seconds": 5.42,
+     "zoom": 4.088,
+     "at": "2026-12-22T23:45:08.135+00:00",
+     "who": "crut",
+     "accepted_together": 11,
+     "proposal": [
+      490.29,
+      554.54
+     ]
+    },
+    "left_wrist": {
+     "joint": "left_wrist",
+     "x": 502.91,
+     "y": 560.52,
+     "status": "placed",
+     "stage": 2,
+     "origin": "accepted",
+     "seconds": 5.42,
+     "zoom": 4.088,
+     "at": "2026-12-22T23:45:08.135+00:00",
+     "who": "crut",
+     "accepted_together": 11,
+     "proposal": [
+      502.91,
+      560.52
+     ]
+    },
+    "right_hip": {
+     "joint": "right_hip",
+     "x": 483.66,
+     "y": 583.96,
+     "status": "placed",
+     "stage": 2,
+     "origin": "accepted",
+     "seconds": 5.42,
+     "zoom": 4.088,
+     "at": "2026-12-22T23:45:08.135+00:00",
+     "who": "crut",
+     "accepted_together": 11,
+     "proposal": [
+      483.66,
+      583.96
+     ]
+    },
+    "left_hip": {
+     "joint": "left_hip",
+     "x": 491.62,
+     "y": 582.96,
+     "status": "placed",
+     "stage": 2,
+     "origin": "accepted",
+     "seconds": 5.42,
+     "zoom": 4.088,
+     "at": "2026-12-22T23:45:08.135+00:00",
+     "who": "crut",
+     "accepted_together": 11,
+     "proposal": [
+      491.62,
+      582.96
+     ]
+    },
+    "right_knee": {
+     "joint": "right_knee",
+     "x": 494.02,
+     "y": 604.09,
+     "status": "placed",
+     "stage": 2,
+     "origin": "accepted",
+     "seconds": 5.42,
+     "zoom": 4.088,
+     "at": "2026-12-22T23:45:08.135+00:00",
+     "who": "crut",
+     "accepted_together": 11,
+     "proposal": [
+      494.02,
+      604.09
+     ]
+    },
+    "left_knee": {
+     "joint": "left_knee",
+     "x": 519.38,
+     "y": 598.35,
+     "status": "placed",
+     "stage": 2,
+     "origin": "accepted",
+     "seconds": 5.42,
+     "zoom": 4.088,
+     "at": "2026-12-22T23:45:08.135+00:00",
+     "who": "crut",
+     "accepted_together": 11,
+     "proposal": [
+      519.38,
+      598.35
+     ]
+    }
+   }
+  },
+  {
+   "n": 6,
+   "at": "2026-12-22T23:45:09.058+00:00",
+   "who": "crut",
+   "stage": "check",
+   "type": "finish"
+  }
+ ],
+ "updated_at": "2026-12-22T23:45:09.058+00:00"
+}

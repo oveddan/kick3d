@@ -1,0 +1,8506 @@
+[
+ {
+  "run": "run1",
+  "clip": "pulisic",
+  "shots": 14,
+  "picked": 6,
+  "contacts_given": 5,
+  "within_2": 4,
+  "known": 6,
+  "contacts": [
+   {
+    "shot": 0,
+    "known": 273,
+    "given": null
+   },
+   {
+    "shot": 7,
+    "known": 2664,
+    "given": 2664
+   },
+   {
+    "shot": 8,
+    "known": 3206,
+    "given": 3209
+   },
+   {
+    "shot": 9,
+    "known": 3654,
+    "given": 3656
+   },
+   {
+    "shot": 10,
+    "known": 3912,
+    "given": 3914
+   },
+   {
+    "shot": 11,
+    "known": 4361,
+    "given": 4362
+   }
+  ],
+  "cameras": {
+   "8": "learned",
+   "9": "carried",
+   "7": "learned"
+  },
+  "camera_why": {
+   "0": [
+    "no contact frame"
+   ],
+   "11": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "10": [
+    "only 72% of the visible template is on paint",
+    "left-out marking missed by 6.9 px",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ]
+  },
+  "body": "rough",
+  "motion": "rough",
+  "instants": 44,
+  "views_used": [
+   7,
+   8,
+   9
+  ],
+  "motion_why": [
+   "limbs keep their length: {'upper arm': [[0.291, 2.2], [0.269, 4.4]], 'forearm': [[0.242, 4.3], [0.246, 6.6]], 'thigh': [[0.451, 5.4], [0.411, 5.2]], 'shin': [[0.395, 4.0], [0.385, 5.7]]} (should be 8 in 10 instants within 8% (middle limb), 20% (worst",
+   "kicking foot at its fastest, m/s: 5.2 (should be 6 to 30, from 0.10 s before contact)",
+   "knees or ankles are lost where a view changes left and right, the legs may change places there: [[-0.15, -0.02]]"
+  ],
+  "toes": 73,
+  "toe_note": null,
+  "further": {},
+  "ball": "rough",
+  "ball_ms": 18.7,
+  "ball_use": false,
+  "ball_why": [
+   "views at contact: 2 (should be 3 or more)",
+   "miss at contact, cm: [10.1, 6.7] (should be 8 at most)",
+   "speed holds up, m/s: 6.4 (should be every other way of working it out within 15%)"
+  ],
+  "ball_from_ankle_m": 0.234,
+  "scene": {
+   "players": 1,
+   "ball": 11,
+   "kicker_from": "the motion",
+   "views_with_camera": 3,
+   "starts_at": -0.4667,
+   "ends_at": 0.25,
+   "ball_gaps_s": [],
+   "ankle_to_ball_at_contact": {
+    "ankle": "right",
+    "metres": 0.233
+   }
+  },
+  "seconds": 182.8,
+  "ready": 6.7,
+  "steps": {
+   "video-to-shots": {
+    "where": "workflow, local",
+    "times": 1,
+    "first_start": 6.65,
+    "last_end": 9.1,
+    "longest": 2.43,
+    "added_up": 2.4,
+    "failed": 0
+   },
+   "sheet-frames": {
+    "where": "workflow, local",
+    "times": 14,
+    "first_start": 9.08,
+    "last_end": 11.6,
+    "longest": 1.51,
+    "added_up": 17.3,
+    "failed": 0
+   },
+   "kick3d-sheets": {
+    "where": "workflow, hosted",
+    "times": 14,
+    "first_start": 10.29,
+    "last_end": 22.5,
+    "longest": 12.17,
+    "added_up": 56.6,
+    "failed": 0
+   },
+   "kick3d-contact": {
+    "where": "workflow, hosted",
+    "times": 14,
+    "first_start": 13.08,
+    "last_end": 31.0,
+    "longest": 16.2,
+    "added_up": 96.8,
+    "failed": 0
+   },
+   "kick3d-pick": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 22.53,
+    "last_end": 77.6,
+    "longest": 55.04,
+    "added_up": 55.0,
+    "failed": 0
+   },
+   "contact-frames": {
+    "where": "workflow, local",
+    "times": 6,
+    "first_start": 77.57,
+    "last_end": 84.5,
+    "longest": 6.97,
+    "added_up": 35.3,
+    "failed": 0
+   },
+   "kick3d-contact-exact": {
+    "where": "workflow, hosted",
+    "times": 6,
+    "first_start": 81.85,
+    "last_end": 139.7,
+    "longest": 55.44,
+    "added_up": 162.5,
+    "failed": 0
+   },
+   "contact-to-camera": {
+    "where": "workflow, local",
+    "times": 5,
+    "first_start": 102.1,
+    "last_end": 141.3,
+    "longest": 13.09,
+    "added_up": 30.7,
+    "failed": 0
+   },
+   "follow-camera": {
+    "where": "workflow, local",
+    "times": 3,
+    "first_start": 104.88,
+    "last_end": 142.1,
+    "longest": 1.18,
+    "added_up": 3.1,
+    "failed": 0
+   },
+   "kicker-crops": {
+    "where": "workflow, local",
+    "times": 9,
+    "first_start": 105.95,
+    "last_end": 145.8,
+    "longest": 0.05,
+    "added_up": 0.1,
+    "failed": 0
+   },
+   "kick3d-picture": {
+    "where": "workflow, hosted",
+    "times": 3,
+    "first_start": 104.89,
+    "last_end": 142.6,
+    "longest": 1.96,
+    "added_up": 4.5,
+    "failed": 0
+   },
+   "contact-toes": {
+    "where": "workflow, local",
+    "times": 3,
+    "first_start": 106.85,
+    "last_end": 142.7,
+    "longest": 0.25,
+    "added_up": 0.4,
+    "failed": 0
+   },
+   "kick3d-motion-joints": {
+    "where": "workflow, hosted",
+    "times": 9,
+    "first_start": 106.0,
+    "last_end": 146.5,
+    "longest": 3.97,
+    "added_up": 16.1,
+    "failed": 0
+   },
+   "view-to-numbers": {
+    "where": "workflow, local",
+    "times": 3,
+    "first_start": 146.55,
+    "last_end": 153.4,
+    "longest": 6.88,
+    "added_up": 13.7,
+    "failed": 0
+   },
+   "kick3d-body": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 146.55,
+    "last_end": 150.0,
+    "longest": 3.46,
+    "added_up": 3.5,
+    "failed": 0
+   },
+   "kick3d-motion-further": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 153.45,
+    "last_end": 164.9,
+    "longest": 11.47,
+    "added_up": 11.5,
+    "failed": 0
+   },
+   "ball-crops": {
+    "where": "workflow, local",
+    "times": 3,
+    "first_start": 164.93,
+    "last_end": 178.1,
+    "longest": 0.41,
+    "added_up": 1.0,
+    "failed": 0
+   },
+   "kick3d-ball-looks": {
+    "where": "workflow, hosted",
+    "times": 2,
+    "first_start": 165.34,
+    "last_end": 171.7,
+    "longest": 6.34,
+    "added_up": 9.5,
+    "failed": 0
+   },
+   "kick3d-ball": {
+    "where": "workflow, hosted",
+    "times": 3,
+    "first_start": 171.67,
+    "last_end": 182.2,
+    "longest": 1.72,
+    "added_up": 5.0,
+    "failed": 0
+   },
+   "kick3d-ball-streaks": {
+    "where": "workflow, hosted",
+    "times": 2,
+    "first_start": 173.7,
+    "last_end": 180.7,
+    "longest": 2.56,
+    "added_up": 5.1,
+    "failed": 0
+   },
+   "kick3d-combine": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 182.23,
+    "last_end": 182.8,
+    "longest": 0.53,
+    "added_up": 0.5,
+    "failed": 0
+   }
+  },
+  "definitions": {
+   "workflow, local": 9,
+   "workflow, hosted": 12
+  },
+  "requests": {
+   "workflow, local": 47,
+   "workflow, hosted": 57
+  },
+  "script_steps": 0,
+  "failed": [],
+  "error": null
+ },
+ {
+  "run": "run2",
+  "clip": "pulisic",
+  "shots": 14,
+  "picked": 6,
+  "contacts_given": 4,
+  "within_2": 4,
+  "known": 6,
+  "contacts": [
+   {
+    "shot": 0,
+    "known": 273,
+    "given": null
+   },
+   {
+    "shot": 7,
+    "known": 2664,
+    "given": 2664
+   },
+   {
+    "shot": 8,
+    "known": 3206,
+    "given": null
+   },
+   {
+    "shot": 9,
+    "known": 3654,
+    "given": 3656
+   },
+   {
+    "shot": 10,
+    "known": 3912,
+    "given": 3911
+   },
+   {
+    "shot": 11,
+    "known": 4361,
+    "given": 4362
+   }
+  ],
+  "cameras": {
+   "7": "learned",
+   "9": "carried"
+  },
+  "camera_why": {
+   "0": [
+    "no contact frame"
+   ],
+   "8": [
+    "no contact frame"
+   ],
+   "11": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "10": [
+    "only 65% of the visible template is on paint",
+    "goal frame 65% matched",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ]
+  },
+  "body": "rough",
+  "motion": "rough",
+  "instants": 37,
+  "views_used": [
+   7,
+   9
+  ],
+  "motion_why": [
+   "views at each instant: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2] (should be 3 or more at 7 in 10 instants)",
+   "joints found: 84 (should be 92% or more)",
+   "limbs keep their length: {'upper arm': [[0.281, 1.8], [0.241, 3.2]], 'forearm': [[0.26, 3.6], [0.25, 4.4]], 'thigh': [[0.488, 3.2], [0.405, 8.5]], 'shin': [[0.394, 3.6], [0.323, 5.2]]} (should be 8 in 10 instants within 8% (middle limb), 20% (worst);",
+   "speed of each view is clear: [9] (should be no other speed more than 1.6 times apart fits nearly as well)",
+   "kicking foot at its fastest, m/s: 4.9 (should be 6 to 30, from 0.10 s before contact)"
+  ],
+  "toes": 35,
+  "toe_note": null,
+  "further": {},
+  "ball": "refused",
+  "ball_ms": 22.5,
+  "ball_use": false,
+  "ball_why": [
+   "no two views agree on a ball by the foot at contact",
+   "instants in flight: 2 (should be 3 or more seen by 2 views)",
+   "speed holds up, m/s: None (should be every other way of working it out within 15%)"
+  ],
+  "ball_from_ankle_m": null,
+  "scene": {
+   "players": 1,
+   "ball": 2,
+   "kicker_from": "the motion",
+   "views_with_camera": 2,
+   "starts_at": -0.35,
+   "ends_at": 0.25,
+   "ball_gaps_s": [],
+   "ankle_to_ball_at_contact": null
+  },
+  "seconds": 108.6,
+  "ready": 9.8,
+  "steps": {
+   "video-to-shots": {
+    "where": "workflow, local",
+    "times": 1,
+    "first_start": 9.75,
+    "last_end": 15.3,
+    "longest": 5.57,
+    "added_up": 5.6,
+    "failed": 0
+   },
+   "sheet-frames": {
+    "where": "workflow, local",
+    "times": 14,
+    "first_start": 15.32,
+    "last_end": 19.1,
+    "longest": 2.45,
+    "added_up": 26.2,
+    "failed": 0
+   },
+   "kick3d-sheets": {
+    "where": "workflow, hosted",
+    "times": 14,
+    "first_start": 17.33,
+    "last_end": 21.9,
+    "longest": 4.48,
+    "added_up": 40.1,
+    "failed": 0
+   },
+   "kick3d-contact": {
+    "where": "workflow, hosted",
+    "times": 14,
+    "first_start": 19.31,
+    "last_end": 26.4,
+    "longest": 5.75,
+    "added_up": 61.6,
+    "failed": 0
+   },
+   "kick3d-pick": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 21.96,
+    "last_end": 47.9,
+    "longest": 25.91,
+    "added_up": 25.9,
+    "failed": 0
+   },
+   "contact-frames": {
+    "where": "workflow, local",
+    "times": 6,
+    "first_start": 47.87,
+    "last_end": 51.6,
+    "longest": 3.76,
+    "added_up": 18.1,
+    "failed": 0
+   },
+   "kick3d-contact-exact": {
+    "where": "workflow, hosted",
+    "times": 6,
+    "first_start": 49.89,
+    "last_end": 77.4,
+    "longest": 26.24,
+    "added_up": 131.2,
+    "failed": 0
+   },
+   "contact-to-camera": {
+    "where": "workflow, local",
+    "times": 4,
+    "first_start": 68.13,
+    "last_end": 82.8,
+    "longest": 12.09,
+    "added_up": 26.0,
+    "failed": 0
+   },
+   "follow-camera": {
+    "where": "workflow, local",
+    "times": 2,
+    "first_start": 69.66,
+    "last_end": 80.1,
+    "longest": 1.14,
+    "added_up": 2.0,
+    "failed": 0
+   },
+   "kicker-crops": {
+    "where": "workflow, local",
+    "times": 6,
+    "first_start": 70.53,
+    "last_end": 83.8,
+    "longest": 0.05,
+    "added_up": 0.1,
+    "failed": 0
+   },
+   "kick3d-picture": {
+    "where": "workflow, hosted",
+    "times": 2,
+    "first_start": 69.67,
+    "last_end": 80.0,
+    "longest": 1.21,
+    "added_up": 2.1,
+    "failed": 0
+   },
+   "contact-toes": {
+    "where": "workflow, local",
+    "times": 2,
+    "first_start": 70.88,
+    "last_end": 80.1,
+    "longest": 0.24,
+    "added_up": 0.4,
+    "failed": 0
+   },
+   "kick3d-motion-joints": {
+    "where": "workflow, hosted",
+    "times": 6,
+    "first_start": 70.58,
+    "last_end": 84.9,
+    "longest": 2.27,
+    "added_up": 9.1,
+    "failed": 0
+   },
+   "kick3d-body": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 84.95,
+    "last_end": 85.9,
+    "longest": 0.92,
+    "added_up": 0.9,
+    "failed": 0
+   },
+   "view-to-numbers": {
+    "where": "workflow, local",
+    "times": 2,
+    "first_start": 84.95,
+    "last_end": 88.9,
+    "longest": 3.95,
+    "added_up": 5.8,
+    "failed": 0
+   },
+   "kick3d-motion-further": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 88.9,
+    "last_end": 94.8,
+    "longest": 5.87,
+    "added_up": 5.9,
+    "failed": 0
+   },
+   "ball-crops": {
+    "where": "workflow, local",
+    "times": 3,
+    "first_start": 94.78,
+    "last_end": 105.2,
+    "longest": 0.51,
+    "added_up": 1.0,
+    "failed": 0
+   },
+   "kick3d-ball-looks": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 95.29,
+    "last_end": 100.9,
+    "longest": 5.59,
+    "added_up": 5.6,
+    "failed": 0
+   },
+   "kick3d-ball": {
+    "where": "workflow, hosted",
+    "times": 3,
+    "first_start": 100.88,
+    "last_end": 108.0,
+    "longest": 0.96,
+    "added_up": 2.7,
+    "failed": 0
+   },
+   "kick3d-ball-streaks": {
+    "where": "workflow, hosted",
+    "times": 2,
+    "first_start": 102.14,
+    "last_end": 107.1,
+    "longest": 2.06,
+    "added_up": 4.0,
+    "failed": 0
+   },
+   "kick3d-combine": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 107.99,
+    "last_end": 108.6,
+    "longest": 0.6,
+    "added_up": 0.6,
+    "failed": 0
+   }
+  },
+  "definitions": {
+   "workflow, local": 9,
+   "workflow, hosted": 12
+  },
+  "requests": {
+   "workflow, local": 40,
+   "workflow, hosted": 52
+  },
+  "script_steps": 0,
+  "failed": [],
+  "error": null
+ },
+ {
+  "run": "run3",
+  "clip": "pulisic",
+  "shots": 14,
+  "picked": 6,
+  "contacts_given": 6,
+  "within_2": 6,
+  "known": 6,
+  "contacts": [
+   {
+    "shot": 0,
+    "known": 273,
+    "given": 274
+   },
+   {
+    "shot": 7,
+    "known": 2664,
+    "given": 2665
+   },
+   {
+    "shot": 8,
+    "known": 3206,
+    "given": 3208
+   },
+   {
+    "shot": 9,
+    "known": 3654,
+    "given": 3656
+   },
+   {
+    "shot": 10,
+    "known": 3912,
+    "given": 3912
+   },
+   {
+    "shot": 11,
+    "known": 4361,
+    "given": 4362
+   }
+  ],
+  "cameras": {
+   "0": "learned",
+   "7": "learned",
+   "8": "learned",
+   "9": "carried"
+  },
+  "camera_why": {
+   "11": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "10": [
+    "only 71% of the visible template is on paint",
+    "left-out marking missed by 27.7 px",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ]
+  },
+  "body": "rough",
+  "motion": "rough",
+  "instants": 46,
+  "views_used": [
+   0,
+   7,
+   8,
+   9
+  ],
+  "motion_why": [
+   "limbs keep their length: {'upper arm': [[0.278, 1.5], [0.265, 2.3]], 'forearm': [[0.251, 2.6], [0.237, 4.3]], 'thigh': [[0.445, 5.7], [0.408, 4.2]], 'shin': [[0.392, 3.9], [0.368, 2.8]]} (should be 8 in 10 instants within 8% (middle limb), 20% (worst"
+  ],
+  "toes": 83,
+  "toe_note": null,
+  "further": {},
+  "ball": "rough",
+  "ball_ms": 19.8,
+  "ball_use": false,
+  "ball_why": [
+   "views at contact: 2 (should be 3 or more)"
+  ],
+  "ball_from_ankle_m": 0.203,
+  "scene": {
+   "players": 1,
+   "ball": 12,
+   "kicker_from": "the motion",
+   "views_with_camera": 4,
+   "starts_at": -0.5,
+   "ends_at": 0.25,
+   "ball_gaps_s": [],
+   "ankle_to_ball_at_contact": {
+    "ankle": "right",
+    "metres": 0.203
+   }
+  },
+  "seconds": 186.3,
+  "ready": 6.5,
+  "steps": {
+   "video-to-shots": {
+    "where": "workflow, local",
+    "times": 1,
+    "first_start": 6.51,
+    "last_end": 8.8,
+    "longest": 2.31,
+    "added_up": 2.3,
+    "failed": 0
+   },
+   "sheet-frames": {
+    "where": "workflow, local",
+    "times": 14,
+    "first_start": 8.82,
+    "last_end": 11.9,
+    "longest": 1.75,
+    "added_up": 20.4,
+    "failed": 0
+   },
+   "kick3d-sheets": {
+    "where": "workflow, hosted",
+    "times": 14,
+    "first_start": 10.1,
+    "last_end": 18.9,
+    "longest": 8.69,
+    "added_up": 97.1,
+    "failed": 0
+   },
+   "kick3d-contact": {
+    "where": "workflow, hosted",
+    "times": 14,
+    "first_start": 16.31,
+    "last_end": 87.5,
+    "longest": 68.8,
+    "added_up": 262.1,
+    "failed": 0
+   },
+   "kick3d-pick": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 18.94,
+    "last_end": 58.4,
+    "longest": 39.45,
+    "added_up": 39.5,
+    "failed": 0
+   },
+   "contact-frames": {
+    "where": "workflow, local",
+    "times": 6,
+    "first_start": 58.39,
+    "last_end": 89.0,
+    "longest": 2.77,
+    "added_up": 11.7,
+    "failed": 0
+   },
+   "kick3d-contact-exact": {
+    "where": "workflow, hosted",
+    "times": 6,
+    "first_start": 60.0,
+    "last_end": 131.2,
+    "longest": 71.22,
+    "added_up": 188.0,
+    "failed": 0
+   },
+   "contact-to-camera": {
+    "where": "workflow, local",
+    "times": 6,
+    "first_start": 78.93,
+    "last_end": 137.1,
+    "longest": 9.83,
+    "added_up": 24.7,
+    "failed": 0
+   },
+   "follow-camera": {
+    "where": "workflow, local",
+    "times": 4,
+    "first_start": 81.39,
+    "last_end": 138.2,
+    "longest": 1.08,
+    "added_up": 3.5,
+    "failed": 0
+   },
+   "kicker-crops": {
+    "where": "workflow, local",
+    "times": 12,
+    "first_start": 82.16,
+    "last_end": 142.0,
+    "longest": 0.05,
+    "added_up": 0.1,
+    "failed": 0
+   },
+   "kick3d-picture": {
+    "where": "workflow, hosted",
+    "times": 4,
+    "first_start": 81.39,
+    "last_end": 138.3,
+    "longest": 1.8,
+    "added_up": 6.1,
+    "failed": 0
+   },
+   "contact-toes": {
+    "where": "workflow, local",
+    "times": 4,
+    "first_start": 83.19,
+    "last_end": 138.5,
+    "longest": 0.18,
+    "added_up": 0.6,
+    "failed": 0
+   },
+   "kick3d-motion-joints": {
+    "where": "workflow, hosted",
+    "times": 12,
+    "first_start": 82.21,
+    "last_end": 142.9,
+    "longest": 2.61,
+    "added_up": 18.7,
+    "failed": 0
+   },
+   "view-to-numbers": {
+    "where": "workflow, local",
+    "times": 4,
+    "first_start": 142.87,
+    "last_end": 149.8,
+    "longest": 6.92,
+    "added_up": 17.8,
+    "failed": 0
+   },
+   "kick3d-body": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 142.87,
+    "last_end": 148.2,
+    "longest": 5.32,
+    "added_up": 5.3,
+    "failed": 0
+   },
+   "kick3d-motion-further": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 149.82,
+    "last_end": 164.2,
+    "longest": 14.42,
+    "added_up": 14.4,
+    "failed": 0
+   },
+   "ball-crops": {
+    "where": "workflow, local",
+    "times": 3,
+    "first_start": 164.25,
+    "last_end": 181.2,
+    "longest": 0.6,
+    "added_up": 1.4,
+    "failed": 0
+   },
+   "kick3d-ball-looks": {
+    "where": "workflow, hosted",
+    "times": 2,
+    "first_start": 164.85,
+    "last_end": 172.3,
+    "longest": 7.41,
+    "added_up": 12.8,
+    "failed": 0
+   },
+   "kick3d-ball": {
+    "where": "workflow, hosted",
+    "times": 3,
+    "first_start": 172.26,
+    "last_end": 185.5,
+    "longest": 2.29,
+    "added_up": 5.9,
+    "failed": 0
+   },
+   "kick3d-ball-streaks": {
+    "where": "workflow, hosted",
+    "times": 2,
+    "first_start": 174.61,
+    "last_end": 183.8,
+    "longest": 3.86,
+    "added_up": 6.6,
+    "failed": 0
+   },
+   "kick3d-combine": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 185.52,
+    "last_end": 186.3,
+    "longest": 0.75,
+    "added_up": 0.8,
+    "failed": 0
+   }
+  },
+  "definitions": {
+   "workflow, local": 9,
+   "workflow, hosted": 12
+  },
+  "requests": {
+   "workflow, local": 54,
+   "workflow, hosted": 61
+  },
+  "script_steps": 0,
+  "failed": [],
+  "error": null
+ },
+ {
+  "run": "run4",
+  "clip": "pulisic",
+  "shots": 14,
+  "picked": 6,
+  "contacts_given": 6,
+  "within_2": 6,
+  "known": 6,
+  "contacts": [
+   {
+    "shot": 0,
+    "known": 273,
+    "given": 274
+   },
+   {
+    "shot": 7,
+    "known": 2664,
+    "given": 2665
+   },
+   {
+    "shot": 8,
+    "known": 3206,
+    "given": 3208
+   },
+   {
+    "shot": 9,
+    "known": 3654,
+    "given": 3656
+   },
+   {
+    "shot": 10,
+    "known": 3912,
+    "given": 3913
+   },
+   {
+    "shot": 11,
+    "known": 4361,
+    "given": 4362
+   }
+  ],
+  "cameras": {
+   "8": "learned",
+   "7": "learned",
+   "0": "learned",
+   "9": "carried"
+  },
+  "camera_why": {
+   "11": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "10": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ]
+  },
+  "body": "good",
+  "motion": "rough",
+  "instants": 46,
+  "views_used": [
+   0,
+   7,
+   8,
+   9
+  ],
+  "motion_why": [
+   "limbs keep their length: {'upper arm': [[0.269, 2.0], [0.27, 2.5]], 'forearm': [[0.252, 2.4], [0.231, 3.3]], 'thigh': [[0.451, 6.7], [0.411, 4.4]], 'shin': [[0.396, 3.6], [0.375, 3.3]]} (should be 8 in 10 instants within 8% (middle limb), 20% (worst)"
+  ],
+  "toes": 85,
+  "toe_note": null,
+  "further": {},
+  "ball": "good",
+  "ball_ms": 19.5,
+  "ball_use": true,
+  "ball_why": [],
+  "ball_from_ankle_m": 0.213,
+  "scene": {
+   "players": 1,
+   "ball": 12,
+   "kicker_from": "the motion",
+   "views_with_camera": 4,
+   "starts_at": -0.5,
+   "ends_at": 0.25,
+   "ball_gaps_s": [],
+   "ankle_to_ball_at_contact": {
+    "ankle": "right",
+    "metres": 0.213
+   }
+  },
+  "seconds": 128.3,
+  "ready": 6.6,
+  "steps": {
+   "video-to-shots": {
+    "where": "workflow, local",
+    "times": 1,
+    "first_start": 6.59,
+    "last_end": 9.0,
+    "longest": 2.37,
+    "added_up": 2.4,
+    "failed": 0
+   },
+   "sheet-frames": {
+    "where": "workflow, local",
+    "times": 14,
+    "first_start": 8.96,
+    "last_end": 12.3,
+    "longest": 1.96,
+    "added_up": 22.6,
+    "failed": 0
+   },
+   "kick3d-sheets": {
+    "where": "workflow, hosted",
+    "times": 14,
+    "first_start": 10.43,
+    "last_end": 20.3,
+    "longest": 9.89,
+    "added_up": 101.6,
+    "failed": 0
+   },
+   "kick3d-contact": {
+    "where": "workflow, hosted",
+    "times": 14,
+    "first_start": 16.23,
+    "last_end": 81.6,
+    "longest": 63.3,
+    "added_up": 119.9,
+    "failed": 0
+   },
+   "kick3d-pick": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 20.33,
+    "last_end": 45.3,
+    "longest": 24.96,
+    "added_up": 25.0,
+    "failed": 0
+   },
+   "contact-frames": {
+    "where": "workflow, local",
+    "times": 6,
+    "first_start": 45.29,
+    "last_end": 49.0,
+    "longest": 3.7,
+    "added_up": 17.9,
+    "failed": 0
+   },
+   "kick3d-contact-exact": {
+    "where": "workflow, hosted",
+    "times": 6,
+    "first_start": 47.14,
+    "last_end": 82.0,
+    "longest": 34.87,
+    "added_up": 143.1,
+    "failed": 0
+   },
+   "contact-to-camera": {
+    "where": "workflow, local",
+    "times": 6,
+    "first_start": 65.82,
+    "last_end": 91.6,
+    "longest": 10.14,
+    "added_up": 33.2,
+    "failed": 0
+   },
+   "follow-camera": {
+    "where": "workflow, local",
+    "times": 4,
+    "first_start": 68.38,
+    "last_end": 76.0,
+    "longest": 1.53,
+    "added_up": 5.2,
+    "failed": 0
+   },
+   "kick3d-picture": {
+    "where": "workflow, hosted",
+    "times": 4,
+    "first_start": 68.45,
+    "last_end": 76.0,
+    "longest": 1.66,
+    "added_up": 5.4,
+    "failed": 0
+   },
+   "kicker-crops": {
+    "where": "workflow, local",
+    "times": 12,
+    "first_start": 69.91,
+    "last_end": 79.9,
+    "longest": 0.12,
+    "added_up": 0.1,
+    "failed": 0
+   },
+   "contact-toes": {
+    "where": "workflow, local",
+    "times": 4,
+    "first_start": 69.96,
+    "last_end": 76.2,
+    "longest": 0.2,
+    "added_up": 0.7,
+    "failed": 0
+   },
+   "kick3d-motion-joints": {
+    "where": "workflow, hosted",
+    "times": 12,
+    "first_start": 70.03,
+    "last_end": 81.0,
+    "longest": 2.6,
+    "added_up": 19.7,
+    "failed": 0
+   },
+   "view-to-numbers": {
+    "where": "workflow, local",
+    "times": 4,
+    "first_start": 91.59,
+    "last_end": 98.7,
+    "longest": 7.07,
+    "added_up": 18.0,
+    "failed": 0
+   },
+   "kick3d-body": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 91.59,
+    "last_end": 94.7,
+    "longest": 3.13,
+    "added_up": 3.1,
+    "failed": 0
+   },
+   "kick3d-motion-further": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 98.68,
+    "last_end": 108.4,
+    "longest": 9.69,
+    "added_up": 9.7,
+    "failed": 0
+   },
+   "ball-crops": {
+    "where": "workflow, local",
+    "times": 3,
+    "first_start": 108.38,
+    "last_end": 124.0,
+    "longest": 0.63,
+    "added_up": 1.4,
+    "failed": 0
+   },
+   "kick3d-ball-looks": {
+    "where": "workflow, hosted",
+    "times": 2,
+    "first_start": 109.01,
+    "last_end": 118.1,
+    "longest": 9.06,
+    "added_up": 14.9,
+    "failed": 0
+   },
+   "kick3d-ball": {
+    "where": "workflow, hosted",
+    "times": 3,
+    "first_start": 118.07,
+    "last_end": 127.7,
+    "longest": 1.33,
+    "added_up": 3.8,
+    "failed": 0
+   },
+   "kick3d-ball-streaks": {
+    "where": "workflow, hosted",
+    "times": 2,
+    "first_start": 119.79,
+    "last_end": 126.4,
+    "longest": 2.47,
+    "added_up": 4.9,
+    "failed": 0
+   },
+   "kick3d-combine": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 127.69,
+    "last_end": 128.3,
+    "longest": 0.63,
+    "added_up": 0.6,
+    "failed": 0
+   }
+  },
+  "definitions": {
+   "workflow, local": 9,
+   "workflow, hosted": 12
+  },
+  "requests": {
+   "workflow, local": 54,
+   "workflow, hosted": 61
+  },
+  "script_steps": 0,
+  "failed": [],
+  "error": null
+ },
+ {
+  "run": "run1",
+  "clip": "ronaldo",
+  "shots": 14,
+  "picked": 8,
+  "contacts_given": 7,
+  "within_2": 6,
+  "known": 6,
+  "contacts": [
+   {
+    "shot": 0,
+    "known": 431,
+    "given": 431
+   },
+   {
+    "shot": 3,
+    "known": 1176,
+    "given": 1176
+   },
+   {
+    "shot": 4,
+    "known": 1458,
+    "given": 1458
+   },
+   {
+    "shot": 7,
+    "known": 2704,
+    "given": 2704
+   },
+   {
+    "shot": 8,
+    "known": 2924,
+    "given": 2923
+   },
+   {
+    "shot": 9,
+    "known": 3160,
+    "given": 3159
+   }
+  ],
+  "cameras": {
+   "4": "learned",
+   "0": "learned",
+   "3": "learned",
+   "7": "classical",
+   "8": "carried",
+   "9": "carried"
+  },
+  "camera_why": {
+   "5": [
+    "no contact frame"
+   ],
+   "6": [
+    "no camera found",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ]
+  },
+  "body": "good",
+  "motion": "refused",
+  "instants": 0,
+  "views_used": [
+   3,
+   8,
+   9
+  ],
+  "motion_why": [
+   "the kicking foot was not followed near contact: 2.9 m/s at most",
+   "length, s: [-0.2, 0.2] (should be from -0.30 or before to 0.10 or after)",
+   "joints found: 92 (should be 92% or more)",
+   "limbs keep their length: {'upper arm': [[0.255, 3.2], [0.252, 4.6]], 'forearm': [[0.263, 6.0], [0.263, 8.7]], 'thigh': [[0.381, 7.0], [0.429, 2.5]], 'shin': [[0.484, 3.5], [0.412, 3.6]]} (should be 8 in 10 instants within 8% (middle limb), 20% (worst",
+   "shaking before smoothing, cm: [4.9, 18.5] (should be middle at most 3, 9 in 10 within 10)",
+   "speed of each view is clear: [8, 9] (should be no other speed more than 1.6 times apart fits nearly as well)",
+   "kicking foot at its fastest, m/s: 2.9 (should be 6 to 30, from 0.10 s before contact)",
+   "left and right may be exchanged for a stretch: {'legs': [[-0.36, -0.24]]}"
+  ],
+  "toes": 0,
+  "toe_note": null,
+  "further": {
+   "8": [
+    -31,
+    15
+   ],
+   "9": [
+    -27,
+    13
+   ]
+  },
+  "ball": "rough",
+  "ball_ms": null,
+  "ball_use": null,
+  "ball_why": [
+   "miss at contact, cm: [7.5, 12.2, 7.1, 4.6, 8.0, 10.5] (should be 8 at most)",
+   "no launch speed: the views do not agree on one flight"
+  ],
+  "ball_from_ankle_m": 0.235,
+  "scene": {
+   "players": 1,
+   "ball": 1,
+   "kicker_from": "the one body at contact",
+   "views_with_camera": 6,
+   "starts_at": 0.0,
+   "ends_at": 0.0,
+   "ball_gaps_s": [],
+   "ankle_to_ball_at_contact": {
+    "ankle": "right",
+    "metres": 0.214
+   }
+  },
+  "seconds": 156.6,
+  "ready": 11.6,
+  "steps": {
+   "video-to-shots": {
+    "where": "workflow, local",
+    "times": 1,
+    "first_start": 11.59,
+    "last_end": 14.8,
+    "longest": 3.22,
+    "added_up": 3.2,
+    "failed": 0
+   },
+   "sheet-frames": {
+    "where": "workflow, local",
+    "times": 14,
+    "first_start": 14.81,
+    "last_end": 17.0,
+    "longest": 1.45,
+    "added_up": 15.0,
+    "failed": 0
+   },
+   "kick3d-sheets": {
+    "where": "workflow, hosted",
+    "times": 14,
+    "first_start": 16.04,
+    "last_end": 20.2,
+    "longest": 4.13,
+    "added_up": 35.6,
+    "failed": 0
+   },
+   "kick3d-contact": {
+    "where": "workflow, hosted",
+    "times": 14,
+    "first_start": 18.44,
+    "last_end": 25.4,
+    "longest": 6.07,
+    "added_up": 69.6,
+    "failed": 0
+   },
+   "kick3d-pick": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 20.23,
+    "last_end": 47.7,
+    "longest": 27.49,
+    "added_up": 27.5,
+    "failed": 0
+   },
+   "contact-frames": {
+    "where": "workflow, local",
+    "times": 8,
+    "first_start": 47.72,
+    "last_end": 49.1,
+    "longest": 1.32,
+    "added_up": 8.7,
+    "failed": 0
+   },
+   "kick3d-contact-exact": {
+    "where": "workflow, hosted",
+    "times": 8,
+    "first_start": 48.73,
+    "last_end": 71.2,
+    "longest": 22.26,
+    "added_up": 158.6,
+    "failed": 0
+   },
+   "contact-to-camera": {
+    "where": "workflow, local",
+    "times": 7,
+    "first_start": 65.87,
+    "last_end": 96.4,
+    "longest": 25.97,
+    "added_up": 92.3,
+    "failed": 0
+   },
+   "follow-camera": {
+    "where": "workflow, local",
+    "times": 8,
+    "first_start": 68.91,
+    "last_end": 126.6,
+    "longest": 0.99,
+    "added_up": 5.5,
+    "failed": 0
+   },
+   "kicker-crops": {
+    "where": "workflow, local",
+    "times": 15,
+    "first_start": 69.72,
+    "last_end": 128.1,
+    "longest": 0.16,
+    "added_up": 0.3,
+    "failed": 0
+   },
+   "kick3d-picture": {
+    "where": "workflow, hosted",
+    "times": 6,
+    "first_start": 68.91,
+    "last_end": 97.8,
+    "longest": 1.39,
+    "added_up": 7.8,
+    "failed": 0
+   },
+   "contact-toes": {
+    "where": "workflow, local",
+    "times": 6,
+    "first_start": 70.2,
+    "last_end": 97.9,
+    "longest": 0.24,
+    "added_up": 1.1,
+    "failed": 0
+   },
+   "kick3d-motion-joints": {
+    "where": "workflow, hosted",
+    "times": 15,
+    "first_start": 69.8,
+    "last_end": 129.8,
+    "longest": 3.69,
+    "added_up": 25.7,
+    "failed": 0
+   },
+   "view-to-numbers": {
+    "where": "workflow, local",
+    "times": 12,
+    "first_start": 101.02,
+    "last_end": 130.5,
+    "longest": 5.7,
+    "added_up": 19.6,
+    "failed": 0
+   },
+   "kick3d-body": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 101.02,
+    "last_end": 111.1,
+    "longest": 10.04,
+    "added_up": 10.0,
+    "failed": 0
+   },
+   "kick3d-motion-further": {
+    "where": "workflow, hosted",
+    "times": 2,
+    "first_start": 106.74,
+    "last_end": 153.0,
+    "longest": 22.55,
+    "added_up": 41.7,
+    "failed": 0
+   },
+   "ball-crops": {
+    "where": "workflow, local",
+    "times": 1,
+    "first_start": 153.04,
+    "last_end": 153.1,
+    "longest": 0.07,
+    "added_up": 0.1,
+    "failed": 0
+   },
+   "kick3d-ball-looks": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 153.11,
+    "last_end": 155.0,
+    "longest": 1.89,
+    "added_up": 1.9,
+    "failed": 0
+   },
+   "kick3d-ball": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 155.0,
+    "last_end": 156.0,
+    "longest": 0.96,
+    "added_up": 1.0,
+    "failed": 0
+   },
+   "kick3d-combine": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 155.97,
+    "last_end": 156.6,
+    "longest": 0.65,
+    "added_up": 0.7,
+    "failed": 0
+   }
+  },
+  "definitions": {
+   "workflow, local": 9,
+   "workflow, hosted": 11
+  },
+  "requests": {
+   "workflow, local": 72,
+   "workflow, hosted": 64
+  },
+  "script_steps": 0,
+  "failed": [],
+  "error": null
+ },
+ {
+  "run": "run2",
+  "clip": "ronaldo",
+  "shots": 14,
+  "picked": 8,
+  "contacts_given": 8,
+  "within_2": 6,
+  "known": 6,
+  "contacts": [
+   {
+    "shot": 0,
+    "known": 431,
+    "given": 431
+   },
+   {
+    "shot": 3,
+    "known": 1176,
+    "given": 1176
+   },
+   {
+    "shot": 4,
+    "known": 1458,
+    "given": 1458
+   },
+   {
+    "shot": 7,
+    "known": 2704,
+    "given": 2703
+   },
+   {
+    "shot": 8,
+    "known": 2924,
+    "given": 2923
+   },
+   {
+    "shot": 9,
+    "known": 3160,
+    "given": 3160
+   }
+  ],
+  "cameras": {
+   "0": "learned",
+   "4": "learned",
+   "3": "learned",
+   "8": "carried",
+   "7": "classical",
+   "9": "carried"
+  },
+  "camera_why": {
+   "5": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "6": [
+    "no camera found",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ]
+  },
+  "body": "good",
+  "motion": "refused",
+  "instants": 0,
+  "views_used": [
+   3,
+   8
+  ],
+  "motion_why": [
+   "limbs change their length",
+   "length, s: [-0.08, 0.2] (should be from -0.30 or before to 0.10 or after)",
+   "views at each instant: [2, 2, 2, 2, 2, 2, 2, 2] (should be 3 or more at 7 in 10 instants)",
+   "joints found: 89 (should be 92% or more)",
+   "limbs keep their length: {'upper arm': [[0.282, 4.2], [0.322, 7.1]], 'forearm': [[0.275, 5.7], [0.259, 4.6]], 'thigh': [[0.422, 12.9], [0.438, 1.7]], 'shin': [[0.431, 16.3], [0.393, 13.6]]} (should be 8 in 10 instants within 8% (middle limb), 20% (wo",
+   "shaking before smoothing, cm: [4.8, 14.3] (should be middle at most 3, 9 in 10 within 10)",
+   "speed of each view is clear: [8] (should be no other speed more than 1.6 times apart fits nearly as well)"
+  ],
+  "toes": 0,
+  "toe_note": null,
+  "further": {
+   "8": [
+    -32,
+    15
+   ]
+  },
+  "ball": "rough",
+  "ball_ms": null,
+  "ball_use": null,
+  "ball_why": [
+   "miss at contact, cm: [1.6, 3.1, 9.4, 9.3] (should be 8 at most)",
+   "no launch speed: the views do not agree on one flight"
+  ],
+  "ball_from_ankle_m": 0.39,
+  "scene": {
+   "players": 1,
+   "ball": 1,
+   "kicker_from": "the one body at contact",
+   "views_with_camera": 6,
+   "starts_at": 0.0,
+   "ends_at": 0.0,
+   "ball_gaps_s": [],
+   "ankle_to_ball_at_contact": {
+    "ankle": "right",
+    "metres": 0.383
+   }
+  },
+  "seconds": 148.2,
+  "ready": 10.9,
+  "steps": {
+   "video-to-shots": {
+    "where": "workflow, local",
+    "times": 1,
+    "first_start": 10.94,
+    "last_end": 16.1,
+    "longest": 5.12,
+    "added_up": 5.1,
+    "failed": 0
+   },
+   "sheet-frames": {
+    "where": "workflow, local",
+    "times": 14,
+    "first_start": 16.06,
+    "last_end": 19.2,
+    "longest": 2.34,
+    "added_up": 22.2,
+    "failed": 0
+   },
+   "kick3d-sheets": {
+    "where": "workflow, hosted",
+    "times": 14,
+    "first_start": 17.92,
+    "last_end": 21.6,
+    "longest": 3.08,
+    "added_up": 31.7,
+    "failed": 0
+   },
+   "kick3d-contact": {
+    "where": "workflow, hosted",
+    "times": 14,
+    "first_start": 19.62,
+    "last_end": 40.2,
+    "longest": 19.56,
+    "added_up": 91.1,
+    "failed": 0
+   },
+   "kick3d-pick": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 21.59,
+    "last_end": 49.2,
+    "longest": 27.66,
+    "added_up": 27.7,
+    "failed": 0
+   },
+   "contact-frames": {
+    "where": "workflow, local",
+    "times": 8,
+    "first_start": 49.25,
+    "last_end": 51.5,
+    "longest": 2.15,
+    "added_up": 14.8,
+    "failed": 0
+   },
+   "kick3d-contact-exact": {
+    "where": "workflow, hosted",
+    "times": 8,
+    "first_start": 50.85,
+    "last_end": 72.8,
+    "longest": 21.35,
+    "added_up": 141.4,
+    "failed": 0
+   },
+   "contact-to-camera": {
+    "where": "workflow, local",
+    "times": 8,
+    "first_start": 63.68,
+    "last_end": 103.5,
+    "longest": 32.61,
+    "added_up": 168.5,
+    "failed": 0
+   },
+   "kick3d-picture": {
+    "where": "workflow, hosted",
+    "times": 6,
+    "first_start": 78.15,
+    "last_end": 104.5,
+    "longest": 1.36,
+    "added_up": 7.2,
+    "failed": 0
+   },
+   "follow-camera": {
+    "where": "workflow, local",
+    "times": 7,
+    "first_start": 78.15,
+    "last_end": 129.1,
+    "longest": 2.13,
+    "added_up": 6.6,
+    "failed": 0
+   },
+   "kicker-crops": {
+    "where": "workflow, local",
+    "times": 13,
+    "first_start": 79.72,
+    "last_end": 130.3,
+    "longest": 0.11,
+    "added_up": 0.1,
+    "failed": 0
+   },
+   "contact-toes": {
+    "where": "workflow, local",
+    "times": 6,
+    "first_start": 79.59,
+    "last_end": 104.6,
+    "longest": 0.32,
+    "added_up": 1.0,
+    "failed": 0
+   },
+   "kick3d-motion-joints": {
+    "where": "workflow, hosted",
+    "times": 13,
+    "first_start": 79.82,
+    "last_end": 132.6,
+    "longest": 2.35,
+    "added_up": 19.2,
+    "failed": 0
+   },
+   "view-to-numbers": {
+    "where": "workflow, local",
+    "times": 12,
+    "first_start": 107.21,
+    "last_end": 133.1,
+    "longest": 6.09,
+    "added_up": 19.6,
+    "failed": 0
+   },
+   "kick3d-body": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 107.21,
+    "last_end": 115.7,
+    "longest": 8.45,
+    "added_up": 8.4,
+    "failed": 0
+   },
+   "kick3d-motion-further": {
+    "where": "workflow, hosted",
+    "times": 2,
+    "first_start": 113.33,
+    "last_end": 143.2,
+    "longest": 14.98,
+    "added_up": 25.1,
+    "failed": 0
+   },
+   "ball-crops": {
+    "where": "workflow, local",
+    "times": 1,
+    "first_start": 143.18,
+    "last_end": 143.2,
+    "longest": 0.06,
+    "added_up": 0.1,
+    "failed": 0
+   },
+   "kick3d-ball-looks": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 143.24,
+    "last_end": 146.7,
+    "longest": 3.48,
+    "added_up": 3.5,
+    "failed": 0
+   },
+   "kick3d-ball": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 146.72,
+    "last_end": 147.8,
+    "longest": 1.04,
+    "added_up": 1.0,
+    "failed": 0
+   },
+   "kick3d-combine": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 147.77,
+    "last_end": 148.2,
+    "longest": 0.4,
+    "added_up": 0.4,
+    "failed": 0
+   }
+  },
+  "definitions": {
+   "workflow, local": 9,
+   "workflow, hosted": 11
+  },
+  "requests": {
+   "workflow, local": 70,
+   "workflow, hosted": 62
+  },
+  "script_steps": 0,
+  "failed": [],
+  "error": null
+ },
+ {
+  "run": "run3",
+  "clip": "ronaldo",
+  "shots": 14,
+  "picked": 8,
+  "contacts_given": 8,
+  "within_2": 6,
+  "known": 6,
+  "contacts": [
+   {
+    "shot": 0,
+    "known": 431,
+    "given": 431
+   },
+   {
+    "shot": 3,
+    "known": 1176,
+    "given": 1176
+   },
+   {
+    "shot": 4,
+    "known": 1458,
+    "given": 1458
+   },
+   {
+    "shot": 7,
+    "known": 2704,
+    "given": 2703
+   },
+   {
+    "shot": 8,
+    "known": 2924,
+    "given": 2923
+   },
+   {
+    "shot": 9,
+    "known": 3160,
+    "given": 3160
+   }
+  ],
+  "cameras": {
+   "3": "learned",
+   "4": "learned",
+   "0": "learned",
+   "9": "carried",
+   "7": "classical",
+   "8": "carried"
+  },
+  "camera_why": {
+   "6": [
+    "no camera found",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "5": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ]
+  },
+  "body": "good",
+  "motion": "rough",
+  "instants": 17,
+  "views_used": [
+   0,
+   3,
+   4,
+   8
+  ],
+  "motion_why": [
+   "views at each instant: [2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 3, 3, 2, 2, 2] (should be 3 or more at 7 in 10 instants)",
+   "joints found: 88 (should be 92% or more)",
+   "limbs keep their length: {'upper arm': [[0.312, 8.0], [0.268, 2.5]], 'forearm': [[0.27, 5.9], [0.253, 2.9]], 'thigh': [[0.388, 6.8], [0.441, 6.1]], 'shin': [[0.432, 1.8], [0.411, 13.2]]} (should be 8 in 10 instants within 8% (middle limb), 20% (worst",
+   "shaking before smoothing, cm: [6.0, 13.7] (should be middle at most 3, 9 in 10 within 10)",
+   "speed of each view is clear: [4, 8] (should be no other speed more than 1.6 times apart fits nearly as well)",
+   "knees or ankles are lost where a view changes left and right, the legs may change places there: [[-0.36, -0.24]]"
+  ],
+  "toes": 13,
+  "toe_note": null,
+  "further": {
+   "8": [
+    -35,
+    17
+   ]
+  },
+  "ball": "good",
+  "ball_ms": 17.5,
+  "ball_use": true,
+  "ball_why": [],
+  "ball_from_ankle_m": 0.352,
+  "scene": {
+   "players": 1,
+   "ball": 6,
+   "kicker_from": "the motion",
+   "views_with_camera": 6,
+   "starts_at": -0.44,
+   "ends_at": 0.2,
+   "ball_gaps_s": [],
+   "ankle_to_ball_at_contact": {
+    "ankle": "right",
+    "metres": 0.351
+   }
+  },
+  "seconds": 146.2,
+  "ready": 6.6,
+  "steps": {
+   "video-to-shots": {
+    "where": "workflow, local",
+    "times": 1,
+    "first_start": 6.56,
+    "last_end": 9.5,
+    "longest": 2.92,
+    "added_up": 2.9,
+    "failed": 0
+   },
+   "sheet-frames": {
+    "where": "workflow, local",
+    "times": 14,
+    "first_start": 9.49,
+    "last_end": 12.0,
+    "longest": 1.63,
+    "added_up": 17.6,
+    "failed": 0
+   },
+   "kick3d-sheets": {
+    "where": "workflow, hosted",
+    "times": 14,
+    "first_start": 10.74,
+    "last_end": 21.5,
+    "longest": 10.59,
+    "added_up": 81.6,
+    "failed": 0
+   },
+   "kick3d-contact": {
+    "where": "workflow, hosted",
+    "times": 14,
+    "first_start": 14.58,
+    "last_end": 25.6,
+    "longest": 4.85,
+    "added_up": 52.6,
+    "failed": 0
+   },
+   "kick3d-pick": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 21.5,
+    "last_end": 52.0,
+    "longest": 30.53,
+    "added_up": 30.5,
+    "failed": 0
+   },
+   "contact-frames": {
+    "where": "workflow, local",
+    "times": 8,
+    "first_start": 52.04,
+    "last_end": 53.2,
+    "longest": 1.14,
+    "added_up": 7.6,
+    "failed": 0
+   },
+   "kick3d-contact-exact": {
+    "where": "workflow, hosted",
+    "times": 8,
+    "first_start": 52.93,
+    "last_end": 76.7,
+    "longest": 23.44,
+    "added_up": 164.9,
+    "failed": 0
+   },
+   "contact-to-camera": {
+    "where": "workflow, local",
+    "times": 8,
+    "first_start": 69.77,
+    "last_end": 91.9,
+    "longest": 15.65,
+    "added_up": 67.2,
+    "failed": 0
+   },
+   "follow-camera": {
+    "where": "workflow, local",
+    "times": 7,
+    "first_start": 74.8,
+    "last_end": 114.5,
+    "longest": 0.98,
+    "added_up": 4.5,
+    "failed": 0
+   },
+   "kicker-crops": {
+    "where": "workflow, local",
+    "times": 13,
+    "first_start": 75.57,
+    "last_end": 116.2,
+    "longest": 0.13,
+    "added_up": 0.2,
+    "failed": 0
+   },
+   "kick3d-picture": {
+    "where": "workflow, hosted",
+    "times": 6,
+    "first_start": 74.81,
+    "last_end": 93.1,
+    "longest": 1.47,
+    "added_up": 6.8,
+    "failed": 0
+   },
+   "contact-toes": {
+    "where": "workflow, local",
+    "times": 6,
+    "first_start": 76.28,
+    "last_end": 93.2,
+    "longest": 0.24,
+    "added_up": 1.1,
+    "failed": 0
+   },
+   "kick3d-motion-joints": {
+    "where": "workflow, hosted",
+    "times": 13,
+    "first_start": 75.64,
+    "last_end": 117.0,
+    "longest": 2.61,
+    "added_up": 17.7,
+    "failed": 0
+   },
+   "view-to-numbers": {
+    "where": "workflow, local",
+    "times": 12,
+    "first_start": 95.84,
+    "last_end": 117.6,
+    "longest": 5.67,
+    "added_up": 19.2,
+    "failed": 0
+   },
+   "kick3d-body": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 95.84,
+    "last_end": 103.7,
+    "longest": 7.81,
+    "added_up": 7.8,
+    "failed": 0
+   },
+   "kick3d-motion-further": {
+    "where": "workflow, hosted",
+    "times": 2,
+    "first_start": 101.56,
+    "last_end": 134.7,
+    "longest": 17.15,
+    "added_up": 29.3,
+    "failed": 0
+   },
+   "ball-crops": {
+    "where": "workflow, local",
+    "times": 3,
+    "first_start": 134.75,
+    "last_end": 143.5,
+    "longest": 0.16,
+    "added_up": 0.4,
+    "failed": 0
+   },
+   "kick3d-ball-looks": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 134.91,
+    "last_end": 140.0,
+    "longest": 5.13,
+    "added_up": 5.1,
+    "failed": 0
+   },
+   "kick3d-ball": {
+    "where": "workflow, hosted",
+    "times": 3,
+    "first_start": 140.04,
+    "last_end": 145.7,
+    "longest": 1.22,
+    "added_up": 3.2,
+    "failed": 0
+   },
+   "kick3d-ball-streaks": {
+    "where": "workflow, hosted",
+    "times": 2,
+    "first_start": 141.05,
+    "last_end": 144.6,
+    "longest": 1.1,
+    "added_up": 2.2,
+    "failed": 0
+   },
+   "kick3d-combine": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 145.68,
+    "last_end": 146.2,
+    "longest": 0.52,
+    "added_up": 0.5,
+    "failed": 0
+   }
+  },
+  "definitions": {
+   "workflow, local": 9,
+   "workflow, hosted": 12
+  },
+  "requests": {
+   "workflow, local": 72,
+   "workflow, hosted": 66
+  },
+  "script_steps": 0,
+  "failed": [],
+  "error": null
+ },
+ {
+  "run": "run4",
+  "clip": "ronaldo",
+  "shots": 14,
+  "picked": 8,
+  "contacts_given": 8,
+  "within_2": 5,
+  "known": 6,
+  "contacts": [
+   {
+    "shot": 0,
+    "known": 431,
+    "given": 392
+   },
+   {
+    "shot": 3,
+    "known": 1176,
+    "given": 1176
+   },
+   {
+    "shot": 4,
+    "known": 1458,
+    "given": 1458
+   },
+   {
+    "shot": 7,
+    "known": 2704,
+    "given": 2703
+   },
+   {
+    "shot": 8,
+    "known": 2924,
+    "given": 2923
+   },
+   {
+    "shot": 9,
+    "known": 3160,
+    "given": 3160
+   }
+  ],
+  "cameras": {
+   "4": "learned",
+   "3": "learned",
+   "7": "classical",
+   "0": "learned",
+   "9": "carried",
+   "8": "carried"
+  },
+  "camera_why": {
+   "5": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "6": [
+    "no camera found",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ]
+  },
+  "body": "rough",
+  "motion": "refused",
+  "instants": 0,
+  "views_used": [
+   3,
+   4,
+   8
+  ],
+  "motion_why": [
+   "the kicking foot was not followed near contact: 0.0 m/s at most",
+   "length, s: [-0.24, 0.2] (should be from -0.30 or before to 0.10 or after)",
+   "views at each instant: [2, 2, 2, 2, 2, 3, 3, 3, 3, 2, 2, 2] (should be 3 or more at 7 in 10 instants)",
+   "joints found: 79 (should be 92% or more)",
+   "limbs keep their length: {'upper arm': [[0.28, 3.4], [0.293, 6.0]], 'forearm': [[0.283, 4.1], [0.234, 2.7]], 'thigh': [[0.374, 4.8], [0.433, 2.5]], 'shin': [[0.283, 0.0], [0.423, 1.8]]} (should be 8 in 10 instants within 8% (middle limb), 20% (worst)",
+   "left and right limbs alike: ['shin'] (should be within 25%)",
+   "shaking before smoothing, cm: [4.8, 12.4] (should be middle at most 3, 9 in 10 within 10)",
+   "speed of each view is clear: [8] (should be no other speed more than 1.6 times apart fits nearly as well)",
+   "kicking foot at its fastest, m/s: 0.0 (should be 6 to 30, from 0.10 s before contact)"
+  ],
+  "toes": 0,
+  "toe_note": null,
+  "further": {
+   "8": [
+    -35,
+    17
+   ]
+  },
+  "ball": "rough",
+  "ball_ms": null,
+  "ball_use": null,
+  "ball_why": [
+   "no launch speed: the views do not agree on one flight"
+  ],
+  "ball_from_ankle_m": 0.254,
+  "scene": {
+   "players": 1,
+   "ball": 1,
+   "kicker_from": "the one body at contact",
+   "views_with_camera": 6,
+   "starts_at": 0.0,
+   "ends_at": 0.0,
+   "ball_gaps_s": [],
+   "ankle_to_ball_at_contact": {
+    "ankle": "right",
+    "metres": 0.224
+   }
+  },
+  "seconds": 149.9,
+  "ready": 6.6,
+  "steps": {
+   "video-to-shots": {
+    "where": "workflow, local",
+    "times": 1,
+    "first_start": 6.61,
+    "last_end": 9.6,
+    "longest": 2.96,
+    "added_up": 3.0,
+    "failed": 0
+   },
+   "sheet-frames": {
+    "where": "workflow, local",
+    "times": 14,
+    "first_start": 9.57,
+    "last_end": 12.1,
+    "longest": 1.56,
+    "added_up": 17.0,
+    "failed": 0
+   },
+   "kick3d-sheets": {
+    "where": "workflow, hosted",
+    "times": 14,
+    "first_start": 10.73,
+    "last_end": 36.0,
+    "longest": 25.2,
+    "added_up": 104.0,
+    "failed": 0
+   },
+   "kick3d-contact": {
+    "where": "workflow, hosted",
+    "times": 14,
+    "first_start": 14.8,
+    "last_end": 51.5,
+    "longest": 15.51,
+    "added_up": 69.4,
+    "failed": 0
+   },
+   "kick3d-pick": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 36.03,
+    "last_end": 66.1,
+    "longest": 30.04,
+    "added_up": 30.0,
+    "failed": 0
+   },
+   "contact-frames": {
+    "where": "workflow, local",
+    "times": 8,
+    "first_start": 66.08,
+    "last_end": 67.3,
+    "longest": 1.13,
+    "added_up": 7.6,
+    "failed": 0
+   },
+   "kick3d-contact-exact": {
+    "where": "workflow, hosted",
+    "times": 8,
+    "first_start": 66.89,
+    "last_end": 100.9,
+    "longest": 33.84,
+    "added_up": 168.2,
+    "failed": 0
+   },
+   "contact-to-camera": {
+    "where": "workflow, local",
+    "times": 8,
+    "first_start": 82.22,
+    "last_end": 108.9,
+    "longest": 11.18,
+    "added_up": 56.5,
+    "failed": 0
+   },
+   "follow-camera": {
+    "where": "workflow, local",
+    "times": 7,
+    "first_start": 85.81,
+    "last_end": 130.2,
+    "longest": 0.89,
+    "added_up": 4.0,
+    "failed": 0
+   },
+   "kicker-crops": {
+    "where": "workflow, local",
+    "times": 13,
+    "first_start": 86.69,
+    "last_end": 132.2,
+    "longest": 0.05,
+    "added_up": 0.1,
+    "failed": 0
+   },
+   "kick3d-picture": {
+    "where": "workflow, hosted",
+    "times": 6,
+    "first_start": 85.82,
+    "last_end": 110.3,
+    "longest": 1.76,
+    "added_up": 7.7,
+    "failed": 0
+   },
+   "contact-toes": {
+    "where": "workflow, local",
+    "times": 6,
+    "first_start": 86.86,
+    "last_end": 110.4,
+    "longest": 0.25,
+    "added_up": 1.0,
+    "failed": 0
+   },
+   "kick3d-motion-joints": {
+    "where": "workflow, hosted",
+    "times": 13,
+    "first_start": 86.75,
+    "last_end": 133.0,
+    "longest": 2.99,
+    "added_up": 20.2,
+    "failed": 0
+   },
+   "view-to-numbers": {
+    "where": "workflow, local",
+    "times": 12,
+    "first_start": 112.76,
+    "last_end": 133.3,
+    "longest": 5.54,
+    "added_up": 18.6,
+    "failed": 0
+   },
+   "kick3d-body": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 112.76,
+    "last_end": 118.1,
+    "longest": 5.3,
+    "added_up": 5.3,
+    "failed": 0
+   },
+   "kick3d-motion-further": {
+    "where": "workflow, hosted",
+    "times": 2,
+    "first_start": 118.33,
+    "last_end": 145.7,
+    "longest": 12.34,
+    "added_up": 23.4,
+    "failed": 0
+   },
+   "ball-crops": {
+    "where": "workflow, local",
+    "times": 1,
+    "first_start": 145.7,
+    "last_end": 145.8,
+    "longest": 0.06,
+    "added_up": 0.1,
+    "failed": 0
+   },
+   "kick3d-ball-looks": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 145.75,
+    "last_end": 147.8,
+    "longest": 2.01,
+    "added_up": 2.0,
+    "failed": 0
+   },
+   "kick3d-ball": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 147.76,
+    "last_end": 149.4,
+    "longest": 1.62,
+    "added_up": 1.6,
+    "failed": 0
+   },
+   "kick3d-combine": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 149.4,
+    "last_end": 149.9,
+    "longest": 0.47,
+    "added_up": 0.5,
+    "failed": 0
+   }
+  },
+  "definitions": {
+   "workflow, local": 9,
+   "workflow, hosted": 11
+  },
+  "requests": {
+   "workflow, local": 70,
+   "workflow, hosted": 62
+  },
+  "script_steps": 0,
+  "failed": [],
+  "error": null
+ },
+ {
+  "run": "run1",
+  "clip": "yamal",
+  "shots": 15,
+  "picked": 10,
+  "contacts_given": 9,
+  "within_2": 8,
+  "known": 10,
+  "contacts": [
+   {
+    "shot": 1,
+    "known": 734,
+    "given": 735
+   },
+   {
+    "shot": 3,
+    "known": 1832,
+    "given": 1832
+   },
+   {
+    "shot": 4,
+    "known": 2323,
+    "given": 2317
+   },
+   {
+    "shot": 5,
+    "known": 2473,
+    "given": null
+   },
+   {
+    "shot": 6,
+    "known": 3067,
+    "given": 3066
+   },
+   {
+    "shot": 7,
+    "known": 3252,
+    "given": 3252
+   },
+   {
+    "shot": 8,
+    "known": 3737,
+    "given": 3737
+   },
+   {
+    "shot": 9,
+    "known": 4000,
+    "given": 4002
+   },
+   {
+    "shot": 10,
+    "known": 4276,
+    "given": 4276
+   },
+   {
+    "shot": 11,
+    "known": 4739,
+    "given": 4739
+   }
+  ],
+  "cameras": {
+   "4": "learned",
+   "6": "learned",
+   "1": "learned",
+   "8": "learned",
+   "9": "learned"
+  },
+  "camera_why": {
+   "5": [
+    "no contact frame"
+   ],
+   "7": [
+    "only 0 markings confirmed on real paint",
+    "carried through a blurred pan, and only 2 markings at contact to confirm it"
+   ],
+   "11": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "3": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "10": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ]
+  },
+  "body": "rough",
+  "motion": "rough",
+  "instants": 46,
+  "views_used": [
+   1,
+   6,
+   8
+  ],
+  "motion_why": [
+   "limbs keep their length: {'upper arm': [[0.271, 2.2], [0.245, 3.5]], 'forearm': [[0.219, 2.9], [0.193, 6.5]], 'thigh': [[0.409, 5.8], [0.421, 4.3]], 'shin': [[0.399, 5.7], [0.41, 4.6]]} (should be 8 in 10 instants within 8% (middle limb), 20% (worst)",
+   "speed of each view is clear: [8] (should be no other speed more than 1.6 times apart fits nearly as well)",
+   "knees or ankles are lost where a view changes left and right, the legs may change places there: [[0.1, 0.15]]"
+  ],
+  "toes": 76,
+  "toe_note": null,
+  "further": {},
+  "ball": "rough",
+  "ball_ms": 23.3,
+  "ball_use": false,
+  "ball_why": [
+   "miss at contact, cm: [12.3, 1.1, 1.9, 2.3] (should be 8 at most)",
+   "ankle to ball centre, m: 0.462 (should be 0.12 to 0.42: a ball's radius and up to a boot's length)"
+  ],
+  "ball_from_ankle_m": 0.462,
+  "scene": {
+   "players": 1,
+   "ball": 5,
+   "kicker_from": "the motion",
+   "views_with_camera": 5,
+   "starts_at": -0.5005,
+   "ends_at": 0.2503,
+   "ball_gaps_s": [],
+   "ankle_to_ball_at_contact": {
+    "ankle": "right",
+    "metres": 0.357
+   }
+  },
+  "seconds": 142.8,
+  "ready": 10.7,
+  "steps": {
+   "video-to-shots": {
+    "where": "workflow, local",
+    "times": 1,
+    "first_start": 10.65,
+    "last_end": 14.3,
+    "longest": 3.64,
+    "added_up": 3.6,
+    "failed": 0
+   },
+   "sheet-frames": {
+    "where": "workflow, local",
+    "times": 15,
+    "first_start": 14.29,
+    "last_end": 16.8,
+    "longest": 1.52,
+    "added_up": 17.7,
+    "failed": 0
+   },
+   "kick3d-sheets": {
+    "where": "workflow, hosted",
+    "times": 15,
+    "first_start": 15.57,
+    "last_end": 19.8,
+    "longest": 3.26,
+    "added_up": 44.0,
+    "failed": 0
+   },
+   "kick3d-contact": {
+    "where": "workflow, hosted",
+    "times": 15,
+    "first_start": 17.84,
+    "last_end": 31.0,
+    "longest": 11.22,
+    "added_up": 136.4,
+    "failed": 0
+   },
+   "kick3d-pick": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 19.83,
+    "last_end": 60.6,
+    "longest": 40.76,
+    "added_up": 40.8,
+    "failed": 0
+   },
+   "contact-frames": {
+    "where": "workflow, local",
+    "times": 10,
+    "first_start": 60.59,
+    "last_end": 65.3,
+    "longest": 4.35,
+    "added_up": 32.5,
+    "failed": 0
+   },
+   "kick3d-contact-exact": {
+    "where": "workflow, hosted",
+    "times": 10,
+    "first_start": 62.59,
+    "last_end": 91.5,
+    "longest": 26.98,
+    "added_up": 204.7,
+    "failed": 0
+   },
+   "contact-to-camera": {
+    "where": "workflow, local",
+    "times": 9,
+    "first_start": 76.44,
+    "last_end": 109.7,
+    "longest": 32.12,
+    "added_up": 166.8,
+    "failed": 0
+   },
+   "kick3d-picture": {
+    "where": "workflow, hosted",
+    "times": 5,
+    "first_start": 92.07,
+    "last_end": 108.1,
+    "longest": 2.37,
+    "added_up": 8.4,
+    "failed": 0
+   },
+   "follow-camera": {
+    "where": "workflow, local",
+    "times": 5,
+    "first_start": 92.25,
+    "last_end": 107.7,
+    "longest": 2.51,
+    "added_up": 9.2,
+    "failed": 0
+   },
+   "contact-toes": {
+    "where": "workflow, local",
+    "times": 5,
+    "first_start": 96.88,
+    "last_end": 108.3,
+    "longest": 1.79,
+    "added_up": 2.3,
+    "failed": 0
+   },
+   "kicker-crops": {
+    "where": "workflow, local",
+    "times": 15,
+    "first_start": 98.79,
+    "last_end": 110.5,
+    "longest": 0.08,
+    "added_up": 0.1,
+    "failed": 0
+   },
+   "kick3d-motion-joints": {
+    "where": "workflow, hosted",
+    "times": 15,
+    "first_start": 98.87,
+    "last_end": 111.4,
+    "longest": 2.79,
+    "added_up": 23.5,
+    "failed": 0
+   },
+   "view-to-numbers": {
+    "where": "workflow, local",
+    "times": 5,
+    "first_start": 111.36,
+    "last_end": 120.0,
+    "longest": 8.57,
+    "added_up": 26.4,
+    "failed": 0
+   },
+   "kick3d-body": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 111.36,
+    "last_end": 115.8,
+    "longest": 4.42,
+    "added_up": 4.4,
+    "failed": 0
+   },
+   "kick3d-motion-further": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 120.01,
+    "last_end": 130.1,
+    "longest": 10.12,
+    "added_up": 10.1,
+    "failed": 0
+   },
+   "ball-crops": {
+    "where": "workflow, local",
+    "times": 3,
+    "first_start": 130.14,
+    "last_end": 139.5,
+    "longest": 0.2,
+    "added_up": 0.4,
+    "failed": 0
+   },
+   "kick3d-ball-looks": {
+    "where": "workflow, hosted",
+    "times": 2,
+    "first_start": 130.34,
+    "last_end": 135.4,
+    "longest": 5.05,
+    "added_up": 7.8,
+    "failed": 0
+   },
+   "kick3d-ball": {
+    "where": "workflow, hosted",
+    "times": 3,
+    "first_start": 135.39,
+    "last_end": 142.0,
+    "longest": 1.53,
+    "added_up": 4.2,
+    "failed": 0
+   },
+   "kick3d-ball-streaks": {
+    "where": "workflow, hosted",
+    "times": 2,
+    "first_start": 136.97,
+    "last_end": 140.7,
+    "longest": 1.19,
+    "added_up": 2.1,
+    "failed": 0
+   },
+   "kick3d-combine": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 142.06,
+    "last_end": 142.8,
+    "longest": 0.72,
+    "added_up": 0.7,
+    "failed": 0
+   }
+  },
+  "definitions": {
+   "workflow, local": 9,
+   "workflow, hosted": 12
+  },
+  "requests": {
+   "workflow, local": 68,
+   "workflow, hosted": 71
+  },
+  "script_steps": 0,
+  "failed": [],
+  "error": null
+ },
+ {
+  "run": "run2",
+  "clip": "yamal",
+  "shots": 15,
+  "picked": 10,
+  "contacts_given": 8,
+  "within_2": 6,
+  "known": 10,
+  "contacts": [
+   {
+    "shot": 1,
+    "known": 734,
+    "given": 741
+   },
+   {
+    "shot": 3,
+    "known": 1832,
+    "given": 1833
+   },
+   {
+    "shot": 4,
+    "known": 2323,
+    "given": null
+   },
+   {
+    "shot": 5,
+    "known": 2473,
+    "given": null
+   },
+   {
+    "shot": 6,
+    "known": 3067,
+    "given": 3067
+   },
+   {
+    "shot": 7,
+    "known": 3252,
+    "given": 3252
+   },
+   {
+    "shot": 8,
+    "known": 3737,
+    "given": 3737
+   },
+   {
+    "shot": 9,
+    "known": 4000,
+    "given": 4030
+   },
+   {
+    "shot": 10,
+    "known": 4276,
+    "given": 4276
+   },
+   {
+    "shot": 11,
+    "known": 4739,
+    "given": 4739
+   }
+  ],
+  "cameras": {
+   "8": "learned",
+   "1": "learned",
+   "6": "learned",
+   "9": "learned"
+  },
+  "camera_why": {
+   "5": [
+    "no contact frame"
+   ],
+   "4": [
+    "no contact frame"
+   ],
+   "3": [
+    "only 3 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "10": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "11": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "7": [
+    "only 0 markings confirmed on real paint",
+    "carried through a blurred pan, and only 2 markings at contact to confirm it"
+   ]
+  },
+  "body": "rough",
+  "motion": "rough",
+  "instants": 45,
+  "views_used": [
+   1,
+   6,
+   8
+  ],
+  "motion_why": [
+   "limbs keep their length: {'upper arm': [[0.259, 5.0], [0.252, 4.5]], 'forearm': [[0.221, 4.5], [0.202, 7.3]], 'thigh': [[0.421, 5.9], [0.408, 4.8]], 'shin': [[0.409, 5.6], [0.425, 4.5]]} (should be 8 in 10 instants within 8% (middle limb), 20% (worst",
+   "speed of each view is clear: [8] (should be no other speed more than 1.6 times apart fits nearly as well)",
+   "knees or ankles are lost where a view changes left and right, the legs may change places there: [[-0.08, -0.05], [0.08, 0.13]]"
+  ],
+  "toes": 62,
+  "toe_note": null,
+  "further": {
+   "1": [
+    -50,
+    25
+   ]
+  },
+  "ball": "rough",
+  "ball_ms": 27.7,
+  "ball_use": false,
+  "ball_why": [
+   "miss at contact, cm: [2.5, 8.1, 5.8] (should be 8 at most)"
+  ],
+  "ball_from_ankle_m": 0.296,
+  "scene": {
+   "players": 1,
+   "ball": 10,
+   "kicker_from": "the motion",
+   "views_with_camera": 4,
+   "starts_at": -0.5005,
+   "ends_at": 0.2336,
+   "ball_gaps_s": [],
+   "ankle_to_ball_at_contact": {
+    "ankle": "left",
+    "metres": 0.296
+   }
+  },
+  "seconds": 128.0,
+  "ready": 6.6,
+  "steps": {
+   "video-to-shots": {
+    "where": "workflow, local",
+    "times": 1,
+    "first_start": 6.6,
+    "last_end": 9.3,
+    "longest": 2.7,
+    "added_up": 2.7,
+    "failed": 0
+   },
+   "sheet-frames": {
+    "where": "workflow, local",
+    "times": 15,
+    "first_start": 9.3,
+    "last_end": 11.9,
+    "longest": 1.66,
+    "added_up": 18.9,
+    "failed": 0
+   },
+   "kick3d-sheets": {
+    "where": "workflow, hosted",
+    "times": 15,
+    "first_start": 10.71,
+    "last_end": 14.8,
+    "longest": 3.48,
+    "added_up": 42.5,
+    "failed": 0
+   },
+   "kick3d-contact": {
+    "where": "workflow, hosted",
+    "times": 15,
+    "first_start": 13.23,
+    "last_end": 27.6,
+    "longest": 13.16,
+    "added_up": 71.7,
+    "failed": 0
+   },
+   "kick3d-pick": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 14.84,
+    "last_end": 42.3,
+    "longest": 27.44,
+    "added_up": 27.4,
+    "failed": 0
+   },
+   "contact-frames": {
+    "where": "workflow, local",
+    "times": 10,
+    "first_start": 42.28,
+    "last_end": 46.4,
+    "longest": 4.06,
+    "added_up": 29.4,
+    "failed": 0
+   },
+   "kick3d-contact-exact": {
+    "where": "workflow, hosted",
+    "times": 10,
+    "first_start": 44.0,
+    "last_end": 72.4,
+    "longest": 26.44,
+    "added_up": 198.9,
+    "failed": 0
+   },
+   "contact-to-camera": {
+    "where": "workflow, local",
+    "times": 8,
+    "first_start": 60.59,
+    "last_end": 83.4,
+    "longest": 22.8,
+    "added_up": 99.3,
+    "failed": 0
+   },
+   "follow-camera": {
+    "where": "workflow, local",
+    "times": 5,
+    "first_start": 75.94,
+    "last_end": 100.4,
+    "longest": 1.68,
+    "added_up": 6.0,
+    "failed": 0
+   },
+   "kicker-crops": {
+    "where": "workflow, local",
+    "times": 15,
+    "first_start": 77.46,
+    "last_end": 104.2,
+    "longest": 0.12,
+    "added_up": 0.2,
+    "failed": 0
+   },
+   "kick3d-picture": {
+    "where": "workflow, hosted",
+    "times": 4,
+    "first_start": 75.94,
+    "last_end": 81.1,
+    "longest": 2.08,
+    "added_up": 6.5,
+    "failed": 0
+   },
+   "contact-toes": {
+    "where": "workflow, local",
+    "times": 4,
+    "first_start": 78.02,
+    "last_end": 81.2,
+    "longest": 0.24,
+    "added_up": 0.7,
+    "failed": 0
+   },
+   "kick3d-motion-joints": {
+    "where": "workflow, hosted",
+    "times": 15,
+    "first_start": 77.54,
+    "last_end": 105.3,
+    "longest": 2.75,
+    "added_up": 22.9,
+    "failed": 0
+   },
+   "view-to-numbers": {
+    "where": "workflow, local",
+    "times": 8,
+    "first_start": 84.08,
+    "last_end": 106.2,
+    "longest": 6.78,
+    "added_up": 18.3,
+    "failed": 0
+   },
+   "kick3d-body": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 84.08,
+    "last_end": 86.0,
+    "longest": 1.88,
+    "added_up": 1.9,
+    "failed": 0
+   },
+   "kick3d-motion-further": {
+    "where": "workflow, hosted",
+    "times": 2,
+    "first_start": 90.87,
+    "last_end": 115.7,
+    "longest": 9.54,
+    "added_up": 18.5,
+    "failed": 0
+   },
+   "ball-crops": {
+    "where": "workflow, local",
+    "times": 3,
+    "first_start": 115.75,
+    "last_end": 125.1,
+    "longest": 0.21,
+    "added_up": 0.5,
+    "failed": 0
+   },
+   "kick3d-ball-looks": {
+    "where": "workflow, hosted",
+    "times": 2,
+    "first_start": 115.96,
+    "last_end": 121.5,
+    "longest": 5.53,
+    "added_up": 7.9,
+    "failed": 0
+   },
+   "kick3d-ball": {
+    "where": "workflow, hosted",
+    "times": 3,
+    "first_start": 121.49,
+    "last_end": 127.5,
+    "longest": 1.44,
+    "added_up": 3.6,
+    "failed": 0
+   },
+   "kick3d-ball-streaks": {
+    "where": "workflow, hosted",
+    "times": 2,
+    "first_start": 122.51,
+    "last_end": 126.0,
+    "longest": 1.1,
+    "added_up": 2.0,
+    "failed": 0
+   },
+   "kick3d-combine": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 127.45,
+    "last_end": 128.0,
+    "longest": 0.54,
+    "added_up": 0.5,
+    "failed": 0
+   }
+  },
+  "definitions": {
+   "workflow, local": 9,
+   "workflow, hosted": 12
+  },
+  "requests": {
+   "workflow, local": 69,
+   "workflow, hosted": 71
+  },
+  "script_steps": 0,
+  "failed": [],
+  "error": null
+ },
+ {
+  "run": "run3",
+  "clip": "yamal",
+  "shots": 15,
+  "picked": 10,
+  "contacts_given": 10,
+  "within_2": 9,
+  "known": 10,
+  "contacts": [
+   {
+    "shot": 1,
+    "known": 734,
+    "given": 734
+   },
+   {
+    "shot": 3,
+    "known": 1832,
+    "given": 1833
+   },
+   {
+    "shot": 4,
+    "known": 2323,
+    "given": 2322
+   },
+   {
+    "shot": 5,
+    "known": 2473,
+    "given": 2481
+   },
+   {
+    "shot": 6,
+    "known": 3067,
+    "given": 3066
+   },
+   {
+    "shot": 7,
+    "known": 3252,
+    "given": 3252
+   },
+   {
+    "shot": 8,
+    "known": 3737,
+    "given": 3737
+   },
+   {
+    "shot": 9,
+    "known": 4000,
+    "given": 4002
+   },
+   {
+    "shot": 10,
+    "known": 4276,
+    "given": 4276
+   },
+   {
+    "shot": 11,
+    "known": 4739,
+    "given": 4740
+   }
+  ],
+  "cameras": {
+   "8": "learned",
+   "9": "learned",
+   "6": "learned",
+   "4": "learned",
+   "1": "learned"
+  },
+  "camera_why": {
+   "11": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "5": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "10": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "7": [
+    "only 0 markings confirmed on real paint",
+    "carried through a blurred pan, and only 2 markings at contact to confirm it"
+   ],
+   "3": [
+    "only 3 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ]
+  },
+  "body": "good",
+  "motion": "rough",
+  "instants": 46,
+  "views_used": [
+   1,
+   4,
+   6,
+   8,
+   9
+  ],
+  "motion_why": [
+   "limbs keep their length: {'upper arm': [[0.271, 1.8], [0.258, 2.5]], 'forearm': [[0.24, 3.3], [0.208, 4.7]], 'thigh': [[0.403, 3.9], [0.406, 4.2]], 'shin': [[0.4, 4.4], [0.413, 3.9]]} (should be 8 in 10 instants within 8% (middle limb), 20% (worst); "
+  ],
+  "toes": 84,
+  "toe_note": null,
+  "further": {},
+  "ball": "good",
+  "ball_ms": 26.9,
+  "ball_use": true,
+  "ball_why": [],
+  "ball_from_ankle_m": 0.389,
+  "scene": {
+   "players": 1,
+   "ball": 10,
+   "kicker_from": "the motion",
+   "views_with_camera": 5,
+   "starts_at": -0.5005,
+   "ends_at": 0.2503,
+   "ball_gaps_s": [],
+   "ankle_to_ball_at_contact": {
+    "ankle": "left",
+    "metres": 0.388
+   }
+  },
+  "seconds": 206.6,
+  "ready": 6.6,
+  "steps": {
+   "video-to-shots": {
+    "where": "workflow, local",
+    "times": 1,
+    "first_start": 6.59,
+    "last_end": 9.3,
+    "longest": 2.7,
+    "added_up": 2.7,
+    "failed": 0
+   },
+   "sheet-frames": {
+    "where": "workflow, local",
+    "times": 15,
+    "first_start": 9.29,
+    "last_end": 12.2,
+    "longest": 1.73,
+    "added_up": 20.5,
+    "failed": 0
+   },
+   "kick3d-sheets": {
+    "where": "workflow, hosted",
+    "times": 15,
+    "first_start": 10.56,
+    "last_end": 35.1,
+    "longest": 24.41,
+    "added_up": 109.7,
+    "failed": 0
+   },
+   "kick3d-contact": {
+    "where": "workflow, hosted",
+    "times": 15,
+    "first_start": 14.95,
+    "last_end": 38.9,
+    "longest": 5.79,
+    "added_up": 63.5,
+    "failed": 0
+   },
+   "kick3d-pick": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 35.06,
+    "last_end": 111.0,
+    "longest": 75.95,
+    "added_up": 76.0,
+    "failed": 0
+   },
+   "contact-frames": {
+    "where": "workflow, local",
+    "times": 10,
+    "first_start": 111.02,
+    "last_end": 113.8,
+    "longest": 2.59,
+    "added_up": 18.9,
+    "failed": 0
+   },
+   "kick3d-contact-exact": {
+    "where": "workflow, hosted",
+    "times": 10,
+    "first_start": 112.31,
+    "last_end": 158.4,
+    "longest": 45.47,
+    "added_up": 240.2,
+    "failed": 0
+   },
+   "contact-to-camera": {
+    "where": "workflow, local",
+    "times": 10,
+    "first_start": 127.88,
+    "last_end": 162.6,
+    "longest": 13.51,
+    "added_up": 61.4,
+    "failed": 0
+   },
+   "follow-camera": {
+    "where": "workflow, local",
+    "times": 5,
+    "first_start": 138.92,
+    "last_end": 147.3,
+    "longest": 1.0,
+    "added_up": 4.4,
+    "failed": 0
+   },
+   "kicker-crops": {
+    "where": "workflow, local",
+    "times": 15,
+    "first_start": 139.92,
+    "last_end": 150.7,
+    "longest": 0.06,
+    "added_up": 0.1,
+    "failed": 0
+   },
+   "kick3d-picture": {
+    "where": "workflow, hosted",
+    "times": 5,
+    "first_start": 138.92,
+    "last_end": 147.8,
+    "longest": 2.13,
+    "added_up": 7.7,
+    "failed": 0
+   },
+   "contact-toes": {
+    "where": "workflow, local",
+    "times": 5,
+    "first_start": 141.01,
+    "last_end": 147.9,
+    "longest": 0.21,
+    "added_up": 0.8,
+    "failed": 0
+   },
+   "kick3d-motion-joints": {
+    "where": "workflow, hosted",
+    "times": 15,
+    "first_start": 139.97,
+    "last_end": 151.7,
+    "longest": 2.89,
+    "added_up": 22.8,
+    "failed": 0
+   },
+   "view-to-numbers": {
+    "where": "workflow, local",
+    "times": 5,
+    "first_start": 162.63,
+    "last_end": 171.0,
+    "longest": 8.33,
+    "added_up": 25.5,
+    "failed": 0
+   },
+   "kick3d-body": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 162.63,
+    "last_end": 166.7,
+    "longest": 4.09,
+    "added_up": 4.1,
+    "failed": 0
+   },
+   "kick3d-motion-further": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 171.04,
+    "last_end": 190.6,
+    "longest": 19.61,
+    "added_up": 19.6,
+    "failed": 0
+   },
+   "ball-crops": {
+    "where": "workflow, local",
+    "times": 3,
+    "first_start": 190.66,
+    "last_end": 202.2,
+    "longest": 0.33,
+    "added_up": 0.7,
+    "failed": 0
+   },
+   "kick3d-ball-looks": {
+    "where": "workflow, hosted",
+    "times": 2,
+    "first_start": 190.99,
+    "last_end": 197.5,
+    "longest": 6.48,
+    "added_up": 12.1,
+    "failed": 0
+   },
+   "kick3d-ball": {
+    "where": "workflow, hosted",
+    "times": 3,
+    "first_start": 197.48,
+    "last_end": 206.0,
+    "longest": 2.24,
+    "added_up": 5.1,
+    "failed": 0
+   },
+   "kick3d-ball-streaks": {
+    "where": "workflow, hosted",
+    "times": 2,
+    "first_start": 199.07,
+    "last_end": 203.7,
+    "longest": 1.5,
+    "added_up": 2.8,
+    "failed": 0
+   },
+   "kick3d-combine": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 205.98,
+    "last_end": 206.6,
+    "longest": 0.64,
+    "added_up": 0.6,
+    "failed": 0
+   }
+  },
+  "definitions": {
+   "workflow, local": 9,
+   "workflow, hosted": 12
+  },
+  "requests": {
+   "workflow, local": 69,
+   "workflow, hosted": 71
+  },
+  "script_steps": 0,
+  "failed": [],
+  "error": null
+ },
+ {
+  "run": "run4",
+  "clip": "yamal",
+  "shots": 15,
+  "picked": 10,
+  "contacts_given": 10,
+  "within_2": 9,
+  "known": 10,
+  "contacts": [
+   {
+    "shot": 1,
+    "known": 734,
+    "given": 735
+   },
+   {
+    "shot": 3,
+    "known": 1832,
+    "given": 1832
+   },
+   {
+    "shot": 4,
+    "known": 2323,
+    "given": 2323
+   },
+   {
+    "shot": 5,
+    "known": 2473,
+    "given": 2487
+   },
+   {
+    "shot": 6,
+    "known": 3067,
+    "given": 3066
+   },
+   {
+    "shot": 7,
+    "known": 3252,
+    "given": 3252
+   },
+   {
+    "shot": 8,
+    "known": 3737,
+    "given": 3737
+   },
+   {
+    "shot": 9,
+    "known": 4000,
+    "given": 4002
+   },
+   {
+    "shot": 10,
+    "known": 4276,
+    "given": 4276
+   },
+   {
+    "shot": 11,
+    "known": 4739,
+    "given": 4739
+   }
+  ],
+  "cameras": {
+   "6": "learned",
+   "1": "learned",
+   "9": "learned",
+   "4": "learned",
+   "8": "learned"
+  },
+  "camera_why": {
+   "5": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "7": [
+    "only 0 markings confirmed on real paint",
+    "carried through a blurred pan, and only 2 markings at contact to confirm it"
+   ],
+   "11": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "10": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "3": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ]
+  },
+  "body": "rough",
+  "motion": "rough",
+  "instants": 46,
+  "views_used": [
+   1,
+   4,
+   6,
+   8
+  ],
+  "motion_why": [
+   "limbs keep their length: {'upper arm': [[0.265, 1.5], [0.268, 2.5]], 'forearm': [[0.228, 3.2], [0.215, 4.6]], 'thigh': [[0.408, 4.6], [0.411, 3.4]], 'shin': [[0.413, 4.4], [0.409, 5.3]]} (should be 8 in 10 instants within 8% (middle limb), 20% (worst",
+   "speed of each view is clear: [6, 8] (should be no other speed more than 1.6 times apart fits nearly as well)"
+  ],
+  "toes": 81,
+  "toe_note": null,
+  "further": {},
+  "ball": "rough",
+  "ball_ms": 28.4,
+  "ball_use": false,
+  "ball_why": [
+   "miss at contact, cm: [10.3, 3.0, 0.9] (should be 8 at most)"
+  ],
+  "ball_from_ankle_m": 0.215,
+  "scene": {
+   "players": 1,
+   "ball": 8,
+   "kicker_from": "the motion",
+   "views_with_camera": 5,
+   "starts_at": -0.5005,
+   "ends_at": 0.2503,
+   "ball_gaps_s": [],
+   "ankle_to_ball_at_contact": {
+    "ankle": "left",
+    "metres": 0.215
+   }
+  },
+  "seconds": 155.5,
+  "ready": 6.6,
+  "steps": {
+   "video-to-shots": {
+    "where": "workflow, local",
+    "times": 1,
+    "first_start": 6.64,
+    "last_end": 9.4,
+    "longest": 2.73,
+    "added_up": 2.7,
+    "failed": 0
+   },
+   "sheet-frames": {
+    "where": "workflow, local",
+    "times": 15,
+    "first_start": 9.38,
+    "last_end": 12.4,
+    "longest": 1.85,
+    "added_up": 20.8,
+    "failed": 0
+   },
+   "kick3d-sheets": {
+    "where": "workflow, hosted",
+    "times": 15,
+    "first_start": 10.61,
+    "last_end": 20.1,
+    "longest": 8.58,
+    "added_up": 94.6,
+    "failed": 0
+   },
+   "kick3d-contact": {
+    "where": "workflow, hosted",
+    "times": 15,
+    "first_start": 14.0,
+    "last_end": 30.1,
+    "longest": 11.93,
+    "added_up": 85.9,
+    "failed": 0
+   },
+   "kick3d-pick": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 20.15,
+    "last_end": 75.6,
+    "longest": 55.43,
+    "added_up": 55.4,
+    "failed": 0
+   },
+   "contact-frames": {
+    "where": "workflow, local",
+    "times": 10,
+    "first_start": 75.58,
+    "last_end": 78.4,
+    "longest": 2.63,
+    "added_up": 19.1,
+    "failed": 0
+   },
+   "kick3d-contact-exact": {
+    "where": "workflow, hosted",
+    "times": 10,
+    "first_start": 76.76,
+    "last_end": 103.1,
+    "longest": 24.89,
+    "added_up": 200.7,
+    "failed": 0
+   },
+   "contact-to-camera": {
+    "where": "workflow, local",
+    "times": 10,
+    "first_start": 91.17,
+    "last_end": 110.5,
+    "longest": 14.8,
+    "added_up": 80.8,
+    "failed": 0
+   },
+   "follow-camera": {
+    "where": "workflow, local",
+    "times": 5,
+    "first_start": 102.42,
+    "last_end": 111.3,
+    "longest": 1.03,
+    "added_up": 4.3,
+    "failed": 0
+   },
+   "kick3d-picture": {
+    "where": "workflow, hosted",
+    "times": 5,
+    "first_start": 102.4,
+    "last_end": 111.5,
+    "longest": 2.0,
+    "added_up": 8.1,
+    "failed": 0
+   },
+   "kicker-crops": {
+    "where": "workflow, local",
+    "times": 15,
+    "first_start": 104.72,
+    "last_end": 115.1,
+    "longest": 0.06,
+    "added_up": 0.1,
+    "failed": 0
+   },
+   "contact-toes": {
+    "where": "workflow, local",
+    "times": 5,
+    "first_start": 104.79,
+    "last_end": 111.7,
+    "longest": 0.21,
+    "added_up": 0.7,
+    "failed": 0
+   },
+   "kick3d-motion-joints": {
+    "where": "workflow, hosted",
+    "times": 15,
+    "first_start": 104.78,
+    "last_end": 116.3,
+    "longest": 2.6,
+    "added_up": 24.6,
+    "failed": 0
+   },
+   "view-to-numbers": {
+    "where": "workflow, local",
+    "times": 5,
+    "first_start": 116.28,
+    "last_end": 124.8,
+    "longest": 8.47,
+    "added_up": 26.0,
+    "failed": 0
+   },
+   "kick3d-body": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 116.28,
+    "last_end": 121.6,
+    "longest": 5.33,
+    "added_up": 5.3,
+    "failed": 0
+   },
+   "kick3d-motion-further": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 124.78,
+    "last_end": 138.8,
+    "longest": 14.04,
+    "added_up": 14.0,
+    "failed": 0
+   },
+   "ball-crops": {
+    "where": "workflow, local",
+    "times": 3,
+    "first_start": 138.83,
+    "last_end": 152.2,
+    "longest": 0.3,
+    "added_up": 0.7,
+    "failed": 0
+   },
+   "kick3d-ball-looks": {
+    "where": "workflow, hosted",
+    "times": 2,
+    "first_start": 139.13,
+    "last_end": 147.3,
+    "longest": 8.18,
+    "added_up": 13.7,
+    "failed": 0
+   },
+   "kick3d-ball": {
+    "where": "workflow, hosted",
+    "times": 3,
+    "first_start": 147.31,
+    "last_end": 154.7,
+    "longest": 2.04,
+    "added_up": 5.0,
+    "failed": 0
+   },
+   "kick3d-ball-streaks": {
+    "where": "workflow, hosted",
+    "times": 2,
+    "first_start": 148.84,
+    "last_end": 153.0,
+    "longest": 1.06,
+    "added_up": 2.0,
+    "failed": 0
+   },
+   "kick3d-combine": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 154.75,
+    "last_end": 155.5,
+    "longest": 0.75,
+    "added_up": 0.8,
+    "failed": 0
+   }
+  },
+  "definitions": {
+   "workflow, local": 9,
+   "workflow, hosted": 12
+  },
+  "requests": {
+   "workflow, local": 69,
+   "workflow, hosted": 71
+  },
+  "script_steps": 0,
+  "failed": [],
+  "error": null
+ },
+ {
+  "run": "run1",
+  "clip": "seriea",
+  "shots": 16,
+  "picked": 13,
+  "contacts_given": 13,
+  "within_2": 8,
+  "known": 13,
+  "contacts": [
+   {
+    "shot": 0,
+    "known": 282,
+    "given": 282
+   },
+   {
+    "shot": 2,
+    "known": 1497,
+    "given": 1498
+   },
+   {
+    "shot": 3,
+    "known": 1791,
+    "given": 1792
+   },
+   {
+    "shot": 4,
+    "known": 2029,
+    "given": 2036
+   },
+   {
+    "shot": 5,
+    "known": 2301,
+    "given": 2306
+   },
+   {
+    "shot": 6,
+    "known": 2793,
+    "given": 2793
+   },
+   {
+    "shot": 7,
+    "known": 3147,
+    "given": 3166
+   },
+   {
+    "shot": 8,
+    "known": 3602,
+    "given": 3604
+   },
+   {
+    "shot": 9,
+    "known": 4310,
+    "given": 4141
+   },
+   {
+    "shot": 10,
+    "known": 4541,
+    "given": 4555
+   },
+   {
+    "shot": 11,
+    "known": 4881,
+    "given": 4882
+   },
+   {
+    "shot": 12,
+    "known": 5555,
+    "given": 5555
+   },
+   {
+    "shot": 13,
+    "known": 5947,
+    "given": 5947
+   }
+  ],
+  "cameras": {
+   "3": "learned",
+   "6": "learned",
+   "0": "learned",
+   "2": "learned",
+   "8": "learned",
+   "9": "carried"
+  },
+  "camera_why": {
+   "4": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "12": [
+    "no camera found",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 1)"
+   ],
+   "7": [
+    "no camera found",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "13": [
+    "only 3 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "5": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "10": [
+    "only 0 markings confirmed on real paint",
+    "the camera found -83 frames away could not be followed to contact: the picture moves in a way no turn and zoom explains (3.1 px) (38 of 83 pictures followed)"
+   ],
+   "11": [
+    "only 0 markings confirmed on real paint",
+    "carried through a blurred pan, and only 2 markings at contact to confirm it"
+   ]
+  },
+  "body": "rough",
+  "motion": "rough",
+  "instants": 37,
+  "views_used": [
+   0,
+   2,
+   6
+  ],
+  "motion_why": [
+   "limbs keep their length: {'upper arm': [[0.269, 4.9], [0.281, 5.1]], 'forearm': [[0.23, 5.1], [0.212, 2.9]], 'thigh': [[0.395, 3.0], [0.365, 3.9]], 'shin': [[0.403, 1.9], [0.384, 4.4]]} (should be 8 in 10 instants within 8% (middle limb), 20% (worst)",
+   "same body as at contact: {'as named': 22, 'legs swapped': 33, 'arms swapped': 25, 'both swapped': 49} (should be within 10 cm of the one 3D body, and closest with the names as they are)"
+  ],
+  "toes": 63,
+  "toe_note": null,
+  "further": {},
+  "ball": "good",
+  "ball_ms": 17.9,
+  "ball_use": true,
+  "ball_why": [],
+  "ball_from_ankle_m": 0.142,
+  "scene": {
+   "players": 1,
+   "ball": 12,
+   "kicker_from": "the motion",
+   "views_with_camera": 6,
+   "starts_at": -0.48,
+   "ends_at": 0.24,
+   "ball_gaps_s": [],
+   "ankle_to_ball_at_contact": {
+    "ankle": "left",
+    "metres": 0.142
+   }
+  },
+  "seconds": 163.5,
+  "ready": 7.2,
+  "steps": {
+   "video-to-shots": {
+    "where": "workflow, local",
+    "times": 1,
+    "first_start": 7.17,
+    "last_end": 12.4,
+    "longest": 5.21,
+    "added_up": 5.2,
+    "failed": 0
+   },
+   "sheet-frames": {
+    "where": "workflow, local",
+    "times": 16,
+    "first_start": 12.38,
+    "last_end": 15.9,
+    "longest": 2.05,
+    "added_up": 26.7,
+    "failed": 0
+   },
+   "kick3d-sheets": {
+    "where": "workflow, hosted",
+    "times": 16,
+    "first_start": 13.97,
+    "last_end": 18.5,
+    "longest": 2.6,
+    "added_up": 32.6,
+    "failed": 0
+   },
+   "kick3d-contact": {
+    "where": "workflow, hosted",
+    "times": 16,
+    "first_start": 15.45,
+    "last_end": 50.5,
+    "longest": 35.05,
+    "added_up": 138.9,
+    "failed": 0
+   },
+   "kick3d-pick": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 18.49,
+    "last_end": 55.4,
+    "longest": 36.93,
+    "added_up": 36.9,
+    "failed": 0
+   },
+   "contact-frames": {
+    "where": "workflow, local",
+    "times": 13,
+    "first_start": 55.42,
+    "last_end": 60.5,
+    "longest": 3.29,
+    "added_up": 32.5,
+    "failed": 0
+   },
+   "kick3d-contact-exact": {
+    "where": "workflow, hosted",
+    "times": 13,
+    "first_start": 57.44,
+    "last_end": 116.6,
+    "longest": 56.13,
+    "added_up": 372.6,
+    "failed": 0
+   },
+   "contact-to-camera": {
+    "where": "workflow, local",
+    "times": 13,
+    "first_start": 77.75,
+    "last_end": 126.5,
+    "longest": 18.17,
+    "added_up": 116.1,
+    "failed": 0
+   },
+   "follow-camera": {
+    "where": "workflow, local",
+    "times": 6,
+    "first_start": 80.31,
+    "last_end": 106.4,
+    "longest": 1.37,
+    "added_up": 6.5,
+    "failed": 0
+   },
+   "kicker-crops": {
+    "where": "workflow, local",
+    "times": 18,
+    "first_start": 81.48,
+    "last_end": 109.6,
+    "longest": 0.07,
+    "added_up": 0.1,
+    "failed": 0
+   },
+   "kick3d-picture": {
+    "where": "workflow, hosted",
+    "times": 6,
+    "first_start": 80.32,
+    "last_end": 106.8,
+    "longest": 1.61,
+    "added_up": 7.6,
+    "failed": 0
+   },
+   "contact-toes": {
+    "where": "workflow, local",
+    "times": 6,
+    "first_start": 81.93,
+    "last_end": 106.9,
+    "longest": 0.23,
+    "added_up": 1.0,
+    "failed": 0
+   },
+   "kick3d-motion-joints": {
+    "where": "workflow, hosted",
+    "times": 18,
+    "first_start": 81.55,
+    "last_end": 110.4,
+    "longest": 2.48,
+    "added_up": 24.9,
+    "failed": 0
+   },
+   "view-to-numbers": {
+    "where": "workflow, local",
+    "times": 6,
+    "first_start": 126.47,
+    "last_end": 135.8,
+    "longest": 9.36,
+    "added_up": 33.2,
+    "failed": 0
+   },
+   "kick3d-body": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 126.47,
+    "last_end": 133.4,
+    "longest": 6.91,
+    "added_up": 6.9,
+    "failed": 0
+   },
+   "kick3d-motion-further": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 135.84,
+    "last_end": 149.9,
+    "longest": 14.04,
+    "added_up": 14.0,
+    "failed": 0
+   },
+   "ball-crops": {
+    "where": "workflow, local",
+    "times": 3,
+    "first_start": 149.89,
+    "last_end": 160.5,
+    "longest": 0.48,
+    "added_up": 1.1,
+    "failed": 0
+   },
+   "kick3d-ball-looks": {
+    "where": "workflow, hosted",
+    "times": 2,
+    "first_start": 150.38,
+    "last_end": 156.4,
+    "longest": 6.06,
+    "added_up": 8.6,
+    "failed": 0
+   },
+   "kick3d-ball": {
+    "where": "workflow, hosted",
+    "times": 3,
+    "first_start": 156.44,
+    "last_end": 163.0,
+    "longest": 1.4,
+    "added_up": 3.9,
+    "failed": 0
+   },
+   "kick3d-ball-streaks": {
+    "where": "workflow, hosted",
+    "times": 2,
+    "first_start": 157.87,
+    "last_end": 161.6,
+    "longest": 1.06,
+    "added_up": 2.1,
+    "failed": 0
+   },
+   "kick3d-combine": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 162.98,
+    "last_end": 163.4,
+    "longest": 0.46,
+    "added_up": 0.5,
+    "failed": 0
+   }
+  },
+  "definitions": {
+   "workflow, local": 9,
+   "workflow, hosted": 12
+  },
+  "requests": {
+   "workflow, local": 82,
+   "workflow, hosted": 80
+  },
+  "script_steps": 0,
+  "failed": [],
+  "error": null
+ },
+ {
+  "run": "run2",
+  "clip": "seriea",
+  "shots": 16,
+  "picked": 13,
+  "contacts_given": 13,
+  "within_2": 7,
+  "known": 13,
+  "contacts": [
+   {
+    "shot": 0,
+    "known": 282,
+    "given": 283
+   },
+   {
+    "shot": 2,
+    "known": 1497,
+    "given": 1499
+   },
+   {
+    "shot": 3,
+    "known": 1791,
+    "given": 1792
+   },
+   {
+    "shot": 4,
+    "known": 2029,
+    "given": 2035
+   },
+   {
+    "shot": 5,
+    "known": 2301,
+    "given": 2307
+   },
+   {
+    "shot": 6,
+    "known": 2793,
+    "given": 2793
+   },
+   {
+    "shot": 7,
+    "known": 3147,
+    "given": 3166
+   },
+   {
+    "shot": 8,
+    "known": 3602,
+    "given": 3604
+   },
+   {
+    "shot": 9,
+    "known": 4310,
+    "given": 4141
+   },
+   {
+    "shot": 10,
+    "known": 4541,
+    "given": 4584
+   },
+   {
+    "shot": 11,
+    "known": 4881,
+    "given": 4882
+   },
+   {
+    "shot": 12,
+    "known": 5555,
+    "given": 5555
+   },
+   {
+    "shot": 13,
+    "known": 5947,
+    "given": 5950
+   }
+  ],
+  "cameras": {
+   "6": "learned",
+   "8": "learned",
+   "0": "learned",
+   "3": "learned",
+   "9": "carried",
+   "2": "learned"
+  },
+  "camera_why": {
+   "4": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "7": [
+    "no camera found",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "10": [
+    "only 0 markings confirmed on real paint",
+    "the camera found -117 frames away could not be followed to contact: the background was lost 1 frames from contact (0 of 117 pictures followed)"
+   ],
+   "5": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "13": [
+    "only 3 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "12": [
+    "no camera found",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 1)"
+   ],
+   "11": [
+    "only 0 markings confirmed on real paint",
+    "carried through a blurred pan, and only 2 markings at contact to confirm it"
+   ]
+  },
+  "body": "rough",
+  "motion": "rough",
+  "instants": 37,
+  "views_used": [
+   0,
+   3,
+   8
+  ],
+  "motion_why": [
+   "limbs keep their length: {'upper arm': [[0.263, 4.0], [0.282, 3.7]], 'forearm': [[0.228, 4.0], [0.231, 3.2]], 'thigh': [[0.39, 3.1], [0.364, 1.9]], 'shin': [[0.399, 2.1], [0.379, 4.4]]} (should be 8 in 10 instants within 8% (middle limb), 20% (worst)",
+   "same body as at contact: {'as named': 12, 'legs swapped': 27, 'arms swapped': 23, 'both swapped': 46} (should be within 10 cm of the one 3D body, and closest with the names as they are)"
+  ],
+  "toes": 63,
+  "toe_note": null,
+  "further": {},
+  "ball": "good",
+  "ball_ms": 17.8,
+  "ball_use": true,
+  "ball_why": [],
+  "ball_from_ankle_m": 0.252,
+  "scene": {
+   "players": 1,
+   "ball": 12,
+   "kicker_from": "the motion",
+   "views_with_camera": 6,
+   "starts_at": -0.48,
+   "ends_at": 0.24,
+   "ball_gaps_s": [],
+   "ankle_to_ball_at_contact": {
+    "ankle": "left",
+    "metres": 0.252
+   }
+  },
+  "seconds": 161.7,
+  "ready": 8.9,
+  "steps": {
+   "video-to-shots": {
+    "where": "workflow, local",
+    "times": 1,
+    "first_start": 8.88,
+    "last_end": 14.5,
+    "longest": 5.59,
+    "added_up": 5.6,
+    "failed": 0
+   },
+   "sheet-frames": {
+    "where": "workflow, local",
+    "times": 16,
+    "first_start": 14.47,
+    "last_end": 18.1,
+    "longest": 2.11,
+    "added_up": 26.8,
+    "failed": 0
+   },
+   "kick3d-sheets": {
+    "where": "workflow, hosted",
+    "times": 16,
+    "first_start": 16.0,
+    "last_end": 23.0,
+    "longest": 5.32,
+    "added_up": 37.2,
+    "failed": 0
+   },
+   "kick3d-contact": {
+    "where": "workflow, hosted",
+    "times": 16,
+    "first_start": 17.4,
+    "last_end": 26.7,
+    "longest": 5.03,
+    "added_up": 66.2,
+    "failed": 0
+   },
+   "kick3d-pick": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 23.01,
+    "last_end": 56.0,
+    "longest": 32.95,
+    "added_up": 33.0,
+    "failed": 0
+   },
+   "contact-frames": {
+    "where": "workflow, local",
+    "times": 13,
+    "first_start": 55.96,
+    "last_end": 61.2,
+    "longest": 3.68,
+    "added_up": 35.1,
+    "failed": 0
+   },
+   "kick3d-contact-exact": {
+    "where": "workflow, hosted",
+    "times": 13,
+    "first_start": 58.57,
+    "last_end": 103.5,
+    "longest": 44.95,
+    "added_up": 306.6,
+    "failed": 0
+   },
+   "contact-to-camera": {
+    "where": "workflow, local",
+    "times": 13,
+    "first_start": 77.25,
+    "last_end": 120.3,
+    "longest": 37.27,
+    "added_up": 225.6,
+    "failed": 0
+   },
+   "follow-camera": {
+    "where": "workflow, local",
+    "times": 6,
+    "first_start": 79.42,
+    "last_end": 116.0,
+    "longest": 2.21,
+    "added_up": 8.5,
+    "failed": 0
+   },
+   "kicker-crops": {
+    "where": "workflow, local",
+    "times": 18,
+    "first_start": 80.35,
+    "last_end": 120.4,
+    "longest": 0.06,
+    "added_up": 0.1,
+    "failed": 0
+   },
+   "kick3d-picture": {
+    "where": "workflow, hosted",
+    "times": 6,
+    "first_start": 79.43,
+    "last_end": 116.4,
+    "longest": 1.43,
+    "added_up": 7.0,
+    "failed": 0
+   },
+   "contact-toes": {
+    "where": "workflow, local",
+    "times": 6,
+    "first_start": 80.51,
+    "last_end": 116.5,
+    "longest": 0.2,
+    "added_up": 1.0,
+    "failed": 0
+   },
+   "kick3d-motion-joints": {
+    "where": "workflow, hosted",
+    "times": 18,
+    "first_start": 80.41,
+    "last_end": 121.3,
+    "longest": 3.17,
+    "added_up": 25.4,
+    "failed": 0
+   },
+   "view-to-numbers": {
+    "where": "workflow, local",
+    "times": 6,
+    "first_start": 121.29,
+    "last_end": 132.4,
+    "longest": 11.07,
+    "added_up": 38.8,
+    "failed": 0
+   },
+   "kick3d-body": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 121.29,
+    "last_end": 128.0,
+    "longest": 6.74,
+    "added_up": 6.7,
+    "failed": 0
+   },
+   "kick3d-motion-further": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 132.41,
+    "last_end": 144.9,
+    "longest": 12.46,
+    "added_up": 12.5,
+    "failed": 0
+   },
+   "ball-crops": {
+    "where": "workflow, local",
+    "times": 3,
+    "first_start": 144.88,
+    "last_end": 159.3,
+    "longest": 0.71,
+    "added_up": 1.5,
+    "failed": 0
+   },
+   "kick3d-ball-looks": {
+    "where": "workflow, hosted",
+    "times": 2,
+    "first_start": 145.59,
+    "last_end": 154.2,
+    "longest": 8.65,
+    "added_up": 13.4,
+    "failed": 0
+   },
+   "kick3d-ball": {
+    "where": "workflow, hosted",
+    "times": 3,
+    "first_start": 154.24,
+    "last_end": 161.4,
+    "longest": 2.24,
+    "added_up": 4.5,
+    "failed": 0
+   },
+   "kick3d-ball-streaks": {
+    "where": "workflow, hosted",
+    "times": 2,
+    "first_start": 156.88,
+    "last_end": 160.3,
+    "longest": 0.94,
+    "added_up": 1.7,
+    "failed": 0
+   },
+   "kick3d-combine": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 161.38,
+    "last_end": 161.7,
+    "longest": 0.35,
+    "added_up": 0.3,
+    "failed": 0
+   }
+  },
+  "definitions": {
+   "workflow, local": 9,
+   "workflow, hosted": 12
+  },
+  "requests": {
+   "workflow, local": 82,
+   "workflow, hosted": 80
+  },
+  "script_steps": 0,
+  "failed": [],
+  "error": null
+ },
+ {
+  "run": "run3",
+  "clip": "seriea",
+  "shots": 16,
+  "picked": 13,
+  "contacts_given": 12,
+  "within_2": 7,
+  "known": 13,
+  "contacts": [
+   {
+    "shot": 0,
+    "known": 282,
+    "given": 283
+   },
+   {
+    "shot": 2,
+    "known": 1497,
+    "given": null
+   },
+   {
+    "shot": 3,
+    "known": 1791,
+    "given": 1792
+   },
+   {
+    "shot": 4,
+    "known": 2029,
+    "given": 2035
+   },
+   {
+    "shot": 5,
+    "known": 2301,
+    "given": 2302
+   },
+   {
+    "shot": 6,
+    "known": 2793,
+    "given": 2793
+   },
+   {
+    "shot": 7,
+    "known": 3147,
+    "given": 3166
+   },
+   {
+    "shot": 8,
+    "known": 3602,
+    "given": 3604
+   },
+   {
+    "shot": 9,
+    "known": 4310,
+    "given": 4141
+   },
+   {
+    "shot": 10,
+    "known": 4541,
+    "given": 4554
+   },
+   {
+    "shot": 11,
+    "known": 4881,
+    "given": 4882
+   },
+   {
+    "shot": 12,
+    "known": 5555,
+    "given": 5555
+   },
+   {
+    "shot": 13,
+    "known": 5947,
+    "given": 5951
+   }
+  ],
+  "cameras": {
+   "3": "learned",
+   "8": "learned",
+   "6": "learned",
+   "0": "learned",
+   "9": "carried"
+  },
+  "camera_why": {
+   "7": [
+    "no camera found",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "2": [
+    "no contact frame"
+   ],
+   "4": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "13": [
+    "only 3 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "10": [
+    "no camera found",
+    "the camera found -83 frames away could not be followed to contact: the picture moves in a way no turn and zoom explains (3.1 px) (39 of 83 pictures followed)"
+   ],
+   "12": [
+    "no camera found",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 1)"
+   ],
+   "5": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "11": [
+    "only 0 markings confirmed on real paint",
+    "carried through a blurred pan, and only 2 markings at contact to confirm it"
+   ]
+  },
+  "body": "rough",
+  "motion": "rough",
+  "instants": 37,
+  "views_used": [
+   0,
+   3,
+   8
+  ],
+  "motion_why": [
+   "limbs keep their length: {'upper arm': [[0.255, 3.9], [0.267, 4.4]], 'forearm': [[0.232, 3.8], [0.212, 3.7]], 'thigh': [[0.393, 3.4], [0.367, 2.2]], 'shin': [[0.402, 1.8], [0.378, 4.3]]} (should be 8 in 10 instants within 8% (middle limb), 20% (worst"
+  ],
+  "toes": 72,
+  "toe_note": null,
+  "further": {},
+  "ball": "good",
+  "ball_ms": 17.8,
+  "ball_use": true,
+  "ball_why": [],
+  "ball_from_ankle_m": 0.25,
+  "scene": {
+   "players": 1,
+   "ball": 12,
+   "kicker_from": "the motion",
+   "views_with_camera": 5,
+   "starts_at": -0.48,
+   "ends_at": 0.24,
+   "ball_gaps_s": [],
+   "ankle_to_ball_at_contact": {
+    "ankle": "left",
+    "metres": 0.251
+   }
+  },
+  "seconds": 142.9,
+  "ready": 6.6,
+  "steps": {
+   "video-to-shots": {
+    "where": "workflow, local",
+    "times": 1,
+    "first_start": 6.59,
+    "last_end": 11.8,
+    "longest": 5.22,
+    "added_up": 5.2,
+    "failed": 0
+   },
+   "sheet-frames": {
+    "where": "workflow, local",
+    "times": 16,
+    "first_start": 11.81,
+    "last_end": 16.0,
+    "longest": 2.28,
+    "added_up": 30.6,
+    "failed": 0
+   },
+   "kick3d-sheets": {
+    "where": "workflow, hosted",
+    "times": 16,
+    "first_start": 13.53,
+    "last_end": 23.3,
+    "longest": 9.58,
+    "added_up": 94.1,
+    "failed": 0
+   },
+   "kick3d-contact": {
+    "where": "workflow, hosted",
+    "times": 16,
+    "first_start": 16.49,
+    "last_end": 33.4,
+    "longest": 12.21,
+    "added_up": 89.3,
+    "failed": 0
+   },
+   "kick3d-pick": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 23.34,
+    "last_end": 60.0,
+    "longest": 36.7,
+    "added_up": 36.7,
+    "failed": 0
+   },
+   "contact-frames": {
+    "where": "workflow, local",
+    "times": 13,
+    "first_start": 60.04,
+    "last_end": 64.0,
+    "longest": 2.65,
+    "added_up": 25.2,
+    "failed": 0
+   },
+   "kick3d-contact-exact": {
+    "where": "workflow, hosted",
+    "times": 13,
+    "first_start": 61.8,
+    "last_end": 103.5,
+    "longest": 41.49,
+    "added_up": 303.4,
+    "failed": 0
+   },
+   "contact-to-camera": {
+    "where": "workflow, local",
+    "times": 12,
+    "first_start": 76.99,
+    "last_end": 111.0,
+    "longest": 24.34,
+    "added_up": 117.1,
+    "failed": 0
+   },
+   "follow-camera": {
+    "where": "workflow, local",
+    "times": 5,
+    "first_start": 79.04,
+    "last_end": 107.4,
+    "longest": 1.6,
+    "added_up": 5.2,
+    "failed": 0
+   },
+   "kicker-crops": {
+    "where": "workflow, local",
+    "times": 15,
+    "first_start": 79.71,
+    "last_end": 110.4,
+    "longest": 0.05,
+    "added_up": 0.1,
+    "failed": 0
+   },
+   "kick3d-picture": {
+    "where": "workflow, hosted",
+    "times": 5,
+    "first_start": 79.04,
+    "last_end": 110.0,
+    "longest": 3.43,
+    "added_up": 9.1,
+    "failed": 0
+   },
+   "contact-toes": {
+    "where": "workflow, local",
+    "times": 5,
+    "first_start": 80.49,
+    "last_end": 110.2,
+    "longest": 0.21,
+    "added_up": 1.0,
+    "failed": 0
+   },
+   "kick3d-motion-joints": {
+    "where": "workflow, hosted",
+    "times": 15,
+    "first_start": 79.75,
+    "last_end": 111.5,
+    "longest": 2.16,
+    "added_up": 19.9,
+    "failed": 0
+   },
+   "view-to-numbers": {
+    "where": "workflow, local",
+    "times": 5,
+    "first_start": 111.48,
+    "last_end": 119.4,
+    "longest": 7.88,
+    "added_up": 24.1,
+    "failed": 0
+   },
+   "kick3d-body": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 111.48,
+    "last_end": 114.8,
+    "longest": 3.28,
+    "added_up": 3.3,
+    "failed": 0
+   },
+   "kick3d-motion-further": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 119.38,
+    "last_end": 130.6,
+    "longest": 11.23,
+    "added_up": 11.2,
+    "failed": 0
+   },
+   "ball-crops": {
+    "where": "workflow, local",
+    "times": 3,
+    "first_start": 130.62,
+    "last_end": 140.1,
+    "longest": 0.39,
+    "added_up": 1.0,
+    "failed": 0
+   },
+   "kick3d-ball-looks": {
+    "where": "workflow, hosted",
+    "times": 2,
+    "first_start": 131.01,
+    "last_end": 136.3,
+    "longest": 5.34,
+    "added_up": 7.6,
+    "failed": 0
+   },
+   "kick3d-ball": {
+    "where": "workflow, hosted",
+    "times": 3,
+    "first_start": 136.36,
+    "last_end": 142.4,
+    "longest": 1.43,
+    "added_up": 3.7,
+    "failed": 0
+   },
+   "kick3d-ball-streaks": {
+    "where": "workflow, hosted",
+    "times": 2,
+    "first_start": 137.74,
+    "last_end": 141.0,
+    "longest": 0.9,
+    "added_up": 1.7,
+    "failed": 0
+   },
+   "kick3d-combine": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 142.41,
+    "last_end": 142.9,
+    "longest": 0.51,
+    "added_up": 0.5,
+    "failed": 0
+   }
+  },
+  "definitions": {
+   "workflow, local": 9,
+   "workflow, hosted": 12
+  },
+  "requests": {
+   "workflow, local": 75,
+   "workflow, hosted": 76
+  },
+  "script_steps": 0,
+  "failed": [],
+  "error": null
+ },
+ {
+  "run": "run4",
+  "clip": "seriea",
+  "shots": 16,
+  "picked": 13,
+  "contacts_given": 10,
+  "within_2": 7,
+  "known": 13,
+  "contacts": [
+   {
+    "shot": 0,
+    "known": 282,
+    "given": 282
+   },
+   {
+    "shot": 2,
+    "known": 1497,
+    "given": null
+   },
+   {
+    "shot": 3,
+    "known": 1791,
+    "given": 1792
+   },
+   {
+    "shot": 4,
+    "known": 2029,
+    "given": 2035
+   },
+   {
+    "shot": 5,
+    "known": 2301,
+    "given": null
+   },
+   {
+    "shot": 6,
+    "known": 2793,
+    "given": 2795
+   },
+   {
+    "shot": 7,
+    "known": 3147,
+    "given": 3148
+   },
+   {
+    "shot": 8,
+    "known": 3602,
+    "given": 3604
+   },
+   {
+    "shot": 9,
+    "known": 4310,
+    "given": 4141
+   },
+   {
+    "shot": 10,
+    "known": 4541,
+    "given": 4554
+   },
+   {
+    "shot": 11,
+    "known": 4881,
+    "given": 4882
+   },
+   {
+    "shot": 12,
+    "known": 5555,
+    "given": 5555
+   },
+   {
+    "shot": 13,
+    "known": 5947,
+    "given": null
+   }
+  ],
+  "cameras": {
+   "3": "learned",
+   "0": "learned",
+   "6": "learned",
+   "9": "carried",
+   "8": "learned"
+  },
+  "camera_why": {
+   "7": [
+    "no camera found",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "2": [
+    "no contact frame"
+   ],
+   "5": [
+    "no contact frame"
+   ],
+   "13": [
+    "no contact frame"
+   ],
+   "4": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "12": [
+    "no camera found",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 1)"
+   ],
+   "10": [
+    "no camera found",
+    "the camera found -83 frames away could not be followed to contact: the picture moves in a way no turn and zoom explains (3.1 px) (39 of 83 pictures followed)"
+   ],
+   "11": [
+    "only 0 markings confirmed on real paint",
+    "carried through a blurred pan, and only 2 markings at contact to confirm it"
+   ]
+  },
+  "body": "rough",
+  "motion": "rough",
+  "instants": 34,
+  "views_used": [
+   0,
+   8
+  ],
+  "motion_why": [
+   "views at each instant: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2] (should be 3 or more at 7 in 10 instants)",
+   "limbs keep their length: {'upper arm': [[0.276, 5.1], [0.253, 6.8]], 'forearm': [[0.223, 12.9], [0.233, 7.8]], 'thigh': [[0.378, 7.3], [0.396, 4.7]], 'shin': [[0.397, 5.5], [0.414, 5.6]]} (should be 8 in 10 instants within 8% (middle limb), 20% (wors",
+   "same body as at contact: {'as named': 52, 'legs swapped': 56, 'arms swapped': 61, 'both swapped': 59} (should be within 10 cm of the one 3D body, and closest with the names as they are)"
+  ],
+  "toes": 49,
+  "toe_note": null,
+  "further": {},
+  "ball": "rough",
+  "ball_ms": 17.8,
+  "ball_use": false,
+  "ball_why": [
+   "views at contact: 2 (should be 3 or more)",
+   "ball not in the grass, m: -0.0 (should be centre at 0.03 or higher)"
+  ],
+  "ball_from_ankle_m": 0.214,
+  "scene": {
+   "players": 1,
+   "ball": 11,
+   "kicker_from": "the motion",
+   "views_with_camera": 5,
+   "starts_at": -0.44,
+   "ends_at": 0.22,
+   "ball_gaps_s": [],
+   "ankle_to_ball_at_contact": {
+    "ankle": "left",
+    "metres": 0.214
+   }
+  },
+  "seconds": 137.0,
+  "ready": 6.7,
+  "steps": {
+   "video-to-shots": {
+    "where": "workflow, local",
+    "times": 1,
+    "first_start": 6.66,
+    "last_end": 11.9,
+    "longest": 5.29,
+    "added_up": 5.3,
+    "failed": 0
+   },
+   "sheet-frames": {
+    "where": "workflow, local",
+    "times": 16,
+    "first_start": 11.95,
+    "last_end": 16.2,
+    "longest": 2.37,
+    "added_up": 31.4,
+    "failed": 0
+   },
+   "kick3d-sheets": {
+    "where": "workflow, hosted",
+    "times": 16,
+    "first_start": 13.68,
+    "last_end": 21.8,
+    "longest": 6.86,
+    "added_up": 81.9,
+    "failed": 0
+   },
+   "kick3d-contact": {
+    "where": "workflow, hosted",
+    "times": 16,
+    "first_start": 16.5,
+    "last_end": 27.5,
+    "longest": 6.65,
+    "added_up": 71.1,
+    "failed": 0
+   },
+   "kick3d-pick": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 21.8,
+    "last_end": 57.4,
+    "longest": 35.59,
+    "added_up": 35.6,
+    "failed": 0
+   },
+   "contact-frames": {
+    "where": "workflow, local",
+    "times": 13,
+    "first_start": 57.39,
+    "last_end": 61.3,
+    "longest": 2.71,
+    "added_up": 25.1,
+    "failed": 0
+   },
+   "kick3d-contact-exact": {
+    "where": "workflow, hosted",
+    "times": 13,
+    "first_start": 58.99,
+    "last_end": 85.7,
+    "longest": 24.4,
+    "added_up": 269.9,
+    "failed": 0
+   },
+   "contact-to-camera": {
+    "where": "workflow, local",
+    "times": 10,
+    "first_start": 73.94,
+    "last_end": 103.4,
+    "longest": 21.88,
+    "added_up": 108.1,
+    "failed": 0
+   },
+   "follow-camera": {
+    "where": "workflow, local",
+    "times": 5,
+    "first_start": 80.21,
+    "last_end": 94.1,
+    "longest": 1.53,
+    "added_up": 6.4,
+    "failed": 0
+   },
+   "kicker-crops": {
+    "where": "workflow, local",
+    "times": 15,
+    "first_start": 81.05,
+    "last_end": 98.4,
+    "longest": 0.05,
+    "added_up": 0.1,
+    "failed": 0
+   },
+   "kick3d-picture": {
+    "where": "workflow, hosted",
+    "times": 5,
+    "first_start": 80.21,
+    "last_end": 94.0,
+    "longest": 1.82,
+    "added_up": 6.5,
+    "failed": 0
+   },
+   "contact-toes": {
+    "where": "workflow, local",
+    "times": 5,
+    "first_start": 82.03,
+    "last_end": 94.2,
+    "longest": 0.22,
+    "added_up": 1.0,
+    "failed": 0
+   },
+   "kick3d-motion-joints": {
+    "where": "workflow, hosted",
+    "times": 15,
+    "first_start": 81.1,
+    "last_end": 99.3,
+    "longest": 2.9,
+    "added_up": 22.4,
+    "failed": 0
+   },
+   "view-to-numbers": {
+    "where": "workflow, local",
+    "times": 5,
+    "first_start": 103.45,
+    "last_end": 111.1,
+    "longest": 7.61,
+    "added_up": 23.3,
+    "failed": 0
+   },
+   "kick3d-body": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 103.45,
+    "last_end": 107.5,
+    "longest": 4.07,
+    "added_up": 4.1,
+    "failed": 0
+   },
+   "kick3d-motion-further": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 111.11,
+    "last_end": 123.9,
+    "longest": 12.79,
+    "added_up": 12.8,
+    "failed": 0
+   },
+   "ball-crops": {
+    "where": "workflow, local",
+    "times": 3,
+    "first_start": 123.91,
+    "last_end": 134.0,
+    "longest": 0.32,
+    "added_up": 0.8,
+    "failed": 0
+   },
+   "kick3d-ball-looks": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 124.23,
+    "last_end": 128.9,
+    "longest": 4.68,
+    "added_up": 4.7,
+    "failed": 0
+   },
+   "kick3d-ball": {
+    "where": "workflow, hosted",
+    "times": 3,
+    "first_start": 128.92,
+    "last_end": 136.4,
+    "longest": 1.74,
+    "added_up": 4.7,
+    "failed": 0
+   },
+   "kick3d-ball-streaks": {
+    "where": "workflow, hosted",
+    "times": 2,
+    "first_start": 130.93,
+    "last_end": 135.1,
+    "longest": 1.16,
+    "added_up": 2.3,
+    "failed": 0
+   },
+   "kick3d-combine": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 136.43,
+    "last_end": 137.0,
+    "longest": 0.58,
+    "added_up": 0.6,
+    "failed": 0
+   }
+  },
+  "definitions": {
+   "workflow, local": 9,
+   "workflow, hosted": 12
+  },
+  "requests": {
+   "workflow, local": 73,
+   "workflow, hosted": 75
+  },
+  "script_steps": 0,
+  "failed": [],
+  "error": null
+ },
+ {
+  "run": "run1",
+  "clip": "bellingham",
+  "shots": 13,
+  "picked": 11,
+  "contacts_given": 11,
+  "within_2": 4,
+  "known": 10,
+  "contacts": [
+   {
+    "shot": 1,
+    "known": 661,
+    "given": 646
+   },
+   {
+    "shot": 2,
+    "known": 944,
+    "given": 945
+   },
+   {
+    "shot": 4,
+    "known": 1400,
+    "given": 1385
+   },
+   {
+    "shot": 5,
+    "known": 1895,
+    "given": 1884
+   },
+   {
+    "shot": 6,
+    "known": 2100,
+    "given": 2102
+   },
+   {
+    "shot": 7,
+    "known": 2312,
+    "given": 2300
+   },
+   {
+    "shot": 8,
+    "known": 2562,
+    "given": 2516
+   },
+   {
+    "shot": 9,
+    "known": 2896,
+    "given": 2881
+   },
+   {
+    "shot": 10,
+    "known": 3385,
+    "given": 3385
+   },
+   {
+    "shot": 11,
+    "known": 3683,
+    "given": 3683
+   }
+  ],
+  "cameras": {
+   "4": "learned",
+   "7": "carried",
+   "2": "learned",
+   "1": "learned",
+   "10": "carried",
+   "3": "learned"
+  },
+  "camera_why": {
+   "6": [
+    "only 0 markings confirmed on real paint",
+    "the camera found +40 frames away could not be followed to contact: the background was lost 7 frames from contact (6 of 40 pictures followed)"
+   ],
+   "11": [
+    "no camera found",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "5": [
+    "only 4 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "8": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "9": [
+    "goal frame 69% matched",
+    "too few constraints: position known only to 23% of the distance",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 1)"
+   ]
+  },
+  "body": "rough",
+  "motion": "rough",
+  "instants": 45,
+  "views_used": [
+   1,
+   2,
+   4,
+   7,
+   10
+  ],
+  "motion_why": [
+   "limbs keep their length: {'upper arm': [[0.296, 2.0], [0.277, 2.1]], 'forearm': [[0.258, 3.9], [0.245, 4.7]], 'thigh': [[0.477, 4.9], [0.407, 3.5]], 'shin': [[0.43, 4.1], [0.435, 3.0]]} (should be 8 in 10 instants within 8% (middle limb), 20% (worst)",
+   "knees or ankles are lost where a view changes left and right, the legs may change places there: [[-0.27, -0.22]]"
+  ],
+  "toes": 73,
+  "toe_note": null,
+  "further": {},
+  "ball": "rough",
+  "ball_ms": 16.9,
+  "ball_use": false,
+  "ball_why": [
+   "miss at contact, cm: [8.7, 6.2, 10.5, 1.5] (should be 8 at most)"
+  ],
+  "ball_from_ankle_m": 0.228,
+  "scene": {
+   "players": 1,
+   "ball": 13,
+   "kicker_from": "the motion",
+   "views_with_camera": 6,
+   "starts_at": -0.4838,
+   "ends_at": 0.2503,
+   "ball_gaps_s": [],
+   "ankle_to_ball_at_contact": {
+    "ankle": "right",
+    "metres": 0.228
+   }
+  },
+  "seconds": 160.9,
+  "ready": 6.6,
+  "steps": {
+   "video-to-shots": {
+    "where": "workflow, local",
+    "times": 1,
+    "first_start": 6.62,
+    "last_end": 8.7,
+    "longest": 2.12,
+    "added_up": 2.1,
+    "failed": 0
+   },
+   "sheet-frames": {
+    "where": "workflow, local",
+    "times": 13,
+    "first_start": 8.74,
+    "last_end": 11.1,
+    "longest": 1.63,
+    "added_up": 15.2,
+    "failed": 0
+   },
+   "kick3d-sheets": {
+    "where": "workflow, hosted",
+    "times": 13,
+    "first_start": 9.89,
+    "last_end": 14.7,
+    "longest": 4.65,
+    "added_up": 41.5,
+    "failed": 0
+   },
+   "kick3d-contact": {
+    "where": "workflow, hosted",
+    "times": 13,
+    "first_start": 12.79,
+    "last_end": 21.2,
+    "longest": 7.53,
+    "added_up": 68.2,
+    "failed": 0
+   },
+   "kick3d-pick": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 14.75,
+    "last_end": 40.5,
+    "longest": 25.77,
+    "added_up": 25.8,
+    "failed": 0
+   },
+   "contact-frames": {
+    "where": "workflow, local",
+    "times": 11,
+    "first_start": 40.52,
+    "last_end": 46.6,
+    "longest": 4.48,
+    "added_up": 34.3,
+    "failed": 0
+   },
+   "kick3d-contact-exact": {
+    "where": "workflow, hosted",
+    "times": 11,
+    "first_start": 41.96,
+    "last_end": 81.3,
+    "longest": 36.26,
+    "added_up": 235.5,
+    "failed": 0
+   },
+   "contact-to-camera": {
+    "where": "workflow, local",
+    "times": 11,
+    "first_start": 58.03,
+    "last_end": 84.8,
+    "longest": 20.12,
+    "added_up": 102.3,
+    "failed": 0
+   },
+   "kick3d-picture": {
+    "where": "workflow, hosted",
+    "times": 6,
+    "first_start": 67.3,
+    "last_end": 85.8,
+    "longest": 1.83,
+    "added_up": 8.2,
+    "failed": 0
+   },
+   "follow-camera": {
+    "where": "workflow, local",
+    "times": 6,
+    "first_start": 67.3,
+    "last_end": 85.5,
+    "longest": 1.84,
+    "added_up": 8.0,
+    "failed": 0
+   },
+   "contact-toes": {
+    "where": "workflow, local",
+    "times": 6,
+    "first_start": 70.15,
+    "last_end": 86.0,
+    "longest": 0.23,
+    "added_up": 1.1,
+    "failed": 0
+   },
+   "kicker-crops": {
+    "where": "workflow, local",
+    "times": 18,
+    "first_start": 70.37,
+    "last_end": 88.7,
+    "longest": 0.07,
+    "added_up": 0.1,
+    "failed": 0
+   },
+   "kick3d-motion-joints": {
+    "where": "workflow, hosted",
+    "times": 18,
+    "first_start": 70.44,
+    "last_end": 89.4,
+    "longest": 2.32,
+    "added_up": 26.0,
+    "failed": 0
+   },
+   "view-to-numbers": {
+    "where": "workflow, local",
+    "times": 6,
+    "first_start": 89.44,
+    "last_end": 103.7,
+    "longest": 14.1,
+    "added_up": 51.3,
+    "failed": 0
+   },
+   "kick3d-body": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 89.44,
+    "last_end": 96.7,
+    "longest": 7.29,
+    "added_up": 7.3,
+    "failed": 0
+   },
+   "kick3d-motion-further": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 103.69,
+    "last_end": 135.6,
+    "longest": 31.93,
+    "added_up": 31.9,
+    "failed": 0
+   },
+   "ball-crops": {
+    "where": "workflow, local",
+    "times": 3,
+    "first_start": 135.63,
+    "last_end": 153.0,
+    "longest": 1.15,
+    "added_up": 2.1,
+    "failed": 0
+   },
+   "kick3d-ball-looks": {
+    "where": "workflow, hosted",
+    "times": 3,
+    "first_start": 136.17,
+    "last_end": 144.2,
+    "longest": 8.07,
+    "added_up": 16.9,
+    "failed": 0
+   },
+   "kick3d-ball": {
+    "where": "workflow, hosted",
+    "times": 3,
+    "first_start": 144.24,
+    "last_end": 160.3,
+    "longest": 4.61,
+    "added_up": 9.0,
+    "failed": 0
+   },
+   "kick3d-ball-streaks": {
+    "where": "workflow, hosted",
+    "times": 2,
+    "first_start": 146.41,
+    "last_end": 155.7,
+    "longest": 2.69,
+    "added_up": 5.4,
+    "failed": 0
+   },
+   "kick3d-combine": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 160.33,
+    "last_end": 160.9,
+    "longest": 0.58,
+    "added_up": 0.6,
+    "failed": 0
+   }
+  },
+  "definitions": {
+   "workflow, local": 9,
+   "workflow, hosted": 12
+  },
+  "requests": {
+   "workflow, local": 75,
+   "workflow, hosted": 73
+  },
+  "script_steps": 0,
+  "failed": [],
+  "error": null
+ },
+ {
+  "run": "run2",
+  "clip": "bellingham",
+  "shots": 13,
+  "picked": 11,
+  "contacts_given": 11,
+  "within_2": 4,
+  "known": 10,
+  "contacts": [
+   {
+    "shot": 1,
+    "known": 661,
+    "given": 646
+   },
+   {
+    "shot": 2,
+    "known": 944,
+    "given": 945
+   },
+   {
+    "shot": 4,
+    "known": 1400,
+    "given": 1384
+   },
+   {
+    "shot": 5,
+    "known": 1895,
+    "given": 1883
+   },
+   {
+    "shot": 6,
+    "known": 2100,
+    "given": 2102
+   },
+   {
+    "shot": 7,
+    "known": 2312,
+    "given": 2300
+   },
+   {
+    "shot": 8,
+    "known": 2562,
+    "given": 2488
+   },
+   {
+    "shot": 9,
+    "known": 2896,
+    "given": 2881
+   },
+   {
+    "shot": 10,
+    "known": 3385,
+    "given": 3385
+   },
+   {
+    "shot": 11,
+    "known": 3683,
+    "given": 3683
+   }
+  ],
+  "cameras": {
+   "4": "learned",
+   "3": "learned",
+   "7": "carried",
+   "1": "learned",
+   "10": "carried",
+   "2": "learned"
+  },
+  "camera_why": {
+   "6": [
+    "only 0 markings confirmed on real paint",
+    "the camera found +40 frames away could not be followed to contact: the background was lost 7 frames from contact (6 of 40 pictures followed)"
+   ],
+   "8": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "11": [
+    "no camera found",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "5": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "9": [
+    "goal frame 69% matched",
+    "too few constraints: position known only to 23% of the distance",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 1)"
+   ]
+  },
+  "body": "rough",
+  "motion": "rough",
+  "instants": 45,
+  "views_used": [
+   1,
+   2,
+   4,
+   7,
+   10
+  ],
+  "motion_why": [
+   "limbs keep their length: {'upper arm': [[0.295, 2.8], [0.283, 2.8]], 'forearm': [[0.261, 3.1], [0.231, 4.5]], 'thigh': [[0.478, 5.1], [0.416, 3.8]], 'shin': [[0.419, 3.9], [0.44, 2.4]]} (should be 8 in 10 instants within 8% (middle limb), 20% (worst)",
+   "speed of each view is clear: [7] (should be no other speed more than 1.6 times apart fits nearly as well)"
+  ],
+  "toes": 75,
+  "toe_note": null,
+  "further": {},
+  "ball": "good",
+  "ball_ms": 16.9,
+  "ball_use": true,
+  "ball_why": [],
+  "ball_from_ankle_m": 0.29,
+  "scene": {
+   "players": 1,
+   "ball": 13,
+   "kicker_from": "the motion",
+   "views_with_camera": 6,
+   "starts_at": -0.4838,
+   "ends_at": 0.2503,
+   "ball_gaps_s": [],
+   "ankle_to_ball_at_contact": {
+    "ankle": "right",
+    "metres": 0.289
+   }
+  },
+  "seconds": 172.5,
+  "ready": 10.0,
+  "steps": {
+   "video-to-shots": {
+    "where": "workflow, local",
+    "times": 1,
+    "first_start": 9.95,
+    "last_end": 13.9,
+    "longest": 3.96,
+    "added_up": 4.0,
+    "failed": 0
+   },
+   "sheet-frames": {
+    "where": "workflow, local",
+    "times": 13,
+    "first_start": 13.91,
+    "last_end": 16.8,
+    "longest": 2.13,
+    "added_up": 18.8,
+    "failed": 0
+   },
+   "kick3d-sheets": {
+    "where": "workflow, hosted",
+    "times": 13,
+    "first_start": 15.34,
+    "last_end": 19.9,
+    "longest": 3.32,
+    "added_up": 37.5,
+    "failed": 0
+   },
+   "kick3d-contact": {
+    "where": "workflow, hosted",
+    "times": 13,
+    "first_start": 18.02,
+    "last_end": 32.7,
+    "longest": 13.17,
+    "added_up": 71.9,
+    "failed": 0
+   },
+   "kick3d-pick": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 19.95,
+    "last_end": 47.0,
+    "longest": 27.03,
+    "added_up": 27.0,
+    "failed": 0
+   },
+   "contact-frames": {
+    "where": "workflow, local",
+    "times": 11,
+    "first_start": 46.98,
+    "last_end": 52.3,
+    "longest": 4.37,
+    "added_up": 32.5,
+    "failed": 0
+   },
+   "kick3d-contact-exact": {
+    "where": "workflow, hosted",
+    "times": 11,
+    "first_start": 48.43,
+    "last_end": 97.3,
+    "longest": 47.06,
+    "added_up": 240.9,
+    "failed": 0
+   },
+   "contact-to-camera": {
+    "where": "workflow, local",
+    "times": 11,
+    "first_start": 65.84,
+    "last_end": 99.3,
+    "longest": 22.17,
+    "added_up": 122.8,
+    "failed": 0
+   },
+   "kick3d-picture": {
+    "where": "workflow, hosted",
+    "times": 6,
+    "first_start": 73.37,
+    "last_end": 101.4,
+    "longest": 2.11,
+    "added_up": 8.5,
+    "failed": 0
+   },
+   "follow-camera": {
+    "where": "workflow, local",
+    "times": 6,
+    "first_start": 73.36,
+    "last_end": 100.0,
+    "longest": 1.67,
+    "added_up": 7.1,
+    "failed": 0
+   },
+   "contact-toes": {
+    "where": "workflow, local",
+    "times": 6,
+    "first_start": 74.63,
+    "last_end": 101.6,
+    "longest": 0.31,
+    "added_up": 1.2,
+    "failed": 0
+   },
+   "kicker-crops": {
+    "where": "workflow, local",
+    "times": 18,
+    "first_start": 74.95,
+    "last_end": 103.4,
+    "longest": 0.07,
+    "added_up": 0.1,
+    "failed": 0
+   },
+   "kick3d-motion-joints": {
+    "where": "workflow, hosted",
+    "times": 18,
+    "first_start": 75.02,
+    "last_end": 104.8,
+    "longest": 2.18,
+    "added_up": 26.5,
+    "failed": 0
+   },
+   "view-to-numbers": {
+    "where": "workflow, local",
+    "times": 6,
+    "first_start": 104.83,
+    "last_end": 115.6,
+    "longest": 10.75,
+    "added_up": 37.8,
+    "failed": 0
+   },
+   "kick3d-body": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 104.83,
+    "last_end": 111.4,
+    "longest": 6.6,
+    "added_up": 6.6,
+    "failed": 0
+   },
+   "kick3d-motion-further": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 115.59,
+    "last_end": 148.7,
+    "longest": 33.1,
+    "added_up": 33.1,
+    "failed": 0
+   },
+   "ball-crops": {
+    "where": "workflow, local",
+    "times": 3,
+    "first_start": 148.69,
+    "last_end": 166.0,
+    "longest": 0.53,
+    "added_up": 1.3,
+    "failed": 0
+   },
+   "kick3d-ball-looks": {
+    "where": "workflow, hosted",
+    "times": 3,
+    "first_start": 149.22,
+    "last_end": 156.4,
+    "longest": 7.22,
+    "added_up": 16.4,
+    "failed": 0
+   },
+   "kick3d-ball": {
+    "where": "workflow, hosted",
+    "times": 3,
+    "first_start": 156.44,
+    "last_end": 171.7,
+    "longest": 3.89,
+    "added_up": 7.7,
+    "failed": 0
+   },
+   "kick3d-ball-streaks": {
+    "where": "workflow, hosted",
+    "times": 2,
+    "first_start": 158.22,
+    "last_end": 169.2,
+    "longest": 3.44,
+    "added_up": 6.6,
+    "failed": 0
+   },
+   "kick3d-combine": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 171.71,
+    "last_end": 172.5,
+    "longest": 0.81,
+    "added_up": 0.8,
+    "failed": 0
+   }
+  },
+  "definitions": {
+   "workflow, local": 9,
+   "workflow, hosted": 12
+  },
+  "requests": {
+   "workflow, local": 75,
+   "workflow, hosted": 73
+  },
+  "script_steps": 0,
+  "failed": [],
+  "error": null
+ },
+ {
+  "run": "run3",
+  "clip": "bellingham",
+  "shots": 13,
+  "picked": 11,
+  "contacts_given": 11,
+  "within_2": 4,
+  "known": 10,
+  "contacts": [
+   {
+    "shot": 1,
+    "known": 661,
+    "given": 646
+   },
+   {
+    "shot": 2,
+    "known": 944,
+    "given": 944
+   },
+   {
+    "shot": 4,
+    "known": 1400,
+    "given": 1385
+   },
+   {
+    "shot": 5,
+    "known": 1895,
+    "given": 1887
+   },
+   {
+    "shot": 6,
+    "known": 2100,
+    "given": 2102
+   },
+   {
+    "shot": 7,
+    "known": 2312,
+    "given": 2300
+   },
+   {
+    "shot": 8,
+    "known": 2562,
+    "given": 2525
+   },
+   {
+    "shot": 9,
+    "known": 2896,
+    "given": 2881
+   },
+   {
+    "shot": 10,
+    "known": 3385,
+    "given": 3385
+   },
+   {
+    "shot": 11,
+    "known": 3683,
+    "given": 3684
+   }
+  ],
+  "cameras": {
+   "4": "learned",
+   "3": "learned",
+   "2": "learned",
+   "7": "carried",
+   "1": "learned",
+   "10": "carried"
+  },
+  "camera_why": {
+   "8": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "6": [
+    "only 0 markings confirmed on real paint",
+    "the camera found +40 frames away could not be followed to contact: the background was lost 7 frames from contact (6 of 40 pictures followed)"
+   ],
+   "5": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "11": [
+    "no camera found",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "9": [
+    "goal frame 69% matched",
+    "too few constraints: position known only to 23% of the distance",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 1)"
+   ]
+  },
+  "body": "rough",
+  "motion": "rough",
+  "instants": 45,
+  "views_used": [
+   1,
+   2,
+   4,
+   7,
+   10
+  ],
+  "motion_why": [
+   "limbs keep their length: {'upper arm': [[0.294, 2.4], [0.275, 2.5]], 'forearm': [[0.255, 3.2], [0.234, 4.0]], 'thigh': [[0.48, 5.0], [0.416, 3.8]], 'shin': [[0.425, 5.1], [0.438, 3.8]]} (should be 8 in 10 instants within 8% (middle limb), 20% (worst)",
+   "speed of each view is clear: [7] (should be no other speed more than 1.6 times apart fits nearly as well)"
+  ],
+  "toes": 67,
+  "toe_note": null,
+  "further": {},
+  "ball": "rough",
+  "ball_ms": 16.9,
+  "ball_use": false,
+  "ball_why": [
+   "miss at contact, cm: [1.1, 7.7, 13.3, 4.8, 1.6] (should be 8 at most)"
+  ],
+  "ball_from_ankle_m": 0.271,
+  "scene": {
+   "players": 1,
+   "ball": 13,
+   "kicker_from": "the motion",
+   "views_with_camera": 6,
+   "starts_at": -0.4838,
+   "ends_at": 0.2503,
+   "ball_gaps_s": [],
+   "ankle_to_ball_at_contact": {
+    "ankle": "right",
+    "metres": 0.271
+   }
+  },
+  "seconds": 261.5,
+  "ready": 6.6,
+  "steps": {
+   "video-to-shots": {
+    "where": "workflow, local",
+    "times": 1,
+    "first_start": 6.63,
+    "last_end": 8.8,
+    "longest": 2.17,
+    "added_up": 2.2,
+    "failed": 0
+   },
+   "sheet-frames": {
+    "where": "workflow, local",
+    "times": 13,
+    "first_start": 8.81,
+    "last_end": 11.7,
+    "longest": 1.85,
+    "added_up": 18.8,
+    "failed": 0
+   },
+   "kick3d-sheets": {
+    "where": "workflow, hosted",
+    "times": 13,
+    "first_start": 10.01,
+    "last_end": 24.5,
+    "longest": 14.26,
+    "added_up": 88.4,
+    "failed": 0
+   },
+   "kick3d-contact": {
+    "where": "workflow, hosted",
+    "times": 13,
+    "first_start": 13.41,
+    "last_end": 27.9,
+    "longest": 8.95,
+    "added_up": 62.3,
+    "failed": 0
+   },
+   "kick3d-pick": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 24.53,
+    "last_end": 142.3,
+    "longest": 117.73,
+    "added_up": 117.7,
+    "failed": 0
+   },
+   "contact-frames": {
+    "where": "workflow, local",
+    "times": 11,
+    "first_start": 142.26,
+    "last_end": 147.8,
+    "longest": 4.18,
+    "added_up": 31.7,
+    "failed": 0
+   },
+   "kick3d-contact-exact": {
+    "where": "workflow, hosted",
+    "times": 11,
+    "first_start": 143.77,
+    "last_end": 176.7,
+    "longest": 30.37,
+    "added_up": 227.4,
+    "failed": 0
+   },
+   "contact-to-camera": {
+    "where": "workflow, local",
+    "times": 11,
+    "first_start": 162.29,
+    "last_end": 185.5,
+    "longest": 16.74,
+    "added_up": 101.7,
+    "failed": 0
+   },
+   "follow-camera": {
+    "where": "workflow, local",
+    "times": 6,
+    "first_start": 166.88,
+    "last_end": 186.3,
+    "longest": 1.58,
+    "added_up": 7.9,
+    "failed": 0
+   },
+   "kicker-crops": {
+    "where": "workflow, local",
+    "times": 18,
+    "first_start": 168.43,
+    "last_end": 190.1,
+    "longest": 0.07,
+    "added_up": 0.1,
+    "failed": 0
+   },
+   "kick3d-picture": {
+    "where": "workflow, hosted",
+    "times": 6,
+    "first_start": 166.89,
+    "last_end": 185.6,
+    "longest": 2.33,
+    "added_up": 7.7,
+    "failed": 0
+   },
+   "kick3d-motion-joints": {
+    "where": "workflow, hosted",
+    "times": 18,
+    "first_start": 168.5,
+    "last_end": 190.9,
+    "longest": 2.57,
+    "added_up": 28.9,
+    "failed": 0
+   },
+   "contact-toes": {
+    "where": "workflow, local",
+    "times": 6,
+    "first_start": 170.66,
+    "last_end": 185.7,
+    "longest": 0.27,
+    "added_up": 1.2,
+    "failed": 0
+   },
+   "view-to-numbers": {
+    "where": "workflow, local",
+    "times": 6,
+    "first_start": 190.91,
+    "last_end": 201.1,
+    "longest": 10.14,
+    "added_up": 35.0,
+    "failed": 0
+   },
+   "kick3d-body": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 190.91,
+    "last_end": 198.0,
+    "longest": 7.1,
+    "added_up": 7.1,
+    "failed": 0
+   },
+   "kick3d-motion-further": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 201.06,
+    "last_end": 231.6,
+    "longest": 30.51,
+    "added_up": 30.5,
+    "failed": 0
+   },
+   "ball-crops": {
+    "where": "workflow, local",
+    "times": 3,
+    "first_start": 231.58,
+    "last_end": 247.9,
+    "longest": 0.54,
+    "added_up": 1.3,
+    "failed": 0
+   },
+   "kick3d-ball-looks": {
+    "where": "workflow, hosted",
+    "times": 3,
+    "first_start": 232.12,
+    "last_end": 239.3,
+    "longest": 7.18,
+    "added_up": 15.6,
+    "failed": 0
+   },
+   "kick3d-ball": {
+    "where": "workflow, hosted",
+    "times": 3,
+    "first_start": 239.3,
+    "last_end": 260.9,
+    "longest": 10.04,
+    "added_up": 15.0,
+    "failed": 0
+   },
+   "kick3d-ball-streaks": {
+    "where": "workflow, hosted",
+    "times": 2,
+    "first_start": 241.47,
+    "last_end": 250.9,
+    "longest": 2.97,
+    "added_up": 5.9,
+    "failed": 0
+   },
+   "kick3d-combine": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 260.94,
+    "last_end": 261.5,
+    "longest": 0.56,
+    "added_up": 0.6,
+    "failed": 0
+   }
+  },
+  "definitions": {
+   "workflow, local": 9,
+   "workflow, hosted": 12
+  },
+  "requests": {
+   "workflow, local": 75,
+   "workflow, hosted": 73
+  },
+  "script_steps": 0,
+  "failed": [],
+  "error": null
+ },
+ {
+  "run": "run4",
+  "clip": "bellingham",
+  "shots": 13,
+  "picked": 11,
+  "contacts_given": 10,
+  "within_2": 4,
+  "known": 10,
+  "contacts": [
+   {
+    "shot": 1,
+    "known": 661,
+    "given": 647
+   },
+   {
+    "shot": 2,
+    "known": 944,
+    "given": 945
+   },
+   {
+    "shot": 4,
+    "known": 1400,
+    "given": 1384
+   },
+   {
+    "shot": 5,
+    "known": 1895,
+    "given": null
+   },
+   {
+    "shot": 6,
+    "known": 2100,
+    "given": 2102
+   },
+   {
+    "shot": 7,
+    "known": 2312,
+    "given": 2300
+   },
+   {
+    "shot": 8,
+    "known": 2562,
+    "given": 2485
+   },
+   {
+    "shot": 9,
+    "known": 2896,
+    "given": 2881
+   },
+   {
+    "shot": 10,
+    "known": 3385,
+    "given": 3385
+   },
+   {
+    "shot": 11,
+    "known": 3683,
+    "given": 3684
+   }
+  ],
+  "cameras": {
+   "4": "learned",
+   "2": "learned",
+   "3": "learned",
+   "10": "carried",
+   "1": "learned",
+   "7": "carried"
+  },
+  "camera_why": {
+   "11": [
+    "no camera found",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "6": [
+    "only 0 markings confirmed on real paint",
+    "the camera found +40 frames away could not be followed to contact: the background was lost 7 frames from contact (6 of 40 pictures followed)"
+   ],
+   "8": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "5": [
+    "no contact frame"
+   ],
+   "9": [
+    "goal frame 69% matched",
+    "too few constraints: position known only to 23% of the distance",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 1)"
+   ]
+  },
+  "body": "good",
+  "motion": "rough",
+  "instants": 45,
+  "views_used": [
+   1,
+   2,
+   4,
+   7,
+   10
+  ],
+  "motion_why": [
+   "limbs keep their length: {'upper arm': [[0.295, 2.1], [0.279, 2.6]], 'forearm': [[0.258, 1.9], [0.246, 5.3]], 'thigh': [[0.474, 7.5], [0.405, 3.7]], 'shin': [[0.426, 2.9], [0.439, 2.7]]} (should be 8 in 10 instants within 8% (middle limb), 20% (worst",
+   "knees or ankles are lost where a view changes left and right, the legs may change places there: [[-0.28, -0.25]]"
+  ],
+  "toes": 84,
+  "toe_note": null,
+  "further": {},
+  "ball": "good",
+  "ball_ms": 17.4,
+  "ball_use": true,
+  "ball_why": [],
+  "ball_from_ankle_m": 0.199,
+  "scene": {
+   "players": 1,
+   "ball": 13,
+   "kicker_from": "the motion",
+   "views_with_camera": 6,
+   "starts_at": -0.4838,
+   "ends_at": 0.2503,
+   "ball_gaps_s": [],
+   "ankle_to_ball_at_contact": {
+    "ankle": "right",
+    "metres": 0.199
+   }
+  },
+  "seconds": 152.3,
+  "ready": 6.6,
+  "steps": {
+   "video-to-shots": {
+    "where": "workflow, local",
+    "times": 1,
+    "first_start": 6.65,
+    "last_end": 8.8,
+    "longest": 2.17,
+    "added_up": 2.2,
+    "failed": 0
+   },
+   "sheet-frames": {
+    "where": "workflow, local",
+    "times": 13,
+    "first_start": 8.82,
+    "last_end": 11.7,
+    "longest": 1.83,
+    "added_up": 18.5,
+    "failed": 0
+   },
+   "kick3d-sheets": {
+    "where": "workflow, hosted",
+    "times": 13,
+    "first_start": 10.1,
+    "last_end": 19.7,
+    "longest": 9.23,
+    "added_up": 84.8,
+    "failed": 0
+   },
+   "kick3d-contact": {
+    "where": "workflow, hosted",
+    "times": 13,
+    "first_start": 14.23,
+    "last_end": 23.9,
+    "longest": 6.27,
+    "added_up": 65.9,
+    "failed": 0
+   },
+   "kick3d-pick": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 19.75,
+    "last_end": 49.0,
+    "longest": 29.3,
+    "added_up": 29.3,
+    "failed": 0
+   },
+   "contact-frames": {
+    "where": "workflow, local",
+    "times": 11,
+    "first_start": 49.05,
+    "last_end": 54.6,
+    "longest": 4.21,
+    "added_up": 32.0,
+    "failed": 0
+   },
+   "kick3d-contact-exact": {
+    "where": "workflow, hosted",
+    "times": 11,
+    "first_start": 50.59,
+    "last_end": 89.6,
+    "longest": 38.14,
+    "added_up": 245.5,
+    "failed": 0
+   },
+   "contact-to-camera": {
+    "where": "workflow, local",
+    "times": 10,
+    "first_start": 67.98,
+    "last_end": 89.8,
+    "longest": 17.76,
+    "added_up": 97.1,
+    "failed": 0
+   },
+   "follow-camera": {
+    "where": "workflow, local",
+    "times": 6,
+    "first_start": 70.77,
+    "last_end": 90.2,
+    "longest": 2.39,
+    "added_up": 8.9,
+    "failed": 0
+   },
+   "kicker-crops": {
+    "where": "workflow, local",
+    "times": 18,
+    "first_start": 71.45,
+    "last_end": 94.1,
+    "longest": 0.05,
+    "added_up": 0.1,
+    "failed": 0
+   },
+   "kick3d-picture": {
+    "where": "workflow, hosted",
+    "times": 6,
+    "first_start": 70.78,
+    "last_end": 89.7,
+    "longest": 3.12,
+    "added_up": 10.2,
+    "failed": 0
+   },
+   "contact-toes": {
+    "where": "workflow, local",
+    "times": 6,
+    "first_start": 73.9,
+    "last_end": 89.8,
+    "longest": 0.27,
+    "added_up": 1.1,
+    "failed": 0
+   },
+   "kick3d-motion-joints": {
+    "where": "workflow, hosted",
+    "times": 18,
+    "first_start": 71.5,
+    "last_end": 95.6,
+    "longest": 3.36,
+    "added_up": 29.0,
+    "failed": 0
+   },
+   "view-to-numbers": {
+    "where": "workflow, local",
+    "times": 6,
+    "first_start": 95.57,
+    "last_end": 105.8,
+    "longest": 10.16,
+    "added_up": 35.6,
+    "failed": 0
+   },
+   "kick3d-body": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 95.57,
+    "last_end": 102.2,
+    "longest": 6.65,
+    "added_up": 6.7,
+    "failed": 0
+   },
+   "kick3d-motion-further": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 105.77,
+    "last_end": 126.8,
+    "longest": 21.04,
+    "added_up": 21.0,
+    "failed": 0
+   },
+   "ball-crops": {
+    "where": "workflow, local",
+    "times": 3,
+    "first_start": 126.82,
+    "last_end": 144.8,
+    "longest": 0.53,
+    "added_up": 1.3,
+    "failed": 0
+   },
+   "kick3d-ball-looks": {
+    "where": "workflow, hosted",
+    "times": 3,
+    "first_start": 127.36,
+    "last_end": 135.7,
+    "longest": 8.33,
+    "added_up": 16.8,
+    "failed": 0
+   },
+   "kick3d-ball": {
+    "where": "workflow, hosted",
+    "times": 3,
+    "first_start": 135.68,
+    "last_end": 151.4,
+    "longest": 4.14,
+    "added_up": 9.2,
+    "failed": 0
+   },
+   "kick3d-ball-streaks": {
+    "where": "workflow, hosted",
+    "times": 2,
+    "first_start": 137.6,
+    "last_end": 147.3,
+    "longest": 3.26,
+    "added_up": 5.7,
+    "failed": 0
+   },
+   "kick3d-combine": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 151.42,
+    "last_end": 152.2,
+    "longest": 0.8,
+    "added_up": 0.8,
+    "failed": 0
+   }
+  },
+  "definitions": {
+   "workflow, local": 9,
+   "workflow, hosted": 12
+  },
+  "requests": {
+   "workflow, local": 74,
+   "workflow, hosted": 73
+  },
+  "script_steps": 0,
+  "failed": [],
+  "error": null
+ },
+ {
+  "run": "run1",
+  "clip": "vinicius",
+  "shots": 11,
+  "picked": 8,
+  "contacts_given": 5,
+  "within_2": 0,
+  "known": 3,
+  "contacts": [
+   {
+    "shot": 3,
+    "known": 1972,
+    "given": 1965
+   },
+   {
+    "shot": 5,
+    "known": 2630,
+    "given": 2594
+   },
+   {
+    "shot": 7,
+    "known": 3092,
+    "given": 3088
+   }
+  ],
+  "cameras": {},
+  "camera_why": {
+   "6": [
+    "no contact frame"
+   ],
+   "2": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "1": [
+    "no contact frame"
+   ],
+   "0": [
+    "no contact frame"
+   ],
+   "7": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "3": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "4": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "5": [
+    "only 4 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ]
+  },
+  "body": "refused",
+  "motion": "refused",
+  "instants": 0,
+  "views_used": [],
+  "motion_why": [
+   "no 3D body at contact to start from"
+  ],
+  "toes": 0,
+  "toe_note": null,
+  "further": {},
+  "ball": "refused",
+  "ball_ms": null,
+  "ball_use": null,
+  "ball_why": [
+   "no 3D foot to look round"
+  ],
+  "ball_from_ankle_m": null,
+  "scene": {
+   "players": 0,
+   "ball": 0,
+   "kicker_from": null,
+   "views_with_camera": 0,
+   "starts_at": null,
+   "ends_at": null,
+   "ball_gaps_s": [],
+   "ankle_to_ball_at_contact": null
+  },
+  "seconds": 82.6,
+  "ready": 12.8,
+  "steps": {
+   "video-to-shots": {
+    "where": "workflow, local",
+    "times": 1,
+    "first_start": 12.84,
+    "last_end": 15.8,
+    "longest": 2.93,
+    "added_up": 2.9,
+    "failed": 0
+   },
+   "sheet-frames": {
+    "where": "workflow, local",
+    "times": 11,
+    "first_start": 15.78,
+    "last_end": 18.2,
+    "longest": 2.16,
+    "added_up": 16.0,
+    "failed": 0
+   },
+   "kick3d-sheets": {
+    "where": "workflow, hosted",
+    "times": 11,
+    "first_start": 17.31,
+    "last_end": 20.6,
+    "longest": 3.0,
+    "added_up": 25.4,
+    "failed": 0
+   },
+   "kick3d-contact": {
+    "where": "workflow, hosted",
+    "times": 11,
+    "first_start": 19.48,
+    "last_end": 25.2,
+    "longest": 5.72,
+    "added_up": 50.9,
+    "failed": 0
+   },
+   "kick3d-pick": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 20.56,
+    "last_end": 44.6,
+    "longest": 24.09,
+    "added_up": 24.1,
+    "failed": 0
+   },
+   "contact-frames": {
+    "where": "workflow, local",
+    "times": 8,
+    "first_start": 44.64,
+    "last_end": 51.8,
+    "longest": 7.16,
+    "added_up": 30.3,
+    "failed": 0
+   },
+   "kick3d-contact-exact": {
+    "where": "workflow, hosted",
+    "times": 8,
+    "first_start": 45.45,
+    "last_end": 70.0,
+    "longest": 22.35,
+    "added_up": 145.3,
+    "failed": 0
+   },
+   "contact-to-camera": {
+    "where": "workflow, local",
+    "times": 5,
+    "first_start": 59.47,
+    "last_end": 81.0,
+    "longest": 12.2,
+    "added_up": 46.8,
+    "failed": 0
+   },
+   "kick3d-motion-further": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 81.06,
+    "last_end": 81.6,
+    "longest": 0.55,
+    "added_up": 0.6,
+    "failed": 0
+   },
+   "kick3d-body": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 81.06,
+    "last_end": 81.6,
+    "longest": 0.57,
+    "added_up": 0.6,
+    "failed": 0
+   },
+   "kick3d-ball": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 81.61,
+    "last_end": 82.1,
+    "longest": 0.51,
+    "added_up": 0.5,
+    "failed": 0
+   },
+   "kick3d-combine": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 82.12,
+    "last_end": 82.7,
+    "longest": 0.53,
+    "added_up": 0.5,
+    "failed": 0
+   }
+  },
+  "definitions": {
+   "workflow, local": 4,
+   "workflow, hosted": 8
+  },
+  "requests": {
+   "workflow, local": 25,
+   "workflow, hosted": 35
+  },
+  "script_steps": 0,
+  "failed": [],
+  "error": null
+ },
+ {
+  "run": "run2",
+  "clip": "vinicius",
+  "shots": 11,
+  "picked": 8,
+  "contacts_given": 6,
+  "within_2": 1,
+  "known": 3,
+  "contacts": [
+   {
+    "shot": 3,
+    "known": 1972,
+    "given": 1972
+   },
+   {
+    "shot": 5,
+    "known": 2630,
+    "given": 2594
+   },
+   {
+    "shot": 7,
+    "known": 3092,
+    "given": 3088
+   }
+  ],
+  "cameras": {
+   "0": "carried"
+  },
+  "camera_why": {
+   "2": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "1": [
+    "no contact frame"
+   ],
+   "6": [
+    "no contact frame"
+   ],
+   "3": [
+    "only 50% of the visible template is on paint",
+    "too few constraints: position known only to 13% of the distance",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "7": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "4": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "5": [
+    "only 4 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ]
+  },
+  "body": "refused",
+  "motion": "refused",
+  "instants": 0,
+  "views_used": [],
+  "motion_why": [
+   "no 3D body at contact to start from"
+  ],
+  "toes": 0,
+  "toe_note": null,
+  "further": {},
+  "ball": "refused",
+  "ball_ms": null,
+  "ball_use": null,
+  "ball_why": [
+   "no 3D foot to look round"
+  ],
+  "ball_from_ankle_m": null,
+  "scene": {
+   "players": 0,
+   "ball": 0,
+   "kicker_from": null,
+   "views_with_camera": 1,
+   "starts_at": null,
+   "ends_at": null,
+   "ball_gaps_s": [],
+   "ankle_to_ball_at_contact": null
+  },
+  "seconds": 81.9,
+  "ready": 6.8,
+  "steps": {
+   "video-to-shots": {
+    "where": "workflow, local",
+    "times": 1,
+    "first_start": 6.79,
+    "last_end": 9.4,
+    "longest": 2.64,
+    "added_up": 2.6,
+    "failed": 0
+   },
+   "sheet-frames": {
+    "where": "workflow, local",
+    "times": 11,
+    "first_start": 9.43,
+    "last_end": 11.9,
+    "longest": 2.41,
+    "added_up": 16.9,
+    "failed": 0
+   },
+   "kick3d-sheets": {
+    "where": "workflow, hosted",
+    "times": 11,
+    "first_start": 11.04,
+    "last_end": 14.6,
+    "longest": 3.55,
+    "added_up": 24.6,
+    "failed": 0
+   },
+   "kick3d-contact": {
+    "where": "workflow, hosted",
+    "times": 11,
+    "first_start": 12.95,
+    "last_end": 27.1,
+    "longest": 13.92,
+    "added_up": 50.6,
+    "failed": 0
+   },
+   "kick3d-pick": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 14.59,
+    "last_end": 39.8,
+    "longest": 25.25,
+    "added_up": 25.2,
+    "failed": 0
+   },
+   "contact-frames": {
+    "where": "workflow, local",
+    "times": 8,
+    "first_start": 39.84,
+    "last_end": 43.6,
+    "longest": 3.72,
+    "added_up": 18.8,
+    "failed": 0
+   },
+   "kick3d-contact-exact": {
+    "where": "workflow, hosted",
+    "times": 8,
+    "first_start": 40.7,
+    "last_end": 62.0,
+    "longest": 19.0,
+    "added_up": 132.7,
+    "failed": 0
+   },
+   "contact-to-camera": {
+    "where": "workflow, local",
+    "times": 6,
+    "first_start": 52.03,
+    "last_end": 73.1,
+    "longest": 11.02,
+    "added_up": 41.2,
+    "failed": 0
+   },
+   "follow-camera": {
+    "where": "workflow, local",
+    "times": 1,
+    "first_start": 72.6,
+    "last_end": 73.6,
+    "longest": 0.96,
+    "added_up": 1.0,
+    "failed": 0
+   },
+   "kicker-crops": {
+    "where": "workflow, local",
+    "times": 3,
+    "first_start": 73.56,
+    "last_end": 77.3,
+    "longest": 0.05,
+    "added_up": 0.1,
+    "failed": 0
+   },
+   "kick3d-picture": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 72.6,
+    "last_end": 74.5,
+    "longest": 1.95,
+    "added_up": 1.9,
+    "failed": 0
+   },
+   "contact-toes": {
+    "where": "workflow, local",
+    "times": 1,
+    "first_start": 74.55,
+    "last_end": 74.7,
+    "longest": 0.19,
+    "added_up": 0.2,
+    "failed": 0
+   },
+   "kick3d-motion-joints": {
+    "where": "workflow, hosted",
+    "times": 3,
+    "first_start": 73.61,
+    "last_end": 78.1,
+    "longest": 2.54,
+    "added_up": 4.5,
+    "failed": 0
+   },
+   "kick3d-body": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 78.14,
+    "last_end": 78.7,
+    "longest": 0.6,
+    "added_up": 0.6,
+    "failed": 0
+   },
+   "view-to-numbers": {
+    "where": "workflow, local",
+    "times": 1,
+    "first_start": 78.14,
+    "last_end": 79.9,
+    "longest": 1.75,
+    "added_up": 1.8,
+    "failed": 0
+   },
+   "kick3d-motion-further": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 79.89,
+    "last_end": 80.7,
+    "longest": 0.78,
+    "added_up": 0.8,
+    "failed": 0
+   },
+   "kick3d-ball": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 80.67,
+    "last_end": 81.6,
+    "longest": 0.95,
+    "added_up": 0.9,
+    "failed": 0
+   },
+   "kick3d-combine": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 81.62,
+    "last_end": 81.9,
+    "longest": 0.29,
+    "added_up": 0.3,
+    "failed": 0
+   }
+  },
+  "definitions": {
+   "workflow, local": 8,
+   "workflow, hosted": 10
+  },
+  "requests": {
+   "workflow, local": 32,
+   "workflow, hosted": 39
+  },
+  "script_steps": 0,
+  "failed": [],
+  "error": null
+ },
+ {
+  "run": "run3",
+  "clip": "vinicius",
+  "shots": 11,
+  "picked": 8,
+  "contacts_given": 6,
+  "within_2": 0,
+  "known": 3,
+  "contacts": [
+   {
+    "shot": 3,
+    "known": 1972,
+    "given": 1965
+   },
+   {
+    "shot": 5,
+    "known": 2630,
+    "given": 2594
+   },
+   {
+    "shot": 7,
+    "known": 3092,
+    "given": 3088
+   }
+  ],
+  "cameras": {
+   "0": "carried"
+  },
+  "camera_why": {
+   "2": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "7": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "6": [
+    "no contact frame"
+   ],
+   "3": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "4": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "5": [
+    "only 4 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "1": [
+    "no contact frame"
+   ]
+  },
+  "body": "refused",
+  "motion": "refused",
+  "instants": 0,
+  "views_used": [],
+  "motion_why": [
+   "no 3D body at contact to start from"
+  ],
+  "toes": 0,
+  "toe_note": null,
+  "further": {},
+  "ball": "refused",
+  "ball_ms": null,
+  "ball_use": null,
+  "ball_why": [
+   "no 3D foot to look round"
+  ],
+  "ball_from_ankle_m": null,
+  "scene": {
+   "players": 0,
+   "ball": 0,
+   "kicker_from": null,
+   "views_with_camera": 1,
+   "starts_at": null,
+   "ends_at": null,
+   "ball_gaps_s": [],
+   "ankle_to_ball_at_contact": null
+  },
+  "seconds": 131.0,
+  "ready": 6.6,
+  "steps": {
+   "video-to-shots": {
+    "where": "workflow, local",
+    "times": 1,
+    "first_start": 6.59,
+    "last_end": 8.9,
+    "longest": 2.3,
+    "added_up": 2.3,
+    "failed": 0
+   },
+   "sheet-frames": {
+    "where": "workflow, local",
+    "times": 11,
+    "first_start": 8.89,
+    "last_end": 11.5,
+    "longest": 2.22,
+    "added_up": 16.6,
+    "failed": 0
+   },
+   "kick3d-sheets": {
+    "where": "workflow, hosted",
+    "times": 11,
+    "first_start": 10.43,
+    "last_end": 36.1,
+    "longest": 25.48,
+    "added_up": 85.1,
+    "failed": 0
+   },
+   "kick3d-contact": {
+    "where": "workflow, hosted",
+    "times": 11,
+    "first_start": 13.97,
+    "last_end": 50.7,
+    "longest": 35.48,
+    "added_up": 76.9,
+    "failed": 0
+   },
+   "kick3d-pick": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 36.13,
+    "last_end": 69.7,
+    "longest": 33.53,
+    "added_up": 33.5,
+    "failed": 0
+   },
+   "contact-frames": {
+    "where": "workflow, local",
+    "times": 8,
+    "first_start": 69.66,
+    "last_end": 73.1,
+    "longest": 3.49,
+    "added_up": 17.7,
+    "failed": 0
+   },
+   "kick3d-contact-exact": {
+    "where": "workflow, hosted",
+    "times": 8,
+    "first_start": 70.5,
+    "last_end": 126.8,
+    "longest": 53.98,
+    "added_up": 179.5,
+    "failed": 0
+   },
+   "contact-to-camera": {
+    "where": "workflow, local",
+    "times": 6,
+    "first_start": 84.75,
+    "last_end": 104.0,
+    "longest": 11.21,
+    "added_up": 38.9,
+    "failed": 0
+   },
+   "follow-camera": {
+    "where": "workflow, local",
+    "times": 1,
+    "first_start": 102.04,
+    "last_end": 103.0,
+    "longest": 0.92,
+    "added_up": 0.9,
+    "failed": 0
+   },
+   "kicker-crops": {
+    "where": "workflow, local",
+    "times": 3,
+    "first_start": 102.96,
+    "last_end": 106.7,
+    "longest": 0.05,
+    "added_up": 0.1,
+    "failed": 0
+   },
+   "kick3d-picture": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 102.04,
+    "last_end": 103.4,
+    "longest": 1.34,
+    "added_up": 1.3,
+    "failed": 0
+   },
+   "contact-toes": {
+    "where": "workflow, local",
+    "times": 1,
+    "first_start": 103.38,
+    "last_end": 103.6,
+    "longest": 0.2,
+    "added_up": 0.2,
+    "failed": 0
+   },
+   "kick3d-motion-joints": {
+    "where": "workflow, hosted",
+    "times": 3,
+    "first_start": 103.01,
+    "last_end": 107.6,
+    "longest": 2.28,
+    "added_up": 4.6,
+    "failed": 0
+   },
+   "kick3d-body": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 126.8,
+    "last_end": 127.3,
+    "longest": 0.46,
+    "added_up": 0.5,
+    "failed": 0
+   },
+   "view-to-numbers": {
+    "where": "workflow, local",
+    "times": 1,
+    "first_start": 126.8,
+    "last_end": 128.5,
+    "longest": 1.72,
+    "added_up": 1.7,
+    "failed": 0
+   },
+   "kick3d-motion-further": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 128.52,
+    "last_end": 129.7,
+    "longest": 1.14,
+    "added_up": 1.1,
+    "failed": 0
+   },
+   "kick3d-ball": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 129.66,
+    "last_end": 130.6,
+    "longest": 0.9,
+    "added_up": 0.9,
+    "failed": 0
+   },
+   "kick3d-combine": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 130.57,
+    "last_end": 131.0,
+    "longest": 0.45,
+    "added_up": 0.5,
+    "failed": 0
+   }
+  },
+  "definitions": {
+   "workflow, local": 8,
+   "workflow, hosted": 10
+  },
+  "requests": {
+   "workflow, local": 32,
+   "workflow, hosted": 39
+  },
+  "script_steps": 0,
+  "failed": [],
+  "error": null
+ },
+ {
+  "run": "run4",
+  "clip": "vinicius",
+  "shots": 11,
+  "picked": 8,
+  "contacts_given": 5,
+  "within_2": 0,
+  "known": 3,
+  "contacts": [
+   {
+    "shot": 3,
+    "known": 1972,
+    "given": 1965
+   },
+   {
+    "shot": 5,
+    "known": 2630,
+    "given": 2594
+   },
+   {
+    "shot": 7,
+    "known": 3092,
+    "given": 3088
+   }
+  ],
+  "cameras": {},
+  "camera_why": {
+   "0": [
+    "no contact frame"
+   ],
+   "2": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "6": [
+    "no contact frame"
+   ],
+   "4": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "7": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "1": [
+    "no contact frame"
+   ],
+   "3": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "5": [
+    "only 4 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ]
+  },
+  "body": "refused",
+  "motion": "refused",
+  "instants": 0,
+  "views_used": [],
+  "motion_why": [
+   "no 3D body at contact to start from"
+  ],
+  "toes": 0,
+  "toe_note": null,
+  "further": {},
+  "ball": "refused",
+  "ball_ms": null,
+  "ball_use": null,
+  "ball_why": [
+   "no 3D foot to look round"
+  ],
+  "ball_from_ankle_m": null,
+  "scene": {
+   "players": 0,
+   "ball": 0,
+   "kicker_from": null,
+   "views_with_camera": 0,
+   "starts_at": null,
+   "ends_at": null,
+   "ball_gaps_s": [],
+   "ankle_to_ball_at_contact": null
+  },
+  "seconds": 97.6,
+  "ready": 6.6,
+  "steps": {
+   "video-to-shots": {
+    "where": "workflow, local",
+    "times": 1,
+    "first_start": 6.59,
+    "last_end": 8.9,
+    "longest": 2.32,
+    "added_up": 2.3,
+    "failed": 0
+   },
+   "sheet-frames": {
+    "where": "workflow, local",
+    "times": 11,
+    "first_start": 8.91,
+    "last_end": 11.5,
+    "longest": 2.19,
+    "added_up": 16.8,
+    "failed": 0
+   },
+   "kick3d-sheets": {
+    "where": "workflow, hosted",
+    "times": 11,
+    "first_start": 10.46,
+    "last_end": 17.9,
+    "longest": 7.13,
+    "added_up": 52.7,
+    "failed": 0
+   },
+   "kick3d-contact": {
+    "where": "workflow, hosted",
+    "times": 11,
+    "first_start": 14.16,
+    "last_end": 21.8,
+    "longest": 6.05,
+    "added_up": 49.4,
+    "failed": 0
+   },
+   "kick3d-pick": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 17.94,
+    "last_end": 65.2,
+    "longest": 47.21,
+    "added_up": 47.2,
+    "failed": 0
+   },
+   "contact-frames": {
+    "where": "workflow, local",
+    "times": 8,
+    "first_start": 65.14,
+    "last_end": 68.8,
+    "longest": 3.7,
+    "added_up": 19.6,
+    "failed": 0
+   },
+   "kick3d-contact-exact": {
+    "where": "workflow, hosted",
+    "times": 8,
+    "first_start": 66.21,
+    "last_end": 88.9,
+    "longest": 21.58,
+    "added_up": 148.6,
+    "failed": 0
+   },
+   "contact-to-camera": {
+    "where": "workflow, local",
+    "times": 5,
+    "first_start": 81.77,
+    "last_end": 95.6,
+    "longest": 8.41,
+    "added_up": 24.5,
+    "failed": 0
+   },
+   "kick3d-body": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 95.62,
+    "last_end": 96.1,
+    "longest": 0.49,
+    "added_up": 0.5,
+    "failed": 0
+   },
+   "kick3d-motion-further": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 95.62,
+    "last_end": 96.2,
+    "longest": 0.54,
+    "added_up": 0.5,
+    "failed": 0
+   },
+   "kick3d-ball": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 96.17,
+    "last_end": 96.8,
+    "longest": 0.6,
+    "added_up": 0.6,
+    "failed": 0
+   },
+   "kick3d-combine": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 96.76,
+    "last_end": 97.6,
+    "longest": 0.83,
+    "added_up": 0.8,
+    "failed": 0
+   }
+  },
+  "definitions": {
+   "workflow, local": 4,
+   "workflow, hosted": 8
+  },
+  "requests": {
+   "workflow, local": 25,
+   "workflow, hosted": 35
+  },
+  "script_steps": 0,
+  "failed": [],
+  "error": null
+ },
+ {
+  "run": "run1",
+  "clip": "debruyne",
+  "shots": 11,
+  "picked": 9,
+  "contacts_given": 7,
+  "within_2": 0,
+  "known": 0,
+  "contacts": [],
+  "cameras": {
+   "9": "learned",
+   "0": "learned",
+   "4": "learned",
+   "8": "classical"
+  },
+  "camera_why": {
+   "10": [
+    "no contact frame"
+   ],
+   "6": [
+    "no contact frame"
+   ],
+   "7": [
+    "only 4 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "3": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "5": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ]
+  },
+  "body": "rough",
+  "motion": "rough",
+  "instants": 19,
+  "views_used": [
+   0,
+   4,
+   9
+  ],
+  "motion_why": [
+   "limbs keep their length: {'upper arm': [[0.259, 3.4], [0.259, 3.7]], 'forearm': [[0.246, 3.3], [0.247, 1.9]], 'thigh': [[0.388, 3.3], [0.376, 4.9]], 'shin': [[0.403, 4.1], [0.402, 6.4]]} (should be 8 in 10 instants within 8% (middle limb), 20% (worst",
+   "shaking before smoothing, cm: [3.6, 12.5] (should be middle at most 3, 9 in 10 within 10)",
+   "left and right may be exchanged for a stretch: {'legs': [[0.12, 0.24]]}",
+   "knees or ankles are lost where a view changes left and right, the legs may change places there: [[-0.08, 0.0]]"
+  ],
+  "toes": 26,
+  "toe_note": null,
+  "further": {},
+  "ball": "rough",
+  "ball_ms": 37.5,
+  "ball_use": false,
+  "ball_why": [
+   "miss at contact, cm: [4.0, 10.6, 3.1, 8.5] (should be 8 at most)",
+   "ankle to ball centre, m: 0.566 (should be 0.12 to 0.42: a ball's radius and up to a boot's length)"
+  ],
+  "ball_from_ankle_m": 0.566,
+  "scene": {
+   "players": 1,
+   "ball": 4,
+   "kicker_from": "the motion",
+   "views_with_camera": 4,
+   "starts_at": -0.48,
+   "ends_at": 0.24,
+   "ball_gaps_s": [
+    [
+     0.0,
+     0.115
+    ]
+   ],
+   "ankle_to_ball_at_contact": {
+    "ankle": "left",
+    "metres": 0.566
+   }
+  },
+  "seconds": 107.3,
+  "ready": 6.7,
+  "steps": {
+   "video-to-shots": {
+    "where": "workflow, local",
+    "times": 1,
+    "first_start": 6.7,
+    "last_end": 7.6,
+    "longest": 0.92,
+    "added_up": 0.9,
+    "failed": 0
+   },
+   "sheet-frames": {
+    "where": "workflow, local",
+    "times": 11,
+    "first_start": 7.62,
+    "last_end": 9.3,
+    "longest": 1.16,
+    "added_up": 10.2,
+    "failed": 0
+   },
+   "kick3d-sheets": {
+    "where": "workflow, hosted",
+    "times": 11,
+    "first_start": 8.54,
+    "last_end": 12.0,
+    "longest": 3.27,
+    "added_up": 28.2,
+    "failed": 0
+   },
+   "kick3d-contact": {
+    "where": "workflow, hosted",
+    "times": 11,
+    "first_start": 10.79,
+    "last_end": 17.3,
+    "longest": 6.18,
+    "added_up": 54.5,
+    "failed": 0
+   },
+   "kick3d-pick": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 12.05,
+    "last_end": 38.1,
+    "longest": 26.06,
+    "added_up": 26.1,
+    "failed": 0
+   },
+   "contact-frames": {
+    "where": "workflow, local",
+    "times": 9,
+    "first_start": 38.11,
+    "last_end": 39.3,
+    "longest": 1.17,
+    "added_up": 7.2,
+    "failed": 0
+   },
+   "kick3d-contact-exact": {
+    "where": "workflow, hosted",
+    "times": 9,
+    "first_start": 38.4,
+    "last_end": 59.6,
+    "longest": 20.55,
+    "added_up": 146.7,
+    "failed": 0
+   },
+   "contact-to-camera": {
+    "where": "workflow, local",
+    "times": 7,
+    "first_start": 52.31,
+    "last_end": 79.3,
+    "longest": 19.66,
+    "added_up": 75.9,
+    "failed": 0
+   },
+   "follow-camera": {
+    "where": "workflow, local",
+    "times": 4,
+    "first_start": 54.08,
+    "last_end": 75.2,
+    "longest": 1.34,
+    "added_up": 3.5,
+    "failed": 0
+   },
+   "kicker-crops": {
+    "where": "workflow, local",
+    "times": 8,
+    "first_start": 54.68,
+    "last_end": 78.2,
+    "longest": 0.05,
+    "added_up": 0.1,
+    "failed": 0
+   },
+   "kick3d-picture": {
+    "where": "workflow, hosted",
+    "times": 4,
+    "first_start": 54.08,
+    "last_end": 75.9,
+    "longest": 2.15,
+    "added_up": 6.4,
+    "failed": 0
+   },
+   "contact-toes": {
+    "where": "workflow, local",
+    "times": 4,
+    "first_start": 55.58,
+    "last_end": 76.0,
+    "longest": 0.18,
+    "added_up": 0.7,
+    "failed": 0
+   },
+   "kick3d-motion-joints": {
+    "where": "workflow, hosted",
+    "times": 8,
+    "first_start": 54.74,
+    "last_end": 79.1,
+    "longest": 2.98,
+    "added_up": 13.6,
+    "failed": 0
+   },
+   "view-to-numbers": {
+    "where": "workflow, local",
+    "times": 4,
+    "first_start": 79.27,
+    "last_end": 83.2,
+    "longest": 3.96,
+    "added_up": 10.7,
+    "failed": 0
+   },
+   "kick3d-body": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 79.27,
+    "last_end": 83.2,
+    "longest": 3.98,
+    "added_up": 4.0,
+    "failed": 0
+   },
+   "kick3d-motion-further": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 83.25,
+    "last_end": 95.4,
+    "longest": 12.13,
+    "added_up": 12.1,
+    "failed": 0
+   },
+   "ball-crops": {
+    "where": "workflow, local",
+    "times": 3,
+    "first_start": 95.39,
+    "last_end": 102.8,
+    "longest": 0.08,
+    "added_up": 0.1,
+    "failed": 0
+   },
+   "kick3d-ball-looks": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 95.47,
+    "last_end": 100.2,
+    "longest": 4.69,
+    "added_up": 4.7,
+    "failed": 0
+   },
+   "kick3d-ball": {
+    "where": "workflow, hosted",
+    "times": 3,
+    "first_start": 100.15,
+    "last_end": 104.8,
+    "longest": 1.27,
+    "added_up": 3.2,
+    "failed": 0
+   },
+   "kick3d-ball-streaks": {
+    "where": "workflow, hosted",
+    "times": 2,
+    "first_start": 100.87,
+    "last_end": 103.5,
+    "longest": 0.72,
+    "added_up": 1.4,
+    "failed": 0
+   },
+   "kick3d-combine": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 104.76,
+    "last_end": 107.3,
+    "longest": 2.51,
+    "added_up": 2.5,
+    "failed": 0
+   }
+  },
+  "definitions": {
+   "workflow, local": 9,
+   "workflow, hosted": 12
+  },
+  "requests": {
+   "workflow, local": 51,
+   "workflow, hosted": 53
+  },
+  "script_steps": 0,
+  "failed": [],
+  "error": null
+ },
+ {
+  "run": "run2",
+  "clip": "debruyne",
+  "shots": 11,
+  "picked": 9,
+  "contacts_given": 6,
+  "within_2": 0,
+  "known": 0,
+  "contacts": [],
+  "cameras": {
+   "9": "learned",
+   "4": "learned",
+   "0": "learned",
+   "8": "classical"
+  },
+  "camera_why": {
+   "10": [
+    "no contact frame"
+   ],
+   "6": [
+    "no contact frame"
+   ],
+   "5": [
+    "no contact frame"
+   ],
+   "7": [
+    "only 4 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "3": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ]
+  },
+  "body": "rough",
+  "motion": "rough",
+  "instants": 16,
+  "views_used": [
+   0,
+   4,
+   9
+  ],
+  "motion_why": [
+   "views at each instant: [2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2] (should be 3 or more at 7 in 10 instants)",
+   "limbs keep their length: {'upper arm': [[0.276, 3.3], [0.256, 3.9]], 'forearm': [[0.229, 4.9], [0.257, 5.7]], 'thigh': [[0.384, 2.7], [0.4, 6.3]], 'shin': [[0.406, 4.7], [0.357, 7.5]]} (should be 8 in 10 instants within 8% (middle limb), 20% (worst);",
+   "shaking before smoothing, cm: [4.2, 14.3] (should be middle at most 3, 9 in 10 within 10)",
+   "speed of each view is clear: [4] (should be no other speed more than 1.6 times apart fits nearly as well)"
+  ],
+  "toes": 22,
+  "toe_note": null,
+  "further": {},
+  "ball": "rough",
+  "ball_ms": 33.3,
+  "ball_use": false,
+  "ball_why": [
+   "ankle to ball centre, m: 0.561 (should be 0.12 to 0.42: a ball's radius and up to a boot's length)"
+  ],
+  "ball_from_ankle_m": 0.561,
+  "scene": {
+   "players": 1,
+   "ball": 6,
+   "kicker_from": "the motion",
+   "views_with_camera": 4,
+   "starts_at": -0.4,
+   "ends_at": 0.2,
+   "ball_gaps_s": [],
+   "ankle_to_ball_at_contact": {
+    "ankle": "left",
+    "metres": 0.341
+   }
+  },
+  "seconds": 100.0,
+  "ready": 6.9,
+  "steps": {
+   "video-to-shots": {
+    "where": "workflow, local",
+    "times": 1,
+    "first_start": 6.92,
+    "last_end": 7.9,
+    "longest": 0.94,
+    "added_up": 0.9,
+    "failed": 0
+   },
+   "sheet-frames": {
+    "where": "workflow, local",
+    "times": 11,
+    "first_start": 7.87,
+    "last_end": 9.7,
+    "longest": 1.19,
+    "added_up": 10.7,
+    "failed": 0
+   },
+   "kick3d-sheets": {
+    "where": "workflow, hosted",
+    "times": 11,
+    "first_start": 8.81,
+    "last_end": 13.5,
+    "longest": 4.35,
+    "added_up": 31.0,
+    "failed": 0
+   },
+   "kick3d-contact": {
+    "where": "workflow, hosted",
+    "times": 11,
+    "first_start": 11.23,
+    "last_end": 19.9,
+    "longest": 8.08,
+    "added_up": 50.2,
+    "failed": 0
+   },
+   "kick3d-pick": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 13.47,
+    "last_end": 39.3,
+    "longest": 25.8,
+    "added_up": 25.8,
+    "failed": 0
+   },
+   "contact-frames": {
+    "where": "workflow, local",
+    "times": 9,
+    "first_start": 39.27,
+    "last_end": 40.6,
+    "longest": 1.29,
+    "added_up": 7.9,
+    "failed": 0
+   },
+   "kick3d-contact-exact": {
+    "where": "workflow, hosted",
+    "times": 9,
+    "first_start": 39.63,
+    "last_end": 61.3,
+    "longest": 20.76,
+    "added_up": 143.2,
+    "failed": 0
+   },
+   "contact-to-camera": {
+    "where": "workflow, local",
+    "times": 6,
+    "first_start": 53.83,
+    "last_end": 71.0,
+    "longest": 13.46,
+    "added_up": 38.1,
+    "failed": 0
+   },
+   "follow-camera": {
+    "where": "workflow, local",
+    "times": 4,
+    "first_start": 55.65,
+    "last_end": 71.3,
+    "longest": 0.71,
+    "added_up": 2.3,
+    "failed": 0
+   },
+   "kicker-crops": {
+    "where": "workflow, local",
+    "times": 8,
+    "first_start": 56.13,
+    "last_end": 73.2,
+    "longest": 0.05,
+    "added_up": 0.1,
+    "failed": 0
+   },
+   "kick3d-picture": {
+    "where": "workflow, hosted",
+    "times": 4,
+    "first_start": 55.65,
+    "last_end": 72.0,
+    "longest": 1.88,
+    "added_up": 5.8,
+    "failed": 0
+   },
+   "contact-toes": {
+    "where": "workflow, local",
+    "times": 4,
+    "first_start": 57.06,
+    "last_end": 72.2,
+    "longest": 0.2,
+    "added_up": 0.6,
+    "failed": 0
+   },
+   "kick3d-motion-joints": {
+    "where": "workflow, hosted",
+    "times": 8,
+    "first_start": 56.17,
+    "last_end": 74.4,
+    "longest": 2.24,
+    "added_up": 11.4,
+    "failed": 0
+   },
+   "view-to-numbers": {
+    "where": "workflow, local",
+    "times": 4,
+    "first_start": 74.37,
+    "last_end": 78.6,
+    "longest": 4.18,
+    "added_up": 10.9,
+    "failed": 0
+   },
+   "kick3d-body": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 74.37,
+    "last_end": 80.1,
+    "longest": 5.73,
+    "added_up": 5.7,
+    "failed": 0
+   },
+   "kick3d-motion-further": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 78.57,
+    "last_end": 91.1,
+    "longest": 12.53,
+    "added_up": 12.5,
+    "failed": 0
+   },
+   "ball-crops": {
+    "where": "workflow, local",
+    "times": 3,
+    "first_start": 91.1,
+    "last_end": 97.9,
+    "longest": 0.06,
+    "added_up": 0.1,
+    "failed": 0
+   },
+   "kick3d-ball-looks": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 91.16,
+    "last_end": 95.1,
+    "longest": 3.99,
+    "added_up": 4.0,
+    "failed": 0
+   },
+   "kick3d-ball": {
+    "where": "workflow, hosted",
+    "times": 3,
+    "first_start": 95.15,
+    "last_end": 99.6,
+    "longest": 1.03,
+    "added_up": 2.7,
+    "failed": 0
+   },
+   "kick3d-ball-streaks": {
+    "where": "workflow, hosted",
+    "times": 2,
+    "first_start": 95.88,
+    "last_end": 98.6,
+    "longest": 0.97,
+    "added_up": 1.7,
+    "failed": 0
+   },
+   "kick3d-combine": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 99.59,
+    "last_end": 100.0,
+    "longest": 0.4,
+    "added_up": 0.4,
+    "failed": 0
+   }
+  },
+  "definitions": {
+   "workflow, local": 9,
+   "workflow, hosted": 12
+  },
+  "requests": {
+   "workflow, local": 50,
+   "workflow, hosted": 53
+  },
+  "script_steps": 0,
+  "failed": [],
+  "error": null
+ },
+ {
+  "run": "run3",
+  "clip": "debruyne",
+  "shots": 11,
+  "picked": 8,
+  "contacts_given": 6,
+  "within_2": 0,
+  "known": 0,
+  "contacts": [],
+  "cameras": {
+   "9": "learned",
+   "4": "learned",
+   "0": "learned",
+   "8": "classical"
+  },
+  "camera_why": {
+   "5": [
+    "no contact frame"
+   ],
+   "6": [
+    "no contact frame"
+   ],
+   "7": [
+    "only 4 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "3": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ]
+  },
+  "body": "rough",
+  "motion": "rough",
+  "instants": 19,
+  "views_used": [
+   0,
+   4,
+   8,
+   9
+  ],
+  "motion_why": [
+   "limbs keep their length: {'upper arm': [[0.273, 3.4], [0.266, 5.2]], 'forearm': [[0.263, 3.7], [0.241, 3.3]], 'thigh': [[0.419, 4.6], [0.377, 5.0]], 'shin': [[0.409, 5.1], [0.401, 3.0]]} (should be 8 in 10 instants within 8% (middle limb), 20% (worst",
+   "shaking before smoothing, cm: [4.1, 13.0] (should be middle at most 3, 9 in 10 within 10)",
+   "knees or ankles are lost where a view changes left and right, the legs may change places there: [[0.0, 0.08]]"
+  ],
+  "toes": 28,
+  "toe_note": null,
+  "further": {},
+  "ball": "good",
+  "ball_ms": 33.0,
+  "ball_use": true,
+  "ball_why": [],
+  "ball_from_ankle_m": 0.314,
+  "scene": {
+   "players": 1,
+   "ball": 6,
+   "kicker_from": "the motion",
+   "views_with_camera": 4,
+   "starts_at": -0.48,
+   "ends_at": 0.24,
+   "ball_gaps_s": [],
+   "ankle_to_ball_at_contact": {
+    "ankle": "left",
+    "metres": 0.373
+   }
+  },
+  "seconds": 137.2,
+  "ready": 6.6,
+  "steps": {
+   "video-to-shots": {
+    "where": "workflow, local",
+    "times": 1,
+    "first_start": 6.62,
+    "last_end": 7.5,
+    "longest": 0.9,
+    "added_up": 0.9,
+    "failed": 0
+   },
+   "sheet-frames": {
+    "where": "workflow, local",
+    "times": 11,
+    "first_start": 7.52,
+    "last_end": 9.6,
+    "longest": 1.38,
+    "added_up": 11.7,
+    "failed": 0
+   },
+   "kick3d-sheets": {
+    "where": "workflow, hosted",
+    "times": 11,
+    "first_start": 8.45,
+    "last_end": 15.2,
+    "longest": 6.43,
+    "added_up": 55.8,
+    "failed": 0
+   },
+   "kick3d-contact": {
+    "where": "workflow, hosted",
+    "times": 11,
+    "first_start": 11.77,
+    "last_end": 21.8,
+    "longest": 6.96,
+    "added_up": 54.2,
+    "failed": 0
+   },
+   "kick3d-pick": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 15.17,
+    "last_end": 64.1,
+    "longest": 48.95,
+    "added_up": 49.0,
+    "failed": 0
+   },
+   "contact-frames": {
+    "where": "workflow, local",
+    "times": 8,
+    "first_start": 64.12,
+    "last_end": 65.5,
+    "longest": 1.35,
+    "added_up": 7.7,
+    "failed": 0
+   },
+   "kick3d-contact-exact": {
+    "where": "workflow, hosted",
+    "times": 8,
+    "first_start": 64.53,
+    "last_end": 98.2,
+    "longest": 32.7,
+    "added_up": 184.9,
+    "failed": 0
+   },
+   "contact-to-camera": {
+    "where": "workflow, local",
+    "times": 6,
+    "first_start": 80.76,
+    "last_end": 105.7,
+    "longest": 8.7,
+    "added_up": 27.6,
+    "failed": 0
+   },
+   "follow-camera": {
+    "where": "workflow, local",
+    "times": 4,
+    "first_start": 82.25,
+    "last_end": 93.6,
+    "longest": 0.59,
+    "added_up": 2.0,
+    "failed": 0
+   },
+   "kicker-crops": {
+    "where": "workflow, local",
+    "times": 8,
+    "first_start": 82.71,
+    "last_end": 95.6,
+    "longest": 0.04,
+    "added_up": 0.0,
+    "failed": 0
+   },
+   "kick3d-picture": {
+    "where": "workflow, hosted",
+    "times": 4,
+    "first_start": 82.26,
+    "last_end": 94.6,
+    "longest": 1.41,
+    "added_up": 5.2,
+    "failed": 0
+   },
+   "contact-toes": {
+    "where": "workflow, local",
+    "times": 4,
+    "first_start": 83.64,
+    "last_end": 94.7,
+    "longest": 0.17,
+    "added_up": 0.5,
+    "failed": 0
+   },
+   "kick3d-motion-joints": {
+    "where": "workflow, hosted",
+    "times": 8,
+    "first_start": 82.75,
+    "last_end": 96.5,
+    "longest": 2.41,
+    "added_up": 12.0,
+    "failed": 0
+   },
+   "view-to-numbers": {
+    "where": "workflow, local",
+    "times": 4,
+    "first_start": 105.67,
+    "last_end": 109.6,
+    "longest": 3.9,
+    "added_up": 10.2,
+    "failed": 0
+   },
+   "kick3d-body": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 105.67,
+    "last_end": 110.6,
+    "longest": 4.92,
+    "added_up": 4.9,
+    "failed": 0
+   },
+   "kick3d-motion-further": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 109.57,
+    "last_end": 123.4,
+    "longest": 13.87,
+    "added_up": 13.9,
+    "failed": 0
+   },
+   "ball-crops": {
+    "where": "workflow, local",
+    "times": 3,
+    "first_start": 123.45,
+    "last_end": 134.5,
+    "longest": 0.09,
+    "added_up": 0.1,
+    "failed": 0
+   },
+   "kick3d-ball-looks": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 123.54,
+    "last_end": 129.4,
+    "longest": 5.82,
+    "added_up": 5.8,
+    "failed": 0
+   },
+   "kick3d-ball": {
+    "where": "workflow, hosted",
+    "times": 3,
+    "first_start": 129.35,
+    "last_end": 136.7,
+    "longest": 2.07,
+    "added_up": 5.5,
+    "failed": 0
+   },
+   "kick3d-ball-streaks": {
+    "where": "workflow, hosted",
+    "times": 2,
+    "first_start": 131.35,
+    "last_end": 135.3,
+    "longest": 1.06,
+    "added_up": 1.9,
+    "failed": 0
+   },
+   "kick3d-combine": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 136.69,
+    "last_end": 137.2,
+    "longest": 0.52,
+    "added_up": 0.5,
+    "failed": 0
+   }
+  },
+  "definitions": {
+   "workflow, local": 9,
+   "workflow, hosted": 12
+  },
+  "requests": {
+   "workflow, local": 49,
+   "workflow, hosted": 52
+  },
+  "script_steps": 0,
+  "failed": [],
+  "error": null
+ },
+ {
+  "run": "run4",
+  "clip": "debruyne",
+  "shots": 11,
+  "picked": 8,
+  "contacts_given": 7,
+  "within_2": 0,
+  "known": 0,
+  "contacts": [],
+  "cameras": {
+   "9": "learned",
+   "4": "learned",
+   "0": "learned",
+   "8": "classical"
+  },
+  "camera_why": {
+   "6": [
+    "no contact frame"
+   ],
+   "7": [
+    "only 4 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "5": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ],
+   "3": [
+    "only 0 markings confirmed on real paint",
+    "no other frame of the shot passes, and no 3 of them agree on where the camera stands (at most 0)"
+   ]
+  },
+  "body": "rough",
+  "motion": "rough",
+  "instants": 17,
+  "views_used": [
+   0,
+   4,
+   9
+  ],
+  "motion_why": [
+   "limbs keep their length: {'upper arm': [[0.275, 3.7], [0.264, 2.9]], 'forearm': [[0.244, 4.4], [0.252, 2.9]], 'thigh': [[0.377, 3.6], [0.347, 6.3]], 'shin': [[0.405, 4.1], [0.374, 7.0]]} (should be 8 in 10 instants within 8% (middle limb), 20% (worst",
+   "shaking before smoothing, cm: [3.8, 12.1] (should be middle at most 3, 9 in 10 within 10)",
+   "knees or ankles are lost where a view changes left and right, the legs may change places there: [[0.0, 0.08]]"
+  ],
+  "toes": 23,
+  "toe_note": null,
+  "further": {},
+  "ball": "good",
+  "ball_ms": 32.6,
+  "ball_use": true,
+  "ball_why": [],
+  "ball_from_ankle_m": 0.281,
+  "scene": {
+   "players": 1,
+   "ball": 5,
+   "kicker_from": "the motion",
+   "views_with_camera": 4,
+   "starts_at": -0.44,
+   "ends_at": 0.2,
+   "ball_gaps_s": [],
+   "ankle_to_ball_at_contact": {
+    "ankle": "left",
+    "metres": 0.35
+   }
+  },
+  "seconds": 121.1,
+  "ready": 6.7,
+  "steps": {
+   "video-to-shots": {
+    "where": "workflow, local",
+    "times": 1,
+    "first_start": 6.68,
+    "last_end": 7.6,
+    "longest": 0.91,
+    "added_up": 0.9,
+    "failed": 0
+   },
+   "sheet-frames": {
+    "where": "workflow, local",
+    "times": 11,
+    "first_start": 7.59,
+    "last_end": 9.9,
+    "longest": 1.6,
+    "added_up": 14.0,
+    "failed": 0
+   },
+   "kick3d-sheets": {
+    "where": "workflow, hosted",
+    "times": 11,
+    "first_start": 8.71,
+    "last_end": 17.1,
+    "longest": 7.86,
+    "added_up": 56.5,
+    "failed": 0
+   },
+   "kick3d-contact": {
+    "where": "workflow, hosted",
+    "times": 11,
+    "first_start": 12.43,
+    "last_end": 28.7,
+    "longest": 11.6,
+    "added_up": 57.8,
+    "failed": 0
+   },
+   "kick3d-pick": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 17.1,
+    "last_end": 56.9,
+    "longest": 39.77,
+    "added_up": 39.8,
+    "failed": 0
+   },
+   "contact-frames": {
+    "where": "workflow, local",
+    "times": 8,
+    "first_start": 56.86,
+    "last_end": 58.0,
+    "longest": 1.11,
+    "added_up": 6.9,
+    "failed": 0
+   },
+   "kick3d-contact-exact": {
+    "where": "workflow, hosted",
+    "times": 8,
+    "first_start": 57.16,
+    "last_end": 90.1,
+    "longest": 32.27,
+    "added_up": 154.9,
+    "failed": 0
+   },
+   "contact-to-camera": {
+    "where": "workflow, local",
+    "times": 7,
+    "first_start": 74.28,
+    "last_end": 96.7,
+    "longest": 13.55,
+    "added_up": 46.4,
+    "failed": 0
+   },
+   "follow-camera": {
+    "where": "workflow, local",
+    "times": 4,
+    "first_start": 76.08,
+    "last_end": 87.7,
+    "longest": 0.65,
+    "added_up": 2.2,
+    "failed": 0
+   },
+   "kicker-crops": {
+    "where": "workflow, local",
+    "times": 8,
+    "first_start": 76.65,
+    "last_end": 89.4,
+    "longest": 0.05,
+    "added_up": 0.1,
+    "failed": 0
+   },
+   "kick3d-picture": {
+    "where": "workflow, hosted",
+    "times": 4,
+    "first_start": 76.09,
+    "last_end": 88.7,
+    "longest": 1.64,
+    "added_up": 5.8,
+    "failed": 0
+   },
+   "contact-toes": {
+    "where": "workflow, local",
+    "times": 4,
+    "first_start": 77.73,
+    "last_end": 88.9,
+    "longest": 0.2,
+    "added_up": 0.6,
+    "failed": 0
+   },
+   "kick3d-motion-joints": {
+    "where": "workflow, hosted",
+    "times": 8,
+    "first_start": 76.71,
+    "last_end": 90.1,
+    "longest": 2.19,
+    "added_up": 11.0,
+    "failed": 0
+   },
+   "view-to-numbers": {
+    "where": "workflow, local",
+    "times": 4,
+    "first_start": 96.74,
+    "last_end": 100.9,
+    "longest": 4.18,
+    "added_up": 10.6,
+    "failed": 0
+   },
+   "kick3d-body": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 96.74,
+    "last_end": 99.4,
+    "longest": 2.7,
+    "added_up": 2.7,
+    "failed": 0
+   },
+   "kick3d-motion-further": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 100.92,
+    "last_end": 111.5,
+    "longest": 10.61,
+    "added_up": 10.6,
+    "failed": 0
+   },
+   "ball-crops": {
+    "where": "workflow, local",
+    "times": 3,
+    "first_start": 111.53,
+    "last_end": 119.0,
+    "longest": 0.07,
+    "added_up": 0.1,
+    "failed": 0
+   },
+   "kick3d-ball-looks": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 111.6,
+    "last_end": 116.5,
+    "longest": 4.93,
+    "added_up": 4.9,
+    "failed": 0
+   },
+   "kick3d-ball": {
+    "where": "workflow, hosted",
+    "times": 3,
+    "first_start": 116.53,
+    "last_end": 120.5,
+    "longest": 0.94,
+    "added_up": 2.4,
+    "failed": 0
+   },
+   "kick3d-ball-streaks": {
+    "where": "workflow, hosted",
+    "times": 2,
+    "first_start": 117.5,
+    "last_end": 119.7,
+    "longest": 0.78,
+    "added_up": 1.5,
+    "failed": 0
+   },
+   "kick3d-combine": {
+    "where": "workflow, hosted",
+    "times": 1,
+    "first_start": 120.47,
+    "last_end": 121.1,
+    "longest": 0.62,
+    "added_up": 0.6,
+    "failed": 0
+   }
+  },
+  "definitions": {
+   "workflow, local": 9,
+   "workflow, hosted": 12
+  },
+  "requests": {
+   "workflow, local": 50,
+   "workflow, hosted": 52
+  },
+  "script_steps": 0,
+  "failed": [],
+  "error": null
+ }
+]

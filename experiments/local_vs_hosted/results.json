@@ -1,0 +1,666 @@
+{
+ "single": [
+  {
+   "name": "kick3d-sheets",
+   "together": 1,
+   "canned": false,
+   "import_seconds": 8.8,
+   "at": "10:24:42",
+   "load": [
+    10.5,
+    14.9
+   ],
+   "wall": 3.58,
+   "gemini_bytes": [],
+   "seconds": [
+    0.19,
+    0.162,
+    0.424,
+    0.323,
+    0.288,
+    0.14,
+    0.143,
+    0.127,
+    0.112,
+    0.102,
+    0.129,
+    0.129,
+    0.407,
+    0.407,
+    0.282,
+    0.211
+   ],
+   "recorded_hosted_seconds": null
+  },
+  {
+   "name": "kick3d-body",
+   "together": 1,
+   "canned": false,
+   "import_seconds": 6.8,
+   "at": "10:24:55",
+   "load": [
+    13.1,
+    12.5
+   ],
+   "wall": 4.91,
+   "gemini_bytes": [],
+   "seconds": [
+    1.01,
+    0.969,
+    0.973,
+    0.985,
+    0.97
+   ],
+   "recorded_hosted_seconds": null
+  },
+  {
+   "name": "kick3d-motion-further",
+   "together": 1,
+   "canned": false,
+   "import_seconds": 6.5,
+   "at": "10:25:14",
+   "load": [
+    11.7,
+    10.3
+   ],
+   "wall": 12.29,
+   "gemini_bytes": [],
+   "seconds": [
+    2.408,
+    2.432,
+    2.436,
+    2.341,
+    2.658
+   ],
+   "recorded_hosted_seconds": null
+  },
+  {
+   "name": "kick3d-ball",
+   "together": 1,
+   "canned": false,
+   "import_seconds": 6.7,
+   "at": "10:25:22",
+   "load": [
+    9.5,
+    9.5
+   ],
+   "wall": 0.41,
+   "gemini_bytes": [],
+   "seconds": [
+    0.101,
+    0.074,
+    0.099,
+    0.051,
+    0.078
+   ],
+   "recorded_hosted_seconds": null
+  },
+  {
+   "name": "kick3d-ball-streaks",
+   "together": 1,
+   "canned": false,
+   "import_seconds": 7.8,
+   "at": "10:25:31",
+   "load": [
+    8.8,
+    8.8
+   ],
+   "wall": 0.47,
+   "gemini_bytes": [],
+   "seconds": [
+    0.168,
+    0.074,
+    0.074,
+    0.073,
+    0.081
+   ],
+   "recorded_hosted_seconds": null
+  },
+  {
+   "name": "kick3d-combine",
+   "together": 1,
+   "canned": false,
+   "import_seconds": 7.9,
+   "at": "10:25:40",
+   "load": [
+    11.0,
+    11.0
+   ],
+   "wall": 0.11,
+   "gemini_bytes": [],
+   "seconds": [
+    0.077,
+    0.007,
+    0.006,
+    0.005,
+    0.003
+   ],
+   "recorded_hosted_seconds": null
+  }
+ ],
+ "canned": [
+  {
+   "name": "kick3d-contact",
+   "together": 1,
+   "canned": true,
+   "import_seconds": 12.2,
+   "at": "10:26:54",
+   "load": [
+    18.7,
+    18.7
+   ],
+   "wall": 0.9,
+   "gemini_bytes": [
+    924559,
+    1118055,
+    1354859,
+    882731,
+    1752703,
+    1774083,
+    1352019,
+    1188555,
+    1730743,
+    1304191,
+    1489835,
+    1104467,
+    1447447,
+    1821119,
+    1708947,
+    1489231
+   ],
+   "seconds": [
+    0.182,
+    0.04,
+    0.047,
+    0.051,
+    0.058,
+    0.053,
+    0.045,
+    0.041,
+    0.051,
+    0.044,
+    0.048,
+    0.043,
+    0.049,
+    0.055,
+    0.053,
+    0.047
+   ],
+   "recorded_hosted_seconds": null
+  },
+  {
+   "name": "kick3d-contact-exact",
+   "together": 1,
+   "canned": true,
+   "import_seconds": 12.7,
+   "at": "10:27:14",
+   "load": [
+    18.8,
+    18.3
+   ],
+   "wall": 5.35,
+   "gemini_bytes": [
+    717089,
+    1011376,
+    1000110,
+    513566,
+    386417,
+    493159,
+    567571,
+    463102,
+    482356,
+    471293,
+    427700,
+    519498,
+    718621,
+    815964,
+    748834,
+    579230,
+    811997,
+    751143,
+    867947,
+    1234346,
+    1315148,
+    945777,
+    728072,
+    549242,
+    775307,
+    555838,
+    600244,
+    760454,
+    1033657,
+    1002079,
+    369696,
+    533535,
+    555985,
+    526372,
+    745939,
+    719037,
+    644793,
+    820652,
+    865890
+   ],
+   "seconds": [
+    0.613,
+    0.31,
+    0.305,
+    0.288,
+    0.458,
+    0.474,
+    0.527,
+    0.352,
+    0.343,
+    0.456,
+    0.405,
+    0.453,
+    0.364
+   ],
+   "recorded_hosted_seconds": null
+  },
+  {
+   "name": "kick3d-pick",
+   "together": 1,
+   "canned": true,
+   "import_seconds": 10.6,
+   "at": "10:27:26",
+   "load": [
+    17.4,
+    17.4
+   ],
+   "wall": 1.02,
+   "gemini_bytes": [
+    275143,
+    233595,
+    310971,
+    317651,
+    300755,
+    238115,
+    166363,
+    174247,
+    208095,
+    264831,
+    251931,
+    217519,
+    319627,
+    197763,
+    306443,
+    245187,
+    673256,
+    300755,
+    275143,
+    174247,
+    233595,
+    317651,
+    238115,
+    251931,
+    166363,
+    310971,
+    208095,
+    264831,
+    319627,
+    306443,
+    197763,
+    217519,
+    245187,
+    673256,
+    300755,
+    275143,
+    317651,
+    233595,
+    310971,
+    174247,
+    166363,
+    264831,
+    251931,
+    238115,
+    208095,
+    217519,
+    245187,
+    306443,
+    319627,
+    197763,
+    673256,
+    275143,
+    300755,
+    233595,
+    174247,
+    317651,
+    166363,
+    310971,
+    264831,
+    208095,
+    251931,
+    319627,
+    217519,
+    238115,
+    245187,
+    306443,
+    197763,
+    673256,
+    300755,
+    275143,
+    174247,
+    233595,
+    310971,
+    166363,
+    317651,
+    238115,
+    264831,
+    251931,
+    208095,
+    306443,
+    319627,
+    245187,
+    217519,
+    197763,
+    673256
+   ],
+   "seconds": [
+    0.288,
+    0.177,
+    0.198,
+    0.179,
+    0.177
+   ],
+   "recorded_hosted_seconds": null
+  }
+ ],
+ "models_hosted": [
+  {
+   "name": "kick3d-picture",
+   "together": 1,
+   "canned": false,
+   "import_seconds": 6.9,
+   "at": "10:30:33",
+   "load": [
+    10.2,
+    9.4
+   ],
+   "wall": 5.16,
+   "gemini_bytes": [],
+   "seconds": [
+    1.058,
+    1.09,
+    1.413,
+    0.821,
+    0.778
+   ],
+   "recorded_hosted_seconds": [
+    1.52,
+    1.63,
+    1.3,
+    1.35,
+    4.57
+   ]
+  },
+  {
+   "name": "kick3d-motion-joints",
+   "together": 1,
+   "canned": false,
+   "import_seconds": 8.3,
+   "at": "10:30:45",
+   "load": [
+    9.8,
+    9.8
+   ],
+   "wall": 3.47,
+   "gemini_bytes": [],
+   "seconds": [
+    0.68,
+    0.824,
+    0.637,
+    0.649,
+    0.677
+   ],
+   "recorded_hosted_seconds": [
+    1.23,
+    0.65,
+    0.85,
+    1.11,
+    0.96
+   ]
+  },
+  {
+   "name": "kick3d-ball-looks",
+   "together": 1,
+   "canned": false,
+   "import_seconds": 8.6,
+   "at": "10:30:55",
+   "load": [
+    14.1,
+    13.9
+   ],
+   "wall": 0.67,
+   "gemini_bytes": [],
+   "seconds": [
+    0.669
+   ],
+   "recorded_hosted_seconds": [
+    2.02
+   ]
+  }
+ ],
+ "together": [
+  {
+   "name": "kick3d-sheets",
+   "together": 4,
+   "canned": false,
+   "import_seconds": 17.0,
+   "at": "10:27:48",
+   "load": [
+    20.8,
+    20.8
+   ],
+   "wall": 1.6,
+   "gemini_bytes": [],
+   "seconds": [
+    0.314,
+    0.346,
+    0.484,
+    0.526,
+    0.437,
+    0.4,
+    0.339,
+    0.455,
+    0.347,
+    0.345,
+    0.327,
+    0.437,
+    0.359,
+    0.363,
+    0.311,
+    0.281
+   ],
+   "recorded_hosted_seconds": null
+  },
+  {
+   "name": "kick3d-body",
+   "together": 4,
+   "canned": false,
+   "import_seconds": 17.4,
+   "at": "10:28:30",
+   "load": [
+    23.1,
+    17.6
+   ],
+   "wall": 21.78,
+   "gemini_bytes": [],
+   "seconds": [
+    5.296,
+    5.791,
+    5.836,
+    6.095,
+    5.028,
+    4.772,
+    4.841,
+    4.892,
+    4.03,
+    4.14,
+    5.098,
+    5.261,
+    5.984,
+    6.69,
+    5.926,
+    5.527
+   ],
+   "recorded_hosted_seconds": null
+  },
+  {
+   "name": "kick3d-sheets",
+   "together": 8,
+   "canned": false,
+   "import_seconds": 7.2,
+   "at": "10:28:39",
+   "load": [
+    16.3,
+    16.3
+   ],
+   "wall": 0.6,
+   "gemini_bytes": [],
+   "seconds": [
+    0.242,
+    0.23,
+    0.305,
+    0.279,
+    0.233,
+    0.35,
+    0.355,
+    0.347,
+    0.266,
+    0.295,
+    0.228,
+    0.257,
+    0.276,
+    0.228,
+    0.19,
+    0.172
+   ],
+   "recorded_hosted_seconds": null
+  },
+  {
+   "name": "kick3d-body",
+   "together": 8,
+   "canned": false,
+   "import_seconds": 6.9,
+   "at": "10:29:08",
+   "load": [
+    14.3,
+    11.7
+   ],
+   "wall": 20.1,
+   "gemini_bytes": [],
+   "seconds": [
+    8.548,
+    9.058,
+    9.213,
+    9.594,
+    9.6,
+    9.599,
+    9.794,
+    9.931,
+    9.212,
+    9.371,
+    10.208,
+    9.774,
+    9.91,
+    10.234,
+    10.244,
+    10.159
+   ],
+   "recorded_hosted_seconds": null
+  }
+ ],
+ "refused": [
+  {
+   "name": "kick3d-contact",
+   "together": 1,
+   "canned": false,
+   "import_seconds": 10.0,
+   "at": "10:26:07",
+   "load": [
+    11.5,
+    11.5
+   ],
+   "wall": 0.21,
+   "gemini_bytes": [],
+   "seconds": [
+    0.208
+   ],
+   "recorded_hosted_seconds": null
+  },
+  {
+   "name": "kick3d-contact-exact",
+   "together": 1,
+   "canned": false,
+   "import_seconds": 16.7,
+   "at": "10:26:26",
+   "load": [
+    18.1,
+    18.1
+   ],
+   "wall": 0.56,
+   "gemini_bytes": [],
+   "seconds": [
+    0.559
+   ],
+   "recorded_hosted_seconds": null
+  },
+  {
+   "name": "kick3d-pick",
+   "together": 1,
+   "canned": false,
+   "import_seconds": 12.2,
+   "at": "10:26:40",
+   "load": [
+    17.5,
+    17.5
+   ],
+   "wall": 0.32,
+   "gemini_bytes": [],
+   "seconds": [
+    0.323
+   ],
+   "recorded_hosted_seconds": null
+  }
+ ],
+ "standin": {
+  "pose": {
+   "load_seconds": 2.61,
+   "first_seconds": 2.988,
+   "resolution": 576,
+   "load": 21.810546875,
+   "together_1": {
+    "middle": 0.076,
+    "per_picture": 0.076
+   },
+   "together_4": {
+    "middle": 0.295,
+    "per_picture": 0.071
+   },
+   "together_8": {
+    "middle": 0.582,
+    "per_picture": 0.071
+   },
+   "batch_of_4_per_picture": 0.058
+  },
+  "detector": {
+   "load_seconds": 0.4,
+   "first_seconds": 0.441,
+   "resolution": 512,
+   "load": 19.91455078125,
+   "together_1": {
+    "middle": 0.031,
+    "per_picture": 0.031
+   },
+   "together_4": {
+    "middle": 0.116,
+    "per_picture": 0.029
+   },
+   "together_8": {
+    "middle": 0.243,
+    "per_picture": 0.03
+   },
+   "batch_of_4_per_picture": 0.022
+  }
+ }
+}
