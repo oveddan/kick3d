@@ -82,12 +82,17 @@ const PEAK_REACH = { before: 0.1, after: 0.02 }; // and in which its peak is loo
 
 // ---- slopes
 
+// Returns the longest time between two positions that is no hole.
+export function longestStepOf(times: readonly number[]): number {
+  const steps = times.slice(1).map((time, index) => time - times[index]);
+  return Math.max(LONGEST_HOLE, (middleValue(steps) ?? 0) * LONGEST_HOLE_STEPS);
+}
+
 // Returns the indices of the positions inside the window round an instant, without crossing a hole.
 function windowRound(
   times: readonly number[], positions: Path, instant: number, seconds: number,
 ): number[] {
-  const steps = times.slice(1).map((time, index) => time - times[index]);
-  const longest = Math.max(LONGEST_HOLE, (middleValue(steps) ?? 0) * LONGEST_HOLE_STEPS);
+  const longest = longestStepOf(times);
   const found = [instant];
   for (const direction of [-1, 1]) {
     let last = instant;

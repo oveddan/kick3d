@@ -90,10 +90,12 @@ Example: `show.html?run=run4-pulisic&view=tiles&shots=0,7,8&t=-0.4&speed=0.25`
 - The table of players is in one order in every scene, and scrolls where it is longer than its room.
 - The foot has a curve only while it swings at the ball, from its slowest moment before the peak to its slowest one
   after (`swingRound`). Before that it runs, and in a stride it is about twice as fast as the body.
-- The ball's curve runs from the delivery to the scorer, where there is one, to the goal. Right after the shot it is left out for as
+- The ball's curve runs over the whole move, from the first place the ball was measured to the last, and breaks
+  where it was not seen. Right after the shot it is left out for as
   long as it reads more than the checked speed off the shot allows (its own plus or minus, at least 1 m/s); "About
   these numbers" says for how long and what it read. A pale band as high as the plus or minus goes from the shot to
-  where the curve starts. A faint line joins two parts across a touch.
+  where the curve starts. A faint line joins two parts across a touch, never across
+  a hole (`curve_joins.ts`).
 - What no body can do is dotted: a run above 10.5 m/s, or one that changes by more than 25 m/s in a second. The
   limits are at the top of `speeds.ts`. No such stretch counts for a top speed.
 - One number, one source. A player's top speed on the chart is the one of his row. "Ball" is the speed off the
