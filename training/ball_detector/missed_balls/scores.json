@@ -1,6 +1,7 @@
 {
  "models": {
-  "old": "3d-sports/kick-pose-v9-ball-2-rfdetr-small-t1"
+  "old": "3d-sports/kick-pose-v9-ball-2-rfdetr-small-t1",
+  "new": "3d-sports/kick-pose-v9-ball-3-rfdetr-small-t1"
  },
  "tables": {
   "0.5": {
@@ -9,6 +10,14 @@
      "found": 104,
      "missed": 54,
      "wrong": 6,
+     "wrong, ball-like": 0,
+     "rightly silent": 0,
+     "false alarm": 0
+    },
+    "new": {
+     "found": 99,
+     "wrong": 4,
+     "missed": 61,
      "wrong, ball-like": 0,
      "rightly silent": 0,
      "false alarm": 0
@@ -22,6 +31,14 @@
      "wrong, ball-like": 0,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "new": {
+     "found": 32,
+     "wrong": 6,
+     "missed": 3,
+     "wrong, ball-like": 0,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "before / pulisic side": {
@@ -29,6 +46,14 @@
      "wrong": 14,
      "found": 26,
      "missed": 1,
+     "wrong, ball-like": 0,
+     "rightly silent": 0,
+     "false alarm": 0
+    },
+    "new": {
+     "found": 34,
+     "missed": 1,
+     "wrong": 6,
      "wrong, ball-like": 0,
      "rightly silent": 0,
      "false alarm": 0
@@ -42,10 +67,26 @@
      "wrong, ball-like": 0,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "new": {
+     "found": 37,
+     "missed": 4,
+     "wrong, ball-like": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "before / seriea at contact": {
     "old": {
+     "found": 13,
+     "wrong, ball-like": 0,
+     "missed": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
+    },
+    "new": {
      "found": 13,
      "wrong, ball-like": 0,
      "missed": 0,
@@ -62,10 +103,26 @@
      "wrong": 0,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "new": {
+     "found": 6,
+     "wrong, ball-like": 0,
+     "missed": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "before / bellingham at contact": {
     "old": {
+     "found": 9,
+     "wrong, ball-like": 0,
+     "missed": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
+    },
+    "new": {
      "found": 9,
      "wrong, ball-like": 0,
      "missed": 0,
@@ -82,10 +139,26 @@
      "wrong": 0,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "new": {
+     "missed": 1,
+     "found": 4,
+     "wrong, ball-like": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "before / ronaldo at contact": {
     "old": {
+     "found": 1,
+     "wrong, ball-like": 0,
+     "missed": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
+    },
+    "new": {
      "found": 1,
      "wrong, ball-like": 0,
      "missed": 0,
@@ -102,6 +175,14 @@
      "wrong": 0,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "new": {
+     "found": 24,
+     "missed": 2,
+     "wrong": 1,
+     "wrong, ball-like": 0,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "held out / ALL": {
@@ -111,6 +192,14 @@
      "wrong, ball-like": 3,
      "rightly silent": 3,
      "wrong": 0,
+     "false alarm": 0
+    },
+    "new": {
+     "found": 154,
+     "missed": 12,
+     "wrong": 1,
+     "wrong, ball-like": 1,
+     "rightly silent": 3,
      "false alarm": 0
     }
    },
@@ -122,10 +211,26 @@
      "wrong": 0,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "new": {
+     "found": 55,
+     "missed": 7,
+     "wrong": 1,
+     "wrong, ball-like": 1,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "held out / brazil": {
     "old": {
+     "found": 18,
+     "wrong, ball-like": 0,
+     "missed": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
+    },
+    "new": {
      "found": 18,
      "wrong, ball-like": 0,
      "missed": 0,
@@ -142,10 +247,26 @@
      "wrong": 0,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "new": {
+     "found": 2,
+     "missed": 3,
+     "wrong, ball-like": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "held out / everton": {
     "old": {
+     "found": 7,
+     "wrong, ball-like": 1,
+     "missed": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
+    },
+    "new": {
      "found": 7,
      "wrong, ball-like": 1,
      "missed": 0,
@@ -162,6 +283,14 @@
      "wrong": 0,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "new": {
+     "found": 5,
+     "wrong, ball-like": 0,
+     "missed": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "held out / ipswich_chelsea_2": {
@@ -172,10 +301,26 @@
      "missed": 0,
      "wrong": 0,
      "false alarm": 0
+    },
+    "new": {
+     "found": 5,
+     "rightly silent": 1,
+     "wrong, ball-like": 0,
+     "missed": 0,
+     "wrong": 0,
+     "false alarm": 0
     }
    },
    "held out / milan_como": {
     "old": {
+     "found": 11,
+     "wrong, ball-like": 0,
+     "missed": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
+    },
+    "new": {
      "found": 11,
      "wrong, ball-like": 0,
      "missed": 0,
@@ -192,6 +337,14 @@
      "wrong": 0,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "new": {
+     "found": 21,
+     "missed": 1,
+     "wrong, ball-like": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "held out / modric": {
@@ -202,10 +355,26 @@
      "missed": 0,
      "wrong": 0,
      "false alarm": 0
+    },
+    "new": {
+     "found": 13,
+     "missed": 1,
+     "rightly silent": 1,
+     "wrong, ball-like": 0,
+     "wrong": 0,
+     "false alarm": 0
     }
    },
    "held out / pulisic": {
     "old": {
+     "found": 14,
+     "rightly silent": 1,
+     "missed": 1,
+     "wrong, ball-like": 0,
+     "wrong": 0,
+     "false alarm": 0
+    },
+    "new": {
      "found": 14,
      "rightly silent": 1,
      "missed": 1,
@@ -222,12 +391,28 @@
      "wrong": 0,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "new": {
+     "found": 12,
+     "missed": 1,
+     "wrong, ball-like": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "held out / seriea": {
     "old": {
      "found": 17,
      "missed": 8,
+     "wrong, ball-like": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
+    },
+    "new": {
+     "found": 22,
+     "missed": 3,
      "wrong, ball-like": 0,
      "wrong": 0,
      "rightly silent": 0,
@@ -244,6 +429,14 @@
      "wrong, ball-like": 0,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "new": {
+     "found": 102,
+     "wrong": 5,
+     "missed": 57,
+     "wrong, ball-like": 0,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "before / pulisic live": {
@@ -254,12 +447,28 @@
      "wrong, ball-like": 0,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "new": {
+     "found": 33,
+     "wrong": 7,
+     "missed": 1,
+     "wrong, ball-like": 0,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "before / pulisic side": {
     "old": {
      "wrong": 14,
      "found": 27,
+     "wrong, ball-like": 0,
+     "missed": 0,
+     "rightly silent": 0,
+     "false alarm": 0
+    },
+    "new": {
+     "found": 34,
+     "wrong": 7,
      "wrong, ball-like": 0,
      "missed": 0,
      "rightly silent": 0,
@@ -274,10 +483,26 @@
      "wrong, ball-like": 0,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "new": {
+     "found": 38,
+     "missed": 3,
+     "wrong, ball-like": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "before / seriea at contact": {
     "old": {
+     "found": 13,
+     "wrong, ball-like": 0,
+     "missed": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
+    },
+    "new": {
      "found": 13,
      "wrong, ball-like": 0,
      "missed": 0,
@@ -294,10 +519,26 @@
      "wrong": 0,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "new": {
+     "found": 6,
+     "wrong, ball-like": 0,
+     "missed": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "before / bellingham at contact": {
     "old": {
+     "found": 9,
+     "wrong, ball-like": 0,
+     "missed": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
+    },
+    "new": {
      "found": 9,
      "wrong, ball-like": 0,
      "missed": 0,
@@ -314,10 +555,26 @@
      "wrong": 0,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "new": {
+     "found": 5,
+     "wrong, ball-like": 0,
+     "missed": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "before / ronaldo at contact": {
     "old": {
+     "found": 1,
+     "wrong, ball-like": 0,
+     "missed": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
+    },
+    "new": {
      "found": 1,
      "wrong, ball-like": 0,
      "missed": 0,
@@ -334,6 +591,14 @@
      "wrong": 0,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "new": {
+     "found": 24,
+     "missed": 2,
+     "wrong": 1,
+     "wrong, ball-like": 0,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "held out / ALL": {
@@ -343,6 +608,14 @@
      "wrong, ball-like": 3,
      "rightly silent": 3,
      "wrong": 0,
+     "false alarm": 0
+    },
+    "new": {
+     "found": 155,
+     "missed": 10,
+     "wrong": 1,
+     "wrong, ball-like": 2,
+     "rightly silent": 3,
      "false alarm": 0
     }
    },
@@ -354,10 +627,26 @@
      "wrong": 0,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "new": {
+     "found": 56,
+     "missed": 5,
+     "wrong": 1,
+     "wrong, ball-like": 2,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "held out / brazil": {
     "old": {
+     "found": 18,
+     "wrong, ball-like": 0,
+     "missed": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
+    },
+    "new": {
      "found": 18,
      "wrong, ball-like": 0,
      "missed": 0,
@@ -374,10 +663,26 @@
      "wrong": 0,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "new": {
+     "found": 2,
+     "missed": 3,
+     "wrong, ball-like": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "held out / everton": {
     "old": {
+     "found": 7,
+     "wrong, ball-like": 1,
+     "missed": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
+    },
+    "new": {
      "found": 7,
      "wrong, ball-like": 1,
      "missed": 0,
@@ -394,10 +699,26 @@
      "wrong": 0,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "new": {
+     "found": 5,
+     "wrong, ball-like": 0,
+     "missed": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "held out / ipswich_chelsea_2": {
     "old": {
+     "found": 5,
+     "rightly silent": 1,
+     "wrong, ball-like": 0,
+     "missed": 0,
+     "wrong": 0,
+     "false alarm": 0
+    },
+    "new": {
      "found": 5,
      "rightly silent": 1,
      "wrong, ball-like": 0,
@@ -414,6 +735,14 @@
      "wrong": 0,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "new": {
+     "found": 11,
+     "wrong, ball-like": 0,
+     "missed": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "held out / milan_frosinone": {
@@ -424,10 +753,26 @@
      "wrong": 0,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "new": {
+     "found": 21,
+     "missed": 1,
+     "wrong, ball-like": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "held out / modric": {
     "old": {
+     "found": 13,
+     "wrong, ball-like": 1,
+     "rightly silent": 1,
+     "missed": 0,
+     "wrong": 0,
+     "false alarm": 0
+    },
+    "new": {
      "found": 13,
      "wrong, ball-like": 1,
      "rightly silent": 1,
@@ -444,6 +789,14 @@
      "missed": 0,
      "wrong": 0,
      "false alarm": 0
+    },
+    "new": {
+     "found": 14,
+     "rightly silent": 1,
+     "missed": 1,
+     "wrong, ball-like": 0,
+     "wrong": 0,
+     "false alarm": 0
     }
    },
    "held out / salah": {
@@ -454,12 +807,28 @@
      "wrong": 0,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "new": {
+     "found": 12,
+     "missed": 1,
+     "wrong, ball-like": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "held out / seriea": {
     "old": {
      "found": 18,
      "missed": 7,
+     "wrong, ball-like": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
+    },
+    "new": {
+     "found": 23,
+     "missed": 2,
      "wrong, ball-like": 0,
      "wrong": 0,
      "rightly silent": 0,
@@ -595,6 +964,108 @@
    "yamal_7_+16",
    "yamal_7_+2",
    "yamal_7_+20",
+   "yamal_9_+10",
+   "yamal_9_+12",
+   "yamal_9_+14",
+   "yamal_9_+16",
+   "yamal_9_+20",
+   "yamal_9_+6",
+   "yamal_9_+8"
+  ],
+  "new": [
+   "bellingham_00834__ball3",
+   "bellingham_00884__ball2",
+   "bellingham_00956__ball2",
+   "debruyne_01187",
+   "debruyne_01191",
+   "debruyne_01199",
+   "everton_01075",
+   "milan_frosinone_03804__ball3",
+   "modric_05050",
+   "pfof_0_00331",
+   "pulisic_03087",
+   "pulisic_test_front_+10",
+   "pulisic_test_front_+26",
+   "pulisic_test_front_+28",
+   "pulisic_test_front_+30",
+   "pulisic_test_live_+0",
+   "pulisic_test_live_+36",
+   "pulisic_test_live_-10",
+   "pulisic_test_live_-14",
+   "pulisic_test_live_-18",
+   "pulisic_test_live_-20",
+   "pulisic_test_live_-26",
+   "pulisic_test_live_-30",
+   "pulisic_test_live_-32",
+   "pulisic_test_side_+12",
+   "pulisic_test_side_+2",
+   "pulisic_test_side_+20",
+   "pulisic_test_side_+26",
+   "pulisic_test_side_+34",
+   "pulisic_test_side_+36",
+   "pulisic_test_side_+38",
+   "salah_02502",
+   "seriea_00383__ball2",
+   "seriea_00386__ball2",
+   "seriea_03446__ball3",
+   "yamal_10_+0",
+   "yamal_10_+12",
+   "yamal_10_+16",
+   "yamal_10_+18",
+   "yamal_10_+2",
+   "yamal_10_+4",
+   "yamal_10_+6",
+   "yamal_10_-10",
+   "yamal_10_-12",
+   "yamal_10_-14",
+   "yamal_10_-16",
+   "yamal_10_-18",
+   "yamal_10_-2",
+   "yamal_10_-20",
+   "yamal_10_-4",
+   "yamal_10_-6",
+   "yamal_10_-8",
+   "yamal_2_+0",
+   "yamal_2_+16",
+   "yamal_2_+2",
+   "yamal_2_+4",
+   "yamal_3_+16",
+   "yamal_4_+0",
+   "yamal_4_+20",
+   "yamal_4_-12",
+   "yamal_4_-2",
+   "yamal_4_-4",
+   "yamal_4_-6",
+   "yamal_4_-8",
+   "yamal_5_+18",
+   "yamal_5_+2",
+   "yamal_5_+20",
+   "yamal_6_+0",
+   "yamal_6_+10",
+   "yamal_6_+12",
+   "yamal_6_+14",
+   "yamal_6_+18",
+   "yamal_6_+2",
+   "yamal_6_+20",
+   "yamal_6_+6",
+   "yamal_6_+8",
+   "yamal_6_-10",
+   "yamal_6_-12",
+   "yamal_6_-14",
+   "yamal_6_-16",
+   "yamal_6_-18",
+   "yamal_6_-2",
+   "yamal_6_-20",
+   "yamal_6_-6",
+   "yamal_6_-8",
+   "yamal_7_+16",
+   "yamal_7_+20",
+   "yamal_8_-10",
+   "yamal_8_-12",
+   "yamal_8_-14",
+   "yamal_8_-16",
+   "yamal_8_-18",
+   "yamal_8_-2",
    "yamal_9_+10",
    "yamal_9_+12",
    "yamal_9_+14",

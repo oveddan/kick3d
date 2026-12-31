@@ -58,7 +58,7 @@
  "verified": true,
  "training": {
   "trainingId": "d27e8387222672f52293",
-  "status": "running",
+  "status": "finished",
   "jobId": "kick-pose-v9-ball-3-pwzaz",
   "started_from": "3d-sports/kick-pose-v9-ball-2-rfdetr-small-t1",
   "recipe": {
@@ -152,7 +152,18 @@
     "epochs": 40
    }
   },
-  "models": [],
-  "epochs_done": 30
+  "models": [
+   {
+    "modelId": "3d-sports/kick-pose-v9-ball-3-rfdetr-small-t1",
+    "modelType": "rfdetr-small",
+    "status": "finished",
+    "metrics": {
+     "map50": 87.07,
+     "precision": 94,
+     "recall": 85
+    }
+   }
+  ],
+  "epochs_done": 40
  }
 }
