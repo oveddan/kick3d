@@ -91,6 +91,7 @@ export interface FilePlayer {
 
 export interface FileBall {
   readonly points: readonly FileBallPoint[];
+  readonly filled?: readonly Omit<FileBallPoint, 'kind'>[]; // only to be drawn: no number may come from them
   readonly speed_off_foot: FileBallSpeed;
 }
 

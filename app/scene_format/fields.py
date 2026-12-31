@@ -89,6 +89,13 @@ class BallPoint(TypedDict):
     kind: Literal["measured", "fitted"]
 
 
+class FilledPoint(TypedDict):
+    """Where the ball is drawn at a time in a short hole between two points."""
+
+    t: float
+    xyz: Point
+
+
 class BallSpeed(TypedDict):
     """The ball's speed as it leaves the foot, and whether a page may show it."""
 
@@ -102,6 +109,7 @@ class Ball(TypedDict):
     """The ball's path and speed."""
 
     points: list[BallPoint]
+    filled: NotRequired[list[FilledPoint]]  # to be drawn, never to be counted or measured with; may be left out
     speed_off_foot: BallSpeed
 
 
@@ -192,5 +200,5 @@ class Scene(TypedDict):
 
 
 RECORDS = [
-    Scene, CaptionFigure, Captions, PictureJoints, Example, Made, VideoFile, Player, Toes, ToeSupport, Ball, BallPoint, BallSpeed,
-    Event, View]
+    Scene, CaptionFigure, Captions, PictureJoints, Example, Made, VideoFile, Player, Toes, ToeSupport, Ball, BallPoint,
+    FilledPoint, BallSpeed, Event, View]

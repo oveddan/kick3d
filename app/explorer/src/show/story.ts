@@ -33,6 +33,7 @@ export interface StoryCurve extends Curve {
   readonly isThin?: boolean;
   readonly isDashed?: boolean;
   readonly breaksAtHoles?: boolean; // no faint line goes across a stretch without positions
+  readonly filledTimes?: readonly number[]; // but across one with these: places that are drawn, not measured
 }
 
 // A peak, and what may be drawn at it.
@@ -173,7 +174,8 @@ export class Stories {
   // Wherever the ball was measured, before the delivery to the scorer and after the goal too.
   // The path's speed is not the checked one off the foot, and says so.
   #ballCurve(): StoryCurve {
-    return { name: 'Ball along its path', colour: BALL_COLOUR, breaksAtHoles: true, ...this.ball };
+    const filledTimes = (this.model.ball?.filled ?? []).map(({ time }) => time);
+    return { name: 'Ball along its path', colour: BALL_COLOUR, breaksAtHoles: true, filledTimes, ...this.ball };
   }
 
   #footCurve(foot: Curve | null, name = 'Foot'): StoryCurve | null {

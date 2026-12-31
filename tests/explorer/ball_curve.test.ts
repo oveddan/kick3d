@@ -3,13 +3,15 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { joinsOf } from '../../app/explorer/src/show/curve_joins.js';
 import { sceneNumbers } from '../../app/explorer/src/show/kick_numbers.js';
+import { drawnBallPoints, nearestBallPoint } from '../../app/explorer/src/show/scene_model.js';
 import type { Player, SceneEvent, SceneModel } from '../../app/explorer/src/show/scene_model.js';
-import { runnersOf } from '../../app/explorer/src/show/speeds.js';
+import { ballSpeedOf, highestOf, runnersOf } from '../../app/explorer/src/show/speeds.js';
 import { Stories } from '../../app/explorer/src/show/story.js';
 import type { StoryCurve } from '../../app/explorer/src/show/story.js';
 import { present } from '../../app/explorer/src/show/type_helpers.js';
 
 const SPEED = 10; // m/s, of a ball that rolls straight on
+const FAR_OFF = 0.25; // metres
 const FRAMES_PER_SECOND = 50;
 const JOINT_COUNT = 19;
 const eventAt = (name: string, time: number): SceneEvent => ({ name, time, player: null });
@@ -27,20 +29,25 @@ const playerOf = (role: string): Player => ({
   support: null, verdict: 'good', why: [],
 });
 
-// Returns the ball's curve in the story of a whole move whose ball was measured at these times, but for those
-// at which it was worked out.
-function ballCurveOf(ballTimes: readonly number[], fittedTimes: readonly number[] = []): StoryCurve {
-  const model: SceneModel = {
+// Returns a whole move whose ball was measured at these times. Where its places are filled in they are far off.
+function moveOf(ballTimes: readonly number[], filledTimes: readonly number[] = []): SceneModel {
+  return {
     name: 'made-up', title: 'Made up', made: { how: '', date: '', byHand: [] },
     video: { address: '/none.mp4', framesPerSecond: FRAMES_PER_SECOND },
     players: [playerOf('scorer'), playerOf('keeper')],
     events: [eventAt('pass', -1), eventAt('shot', 0), eventAt('net', 1)],
     ball: {
-      points: ballTimes.map((time) => ({ time, position: [SPEED * time, 0, 0], ...(fittedTimes.includes(time) && { kind: 'fitted' as const }) })),
+      points: ballTimes.map((time) => ({ time, position: [SPEED * time, 0, 0] })),
+      filled: filledTimes.map((time) => ({ time, position: [SPEED * time + FAR_OFF, 0, 0], kind: 'fitted' })),
       speedOffFoot: { value: SPEED, trust: 'good', reason: '', details: [] }, placeTrust: 'good', why: [],
     },
     angles: [], soundShot: 0, remarks: [], gaps: [],
   };
+}
+
+// Returns the ball's curve in the story of a move.
+function ballCurveOf(ballTimes: readonly number[], filledTimes: readonly number[] = []): StoryCurve {
+  const model = moveOf(ballTimes, filledTimes);
   const story = new Stories(model, sceneNumbers(model), runnersOf(model)).of('');
   return present(story?.curves.find(({ name }) => name === 'Ball along its path'));
 }
@@ -71,9 +78,31 @@ test('a faint line still joins the curve across a touch', () => {
   assert.equal(joins.filter(([from, to]) => from.time < 0 && to.time > 0).length, 1);
 });
 
-test('where the ball was worked out and not measured its speed is in doubt, so it is never the highest', () => {
-  const ballTimes = timesFrom(-2.5, 1.5);
-  const fittedTimes = ballTimes.slice(20, 22);
-  const { times, doubts } = ballCurveOf(ballTimes, fittedTimes);
-  assert.deepEqual(times.filter((_, index) => doubts[index]), fittedTimes);
+// Beside the shot, on the delivery and in the flight: every place where a number is read.
+const isFilled = (time: number) => [-0.94, -0.5, 0.06, 0.08, 0.5].some((hole) => Math.abs(hole - time) < 0.001);
+const [FILLED_TIMES, SEEN_TIMES] = [true, false].map((isWanted) => (
+  timesFrom(-2.5, 1.5).filter((time) => isFilled(time) === isWanted)
+));
+
+test('filled places change no peak and no other number', () => {
+  const [plain, filled] = [moveOf(SEEN_TIMES), moveOf(SEEN_TIMES, FILLED_TIMES)];
+  assert.deepEqual(ballSpeedOf(filled), ballSpeedOf(plain));
+  assert.deepEqual(highestOf(ballSpeedOf(filled)), highestOf(ballSpeedOf(plain)));
+  assert.deepEqual(sceneNumbers(filled), sceneNumbers(plain));
+  assert.deepEqual(nearestBallPoint(filled, 0.06), nearestBallPoint(plain, 0.06));
+});
+
+test('filled places are drawn, and doubt no other point', () => {
+  const drawn = drawnBallPoints(moveOf(SEEN_TIMES, FILLED_TIMES));
+  assert.deepEqual(drawn.map(({ time }) => time), timesFrom(-2.5, 1.5));
+  assert.deepEqual(drawn.filter(({ kind }) => kind === 'fitted').map(({ time }) => time), FILLED_TIMES);
+  assert.equal(drawn.some(({ isDoubtful }) => isDoubtful), false);
+});
+
+test('a faint line goes across a hole that is filled', () => {
+  const seenTimes = [...timesFrom(-2.5, -2), ...timesFrom(-1.92, 1.5)]; // 0.08 s, as one instant of a run
+  const joinsAcross = (filledTimes: readonly number[]) => joinsOf(ballCurveOf(seenTimes, filledTimes))
+    .filter(([from, to]) => from.time < -1.95 && to.time > -1.95).length;
+  assert.equal(joinsAcross([]), 0);
+  assert.equal(joinsAcross([-1.98, -1.96, -1.94]), 1);
 });

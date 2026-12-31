@@ -81,12 +81,13 @@ def views(state: dict, cameras: dict) -> list[dict]:
 
 
 def ball(answer: dict) -> dict:
-    """The points, those filled in and those carried on as "fitted", and the speed after the shot, which is
-    not shown: nothing has checked it."""
+    """The points, those carried on as "fitted", the places that are only drawn, and the speed after the shot,
+    which is not shown: nothing has checked it."""
+    filled = [dict(t=point["t"], xyz=np.round(point["xyz"], 3).tolist()) for point in answer.get("filled", [])]
     after = next((touch["after_ms"] for touch in answer["touches"] if abs(touch["t"]) < 0.1), None)
     return dict(
-        points=[dict(t=point["t"], xyz=np.round(point["xyz"], 3).tolist(),
-                     kind="measured" if point["kind"] == "measured" else "fitted")
+        **(dict(filled=filled) if filled else {}),
+        points=[dict(t=point["t"], xyz=np.round(point["xyz"], 3).tolist(), kind=point["kind"])
                 for point in answer["ball"] + answer.get("flight", {}).get("points", [])],
         speed_off_foot=dict(
             metres_per_second=None if after is None else round(float(np.linalg.norm(after)), 1),
@@ -109,8 +110,8 @@ def ball_notes(answer: dict) -> dict:
 
 
 def without_carried(scene: dict, answer: dict) -> dict:
-    """The scene without the ball points that are filled in or carried on: no two views show the ball there."""
-    points = [shown for shown, point in zip(scene["ball"]["points"], answer["ball"]) if point["kind"] != "filled"]
+    """The scene without the ball points that are carried on: no two views show the ball there."""
+    points = scene["ball"]["points"][:len(answer["ball"])]
     return dict(scene, ball=dict(scene["ball"], points=points))
 
 
@@ -215,6 +216,7 @@ def leave_out(scene: dict, parts: set[str]) -> None:
         view["fit_px"] = {player: fits for player, fits in view["fit_px"].items() if player in there}
     if "ball" in parts:
         scene["ball"]["points"] = []
+        scene["ball"].pop("filled", None)
 
 
 def say_it_is_ours(motion: dict) -> None:

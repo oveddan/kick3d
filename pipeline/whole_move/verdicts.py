@@ -87,8 +87,7 @@ def longest_hole(times: list[float]) -> float:
 def judge_ball(answer: dict, first: float, step: float) -> list[float]:
     """The ball from `first` (the pass, or where its track begins) to the shot, and after it.
     Returns when it jumps on its way to the shot."""
-    times = [point["t"] for point in answer["ball"]
-             if point["kind"] != "filled" and first - step / 2 <= point["t"] <= step / 2]
+    times = [point["t"] for point in answer["ball"] if first - step / 2 <= point["t"] <= step / 2]
     points = [point for point in answer["ball"] if point["t"] in times]
     jumps = [later["t"] for earlier, later in zip(points, points[1:])
              if math.dist(earlier["xyz"], later["xyz"]) > FASTEST_BALL * (later["t"] - earlier["t"])]

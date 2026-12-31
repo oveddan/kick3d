@@ -90,6 +90,7 @@ export interface Player extends Motion {
 
 export interface Ball {
   readonly points: readonly BallPoint[];
+  readonly filled?: readonly BallPoint[]; // in short holes between them: only drawn, no number comes from them
   readonly speedOffFoot: KickNumber;
   readonly placeTrust: Trust;
   readonly why: readonly string[];
@@ -373,6 +374,14 @@ export function withDoubtfulBalls(
     trusted.splice(jumps.indexOf(largest), 1);
   }
   return points.map((point) => ({ ...point, isDoubtful: !trusted.includes(point) }));
+}
+
+// Returns the ball's points as they are drawn: with those that fill short holes, which no other point is
+// judged by.
+export function drawnBallPoints({ ball, events }: Pick<SceneModel, 'ball' | 'events'>): DoubtedBallPoint[] {
+  const filled = (ball?.filled ?? []).map((point) => ({ ...point, isDoubtful: false }));
+  return [...withDoubtfulBalls(ball?.points ?? [], events), ...filled]
+    .sort((first, second) => first.time - second.time);
 }
 
 // Whether the ball at a time rests on a doubtful point.

@@ -39,7 +39,6 @@ MOVED_BEFORE = 1.0  # metres in the as many points before the jump: that ball wa
 SPARE_BALL_LINE = 0.4  # metres from a line of sight to the spare ball: the find is of it
 SAME_LINE = 0.2  # metres between two lines of sight of one view, as far away as the ball: of a ball that lies still
 MOST_FILLED = 2  # instants in a row without a place that are filled, as many as kick3d-ball-track fills (its `fill`)
-FILLED = "filled"  # the `kind` of such a place in ball.json; in the scene it is "fitted", like all that is not measured
 LEAST_AFTER, REST_AFTER = 0.6, 0.2  # seconds after the shot, and after the last ball point, still shown
 
 
@@ -158,29 +157,27 @@ def without_wild_points(answer: dict) -> dict:
         if all(abs(touch["t"] - seconds) > STEP_SECONDS / 2 for seconds in wild)])
 
 
-def with_short_holes_filled(answer: dict) -> dict:
-    """The answer with a place, FILLED and not measured, at every instant of a short hole that no touch is in,
-    nor the shot, at 0.
+def with_short_holes_filled(answer: dict, touched: list[float]) -> dict:
+    """The answer with "filled": places for drawing only, at every instant of a short hole that has neither the
+    shot, at 0, nor any time of `touched` in it. "ball" stays as it is, so no number can come from them.
 
-    It is on the straight way between the measured places on both sides: in so short a time gravity bends the way
-    by 2 cm. The definition fills such holes itself, but not where they are beside a touch."""
-    points, filled, touched = answer["ball"], [], [0.0, *(touch["t"] for touch in answer["touches"])]
-    for earlier, later in zip(points, points[1:]):
+    They are on the straight way between the measured places on both sides: in so short a time gravity bends the
+    way by 2 cm. The definition fills such holes itself, but not where they are beside a touch."""
+    filled = []
+    for earlier, later in zip(answer["ball"], answer["ball"][1:]):
         missing = round((later["t"] - earlier["t"]) / STEP_SECONDS) - 1
-        is_touched = any(earlier["t"] < seconds < later["t"] for seconds in touched)
+        is_touched = any(earlier["t"] < seconds < later["t"] for seconds in [0.0, *touched])
         is_measured = earlier["kind"] == later["kind"] == "measured"
         if not 1 <= missing <= MOST_FILLED or is_touched or not is_measured or not is_possible(earlier, later):
             continue
         for number in range(1, missing + 1):
             share = number / (missing + 1)
             place = (1 - share) * np.array(earlier["xyz"]) + share * np.array(later["xyz"])
-            filled.append(dict(t=round(earlier["t"] + number * STEP_SECONDS, 3), xyz=np.round(place, 3).tolist(),
-                               kind=FILLED, views=[], miss_cm={}))
+            filled.append(dict(t=round(earlier["t"] + number * STEP_SECONDS, 3), xyz=np.round(place, 3).tolist()))
     if not filled:
         return answer
-    print("short holes filled, not measured, at:", [point["t"] for point in filled])
-    return dict(answer, ball=sorted([*points, *filled], key=lambda point: point["t"]),
-                quality=dict(answer["quality"], filled=[point["t"] for point in filled]))
+    print("short holes filled, to be drawn only, at:", [point["t"] for point in filled])
+    return dict(answer, filled=filled)
 
 
 def kicks_in_holes(points: list[dict], touches: list[dict]) -> list[dict]:
@@ -247,38 +244,46 @@ def without_spare_balls(answer: dict, sightings: list[dict], instants: list[floa
 
 
 def without_lying_balls(sightings: list[dict], rough: dict[str, list]) -> list[dict]:
-    """The sightings without the finds, before the shot, of a ball that lies still while the ball in play moves.
+    """The sightings without the finds, before the shot, of another ball that lies still. Two views that both have
+    it give a place as good as the right one.
 
-    In each view: finds that are not near the rough path, on one line of sight in FEWEST_OF_SPARE pictures or more,
-    between which the path goes on. Such a ball, seen by two views, gives a place as good as the right one."""
+    A view shows that a still find is of another ball: in FEWEST_OF_SPARE of its pictures or more there is also a
+    find on the rough path, away from the still one, and between those the path goes on. The path is not on the
+    still one in as many: a ball that is played after a rest is never left out."""
     path = sorted((dict(t=float(seconds), xyz=place) for seconds, place in rough.items()), key=lambda each: each["t"])
     wild = wild_points(path)
     path = [point for point in path if point["t"] not in wild]
     if not path:
         return sightings
     times, places = np.array([point["t"] for point in path]), np.array([point["xyz"] for point in path])
-    beside_path: dict[str, list[dict]] = {}
+    of_views: dict[str, list[dict]] = {}
     for row in sightings:
         if row["t"] >= 0 or np.abs(times - row["t"]).min() > KNOWN_NEAR:
             continue
         place = np.array([np.interp(row["t"], times, column) for column in places.T])
         to_ball = place - row["pos"]
-        for find in row["finds"]:
-            direction = np.array(find["ray"]) / np.linalg.norm(find["ray"])
-            if np.linalg.norm(np.cross(direction, to_ball)) > NEAR_PATH:
-                beside_path.setdefault(row["shot"], []).append(dict(
-                    find=find, t=row["t"], place=place, direction=direction, away=np.linalg.norm(to_ball)))
-    lying = []
-    for of_view in beside_path.values():
-        for seen in of_view:
-            same = [other for other in of_view if seen["away"] * np.linalg.norm(
-                np.cross(seen["direction"], other["direction"])) < SAME_LINE]
-            moved = max(math.dist(seen["place"], other["place"]) for other in same)
-            if len({other["t"] for other in same}) >= FEWEST_OF_SPARE and moved > MOVED_BEFORE:
-                lying.append(id(seen["find"]))
+        directions = [np.array(find["ray"]) / np.linalg.norm(find["ray"]) for find in row["finds"]]
+        misses = [np.linalg.norm(np.cross(direction, to_ball)) for direction in directions]
+        of_views.setdefault(row["shot"], []).extend(
+            dict(find=find, t=row["t"], place=place, direction=direction, away=np.linalg.norm(to_ball),
+                 is_on_path=miss < SPARE_BALL_LINE, is_off_path=miss > NEAR_PATH,
+                 has_path_beside=min(misses) < SPARE_BALL_LINE)
+            for find, direction, miss in zip(row["finds"], directions, misses))
+    lying = {id(seen["find"]) for of_view in of_views.values() for seen in of_view
+             if seen["is_off_path"] and is_of_another_ball(seen, of_view)}
     if lying:
-        print("finds of a ball that lies still while the ball in play moves, left out:", len(lying))
+        print("finds of another ball, which lies still, left out:", len(lying))
     return [dict(row, finds=[find for find in row["finds"] if id(find) not in lying]) for row in sightings]
+
+
+def is_of_another_ball(seen: dict, of_view: list[dict]) -> bool:
+    """Whether the view shows the ball in play go on beside what it sees on this line of sight."""
+    same = [other for other in of_view if seen["away"] * np.linalg.norm(
+        np.cross(seen["direction"], other["direction"])) < SAME_LINE]
+    beside = [other for other in same if other["is_off_path"] and other["has_path_beside"]]
+    moved = max((math.dist(one["place"], other["place"]) for one in beside for other in beside), default=0.0)
+    return (len({other["t"] for other in beside}) >= FEWEST_OF_SPARE and moved > MOVED_BEFORE
+            and len({other["t"] for other in same if other["is_on_path"]}) < FEWEST_OF_SPARE)
 
 
 def follow_flight(answer: dict, sightings: list[dict]) -> None:
@@ -311,6 +316,7 @@ def main() -> None:
     answer = ask(TRACK, dict(sightings=sightings, instants=instants))[0]
     if SPARE_BALL_OUT:
         answer = without_spare_balls(answer, sightings, instants)
+    touched = [touch["t"] for touch in answer["touches"]]  # also those that go with a wrong point
     dropped = keep_possible(answer)
     if dropped:
         print("left out after the shot:", dropped)
@@ -325,7 +331,7 @@ def main() -> None:
             answer["touches"], {point["t"]: point["xyz"] for point in answer["ball"]})
         if ball_flight.IS_ON:
             follow_flight(answer, sightings)
-        answer = with_short_holes_filled(answer)
+        answer = with_short_holes_filled(answer, [*touched, *(touch["t"] for touch in answer["touches"])])
     write_json(OUT / "ball.json", answer, indent=1)
     shown = answer["ball"] + answer.get("flight", {}).get("points", [])
     last = max((point["t"] for point in shown), default=0.0)
