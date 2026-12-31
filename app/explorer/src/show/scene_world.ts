@@ -1,7 +1,7 @@
 // What there is to draw at each moment of a scene: the players, the ball, the path of the foot, the
 // labels; and the places to look at it all from.
 import type { Rig } from './camera_math.js';
-import { fitsPicture, isPlacedFromBall } from './confidence.js';
+import { fitsPicture } from './confidence.js';
 import { displayTrack, isSamePlace } from './display_track.js';
 import { mixColours } from './drawing.js';
 import type { BallToDraw, BallTrack, FootPathPoint } from './drawing.js';
@@ -10,6 +10,7 @@ import { middleOf, readingAt } from './kick_numbers.js';
 import type { SceneNumbers } from './kick_numbers.js';
 import type { DistanceLabel, Label, NameLabel, ReadingLabel } from './labels.js';
 import { pageColour } from './page_parts.js';
+import { jointsPlacedFromBall } from './placed_from_ball.js';
 import {
   HEAD, JOINT, ballAtTime, bodyAtTime, drawnBallPoints, isBallDoubtful, isBallFitted, isWholeMove, kickerOf,
   measuredSpan, nameOf, nearestBallPoint, passerOf, strikeOf, waysByKind,
@@ -313,8 +314,7 @@ export class SceneWorld {
       name: nameOf(player),
       joints: fitsPicture(misses, player.id) ? this.#bodyAt(this.#sureTracks, player, time) : null,
       wholeJoints: this.#bodyAt(this.#wholeTracks, player, time),
-      placedJoints: [...new Set(player.placedFromBall?.map(({ joint }) => joint))]
-        .filter((joint) => isPlacedFromBall(player, time, joint)),
+      placedJoints: [...jointsPlacedFromBall(player, time)],
       colour: present(this.colours.get(player.id)),
       kickingJoints: strike ? [strike.hip, strike.knee, strike.ankle, strike.toe] : [],
       kickingColour: this.kickingColour,

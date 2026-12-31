@@ -14,12 +14,13 @@ import type {
 } from './live/live_events.js';
 import { KICKER_NOT_FOUND, withoutUnsureJoints } from './live/kicker_found.js';
 import type {
-  BallBeforePass, BallToGoal, CheckedPart, FormatScene, KeeperQuality, ScenePlayer, SceneQuality, StoredScene,
+  BallBeforePass, BallToGoal, CheckedPart, FormatPlayer, FormatScene, KeeperQuality, ScenePlayer, SceneQuality, StoredScene,
 } from './live/stored_scene.js';
 import type {
   WholeBodiesEvent, WholeEndEvent, WholeEvent, WholePasserEvent, WholeSceneEvent, WholeTouch,
 } from './live/whole_events.js';
 import { drawingOn, element } from './show/page_parts.js';
+import { jointsPlacedFromBall, placedJointsIn, WEAK_OPACITY } from './show/placed_from_ball.js';
 import type { Camera, GroundPlace, NumberList, Pixel, Place } from './show/space.js';
 import { eachAxis, placeFrom } from './show/space.js';
 import { entriesOf, isTruthy, present } from './show/type_helpers.js';
@@ -515,7 +516,7 @@ function wholeOnShow(): PlayedScene | null {
 function showPieces(whole: WholeMove): void {
   if (whole.ball.size < 2) return;
   const { motion } = run;
-  const players = [...whole.bodies.values()].map(({ role = '', times = [], joints = [] }) => playerFrom({ role, times, joints }));
+  const players = [...whole.bodies.values()].map(({ role = '', times = [], joints = [], placed_from_ball }) => playerFrom({ role, times, joints, placed_from_ball }));
   if (motion?.joints && !whole.bodies.has('scorer')) players.push(playerFrom({ role: 'scorer', times: motion.times, joints: motion.joints }));
   const ball = [...whole.ball].sort(([first], [second]) => first - second).map(([t, xyz]) => ({ t, xyz, kind: 'measured' as const }));
   const pieces = played({ players, ball, events: [] }, 'whole move, so far');
@@ -2681,20 +2682,24 @@ function drawPlacedJoint(drawing: CanvasRenderingContext2D, centre: Pixel | Canv
 const meanPlace = (places: readonly Place[]): Place => placeFrom((axis) => places.reduce((sum, place) => sum + place[axis], 0) / places.length);
 const faceOf = (joints: BodyJoints) => joints.slice(0, FACE_JOINTS).filter((joint) => joint !== null);
 // Draws his shadow, the limbs (dashed: not sure) and the head.
-// Those in `placed` were put there by the solver's body: hollow, on a fainter limb.
+// Those in `placed` were put there by the solver's body: hollow, on a fainter limb. The limbs to those in `faint`, which the
+// ball placed, are faint, as on the page of the scenes.
 function drawPerson(
-  toCanvas: ToCanvas, focal: number, joints: BodyJoints, sure: ReadonlySet<Bone>, bodyColour: string, thickness: number, placed: ReadonlySet<number> = new Set(),
+  toCanvas: ToCanvas, focal: number, joints: BodyJoints, sure: ReadonlySet<Bone>, bodyColour: string, thickness: number,
+  placed: ReadonlySet<number> = new Set(), faint: ReadonlySet<number> = new Set(),
 ): void {
   const limbs = COCO_BONES.flatMap((bone) => {
     const from = joints[bone[0]];
     const to = joints[bone[1]];
-    return from && to ? [{ from, to, isSure: sure.has(bone), isPlaced: placed.has(bone[0]) || placed.has(bone[1]) }] : [];
+    return from && to ? [{ from, to, isSure: sure.has(bone), isPlaced: placed.has(bone[0]) || placed.has(bone[1]), isFaint: faint.has(bone[0]) || faint.has(bone[1]) }] : [];
   });
   for (const { from, to } of limbs) line(onBody, [toCanvas(onGrass(from)), toCanvas(onGrass(to))], `${DARK}70`, 6 * thickness);
-  for (const { from, to, isSure, isPlaced } of limbs) {
+  for (const { from, to, isSure, isPlaced, isFaint } of limbs) {
+    onBody.globalAlpha = isFaint ? WEAK_OPACITY : 1;
     onBody.setLineDash(isSure ? [] : [4 * thickness, 9 * thickness]);
     line(onBody, [toCanvas(from), toCanvas(to)], isPlaced ? `${bodyColour}80` : isSure ? bodyColour : `${bodyColour}aa`, (isSure ? 7 : 4) * thickness);
   }
+  onBody.globalAlpha = 1;
   onBody.setLineDash([]);
   for (const which of placed) {
     const joint = joints[which];
@@ -3076,7 +3081,7 @@ function sceneNotes(quality: SceneQuality, about: AboutScene | undefined, player
 }
 
 // Returns a player with his path on the ground: the middle of his hips.
-function playerFrom({ role, times, joints }: { readonly role: string; readonly times: NumberList; readonly joints: readonly (BodyJoints | null)[] }): ScenePlayer {
+function playerFrom({ role, times, joints, placed_from_ball: placed }: FormatPlayer): ScenePlayer {
   const bodies = times.flatMap((time, index) => {
     const body = joints[index];
     const found = body?.filter((joint) => joint !== null) ?? [];
@@ -3085,7 +3090,10 @@ function playerFrom({ role, times, joints }: { readonly role: string; readonly t
     const [forward, sideways] = meanPlace(hips.length ? hips : found);
     return [{ time, body, place: [forward, sideways] as const }];
   });
-  return { role, times: bodies.map(({ time }) => time), joints: bodies.map(({ body }) => body), track: bodies.map(({ place }): GroundPlace => [...place]) };
+  return {
+    role, times: bodies.map(({ time }) => time), joints: bodies.map(({ body }) => body), track: bodies.map(({ place }): GroundPlace => [...place]),
+    placedFromBall: placedJointsIn(placed),
+  };
 }
 // Returns a scene in either format as the page plays it.
 function toStoredScene(scene: StoredScene | FormatScene): StoredScene {
@@ -3297,7 +3305,7 @@ function drawPlayers(shown: PlayedScene): void {
   }
   const drawnPlayers = players.map((player) => ({ player, joints: poseOf(player, time, shown.longestStep) }));
   for (const { player, joints } of drawnPlayers) {
-    if (joints) drawPerson(toCanvas, focal, joints, new Set(COCO_BONES), roleColour(player.role), thickness);
+    if (joints) drawPerson(toCanvas, focal, joints, new Set(COCO_BONES), roleColour(player.role), thickness, new Set(), jointsPlacedFromBall(player, time));
   }
   // after all the bodies, so no body covers a number
   for (const { player, joints } of drawnPlayers) drawShirtNumber(toCanvas, joints, shirtOf(player, shown), roleColour(player.role));

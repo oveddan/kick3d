@@ -50,7 +50,7 @@ Metres and seconds. Time 0 is the foot meeting the ball at the shot. Origin at t
 | player `toe_support` | `left` and `right`, a whole number an instant: how many views measured that toe, 0 where there is none | the whole list if there are no toes; the field may be left out, as in live runs |
 | view `fit_px` | `{player id: [one number a picture]}`: pixels from his drawn joints to those found in that picture, the middle of shoulders to ankles | where he was not found in that picture, or his joints there are not stored: in live runs all but contact |
 
-- `placed_from_ball` (left out if there are none) lists joints that are where they are because the player played the ball there and one view alone saw his foot: `joint` (its number), `from` and `to` (seconds). `support` is 0 in that time. They are not measured.
+- `placed_from_ball` (left out if there are none) lists joints that are where they are because the player played the ball there and one view alone saw his foot: `joint` (its number), `from` and `to` (seconds), more than once for a joint that was measured in between. `support` is 0 in that time. They are not measured.
 - `support` is never 1: the motion step needs two views to place a joint. 0 is a joint that was not measured and is there only because its neighbours in time were smoothed over it, or is missing.
 - A view counts when it has a pose on both sides of the instant, at most 3 pictures apart. `support` is counted before points far off are thrown out, so a few joints that were (`taken_out` in the source, not stored by joint) keep their count.
 - `score` is the model's own opinion, and it can be sure and wrong. `fit_px` is the direct answer to "does the drawn body miss the player in this picture".

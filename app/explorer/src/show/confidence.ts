@@ -1,27 +1,13 @@
 // The one rule for what is sure enough to be drawn. The video, the tiles and the free 3D all go
 // through it. A field a scene does not have doubts nothing: such a scene is drawn whole.
 //   a joint   needs so many views that measured it. One that the ball placed has none, whatever the limit:
-//             it is drawn faint, like what the viewer asks to see of the rest
+//             it is drawn faint (placed_from_ball.ts), like what the viewer asks to see of the rest
 //   a player  on a video needs a pose close enough to his own 2D joints there, for his size in the
 //             picture (picture_fit.ts)
-import { placeIn } from './interpolation.js';
+import { isPlacedFromBall } from './placed_from_ball.js';
 import { bodyAtTime } from './scene_model.js';
 import type { Joint, Misses, Player, SceneModel } from './scene_model.js';
 import { numberSetting } from './settings.js';
-
-export const WEAK_OPACITY = 0.3; // of what the ball placed, and of what fails the rule where that is asked for
-
-// Whether a joint is where it is because of the ball at a time: at an instant on either side of it.
-export function isPlacedFromBall(player: Player, time: number, joint: number): boolean {
-  const spans = player.placedFromBall?.filter((placed) => placed.joint === joint) ?? [];
-  if (!spans.length) return false;
-  const place = placeIn(player.times, time);
-  const near = place ? [player.times[place.before], player.times[place.after]] : [time];
-  return near.some((instant) => spans.some(({ start, end }) => (
-    instant >= start - SAME_TIME && instant <= end + SAME_TIME
-  )));
-}
-const SAME_TIME = 1e-3; // seconds: a file rounds its times
 
 // Whether a joint was measured in enough views at an instant.
 function isSupported(player: Player, instant: number, joint: number): boolean {

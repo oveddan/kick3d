@@ -136,5 +136,6 @@ def make(player: str) -> dict:
          "One 3D body an instant, from all views that see him.",
          workflow=[one_body.WORKFLOW] if made["solved"] else None, role=player,
          **{"from": made["times"][0], "to": made["times"][-1]}, bodies=len(made["times"]),
-         times=made["times"][::every], joints=made["joints"][::every], **told_of_solver(made, every))
+         times=made["times"][::every], joints=made["joints"][::every],
+         placed_from_ball=made.get("placed_from_ball"), **told_of_solver(made, every))
     return made

@@ -1,10 +1,11 @@
 // How fast the players and the ball are over the whole clip, and how far apart the players run. All of
 // it comes from the measured positions, never from the poses as they are smoothed and repaired for
 // display, and without the joints that fail the rule of confidence.ts.
-import { isPlacedFromBall, sureJoints } from './confidence.js';
+import { sureJoints } from './confidence.js';
 import { valueAt } from './interpolation.js';
 import { lengthOf, middleOf, minus, speedOfJoint, swingRound } from './kick_numbers.js';
 import type { Speeds } from './kick_numbers.js';
+import { isPlacedFromBall } from './placed_from_ball.js';
 import { JOINT, hasMotion, middleValue, withDoubtfulBalls } from './scene_model.js';
 import type { Player, SceneModel, Span } from './scene_model.js';
 import { eachAxis } from './space.js';

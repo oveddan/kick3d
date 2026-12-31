@@ -9,6 +9,7 @@ import type { PlayedScene } from '../live/scene_play.js';
 import { LONGEST_STEP, poseOf, sceneBallAt, SCENE_LOOKS } from '../live/scene_play.js';
 import type { ScenePlayer } from '../live/stored_scene.js';
 import { kindBetween } from '../show/ball_kind.js';
+import { jointsPlacedFromBall } from '../show/placed_from_ball.js';
 import type { Place } from '../show/space.js';
 import { present } from '../show/type_helpers.js';
 import type { Sheet } from './canvas_tools.js';
@@ -63,11 +64,11 @@ export function drawMoveOn(drawing: CanvasRenderingContext2D, { toCanvas, focal,
   const passer = shown.players.find((player) => player.role === 'passer');
   if (passer) drawPasserPath(drawing, toCanvas, passer, time, roleColour('passer', kit));
   drawBallPath(drawing, toCanvas, shown, time, kit.colours.trail);
-  const drawnPlayers = shown.players.map((player) => ({ joints: poseOf(player, time, shown.longestStep), colour: roleColour(player.role, kit), strength: strengthAt(player, time, shown) }));
-  for (const { joints, colour, strength } of drawnPlayers) {
+  const drawnPlayers = shown.players.map((player) => ({ joints: poseOf(player, time, shown.longestStep), colour: roleColour(player.role, kit), strength: strengthAt(player, time, shown), faint: jointsPlacedFromBall(player, time) }));
+  for (const { joints, colour, strength, faint } of drawnPlayers) {
     if (!joints) continue;
     drawing.globalAlpha = strength;
-    drawPerson(drawing, toCanvas, focal, { joints, sure: new Set(COCO_BONES), colour }, thickness);
+    drawPerson(drawing, toCanvas, focal, { joints, sure: new Set(COCO_BONES), faint, colour }, thickness);
     drawing.globalAlpha = 1;
   }
   const ballNow = sceneBallAt(shown, time);

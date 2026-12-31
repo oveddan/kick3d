@@ -66,7 +66,8 @@ Example: `show.html?run=run4-pulisic&view=tiles&shots=0,7,8&t=-0.4&speed=0.25`
 
 - `min_views` and the `fit` limits are one rule, in `confidence.ts`, for the video, the tiles and the 3D. Where a
   scene does not say how many views saw a joint, or how far a pose is off, nothing is hidden. A joint that the
-  ball placed (`placed_from_ball` in the scene) was measured by no view: its limbs are drawn faint, with any limit.
+  ball placed (`placed_from_ball` in the scene) was measured by no view: its limbs are drawn faint, with any limit
+  and on the live page too (`placed_from_ball.ts`).
 
 - The repair (`body_repair.ts`) checks every player against himself: his usual bone lengths, and how fast a
   body can move. It also fills holes no longer than `longest_bridge`. Hips or shoulders that are too wide for longer

@@ -3,9 +3,10 @@
 // points behind his joints: the middle of his head, and the tip of the pointer that shows where he
 // faces.
 import { repairedBodies } from './body_repair.js';
-import { isPlacedFromBall, sureJoints } from './confidence.js';
+import { sureJoints } from './confidence.js';
 import { facingOf, headCentre, pointerTip, steadyDirections } from './head.js';
 import { lengthOf, minus } from './kick_numbers.js';
+import { isPlacedFromBall } from './placed_from_ball.js';
 import { hasMotion, isKickingLeg } from './scene_model.js';
 import type { Body, Joint, Motion, Player, SceneModel } from './scene_model.js';
 import { smoothedPoints } from './smoothing.js';

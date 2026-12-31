@@ -47,7 +47,7 @@ joints (17, then the toes) fewer than two views saw: the body put them there. Th
     reasons and the checks are those of the fitted body (own_checks.py). A body with the verdict
     "refused" keeps its joints here: whoever calls decides.
     The motion may say under `ball_touches` when he played the ball and where it was then, `t` on the clock
-    of its times and `place` in metres. Then the event says under `feet_at_ball` which foot it was, for each,
+    of its times, `place` in metres and `miss`, by how much that may be off. Then the event says under `feet_at_ball` which foot it was, for each,
     and under `placed_from_ball` for every instant which joints are where they are because of the ball.
     """
     if motion.get("verdict") == "refused" or not motion.get("joints"):
@@ -74,7 +74,8 @@ joints (17, then the toes) fewer than two views saw: the body put them there. Th
 
 def touches_in(motion: dict[str, Any], times: np.ndarray) -> list[Touch]:
     """The touches of the ball that the motion knows, on the solver's clock."""
-    return [Touch((touch["t"] - times[0]) / (times[1] - times[0]), np.array(touch["place"], float))
+    return [Touch((touch["t"] - times[0]) / (times[1] - times[0]), np.array(touch["place"], float),
+                  touch["miss"])
             for touch in motion.get("ball_touches") or []]
 
 

@@ -93,8 +93,12 @@ GIVE_SPREAD = 0.03                          # metres
 
 # The ball -----------------------------------------------------------------------------------------
 BALL_TO_FOOT = 0.15             # metres from the ball's centre to the middle of the foot, half a boot and a ball
-BALL_MISS = 0.03                # metres: how well the place of the ball is known
-OUT_OF_REACH = 0.10             # metres: a foot that stays further off than this did not play it
+OUT_OF_REACH = 0.10             # metres: a foot that stays further off than this, and than twice what the place
+#                                 may be off (the root of both squared), did not play it
+KNOWN_WELL = 0.10               # metres: a place that may be off by more only says which foot it was. Tried on two
+#                                 passes that several views measure, with all but one hidden: such a place brought
+#                                 the foot no nearer. A better known one did in 10 of 12 tries, by up to 0.35 m, and
+#                                 put it up to 0.03 m further off in the other two
 MOVED = 0.02                    # metres: from here on a joint is where it is because of the ball
 
 # Solving ------------------------------------------------------------------------------------------
@@ -174,8 +178,8 @@ class Problem:
     count: int                          # instants
     trust: Numbers                      # (views,)
     shots: list[int]
-    at_ball: list[tuple[int, int, Numbers]]     # feet that the ball places: 0 left or 1 right, the
-    #                                     instant, and where the ball was
+    at_ball: list[tuple[int, int, Touch]]       # feet that the ball places: 0 left or 1 right, the
+    #                                     instant, and the touch
 
 
 # The pictures in one table ------------------------------------------------------------------------
@@ -470,14 +474,14 @@ def add_limits(sums: Sums, problem: Problem, pose: Pose, points: Numbers, by_pos
 def add_ball(sums: Sums, problem: Problem, points: Numbers, by_pose: Numbers) -> None:
     """The middle of a foot is at the ball at the instant of the touch. Continuity carries it to the instants
     round it, less and less: a foot moves on by 20 cm a picture, so nothing is asked of it there."""
-    for foot, instant, place in problem.at_ball:
+    for foot, instant, touch in problem.at_ball:
         ends = [body.ANKLES[foot], body.TOES[foot]]
-        apart = points[instant, ends].mean(0) - place
+        apart = points[instant, ends].mean(0) - touch.place
         distance = max(float(np.linalg.norm(apart)), 1e-6)
         misses, slopes = np.zeros(problem.count), np.zeros((problem.count, body.COLUMNS))
         if distance > BALL_TO_FOOT:
-            misses[instant] = (distance - BALL_TO_FOOT) / BALL_MISS
-            slopes[instant] = apart / distance @ by_pose[instant, ends].mean(0) / BALL_MISS
+            misses[instant] = (distance - BALL_TO_FOOT) / touch.miss
+            slopes[instant] = apart / distance @ by_pose[instant, ends].mean(0) / touch.miss
         add_term(sums, range(body.COLUMNS), misses, slopes)
 
 
@@ -657,17 +661,19 @@ def with_feet_at_ball(problem: Problem, fit: Fit, touches: list[Touch], views: l
     places = numbered_places(views)
     feet = [foot_at_ball(touch, sights_at(problem, fit, touch.place), places, problem.step)
             for touch in touches]
-    needed = {number: (played.foot, int(round(touches[number].instant)), touches[number].place)
+    needed = {number: (played.foot, int(round(touches[number].instant)), touches[number])
               for number, played in enumerate(feet) if played is not None and not played.is_measured
+              and touches[number].miss <= KNOWN_WELL
               and 0 <= round(touches[number].instant) < problem.count}
     if not needed:
         return fit, feet, from_ball
     problem.at_ball = list(needed.values())
     tried = improve(problem, fit.pose, fit.whole, ROUNDS_TO_FINISH)
     before, after = fit.points(), tried.points()
-    for foot, instant, place in needed.values():
+    for foot, instant, touch in needed.values():
         ends = [body.ANKLES[foot], body.TOES[foot]]
-        if np.linalg.norm(after[instant, ends].mean(0) - place) > BALL_TO_FOOT + OUT_OF_REACH:
+        reach = BALL_TO_FOOT + np.hypot(OUT_OF_REACH, 2 * touch.miss)
+        if np.linalg.norm(after[instant, ends].mean(0) - touch.place) > reach:
             problem.at_ball = []
             kept = [None if number in needed else played for number, played in enumerate(feet)]
             return fit, kept, np.zeros_like(from_ball)
