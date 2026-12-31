@@ -122,7 +122,7 @@ def joints_at_shot() -> dict[int, tuple[int, Any]]:
     """
     last = {}
     for event in events():
-        if event["step"] == "joints" and event["shot"] in CLIP.shots:
+        if event["step"] == "joints" and event["shot"] in CLIP.shots and event.get("xy"):
             last[event["shot"]] = (event["frame"], np.array(event["xy"], float))
     body = final_event(events(), "body3d")
     if body:
