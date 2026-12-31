@@ -171,6 +171,11 @@ class TestBallTouch(unittest.TestCase):
             view.pixels[:, guessed] = view.cameras.project(away)[:, guessed]
             view.confidence[:, guessed] = 0.2
 
+    def bring_nearer_to_the_camera(self, metres: float) -> None:
+        """The ball, on the line of sight of the one view that sees the foot."""
+        towards = self.views[0].place - self.touch.place
+        self.touch.place = self.touch.place + metres * towards / np.linalg.norm(towards)
+
     def off(self, solved: solver.Solved) -> float:
         """Metres from the right ankle to where it is, at the touch."""
         return float(np.linalg.norm(solved.points[TOUCH, 16] - self.truth[TOUCH, 16]))
@@ -222,12 +227,21 @@ class TestBallTouch(unittest.TestCase):
         """On the line of sight of the one view that sees the foot, but 1.5 m nearer to its camera."""
         self.guess_the_leg()
         without = solver.solve(self.views, TIMES, self.start)
-        towards = self.views[0].place - self.touch.place
-        self.touch.place = self.touch.place + 1.5 * towards / np.linalg.norm(towards)
+        self.bring_nearer_to_the_camera(1.5)
         solved = solver.solve(self.views, TIMES, self.start, [self.touch])
         self.assertEqual(solved.feet_at_ball, [None])
         self.assertFalse(solved.from_ball.any())
         np.testing.assert_array_equal(solved.points, without.points)
+
+    def test_the_reach_is_no_wider_than_twice_what_the_place_may_be_off(self) -> None:
+        """The ball half a metre nearer to the camera still places the foot, and one 0.8 m nearer does not."""
+        for metres, is_placed in ((0.5, True), (0.8, False)):
+            self.setUp()
+            self.guess_the_leg()
+            self.bring_nearer_to_the_camera(metres)
+            self.touch.miss = 0.09
+            played = solver.solve(self.views, TIMES, self.start, [self.touch]).feet_at_ball[0]
+            self.assertEqual(played is not None and played.is_placed, is_placed)
 
     def test_a_place_that_may_be_off_pulls_less(self) -> None:
         self.guess_the_leg()
@@ -239,8 +253,9 @@ class TestBallTouch(unittest.TestCase):
         self.assertLess(far[0.03], far[0.09] - 0.001)
 
     def test_a_place_known_too_badly_only_names_the_foot(self) -> None:
+        """Just over a tenth of a metre is too badly."""
         self.guess_the_leg()
-        self.touch.miss = 0.18
+        self.touch.miss = 0.11
         solved = solver.solve(self.views, TIMES, self.start, [self.touch])
         self.assertEqual((solved.feet_at_ball[0].foot, solved.feet_at_ball[0].is_placed), (1, False))
         self.assertFalse(solved.from_ball.any())
@@ -317,6 +332,17 @@ class TestFootAtBall(unittest.TestCase):
         """It neither measures a foot nor speaks against it."""
         played = self.said([[0.4, 0.1], [0.7, 0.8]], [[0.9, 0.9], [0.2, 0.2]], [[1, 7]] * 2)
         self.assertEqual((played.foot, played.views), (1, 1))
+
+    def test_a_speed_from_mostly_guesses_is_none(self) -> None:
+        """Three sure pictures of seven, which are enough where there are only four."""
+        count, seconds = 7, np.arange(-6, 1) / 50
+        from_ball = np.stack([np.stack([seconds * 0, 7 * seconds], 1), np.full((count, 2), 0.05)], -1)
+        since_touch, pictures = seconds * 0.6, np.arange(count)
+        confidence = np.full((count, 2), 0.9)
+        confidence[1:5] = 0.1
+        sights = ball_touch.Sights(np.zeros(count, int), 10 + seconds * 50, from_ball, confidence)
+        self.assertIsNone(ball_touch.ankle_speed(sights, since_touch, pictures, 1))
+        self.assertIsNotNone(ball_touch.ankle_speed(sights, since_touch, np.array([0, 1, 5, 6]), 1))
 
     def test_a_sure_view_speaks_against_it(self) -> None:
         self.assertIsNone(self.said([[0.4, 0.1], [0.7, 0.8]], [[0.9, 0.9], [0.9, 0.9]], [[1, 7]] * 2))

@@ -11,14 +11,20 @@ import type { Run } from '../live/run_model.js';
 import type { PlayedScene } from '../live/scene_play.js';
 import { poseOf } from '../live/scene_play.js';
 import type { SourceView } from '../live/source_views.js';
+import { jointsPlacedFromBall } from '../show/placed_from_ball.js';
 import type { Pixel } from '../show/space.js';
 import { present } from '../show/type_helpers.js';
 import { roleColour } from './draw_move_3d.js';
 import type { PageKit } from './page_kit.js';
 import { HD } from './page_kit.js';
 
+export interface MarkedBody {
+  readonly joints: PictureJoints;
+  readonly colour: string;
+  readonly faint?: ReadonlySet<number>; // placed by the ball and measured by no view: the limbs to them are faint, as in 3D
+}
 export interface Marks {
-  readonly bodies: readonly { readonly joints: PictureJoints; readonly colour: string }[];
+  readonly bodies: readonly MarkedBody[];
   readonly ball: { readonly centre: Pixel; readonly radius: number } | null;
   readonly outline?: readonly Pixel[] | null; // of the ball as its finder gave it: in place of the ring
 }
@@ -91,7 +97,8 @@ export const moveMarks = (shown: PlayedScene, kit: PageKit): SourceMarks => ({
   shape: 'wide', cropAt: (view, instant) => cropOfMove(shown, view, instant),
   marksAt: (view, instant) => {
     const centre = measuredBallInPicture(shown, view, instant);
-    const bodies = shown.players.map((player) => ({ joints: bodyInPicture(view, instant, poseOf(player, present(view.times[instant]), shown.longestStep)), colour: roleColour(player.role, kit) }));
+    const time = present(view.times[instant]);
+    const bodies = shown.players.map((player) => ({ joints: bodyInPicture(view, instant, poseOf(player, time, shown.longestStep)), colour: roleColour(player.role, kit), faint: jointsPlacedFromBall(player, time) }));
     return { bodies: bodies.filter(({ joints }) => joints.length), ball: centre && { centre, radius: 8 } };
   },
 });

@@ -3,22 +3,26 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { drawPerson } from '../../app/explorer/src/live_react/draw_person_3d.js';
 import { drawMoveOn } from '../../app/explorer/src/live_react/draw_move_3d.js';
+import { drawSource } from '../../app/explorer/src/live_react/draw_source.js';
 import type { PageKit } from '../../app/explorer/src/live_react/page_kit.js';
+import { moveMarks } from '../../app/explorer/src/live_react/source_marks.js';
 import { COCO_BONES } from '../../app/explorer/src/live/run_model.js';
 import { played, playerFrom, poseOf, toStoredScene } from '../../app/explorer/src/live/scene_play.js';
 import type { FormatPlayer } from '../../app/explorer/src/live/stored_scene.js';
 import { sureJoints } from '../../app/explorer/src/show/confidence.js';
 import { displayTrack } from '../../app/explorer/src/show/display_track.js';
 import { sceneNumbers } from '../../app/explorer/src/show/kick_numbers.js';
+import { drawPlayersOfMove } from '../../app/explorer/src/show/person_drawing.js';
 import { isPlacedFromBall, jointsPlacedFromBall, WEAK_OPACITY } from '../../app/explorer/src/show/placed_from_ball.js';
 import { modelOfSceneFile } from '../../app/explorer/src/show/scene_file.js';
 import { JOINT, isKickingLeg } from '../../app/explorer/src/show/scene_model.js';
-import type { Place } from '../../app/explorer/src/show/space.js';
+import type { Camera, Place } from '../../app/explorer/src/show/space.js';
 import type { Body, Player, SceneEvent, SceneModel } from '../../app/explorer/src/show/scene_model.js';
 import { SceneWorld } from '../../app/explorer/src/show/scene_world.js';
 import { passingFootOf, runnersOf } from '../../app/explorer/src/show/speeds.js';
 import { Stories } from '../../app/explorer/src/show/story.js';
 import { present } from '../../app/explorer/src/show/type_helpers.js';
+import { WholeMove3d } from '../../app/explorer/src/story/whole_move.js';
 
 const PASS = -1;
 const FRAMES_PER_SECOND = 50;
@@ -138,7 +142,7 @@ function canvasThatNotes(): { readonly canvas: CanvasRenderingContext2D; readonl
   const nothing = () => undefined;
   const canvas = {
     globalAlpha: 1, strokeStyle: '', fillStyle: '', lineWidth: 1, setLineDash: nothing, beginPath: nothing,
-    moveTo: nothing, lineTo: nothing, arc: nothing, fill: nothing,
+    moveTo: nothing, lineTo: nothing, arc: nothing, fill: nothing, drawImage: nothing,
     stroke() { lines.push({ opacity: this.globalAlpha, colour: this.strokeStyle }); },
   };
   return { canvas: canvas as unknown as CanvasRenderingContext2D, lines };
@@ -150,6 +154,9 @@ const FILE_PLAYER: FormatPlayer = {
   )),
   placed_from_ball: [{ joint: JOINT.rightAnkle, from: 0.02, to: 0.04 }],
 };
+
+const KIT = { colours: { pitch: '#123456', trail: '#654321' } } as unknown as PageKit;
+const fileScene = () => played(toStoredScene({ players: [FILE_PLAYER], ball: { points: [] }, events: [] }));
 
 test('the live page draws the limb to a placed joint as faint as the page of the scenes, and the others solid', () => {
   const passer = playerFrom(FILE_PLAYER);
@@ -195,9 +202,50 @@ test('the live page has the placed joints of a finished scene', () => {
 });
 
 test('the whole move on the live page draws the passer\'s placed leg faint', () => {
-  const scene = played(toStoredScene({ players: [FILE_PLAYER], ball: { points: [] }, events: [] }));
+  const scene = fileScene();
   const { canvas, lines } = canvasThatNotes();
-  const kit = { colours: { pitch: '#123456', trail: '#654321' } } as unknown as PageKit;
-  drawMoveOn(canvas, { toCanvas: (place) => [place[0], place[2], 5], focal: 100, tilt: 0, thickness: 1 }, scene, 0.02, kit);
+  drawMoveOn(canvas, { toCanvas: (place) => [place[0], place[2], 5], focal: 100, tilt: 0, thickness: 1 }, scene, 0.02, KIT);
   assert.equal(lines.filter(({ opacity }) => opacity === WEAK_OPACITY).length, 1);
+});
+
+test('the page without React draws the passer\'s placed leg faint too', () => {
+  const player = playerFrom(FILE_PLAYER);
+  const faintLimbsAt = (time: number) => {
+    const { canvas, lines } = canvasThatNotes();
+    drawPlayersOfMove(canvas, (place) => [place[0], place[2], 5], 100, [{ player, joints: poseOf(player, time, 0.05), colour: '#123456' }], time, 1);
+    assert.equal(canvas.globalAlpha, 1);
+    assert.equal(lines.some(({ opacity }) => opacity === 1), true);
+    return lines.filter(({ opacity }) => opacity === WEAK_OPACITY).length;
+  };
+  assert.deepEqual([0, 0.02].map(faintLimbsAt), [0, 1]);
+});
+
+test('on the source pictures the placed leg is faint, and the rest of him solid', () => {
+  const camera: Camera = [0, -50, 2, 1, 0, 0, 0, 0, -1, 0, 1, 0, 2000, 0];
+  const view = { shot: 0, why: null, times: [0, 0.02], frames: [1, 2], cameras: [camera, camera] };
+  const bonesDrawnAt = (instant: number) => {
+    const { canvas, lines } = canvasThatNotes();
+    const marks = moveMarks(fileScene(), KIT).marksAt(view, instant, 0);
+    const picture = { picture: {} as CanvasImageSource, pictureWidth: 1920 };
+    drawSource({ drawing: canvas, width: 1920, height: 1080 }, picture, { centre: [960, 540], width: 1920, height: 1080 }, marks, false);
+    assert.equal(canvas.globalAlpha, 1);
+    return [1, WEAK_OPACITY].map((strength) => lines.filter(({ opacity }) => opacity === strength).length / 2); // each has a dark edge
+  };
+  const [bones] = bonesDrawnAt(0);
+  assert.deepEqual(bonesDrawnAt(0), [bones, 0]);
+  assert.deepEqual(bonesDrawnAt(1), [present(bones) - 1, 1]);
+});
+
+test('the build-up in 3D draws the placed leg pale', () => {
+  const move = new WholeMove3d(fileScene(), false);
+  const palePartsAt = (time: number) => {
+    move.show(time, 1, 0.001);
+    let count = 0;
+    move.children[0]?.traverse((part) => {
+      if (part.visible && 'material' in part && (part.material as { readonly opacity: number }).opacity < 1) count += 1;
+    });
+    return count;
+  };
+  assert.equal(palePartsAt(0), 1); // his shadow
+  assert.equal(palePartsAt(0.02), 3); // and the shin with the ankle
 });

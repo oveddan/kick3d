@@ -94,11 +94,14 @@ GIVE_SPREAD = 0.03                          # metres
 # The ball -----------------------------------------------------------------------------------------
 BALL_TO_FOOT = 0.15             # metres from the ball's centre to the middle of the foot, half a boot and a ball
 OUT_OF_REACH = 0.10             # metres: a foot that stays further off than this, and than twice what the place
-#                                 may be off (the root of both squared), did not play it
+#                                 may be off (the root of both squared), did not play it. First set for one cross
+#                                 that 0.10 alone turned away, then tried on the feet that two or more views measure
+#                                 at a kick: 0.10 alone would turn away 32 of 68 of the feet that played the ball,
+#                                 this 12. The other foot was never nearer than 0.27 m
 KNOWN_WELL = 0.10               # metres: a place that may be off by more only says which foot it was. Tried on two
 #                                 passes that several views measure, with all but one hidden: such a place brought
-#                                 the foot no nearer. A better known one did in 10 of 12 tries, by up to 0.35 m, and
-#                                 put it up to 0.03 m further off in the other two
+#                                 the foot no nearer. A better known one brought it up to 0.42 m nearer in one pass.
+#                                 In the other, where the one view had it within 0.06 m, it put it up to 0.055 m off
 MOVED = 0.02                    # metres: from here on a joint is where it is because of the ball
 
 # Solving ------------------------------------------------------------------------------------------

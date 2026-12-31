@@ -70,7 +70,7 @@ def test_between_two_measured_places_it_may_be_further_off() -> None:
     ball_at((-2.0, 1), (-1.96, 2), kind="fitted"),
     ball_at((-2.0, 1)),
     ball_at((-1.96, 1)),
-    ball_at((-2.04, 1), (-1.92, 2)),
+    ball_at((-2.02, 1), (-1.92, 2)),
 ], ids=["one view", "fitted", "fitted on both sides", "only before", "only after", "too far apart"])
 def test_without_a_measured_place_the_ball_is_no_evidence(ball: dict) -> None:
     assert touches_with(ball) == []
@@ -182,3 +182,21 @@ print(json.dumps(given))
     given = said_by(program, tmp_path)
     assert not given["scorer"]
     assert [touch["place"] for touch in given["passer"]] == [[1, 2, 0]]
+
+
+def test_a_body_that_comes_during_the_run_tells_what_the_ball_placed(tmp_path: Path) -> None:
+    """The live page draws a limb solid if this is missing."""
+    span = {"joint": 16, "from": PASS, "to": PASS}
+    program = """
+import bodies
+body = dict(times=[%r, -1.9, -1.8], joints=[[], [], []], solved=False, placed_from_ball=[%r])
+told = []
+for name, answer in dict(load_cameras={}, read_json={}, read_pickle={}, write_pickle=None, stored_cameras={}, drop_mixed={},
+                         first_body=([], 0), stretch_round=(0, 1), is_refused=False, with_one_body=body).items():
+    setattr(bodies, name, lambda *_, answer=answer: answer)
+bodies.tell = lambda step, *_, **fields: told.append((step, fields.get("placed_from_ball")))
+bodies.long.drop_other_men.return_value = ({}, {})
+bodies.make("scorer")
+print(json.dumps(told))
+""" % (PASS, span)
+    assert said_by(program, tmp_path) == [["whole_bodies", [span]]]
