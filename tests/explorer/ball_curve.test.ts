@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { joinsOf } from '../../app/explorer/src/show/curve_joins.js';
 import { sceneNumbers } from '../../app/explorer/src/show/kick_numbers.js';
+import { withoutLooseEnds } from '../../app/explorer/src/show/move_end.js';
+import { modelOfSceneFile } from '../../app/explorer/src/show/scene_file.js';
 import { drawnBallPoints, nearestBallPoint } from '../../app/explorer/src/show/scene_model.js';
 import type { Player, SceneEvent, SceneModel } from '../../app/explorer/src/show/scene_model.js';
 import { ballSpeedOf, highestOf, runnersOf } from '../../app/explorer/src/show/speeds.js';
@@ -105,4 +107,85 @@ test('a faint line goes across a hole that is filled', () => {
     .filter(([from, to]) => from.time < -1.95 && to.time > -1.95).length;
   assert.equal(joinsAcross([]), 0);
   assert.equal(joinsAcross([-1.98, -1.96, -1.94]), 1);
+});
+
+test('a filled place beside a doubtful point, on either side, is as doubtful, and no line leads across it', () => {
+  const doubtfulTime = -2;
+  const asDrawn = (filledTime: number) => {
+    const seenTimes = timesFrom(-2.5, 1.5).filter((time) => Math.abs(time - filledTime) > 0.001);
+    const model = moveOf(seenTimes, [filledTime]);
+    const ball = present(model.ball);
+    const points = ball.points.map((point) => (
+      Math.abs(point.time - doubtfulTime) < 0.001 ? { ...point, position: [SPEED * point.time, 4, 0] as const } : point
+    ));
+    return { ...model, ball: { ...ball, points } };
+  };
+  for (const [filledTime, isDoubtful] of [[-2.02, true], [-1.98, true], [-1.9, false]] as const) {
+    const model = asDrawn(filledTime);
+    const drawn = drawnBallPoints(model).filter(({ kind }) => kind === 'fitted');
+    assert.deepEqual(drawn.map((point) => point.isDoubtful), [isDoubtful]);
+    const story = new Stories(model, sceneNumbers(model), runnersOf(model)).of('');
+    const curve = present(story?.curves.find(({ breaksAtHoles }) => breaksAtHoles));
+    assert.deepEqual(curve.filledTimes, isDoubtful ? [] : [filledTime]);
+  }
+});
+
+// Whether a line joins the two parts of a curve, with a place every 0.04 s, that has no speed for so many
+// steps between them. At some of those steps, counted from the first part, the place is filled or missing.
+function isJoinedOver(steps: number, { filled = [], missing = [] }: { filled?: number[]; missing?: number[] } = {}): boolean {
+  const STEP = 0.04;
+  const instants = Array.from({ length: steps + 41 }, (_, index) => index - 20)
+    .filter((instant) => ![...filled, ...missing].includes(instant));
+  const joins = joinsOf({
+    times: instants.map((instant) => instant * STEP),
+    values: instants.map((instant) => (instant > 0 && instant < steps ? null : SPEED)),
+    doubts: instants.map(() => false),
+    breaksAtHoles: true,
+    filledTimes: filled.map((instant) => instant * STEP),
+  });
+  return joins.length === 1;
+}
+
+test('a faint line is at most 0.25 s long, and 0.45 s where a filled place is under it', () => {
+  assert.equal(isJoinedOver(6), true);
+  assert.equal(isJoinedOver(7), false);
+  assert.equal(isJoinedOver(11, { filled: [5] }), true);
+  assert.equal(isJoinedOver(12, { filled: [5] }), false);
+});
+
+test('a filled place does not carry the faint line over another hole that is not filled', () => {
+  assert.equal(isJoinedOver(9, { filled: [3], missing: [6] }), false);
+  assert.equal(isJoinedOver(9, { filled: [3, 6] }), true);
+});
+
+test('filled places end with the move', () => {
+  const lateTime = 2.5; // the players' 3D ends at 2
+  const { ball } = withoutLooseEnds(moveOf([...SEEN_TIMES, 2.48, 2.52], [...FILLED_TIMES, lateTime]));
+  assert.deepEqual(ball?.filled?.map(({ time }) => time), FILLED_TIMES);
+});
+
+test('the filled places of a scene file are read apart from the points, and not as measured', () => {
+  const JOINT_NAMES = [
+    'nose', 'left_eye', 'right_eye', 'left_ear', 'right_ear', 'left_shoulder', 'right_shoulder', 'left_elbow',
+    'right_elbow', 'left_wrist', 'right_wrist', 'left_hip', 'right_hip', 'left_knee', 'right_knee',
+    'left_ankle', 'right_ankle',
+  ];
+  const file = {
+    format: 'kick3d-scene', version: 1, name: 'made-up', title: 'Made up', joint_names: JOINT_NAMES,
+    made: { how: 'live run', date: '2026-12-28', source: 'test', by_hand: [] },
+    video: { path: 'video/none.mp4', fps: 50, width: 1920, height: 1080, frames: 100 },
+    players: [], events: [], sound_shot: 0, quality: {},
+    views: [{
+      shot: 0, title: 'Angle 1', first_frame: 0, last_frame: 99, contact_frame: 50, speed: 1, used: true, why: [],
+      times: [0], frames: [50], cameras: [[0, -50, 2, 1, 0, 0, 0, 0, -1, 0, 1, 0, 2000, 0.5]], fit_px: {},
+    }],
+    ball: {
+      points: [0, 0.08].map((seconds) => ({ t: seconds, xyz: [1, 0, 0.1], kind: 'measured' })),
+      filled: [{ t: 0.04, xyz: [1, 0, 0.1] }],
+      speed_off_foot: { metres_per_second: null, verdict: null, show: false, why: [] },
+    },
+  };
+  const { ball } = modelOfSceneFile(file);
+  assert.deepEqual(ball?.points.map(({ time }) => time), [0, 0.08]);
+  assert.deepEqual(ball?.filled, [{ time: 0.04, position: [1, 0, 0.1], kind: 'fitted' }]);
 });

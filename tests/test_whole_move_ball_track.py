@@ -32,6 +32,14 @@ def answer_to(track, request):
 ball_track.ask, ball_track.settle_clocks = answer_to, lambda: None
 ball_track.main()
 """ % (str(PIPELINE / "whole_move"), str(PIPELINE / "passer"))
+LEAVE_OUT_PROGRAM = """
+import json, sys
+sys.path[:0] = [%r, %r]
+import scene
+made = json.loads(sys.argv[1])
+scene.leave_out(made, {"ball"})
+print(json.dumps(made))
+""" % (str(PIPELINE / "whole_move"), str(PIPELINE / "passer"))
 STEP = 0.04  # seconds
 CAMERA = [0.0, -50.0, 10.0]
 
@@ -176,6 +184,24 @@ def test_while_the_path_rests_a_second_still_ball_stays(tmp_path):
     assert finds_left(tmp_path, seen, rough) == [2] * len(seen)
 
 
+def rolling_at(instant: int, aside: float = 0.0) -> list[float]:
+    """A ball that rolls across the picture, half a metre from picture to picture, up to SPARE's side."""
+    return [SPARE[0] - 10.0 + 0.5 * (instant + 60) + aside, SPARE[1], SPARE[2]]
+
+
+def test_a_still_find_stays_where_the_path_comes_near_it(tmp_path):
+    """Within a metre it may be the ball in play."""
+    seen = [sighting(instant, rolling_at(instant), SPARE) for instant in CROSSING]
+    rough = {str(round(instant * STEP, 3)): rolling_at(instant) for instant in CROSSING}
+    assert finds_left(tmp_path, seen, rough) == [1] * 18 + [2] * 2
+
+
+def test_a_find_that_is_not_on_the_path_says_nothing_of_the_still_one(tmp_path):
+    seen = [sighting(instant, rolling_at(instant, aside=-0.7), SPARE) for instant in CROSSING]
+    rough = {str(round(instant * STEP, 3)): rolling_at(instant) for instant in CROSSING}
+    assert finds_left(tmp_path, seen, rough) == [2] * len(seen)
+
+
 def test_after_the_shot_every_find_stays(tmp_path):
     seen = [sighting(instant + 65, cross_at(instant * STEP), SPARE) for instant in CROSSING]
     rough = {str(round((instant + 65) * STEP, 3)): cross_at(instant * STEP) for instant in CROSSING}
@@ -249,6 +275,19 @@ def test_the_step_fills_nothing_where_a_touch_went_with_a_wrong_place(tmp_path):
     assert (ball["touches"], ball.get("filled")) == ([], None)
 
 
+def test_the_step_fills_nothing_where_two_touches_became_one(tmp_path):
+    """The definition has one on each side of the hole; the paths meet in it."""
+    turn = [1.5, 12.0, 0.3]
+    points = [point_at(instant * STEP, turn[0] + 10.0 * max(0.0, (instant + 45) * STEP),
+                       turn[1] - 10.0 * min(0.0, (instant + 45) * STEP), turn[2])
+              for instant in CROSSING if instant != -45]
+    ways = dict(before_ms=[0, -10.0, 0], after_ms=[10.0, 0, 0], change_ms=14.1)
+    answer = dict(answer_of(points), touches=[dict(touch_at(instant * STEP), **ways) for instant in (-46, -44)])
+    _, ball = ball_after_main(tmp_path, [sighting(instant) for instant in CROSSING], answer)
+    assert [touch["t"] for touch in ball["touches"]] == [-1.8]
+    assert "filled" not in ball
+
+
 # ---- a filled place counts for nothing
 FILLED_ANSWER = dict(answer_of(cross(*range(-50, -3), *range(-2, 1), *range(1, 5), *range(6, 12))), filled=[
     dict(t=round(instant * STEP, 3), xyz=cross_at(instant * STEP)) for instant in (-3, 5)])
@@ -259,6 +298,12 @@ def test_the_scene_has_the_filled_places_apart_from_the_points(tmp_path):
     alone = result_of(tmp_path, "ball", answer_of(FILLED_ANSWER["ball"]), module="scene")
     assert shown == {**alone, "filled": [
         dict(t=point["t"], xyz=pytest.approx(point["xyz"], abs=0.001)) for point in FILLED_ANSWER["filled"]]}
+
+
+def test_a_ball_that_is_left_out_leaves_no_filled_places(tmp_path):
+    shown = result_of(tmp_path, "ball", FILLED_ANSWER, module="scene")
+    made = json.loads(run(tmp_path, LEAVE_OUT_PROGRAM, dict(players=[], events=[], views=[], ball=shown)))
+    assert made["ball"] == dict(points=[], speed_off_foot=shown["speed_off_foot"])
 
 
 def test_the_pictures_are_compared_with_the_points_only(tmp_path):

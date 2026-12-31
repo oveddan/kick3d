@@ -5,7 +5,7 @@ import type {
 } from './kick_numbers.js';
 import type { Side } from './label_places.js';
 import {
-  isWholeMove, kickerOf, measuredSpan, nameOf, deliveryOf, isByFoot, passerOf,
+  drawnBallPoints, isWholeMove, kickerOf, measuredSpan, nameOf, deliveryOf, isByFoot, passerOf,
 } from './scene_model.js';
 import type { Player, SceneModel, Span } from './scene_model.js';
 import { coloursOf } from './scene_world.js';
@@ -174,7 +174,9 @@ export class Stories {
   // Wherever the ball was measured, before the delivery to the scorer and after the goal too.
   // The path's speed is not the checked one off the foot, and says so.
   #ballCurve(): StoryCurve {
-    const filledTimes = (this.model.ball?.filled ?? []).map(({ time }) => time);
+    const sureTimes = drawnBallPoints(this.model).filter(({ isDoubtful }) => !isDoubtful).map(({ time }) => time);
+    const filledTimes = (this.model.ball?.filled ?? []).map(({ time }) => time)
+      .filter((time) => sureTimes.includes(time));
     return { name: 'Ball along its path', colour: BALL_COLOUR, breaksAtHoles: true, filledTimes, ...this.ball };
   }
 

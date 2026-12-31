@@ -376,12 +376,16 @@ export function withDoubtfulBalls(
   return points.map((point) => ({ ...point, isDoubtful: !trusted.includes(point) }));
 }
 
-// Returns the ball's points as they are drawn: with those that fill short holes, which no other point is
-// judged by.
+// Returns the ball's points as they are drawn: with those that fill short holes. No other point is judged by
+// those, and they are as doubtful as the points on both sides, from which they were worked out.
 export function drawnBallPoints({ ball, events }: Pick<SceneModel, 'ball' | 'events'>): DoubtedBallPoint[] {
-  const filled = (ball?.filled ?? []).map((point) => ({ ...point, isDoubtful: false }));
-  return [...withDoubtfulBalls(ball?.points ?? [], events), ...filled]
-    .sort((first, second) => first.time - second.time);
+  const points = withDoubtfulBalls(ball?.points ?? [], events);
+  const filled = (ball?.filled ?? []).map((point) => {
+    const before = points.findLast(({ time }) => time < point.time);
+    const after = points.find(({ time }) => time > point.time);
+    return { ...point, isDoubtful: Boolean(before?.isDoubtful || after?.isDoubtful) };
+  });
+  return [...points, ...filled].sort((first, second) => first.time - second.time);
 }
 
 // Whether the ball at a time rests on a doubtful point.
