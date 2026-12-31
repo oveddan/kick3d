@@ -76,9 +76,29 @@ def _contact_window(count, exact, boxes_answer, frame_width, frame_height):
     return min(max(left, 0), frame_width - width), min(max(top, 0), frame_height - height), width, height
 
 
+def _about_kicker(answer):
+    """(the first box in what Gemini said of the contact frame, where it says the ball is). It may give its own `box_2d`, or a list."""
+    text = str(answer)
+    try:
+        said = json.loads(text[text.index("["):text.rindex("]") + 1]) if re.match(r"[^{]*\[\s*\{", text) else _json(text)
+    except ValueError:
+        said = {}
+    boxes, ball, to_read = [], None, [said]
+    while to_read:
+        part = to_read.pop(0)
+        if good(part):
+            boxes.append(part)
+        elif isinstance(part, dict):
+            ball = ball or part.get("ball")
+            to_read += [part[name] for name in ("box", "box_2d", "boxes") if name in part]
+        elif isinstance(part, list):
+            to_read += part
+    return boxes[0] if boxes else None, ball if ball in ("at the boot", "gone", "not yet", "not seen") else None
+
+
 def _in_whole_frame(box, window):
     """A box in 0..1000 of the picture that `run_kicker` makes -> in 0..1000 of the whole frame; None if it is not in the large part."""
-    if not good(box) or (box[0] + box[2]) / 2000 > LARGE_PART:
+    if box is None or (box[0] + box[2]) / 2000 > LARGE_PART:
         return None
     left, top, width, height = window
     ymin, xmin, ymax, xmax = box
@@ -88,10 +108,12 @@ def _in_whole_frame(box, window):
 
 
 def run_kicker(self, frames, boxes_answer, search_answer, last_answer, words):
-    """The contact frame round the kick, large, over four small frames from just before and after it, and the question where the kicker is.
-    The first frame if no contact was named. `window`: what the large picture shows, [left, top, width, height] in 0..1000 of the frame."""
+    """The contact frame round the kick, large, over four small frames from just before and after it, and the question where the kicker and the ball are.
+    Nothing if no contact was named: then Gemini is not asked. `window`: what the large picture shows, [left, top, width, height] in 0..1000 of the frame."""
     count = len(frames)
-    exact = _named_place(count, search_answer, last_answer)[0] or 0
+    exact = _named_place(count, search_answer, last_answer)[0]
+    if exact is None:
+        return {"picture": None, "prompt": None, "window": None}
     frame_height, frame_width = frames[0].numpy_image.shape[:2]
     window = _contact_window(count, exact, boxes_answer, frame_width, frame_height)
     step = max(1, round(count / 35))      # 0.08 s: the frames are 2.8 s
@@ -107,17 +129,16 @@ def run_kicker(self, frames, boxes_answer, search_answer, last_answer, words):
 def run_contact(self, numbers, boxes_answer, search_answer, last_answer, kicker_answer, window):
     """The contact frame, or None with a reason; and the kicker's box there, 0..1000 [ymin, xmin, ymax, xmax].
     The box is only ever the one measured on the contact frame: a box of another frame misses a small player, and the camera pans.
+    `ball`: where Gemini sees the ball in that frame. If it is "gone", the contact was earlier (workflows_run/run.py then looks again).
     `boxes_seen`: every box Gemini gave, as [frame number, box or None]: of the six frames, and of the contact frame."""
     count = len(numbers)
     six = list(zip(_spread(count, 6), to_tiles(_json(boxes_answer).get("boxes"), 6)))
     exact, sure, why = _named_place(count, search_answer, last_answer)
-    box = None if exact is None else _in_whole_frame(_json(kicker_answer).get("box"), window)
+    measured, ball = (None, None) if exact is None else _about_kicker(kicker_answer)
+    box = _in_whole_frame(measured, window)
     boxes_seen = {"six_frames": [[int(numbers[place]), seen] for place, seen in six],
                   "contact_frame": None if exact is None else [int(numbers[exact]), box]}
-    if not any(seen for _, seen in six):
-        why = "the kicker was not found"
-    elif why is None and box is None:
+    if why is None and box is None:
         why = "the kicker was not found on the contact frame"
-    if why:
-        return {"frame": None, "confidence": sure, "kicker_box": None, "why": why, "boxes_seen": boxes_seen}
-    return {"frame": int(numbers[exact]), "confidence": sure, "kicker_box": box, "why": None, "boxes_seen": boxes_seen}
+    return {"frame": None if why else int(numbers[exact]), "confidence": sure, "kicker_box": None if why else box, "why": why, "ball": ball,
+            "boxes_seen": boxes_seen}

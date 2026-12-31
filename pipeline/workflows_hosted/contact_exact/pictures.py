@@ -18,9 +18,10 @@ FINE = """This is a contact sheet of %(k)d %(kind)s of a football (soccer) video
 Which tile is the moment that player's boot strikes the ball for that kick? Look at where the ball is relative to the boot, and at where the ball's direction of travel changes: once the ball is moving away from the boot, contact was earlier. Touches while dribbling or controlling the ball are not the kick.
 Reply with strict JSON only: {"contact_tile": 1..%(k)d, or null if the boot never meets the ball in these tiles, "confidence": number 0..1}"""
 
-KICKER = """The large picture at the top is one frame of a football (soccer) video, at the moment a player's boot strikes the ball for the main kick of this shot, usually a shot at goal.%(about)s The four small pictures under it show the same place just before (the two on the left) and just after (the two on the right).
-Follow the ball through the small pictures to see who strikes it: not a defender who tackles or blocks him, and not the goalkeeper. Then give a box around that player's whole body, arms and legs included, in the large picture.
-Reply with strict JSON only: {"player": "at most 12 words: his shirt, and what he does", "box": [ymin, xmin, ymax, xmax] in 0..1000 of this whole picture, or null if he is not in the large picture}"""
+KICKER = """The large picture at the top is one frame of a football (soccer) video, said to be the moment a player's boot strikes the ball for the main kick of this shot, usually a shot at goal.%(about)s The four small pictures under it show the same place just before (the two on the left) and just after (the two on the right).
+Find the ball in all five pictures and follow it. First say where it is in the large picture: "at the boot" of the player who strikes it, "gone" if it has left him already, "not yet" if it has not reached him, "not seen" if it cannot be seen in any of them.
+Then see who strikes it: not a defender who tackles or blocks him, and not the goalkeeper. Give a box around that player's whole body, arms and legs included, in the large picture.
+Reply with strict JSON only: {"ball": "at the boot", "gone", "not yet" or "not seen", "player": "at most 12 words: his shirt, and what he does", "box": [ymin, xmin, ymax, xmax] in 0..1000 of this whole picture, or null if he is not in the large picture}"""
 
 
 def about(words):

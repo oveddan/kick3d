@@ -750,12 +750,59 @@ def test_vitpose_draws_the_joints_or_our_model_does(
 
 
 def test_joints_of_nobody_are_no_kicker() -> None:
-    """The middle one of the confidences decides. Without any there is nothing to judge by."""
+    """The fifth surest joint decides. Without any there is nothing to judge by. The same numbers as
+    in tests/explorer/kicker_found.test.ts."""
     limit = runner.LEAST_CONFIDENCE_OF_KICKER
+    assert (limit, runner.SUREST_JOINTS) == (0.3, 5)
     assert runner.is_kicker(dict(conf=[limit] * 17))
     assert not runner.is_kicker(dict(conf=[limit - 0.01] * 17))
-    assert not runner.is_kicker(dict(conf=[0.9, 0.9, 0.1, 0.1, 0.1]))
+    # cut off by the edge of the picture: only his legs are sure
+    assert runner.is_kicker(dict(conf=[0.1] * 11 + [0.75, 0.8, 0.85, 0.85, 0.89, 0.8]))
+    assert not runner.is_kicker(dict(conf=[0.1] * 13 + [0.9] * 4))
     assert runner.is_kicker(dict(conf=[]))
+
+
+@pytest.mark.parametrize("answers, asked_for, frame, refused", [
+    ([(60, "at the boot")], [100], 60, None),
+    ([(60, "not yet")], [100], 60, None),
+    ([(60, None)], [100], 60, None),
+    ([(None, None)], [100], None, None),
+    ([(60, "gone"), (40, "at the boot")], [100, 60], 40, [60]),
+    ([(60, "gone"), (50, "gone"), (40, "at the boot")], [100, 60, 50], 40, [60, 50]),
+    # nothing before it: the first answer stays
+    ([(60, "gone"), (None, None)], [100, 60], 60, None),
+    # gone in all of them: the earliest is the nearest
+    ([(60, "gone"), (50, "gone"), (40, "gone")], [100, 60, 50], 40, [60, 50]),
+    ([(20, "gone")], [100], 20, None),
+])
+def test_where_the_ball_is_gone_the_pictures_before_are_looked_at(
+        answers: Any, asked_for: list[int], frame: int | None, refused: Any) -> None:
+    """The pictures are 1000 to 1099. answers: (place of the contact, where the ball is there)."""
+    counts: list[int] = []
+
+    def ask_about_first(count: int) -> Any:
+        place, ball = answers[len(counts)]
+        counts.append(count)
+        return dict(frame=None if place is None else 1000 + place, ball=ball,
+                    kicker_box=[400, 400, 600, 450])
+
+    contact = runner.contact_with_ball_at_boot(ask_about_first, list(range(1000, 1100)))
+    assert counts == asked_for
+    assert contact["frame"] == (None if frame is None else 1000 + frame)
+    assert contact.get("looked_back_from") == (refused and [1000 + place for place in refused])
+
+
+@pytest.mark.parametrize("left, pictures_between, is_same", [
+    (400, 5, True), (500, 5, True), (800, 5, False), (800, 40, True)])
+def test_a_look_back_does_not_change_the_player(
+        left: int, pictures_between: int, is_same: bool) -> None:
+    """He is 200 high. Nobody runs four times his height in five pictures."""
+    after = dict(frame=1060, ball="gone", kicker_box=[400, 400, 600, 450])
+    before = dict(frame=1060 - pictures_between, ball="at the boot",
+                  kicker_box=[400, left, 600, left + 50])
+    answers = iter([after, before])
+    contact = runner.contact_with_ball_at_boot(lambda _: next(answers), list(range(1000, 1100)))
+    assert contact["frame"] == (before if is_same else after)["frame"]
 
 
 @pytest.mark.parametrize("chain_class", [runner.KickChain, runner.EarlyKickChain,
