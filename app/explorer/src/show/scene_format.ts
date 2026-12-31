@@ -83,6 +83,8 @@ export interface FilePlayer {
   readonly support: readonly (readonly number[])[] | null; // how many views measured each joint
   readonly score: readonly (readonly (number | null)[])[] | null; // the pose model's own, 0 to 1
   readonly miss_cm: readonly (number | null)[] | null;
+  // joints, by number, that are where they are because the ball was there: not measured
+  readonly placed_from_ball?: readonly { readonly joint: number; readonly from: number; readonly to: number }[];
   readonly toe_support?: Readonly<Record<FileFoot, readonly number[]>> | null;
   readonly verdict: FileVerdict;
   readonly why: readonly string[];

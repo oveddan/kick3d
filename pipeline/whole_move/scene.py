@@ -47,15 +47,17 @@ def players(bodies: dict, state: dict) -> list[dict]:
     for role, motion in bodies.items():
         times = motion["times"]
         misses = [list(row["miss_cm"].values()) for row in motion.get("rows", [])]
+        placed = motion.get("placed_from_ball")
         made.append(dict(
             id=role, role=role, name=None, team=None, shirt_number=None,
-            kicking_foot=foot if role == "scorer" else None, times=times,
+            kicking_foot=foot if role == "scorer" else motion.get("foot_at_ball"), times=times,
             joints=motion.get("joints", []), toes=None, support=motion.get("support") if times else None,
             score=None,
             miss_cm=[round(float(np.median(known)), 1) if (known := [
                 miss for miss in row if miss is not None]) else None
                      for row in misses] if times else None,
-            verdict=motion["verdict"], why=[str(why) for why in motion["why"] or []], doubtful=[]))
+            verdict=motion["verdict"], why=[str(why) for why in motion["why"] or []], doubtful=[],
+            **(dict(placed_from_ball=placed) if placed else {})))
     return made
 
 

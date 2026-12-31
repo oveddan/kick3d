@@ -29,8 +29,8 @@ from drawn import (
     TIME_SLACK, Pixels, Points, bodies_as_array, moment_of_ball, moment_of_player, places_at,
     project, unpack_camera)
 from fields import (
-    CAMERA_LENGTH, FORMAT_NAME, FORMAT_VERSION, JOINT_NAMES, Example, Player, Scene, Toes, ToeSupport,
-    View)
+    CAMERA_LENGTH, FORMAT_NAME, FORMAT_VERSION, JOINT_NAMES, Example, PlacedFromBall, Player, Scene,
+    Toes, ToeSupport, View)
 from sources import Source, chosen_sources
 
 READER_BY_KIND = {"live run": live_run, "built offline": offline_scene}
@@ -245,10 +245,19 @@ def problems_with_player(player: Player) -> list[str]:
         f"{who}: support or score has not 17 numbers at an instant":
             all(len(numbers) == len(JOINT_NAMES)
                 for name in ("support", "score") for numbers in player[name] or []),
+        f"{who}: a joint placed from the ball is said to be measured":
+            all(is_unmeasured(player, placed) for placed in player.get("placed_from_ball", [])),
         f"{who}: a doubtful joint has no such name": set(player["doubtful"]) <= set(JOINT_NAMES),
         f"{who}: refused, but has a body": player["verdict"] != "refused" or count == 0,
         f"{who}: no body and no reason": count > 0 or bool(player["why"]),
     })
+
+
+def is_unmeasured(player: Player, placed: PlacedFromBall) -> bool:
+    """Whether no view is counted for a joint while the ball places it."""
+    return player["support"] is not None and all(
+        counts[placed["joint"]] == 0 for time, counts in zip(player["times"], player["support"])
+        if placed["from"] <= time <= placed["to"])
 
 
 def agrees_with_toes(toe_support: ToeSupport, toes: Toes) -> bool:

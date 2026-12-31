@@ -1,9 +1,10 @@
 """Fits one jointed body (body.py) to the joints in the pictures of all views, over a whole clip.
 
-    solved = solve(views, times, first_points)
+    solved = solve(views, times, first_points, touches)
 
 views: evidence.ViewEvidence. times: the instants wanted, seconds, evenly spaced. first_points:
-(instants, 19, 3), a first 3D body to start from; nan where not known.
+(instants, 19, 3), a first 3D body to start from; nan where not known. touches: where and when he played
+the ball, ball_touch.Touch, if that is known.
 
 What is made small, added up over the clip:
   pictures    how far each joint of the body is from where the pose model saw it, in metres at the
@@ -11,6 +12,8 @@ What is made small, added up over the clip:
               joint far off hardly pulls
   continuity  changes of speed of the turnings, of the middle of the hips and of the give. Not of
               where a foot is: a kicking foot is fast because hip and knee turn, and stays so
+  ball        only where he played it with a foot that one view alone saw: that foot is at the ball
+              then (ball_touch.py). Never said to be measured
   limits      knees, elbows, feet and the twist of thighs and upper arms outside what a body can do,
               and feet under the grass
 Left and right: in every picture the arms (with the face) and the legs each keep the pose model's
@@ -37,6 +40,7 @@ from scipy.linalg import LinAlgError, solveh_banded
 from scipy.spatial.transform import Rotation
 
 import body
+from ball_touch import FootAtBall, Sights, Touch, foot_at_ball
 from body import Pose
 from evidence import (MIRRORED_ARMS, MIRRORED_LEGS, PLACES_APART, POINT_COUNT, ViewEvidence,
                       body_at, fill_over_time)
@@ -86,6 +90,12 @@ AT_REST_ASIDE = (0.0, np.radians(30))
 SPINE_SPREAD, NECK_SPREAD = np.radians(30), np.radians(35)
 TWIST_SPREAD = np.radians([30, 30, 70, 70])         # left and right hip, left and right shoulder
 GIVE_SPREAD = 0.03                          # metres
+
+# The ball -----------------------------------------------------------------------------------------
+BALL_TO_FOOT = 0.15             # metres from the ball's centre to the middle of the foot, half a boot and a ball
+BALL_MISS = 0.03                # metres: how well the place of the ball is known
+OUT_OF_REACH = 0.10             # metres: a foot that stays further off than this did not play it
+MOVED = 0.02                    # metres: from here on a joint is where it is because of the ball
 
 # Solving ------------------------------------------------------------------------------------------
 ROUNDS_TO_CHOOSE, ROUNDS_TO_FINISH = 6, 25
@@ -140,6 +150,8 @@ class Solved:
     views_that_saw: NDArray[np.int64]   # (instants, 19): from how many places it was seen there
     measured: Mask                      # (instants, 19): seen from enough places. Else the body
     #                                     put it there
+    from_ball: Mask                     # (instants, 19): where it is because the ball was there
+    feet_at_ball: list[FootAtBall | None]       # of every touch, which foot played it; None: not known
     lateness: dict[int, float]          # by shot: pictures of real time added to its clock
     exchanged: dict[int, dict[str, list[int]]]  # by shot, then "arms" or "legs": offsets of the
     #                                     pictures whose left and right were exchanged
@@ -162,6 +174,8 @@ class Problem:
     count: int                          # instants
     trust: Numbers                      # (views,)
     shots: list[int]
+    at_ball: list[tuple[int, int, Numbers]]     # feet that the ball places: 0 left or 1 right, the
+    #                                     instant, and where the ball was
 
 
 # The pictures in one table ------------------------------------------------------------------------
@@ -453,6 +467,20 @@ def add_limits(sums: Sums, problem: Problem, pose: Pose, points: Numbers, by_pos
                      by_pose[:, number, 2] * (under < 0)[:, None] / GRASS_SOFTNESS)
 
 
+def add_ball(sums: Sums, problem: Problem, points: Numbers, by_pose: Numbers) -> None:
+    """The middle of a foot is at the ball at the instant of the touch. Continuity carries it to the instants
+    round it, less and less: a foot moves on by 20 cm a picture, so nothing is asked of it there."""
+    for foot, instant, place in problem.at_ball:
+        ends = [body.ANKLES[foot], body.TOES[foot]]
+        apart = points[instant, ends].mean(0) - place
+        distance = max(float(np.linalg.norm(apart)), 1e-6)
+        misses, slopes = np.zeros(problem.count), np.zeros((problem.count, body.COLUMNS))
+        if distance > BALL_TO_FOOT:
+            misses[instant] = (distance - BALL_TO_FOOT) / BALL_MISS
+            slopes[instant] = apart / distance @ by_pose[instant, ends].mean(0) / BALL_MISS
+        add_term(sums, range(body.COLUMNS), misses, slopes)
+
+
 def add_whole(sums: Sums, problem: Problem, whole: "Whole") -> None:
     """The lengths stay near what the first body says and near what players have; the clocks stay
     near what they were, and that of the first view is the clock."""
@@ -492,6 +520,7 @@ def sums_at(problem: Problem, order: NDArray[np.int64], pose: Pose, whole: Whole
     add_pictures(sums, problem, order, points, by_pose, by_length, moments)
     add_continuity(sums, problem, pose)
     add_limits(sums, problem, pose, points, by_pose)
+    add_ball(sums, problem, points, by_pose)
     add_whole(sums, problem, whole)
     return sums
 
@@ -588,17 +617,64 @@ def views_seeing(problem: Problem, fit: Fit, views: list[ViewEvidence]) -> NDArr
     place = pictures.place + fit.whole.lateness[pictures.view]
     near = np.abs(place[:, None] - np.arange(problem.count)) <= PICTURE_NEAR
     agrees = misses < AGREES
-    counts, places = np.zeros((problem.count, POINT_COUNT), int), []
-    for view in views:
-        same = [number for number, other in enumerate(places)
-                if np.linalg.norm(other - view.place) < PLACES_APART]
-        places.append(places[same[0]] if same else view.place)
-    keys = [tuple(place) for place in places]
-    for key in dict.fromkeys(keys):
-        here = np.isin(pictures.view, [number for number, other in enumerate(keys)
-                                       if other == key])
+    counts, places = np.zeros((problem.count, POINT_COUNT), int), numbered_places(views)
+    for place in dict.fromkeys(places):
+        here = np.isin(pictures.view, [number for number, other in enumerate(places)
+                                       if other == place])
         counts += (near[here][:, :, None] & agrees[here][:, None]).any(0)
     return counts
+
+
+def numbered_places(views: list[ViewEvidence]) -> list[int]:
+    """For every view, the number of the first view that looks from the same place."""
+    numbers: list[int] = []
+    for view in views:
+        same = [first for first in numbers
+                if np.linalg.norm(views[first].place - view.place) < PLACES_APART]
+        numbers.append(same[0] if same else len(numbers))
+    return numbers
+
+
+# The ball -----------------------------------------------------------------------------------------
+
+def sights_at(problem: Problem, fit: Fit, place: Numbers) -> Sights:
+    """How far from a place the lines of sight through both ankles pass, in every picture."""
+    pictures, ankles = problem.pictures, list(body.ANKLES)
+    rows, joints = np.arange(len(fit.order))[:, None], fit.order[:, ankles]
+    here = np.broadcast_to(place, (len(rows), 1, 3))
+    scale = np.concatenate([cameras.pixels_per_metre(here[:len(cameras.focal), 0])
+                            for cameras in pictures.cameras])
+    apart = np.linalg.norm(pictures.pixels[rows, joints] - project(pictures, here), axis=-1)
+    return Sights(pictures.view, pictures.place + fit.whole.lateness[pictures.view],
+                  apart / scale[:, None], pictures.confidence[rows, joints])
+
+
+def with_feet_at_ball(problem: Problem, fit: Fit, touches: list[Touch], views: list[ViewEvidence],
+                      ) -> tuple[Fit, list[FootAtBall | None], Mask]:
+    """The fit with the ball as evidence where it is needed; which foot played it at each touch; and the
+    joints (instants, 19) that are where they are because of it. Without such a touch the fit is as it was."""
+    from_ball = np.zeros((problem.count, POINT_COUNT), bool)
+    places = numbered_places(views)
+    feet = [foot_at_ball(touch, sights_at(problem, fit, touch.place), places, problem.step)
+            for touch in touches]
+    needed = {number: (played.foot, int(round(touches[number].instant)), touches[number].place)
+              for number, played in enumerate(feet) if played is not None and not played.is_measured
+              and 0 <= round(touches[number].instant) < problem.count}
+    if not needed:
+        return fit, feet, from_ball
+    problem.at_ball = list(needed.values())
+    tried = improve(problem, fit.pose, fit.whole, ROUNDS_TO_FINISH)
+    before, after = fit.points(), tried.points()
+    for foot, instant, place in needed.values():
+        ends = [body.ANKLES[foot], body.TOES[foot]]
+        if np.linalg.norm(after[instant, ends].mean(0) - place) > BALL_TO_FOOT + OUT_OF_REACH:
+            problem.at_ball = []
+            kept = [None if number in needed else played for number, played in enumerate(feet)]
+            return fit, kept, np.zeros_like(from_ball)
+        leg = [body.KNEE_POINTS[foot], *ends]
+        from_ball[:, leg] |= np.linalg.norm(after[:, leg] - before[:, leg], axis=-1) > MOVED
+        from_ball[instant, ends] = True
+    return tried, feet, from_ball
 
 
 def usable_first_points(times: Numbers, first_points: Numbers) -> Numbers:
@@ -648,20 +724,22 @@ def starts(times: Numbers, points: Numbers, lengths: Numbers) -> dict[str, Numbe
             "evened out": evened_out(without_wrong_limbs(times, points, lengths))}
 
 
-def solve(views: list[ViewEvidence], times: Numbers, first_points: Numbers) -> Solved:
+def solve(views: list[ViewEvidence], times: Numbers, first_points: Numbers,
+          touches: list[Touch] | None = None) -> Solved:
     """The one jointed body over the clip. See the top of this file."""
     started = time.time()
     filled = usable_first_points(times, first_points)
     lengths = body.lengths_from_points(first_points, ~np.isnan(first_points[..., 0]))
     problem = Problem(gather(views, times, filled), lengths, float(times[1] - times[0]),
-                      len(times), np.ones(len(views)), [view.shot for view in views])
+                      len(times), np.ones(len(views)), [view.shot for view in views], [])
     whole, fits = Whole(lengths, np.zeros(len(views))), {}
     for name, points in starts(times, filled, lengths).items():
         fits[name] = improve(problem, body.pose_from_points(points), whole, ROUNDS_TO_CHOOSE)
     best = min(fits, key=lambda name: fits[name].cost)
     problem.trust = trust_in_views(problem, fits[best])
     fit = improve(problem, fits[best].pose, fits[best].whole, ROUNDS_TO_FINISH)
-    seen = views_seeing(problem, fit, views)
+    fit, feet_at_ball, from_ball = with_feet_at_ball(problem, fit, touches or [], views)
+    seen = np.where(from_ball, 0, views_seeing(problem, fit, views))
     exchanged, first = {}, 0
     for view in views:
         rows = slice(first, first + len(view.times))
@@ -669,7 +747,7 @@ def solve(views: list[ViewEvidence], times: Numbers, first_points: Numbers) -> S
                                 for group, which in fit.exchanged.items()}
         first = rows.stop
     return Solved(times, fit.points(), fit.pose, fit.whole.lengths, seen,
-                  seen >= VIEWS_TO_MEASURE,
+                  seen >= VIEWS_TO_MEASURE, from_ball, feet_at_ball,
                   dict(zip(problem.shots, fit.whole.lateness.tolist())), exchanged,
                   {view.shot: len(view.times) for view in views},
                   dict(zip(problem.shots, problem.trust.tolist())), best, fit.cost,

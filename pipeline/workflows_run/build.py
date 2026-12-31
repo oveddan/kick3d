@@ -46,8 +46,8 @@ BLANK_LINES_BETWEEN_FILES = "\n\n\n"
 
 
 # The body solver's files, and the names of each that only a program of its own needs.
-SOLVER_FILES = {"body": set(), "evidence": set(), "solver": set(), "own_checks": set(),
-                "fit": {"file_of", "main"}}
+SOLVER_FILES = {"body": set(), "evidence": set(), "ball_touch": set(), "solver": set(),
+                "own_checks": set(), "fit": {"file_of", "main"}}
 # The live files whose checks it uses, and what each needs: their own imports are left out, since
 # some lead to files that read pictures or ask models.
 IMPORTS_OF_LIVE_FILES = {

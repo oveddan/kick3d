@@ -274,6 +274,14 @@ def test_toe_support_goes_with_the_toes(scene: dict[str, Any]) -> None:
     assert "toe_support does not say 0" in "; ".join(check.problems_with(scene))
 
 
+def test_joint_placed_from_the_ball_is_not_measured(scene: dict[str, Any]) -> None:
+    player = scene["players"][0]
+    player["placed_from_ball"] = [{"joint": 15, "from": 0.0, "to": 0.0}]
+    assert any("placed from the ball" in problem for problem in check.problems_with(scene))
+    player["support"] = [[2] * 15 + [0, 0], [2] * 16 + [0]]
+    assert check.problems_with(scene) == []
+
+
 def test_only_players_in_the_table_get_a_name() -> None:
     source = Source(
         "made-up", "Made up", "built offline", "made-up", player_names={"passer": "Somebody"})

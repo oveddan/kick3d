@@ -26,6 +26,7 @@ import numpy as np  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import body  # noqa: E402
+from ball_touch import Touch  # noqa: E402
 from evidence import (JOINT_COUNT, body_from_event, points_from_json,  # noqa: E402
                       views_from_motion)
 from own_checks import check_fitted_body  # noqa: E402
@@ -45,15 +46,18 @@ def event_of_solver(motion: dict[str, Any], views_in_numbers: list[dict[str, Any
 joints (17, then the toes) fewer than two views saw: the body put them there. The verdict, its
     reasons and the checks are those of the fitted body (own_checks.py). A body with the verdict
     "refused" keeps its joints here: whoever calls decides.
+    The motion may say under `ball_touches` when he played the ball and where it was then, `t` on the clock
+    of its times and `place` in metres. Then the event says under `feet_at_ball` which foot it was, for each,
+    and under `placed_from_ball` for every instant which joints are where they are because of the ball.
     """
     if motion.get("verdict") == "refused" or not motion.get("joints"):
         return None
     times, first_points = body_from_event(motion)
     views = views_from_motion(views_in_numbers, motion)
-    solved = solve(views, times, first_points)
+    solved = solve(views, times, first_points, touches_in(motion, times))
     at_contact = points_from_json(joints_at_contact or [None] * JOINT_COUNT)
     verdict, why, checks = check_fitted_body(solved, views, motion, views_in_numbers, at_contact)
-    return dict(motion, **body_fields(solved, motion), solved_by="body solver",
+    return dict(motion, **body_fields(solved, motion), **ball_fields(solved, motion), solved_by="body solver",
                 verdict=verdict, why=why, checks=checks,
                 where="This laptop, local code", what=WHAT,
                 before={name: motion.get(name) for name in KEPT_FROM_BEFORE},
@@ -66,6 +70,22 @@ joints (17, then the toes) fewer than two views saw: the body put them there. Th
                                            for shot, count in solved.pictures_used.items()},
                             clock_moved_instants={str(shot): round(late, 2)
                                                   for shot, late in solved.lateness.items()}))
+
+
+def touches_in(motion: dict[str, Any], times: np.ndarray) -> list[Touch]:
+    """The touches of the ball that the motion knows, on the solver's clock."""
+    return [Touch((touch["t"] - times[0]) / (times[1] - times[0]), np.array(touch["place"], float))
+            for touch in motion.get("ball_touches") or []]
+
+
+def ball_fields(solved: Solved, motion: dict[str, Any]) -> dict[str, Any]:
+    """What is said of the feet that played the ball; nothing if no touch was given."""
+    if not motion.get("ball_touches"):
+        return {}
+    return dict(placed_from_ball=solved.from_ball.tolist(), feet_at_ball=[
+        None if played is None else dict(
+            foot=("left", "right")[played.foot], miss_m=round(played.miss, 3), views=played.views,
+            placed_from_ball=not played.is_measured) for played in solved.feet_at_ball])
 
 
 def body_fields(solved: Solved, motion: dict[str, Any]) -> dict[str, Any]:
