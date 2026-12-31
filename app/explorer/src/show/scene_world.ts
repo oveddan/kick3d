@@ -1,7 +1,7 @@
 // What there is to draw at each moment of a scene: the players, the ball, the path of the foot, the
 // labels; and the places to look at it all from.
 import type { Rig } from './camera_math.js';
-import { fitsPicture } from './confidence.js';
+import { fitsPicture, isPlacedFromBall } from './confidence.js';
 import { displayTrack, isSamePlace } from './display_track.js';
 import { mixColours } from './drawing.js';
 import type { BallToDraw, BallTrack, FootPathPoint } from './drawing.js';
@@ -60,6 +60,7 @@ export interface Viewpoint extends Pick<Rig, 'target' | 'distance' | 'azimuth' |
 
 // A player at a time. `joints` are drawn, null where he is not; `wholeJoints` is all there is.
 interface PlayerNow {
+  readonly placedJoints: readonly number[]; // those that only the ball placed
   readonly id: string;
   readonly name: string;
   readonly joints: Body | null;
@@ -72,7 +73,7 @@ interface PlayerNow {
 export interface DrawnPlayer extends PlayerNow {
   readonly joints: Body;
 }
-// What fails the rule of a player.
+// What fails the rule of a player, or what only the ball placed.
 interface WeakPlayer extends DrawnPlayer {
   readonly sureJoints?: Body;
 }
@@ -283,7 +284,7 @@ export class SceneWorld {
       ...this.#playerAt(player, time, misses), sighting: sightingOf(player.id),
     }));
     const players = all.filter((player): player is DrawnPlayer => player.joints !== null);
-    const weakPlayers = this.#display.show_weak ? all.flatMap(weakPartOf) : [];
+    const weakPlayers = all.flatMap(this.#display.show_weak ? weakPartOf : placedPartOf);
     const isKickerSure = this.kicker !== null && fitsPicture(misses, this.kicker.id);
     const position = ballAtTime(this.ballPoints, time);
     const colour = this.#ballColour();
@@ -312,6 +313,8 @@ export class SceneWorld {
       name: nameOf(player),
       joints: fitsPicture(misses, player.id) ? this.#bodyAt(this.#sureTracks, player, time) : null,
       wholeJoints: this.#bodyAt(this.#wholeTracks, player, time),
+      placedJoints: [...new Set(player.placedFromBall?.map(({ joint }) => joint))]
+        .filter((joint) => isPlacedFromBall(player, time, joint)),
       colour: present(this.colours.get(player.id)),
       kickingJoints: strike ? [strike.hip, strike.knee, strike.ankle, strike.toe] : [],
       kickingColour: this.kickingColour,
@@ -494,6 +497,17 @@ function weakPartOf(player: PlayerNow): WeakPlayer[] {
     isSamePlace(joint, wholeJoints[index]) ? joint : null
   ));
   return [{ ...player, joints: wholeJoints, sureJoints }];
+}
+
+// Returns the limbs of a player that go to a joint only the ball placed, to be drawn faint, on the body as
+// it is drawn; nothing where he is not drawn.
+function placedPartOf(player: PlayerNow): WeakPlayer[] {
+  const { joints, wholeJoints, placedJoints } = player;
+  if (!joints || !wholeJoints || !placedJoints.length) return [];
+  const withPlaced = joints.map((joint, index) => (
+    placedJoints.includes(index) ? wholeJoints[index] : joint
+  ));
+  return [{ ...player, joints: withPlaced, sureJoints: joints }];
 }
 
 // Returns the label with a player's name, or nothing where his head or he himself is not seen.

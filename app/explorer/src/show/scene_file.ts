@@ -8,7 +8,7 @@ import type {
 } from './scene_format.js';
 import { JOINT, footNamedIn, momentsFrom } from './scene_model.js';
 import type {
-  Angle, Ball, Comparison, Fits, Joint, Moment, Origin, PictureExample, PictureJoints, Player, SceneEvent,
+  Angle, Ball, Comparison, Fits, Joint, Moment, Origin, PictureExample, PictureJoints, PlacedJoint, Player, SceneEvent,
   SceneModel,
 } from './scene_model.js';
 import type { Camera, NumberList, Place } from './space.js';
@@ -205,6 +205,18 @@ function supportOf(
   });
 }
 
+// Returns the joints that the ball placed, in the page's order of joints.
+function placedFromBallOf(
+  placed: Unchecked<FilePlayer>['placed_from_ball'], names: readonly string[], path: string,
+): PlacedJoint[] {
+  return (placed ?? []).flatMap((each, index) => {
+    const ofJoint = `${path}placed_from_ball[${index}].`;
+    const joint = PLACE_OF_JOINT[names[needed(each, 'joint', 'number', ofJoint)]];
+    if (joint === undefined) return [];
+    return [{ joint, start: needed(each, 'from', 'number', ofJoint), end: needed(each, 'to', 'number', ofJoint) }];
+  });
+}
+
 // Returns one player. One without 3D stays in the list, with the reason.
 function playerOf(
   player: Unchecked<FilePlayer>, index: number, names: readonly string[], gaps: string[],
@@ -226,6 +238,7 @@ function playerOf(
       bodyOf(body, names, toesAt(player.toes, instant, path), `${path}joints[${instant}]`)
     )),
     support: isRefused ? null : supportOf(player.support, times, names, path),
+    placedFromBall: isRefused ? [] : placedFromBallOf(player.placed_from_ball, names, path),
     verdict: player.verdict ?? null,
     why: [player.why ?? []].flat(),
   };

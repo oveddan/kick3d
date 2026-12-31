@@ -21,3 +21,7 @@ registerHooks({
 
 // The page reads its settings from its address as it loads: here it is one that asks for nothing.
 Object.assign(globalThis, { location: { search: '' } });
+// Nor does it have a style sheet: a colour that is asked of it is empty.
+Object.assign(globalThis, {
+  document: { documentElement: {} }, getComputedStyle: () => ({ getPropertyValue: () => '' }),
+});

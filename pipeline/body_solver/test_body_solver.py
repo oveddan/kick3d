@@ -13,7 +13,7 @@ import body  # noqa: E402
 import ball_touch  # noqa: E402
 import solver  # noqa: E402
 from evidence import MIRRORED_LEGS, Cameras, ViewEvidence  # noqa: E402
-from fit import event_of_solver, touches_in  # noqa: E402
+from fit import body_fields, event_of_solver, touches_in  # noqa: E402
 from own_checks import SPEEDS_CHECK, check_fitted_body  # noqa: E402
 
 COUNT, STEP = 21, 0.02
@@ -186,6 +186,15 @@ class TestBallTouch(unittest.TestCase):
         self.assertTrue(solved.from_ball[TOUCH, RIGHT_FOOT].all())
         self.assertFalse(solved.measured[solved.from_ball].any())
         self.assertEqual(solved.views_that_saw[solved.from_ball].max(), 0)
+
+    def test_no_speed_is_told_of_a_placed_foot(self) -> None:
+        """Neither at the instants it is placed in, nor as the peak."""
+        self.guess_the_leg()
+        solved = solver.solve(self.views, TIMES, self.start, [self.touch])
+        told = body_fields(solved, dict(kicking_foot="right_ankle"))
+        self.assertIsNone(told["foot_speed"][TOUCH])
+        self.assertIsNone(told["peak_foot_speed"])
+        self.assertIsNotNone(body_fields(solved, dict(kicking_foot="left_ankle"))["peak_foot_speed"])
 
     def test_a_measured_foot_is_named_and_not_moved(self) -> None:
         """Three views see it: the body is the same to the last digit."""

@@ -3,7 +3,7 @@
 // points behind his joints: the middle of his head, and the tip of the pointer that shows where he
 // faces.
 import { repairedBodies } from './body_repair.js';
-import { sureJoints } from './confidence.js';
+import { isPlacedFromBall, sureJoints } from './confidence.js';
 import { facingOf, headCentre, pointerTip, steadyDirections } from './head.js';
 import { lengthOf, minus } from './kick_numbers.js';
 import { hasMotion, isKickingLeg } from './scene_model.js';
@@ -18,12 +18,17 @@ function smoothedBodies(times: readonly number[], bodies: readonly Body[]): Join
 
 // Returns a player's joints with those that fail the rule left out or, with `isRepaired`, put between
 // their neighbours. His kicking leg stays as measured round the kick: it is what the page is about,
-// and nothing between two instants tells where so fast a foot was.
+// and nothing between two instants tells where so fast a foot was. A joint that the ball placed is there as
+// the ball has it, for its neighbours in time to lead to it.
 function rulingBodies(player: Player, isRepaired: boolean): Body[] {
   const { times } = player;
-  const sure = times.map((_, instant) => sureJoints(player, instant));
+  const sure = times.map((time, instant) => sureJoints(player, instant).map((joint, index) => (
+    isPlacedFromBall(player, time, index) ? player.joints[instant][index] : joint
+  )));
   if (!isRepaired) return sure;
-  return repairedBodies(times, sure, (instant, joint) => isKickingLeg(player, times[instant], joint));
+  return repairedBodies(times, sure, (instant, joint) => (
+    isKickingLeg(player, times[instant], joint) || isPlacedFromBall(player, times[instant], joint)
+  ));
 }
 
 interface TrackChoices {
@@ -32,7 +37,8 @@ interface TrackChoices {
   readonly isWhole?: boolean; // just what was measured, with the joints that fail the rule
 }
 
-// Returns the motion of a player for drawing.
+// Returns the motion of a player for drawing. What the ball placed is only in the whole one: it is not drawn
+// like the rest (scene_world.ts).
 export function displayTrack(
   player: Player, { isSmooth, isRepaired = false, isWhole = false }: TrackChoices,
 ): Motion {
@@ -46,7 +52,10 @@ export function displayTrack(
   return {
     times,
     joints: bodies.map((body, instant) => [
-      ...body, heads[instant], pointerTip(heads[instant], directions[instant]),
+      ...body.map((joint, index) => (
+        !isWhole && isPlacedFromBall(player, times[instant], index) ? null : joint
+      )),
+      heads[instant], pointerTip(heads[instant], directions[instant]),
     ]),
   };
 }

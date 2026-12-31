@@ -1,0 +1,113 @@
+// A foot that the ball placed: drawn faint, never as measured, and no speed of it is named as the peak.
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { sureJoints } from '../../app/explorer/src/show/confidence.js';
+import { displayTrack } from '../../app/explorer/src/show/display_track.js';
+import { sceneNumbers } from '../../app/explorer/src/show/kick_numbers.js';
+import { JOINT, isKickingLeg } from '../../app/explorer/src/show/scene_model.js';
+import type { Place } from '../../app/explorer/src/show/space.js';
+import type { Body, Player, SceneEvent, SceneModel } from '../../app/explorer/src/show/scene_model.js';
+import { SceneWorld } from '../../app/explorer/src/show/scene_world.js';
+import { passingFootOf, runnersOf } from '../../app/explorer/src/show/speeds.js';
+import { Stories } from '../../app/explorer/src/show/story.js';
+import { present } from '../../app/explorer/src/show/type_helpers.js';
+
+const PASS = -1;
+const FRAMES_PER_SECOND = 50;
+const TIMES = Array.from({ length: 151 }, (_, index) => (index - 125) / FRAMES_PER_SECOND);
+const PLACED = { start: PASS - 0.06, end: PASS + 0.06 };
+const eventAt = (name: string, time: number): SceneEvent => ({ name, time, player: null });
+
+// Returns where a joint is: the right foot swings through the ball, the left one a little faster.
+function placeOf(joint: number, time: number): Place {
+  const isRight = [JOINT.rightHip, JOINT.rightKnee, JOINT.rightAnkle].includes(joint);
+  const speed = { [JOINT.rightAnkle]: 8, [JOINT.leftAnkle]: 9 }[joint] ?? 0;
+  const height = { [JOINT.leftAnkle]: 0.1, [JOINT.rightAnkle]: 0.1, [JOINT.leftKnee]: 0.5, [JOINT.rightKnee]: 0.5 }[joint] ?? 1;
+  return [0.2 * Math.sin(speed * 5 * (time - PASS)), isRight ? 0.2 : 0, height];
+}
+
+function playerOf(role: string, isPlaced: boolean): Player {
+  const isPlacedAt = (time: number, joint: number) => (
+    isPlaced && joint === JOINT.rightAnkle && time >= PLACED.start && time <= PLACED.end
+  );
+  return {
+    id: role, role, name: null, kickingFoot: isPlaced ? 'right' : null, times: TIMES,
+    joints: TIMES.map((time) => Array.from({ length: 19 }, (_, joint) => placeOf(joint, time))),
+    support: TIMES.map((time) => Array.from({ length: 19 }, (_, joint) => (isPlacedAt(time, joint) ? 0 : 3))),
+    placedFromBall: isPlaced ? [{ joint: JOINT.rightAnkle, ...PLACED }] : [],
+    verdict: 'rough', why: [],
+  };
+}
+
+function modelWith(passer: Player): SceneModel {
+  return {
+    name: 'made-up', title: 'Made up', made: { how: '', date: '', byHand: [] },
+    video: { address: '/none.mp4', framesPerSecond: FRAMES_PER_SECOND },
+    players: [playerOf('scorer', false), passer], events: [eventAt('pass', PASS), eventAt('shot', 0)],
+    ball: null, angles: [], soundShot: 0, remarks: [], gaps: [],
+  };
+}
+
+const worldOf = (model: SceneModel) => new SceneWorld(model, sceneNumbers(model));
+
+test('a joint that the ball placed is drawn faint, where the ball has it, and is not among the measured', () => {
+  const { players, weakPlayers } = worldOf(modelWith(playerOf('passer', true))).at(PASS);
+  assert.equal(present(players.find(({ id }) => id === 'passer')).joints[JOINT.rightAnkle], null);
+  const [faint, ...others] = weakPlayers;
+  assert.equal(others.length, 0);
+  assert.equal(faint.id, 'passer');
+  assert.equal(Math.abs(present(faint.joints[JOINT.rightAnkle])[0]) < 0.02, true);
+  // the rest of him is not drawn a second time
+  assert.equal(present(faint.sureJoints)[JOINT.rightAnkle], null);
+  assert.deepEqual(present(faint.sureJoints)[JOINT.leftAnkle], faint.joints[JOINT.leftAnkle]);
+});
+
+test('away from the touch, and without a placed joint, nothing is drawn faint', () => {
+  assert.equal(worldOf(modelWith(playerOf('passer', true))).at(PASS - 0.5).weakPlayers.length, 0);
+  assert.equal(worldOf(modelWith(playerOf('passer', false))).at(PASS).weakPlayers.length, 0);
+});
+
+test('a short hole before the touch leads to where the ball has the foot, not to where it is afterwards', () => {
+  const passer = playerOf('passer', true);
+  const isInHole = (time: number) => time > PLACED.start - 0.05 && time < PLACED.start - 0.001;
+  const support = TIMES.map((time) => Array.from({ length: 19 }, (_, joint) => (
+    joint === JOINT.rightAnkle && isInHole(time) ? 0 : 3
+  )));
+  const ankleAt = (time: number): Place => [time > PLACED.end + 0.001 ? 0.25 : 0, 0.2, 0.1];
+  const joints = passer.joints.map((body, instant): Body => body.map((joint, index) => (
+    index === JOINT.rightAnkle ? ankleAt(TIMES[instant]) : joint
+  )));
+  const track = displayTrack({ ...passer, support, joints }, { isSmooth: false, isRepaired: true });
+  const drawn = present(track.joints[TIMES.findLastIndex(isInHole)][JOINT.rightAnkle]);
+  assert.equal(Math.abs(drawn[0]) < 0.01, true, `${drawn[0]} m aside`);
+});
+
+test('a placed joint counts as not measured even where the file counts views for it', () => {
+  const placed = { ...playerOf('passer', true), support: null };
+  assert.equal(sureJoints(placed, TIMES.indexOf(PASS))[JOINT.rightAnkle], null);
+});
+
+test('the speed of a placed foot is in doubt and has no peak, and the other foot does not take its place', () => {
+  const foot = present(passingFootOf(playerOf('passer', true), PASS));
+  assert.equal(foot.peak, null);
+  foot.times.forEach((time, index) => {
+    const restsOnPlaced = time > PLACED.start - 0.03 && time < PLACED.end + 0.03;
+    if (foot.values[index] !== null) assert.equal(foot.doubts[index], restsOnPlaced);
+  });
+  assert.equal(foot.values.some((value, index) => value !== null && foot.doubts[index]), true);
+});
+
+test('the chart names a peak for a measured passing foot only', () => {
+  const calloutsOf = (isPlaced: boolean) => {
+    const model = modelWith(playerOf('passer', isPlaced));
+    const story = present(new Stories(model, sceneNumbers(model), runnersOf(model)).of('passer'));
+    assert.equal(story.curves.some(({ name }) => name === 'Passing foot'), true);
+    return story.callouts.filter(({ text }) => text.startsWith('foot'));
+  };
+  assert.equal(calloutsOf(false).length, 1);
+  assert.equal(calloutsOf(true).length, 0);
+});
+
+test('the foot of the pass is not the leg of the kick', () => {
+  assert.equal(isKickingLeg(playerOf('passer', true), 0, JOINT.rightAnkle), false);
+});

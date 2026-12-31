@@ -94,13 +94,16 @@ def body_fields(solved: Solved, motion: dict[str, Any]) -> dict[str, Any]:
     ankle = body.ANKLES[int(motion["kicking_foot"] == "right_ankle")]
     speed = (np.linalg.norm(np.diff(solved.points[:, ankle], axis=0), axis=1)
              / np.diff(solved.times))
+    is_placed = solved.from_ball[1:, ankle] | solved.from_ball[:-1, ankle]      # then it is not measured
     near = (solved.times[1:] > -0.10) & (solved.times[1:] <= 0.02)      # as in live/sequence.py
     return dict(joints=points[:, :JOINT_COUNT].tolist(), left_toe=points[:, body.TOES[0]].tolist(),
                 right_toe=points[:, body.TOES[1]].tolist(),
                 joint_views=saw[:, :JOINT_COUNT].tolist(), toe_views=saw[:, JOINT_COUNT:].tolist(),
                 placed_by_body=(~solved.measured).tolist(),
-                foot_speed=[None, *np.round(speed, 1).tolist()],
-                peak_foot_speed=round(float(speed[near].max()), 1) if near.any() else None)
+                foot_speed=[None, *(None if placed else value for value, placed in zip(
+                    np.round(speed, 1).tolist(), is_placed.tolist()))],
+                peak_foot_speed=round(float(speed[near].max()), 1)
+                if near.any() and not is_placed[near].any() else None)
 
 
 def file_of(run: Path) -> Path:
