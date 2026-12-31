@@ -5,8 +5,8 @@ import { useTitleInMenu } from './run_menu.js';
 import type { Comparison } from './scene_model.js';
 import { useOwnDefaults } from './settings.js';
 
-const DEFAULTS_OF_COMPARISON = {
-  view: '3d', look: 'above', names: 'on', smooth: 'off', repair: 'off',
+export const DEFAULTS_OF_COMPARISON = {
+  view: '3d', look: 'above', labels: 'on', names: 'on', smooth: 'off', repair: 'off',
 };
 
 // Sets the page up for a comparison. To be called before anything asks for a setting of the 3D.

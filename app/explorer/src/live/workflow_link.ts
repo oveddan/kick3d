@@ -6,8 +6,8 @@ const LOCAL_DEFINITIONS = 'https://github.com/oveddan/kick3d/blob/main/pipeline'
 
 // The Workflows that were saved in the workspace. A run sends its definitions along, so one that is not saved there runs as well, but has no page.
 const SAVED_ON_ROBOFLOW: ReadonlySet<string> = new Set([
-  'kick3d-pick', 'kick3d-contact', 'kick3d-contact-exact', 'kick3d-picture', 'kick3d-body', 'kick3d-views-to-body', 'kick3d-motion', 'kick3d-motion-joints',
-  'kick3d-ball', 'kick3d-ball-pictures', 'kick3d-ball-streaks', 'kick3d-who-goalkeeper', 'kick3d-body-solver', 'kick3d-piece-cuts', 'kick3d-join-cuts',
+  'kick3d-pick', 'kick3d-contact', 'kick3d-contact-exact', 'kick3d-picture', 'kick3d-body', 'kick3d-motion-joints',
+  'kick3d-ball', 'kick3d-ball-streaks', 'kick3d-who-goalkeeper', 'kick3d-body-solver', 'kick3d-piece-cuts', 'kick3d-join-cuts',
   'kick3d-motion-further', 'kick3d-ball-looks', 'kick3d-ball-track', 'kick3d-sheets', 'kick3d-combine',
 ]);
 // The definitions in pipeline/workflows_run/local, by the names of their files.

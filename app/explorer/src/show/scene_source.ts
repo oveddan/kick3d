@@ -1,13 +1,15 @@
 // Finds a scene or a stored run on the server and has the right module turn it into the page's model.
-import { kickSceneOf } from './clips.js';
+import { kickSceneOf, oldSceneEntry } from './clips.js';
+import type { Clip } from './clips.js';
 import { MILLISECONDS } from './constants.js';
 import { modelOfOldScene } from './old_scene.js';
 import type { OldScene } from './old_scene_format.js';
 import type { RunEvent, RunSummary, SceneDates, StoredList } from './run_events.js';
 import { isSceneFile, modelOfSceneFile } from './scene_file.js';
-import { modelOfRun } from './stored_run.js';
+import { withoutLooseEnds } from './move_end.js';
+import { footageOfRun, modelOfRun } from './stored_run.js';
 import { isWholeMove } from './scene_model.js';
-import type { SceneModel } from './scene_model.js';
+import type { FrameRange, SceneModel } from './scene_model.js';
 import { ballSpeedOf, highestOf } from './speeds.js';
 import { TRUST } from './verdict_words.js';
 
@@ -34,7 +36,8 @@ function isSameKick(model: SceneModel, other: SceneModel): boolean {
 }
 
 // Returns the model of a whole move with the ball's speed off the foot that the chain has checked for
-// the same kick, where there is one. It is then the only such number on the page.
+// the same kick. An example of the menu has it in its own file; for any other scene k3d-CLIP-all it is
+// taken from the scene of the kick alone, where there is one. It is then the only such number on the page.
 async function withCheckedBallSpeed(
   model: SceneModel, name: string, scenes: SceneDates,
 ): Promise<SceneModel> {
@@ -43,14 +46,16 @@ async function withCheckedBallSpeed(
   const kick = await modelOfStoredScene(kickName, scenes);
   const checked = kick.ball?.speedOffFoot;
   if (checked?.trust !== TRUST.good || !isSameKick(model, kick)) return model;
+  return { ...model, ball: { ...model.ball, speedOffFoot: checked } };
+}
+
+// Returns the model of a whole move with a remark on where a checked speed of the ball is from.
+export function withBallSpeedRemark(model: SceneModel): SceneModel {
+  if (!isWholeMove(model) || model.ball?.speedOffFoot.trust !== TRUST.good) return model;
   const remark = 'The ball\u2019s speed off the shot, and the word good, are from the run of this kick '
     + 'alone. Good means its angles agree with one another, within 15%; there is no radar figure to '
     + 'compare with.';
-  return {
-    ...model,
-    ball: { ...model.ball, speedOffFoot: checked },
-    remarks: [...model.remarks, remark],
-  };
+  return { ...model, remarks: [...model.remarks, remark] };
 }
 
 // Returns the model of a whole move that has no speed off the foot at all with the highest speed along
@@ -70,8 +75,8 @@ function withPathBallSpeed(model: SceneModel): SceneModel {
 
 // Returns the model of a stored scene; `scenes` are the server's names and dates.
 export async function loadScene(name: string, scenes: SceneDates): Promise<SceneModel> {
-  const model = await modelOfStoredScene(name, scenes);
-  return withPathBallSpeed(await withCheckedBallSpeed(model, name, scenes));
+  const model = withoutLooseEnds(await modelOfStoredScene(name, scenes));
+  return withPathBallSpeed(withBallSpeedRemark(await withCheckedBallSpeed(model, name, scenes)));
 }
 
 // Returns the model of a scene as its own file has it.
@@ -81,20 +86,35 @@ async function modelOfStoredScene(name: string, scenes: SceneDates): Promise<Sce
   const file: unknown = await answer.json();
   if (isSceneFile(file)) return modelOfSceneFile(file);
   // a cast: nothing in an older file says what it is, and these are a few finished ones of our own
-  return modelOfOldScene(file as OldScene, name, dateText(scenes[name]));
+  const scene = file as OldScene;
+  const footageOfShots = await footageOfShotsIn(oldSceneEntry(name).clip);
+  return modelOfOldScene({ scene, name, dateText: dateText(scenes[name]), footageOfShots });
+}
+
+// Returns where each shot of a clip lies in its video, by its number, as the clip's best run found it; or
+// nothing where the server does not have that run.
+async function footageOfShotsIn(clip: Clip): Promise<readonly FrameRange[]> {
+  return footageOfRun(await eventsOfRun(clip.bestRun) ?? []);
+}
+
+// Returns the events of a stored run, or null where the server does not have it.
+async function eventsOfRun(name: string): Promise<RunEvent[] | null> {
+  const answer = await fetch(`/stored/${encodeURIComponent(name)}.jsonl`);
+  if (!answer.ok) return null;
+  const lines = (await answer.text()).split('\n').filter((text) => text.trim());
+  return lines.map((text): RunEvent => JSON.parse(text));
 }
 
 // Returns the model of a stored run; `runs` are the server's summaries.
 export async function loadRun(name: string, runs: readonly RunSummary[]): Promise<SceneModel> {
   const summary = runs.find((candidate) => candidate.name === name);
   if (!summary) throw new Error(`There is no stored run named "${name}"`);
-  const answer = await fetch(`/stored/${encodeURIComponent(name)}.jsonl`);
-  if (!answer.ok) throw new Error(`The stored run "${name}" could not be read`);
-  const lines = (await answer.text()).split('\n').filter((text) => text.trim());
+  const events = await eventsOfRun(name);
+  if (!events) throw new Error(`The stored run "${name}" could not be read`);
   const otherRuns = runs.filter((other) => other.frames === summary.frames && other !== summary);
   return modelOfRun({
     name,
-    events: lines.map((text): RunEvent => JSON.parse(text)),
+    events,
     date: dateText(summary.finished),
     otherRuns,
   });

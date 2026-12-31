@@ -2,8 +2,9 @@
 import {
   FASTEST_PLAYBACK, INTO_FRAME, MILLISECONDS, SLOWEST_PLAYBACK,
 } from './constants.js';
-import { frameOfTime, timeOfFrame } from './scene_model.js';
-import type { Angle } from './scene_model.js';
+import { footageSpan } from './played_span.js';
+import { frameOfTime } from './scene_model.js';
+import type { Angle, Span } from './scene_model.js';
 
 const FRAME_ROUNDING = 0.01; // of a frame
 const LARGEST_DRIFT = 0.12; // seconds it may be off while playing before it is set right by a seek
@@ -27,8 +28,7 @@ export class MediaFollower {
   readonly angle: Angle;
   readonly framesPerSecond: number;
   readonly isVideo: boolean;
-  readonly start: number; // of its shot, in seconds from contact
-  readonly end: number;
+  readonly footage: Span; // in seconds from contact
 
   // `isVideo`: it is set to the exact frame at rest, and may be nudged; a sound would change its tone.
   constructor({ media, angle, framesPerSecond, isVideo }: {
@@ -38,13 +38,12 @@ export class MediaFollower {
     this.angle = angle;
     this.framesPerSecond = framesPerSecond;
     this.isVideo = isVideo;
-    this.start = timeOfFrame(angle, angle.firstFrame, framesPerSecond);
-    this.end = timeOfFrame(angle, angle.lastFrame, framesPerSecond);
+    this.footage = footageSpan(angle, framesPerSecond);
   }
 
   // Whether its shot has a picture, or sound, of this time.
   covers(time: number): boolean {
-    return time >= this.start && time < this.end;
+    return time >= this.footage.start && time < this.footage.end;
   }
 
   // Brings it to the clock's moment. To be called for every picture the page draws.

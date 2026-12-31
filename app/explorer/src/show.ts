@@ -2,6 +2,7 @@
 // model (show/scene_model.ts), and from there on one kick and a move of six players are the same.
 import { drawThumbnails, markAngle, showAngles } from './show/angle_strip.js';
 import { reloadWhenChanged } from './show/auto_reload.js';
+import { EXAMPLES, whatToOpen } from './show/clip_menu.js';
 import { setUpComparison } from './show/comparison_panel.js';
 import { showDebugReadout } from './show/debug_readout.js';
 import { showExamples } from './show/examples_page.js';
@@ -13,7 +14,7 @@ import { byId } from './show/page_parts.js';
 import { PlayerChoice } from './show/player_choice.js';
 import { ReplayClock } from './show/replay_clock.js';
 import { newestNameOf, showMenus } from './show/run_menu.js';
-import { isWholeMove, measuredSpan } from './show/scene_model.js';
+import { isCameraKnownAt, isWholeMove, measuredSpan } from './show/scene_model.js';
 import type { Angle, SceneEvent, SceneModel, ShownAngle } from './show/scene_model.js';
 import { fetchStored, loadRun, loadScene } from './show/scene_source.js';
 import { SceneWorld } from './show/scene_world.js';
@@ -56,7 +57,7 @@ function remarkOnStage(clock: ReplayClock, view: StageView): string {
   if (!isExpected) return '';
   const { isInMotion, whyNoPose, fit } = clock.angle;
   if (!isInMotion) return `No pose for this angle: ${plainReason(whyNoPose ?? '')}`;
-  if (!clock.momentOnScreen()) return NO_CAMERA_TEXT;
+  if (!isCameraKnownAt(clock.angle, clock.shownFrame)) return NO_CAMERA_TEXT;
   return looseText(fit);
 }
 
@@ -211,11 +212,13 @@ function showOrigin(model: SceneModel): void {
 // Returns the model of what the address asks for, and has the menus show it.
 async function loadAskedFor(): Promise<SceneModel> {
   const stored = await fetchStored();
-  if (!setting('scene')) {
-    showMenus({ run: setting('run') }, stored);
-    return loadRun(setting('run'), stored.runs);
+  const asked = { scene: setting('scene'), run: setting('run') };
+  const chosen = whatToOpen(asked, EXAMPLES, Object.keys(stored.scenes));
+  if (chosen.scene === undefined) {
+    showMenus(chosen, stored);
+    return loadRun(chosen.run, stored.runs);
   }
-  const name = newestNameOf(setting('scene'), stored.scenes);
+  const name = newestNameOf(chosen.scene, stored.scenes);
   changeSetting('scene', name);
   showMenus({ scene: name }, stored);
   return loadScene(name, stored.scenes);

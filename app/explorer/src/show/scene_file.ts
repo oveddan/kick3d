@@ -333,8 +333,10 @@ function angleOf(
     kind: '',
     description: view.title ?? '',
     isUsable: moments.length > 0,
-    firstFrame: needed(view, 'first_frame', 'number', path),
-    lastFrame: needed(view, 'last_frame', 'number', path),
+    footage: {
+      first: needed(view, 'first_frame', 'number', path),
+      last: needed(view, 'last_frame', 'number', path),
+    },
     ...clockOf(view, moments, framesPerSecond, path),
     moments,
     isInMotion,

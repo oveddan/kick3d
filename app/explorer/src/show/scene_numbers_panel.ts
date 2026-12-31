@@ -1,8 +1,8 @@
-// The part of the panel only a whole move has: the pass, and who is in the scene.
+// The part of the panel only a whole move has: the delivery to the scorer, and who is in the scene.
 import type { SceneNumbers } from './kick_numbers.js';
 import { TRUST_LABEL, speedTile, tile, trustChip } from './number_tile.js';
 import { element } from './page_parts.js';
-import { hasMotion, nameOf } from './scene_model.js';
+import { deliveryOf, hasMotion, nameOf } from './scene_model.js';
 import type { Player, SceneModel } from './scene_model.js';
 import { coloursOf } from './scene_world.js';
 import { speedWithUnit } from './speed_text.js';
@@ -12,14 +12,23 @@ import { present } from './type_helpers.js';
 import { TRUST, plainReasons, trustOf } from './verdict_words.js';
 import type { Trust } from './verdict_words.js';
 
-// Returns the tiles of the pass, none where the scene has no pass.
-export function passTiles(
+// Returns what the two tiles of the delivery to the scorer are called: by what it is, "Header speed", and as
+// a pass where the scene has none.
+export function deliveryTitles(model: Pick<SceneModel, 'events'>): { speed: string; length: string } {
+  const name = deliveryOf(model)?.name ?? 'pass';
+  const title = name.replace(/^./, (letter) => letter.toUpperCase());
+  return { speed: `${title} speed`, length: `${title} length` };
+}
+
+// Returns the tiles of the delivery to the scorer. They are there in every scene, with a dash where there is
+// nothing to measure, so that the panel always has the same shape.
+export function deliveryTiles(
   model: SceneModel, { passSpeed, passLength }: SceneNumbers,
 ): HTMLElement[] {
-  if (!model.events.some((event) => event.name === 'pass')) return [];
+  const titles = deliveryTitles(model);
   return [
-    speedTile({ name: 'Pass speed', number: passSpeed, remark: 'average' }),
-    tile({ name: 'Pass length', number: passLength, digits: 0, unit: 'm' }),
+    speedTile({ name: titles.speed, number: passSpeed, remark: 'average' }),
+    tile({ name: titles.length, number: passLength, digits: 0, unit: 'm' }),
   ];
 }
 
@@ -72,6 +81,18 @@ function playerRow(player: Player, colour: string, runner: Runner | undefined): 
   return row;
 }
 
+// The order of the rows, by the first word of a role; whoever has another role comes last.
+const ROW_ORDER = ['scorer', 'passer', 'keeper', 'teammate', 'defender'];
+
+// Returns the players in the order of the table, those of one kind as the scene has them.
+export function inRowOrder(players: readonly Player[]): Player[] {
+  const rankOf = ({ role }: Player) => {
+    const rank = ROW_ORDER.indexOf(role.split(' ')[0]);
+    return rank < 0 ? ROW_ORDER.length : rank;
+  };
+  return [...players].sort((first, second) => rankOf(first) - rankOf(second));
+}
+
 // Returns the rows of all players, under a row that says what is in them.
 export function playerRows(
   players: readonly Player[], runners: readonly Runner[],
@@ -82,7 +103,7 @@ export function playerRows(
   const head = element(
     'div', { className: 'player-head' }, ...heads.map((textContent) => element('span', { textContent })),
   );
-  const rows = players.map((player) => (
+  const rows = inRowOrder(players).map((player) => (
     playerRow(player, present(colours.get(player.id)), runnerOf(player))
   ));
   return [verdictLine(players), head, ...rows];

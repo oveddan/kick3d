@@ -38,9 +38,10 @@ export function drawGround(
 // Draws the replay cameras (camera_stands.ts), and on the grass what the chosen ones see.
 export function drawStands(
   context: CanvasRenderingContext2D, camera: Camera, stands: readonly Stand[],
+  { showsNames }: { readonly showsNames: boolean },
 ): void {
   stands.forEach((stand) => drawFootprint(context, camera, stand));
-  stands.forEach((stand) => drawCameraStand(context, camera, stand));
+  stands.forEach((stand) => drawCameraStand(context, camera, stand, { showsNames }));
 }
 
 // Draws the players, the ball and their paths. `solidity` goes from 0 on a video to 1 in the 3D.

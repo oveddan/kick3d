@@ -18,6 +18,7 @@ import { CameraStands, standAtPixel } from './camera_stands.js';
 import type { Stand } from './camera_stands.js';
 import { drawLabels } from './labels.js';
 import type { Label } from './labels.js';
+import { areLabelsShown } from './labels_shown.js';
 import type { PlayerBox } from './name_places.js';
 import { THEME } from './theme.js';
 import { framed } from './framing.js';
@@ -127,6 +128,7 @@ function smoothStep(start: number, end: number, value: number): number {
 export class StageView {
   state: StageState = 'angle';
   showsPose = true;
+  showsLabels = false; // in the 3D
   showsNames = false;
   showsLines = false;
   isCloseUp = true;
@@ -653,7 +655,7 @@ export class StageView {
     };
     this.lastDrawn = drawn;
     drawAction(context, camera, things, { solidity: bodySolidity, smallestBall: this.smallestBall });
-    drawn.names = this.#drawLabels(drawn, things.labels);
+    if (this.#showsLabelsNow) drawn.names = this.#drawLabels(drawn, things.labels);
   }
 
   // Draws the replay cameras in the free 3D. The one under the pointer shows what it sees; without
@@ -663,8 +665,14 @@ export class StageView {
     if (!isWanted) return;
     const chosen = this.showsFootprint ? [this.hoveredAngle ?? this.clock.angle] : [];
     const stands = this.#stands.at(time, chosen);
-    drawStands(this.context, camera, stands);
+    drawStands(this.context, camera, stands, { showsNames: this.#showsLabelsNow });
     this.#drawnStands = { stands, camera };
+  }
+
+  // Whether the picture on the stage has its labels now.
+  get #showsLabelsNow(): boolean {
+    const isOnVideo = this.state === 'angle' && this.#showsVideo;
+    return areLabelsShown({ isOnVideo, showsLabels: this.showsLabels });
   }
 
   // Draws the labels whose points are on the stage: one at the edge would name nobody to be seen.

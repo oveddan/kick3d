@@ -5,6 +5,9 @@ import {
   FASTEST_PLAYBACK, INTO_FRAME, MILLISECONDS, SLOWEST_PLAYBACK,
 } from './constants.js';
 import { MediaFollower } from './media_follower.js';
+import {
+  footageSpan, isInFootage, isPlayedAt, nearestInFootage, playedSpan,
+} from './played_span.js';
 import { watchShownFrame } from './shown_frame.js';
 import type { ShownFrame } from './shown_frame.js';
 import { frameOfTime, momentAtFrame, timeOfFrame } from './scene_model.js';
@@ -106,16 +109,12 @@ export class ReplayClock {
 
   // Whether the picture on screen belongs to the angle that was asked for.
   isPictureReady(): boolean {
-    const { firstFrame, lastFrame } = this.angle;
-    return !this.video.seeking && this.shownFrame >= firstFrame && this.shownFrame <= lastFrame;
+    return !this.video.seeking && isInFootage(this.angle, this.shownFrame);
   }
 
-  // Returns the span of an angle's shot in seconds from contact.
-  spanOf(angle: ShownAngle): Span {
-    return {
-      start: timeOfFrame(angle, angle.firstFrame, this.framesPerSecond),
-      end: timeOfFrame(angle, angle.lastFrame, this.framesPerSecond),
-    };
+  // Returns the span of an angle's footage in seconds from contact.
+  footageOf(angle: ShownAngle): Span {
+    return footageSpan(angle, this.framesPerSecond);
   }
 
   // Leaves the video for the free view, at the same moment.
@@ -124,15 +123,14 @@ export class ReplayClock {
     this.isFree = true;
   }
 
-  // Goes to a time, as near as the angle's shot allows.
+  // Goes to a time, as near as the angle's footage allows.
   seek(time: number): void {
     if (this.isFree) {
       this.#wantedTime = Math.min(this.axis.end, Math.max(this.axis.start, time));
       return;
     }
-    const { firstFrame, lastFrame } = this.angle;
     const frame = Math.round(frameOfTime(this.angle, time, this.framesPerSecond));
-    const shownFrame = Math.min(lastFrame, Math.max(firstFrame, frame));
+    const shownFrame = nearestInFootage(this.angle, frame);
     this.#wantedTime = frame === shownFrame
       ? time : timeOfFrame(this.angle, shownFrame, this.framesPerSecond);
     const seconds = (shownFrame + INTO_FRAME) / this.framesPerSecond;
@@ -200,14 +198,11 @@ export class ReplayClock {
 
   #loopStart(): number {
     if (this.isFree) return this.loop.start;
-    return Math.max(this.loop.start, this.spanOf(this.angle).start);
+    return playedSpan(this.angle, this.loop, this.framesPerSecond).start;
   }
 
   #isInsideLoop(time: number): boolean {
     if (this.isFree) return time >= this.loop.start && time < this.loop.end;
-    const span = this.spanOf(this.angle);
-    const lastFrameSeconds = this.angle.replaySpeed / this.framesPerSecond;
-    const end = Math.min(this.loop.end, span.end - lastFrameSeconds);
-    return time >= this.#loopStart() - lastFrameSeconds && time < end;
+    return isPlayedAt(this.angle, time, this.loop, this.framesPerSecond);
   }
 }

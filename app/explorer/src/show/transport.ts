@@ -10,7 +10,8 @@ import { entriesOf } from './type_helpers.js';
 import type { ViewName, ViewSwitch } from './view_switch.js';
 
 // What a switch can turn on and off on the stage.
-type StageChoice = 'showsPose' | 'showsNames' | 'showsLines' | 'isCloseUp' | 'isBlending' | 'showsFootprint';
+type StageChoice = 'showsPose' | 'showsLabels' | 'showsNames' | 'showsLines' | 'isCloseUp' | 'isBlending'
+  | 'showsFootprint';
 
 const RATES = [
   { rate: 1, name: '1\u00d7' }, { rate: 0.5, name: '\u00bd' },
@@ -134,7 +135,7 @@ export class Transport {
   // Shows which stretch the shot on screen covers, and where in it there is 3D.
   showCoverage(): void {
     const { axis, angle } = this.clock;
-    const bars = [bar(axis, 'shot', this.clock.spanOf(angle))];
+    const bars = [bar(axis, 'shot', this.clock.footageOf(angle))];
     const { span } = this.view.world;
     if (span) bars.push(bar(axis, 'motion', span));
     byId('coverage').replaceChildren(...bars);
@@ -174,6 +175,7 @@ export class Transport {
     );
     const switches: Record<Exclude<SwitchButtonName, 'sound'>, (isWanted: boolean) => void> = {
       pose: onStage('showsPose'),
+      labels: onStage('showsLabels'),
       names: onStage('showsNames'),
       lines: onStage('showsLines'),
       close: onStage('isCloseUp'),
