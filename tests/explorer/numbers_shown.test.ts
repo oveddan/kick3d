@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { columnsWithoutNumbers } from '../../app/explorer/src/show/angle_strip.js';
 import { DEFAULTS_OF_COMPARISON } from '../../app/explorer/src/show/comparison_panel.js';
-import { areNumbersShown } from '../../app/explorer/src/show/numbers_shown.js';
+import { areNumbersShown, placeOfWayBack } from '../../app/explorer/src/show/numbers_shown.js';
 import {
   DEFAULTS, addressWith, isOn, keptForNextClip, withOwnDefaults,
 } from '../../app/explorer/src/show/settings.js';
@@ -31,6 +31,11 @@ test('an address with numbers=on shows them', () => {
 test('the classic look has its numbers either way', () => {
   assert.equal(isPanelShown(openedWith('style=classic')), true);
   assert.equal(isPanelShown(openedWith('style=classic&numbers=off')), true);
+});
+
+test('the way back to the whole move is never in a panel that is hidden', () => {
+  assert.equal(placeOfWayBack(false), 'story-title');
+  assert.equal(placeOfWayBack(true), 'story-hint');
 });
 
 test('the choice goes along to the next clip', () => {

@@ -1,5 +1,6 @@
 // The switch between the page's two looks, and what the new one keeps folded away: the switches that
 // are rarely used, behind "More", and the prose behind "About these numbers".
+import { placeOfWayBack } from './numbers_shown.js';
 import { byId, element, markPressed } from './page_parts.js';
 import { addressWith, isOn } from './settings.js';
 import { isClassic } from './theme.js';
@@ -46,6 +47,12 @@ function fillMore(styleButton: HTMLElement): void {
   byId('shots-shown').className = 'wide';
 }
 
+// Shows the panel with the numbers or hides it. The way back to the whole move never hides with it.
+export function showPanel(isShown: boolean): void {
+  byId('panel').hidden = !isShown;
+  byId(placeOfWayBack(isShown)).after(byId('story-back'));
+}
+
 // Puts the page in the look the address asks for. The other one is a click, and a new page, away: the
 // pictures on the canvas are drawn differently too.
 export function setUpLook(): void {
@@ -58,6 +65,5 @@ export function setUpLook(): void {
   makeFold(byId('more'), byId('more-switches'));
   makeFold(byId('about'), byId('notes'));
   byId('track').before(byId('story-head')); // the chart is the timeline, and its legend is in this row
-  byId('story-hint').after(byId('story-back')); // one of the two is always hidden
   byId('stored').after(byId('display-note')); // off the picture, beside how the scene was made
 }

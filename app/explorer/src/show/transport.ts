@@ -1,4 +1,5 @@
 // The controls under the stage: play, the timeline, the speed, the switches and the replay angles.
+import { showPanel } from './look_switch.js';
 import { areNumbersShown } from './numbers_shown.js';
 import { byId, element, markPressed, secondsText } from './page_parts.js';
 import type { SwitchButtonName } from './page_parts.js';
@@ -178,9 +179,9 @@ export class Transport {
     const switches: Record<Exclude<SwitchButtonName, 'sound'>, (isWanted: boolean) => void> = {
       pose: onStage('showsPose'),
       labels: onStage('showsLabels'),
-      numbers: (isWanted) => {
-        byId('panel').hidden = !areNumbersShown({ isInClassicLook: isClassic, showsNumbers: isWanted });
-      },
+      numbers: (isWanted) => (
+        showPanel(areNumbersShown({ isInClassicLook: isClassic, showsNumbers: isWanted }))
+      ),
       names: onStage('showsNames'),
       lines: onStage('showsLines'),
       close: onStage('isCloseUp'),

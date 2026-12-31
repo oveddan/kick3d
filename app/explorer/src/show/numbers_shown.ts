@@ -6,3 +6,7 @@ export function areNumbersShown({ isInClassicLook, showsNumbers }: {
 }): boolean {
   return isInClassicLook || showsNumbers;
 }
+
+// Returns the element after which the button back to the whole move stands: the panel's hint, whose place it
+// takes, or, while the panel is hidden, the title at the head of the chart.
+export const placeOfWayBack = (isPanelShown: boolean) => (isPanelShown ? 'story-hint' : 'story-title');

@@ -140,8 +140,8 @@ body:not(.new-look) .player :is(.top, .way) { display: none; }
 
 /* the page: a bar, and under it the stage, the controls and the chart beside one column of panels */
 body.new-look {
-  --gap: .6rem; --narrowest-side: 27rem; --round-stage: 16.6rem;
-  --stage-height: min((100vw - var(--narrowest-side) - 3 * var(--gap)) * 9 / 16, 100vh - var(--round-stage));
+  --gap: .6rem; --narrowest-side: 27rem;
+  --stage-height: min((100vw - var(--narrowest-side) - 3 * var(--gap)) * 9 / 16, 100vh - 16.6rem);
   grid-template: "bar bar" auto "stage side" var(--stage-height) "controls side" auto "story side" minmax(0, 1fr)
     / calc(var(--stage-height) * 16 / 9) minmax(0, 1fr);
   gap: var(--gap); padding: 0 var(--gap) var(--gap); background: var(--bg); color: var(--ink);
@@ -189,12 +189,16 @@ body.new-look {
 .new-look #stage-mark { left: .6rem; bottom: .6rem; padding: .1rem .6rem; border-radius: 3px; background: var(--plate); color: #e0e0db; font-size: .9rem; }
 
 /* the controls: with the readings of the chart, which is the timeline */
-.new-look #controls { position: relative; gap: .8rem; }
+.new-look #controls { position: relative; gap: .5rem; }
 .new-look #play { width: 2.3rem; height: 2.3rem; border-radius: 4px; background: var(--ink); }
 .new-look #play::before { width: .85rem; height: 1rem; background: #16181a; }
 .new-look #now { width: 6.4rem; font: 500 1.4rem/1 var(--mono); }
 .new-look :is(#track, #story-title) { display: none; }
-.new-look #story-head { flex: 1; overflow: hidden; }
+.new-look #story-head { flex: 1; overflow: hidden; align-items: center; gap: .5rem; }
+/* the readings go on two lines where the row is short, no higher than the play button */
+.new-look #story-legend { flex-wrap: wrap; gap: 0 .7rem; max-height: 2.3rem; font-size: .9rem; line-height: 1.15rem; } .new-look #story-legend i { width: .9rem; margin-right: .3rem; } .new-look #story-legend b { min-width: 4.7rem; padding-left: .4rem; }
+
+.new-look #story-head #story-back { align-self: center; }
 
 /* what is folded away */
 .new-look #more { display: block; }
@@ -212,7 +216,7 @@ body.new-look {
 /* the chart over the whole clip */
 .new-look #story { display: flex; min-height: 0; padding: .2rem .5rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
 #story-head { display: flex; align-items: baseline; gap: 1.2rem; min-width: 0; white-space: nowrap; }
-#story-back { align-self: start; padding: .15rem .6rem; border: 1px solid var(--line); border-radius: 3px; background: none; color: var(--accent-soft); font-size: .9rem; }
+#story-back { flex: none; align-self: start; padding: .15rem .5rem; border: 1px solid var(--line); border-radius: 3px; background: none; color: var(--accent-soft); font-size: .9rem; }
 #story-legend { display: flex; gap: 1.4rem; font-size: .95rem; }
 #story-legend i { display: inline-block; width: 1.1rem; margin-right: .45rem; border-top: .2rem solid; vertical-align: middle; }
 #story-legend .thin { border-top-width: .14rem; } #story-legend .dashed { border-top-style: dashed; }
@@ -280,8 +284,8 @@ body.new-look {
 .new-look #angles i { left: auto; right: 0; top: 0; }
 .new-look #angles .to-3d { aspect-ratio: auto; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: 700 1.5rem/1 var(--display); text-align: center; } .new-look #angles .to-3d:hover { background: var(--raised); }
 
-/* without the panel of numbers the stage is larger, and the angles have the side to themselves: as wide as it is, or as lets them all fit in the height */
-body.new-look:has(#panel[hidden]) { --narrowest-side: 18rem; --round-stage: 14.2rem; }
+/* without the panel of numbers the stage is larger where the window's width is what limits it, and the angles have the side to themselves: as wide as it is, or as lets them all fit in the height */
+body.new-look:has(#panel[hidden]) { --narrowest-side: 18rem; }
 .new-look:has(#panel[hidden]) #angles {
   --columns: var(--angle-columns-alone, 1); --rows: var(--angle-rows-alone, 1);
   grid-template-columns: repeat(var(--columns), 1fr); align-self: start;
@@ -290,7 +294,7 @@ body.new-look:has(#panel[hidden]) { --narrowest-side: 18rem; --round-stage: 14.2
 .new-look:has(#panel[hidden]) #angles .to-3d { display: none; }
 
 /* the tiles take the whole width, and the chart is a strip under them */
-.new-look[data-view=tiles] #panel, .new-look[data-view=tiles] #angles { display: none; }
+.new-look[data-view=tiles] :is(#panel, #switch-numbers, #angles) { display: none; }
 .new-look[data-view=tiles] { grid-template: "bar bar" auto "stage stage" minmax(0, 1fr) "controls controls" auto "story story" 2rem / minmax(0, 1fr); padding-bottom: .5rem; }
 .new-look[data-view=tiles] #stage-room { grid-column: 1; }
 .new-look #wall { min-height: 0; }
