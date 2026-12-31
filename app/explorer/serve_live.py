@@ -63,8 +63,8 @@ class Files:
             return HERE / url[1:], PAGES[url]
         if m := re.fullmatch(r"/scenes/([A-Za-z0-9-]+)\.json", url):      # a stored scene: ?scene=NAME
             return SCENES / f"{m[1]}.json", "application/json"
-        if m := re.fullmatch(r"/show/([a-z_]+)\.js", url):      # the parts of show.js
-            return HERE / "show" / f"{m[1]}.js", "text/javascript; charset=utf-8"
+        if module := re.fullmatch(r"/(show|live)/([a-z0-9_]+)\.js", url):      # the parts of show.js and live.js
+            return HERE / module[1] / f"{module[2]}.js", "text/javascript; charset=utf-8"
         if (m := re.fullmatch(r"/stored/([\w-]+)\.jsonl", url)) and (f := stored_runs.file_of_run(m[1])):      # a stored run: show.html?run=NAME
             return f, "application/x-ndjson; charset=utf-8"
         if url.startswith("/video/"):
