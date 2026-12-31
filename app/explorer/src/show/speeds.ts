@@ -252,8 +252,9 @@ export function ballSpeedOf(model: SceneModel): BallCurve {
     if (isFlight) leftOut = leaveOutStart(ownTimes, speeds, most);
     times.push(...ownTimes);
     values.push(...speeds);
-    doubts.push(...(isFlight ? gainsOf(speeds)
-      : speeds.map((speed) => speed !== null && speed > FASTEST.ball)));
+    const tooFast = isFlight ? gainsOf(speeds) : speeds.map((speed) => speed !== null && speed > FASTEST.ball);
+    // where the ball was worked out and not measured its speed is no measured one either, and never the highest
+    doubts.push(...tooFast.map((isDoubted, instant) => isDoubted || stretch[instant].kind === 'fitted'));
   }
   return { times, values, doubts, leftOut };
 }

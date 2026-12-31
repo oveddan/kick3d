@@ -27,15 +27,16 @@ const playerOf = (role: string): Player => ({
   support: null, verdict: 'good', why: [],
 });
 
-// Returns the ball's curve in the story of a whole move whose ball was measured at these times.
-function ballCurveOf(ballTimes: readonly number[]): StoryCurve {
+// Returns the ball's curve in the story of a whole move whose ball was measured at these times, but for those
+// at which it was worked out.
+function ballCurveOf(ballTimes: readonly number[], fittedTimes: readonly number[] = []): StoryCurve {
   const model: SceneModel = {
     name: 'made-up', title: 'Made up', made: { how: '', date: '', byHand: [] },
     video: { address: '/none.mp4', framesPerSecond: FRAMES_PER_SECOND },
     players: [playerOf('scorer'), playerOf('keeper')],
     events: [eventAt('pass', -1), eventAt('shot', 0), eventAt('net', 1)],
     ball: {
-      points: ballTimes.map((time) => ({ time, position: [SPEED * time, 0, 0] })),
+      points: ballTimes.map((time) => ({ time, position: [SPEED * time, 0, 0], ...(fittedTimes.includes(time) && { kind: 'fitted' as const }) })),
       speedOffFoot: { value: SPEED, trust: 'good', reason: '', details: [] }, placeTrust: 'good', why: [],
     },
     angles: [], soundShot: 0, remarks: [], gaps: [],
@@ -68,4 +69,11 @@ test('where the ball was not seen its curve breaks, and no line goes across', ()
 test('a faint line still joins the curve across a touch', () => {
   const joins = joinsOf(ballCurveOf(timesFrom(-2.5, 1.5)));
   assert.equal(joins.filter(([from, to]) => from.time < 0 && to.time > 0).length, 1);
+});
+
+test('where the ball was worked out and not measured its speed is in doubt, so it is never the highest', () => {
+  const ballTimes = timesFrom(-2.5, 1.5);
+  const fittedTimes = ballTimes.slice(20, 22);
+  const { times, doubts } = ballCurveOf(ballTimes, fittedTimes);
+  assert.deepEqual(times.filter((_, index) => doubts[index]), fittedTimes);
 });

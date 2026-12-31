@@ -81,11 +81,12 @@ def views(state: dict, cameras: dict) -> list[dict]:
 
 
 def ball(answer: dict) -> dict:
-    """The points, those carried on as "fitted", and the speed after the shot, which is
+    """The points, those filled in and those carried on as "fitted", and the speed after the shot, which is
     not shown: nothing has checked it."""
     after = next((touch["after_ms"] for touch in answer["touches"] if abs(touch["t"]) < 0.1), None)
     return dict(
-        points=[dict(t=point["t"], xyz=np.round(point["xyz"], 3).tolist(), kind=point["kind"])
+        points=[dict(t=point["t"], xyz=np.round(point["xyz"], 3).tolist(),
+                     kind="measured" if point["kind"] == "measured" else "fitted")
                 for point in answer["ball"] + answer.get("flight", {}).get("points", [])],
         speed_off_foot=dict(
             metres_per_second=None if after is None else round(float(np.linalg.norm(after)), 1),
@@ -108,8 +109,8 @@ def ball_notes(answer: dict) -> dict:
 
 
 def without_carried(scene: dict, answer: dict) -> dict:
-    """The scene without the ball points that are carried on: no two views show the ball there."""
-    points = scene["ball"]["points"][:len(answer["ball"])]
+    """The scene without the ball points that are filled in or carried on: no two views show the ball there."""
+    points = [shown for shown, point in zip(scene["ball"]["points"], answer["ball"]) if point["kind"] != "filled"]
     return dict(scene, ball=dict(scene["ball"], points=points))
 
 
