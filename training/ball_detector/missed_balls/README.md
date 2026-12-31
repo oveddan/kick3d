@@ -17,8 +17,8 @@ data set, train on. It is the work of issue #17; the held-out pictures are cases
 | Labels, copies removed | `labels.py` | 396 to train, 129 held out (`held_out.json`), 14 copies left out |
 | Build | `build.py` | 951 pictures: 839 train, 112 valid, from 385 frames |
 | Upload, version, check | `roboflow_round.py` | version 3 of `kick-pose-v9-ball`: 3,649 pictures (3,283 train, 364 valid, 2 test) = version 2's 2,698 + 951. All 917 boxes came back where they were sent |
-| Train | `roboflow_round.py train` | `rfdetr-small`, 40 epochs, from version 2's model |
-| Score | `score_round.py` | below |
+| Train | `roboflow_round.py train` | `rfdetr-small`, 40 epochs, from version 2's model. Still running, 30 epochs done, when this was written |
+| Score | `score_round.py` | version 2 only so far, below |
 
 The new pictures carry the batch and tag `missed-balls-2026-12-30` on Roboflow, so they can be found and taken out.
 `label_record.json` has every picture with where its box came from and the verdict. Pictures are not in git.
@@ -36,6 +36,26 @@ The new pictures carry the batch and tag `missed-balls-2026-12-30` on Roboflow, 
 
 `score_round.py` asks both models about the same crops. Two sets: the truth `../score.py` had before, and `held_out.json`.
 In the second every ball is a case of its own, because the spare ball is often the easy one.
+
+Version 2's model at cut-off 0.5. The new model has not been scored yet.
+
+| Held out | Balls | Found | Missed | Wrong object |
+|---|---|---|---|---|
+| bellingham | 27 | 5 | 22 | 0 |
+| brazil | 18 | 18 | 0 | 0 |
+| debruyne | 5 | 2 | 3 | 0 |
+| everton | 8 | 7 | 0 | 1 |
+| ipswich_chelsea | 5 | 5 | 0 | 0 |
+| ipswich_chelsea_2 | 5 | 5 | 0 | 0 |
+| milan_como | 11 | 11 | 0 | 0 |
+| milan_frosinone | 22 | 20 | 2 | 0 |
+| modric | 14 | 13 | 0 | 1 |
+| pulisic | 15 | 14 | 1 | 0 |
+| salah | 13 | 8 | 4 | 1 |
+| seriea | 25 | 17 | 8 | 0 |
+| **all** | **168** | **125** | **40** | **3** |
+
+On the older truth it finds 104 of 164 on Lamine Yamal's clip and 37 of 41 on Pulisic's front view (`scores.json`).
 
 ## Limits
 
