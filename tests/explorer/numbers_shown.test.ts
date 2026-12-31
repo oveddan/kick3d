@@ -1,0 +1,53 @@
+// When the panel with the numbers is on the page, and how the page's address says so.
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { columnsWithoutNumbers } from '../../app/explorer/src/show/angle_strip.js';
+import { DEFAULTS_OF_COMPARISON } from '../../app/explorer/src/show/comparison_panel.js';
+import { areNumbersShown } from '../../app/explorer/src/show/numbers_shown.js';
+import {
+  DEFAULTS, addressWith, isOn, keptForNextClip, withOwnDefaults,
+} from '../../app/explorer/src/show/settings.js';
+
+// Returns the settings of a page opened with this address.
+function openedWith(address: string, ownDefaults: Partial<typeof DEFAULTS> = {}): typeof DEFAULTS {
+  const asked = new URLSearchParams(address);
+  return withOwnDefaults({ ...DEFAULTS, ...Object.fromEntries(asked) }, ownDefaults, asked);
+}
+
+const isPanelShown = ({ numbers, style }: typeof DEFAULTS) => (
+  areNumbersShown({ isInClassicLook: style === 'classic', showsNumbers: numbers === 'on' })
+);
+
+test('an address that says nothing about the numbers has them hidden', () => {
+  assert.equal(isOn('numbers'), false);
+  assert.equal(isPanelShown(openedWith('')), false);
+});
+
+test('an address with numbers=on shows them', () => {
+  assert.equal(isPanelShown(openedWith('numbers=on')), true);
+  assert.equal(new URLSearchParams(addressWith({ numbers: 'on' })).get('numbers'), 'on');
+});
+
+test('the classic look has its numbers either way', () => {
+  assert.equal(isPanelShown(openedWith('style=classic')), true);
+  assert.equal(isPanelShown(openedWith('style=classic&numbers=off')), true);
+});
+
+test('the choice goes along to the next clip', () => {
+  for (const numbers of ['on', 'off']) {
+    const kept = new Map(keptForNextClip({ ...DEFAULTS, numbers }, {}));
+    assert.equal(kept.get('numbers'), numbers);
+  }
+});
+
+test('a comparison opens with its panel, unless the address says otherwise, and does not pass it on', () => {
+  assert.equal(isPanelShown(openedWith('', DEFAULTS_OF_COMPARISON)), true);
+  assert.equal(isPanelShown(openedWith('numbers=off', DEFAULTS_OF_COMPARISON)), false);
+  const kept = new Map(keptForNextClip({ ...DEFAULTS, ...DEFAULTS_OF_COMPARISON }, DEFAULTS_OF_COMPARISON));
+  assert.equal(kept.get('numbers'), 'off');
+});
+
+test('without the numbers the angles stand in one column, and in two where they are many', () => {
+  assert.equal(columnsWithoutNumbers(4), 1);
+  assert.equal(columnsWithoutNumbers(9), 2);
+});

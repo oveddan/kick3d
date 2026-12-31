@@ -1,4 +1,5 @@
 // The controls under the stage: play, the timeline, the speed, the switches and the replay angles.
+import { areNumbersShown } from './numbers_shown.js';
 import { byId, element, markPressed, secondsText } from './page_parts.js';
 import type { SwitchButtonName } from './page_parts.js';
 import type { ReplayClock } from './replay_clock.js';
@@ -6,6 +7,7 @@ import type { SceneEvent, ShownAngle, Span } from './scene_model.js';
 import type { DisplayChoice } from './scene_world.js';
 import { changeSetting, setting } from './settings.js';
 import type { StageView } from './stage_view.js';
+import { isClassic } from './theme.js';
 import { entriesOf } from './type_helpers.js';
 import type { ViewName, ViewSwitch } from './view_switch.js';
 
@@ -176,6 +178,9 @@ export class Transport {
     const switches: Record<Exclude<SwitchButtonName, 'sound'>, (isWanted: boolean) => void> = {
       pose: onStage('showsPose'),
       labels: onStage('showsLabels'),
+      numbers: (isWanted) => {
+        byId('panel').hidden = !areNumbersShown({ isInClassicLook: isClassic, showsNumbers: isWanted });
+      },
       names: onStage('showsNames'),
       lines: onStage('showsLines'),
       close: onStage('isCloseUp'),

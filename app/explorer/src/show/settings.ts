@@ -31,6 +31,7 @@ export const DEFAULTS = {
   fly: String(FLIGHT_SECONDS), // seconds a flight between cameras takes; 0 cuts
   pose: 'on', //          the 3D pose on the video
   labels: 'off', //       in the 3D, the text inside the picture: speeds, distance, names
+  numbers: 'off', //      the panel with the numbers and the players, beside the picture
   names: 'off', //        the players' names over them on the stage
   face: 'on', //          the pointer that shows where a player faces
   smooth: 'on', //        the poses smoothed over time, for display only
@@ -56,8 +57,8 @@ export const DEFAULTS = {
 // The names of the settings, which are also the parameters of the page's address.
 export type SettingName = keyof typeof DEFAULTS;
 // Those that are on or off, but for the empty ones, which the page fills in as it opens.
-export type SwitchName = 'video' | 'pose' | 'labels' | 'names' | 'face' | 'smooth' | 'repair' | 'show_weak'
-  | 'blend' | 'footprint' | 'lines' | 'close' | 'no_camera' | 'sound';
+export type SwitchName = 'video' | 'pose' | 'labels' | 'numbers' | 'names' | 'face' | 'smooth' | 'repair'
+  | 'show_weak' | 'blend' | 'footprint' | 'lines' | 'close' | 'no_camera' | 'sound';
 // Those that are a number.
 export type NumberSettingName = 'min_bone' | 'max_bone' | 'longest_bridge' | 'min_views'
   | 'max_fit_share' | 'least_fit_px' | 'max_fit_px';
@@ -68,8 +69,8 @@ type SettingValues = Record<SettingName, string>;
 
 // What goes along when another clip is opened from the menu; the rest belongs to one clip.
 const KEPT_FOR_NEXT_CLIP: readonly SettingName[] = [
-  'style', 'units', 'view', 'fly', 'pose', 'labels', 'names', 'face', 'smooth', 'repair', 'min_bone',
-  'max_bone', 'longest_bridge', 'min_views', 'max_fit_share', 'least_fit_px', 'max_fit_px', 'show_weak', 'blend',
+  'style', 'units', 'view', 'fly', 'pose', 'labels', 'numbers', 'names', 'face', 'smooth', 'repair',
+  'min_bone', 'max_bone', 'longest_bridge', 'min_views', 'max_fit_share', 'least_fit_px', 'max_fit_px', 'show_weak', 'blend',
   'lines', 'unseen', 'footprint', 'no_camera',
 ];
 

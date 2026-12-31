@@ -48,6 +48,13 @@ function cellOf3d(free: number, onPick3d: () => void): HTMLButtonElement[] {
   return [cell];
 }
 
+// Returns how many columns show some pictures largest where the numbers are hidden: they have the whole
+// height of the page then, in a narrow column.
+export function columnsWithoutNumbers(count: number): number {
+  const MOST_IN_ONE_COLUMN = 8;
+  return count <= MOST_IN_ONE_COLUMN ? 1 : 2;
+}
+
 // Fills the row. `onPick` is called with the angle that was clicked, `onHover` with the one the pointer
 // is on, or null, and `onPick3d` when the 3D is wanted. The angles without a camera are left out, unless
 // they are asked for behind "More" or one of them is on the page's address.
@@ -61,11 +68,15 @@ export function showAngles(angles: readonly ShownAngle[], { onPick, onHover, onP
     || angle.key === setting('shot');
   const shown = angles.filter(isShown);
   const columns = columnsFor(shown.length, isScene);
+  const columnsAlone = columnsWithoutNumbers(shown.length);
   const free = isClassic ? 0 : (columns - (shown.length % columns)) % columns;
-  // on the page, as the panel over the pictures leaves room for them
+  // on the page, as the panel over the pictures leaves room for them; show.css takes the second two where
+  // that panel is hidden
   const { style } = document.body;
   style.setProperty('--angle-columns', String(columns));
   style.setProperty('--angle-rows', String(Math.ceil(shown.length / columns)));
+  style.setProperty('--angle-columns-alone', String(columnsAlone));
+  style.setProperty('--angle-rows-alone', String(Math.ceil(shown.length / columnsAlone)));
   const buttons = shown.map((angle) => {
     const state = angle.whyNoPose ? `No pose: ${plainReason(angle.whyNoPose)}` : stateOf(angle);
     const button = element(

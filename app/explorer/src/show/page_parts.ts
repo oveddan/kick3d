@@ -27,6 +27,7 @@ interface PageElements extends Record<`switch-${SwitchButtonName}`, HTMLButtonEl
   'tile-remark': HTMLSpanElement;
   'tile-room': HTMLDivElement;
 
+  'panel': HTMLElement;
   'speeds': HTMLDivElement;
   'chart-title': HTMLDivElement;
   'chart-legend': HTMLSpanElement;
