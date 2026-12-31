@@ -81,10 +81,12 @@ def views(state: dict, cameras: dict) -> list[dict]:
 
 
 def ball(answer: dict) -> dict:
-    """The points, those carried on as "fitted", and the speed after the shot, which is
-    not shown: nothing has checked it."""
+    """The points, those carried on as "fitted", the places that are only drawn, and the speed after the shot,
+    which is not shown: nothing has checked it."""
+    filled = [dict(t=point["t"], xyz=np.round(point["xyz"], 3).tolist()) for point in answer.get("filled", [])]
     after = next((touch["after_ms"] for touch in answer["touches"] if abs(touch["t"]) < 0.1), None)
     return dict(
+        **(dict(filled=filled) if filled else {}),
         points=[dict(t=point["t"], xyz=np.round(point["xyz"], 3).tolist(), kind=point["kind"])
                 for point in answer["ball"] + answer.get("flight", {}).get("points", [])],
         speed_off_foot=dict(
@@ -214,6 +216,7 @@ def leave_out(scene: dict, parts: set[str]) -> None:
         view["fit_px"] = {player: fits for player, fits in view["fit_px"].items() if player in there}
     if "ball" in parts:
         scene["ball"]["points"] = []
+        scene["ball"].pop("filled", None)
 
 
 def say_it_is_ours(motion: dict) -> None:

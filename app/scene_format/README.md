@@ -32,7 +32,7 @@ Metres and seconds. Time 0 is the foot meeting the ball at the shot. Origin at t
 | `video` | `path` from the project folder, `fps`, `width`, `height`, `frames` (how many) |
 | `joint_names` | the 17 joints, in the order of every body |
 | `players` | see below |
-| `ball` | `points`: `t`, `xyz`, `kind` ("measured" or "fitted"). `speed_off_foot`: `metres_per_second`, `verdict` (null: never judged), `show` (whether a page may show it), `why` |
+| `ball` | `points`: `t`, `xyz`, `kind` ("measured" or "fitted"). `filled`, which may be left out: `t` and `xyz` of places in short holes between the points, on the straight way; they are only drawn, and no number may come from them. `speed_off_foot`: `metres_per_second`, `verdict` (null: never judged), `show` (whether a page may show it), `why` |
 | `events` | `name`, `t`, `player` (an `id`, or null) |
 | `views` | see below |
 | `sound_shot` | the shot whose sound goes with the kick: the first one that shows it |

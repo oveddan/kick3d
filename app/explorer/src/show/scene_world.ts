@@ -11,8 +11,8 @@ import type { SceneNumbers } from './kick_numbers.js';
 import type { DistanceLabel, Label, NameLabel, ReadingLabel } from './labels.js';
 import { pageColour } from './page_parts.js';
 import {
-  HEAD, JOINT, ballAtTime, bodyAtTime, isBallDoubtful, isBallFitted, isWholeMove, kickerOf, measuredSpan,
-  nameOf, nearestBallPoint, passerOf, strikeOf, waysByKind, withDoubtfulBalls,
+  HEAD, JOINT, ballAtTime, bodyAtTime, drawnBallPoints, isBallDoubtful, isBallFitted, isWholeMove, kickerOf,
+  measuredSpan, nameOf, nearestBallPoint, passerOf, strikeOf, waysByKind,
 } from './scene_model.js';
 import type {
   BallPoint, Body, DoubtedBallPoint, Joint, Misses, Motion, Player, SceneModel, Span, Strike,
@@ -149,7 +149,7 @@ export class SceneWorld {
     this.colours = coloursOf(model.players);
     this.kickingColour = pageColour('ball');
     this.span = measuredSpan(model);
-    this.ballPoints = withDoubtfulBalls(model.ball?.points ?? [], model.events);
+    this.ballPoints = drawnBallPoints(model);
     this.#makeTracks();
   }
 

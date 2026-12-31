@@ -52,6 +52,13 @@ def scene() -> dict[str, Any]:
         sound_shot=0, quality={})
 
 
+def test_a_filled_place_is_never_at_the_time_of_a_point(scene: dict[str, Any]) -> None:
+    scene["ball"]["filled"] = [dict(t=0.04, xyz=[1.0, 0.0, 0.1])]
+    assert check.problems_with(scene) == []
+    scene["ball"]["filled"][0]["t"] = scene["ball"]["points"][0]["t"]
+    assert check.problems_with(scene) == ["a filled place of the ball is at the time of a point"]
+
+
 def test_right_scene_has_no_problems(scene: dict[str, Any]) -> None:
     assert check.problems_with(scene) == []
 
