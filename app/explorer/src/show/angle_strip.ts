@@ -48,20 +48,31 @@ function cellOf3d(free: number, onPick3d: () => void): HTMLButtonElement[] {
   return [cell];
 }
 
-// Returns how many columns the pictures stand in where the numbers are hidden: as few as let them fill the
-// width of their area and still all fit in its height. All in pixels.
+// How much narrower than the widest possible the pictures may be, as a share, to leave less of the side empty.
+const NARROWER_TO_FILL = 0.15;
+
+// Returns in how many columns the pictures stand where the numbers are hidden, and how wide each is, so that
+// all fit in their area: as wide as they can be, or a little narrower where that leaves less width empty. All
+// in pixels.
 export function columnsToFill(
   { count, width, height, gap }: { count: number; width: number; height: number; gap: number },
-): number {
+): { columns: number; pictureWidth: number } {
   const PICTURE_SHAPE = THUMBNAIL.width / THUMBNAIL.height;
-  const heightIn = (columns: number) => {
+  const choices = Array.from({ length: Math.max(1, count) }, (_, index) => {
+    const columns = index + 1;
     const rows = Math.ceil(count / columns);
-    const pictureWidth = (width - (columns - 1) * gap) / columns;
-    return rows * (pictureWidth / PICTURE_SHAPE) + (rows - 1) * gap;
-  };
-  let columns = 1;
-  while (columns < count && heightIn(columns) > height) columns += 1;
-  return columns;
+    const widthForColumns = (width - (columns - 1) * gap) / columns;
+    const widthForRows = ((height - (rows - 1) * gap) / rows) * PICTURE_SHAPE;
+    const pictureWidth = Math.max(0, Math.min(widthForColumns, widthForRows));
+    return { columns, pictureWidth, emptyWidth: Math.round(width - columns * pictureWidth - (columns - 1) * gap) };
+  });
+  const widest = Math.max(...choices.map(({ pictureWidth }) => pictureWidth));
+  const [{ columns, pictureWidth }] = choices
+    .filter((choice) => choice.pictureWidth >= widest * (1 - NARROWER_TO_FILL))
+    .sort((first, second) => (
+      first.emptyWidth - second.emptyWidth || second.pictureWidth - first.pictureWidth
+    ));
+  return { columns, pictureWidth };
 }
 
 // Keeps the columns for the page without its numbers fitted to the window. show.css uses them only there.
@@ -73,8 +84,9 @@ function keepFilled(count: number): void {
     const { paddingBottom } = getComputedStyle(document.body);
     const height = innerHeight - parseFloat(paddingBottom) - byId('stage').getBoundingClientRect().top;
     const gap = parseFloat(getComputedStyle(angles).columnGap);
-    const columns = columnsToFill({ count, width, height, gap });
+    const { columns, pictureWidth } = columnsToFill({ count, width, height, gap });
     document.body.style.setProperty('--angle-columns-alone', String(columns));
+    document.body.style.setProperty('--angle-width-alone', `${pictureWidth}px`);
   };
   new ResizeObserver(fit).observe(angles); // its width: of the window, and with the numbers or without
   addEventListener('resize', fit); // and the window's height

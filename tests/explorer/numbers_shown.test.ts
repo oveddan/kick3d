@@ -52,14 +52,24 @@ test('a comparison opens with its panel, unless the address says otherwise, and 
   assert.equal(kept.get('numbers'), 'off');
 });
 
-test('without the numbers the angles fill the side, in as few columns as fit its height', () => {
-  const columnsIn = (count: number, width: number, height: number) => (
-    columnsToFill({ count, width, height, gap: 6 })
-  );
-  assert.equal(columnsIn(6, 216, 845), 1); // a narrow window
-  assert.equal(columnsIn(6, 443, 838), 2); // a wide one
-  assert.equal(columnsIn(4, 443, 838), 2);
-  assert.equal(columnsIn(3, 443, 838), 1);
-  assert.equal(columnsIn(12, 443, 400), 3);
-  assert.equal(columnsIn(2, 443, 10), 2); // never more columns than pictures
+const placedIn = (count: number, width: number, height: number) => (
+  columnsToFill({ count, width, height, gap: 6 })
+);
+
+test('without the numbers the angles stay in one column where two would make them much smaller', () => {
+  const { columns, pictureWidth } = placedIn(6, 259, 846); // a window of 1440 by 900
+  assert.equal(columns, 1);
+  assert.equal(Math.round(pictureWidth), 242);
+});
+
+test('they stand in two columns where that fills the side and makes them only a little smaller', () => {
+  const { columns, pictureWidth } = placedIn(6, 443, 838); // a window of 1600 by 900
+  assert.equal(columns, 2);
+  assert.equal(pictureWidth, 218.5);
+});
+
+test('they stand in two columns where they are wider so', () => {
+  const { columns, pictureWidth } = placedIn(6, 600, 700);
+  assert.equal(columns, 2);
+  assert.equal(pictureWidth, 297);
 });

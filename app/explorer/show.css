@@ -284,10 +284,10 @@ body.new-look {
 .new-look #angles i { left: auto; right: 0; top: 0; }
 .new-look #angles .to-3d { aspect-ratio: auto; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: 700 1.5rem/1 var(--display); text-align: center; } .new-look #angles .to-3d:hover { background: var(--raised); }
 
-/* without the panel of numbers the stage is larger where the window's width is what limits it, and the angles fill the side, in as many columns as let them all fit in the height (angle_strip.ts) */
+/* without the panel of numbers the stage is larger where the window's width is what limits it, and the angles have the side, as large as lets them all fit in it (angle_strip.ts) */
 body.new-look:has(#panel[hidden]) { --narrowest-side: 18rem; }
 .new-look:has(#panel[hidden]) #angles {
-  grid-template-columns: repeat(var(--angle-columns-alone, 1), 1fr); align-self: start;
+  grid-template-columns: repeat(var(--angle-columns-alone, 1), var(--angle-width-alone, 1fr)); align-self: start;
 }
 .new-look:has(#panel[hidden]) #angles .to-3d { display: none; }
 
