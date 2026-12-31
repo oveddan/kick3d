@@ -59,6 +59,11 @@ class ToeSupport(TypedDict):
     right: list[int]
 
 
+PlacedFromBall = TypedDict("PlacedFromBall", {"joint": int, "from": float, "to": float})
+"""A joint, by its number, that was not measured from `from` to `to`: it is where it is because the ball he
+played was there. Its support is 0 then."""
+
+
 class Player(TypedDict):
     """One player; times and joints run side by side."""
 
@@ -68,6 +73,7 @@ class Player(TypedDict):
     team: str | None
     shirt_number: int | None
     kicking_foot: Literal["left", "right"] | None
+    kicking_foot_from: NotRequired[Literal["swing and sight lines to the ball"]]  # left out: from the kick itself
     times: list[float]
     joints: list[Body]
     toes: Toes | None
@@ -76,6 +82,7 @@ class Player(TypedDict):
     score: list[list[float | None]] | None  # the pose model's, 0 to 1: the middle of the views
     miss_cm: list[float | None] | None  # the views' joints from the body: the middle of the views
     toe_support: NotRequired[ToeSupport | None]  # may be left out: live runs do
+    placed_from_ball: NotRequired[list[PlacedFromBall]]  # left out if there are none
     verdict: Verdict
     why: list[str]
     doubtful: list[str]

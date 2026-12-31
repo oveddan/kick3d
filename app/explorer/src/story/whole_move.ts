@@ -6,6 +6,7 @@ import type { PlayedScene } from '../live/scene_play.js';
 import { LONGEST_STEP, poseOf, sceneBallAt } from '../live/scene_play.js';
 import type { BallKind } from '../show/ball_kind.js';
 import { kindBetween } from '../show/ball_kind.js';
+import { jointsPlacedFromBall } from '../show/placed_from_ball.js';
 import type { Place } from '../show/space.js';
 import { COLOURS } from './colours.js';
 import { vectorOf } from './motion_math.js';
@@ -85,7 +86,7 @@ export class WholeMove3d extends Group {
     if (!this.visible) return;
     for (const { player, person } of this.people) {
       const joints = poseOf(player, time, this.scene.longestStep);
-      person.show(joints, { thickness: Math.max(0.045, LEAST_PIXELS * metresPerPixel), opacity });
+      person.show(joints, { thickness: Math.max(0.045, LEAST_PIXELS * metresPerPixel), opacity, pale: jointsPlacedFromBall(player, time) });
     }
     for (const lines of Object.values(this.allOfPath)) lines.setOpacity(PATH_AHEAD * opacity);
     const ball = this.ballNowAt(time);

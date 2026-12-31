@@ -97,11 +97,17 @@ def ask(inputs: dict) -> dict:
     return said["event"]
 
 
-def fit(motion: dict, stretch: Any, poses: dict, cameras: dict, start_body: Any, stored: dict) -> dict:
+def fit(motion: dict, stretch: Any, poses: dict, cameras: dict, start_body: Any, stored: dict,
+        touches: list[dict] | None = None) -> dict:
     """The motion with the fitted body in it, `solve_seconds` and `support`: from how many places each joint
-    was seen at each instant, 0 where the body put it there. Raises NotSolved."""
+    was seen at each instant, 0 where the body or the ball put it there. Raises NotSolved.
+
+    touches: where he played the ball, ball_touches.of_passer. `feet_at_ball` then says with which foot, and
+    `placed_from_ball` which joints are where they are because the ball was there."""
     began = time.time()
     even = with_even_times(motion)
+    if touches:
+        even = dict(even, ball_touches=[dict(touch, t=touch["t"] - stretch.middle) for touch in touches])
     event = ask(dict(motion=even, views=views_in_numbers(stretch, poses, cameras, stored),
                      at_contact=long.body_for_json(joints_as_array(start_body))))
     why = [reason for reason in event["why"] if not reason.startswith(FOR_KICKERS_ONLY)]
@@ -109,8 +115,10 @@ def fit(motion: dict, stretch: Any, poses: dict, cameras: dict, start_body: Any,
         raise NotSolved("the fitted body is refused: " + "; ".join(why))
     step = 1 / motion["fps"]
     places = np.round((np.array(motion["times"]) - motion["times"][0]) / step).astype(int)
+    of_ball = dict(feet_at_ball=event["feet_at_ball"], placed_from_ball=[
+        event["placed_from_ball"][place][:JOINTS] for place in places]) if touches else {}
     return dict(
-        motion, joints=[event["joints"][place] for place in places],
+        motion, **of_ball, joints=[event["joints"][place] for place in places],
         support=[[count if count >= VIEWS_TO_MEASURE else 0 for count in event["joint_views"][place]]
                  for place in places],
         verdict="rough" if why else "good", why=why, checks=event["checks"], solver=event["solver"],

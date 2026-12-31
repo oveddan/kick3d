@@ -39,6 +39,7 @@ more than 10 seconds the run goes on without it and says so (`body_solver_failed
 | `body.py` | the jointed body: what can turn, how far, and where its 19 points are |
 | `evidence.py` | reads what each view saw: cameras, clocks, joints and toes in the pictures |
 | `solver.py` | the fit over the whole clip |
+| `ball_touch.py` | which foot played the ball (the one that swings, or passes nearest), and whether the ball has to place it because one view alone sees it |
 | `fit.py` | fits one finished run, as a program |
 | `runs.py`, `prepare_cases.py` | find stored runs and turn each into a test case |
 | `measurements.py`, `measure.py` | score the fit against the live run's own 3D on every case |

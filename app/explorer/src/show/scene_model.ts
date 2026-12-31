@@ -76,6 +76,12 @@ export interface Motion {
 export type Foot = 'left' | 'right';
 export type Verdict = 'good' | 'rough' | 'refused';
 
+// A joint that is where it is, from one time to another, because the ball he played was there. No view
+// measured it (pipeline/body_solver/ball_touch.py).
+export interface PlacedJoint extends Span {
+  readonly joint: number;
+}
+
 // The times and joints are empty for a player the 3D was refused for.
 export interface Player extends Motion {
   readonly id: string;
@@ -84,6 +90,7 @@ export interface Player extends Motion {
   readonly kickingFoot: Foot | null;
   // for each time, in how many views each joint was measured; null where the source does not say
   readonly support: readonly (readonly (number | null)[] | null)[] | null;
+  readonly placedFromBall?: readonly PlacedJoint[]; // left out: none
   readonly verdict: Verdict | null;
   readonly why: readonly string[];
 }
@@ -274,9 +281,10 @@ export function kickerOf(model: SceneModel): Player | null {
     ?? players[0] ?? null;
 }
 
-// Whether a joint is part of a player's kicking leg, below the hip, at a time round the kick.
+// Whether a joint is part of a player's kicking leg, below the hip, at a time round the kick. The passer
+// has a kicking foot too, but that is the foot of his pass.
 export function isKickingLeg(player: Player, time: number, joint: number): boolean {
-  if (!player.kickingFoot || time < STRIKE.start || time > STRIKE.end) return false;
+  if (!player.kickingFoot || player.role === 'passer' || time < STRIKE.start || time > STRIKE.end) return false;
   const { knee, ankle, toe } = LEG_JOINTS[player.kickingFoot];
   return [knee, ankle, toe].includes(joint);
 }

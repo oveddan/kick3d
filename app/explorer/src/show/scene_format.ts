@@ -77,12 +77,15 @@ export interface FilePlayer {
   readonly team: string | null;
   readonly shirt_number: number | null;
   readonly kicking_foot: FileFoot | null;
+  readonly kicking_foot_from?: 'swing and sight lines to the ball'; // left out: from the kick itself
   readonly times: readonly number[]; // empty for a player whose 3D was refused
   readonly joints: readonly FileBody[]; // one for each time
   readonly toes: Readonly<Record<FileFoot, readonly (Place | null)[]>> | null;
   readonly support: readonly (readonly number[])[] | null; // how many views measured each joint
   readonly score: readonly (readonly (number | null)[])[] | null; // the pose model's own, 0 to 1
   readonly miss_cm: readonly (number | null)[] | null;
+  // joints, by number, that are where they are because the ball was there: not measured
+  readonly placed_from_ball?: readonly { readonly joint: number; readonly from: number; readonly to: number }[];
   readonly toe_support?: Readonly<Record<FileFoot, readonly number[]>> | null;
   readonly verdict: FileVerdict;
   readonly why: readonly string[];

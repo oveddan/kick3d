@@ -5,6 +5,7 @@ import type { BodyJoints } from '../live/live_events.js';
 import type { Eye, ToCanvas } from '../live/pitch_3d.js';
 import { meanPlace, range, visibleGround } from '../live/pitch_3d.js';
 import { COCO_BONES, FACE_JOINTS } from '../live/run_model.js';
+import { WEAK_OPACITY } from '../show/placed_from_ball.js';
 import { drawDisc, drawPlacedJoint, thickLine } from './canvas_tools.js';
 import { DARK, GRASS } from './page_kit.js';
 
@@ -26,21 +27,25 @@ export interface Person {
   readonly joints: BodyJoints;
   readonly sure: ReadonlySet<Bone>; // the others are dashed
   readonly placed?: ReadonlySet<number>; // put there by the solver's body: hollow, on a fainter limb
+  readonly faint?: ReadonlySet<number>; // placed by the ball: the limbs to them are faint, as on the page of the scenes
   readonly colour: string;
 }
 // Draws his shadow, the limbs and the head.
 export function drawPerson(drawing: CanvasRenderingContext2D, toCanvas: ToCanvas, focal: number, person: Person, thickness: number): void {
-  const { joints, sure, placed = new Set<number>(), colour } = person;
+  const { joints, sure, placed = new Set<number>(), faint = new Set<number>(), colour } = person;
   const limbs = COCO_BONES.flatMap((bone) => {
     const from = joints[bone[0]];
     const to = joints[bone[1]];
-    return from && to ? [{ from, to, isSure: sure.has(bone), isPlaced: placed.has(bone[0]) || placed.has(bone[1]) }] : [];
+    return from && to ? [{ from, to, isSure: sure.has(bone), isPlaced: placed.has(bone[0]) || placed.has(bone[1]), isFaint: faint.has(bone[0]) || faint.has(bone[1]) }] : [];
   });
   drawShadow(drawing, toCanvas, joints);
-  for (const { from, to, isSure, isPlaced } of limbs) {
+  const strength = drawing.globalAlpha;
+  for (const { from, to, isSure, isPlaced, isFaint } of limbs) {
+    drawing.globalAlpha = isFaint ? strength * WEAK_OPACITY : strength;
     drawing.setLineDash(isSure ? [] : [4 * thickness, 9 * thickness]);
     line(drawing, [toCanvas(from), toCanvas(to)], isPlaced ? `${colour}80` : isSure ? colour : `${colour}aa`, thickLine((isSure ? 7 : 4) * thickness));
   }
+  drawing.globalAlpha = strength;
   drawing.setLineDash([]);
   for (const which of placed) {
     const joint = joints[which];

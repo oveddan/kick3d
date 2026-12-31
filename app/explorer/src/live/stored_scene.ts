@@ -1,6 +1,8 @@
 // The types of the stored scenes that live.html?scene=NAME plays: pipeline/live/out/scenes/NAME.json. Metres and
 // seconds, time 0 at the shot. Only types, like live_events.ts.
 import type { BallKind } from '../show/ball_kind.js';
+import type { FilePlacedJoint } from '../show/placed_from_ball.js';
+import type { PlacedJoint } from '../show/scene_model.js';
 import type { Camera, GroundPlace, Place } from '../show/space.js';
 import type { BodyJoints } from './live_events.js';
 
@@ -26,6 +28,7 @@ export interface ScenePlayer {
   readonly times: readonly number[];
   readonly joints: readonly BodyJoints[];
   readonly track: readonly GroundPlace[];
+  readonly placedFromBall?: readonly PlacedJoint[]; // left out: none
 }
 
 export interface SceneBall {
@@ -34,9 +37,16 @@ export interface SceneBall {
   readonly kind: BallKind;
 }
 
+export interface FormatPlayer {
+  readonly role: string;
+  readonly times: readonly number[];
+  readonly joints: readonly (BodyJoints | null)[];
+  readonly placed_from_ball?: readonly FilePlacedJoint[] | null;
+}
+
 // A scene in the format kick3d-scene (app/scene_format/), as far as live.html reads it.
 export interface FormatScene {
-  readonly players: readonly { readonly role: string; readonly times: readonly number[]; readonly joints: readonly (BodyJoints | null)[] }[];
+  readonly players: readonly FormatPlayer[];
   readonly ball: { readonly points: readonly SceneBall[] };
   readonly events: readonly { readonly name: string; readonly t: number | null }[];
   readonly quality?: { readonly note?: string } | null;

@@ -72,7 +72,10 @@ const NEEDS: Readonly<Partial<Record<string, Needs>>> = {
   whole_ball: { points: orMissing(listOf(having({ time: isNumber, place: isPoint }))) },
   whole_touches: { touches: orMissing(listOf(having({ time: isNumber }))) },
   whole_passer: { time: orMissing(isNumber), why: isReason, scorer_touches: orMissing(listOf(having({ time: isNumber }))) },
-  whole_bodies: { role: orMissing(isText), times: orMissing(isPoint), joints: orMissing(listOf(orNull(isJoints))) },
+  whole_bodies: {
+    role: orMissing(isText), times: orMissing(isPoint), joints: orMissing(listOf(orNull(isJoints))),
+    placed_from_ball: orMissing(listOf(having({ joint: isNumber, from: isNumber, to: isNumber }))),
+  },
   whole_keeper: { address: orMissing(isText), state: orMissing(isText), choice: orMissing(isText), verdict: orMissing(isText), why: isReason },
   whole_scene: { address: orMissing(isText) },
   whole_done: WHOLE_END,
