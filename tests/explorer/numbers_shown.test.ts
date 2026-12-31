@@ -1,7 +1,7 @@
 // When the panel with the numbers is on the page, and how the page's address says so.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { columnsWithoutNumbers } from '../../app/explorer/src/show/angle_strip.js';
+import { columnsToFill } from '../../app/explorer/src/show/angle_strip.js';
 import { DEFAULTS_OF_COMPARISON } from '../../app/explorer/src/show/comparison_panel.js';
 import { areNumbersShown, placeOfWayBack } from '../../app/explorer/src/show/numbers_shown.js';
 import {
@@ -52,7 +52,14 @@ test('a comparison opens with its panel, unless the address says otherwise, and 
   assert.equal(kept.get('numbers'), 'off');
 });
 
-test('without the numbers the angles stand in one column, and in two where they are many', () => {
-  assert.equal(columnsWithoutNumbers(4), 1);
-  assert.equal(columnsWithoutNumbers(9), 2);
+test('without the numbers the angles fill the side, in as few columns as fit its height', () => {
+  const columnsIn = (count: number, width: number, height: number) => (
+    columnsToFill({ count, width, height, gap: 6 })
+  );
+  assert.equal(columnsIn(6, 216, 845), 1); // a narrow window
+  assert.equal(columnsIn(6, 443, 838), 2); // a wide one
+  assert.equal(columnsIn(4, 443, 838), 2);
+  assert.equal(columnsIn(3, 443, 838), 1);
+  assert.equal(columnsIn(12, 443, 400), 3);
+  assert.equal(columnsIn(2, 443, 10), 2); // never more columns than pictures
 });

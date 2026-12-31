@@ -48,11 +48,36 @@ function cellOf3d(free: number, onPick3d: () => void): HTMLButtonElement[] {
   return [cell];
 }
 
-// Returns how many columns show some pictures largest where the numbers are hidden: they have the whole
-// height of the page then, in a narrow column.
-export function columnsWithoutNumbers(count: number): number {
-  const MOST_IN_ONE_COLUMN = 8;
-  return count <= MOST_IN_ONE_COLUMN ? 1 : 2;
+// Returns how many columns the pictures stand in where the numbers are hidden: as few as let them fill the
+// width of their area and still all fit in its height. All in pixels.
+export function columnsToFill(
+  { count, width, height, gap }: { count: number; width: number; height: number; gap: number },
+): number {
+  const PICTURE_SHAPE = THUMBNAIL.width / THUMBNAIL.height;
+  const heightIn = (columns: number) => {
+    const rows = Math.ceil(count / columns);
+    const pictureWidth = (width - (columns - 1) * gap) / columns;
+    return rows * (pictureWidth / PICTURE_SHAPE) + (rows - 1) * gap;
+  };
+  let columns = 1;
+  while (columns < count && heightIn(columns) > height) columns += 1;
+  return columns;
+}
+
+// Keeps the columns for the page without its numbers fitted to the window. show.css uses them only there.
+function keepFilled(count: number): void {
+  const angles = byId('angles');
+  const fit = () => {
+    const { width } = angles.getBoundingClientRect();
+    if (!width) return; // not on the page, as beside the tiles
+    const { paddingBottom } = getComputedStyle(document.body);
+    const height = innerHeight - parseFloat(paddingBottom) - byId('stage').getBoundingClientRect().top;
+    const gap = parseFloat(getComputedStyle(angles).columnGap);
+    const columns = columnsToFill({ count, width, height, gap });
+    document.body.style.setProperty('--angle-columns-alone', String(columns));
+  };
+  new ResizeObserver(fit).observe(angles); // its width: of the window, and with the numbers or without
+  addEventListener('resize', fit); // and the window's height
 }
 
 // Fills the row. `onPick` is called with the angle that was clicked, `onHover` with the one the pointer
@@ -68,15 +93,11 @@ export function showAngles(angles: readonly ShownAngle[], { onPick, onHover, onP
     || angle.key === setting('shot');
   const shown = angles.filter(isShown);
   const columns = columnsFor(shown.length, isScene);
-  const columnsAlone = columnsWithoutNumbers(shown.length);
   const free = isClassic ? 0 : (columns - (shown.length % columns)) % columns;
-  // on the page, as the panel over the pictures leaves room for them; show.css takes the second two where
-  // that panel is hidden
+  // on the page, as the panel over the pictures leaves room for them
   const { style } = document.body;
   style.setProperty('--angle-columns', String(columns));
   style.setProperty('--angle-rows', String(Math.ceil(shown.length / columns)));
-  style.setProperty('--angle-columns-alone', String(columnsAlone));
-  style.setProperty('--angle-rows-alone', String(Math.ceil(shown.length / columnsAlone)));
   const buttons = shown.map((angle) => {
     const state = angle.whyNoPose ? `No pose: ${plainReason(angle.whyNoPose)}` : stateOf(angle);
     const button = element(
@@ -98,6 +119,7 @@ export function showAngles(angles: readonly ShownAngle[], { onPick, onHover, onP
     return button;
   });
   byId('angles').replaceChildren(...buttons, ...cellOf3d(free, onPick3d));
+  if (!isClassic) keepFilled(shown.length);
 }
 
 // Returns the buttons of the angles, each with the key of its angle.
