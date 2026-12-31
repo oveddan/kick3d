@@ -14,12 +14,14 @@ import type {
 } from './live/live_events.js';
 import { KICKER_NOT_FOUND, withoutUnsureJoints } from './live/kicker_found.js';
 import type {
-  BallBeforePass, BallToGoal, CheckedPart, FormatScene, KeeperQuality, ScenePlayer, SceneQuality, StoredScene,
+  BallBeforePass, BallToGoal, CheckedPart, FormatPlayer, FormatScene, KeeperQuality, ScenePlayer, SceneQuality, StoredScene,
 } from './live/stored_scene.js';
 import type {
   WholeBodiesEvent, WholeEndEvent, WholeEvent, WholePasserEvent, WholeSceneEvent, WholeTouch,
 } from './live/whole_events.js';
 import { drawingOn, element } from './show/page_parts.js';
+import { COCO_BONES, FACE_JOINTS, drawDisc, drawPerson, drawPlacedJoint, drawPlayersOfMove, faceOf } from './show/person_drawing.js';
+import { placedJointsIn } from './show/placed_from_ball.js';
 import type { Camera, GroundPlace, NumberList, Pixel, Place } from './show/space.js';
 import { eachAxis, placeFrom } from './show/space.js';
 import { entriesOf, isTruthy, present } from './show/type_helpers.js';
@@ -70,11 +72,6 @@ const LINE_COLOUR = '#dfe5ee';
 const GRASS = '#1f5b36';
 
 // 17 and 18 are the toes, where the run has them.
-const COCO_BONES: readonly Bone[] = [
-  [5, 7], [7, 9], [6, 8], [8, 10], [5, 6], [11, 12], [5, 11], [6, 12], [11, 13], [13, 15], [12, 14], [14, 16], [15, 17], [16, 18],
-];
-const FACE_JOINTS = 5; // the first joints are the nose, the eyes and the ears
-
 // Returns the joints with the two toes behind them.
 const withToes = <Point>(
   joints: readonly (Point | null)[], leftToe: Point | null | undefined, rightToe: Point | null | undefined,
@@ -515,7 +512,7 @@ function wholeOnShow(): PlayedScene | null {
 function showPieces(whole: WholeMove): void {
   if (whole.ball.size < 2) return;
   const { motion } = run;
-  const players = [...whole.bodies.values()].map(({ role = '', times = [], joints = [] }) => playerFrom({ role, times, joints }));
+  const players = [...whole.bodies.values()].map(({ role = '', times = [], joints = [], placed_from_ball }) => playerFrom({ role, times, joints, placed_from_ball }));
   if (motion?.joints && !whole.bodies.has('scorer')) players.push(playerFrom({ role: 'scorer', times: motion.times, joints: motion.joints }));
   const ball = [...whole.ball].sort(([first], [second]) => first - second).map(([t, xyz]) => ({ t, xyz, kind: 'measured' as const }));
   const pieces = played({ players, ball, events: [] }, 'whole move, so far');
@@ -2427,7 +2424,7 @@ function drawMotionPicture(motionView: MotionView): void {
   onVideo.drawImage(picture.near, left, top, edge, edge);
   line(onVideo, footPath.map(toInset), TRAIL_COLOUR, edge / 90);
   skeleton(onVideo, body.map(toInset), COCO_BONES, BODY_COLOUR, edge / 100);
-  for (const joint of placedNow()) drawPlacedJoint(onVideo, toInset(body[joint] ?? null), edge / 45);
+  for (const joint of placedNow()) drawPlacedJoint(onVideo, toInset(body[joint] ?? null), edge / 45, BODY_COLOUR);
   if (ball) drawRing(toInset(ball.centre), ball.radius * scale, edge / 110);
   onVideo.restore();
   onVideo.strokeRect(left, top, edge, edge);
@@ -2659,54 +2656,10 @@ function drawBody(joints: BodyJoints, motion: MotionPose | null): void {
     line(onBody, motion.footPath.map(onCanvas), `${TRAIL_COLOUR}55`, 3 * thickness);
     line(onBody, [...motion.footPath.slice(0, motion.moment + 1), motion.foot].map(onCanvas), TRAIL_COLOUR, 6 * thickness);
   }
-  drawPerson(toCanvas, focal, joints, new Set(motion ? COCO_BONES : sureBones()), BODY_COLOUR, thickness, motion ? placedNow() : new Set());
+  drawPerson(onBody, toCanvas, focal, { joints, sure: new Set(motion ? COCO_BONES : sureBones()), colour: BODY_COLOUR, placed: motion ? placedNow() : new Set() }, thickness);
   if (run.ball?.contact) drawBall(run.ball, toCanvas, motion ? motion.time : 0, focal, thickness);
 }
-function drawDisc(centre: CanvasPoint, radius: number, fill: string): void {
-  onBody.beginPath();
-  onBody.arc(centre[0], centre[1], radius, 0, 7);
-  onBody.fillStyle = fill;
-  onBody.fill();
-}
-function drawPlacedJoint(drawing: CanvasRenderingContext2D, centre: Pixel | CanvasPoint | null, radius: number): void {
-  if (!centre) return;
-  drawing.beginPath();
-  drawing.arc(centre[0], centre[1], radius, 0, 7);
-  drawing.fillStyle = DARK;
-  drawing.fill();
-  drawing.strokeStyle = BODY_COLOUR;
-  drawing.lineWidth = radius * 0.45;
-  drawing.stroke();
-}
 const meanPlace = (places: readonly Place[]): Place => placeFrom((axis) => places.reduce((sum, place) => sum + place[axis], 0) / places.length);
-const faceOf = (joints: BodyJoints) => joints.slice(0, FACE_JOINTS).filter((joint) => joint !== null);
-// Draws his shadow, the limbs (dashed: not sure) and the head.
-// Those in `placed` were put there by the solver's body: hollow, on a fainter limb.
-function drawPerson(
-  toCanvas: ToCanvas, focal: number, joints: BodyJoints, sure: ReadonlySet<Bone>, bodyColour: string, thickness: number, placed: ReadonlySet<number> = new Set(),
-): void {
-  const limbs = COCO_BONES.flatMap((bone) => {
-    const from = joints[bone[0]];
-    const to = joints[bone[1]];
-    return from && to ? [{ from, to, isSure: sure.has(bone), isPlaced: placed.has(bone[0]) || placed.has(bone[1]) }] : [];
-  });
-  for (const { from, to } of limbs) line(onBody, [toCanvas(onGrass(from)), toCanvas(onGrass(to))], `${DARK}70`, 6 * thickness);
-  for (const { from, to, isSure, isPlaced } of limbs) {
-    onBody.setLineDash(isSure ? [] : [4 * thickness, 9 * thickness]);
-    line(onBody, [toCanvas(from), toCanvas(to)], isPlaced ? `${bodyColour}80` : isSure ? bodyColour : `${bodyColour}aa`, (isSure ? 7 : 4) * thickness);
-  }
-  onBody.setLineDash([]);
-  for (const which of placed) {
-    const joint = joints[which];
-    if (which >= FACE_JOINTS && joint) drawPlacedJoint(onBody, toCanvas(joint), 7 * thickness);
-  }
-  const [leftShoulder, rightShoulder] = joints.slice(5, 7);
-  const face = faceOf(joints);
-  if (!face.length) return;
-  const head = toCanvas(meanPlace(face));
-  if (leftShoulder && rightShoulder) line(onBody, [toCanvas(meanPlace([leftShoulder, rightShoulder])), head], bodyColour, 7 * thickness);
-  if (head) drawDisc(head, 0.11 * focal / head[2], bodyColour);
-}
 // Writes a shirt number above a head.
 function drawShirtNumber(toCanvas: ToCanvas, joints: BodyJoints | null, shirtNumber: number | null, textColour: string): void {
   const face = joints ? faceOf(joints) : [];
@@ -2752,7 +2705,7 @@ function drawBall(ball: BallEvent, toCanvas: ToCanvas, time: number, focal: numb
   const ballColour = isSure ? '#ffffff' : '#c3c9d6';
   const dot = (place: Place, metres: number, fill: string) => {
     const point = toCanvas(place);
-    if (point) drawDisc(point, Math.max(metres * focal / point[2], 2), fill);
+    if (point) drawDisc(onBody, point, Math.max(metres * focal / point[2], 2), fill);
   };
   if (flight) {
     const pathTo = (from: number, to: number) => range(0, 24).map((part) => toCanvas(flight.placeAt(from + (to - from) * part / 24)));
@@ -3076,7 +3029,7 @@ function sceneNotes(quality: SceneQuality, about: AboutScene | undefined, player
 }
 
 // Returns a player with his path on the ground: the middle of his hips.
-function playerFrom({ role, times, joints }: { readonly role: string; readonly times: NumberList; readonly joints: readonly (BodyJoints | null)[] }): ScenePlayer {
+function playerFrom({ role, times, joints, placed_from_ball: placed }: FormatPlayer): ScenePlayer {
   const bodies = times.flatMap((time, index) => {
     const body = joints[index];
     const found = body?.filter((joint) => joint !== null) ?? [];
@@ -3085,7 +3038,10 @@ function playerFrom({ role, times, joints }: { readonly role: string; readonly t
     const [forward, sideways] = meanPlace(hips.length ? hips : found);
     return [{ time, body, place: [forward, sideways] as const }];
   });
-  return { role, times: bodies.map(({ time }) => time), joints: bodies.map(({ body }) => body), track: bodies.map(({ place }): GroundPlace => [...place]) };
+  return {
+    role, times: bodies.map(({ time }) => time), joints: bodies.map(({ body }) => body), track: bodies.map(({ place }): GroundPlace => [...place]),
+    placedFromBall: placedJointsIn(placed),
+  };
 }
 // Returns a scene in either format as the page plays it.
 function toStoredScene(scene: StoredScene | FormatScene): StoredScene {
@@ -3263,7 +3219,7 @@ function drawPlayers(shown: PlayedScene): void {
     const point = toCanvas(place);
     if (!point) return;
     const radius = Math.max(metres * focal / point[2], leastRadius);
-    if (!isHollow) { drawDisc(point, radius, discColour); return; }
+    if (!isHollow) { drawDisc(onBody, point, radius, discColour); return; }
     onBody.beginPath();
     onBody.arc(point[0], point[1], radius, 0, 7);
     onBody.strokeStyle = discColour;
@@ -3296,9 +3252,7 @@ function drawPlayers(shown: PlayedScene): void {
     else disc(point.xyz, 0.05, TRAIL_COLOUR, 3.5, true);
   }
   const drawnPlayers = players.map((player) => ({ player, joints: poseOf(player, time, shown.longestStep) }));
-  for (const { player, joints } of drawnPlayers) {
-    if (joints) drawPerson(toCanvas, focal, joints, new Set(COCO_BONES), roleColour(player.role), thickness);
-  }
+  drawPlayersOfMove(onBody, toCanvas, focal, drawnPlayers.map(({ player, joints }) => ({ player, joints, colour: roleColour(player.role) })), time, thickness);
   // after all the bodies, so no body covers a number
   for (const { player, joints } of drawnPlayers) drawShirtNumber(toCanvas, joints, shirtOf(player, shown), roleColour(player.role));
   const ballNow = sceneBallAt(shown, time);

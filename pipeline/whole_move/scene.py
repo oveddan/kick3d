@@ -36,6 +36,7 @@ VIEWS_CHECKED = (
 WIDTH, HEIGHT = 1920, 1080
 # As KICKING_FOOT_BY_ANKLE in app/scene_format/live_run.py, which cannot be imported: live_run is ours here.
 KICKING_FOOT_BY_ANKLE = {"left_ankle": "left", "right_ankle": "right"}
+FOOT_FROM_BALL = "swing and sight lines to the ball"  # how the foot of a pass is known: body_solver/ball_touch.py
 EVENT_NAMES = {"scorer": "touch", "passer": "pass"}
 IN_GOAL = "goal line"  # the event when the ball passes it between the posts, as in the scenes made by hand
 
@@ -47,15 +48,18 @@ def players(bodies: dict, state: dict) -> list[dict]:
     for role, motion in bodies.items():
         times = motion["times"]
         misses = [list(row["miss_cm"].values()) for row in motion.get("rows", [])]
+        placed = motion.get("placed_from_ball")
         made.append(dict(
             id=role, role=role, name=None, team=None, shirt_number=None,
-            kicking_foot=foot if role == "scorer" else None, times=times,
+            kicking_foot=foot if role == "scorer" else motion.get("foot_at_ball"), times=times,
             joints=motion.get("joints", []), toes=None, support=motion.get("support") if times else None,
             score=None,
             miss_cm=[round(float(np.median(known)), 1) if (known := [
                 miss for miss in row if miss is not None]) else None
                      for row in misses] if times else None,
-            verdict=motion["verdict"], why=[str(why) for why in motion["why"] or []], doubtful=[]))
+            verdict=motion["verdict"], why=[str(why) for why in motion["why"] or []], doubtful=[],
+            **(dict(kicking_foot_from=FOOT_FROM_BALL) if motion.get("foot_at_ball") else {}),
+            **(dict(placed_from_ball=placed) if placed else {})))
     return made
 
 

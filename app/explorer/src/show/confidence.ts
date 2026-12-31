@@ -1,16 +1,17 @@
 // The one rule for what is sure enough to be drawn. The video, the tiles and the free 3D all go
 // through it. A field a scene does not have doubts nothing: such a scene is drawn whole.
-//   a joint   needs so many views that measured it
+//   a joint   needs so many views that measured it. One that the ball placed has none, whatever the limit:
+//             it is drawn faint (placed_from_ball.ts), like what the viewer asks to see of the rest
 //   a player  on a video needs a pose close enough to his own 2D joints there, for his size in the
 //             picture (picture_fit.ts)
+import { isPlacedFromBall } from './placed_from_ball.js';
 import { bodyAtTime } from './scene_model.js';
 import type { Joint, Misses, Player, SceneModel } from './scene_model.js';
 import { numberSetting } from './settings.js';
 
-export const WEAK_OPACITY = 0.3; // of what fails the rule, where the viewer asks to see it
-
 // Whether a joint was measured in enough views at an instant.
 function isSupported(player: Player, instant: number, joint: number): boolean {
+  if (isPlacedFromBall(player, player.times[instant], joint)) return false;
   const views = player.support?.[instant]?.[joint];
   return views === undefined || views === null || views >= numberSetting('min_views');
 }

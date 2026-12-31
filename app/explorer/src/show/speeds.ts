@@ -5,6 +5,7 @@ import { sureJoints } from './confidence.js';
 import { valueAt } from './interpolation.js';
 import { lengthOf, middleOf, minus, speedOfJoint, swingRound } from './kick_numbers.js';
 import type { Speeds } from './kick_numbers.js';
+import { isPlacedFromBall } from './placed_from_ball.js';
 import { JOINT, hasMotion, middleValue, withDoubtfulBalls } from './scene_model.js';
 import type { Player, SceneModel, Span } from './scene_model.js';
 import { eachAxis } from './space.js';
@@ -40,9 +41,9 @@ export interface NearestDefender {
   readonly metres: number;
 }
 
-// The swing of the foot that plays a pass.
+// The swing of the foot that plays a pass. It has no peak where the ball placed the foot.
 export interface PassingFoot extends Curve {
-  readonly peak: Peak;
+  readonly peak: Peak | null;
 }
 
 // The start of the ball's flight that is left out of its curve: until when, in seconds, and the highest
@@ -195,7 +196,9 @@ export function during({ times, values, doubts }: Curve, { start, end }: Span): 
 }
 
 // Returns the swing of the foot that plays a pass, or null.
-// It is measured like the kicking foot in kick_numbers.ts.
+// It is measured like the kicking foot in kick_numbers.ts. Where the scene does not say which foot it was,
+// it is the faster one. A speed that rests on an instant at which the ball placed the foot is in doubt, and
+// with one of those near the pass there is no peak: the highest of the others would not be it.
 export function passingFootOf(player: Player, passTime: number): PassingFoot | null {
   const isInReach = (time: number, { before, after }: { before: number; after: number }) => (
     time >= passTime - before && time <= passTime + after
@@ -203,16 +206,29 @@ export function passingFootOf(player: Player, passTime: number): PassingFoot | n
   const instants = [...player.times.keys()]
     .filter((instant) => isInReach(player.times[instant], FOOT_REACH));
   const times = instants.map((instant) => player.times[instant]);
-  const motion = { times, joints: instants.map((instant) => sureJoints(player, instant)) };
-  const feet = [JOINT.leftAnkle, JOINT.rightAnkle].flatMap((ankle) => {
-    const values = speedOfJoint(motion, ankle);
-    const peak = highestOf({ times, values }, (time) => isInReach(time, PEAK_REACH));
-    const doubts = values.map((value) => value !== null && value > FASTEST.foot);
-    return peak ? [{ times, values, doubts, peak }] : [];
+  const isAnklePlaced = (index: number, ankle: number) => (
+    times[index] !== undefined && isPlacedFromBall(player, times[index], ankle)
+  );
+  const ankles = { left: JOINT.leftAnkle, right: JOINT.rightAnkle };
+  const feet = (player.kickingFoot ? [ankles[player.kickingFoot]] : Object.values(ankles)).flatMap((ankle) => {
+    const joints = instants.map((instant, index) => sureJoints(player, instant).map((joint, place) => (
+      place === ankle && isAnklePlaced(index, ankle) ? player.joints[instant][ankle] : joint
+    )));
+    const values = speedOfJoint({ times, joints }, ankle);
+    const highest = highestOf({ times, values }, (time) => isInReach(time, PEAK_REACH));
+    const isPlaced = values.map((_, index) => (
+      [index - 1, index, index + 1].some((near) => isAnklePlaced(near, ankle))
+    ));
+    const doubts = values.map((value, index) => (
+      value !== null && (value > FASTEST.foot || isPlaced[index])
+    ));
+    const hasPeak = !times.some((time, index) => isPlaced[index] && isInReach(time, PEAK_REACH));
+    return highest ? [{ times, joints, values, doubts, highest, hasPeak }] : [];
   });
-  const foot = feet.sort((first, second) => second.peak.value - first.peak.value).at(0);
+  const foot = feet.sort((first, second) => second.highest.value - first.highest.value).at(0);
   if (!foot) return null;
-  return { ...during(foot, swingRound(motion, foot.values, foot.peak.time)), peak: foot.peak };
+  const { highest, hasPeak } = foot;
+  return { ...during(foot, swingRound(foot, foot.values, highest.time)), peak: hasPeak ? highest : null };
 }
 
 // Returns how far a player is from another, along the grass, at the first one's instants.

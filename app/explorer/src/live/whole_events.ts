@@ -1,6 +1,7 @@
 // The types of the events of the whole move, which follow the live run: pipeline/whole_move/README.md, "Events". Only types,
 // like live_events.ts. Every field but `step` may be missing: the page then says less.
 // Metres, and seconds from the shot. A `shot` is the live run's number of the cut.
+import type { FilePlacedJoint } from '../show/placed_from_ball.js';
 import type { Place } from '../show/space.js';
 import type { BodyJoints, Verdict } from './live_events.js';
 
@@ -63,6 +64,7 @@ export interface WholeBodiesEvent extends WholeStamped {
   readonly role?: string;
   readonly times?: readonly number[];
   readonly joints?: readonly (BodyJoints | null)[];
+  readonly placed_from_ball?: readonly FilePlacedJoint[] | null; // where the ball, and no view, says the joint was
 }
 
 // The goalkeeper: chosen, then his body, then whether the scene has him.

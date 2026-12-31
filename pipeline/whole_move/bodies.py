@@ -8,6 +8,7 @@ poses that were kept (kept_ROLE.pkl). At the end one body with limbs of fixed le
 """
 from typing import Any
 
+import ball_touches
 import clip
 import long
 import one_body
@@ -70,16 +71,18 @@ def drop_mixed(motion: dict, stretch: Stretch, poses: dict, cameras: dict) -> di
 
 
 def with_one_body(made: dict, motion: dict, stretch: Stretch, poses: dict, cameras: dict, body: Any,
-                  stored: dict) -> dict:
+                  stored: dict, touches: list[dict] | None = None) -> dict:
     """`made` with the body solver's joints, `solved` true and what it was `before`; or as it is, and why."""
     if not is_wanted():
         return dict(made, solved=False)
     try:
-        fitted = one_body.fit(motion, stretch, poses, cameras, body, stored)
+        fitted = one_body.fit(motion, stretch, poses, cameras, body, stored, touches)
     except one_body.NotSolved as reason:
         print("the triangulated body stays:", reason, flush=True)
         return dict(made, solved=False, not_solved_why=str(reason))
     return dict(long.describe_motion(fitted, stretch, poses, cameras), solved=True,
+                **ball_touches.what_it_placed(
+                    fitted, [seconds + stretch.middle for seconds in motion["times"]], touches),
                 support=fitted["support"], solver=fitted["solver"], solve_seconds=fitted["solve_seconds"],
                 before={name: made[name] for name in KEPT_BEFORE})
 
@@ -122,7 +125,7 @@ def make(player: str) -> dict:
             dropped[shot] = dropped.get(shot, []) + frames
     write_pickle(OUT / ("kept_%s.pkl" % player), kept)
     made = with_one_body(long.describe_motion(motion, stretch, kept, cameras), motion, stretch, kept,
-                         cameras, body, stored)
+                         cameras, body, stored, ball_touches.of_passer(state) if player == "passer" else None)
     made["asked"], made["dropped"] = [start, end], {str(shot): len(set(frames))
                                                     for shot, frames in dropped.items()}
     made["poses"] = {str(shot): sum(start <= seconds_from_shot(shot, frame) <= end
@@ -133,5 +136,6 @@ def make(player: str) -> dict:
          "One 3D body an instant, from all views that see him.",
          workflow=[one_body.WORKFLOW] if made["solved"] else None, role=player,
          **{"from": made["times"][0], "to": made["times"][-1]}, bodies=len(made["times"]),
-         times=made["times"][::every], joints=made["joints"][::every], **told_of_solver(made, every))
+         times=made["times"][::every], joints=made["joints"][::every],
+         placed_from_ball=made.get("placed_from_ball"), **told_of_solver(made, every))
     return made

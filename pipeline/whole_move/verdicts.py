@@ -151,6 +151,8 @@ def judge_man(role: str, made: dict, touch: float) -> None:
         if share > MOST_LEFT_OUT:
             say(role, "rough", "in view %s, %.0f%% of his 2D poses do not fit the other views and are "
                 "left out" % (shot, 100 * share))
+    for why in made.get("placed_why") or []:
+        say(role, "rough", why)
     say(role, "good", "body from %.2f to %.2f s, %.1f cm from the views' joints" % (
         times[0], times[-1], middle_fitted))
 

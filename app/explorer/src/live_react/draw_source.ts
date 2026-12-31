@@ -4,16 +4,28 @@ import type { Crop } from '../live/clip_at_time.js';
 import type { PictureJoints } from '../live/live_events.js';
 import { between, spanOf } from '../live/pitch_3d.js';
 import { COCO_BONES } from '../live/run_model.js';
+import { WEAK_OPACITY } from '../show/placed_from_ball.js';
 import type { Pixel } from '../show/space.js';
 import type { Sheet } from './canvas_tools.js';
 import { drawOutline, drawRing, withoutFace } from './canvas_tools.js';
-import type { Marks } from './source_marks.js';
+import type { MarkedBody, Marks } from './source_marks.js';
 import { HD } from './page_kit.js';
 
 // Returns how thick a body is drawn: thinner where he is small, so that he does not become a blot.
 function limbWidth(joints: PictureJoints, scale: number): number {
   const down = joints.flatMap((joint) => (joint ? [joint[1]] : []));
   return down.length ? between(1.4, spanOf(down) * scale / 45, 3) : 3;
+}
+// Draws a body at its places on the sheet: the limbs to joints that the ball placed faint, and the others over them.
+function drawBody(drawing: CanvasRenderingContext2D, { colour, faint = new Set() }: MarkedBody, places: readonly (Pixel | null)[], width: number): void {
+  const faintBones = COCO_BONES.filter((bone) => bone.some((joint) => faint.has(joint)));
+  if (faintBones.length) {
+    const ends = new Set(faintBones.flat());
+    drawing.globalAlpha = WEAK_OPACITY;
+    skeleton(drawing, places.map((point, joint) => (ends.has(joint) ? point : null)), faintBones, colour, width);
+    drawing.globalAlpha = 1;
+  }
+  skeleton(drawing, places.map((point, joint) => (faint.has(joint) ? null : point)), COCO_BONES, colour, width);
 }
 export interface PictureShown { readonly picture: CanvasImageSource; readonly pictureWidth: number } // in its own pixels
 const GREYED = 'grayscale(1) brightness(.6)';
@@ -28,7 +40,7 @@ export function drawSource({ drawing, width, height }: Sheet, { picture, picture
   drawing.drawImage(picture, left * perPixel, top * perPixel, across * perPixel, down * perPixel, 0, 0, width, height);
   drawing.filter = 'none';
   const place = (point: Pixel | null): Pixel | null => point && [(point[0] + 0.5 - left) * scale, (point[1] + 0.5 - top) * scale];
-  for (const { joints, colour } of bodies) skeleton(drawing, withoutFace(joints).map(place), COCO_BONES, colour, limbWidth(joints, scale));
+  for (const body of bodies) drawBody(drawing, body, withoutFace(body.joints).map(place), limbWidth(body.joints, scale));
   if (outline) drawOutline(drawing, outline.map(([across, down]) => place([across - 0.5, down - 0.5])), 3);
   else if (ball) drawRing(drawing, place(ball.centre), Math.max(4, ball.radius * scale), 3.5);
 }

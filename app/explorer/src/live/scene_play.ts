@@ -2,13 +2,14 @@
 // Nothing is worked out here, and where nothing was measured there is nothing.
 import type { BallKind } from '../show/ball_kind.js';
 import { kindBetween } from '../show/ball_kind.js';
+import { placedJointsIn } from '../show/placed_from_ball.js';
 import type { GroundPlace, NumberList, Place } from '../show/space.js';
 import { eachAxis } from '../show/space.js';
 import { present } from '../show/type_helpers.js';
 import type { BodyJoints } from './live_events.js';
 import { CLOCK_ROUNDING, meanPlace, middleOf, mix, range, spanOf } from './pitch_3d.js';
 import type { Run } from './run_model.js';
-import type { FormatScene, ScenePlayer, StoredScene } from './stored_scene.js';
+import type { FormatPlayer, FormatScene, ScenePlayer, StoredScene } from './stored_scene.js';
 
 export const LONGEST_STEP = 0.05; // seconds: points further apart are a gap, and nothing is drawn in it
 export type LookName = 'whole' | 'ball' | 'kick';
@@ -94,7 +95,7 @@ export const SCENE_LOOKS: Readonly<Record<LookName, SceneLook>> = {
   },
 };
 // Returns a player with his path on the ground: the middle of his hips.
-export function playerFrom({ role, times, joints }: { readonly role: string; readonly times: NumberList; readonly joints: readonly (BodyJoints | null)[] }): ScenePlayer {
+export function playerFrom({ role, times, joints, placed_from_ball: placed }: FormatPlayer): ScenePlayer {
   const bodies = times.flatMap((time, index) => {
     const body = joints[index];
     const found = body?.filter((joint) => joint !== null) ?? [];
@@ -103,7 +104,10 @@ export function playerFrom({ role, times, joints }: { readonly role: string; rea
     const [forward, sideways] = meanPlace(hips.length ? hips : found);
     return [{ time, body, place: [forward, sideways] as const }];
   });
-  return { role, times: bodies.map(({ time }) => time), joints: bodies.map(({ body }) => body), track: bodies.map(({ place }): GroundPlace => [...place]) };
+  return {
+    role, times: bodies.map(({ time }) => time), joints: bodies.map(({ body }) => body), track: bodies.map(({ place }): GroundPlace => [...place]),
+    placedFromBall: placedJointsIn(placed),
+  };
 }
 // Returns a scene in either format as the page plays it.
 export function toStoredScene(scene: StoredScene | FormatScene): StoredScene {
@@ -145,7 +149,7 @@ const LONGEST_STEP_SO_FAR = 0.15; // the bodies of a move that is not finished c
 export function wholeMoveOf({ whole, motion }: Run): PlayedScene | null {
   if (whole?.scene) return played(whole.scene);
   if (!whole || whole.ball.size < 2) return null;
-  const players = [...whole.bodies.values()].map(({ role = '', times = [], joints = [] }) => playerFrom({ role, times, joints }));
+  const players = [...whole.bodies.values()].map(({ role = '', times = [], joints = [], placed_from_ball }) => playerFrom({ role, times, joints, placed_from_ball }));
   if (motion?.joints && !whole.bodies.has('scorer')) players.push(playerFrom({ role: 'scorer', times: motion.times, joints: motion.joints }));
   const ball = [...whole.ball].sort(([first], [second]) => first - second).map(([t, xyz]) => ({ t, xyz, kind: 'measured' as const }));
   return played({ players, ball, events: [] }, LONGEST_STEP_SO_FAR);

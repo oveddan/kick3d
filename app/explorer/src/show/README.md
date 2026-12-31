@@ -65,7 +65,9 @@ Example: `show.html?run=run4-pulisic&view=tiles&shots=0,7,8&t=-0.4&speed=0.25`
   a marker flies into that camera, like a click on its picture.
 
 - `min_views` and the `fit` limits are one rule, in `confidence.ts`, for the video, the tiles and the 3D. Where a
-  scene does not say how many views saw a joint, or how far a pose is off, nothing is hidden.
+  scene does not say how many views saw a joint, or how far a pose is off, nothing is hidden. A joint that the
+  ball placed (`placed_from_ball` in the scene) was measured by no view: its limbs are drawn faint, with any limit
+  and on the live page too (`placed_from_ball.ts`).
 
 - The repair (`body_repair.ts`) checks every player against himself: his usual bone lengths, and how fast a
   body can move. It also fills holes no longer than `longest_bridge`. Hips or shoulders that are too wide for longer
@@ -76,7 +78,8 @@ Example: `show.html?run=run4-pulisic&view=tiles&shots=0,7,8&t=-0.4&speed=0.25`
   speeds, `story.ts` picks the two or three that are shown, `story_chart.ts` draws them. Speeds are the slope of a
   line fitted to the measured positions over 0.2 s (`RUN_WINDOW`; a hand over 0.1 s), never the poses as they are
   smoothed and repaired for display, not across a hole or an event of the ball, and without the joints that fail
-  `min_views`. A run is the middle of the hips along the grass. The foot is the ankle, as in the panel.
+  `min_views`. A run is the middle of the hips along the grass. The foot is the ankle, as in the panel. The speed
+  of a passing foot that the ball placed is drawn as in doubt, and no peak is named.
 - The 3D of a single kick lasts under a second of seven, so the chart shows that stretch alone. The thin line
   under it is the whole clip: its marked part is the kick, exactly under the chart, its ends are the rest, each at a
   scale of its own (`time_scale.ts`).

@@ -7,7 +7,7 @@ import {
   drawBall, drawBallTrack, drawCameraStand, drawFootPath, drawFootprint, drawGrass,
   drawPitchLines, drawPlayer, drawShadow,
 } from './drawing.js';
-import { WEAK_OPACITY } from './confidence.js';
+import { WEAK_OPACITY } from './placed_from_ball.js';
 import { lengthOf, minus } from './kick_numbers.js';
 import type { Angle, SeenMoment } from './scene_model.js';
 import type { DrawnPlayer, SceneWorld, ThingsToDraw } from './scene_world.js';
