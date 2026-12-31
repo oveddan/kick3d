@@ -224,7 +224,9 @@ PICTURES_OF_ONE_ANSWER = 2
 # kick3d-contact-exact looks once more at the picture it named. If it sees that the ball has left the
 # boot by then, the contact was earlier: it is asked again with only the pictures before that one.
 BALL_IS_GONE = "gone"
-LOOKS_BACK = 2  # at most, a shot
+USUAL_LOOKS_BACK = 2
+# So often at most, a shot. 0: never, the first answer counts.
+LOOKS_BACK = int(os.environ.get("KICK3D_CONTACT_LOOKS_BACK") or USUAL_LOOKS_BACK)
 FEWEST_PICTURES_FOR_CONTACT = 24  # as many as its last sheet shows
 HEIGHTS_RUN_IN_A_PICTURE = 0.2  # of his own: 9 meters a second, 25 pictures a second
 SECONDS_FOR_OTHER_ANSWERS = 8  # once one ask has found a contact
@@ -918,6 +920,8 @@ class KickChain:
     body_job: the search for the one body at contact, once it has begun.
     without_result: which of "motion" and "ball" did not come out; None until both were tried.
     exact_asked_at: {shot: when its exact contact was asked for}, while the answer is awaited.
+    shots_looking_back: those whose contact is asked for again in the pictures before the first
+    answer, once for each such request under way.
     late_shots: left out because that answer took too long.
     without_kicker: the shots in whose box ViTPose saw no player. No 3D is made from them.
     """
@@ -946,6 +950,7 @@ class KickChain:
         self.without_result: list[str] | None = None
         self.cutoff_seconds = cutoff_seconds
         self.exact_asked_at: dict[ShotNumber, float] = {}
+        self.shots_looking_back: list[ShotNumber] = []
         self.late_shots: list[ShotNumber] = []
         self.without_kicker: set[ShotNumber] = set()
 
@@ -1208,7 +1213,7 @@ class KickChain:
         """The contact frame in the stretch round `coarse`. words: what the kick looks like.
 
         If the ball has left the boot in the picture named, only those before it are looked at again.
-        Without an answer there, or with one about another player, the first one stays.
+        Without an answer there, or with one about another player, the one before stays.
         `looked_back_from`: the frames that were too late.
         """
         pictures_around = self.workflows.ask(
@@ -1223,7 +1228,14 @@ class KickChain:
                 dict(frames=pictures[:count], numbers=numbers[:count], words=words or ""),
                 asked_definitions)
 
-        return contact_with_ball_at_boot(ask_about_first, numbers)
+        def look_back(count: int) -> Contact:
+            self.shots_looking_back.append(shot)
+            try:
+                return ask_about_first(count)
+            finally:
+                self.shots_looking_back.remove(shot)
+
+        return contact_with_ball_at_boot(ask_about_first(len(numbers)), look_back, numbers)
 
     def ask_contact_often(self, shot: ShotNumber, description: str | None, coarse: FrameNumber,
                           asked_definitions: AskedDefinitions) -> Contact:
@@ -2136,8 +2148,13 @@ class PerShotKickChain(EarlyKickChain):
 
     # ---- the last shots
     def may_stop_waiting(self, waiting: list[ShotNumber], ready_views: list[ShotNumber]) -> bool:
-        """Whether nothing has finished for SECONDS_AFTER_THE_OTHERS and enough views are ready."""
-        if len(waiting) != self.count_of_waiting:
+        """Whether nothing has finished for SECONDS_AFTER_THE_OTHERS and enough views are ready.
+
+        While a shot looks back for its contact the time does not run: it is late by design, and has
+        its camera and joints still to come.
+        """
+        if (len(waiting) != self.count_of_waiting
+                or any(shot in waiting for shot in list(self.shots_looking_back))):
             self.count_of_waiting, self.last_finished_at = len(waiting), seconds_since_start()
         quiet_for = seconds_since_start() - self.last_finished_at
         return (len(ready_views) >= VIEWS_WITHOUT_STRAGGLERS
@@ -2210,20 +2227,23 @@ def has_contact(job: Future) -> bool:
     return job.exception() is None and job.result()["frame"] is not None
 
 
-def contact_with_ball_at_boot(ask_about_first: Callable[[int], Contact],
+def contact_with_ball_at_boot(contact: Contact, look_back: Callable[[int], Contact],
                               numbers: list[FrameNumber]) -> Contact:
-    """The contact in these pictures; where the ball is gone already, one from the pictures before.
+    """This contact; where the ball is gone already, one from the pictures before.
 
-    ask_about_first: asks for the contact in the first so many of the pictures.
+    contact: the answer about all pictures. look_back: asks about only the first so many of them.
+    numbers: the frames of the pictures.
     """
-    contact = ask_about_first(len(numbers))
     refused: list[FrameNumber] = []
     while (contact["frame"] is not None and contact.get("ball") == BALL_IS_GONE
            and len(refused) < LOOKS_BACK):
         count = numbers.index(contact["frame"])
         if count < FEWEST_PICTURES_FOR_CONTACT:
             break
-        before = ask_about_first(count)
+        try:
+            before = look_back(count)
+        except Exception:  # noqa: BLE001
+            break  # the calls of the run say what failed. There is an answer already
         if before["frame"] is None or not can_be_same_player(before, contact):
             break
         refused.append(contact["frame"])
@@ -2239,7 +2259,7 @@ def can_be_same_player(before: Contact, after: Contact) -> bool:
 
     x_before, y_before, height_before = middle_and_height(before["kicker_box"])
     x_after, y_after, height_after = middle_and_height(after["kicker_box"])
-    moved = math.hypot(x_after - x_before, y_after - y_before) / max(height_before, height_after)
+    moved = math.hypot(x_after - x_before, y_after - y_before) / max(height_before, height_after, 1)
     return moved <= 1 + HEIGHTS_RUN_IN_A_PICTURE * (after["frame"] - before["frame"])
 
 
@@ -2344,6 +2364,7 @@ def write_settings(events: Events, arguments: argparse.Namespace) -> None:
                  pose_name=VITPOSE_NAME if VITPOSE_DRAWS else POSE_NAME,
                  **(dict(second_opinion=POSE_NAME) if SECOND_OPINION_ON else {}),
                  **(dict(contact_asks=CONTACT_ASKS) if CONTACT_ASKS > 1 else {}),
+                 **(dict(contact_looks_back=LOOKS_BACK) if LOOKS_BACK != USUAL_LOOKS_BACK else {}),
                  **(dict(contact_by_views=True) if CONTACT_BY_VIEWS else {}),
                  **(dict(ball_at_both_feet=True) if BALL_AT_BOTH_FEET else {}),
                  **(dict(ball_in_step=True) if BALL_IN_STEP else {}),

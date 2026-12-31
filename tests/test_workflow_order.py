@@ -786,7 +786,8 @@ def test_where_the_ball_is_gone_the_pictures_before_are_looked_at(
         return dict(frame=None if place is None else 1000 + place, ball=ball,
                     kicker_box=[400, 400, 600, 450])
 
-    contact = runner.contact_with_ball_at_boot(ask_about_first, list(range(1000, 1100)))
+    contact = runner.contact_with_ball_at_boot(ask_about_first(100), ask_about_first,
+                                               list(range(1000, 1100)))
     assert counts == asked_for
     assert contact["frame"] == (None if frame is None else 1000 + frame)
     assert contact.get("looked_back_from") == (refused and [1000 + place for place in refused])
@@ -800,9 +801,77 @@ def test_a_look_back_does_not_change_the_player(
     after = dict(frame=1060, ball="gone", kicker_box=[400, 400, 600, 450])
     before = dict(frame=1060 - pictures_between, ball="at the boot",
                   kicker_box=[400, left, 600, left + 50])
-    answers = iter([after, before])
-    contact = runner.contact_with_ball_at_boot(lambda _: next(answers), list(range(1000, 1100)))
+    contact = runner.contact_with_ball_at_boot(after, lambda _: before, list(range(1000, 1100)))
     assert contact["frame"] == (before if is_same else after)["frame"]
+
+
+def test_a_look_back_that_fails_loses_nothing() -> None:
+    """The first answer stays."""
+    def fails(_: int) -> Any:
+        raise RuntimeError("no")
+
+    first = dict(frame=1060, ball="gone", kicker_box=[400, 400, 600, 450])
+    assert runner.contact_with_ball_at_boot(first, fails, list(range(1000, 1100))) == first
+
+
+class LooksBack:
+    """In place of the exact contact: in shot 1 the ball is gone at 140, and at the boot at 130."""
+
+    def __init__(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        self.shots_asked: list[int] = []
+        self.may_answer = threading.Event()
+        monkeypatch.setattr(FakeWorkflows, "answer_contact_frames", self.frames)
+        monkeypatch.setattr(FakeWorkflows, "answer_kick3d_contact_exact", self.exact)
+
+    def frames(self, shot: int, _: Any) -> Any:
+        """Eighty pictures."""
+        return dict(pictures=list(range(80)), numbers=list(range(100 * shot, 100 * shot + 80)))
+
+    def exact(self, shot: int, inputs: Any) -> Any:
+        """The second answer about shot 1 waits for `may_answer`."""
+        if len(inputs["numbers"]) < 80:
+            self.shots_asked.append(shot)
+            assert self.may_answer.wait(LONGEST_WAIT)
+            place, ball = 30, "at the boot"
+        else:
+            place, ball = 40, "gone" if shot == 1 else "at the boot"
+        return dict(frame=100 * shot + place, confidence=1, kicker_box=[shot, 0, shot + 1, 1],
+                    why=None, ball=ball)
+
+
+@pytest.mark.parametrize("looks_back, frame", [(0, 140), (2, 130)])
+@pytest.mark.parametrize("chain_class", [runner.KickChain, runner.EarlyKickChain,
+                                         runner.PerShotKickChain])
+def test_looking_back_can_be_switched_off(tmp_path: Path, chain_class: Any, looks_back: int,
+                                          frame: int, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Then no second request is sent, and the first answer counts."""
+    contacts = LooksBack(monkeypatch)
+    contacts.may_answer.set()
+    monkeypatch.setattr(runner, "LOOKS_BACK", looks_back)
+    run = RunInBackground(tmp_path / "run", chain_class, [])
+    run.job.result(LONGEST_WAIT)
+    assert contacts.shots_asked == ([1] if looks_back else [])
+    assert {event["shot"]: event["frame"] for event in run.events("contact")}[1] == frame
+
+
+def test_a_shot_that_looks_back_is_waited_for(tmp_path: Path,
+                                              monkeypatch: pytest.MonkeyPatch) -> None:
+    """Longer than a straggler. The time begins anew when it has its contact."""
+    monkeypatch.setattr(runner, "SECONDS_AFTER_THE_OTHERS", 0.6)
+    monkeypatch.setattr(runner, "VIEWS_WITHOUT_STRAGGLERS", 2)
+    contacts = LooksBack(monkeypatch)
+    late_camera = ("contact-to-camera", 1)
+    run = RunInBackground(tmp_path / "run", runner.PerShotKickChain, [late_camera])
+    RunInBackground.wait_until(lambda: contacts.shots_asked)
+    time.sleep(1.5)
+    assert not run.job.done() and run.chain.late_shots == []
+    contacts.may_answer.set()
+    run.wait_until_asked(*late_camera)
+    time.sleep(0.2)
+    run.release[late_camera].set()
+    run.job.result(LONGEST_WAIT)
+    assert run.chain.late_shots == [] and 1 in run.chain.used_shots()
+    assert run.chain.shots_looking_back == []
 
 
 @pytest.mark.parametrize("chain_class", [runner.KickChain, runner.EarlyKickChain,
