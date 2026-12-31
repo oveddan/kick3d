@@ -638,15 +638,15 @@ def numbered_places(views: list[ViewEvidence]) -> list[int]:
 # The ball -----------------------------------------------------------------------------------------
 
 def sights_at(problem: Problem, fit: Fit, place: Numbers) -> Sights:
-    """How far from a place the lines of sight through both ankles pass, in every picture."""
+    """Where both ankles are in every picture, seen from a place on the pitch, in metres there."""
     pictures, ankles = problem.pictures, list(body.ANKLES)
     rows, joints = np.arange(len(fit.order))[:, None], fit.order[:, ankles]
     here = np.broadcast_to(place, (len(rows), 1, 3))
     scale = np.concatenate([cameras.pixels_per_metre(here[:len(cameras.focal), 0])
                             for cameras in pictures.cameras])
-    apart = np.linalg.norm(pictures.pixels[rows, joints] - project(pictures, here), axis=-1)
+    apart = pictures.pixels[rows, joints] - project(pictures, here)
     return Sights(pictures.view, pictures.place + fit.whole.lateness[pictures.view],
-                  apart / scale[:, None], pictures.confidence[rows, joints])
+                  apart / scale[:, None, None], pictures.confidence[rows, joints])
 
 
 def with_feet_at_ball(problem: Problem, fit: Fit, touches: list[Touch], views: list[ViewEvidence],
@@ -674,6 +674,8 @@ def with_feet_at_ball(problem: Problem, fit: Fit, touches: list[Touch], views: l
         leg = [body.KNEE_POINTS[foot], *ends]
         from_ball[:, leg] |= np.linalg.norm(after[:, leg] - before[:, leg], axis=-1) > MOVED
         from_ball[instant, ends] = True
+    for number in needed:
+        feet[number].is_placed = True
     return tried, feet, from_ball
 
 

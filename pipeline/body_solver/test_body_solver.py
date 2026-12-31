@@ -179,7 +179,7 @@ class TestBallTouch(unittest.TestCase):
         without = solver.solve(self.views, TIMES, self.start)
         solved = solver.solve(self.views, TIMES, self.start, [self.touch])
         played = solved.feet_at_ball[0]
-        self.assertEqual((played.foot, played.views, played.is_measured), (1, 1, False))
+        self.assertEqual((played.foot, played.views, played.is_measured, played.is_placed), (1, 1, False, True))
         apart = solved.points[TOUCH, RIGHT_FOOT].mean(0) - self.touch.place
         self.assertLess(np.linalg.norm(apart), solver.BALL_TO_FOOT + solver.OUT_OF_REACH)
         self.assertLess(self.off(solved), self.off(without))
@@ -204,6 +204,18 @@ class TestBallTouch(unittest.TestCase):
         self.assertFalse(solved.from_ball.any())
         np.testing.assert_array_equal(solved.points, without.points)
 
+    def test_a_touch_after_the_last_instant_places_nothing(self) -> None:
+        """The body stops one instant before it: the foot is named, and not said to be placed."""
+        self.guess_the_leg()
+        views = made_up_views(self.truth)
+        for view, guessed in zip(views, self.views):
+            view.pixels, view.confidence = guessed.pixels, guessed.confidence
+        without = solver.solve(views, TIMES[:TOUCH], self.start[:TOUCH])
+        solved = solver.solve(views, TIMES[:TOUCH], self.start[:TOUCH], [self.touch])
+        self.assertFalse(solved.from_ball.any())
+        self.assertFalse(any(played and played.is_placed for played in solved.feet_at_ball))
+        np.testing.assert_array_equal(solved.points, without.points)
+
     def test_a_header_is_nobodys_foot(self) -> None:
         """The ball at his head."""
         self.guess_the_leg()
@@ -217,13 +229,18 @@ class TestFootAtBall(unittest.TestCase):
     """ball_touch.py: left and right ankle in the pictures of a touch."""
 
     @staticmethod
-    def said(misses: list, confidence: list) -> ball_touch.FootAtBall | None:
-        """One row a view: how far its lines pass from the ball, three pictures long."""
+    def said(misses: list, confidence: list, speeds: list | None = None,
+             seconds: tuple = (-0.08, -0.06, -0.04, -0.02, 0, 0.02, 0.04)) -> ball_touch.FootAtBall | None:
+        """One row a view, left and right: how far the ankle is from the ball at the touch, and how fast it
+        moves along the picture, up to the touch. seconds: of the pictures, from the touch."""
+        step, taken = 1 / 50, np.array(seconds, float)
+        views, count = len(misses), len(taken)
+        moved = np.minimum(taken, 0)[None, :, None] * np.array(speeds or [[0, 0]] * views, float)[:, None]
+        aside = np.repeat(np.array(misses, float)[:, None], count, 1)
         sights = ball_touch.Sights(
-            np.repeat(np.arange(len(misses)), 3), np.tile([9.0, 10, 11], len(misses)),
-            np.repeat(np.array(misses, float), 3, 0), np.repeat(np.array(confidence, float), 3, 0))
-        return ball_touch.foot_at_ball(ball_touch.Touch(10.0, np.zeros(3)), sights,
-                                       list(range(len(misses))), STEP)
+            np.repeat(np.arange(views), count), np.tile(10 + taken / step, views),
+            np.stack([moved, aside], -1).reshape(-1, 2, 2), np.repeat(np.array(confidence, float), count, 0))
+        return ball_touch.foot_at_ball(ball_touch.Touch(10.0, np.zeros(3)), sights, list(range(views)), step)
 
     def test_the_nearer_foot(self) -> None:
         self.assertEqual(self.said([[0.4, 0.1]], [[0.9, 0.9]]).foot, 1)
@@ -242,6 +259,39 @@ class TestFootAtBall(unittest.TestCase):
 
     def test_a_sure_view_speaks_against_it(self) -> None:
         self.assertIsNone(self.said([[0.4, 0.1], [0.7, 0.8]], [[0.9, 0.9], [0.9, 0.9]]))
+
+    def test_the_swinging_foot(self) -> None:
+        """Both lines pass near the ball: the foot that moves plays it."""
+        self.assertEqual(self.said([[0.08, 0.05]], [[0.9, 0.9]], [[1, 10]]).foot, 1)
+        self.assertEqual(self.said([[0.08, 0.05]], [[0.9, 0.9]], [[10, 1]]).foot, 0)
+
+    def test_a_swinging_foot_need_not_have_arrived(self) -> None:
+        """The pictures stop a little before the touch; the standing foot is as near."""
+        self.assertEqual(self.said([[0.33, 0.34]], [[0.9, 0.9]], [[1, 7]], (-0.06, -0.04, -0.02)).foot, 1)
+
+    def test_a_swinging_foot_far_from_the_ball(self) -> None:
+        self.assertIsNone(self.said([[0.9, 0.7]], [[0.9, 0.9]], [[1, 10]]))
+
+    def test_the_signs_contradict_each_other(self) -> None:
+        """One foot swings, the other is clearly nearer."""
+        self.assertIsNone(self.said([[0.05, 0.4]], [[0.9, 0.9]], [[1, 10]]))
+
+    def test_two_views_have_different_feet_swinging(self) -> None:
+        self.assertIsNone(self.said([[0.4, 0.1], [0.4, 0.1]], [[0.9, 0.9]] * 2, [[1, 10], [10, 1]]))
+
+    def test_the_nearer_foot_before_the_touch_may_be_the_standing_one(self) -> None:
+        self.assertIsNone(self.said([[0.4, 0.1]], [[0.9, 0.9]], None, (-0.06, -0.04, -0.02)))
+
+    def test_the_other_foot_is_not_seen(self) -> None:
+        """It may be the one that swings, too blurred to be found."""
+        self.assertIsNone(self.said([[0.4, 0.1]], [[0.2, 0.9]]))
+
+    def test_a_joint_wrong_in_one_picture_is_no_swing(self) -> None:
+        """The left ankle put on the right one, once."""
+        from_ball = np.zeros((5, 2, 2))
+        from_ball[2, 0] = [0.6, 0]
+        sights = ball_touch.Sights(np.zeros(5, int), np.arange(6.0, 11), from_ball, np.full((5, 2), 0.9))
+        self.assertEqual(ball_touch.swinging_feet(sights, (sights.instant - 10) / 50), set())
 
 
 class TestOwnChecks(unittest.TestCase):

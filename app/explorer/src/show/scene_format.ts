@@ -77,7 +77,7 @@ export interface FilePlayer {
   readonly team: string | null;
   readonly shirt_number: number | null;
   readonly kicking_foot: FileFoot | null;
-  readonly kicking_foot_from?: 'sight lines to the ball'; // left out: from the kick itself
+  readonly kicking_foot_from?: 'swing and sight lines to the ball'; // left out: from the kick itself
   readonly times: readonly number[]; // empty for a player whose 3D was refused
   readonly joints: readonly FileBody[]; // one for each time
   readonly toes: Readonly<Record<FileFoot, readonly (Place | null)[]>> | null;

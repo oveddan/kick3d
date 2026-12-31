@@ -85,7 +85,7 @@ def ball_fields(solved: Solved, motion: dict[str, Any]) -> dict[str, Any]:
     return dict(placed_from_ball=solved.from_ball.tolist(), feet_at_ball=[
         None if played is None else dict(
             foot=("left", "right")[played.foot], miss_m=round(played.miss, 3), views=played.views,
-            placed_from_ball=not played.is_measured) for played in solved.feet_at_ball])
+            placed_from_ball=played.is_placed) for played in solved.feet_at_ball])
 
 
 def body_fields(solved: Solved, motion: dict[str, Any]) -> dict[str, Any]:

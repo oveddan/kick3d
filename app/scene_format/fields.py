@@ -73,7 +73,7 @@ class Player(TypedDict):
     team: str | None
     shirt_number: int | None
     kicking_foot: Literal["left", "right"] | None
-    kicking_foot_from: NotRequired[Literal["sight lines to the ball"]]  # left out: from the kick itself
+    kicking_foot_from: NotRequired[Literal["swing and sight lines to the ball"]]  # left out: from the kick itself
     times: list[float]
     joints: list[Body]
     toes: Toes | None

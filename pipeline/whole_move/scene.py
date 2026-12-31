@@ -36,7 +36,7 @@ VIEWS_CHECKED = (
 WIDTH, HEIGHT = 1920, 1080
 # As KICKING_FOOT_BY_ANKLE in app/scene_format/live_run.py, which cannot be imported: live_run is ours here.
 KICKING_FOOT_BY_ANKLE = {"left_ankle": "left", "right_ankle": "right"}
-FOOT_FROM_BALL = "sight lines to the ball"  # how the foot of a pass is known: body_solver/ball_touch.py
+FOOT_FROM_BALL = "swing and sight lines to the ball"  # how the foot of a pass is known: body_solver/ball_touch.py
 EVENT_NAMES = {"scorer": "touch", "passer": "pass"}
 IN_GOAL = "goal line"  # the event when the ball passes it between the posts, as in the scenes made by hand
 
