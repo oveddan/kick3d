@@ -8,8 +8,8 @@ import type {
 } from './scene_format.js';
 import { JOINT, footNamedIn, momentsFrom } from './scene_model.js';
 import type {
-  Angle, Ball, Comparison, Fits, Joint, Moment, Origin, PictureExample, PictureJoints, PlacedJoint, Player, SceneEvent,
-  SceneModel,
+  Angle, Ball, BallPoint, Comparison, Fits, Joint, Moment, Origin, PictureExample, PictureJoints, PlacedJoint, Player,
+  SceneEvent, SceneModel,
 } from './scene_model.js';
 import type { Camera, NumberList, Place } from './space.js';
 import { TRUST, plainReasons, trustOf } from './verdict_words.js';
@@ -274,11 +274,17 @@ function ballOf(
     if (!isPlace(position)) refuse(`${path}xyz`, 'should be [x, y, z]');
     return { time: needed(point, 't', 'number', path), position, ...(point.kind === 'fitted' && { kind: 'fitted' as const }) };
   });
+  const filled = (ball.filled ?? []).map((point, index): BallPoint => {
+    const path = `ball.filled[${index}].`;
+    if (!isPlace(point.xyz)) refuse(`${path}xyz`, 'should be [x, y, z]');
+    return { time: needed(point, 't', 'number', path), position: point.xyz, kind: 'fitted' };
+  });
   const give = quality?.launch?.give_ms ?? null; // the plus or minus, in m/s
   const speedOffFoot = { ...speedOffFootOf(ball.speed_off_foot), give };
   if (speedOffFoot.value === null) gaps.push('ball speed');
   return {
     points: points.sort((first, second) => first.time - second.time),
+    ...(filled.length && { filled }),
     speedOffFoot,
     placeTrust: trustOf(ball.speed_off_foot?.verdict),
     why: speedOffFoot.details,

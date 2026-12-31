@@ -36,6 +36,10 @@ export function withoutLooseEnds(model: SceneModel): SceneModel {
   return {
     ...model,
     players: model.players.map((player) => playerUntil(player, end)),
-    ball: model.ball && { ...model.ball, points: model.ball.points.filter(({ time }) => time <= end) },
+    ball: model.ball && {
+      ...model.ball,
+      points: model.ball.points.filter(({ time }) => time <= end),
+      ...(model.ball.filled && { filled: model.ball.filled.filter(({ time }) => time <= end) }),
+    },
   };
 }

@@ -205,7 +205,10 @@ def problems_with_header(scene: Scene) -> list[str]:
         "ball points are not in order of time":
             is_rising([point["t"] for point in scene["ball"]["points"]]),
         "a ball point has not 3 numbers":
-            all(len(point["xyz"]) == 3 for point in scene["ball"]["points"]),
+            all(len(point["xyz"]) == 3 for point in [*scene["ball"]["points"], *scene["ball"].get("filled", [])]),
+        "a filled place of the ball is at the time of a point":
+            not {point["t"] for point in scene["ball"].get("filled", [])}
+            & {point["t"] for point in scene["ball"]["points"]},
         "a ball speed is to be shown but there is none":
             scene["ball"]["speed_off_foot"]["metres_per_second"] is not None
             or not scene["ball"]["speed_off_foot"]["show"],
