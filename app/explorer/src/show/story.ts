@@ -32,6 +32,7 @@ export interface StoryCurve extends Curve {
   readonly isMain?: boolean;
   readonly isThin?: boolean;
   readonly isDashed?: boolean;
+  readonly breaksAtHoles?: boolean; // no faint line goes across a stretch without positions
 }
 
 // A peak, and what may be drawn at it.
@@ -101,10 +102,10 @@ function joined(...parts: (Curve | null | undefined)[]): Curve {
   }), { times: [], values: [], doubts: [] });
 }
 
-// Returns the span of the play: from the delivery to the scorer, where there is one, to the ball over the line.
-function playOf(model: SceneModel): Span {
-  const last = Math.max(...model.events.map(({ time }) => time));
-  return { start: deliveryOf(model)?.time ?? -Infinity, end: last > 0 ? last : Infinity };
+// Returns when the play is over: at the last event after the shot, where there is one.
+function endOfPlay({ events }: SceneModel): number {
+  const last = Math.max(...events.map(({ time }) => time));
+  return last > 0 ? last : Infinity;
 }
 
 // Returns why the ball's curve starts late, or ''.
@@ -133,10 +134,8 @@ export class Stories {
     this.numbers = numbers;
     this.runners = runners;
     this.colours = coloursOf(model.players);
-    const { start, end } = playOf(model);
-    this.playEnd = end;
-    const ball = ballSpeedOf(model);
-    this.ball = { ...during(ball, { start, end }), leftOut: ball.leftOut };
+    this.playEnd = endOfPlay(model);
+    this.ball = ballSpeedOf(model);
     this.kicker = this.#runnerOf(kickerOf(model)?.id);
     const delivery = deliveryOf(model);
     this.passer = this.#runnerOf(passerOf(model)?.id);
@@ -171,9 +170,10 @@ export class Stories {
     return { name: titleOf(player), colour: this.#colourOf(player), ...curve, ...more };
   }
 
+  // Wherever the ball was measured, before the delivery to the scorer and after the goal too.
   // The path's speed is not the checked one off the foot, and says so.
   #ballCurve(): StoryCurve {
-    return { name: 'Ball along its path', colour: BALL_COLOUR, ...this.ball };
+    return { name: 'Ball along its path', colour: BALL_COLOUR, breaksAtHoles: true, ...this.ball };
   }
 
   #footCurve(foot: Curve | null, name = 'Foot'): StoryCurve | null {

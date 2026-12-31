@@ -48,6 +48,50 @@ function cellOf3d(free: number, onPick3d: () => void): HTMLButtonElement[] {
   return [cell];
 }
 
+// How much narrower than the widest possible the pictures may be, as a share, to leave less of the side empty.
+const NARROWER_TO_FILL = 0.15;
+
+// Returns in how many columns the pictures stand where the numbers are hidden, and how wide each is, so that
+// all fit in their area: as wide as they can be, or a little narrower where that leaves less width empty. All
+// in pixels.
+export function columnsToFill(
+  { count, width, height, gap }: { count: number; width: number; height: number; gap: number },
+): { columns: number; pictureWidth: number } {
+  const PICTURE_SHAPE = THUMBNAIL.width / THUMBNAIL.height;
+  const choices = Array.from({ length: Math.max(1, count) }, (_, index) => {
+    const columns = index + 1;
+    const rows = Math.ceil(count / columns);
+    const widthForColumns = (width - (columns - 1) * gap) / columns;
+    const widthForRows = ((height - (rows - 1) * gap) / rows) * PICTURE_SHAPE;
+    const pictureWidth = Math.max(0, Math.min(widthForColumns, widthForRows));
+    return { columns, pictureWidth, emptyWidth: Math.round(width - columns * pictureWidth - (columns - 1) * gap) };
+  });
+  const widest = Math.max(...choices.map(({ pictureWidth }) => pictureWidth));
+  const [{ columns, pictureWidth }] = choices
+    .filter((choice) => choice.pictureWidth >= widest * (1 - NARROWER_TO_FILL))
+    .sort((first, second) => (
+      first.emptyWidth - second.emptyWidth || second.pictureWidth - first.pictureWidth
+    ));
+  return { columns, pictureWidth };
+}
+
+// Keeps the columns for the page without its numbers fitted to the window. show.css uses them only there.
+function keepFilled(count: number): void {
+  const angles = byId('angles');
+  const fit = () => {
+    const { width } = angles.getBoundingClientRect();
+    if (!width) return; // not on the page, as beside the tiles
+    const { paddingBottom } = getComputedStyle(document.body);
+    const height = innerHeight - parseFloat(paddingBottom) - byId('stage').getBoundingClientRect().top;
+    const gap = parseFloat(getComputedStyle(angles).columnGap);
+    const { columns, pictureWidth } = columnsToFill({ count, width, height, gap });
+    document.body.style.setProperty('--angle-columns-alone', String(columns));
+    document.body.style.setProperty('--angle-width-alone', `${pictureWidth}px`);
+  };
+  new ResizeObserver(fit).observe(angles); // its width: of the window, and with the numbers or without
+  addEventListener('resize', fit); // and the window's height
+}
+
 // Fills the row. `onPick` is called with the angle that was clicked, `onHover` with the one the pointer
 // is on, or null, and `onPick3d` when the 3D is wanted. The angles without a camera are left out, unless
 // they are asked for behind "More" or one of them is on the page's address.
@@ -87,6 +131,7 @@ export function showAngles(angles: readonly ShownAngle[], { onPick, onHover, onP
     return button;
   });
   byId('angles').replaceChildren(...buttons, ...cellOf3d(free, onPick3d));
+  if (!isClassic) keepFilled(shown.length);
 }
 
 // Returns the buttons of the angles, each with the key of its angle.

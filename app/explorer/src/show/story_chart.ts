@@ -5,6 +5,7 @@
 //
 // The 3D of a single kick is a small part of the clip. The chart is then of the kick alone, and under it
 // lies a thin line with the whole clip, on which the kick's part is marked, exactly under the chart.
+import { joinsOf } from './curve_joins.js';
 import { nameEvents } from './event_names.js';
 import type { NamedGroup } from './event_names.js';
 import { readingAt } from './kick_numbers.js';
@@ -27,7 +28,6 @@ const BAR_REMS = 0.55; // the room for the line with the whole clip, under a kic
 const ROW_HEIGHT = 1.35; // of the events' row, in sizes of their names
 const NAME_ROOM_REMS = 0.9; // beside the name of an event, both sides together
 const GROUP_REMS = 2.6; // events nearer to one another than this share one name
-const LONGEST_JOIN = 0.25; // seconds between two parts of a curve that a faint line joins
 const STRIP_REMS = 5; // lower than this, there is no room for curves
 const EVENT_REMS = 1; // the size of the events' names
 const CALLOUT_REMS = 1.1; // and of the values at the peaks; both as in show.css
@@ -301,19 +301,10 @@ export class StoryChart {
       + `<path class="curve doubtful" stroke="${curve.colour}" d="${lineOf(doubtful)}"/>`;
   }
 
-  // Returns the short lines over the holes in a curve, each two points: where the ball is touched, no speed
-  // can be measured across the touch.
-  #joinsOf({ times, values, doubts }: Curve): Pixel[][] {
+  // Returns the short lines between the parts of a curve, each two points.
+  #joinsOf(curve: StoryCurve): Pixel[][] {
     const { x, y } = this.#drawnScale;
-    const sure = times.flatMap((time, index) => {
-      const value = values[index];
-      return value !== null && !doubts[index] ? [{ time, value, index }] : [];
-    });
-    return sure.slice(1).flatMap((next, index) => {
-      const last = sure[index];
-      const isHole = next.index > last.index + 1 && next.time - last.time <= LONGEST_JOIN;
-      return isHole ? [[last, next].map(({ time, value }): Pixel => [x(time), y(value)])] : [];
-    });
+    return joinsOf(curve).map((ends) => ends.map(({ time, value }): Pixel => [x(time), y(value)]));
   }
 
   // Returns the marks at the peaks, and the values beside them on plates that hide the

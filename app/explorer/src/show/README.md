@@ -11,7 +11,7 @@ page up as you want it, then copy the address.
 | `run` | name of a stored run | none |
 | `style` | `new`, `classic`: the look; `classic` is the page as it was before the chart over the whole clip. `look=classic` does the same. The switch is under More | `new` |
 | `units` | `mph`, `metric`: the unit of every speed on the page; `metric` is m/s, with km/h beside it where there is room. The scenes and runs are in m/s either way | `mph` |
-| `player` | whose own curves the chart shows, by his id in the scene, such as `scorer`, `passer`, `keeper`, `defender-1`; a click on him, his name or his row does the same | those of the whole move |
+| `player` | whose own curves the chart shows, by his id in the scene, such as `scorer`, `passer`, `keeper`, `defender-1`; a click on him, his name or, with `numbers=on`, his row does the same | those of the whole move |
 | `view` | `single`, `tiles`, `3d` | `single` |
 | `shot` | the main shot, by its number in the video | the first with a pose |
 | `shots` | the shots shown as tiles, by their numbers in the video, such as `0,7,8` | all usable ones |
@@ -23,6 +23,7 @@ page up as you want it, then copy the address.
 | `fly` | seconds the camera takes from one angle to another, or into and out of the 3D; `0` cuts | `0.4` |
 | `pose` | `on`, `off` | `on` |
 | `labels` | `on`, `off`: in the 3D, the text inside the picture: the speeds of the foot and the ball, the distance to the nearest defender, the cameras' names and, with `names=on`, the players' names. A video keeps its own either way | `off` |
+| `numbers` | `on`, `off`: the panel with the numbers, the table of players and "About these numbers", beside the picture. The classic look always has it, and a comparison opens with it | `off` |
 | `names` | `on`, `off`: in a whole move, the players' names over them on the video and, with `labels=on`, in the 3D. The switch is under More | `off` |
 | `face` | `on`, `off`: a short pointer from the head to where the player faces, from his ears and nose | `on` |
 | `smooth` | `on`, `off`: the poses smoothed over 0.16 s, for display only; the numbers never use it | `on` |
@@ -89,10 +90,12 @@ Example: `show.html?run=run4-pulisic&view=tiles&shots=0,7,8&t=-0.4&speed=0.25`
 - The table of players is in one order in every scene, and scrolls where it is longer than its room.
 - The foot has a curve only while it swings at the ball, from its slowest moment before the peak to its slowest one
   after (`swingRound`). Before that it runs, and in a stride it is about twice as fast as the body.
-- The ball's curve runs from the delivery to the scorer, where there is one, to the goal. Right after the shot it is left out for as
+- The ball's curve runs over the whole move, from the first place the ball was measured to the last, and breaks
+  where it was not seen. Right after the shot it is left out for as
   long as it reads more than the checked speed off the shot allows (its own plus or minus, at least 1 m/s); "About
   these numbers" says for how long and what it read. A pale band as high as the plus or minus goes from the shot to
-  where the curve starts. A faint line joins two parts across a touch.
+  where the curve starts. A faint line joins two parts across a touch, never across
+  a hole (`curve_joins.ts`).
 - What no body can do is dotted: a run above 10.5 m/s, or one that changes by more than 25 m/s in a second. The
   limits are at the top of `speeds.ts`. No such stretch counts for a top speed.
 - One number, one source. A player's top speed on the chart is the one of his row. "Ball" is the speed off the

@@ -1,12 +1,12 @@
 // The page of a comparison: several bodies of one man, drawn as they are stored. It opens on them from
-// above, with their names, and has large captions where other scenes have speeds.
+// above, with their names, and with its panel, which has large captions where other scenes have speeds.
 import { byId, element } from './page_parts.js';
 import { useTitleInMenu } from './run_menu.js';
 import type { Comparison } from './scene_model.js';
 import { useOwnDefaults } from './settings.js';
 
 export const DEFAULTS_OF_COMPARISON = {
-  view: '3d', look: 'above', labels: 'on', names: 'on', smooth: 'off', repair: 'off',
+  view: '3d', look: 'above', labels: 'on', numbers: 'on', names: 'on', smooth: 'off', repair: 'off',
 };
 
 // Sets the page up for a comparison. To be called before anything asks for a setting of the 3D.
