@@ -259,7 +259,7 @@ class WholeMove:
         """The scorer in one view, from what the live run found in that view alone."""
         self.live.wait_for(
             lambda: self.joints_in(shot) or self.live.last("body3d"), self.stopped)
-        if self.joints_in(shot):
+        if (self.joints_in(shot) or {}).get("xy"):
             self.live.keep(folder / "live_events.jsonl")
             self.step("shirt", folder=folder)
             cameras.result()

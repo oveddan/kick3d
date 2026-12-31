@@ -84,7 +84,8 @@ def make_state(run_file: Path, video: Path) -> dict[str, Any]:
             left_out[shot] = "it begins too shortly before the shot"
     chosen: list[int] = []
     candidates = [shot for shot in cameras if shot not in left_out]
-    has_joints = {event["shot"] for event in events if event["step"] == "joints"}
+    # without `xy` the live run has seen that the kicker is not where it looked
+    has_joints = {event["shot"] for event in events if event["step"] == "joints" and event.get("xy")}
     second_chance = [shot for shot, why in left_out.items() if why == NOT_FOUND and shot in has_joints]
 
     def in_order(shots: list[int]) -> list[int]:
