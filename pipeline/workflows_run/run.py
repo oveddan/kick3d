@@ -36,13 +36,12 @@ import math
 import os
 import queue
 import re
-import statistics
 import sys
 import tempfile
 import threading
 import time
 import traceback
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
 from pathlib import Path
 from types import ModuleType
@@ -84,6 +83,7 @@ class Contact(TypedDict):
     confidence: float | None
     why: str | None
     kicker_box: list[float] | None  # top, left, bottom, right in thousandths of the picture
+    ball: str | None  # where it is in that picture: "at the boot", "gone", "not yet" or "not seen"
     boxes_seen: dict[str, Any]  # every box Gemini gave: {six_frames, contact_frame}, [frame, box] each
 
 
@@ -162,10 +162,13 @@ POSE_ASKED_FOR = os.environ.get("KICK3D_POSE") or "vitpose"
 POSES = ("vitpose", "rfdetr", "ours")
 VITPOSE_DRAWS = POSE_ASKED_FOR == "vitpose"
 
-# Below this median confidence of his 17 joints ViTPose, which draws somebody in any box, was looking at
-# no player: the kicker was not found. In 627 skeletons of stored runs the one drawn on empty grass had
-# 0.04 and the next lowest 0.56. The page has the same number: src/live/kicker_found.ts.
+# ViTPose draws somebody in any box. It saw a player if it is this sure of the surest few of his joints:
+# not of most of them, or a real kicker who is cut off by the edge would not count. Its fifth surest
+# joint of 17 had 0.41 or more in every box measured on a kicker, and 0.23 or less in 152 of 156 on
+# empty grass (the other 4 were beside a player or on a line). The page has the same numbers:
+# app/explorer/src/live/kicker_found.ts.
 LEAST_CONFIDENCE_OF_KICKER = 0.3
+SUREST_JOINTS = 5
 KICKER_NOT_FOUND = "kicker not found"
 
 REQUESTS_AT_ONCE = 64
@@ -218,6 +221,12 @@ WORDS_ABOUT_THE_GOAL = (
     " that is not it.")
 SECONDS_LATER = 0.8  # the stretch of the last ask: a rough frame at a cross is before the shot
 PICTURES_OF_ONE_ANSWER = 2
+# kick3d-contact-exact looks once more at the picture it named. If it sees that the ball has left the
+# boot by then, the contact was earlier: it is asked again with only the pictures before that one.
+BALL_IS_GONE = "gone"
+LOOKS_BACK = 2  # at most, a shot
+FEWEST_PICTURES_FOR_CONTACT = 24  # as many as its last sheet shows
+HEIGHTS_RUN_IN_A_PICTURE = 0.2  # of his own: 9 meters a second, 25 pictures a second
 SECONDS_FOR_OTHER_ANSWERS = 8  # once one ask has found a contact
 # A contact frame that disagrees with the other views is moved to the picture that fits them.
 CONTACT_BY_VIEWS = os.environ.get("KICK3D_CONTACT_BY_VIEWS") == "1"
@@ -503,8 +512,8 @@ def which_model(shots: Iterable[ShotNumber], shots_of_vitpose: set[ShotNumber], 
 
 def is_kicker(person: Answer) -> bool:
     """Whether ViTPose was sure enough of these joints for them to be a player's."""
-    confidences = person.get("conf")
-    return not confidences or statistics.median(confidences) >= LEAST_CONFIDENCE_OF_KICKER
+    surest = sorted(person.get("conf") or [], reverse=True)[:SUREST_JOINTS]
+    return not surest or surest[-1] >= LEAST_CONFIDENCE_OF_KICKER
 
 
 def box_in_pixels(kicker_box: list[float]) -> list[float]:
@@ -1177,8 +1186,8 @@ class KickChain:
             coarse=coarse,
             # top, left, bottom, right in thousandths of the whole picture
             kicker_box=contact["kicker_box"])
-        if contact.get("boxes_seen"):
-            fields["boxes_seen"] = contact["boxes_seen"]
+        fields.update({name: contact[name] for name in ("ball", "boxes_seen", "looked_back_from")
+                       if contact.get(name)})
         self.events.write("contact", asked_definitions, exact, shot=shot, **fields)
         if contact["frame"] is not None:
             self.write_trace(shot, contact, coarse)
@@ -1196,15 +1205,25 @@ class KickChain:
 
     def ask_contact_once(self, shot: ShotNumber, words: str | None, coarse: FrameNumber,
                          asked_definitions: AskedDefinitions) -> Contact:
-        """The contact frame in the stretch round `coarse`. words: what the kick looks like."""
+        """The contact frame in the stretch round `coarse`. words: what the kick looks like.
+
+        If the ball has left the boot in the picture named, only those before it are looked at again.
+        Without an answer there, or with one about another player, the first one stays.
+        `looked_back_from`: the frames that were too late.
+        """
         pictures_around = self.workflows.ask(
             "contact-frames", dict(path=self.video, shot=self.shots[shot], coarse=coarse),
             asked_definitions)
         self.exact_asked_at.setdefault(shot, seconds_since_start())
-        return self.workflows.ask(
-            "kick3d-contact-exact",
-            dict(frames=pictures_around["pictures"], numbers=pictures_around["numbers"],
-                 words=words or ""), asked_definitions)
+        pictures, numbers = pictures_around["pictures"], pictures_around["numbers"]
+
+        def ask_about_first(count: int) -> Contact:
+            return self.workflows.ask(
+                "kick3d-contact-exact",
+                dict(frames=pictures[:count], numbers=numbers[:count], words=words or ""),
+                asked_definitions)
+
+        return contact_with_ball_at_boot(ask_about_first, numbers)
 
     def ask_contact_often(self, shot: ShotNumber, description: str | None, coarse: FrameNumber,
                           asked_definitions: AskedDefinitions) -> Contact:
@@ -2189,6 +2208,39 @@ class PerShotKickChain(EarlyKickChain):
 def has_contact(job: Future) -> bool:
     """Whether this finished ask found a contact."""
     return job.exception() is None and job.result()["frame"] is not None
+
+
+def contact_with_ball_at_boot(ask_about_first: Callable[[int], Contact],
+                              numbers: list[FrameNumber]) -> Contact:
+    """The contact in these pictures; where the ball is gone already, one from the pictures before.
+
+    ask_about_first: asks for the contact in the first so many of the pictures.
+    """
+    contact = ask_about_first(len(numbers))
+    refused: list[FrameNumber] = []
+    while (contact["frame"] is not None and contact.get("ball") == BALL_IS_GONE
+           and len(refused) < LOOKS_BACK):
+        count = numbers.index(contact["frame"])
+        if count < FEWEST_PICTURES_FOR_CONTACT:
+            break
+        before = ask_about_first(count)
+        if before["frame"] is None or not can_be_same_player(before, contact):
+            break
+        refused.append(contact["frame"])
+        contact = before
+    return dict(contact, looked_back_from=refused) if refused else contact
+
+
+def can_be_same_player(before: Contact, after: Contact) -> bool:
+    """Whether a player can get from one box to the other in the pictures between them."""
+    def middle_and_height(box: list[float]) -> tuple[float, float, float]:
+        top, left, bottom, right = box  # 0..1000 of a picture that is 16:9
+        return (left + right) / 2 * 16 / 9, (top + bottom) / 2, bottom - top
+
+    x_before, y_before, height_before = middle_and_height(before["kicker_box"])
+    x_after, y_after, height_after = middle_and_height(after["kicker_box"])
+    moved = math.hypot(x_after - x_before, y_after - y_before) / max(height_before, height_after)
+    return moved <= 1 + HEIGHTS_RUN_IN_A_PICTURE * (after["frame"] - before["frame"])
 
 
 def earliest_contact(found: list[Contact]) -> Contact:

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { RunEvent } from '../../app/explorer/src/live/run_model.js';
 import { stepFacts } from '../../app/explorer/src/live/facts.js';
-import { isKickerFound, KICKER_NOT_FOUND, LEAST_CONFIDENCE_OF_KICKER } from '../../app/explorer/src/live/kicker_found.js';
+import { isKickerFound, KICKER_NOT_FOUND, LEAST_CONFIDENCE_OF_KICKER, SUREST_JOINTS } from '../../app/explorer/src/live/kicker_found.js';
 import { applyEvent } from '../../app/explorer/src/live/run_events.js';
 import { countOf } from '../../app/explorer/src/live/run_facts.js';
 import { freshRun } from '../../app/explorer/src/live/run_model.js';
@@ -28,11 +28,14 @@ function runWithOneKicker(unsureJoints: object) {
   return events.reduce((run, event) => applyEvent(run, event, 0), freshRun());
 }
 
-test('the middle one of the confidences decides', () => {
+// the same numbers as in tests/test_workflow_order.py
+test('the fifth surest joint decides', () => {
+  assert.deepEqual([LEAST_CONFIDENCE_OF_KICKER, SUREST_JOINTS], [0.3, 5]);
   assert.equal(isKickerFound({ conf: seventeen(LEAST_CONFIDENCE_OF_KICKER) }), true);
   assert.equal(isKickerFound({ conf: seventeen(LEAST_CONFIDENCE_OF_KICKER - 0.01) }), false);
-  assert.equal(isKickerFound({ conf: [0.9, 0.9, 0.1, 0.1, 0.1] }), false);
-  assert.equal(isKickerFound({ conf: [0.1, 0.5] }), true);
+  // cut off by the edge of the picture: only his legs are sure
+  assert.equal(isKickerFound({ conf: [...Array.from({ length: 11 }, () => 0.1), 0.75, 0.8, 0.85, 0.85, 0.89, 0.8] }), true);
+  assert.equal(isKickerFound({ conf: [...Array.from({ length: 13 }, () => 0.1), 0.9, 0.9, 0.9, 0.9] }), false);
 });
 
 test('joints without a confidence are taken as they are', () => {

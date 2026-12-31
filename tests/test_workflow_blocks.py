@@ -464,17 +464,23 @@ def test_exact_contact_goes_from_tiles_to_a_picture_and_a_box() -> None:
                  search_answer=tile_named(12), last_answer=tile_named(15),
                  # the large picture is the upper 4/5 of what was asked about, and shows the right
                  # half of the frame from a quarter down to three quarters
-                 kicker_answer=json.dumps(dict(box=[400, 200, 600, 400])),
+                 kicker_answer=json.dumps(dict(ball="gone", box=[400, 200, 600, 400])),
                  window=[500, 250, 500, 500])
     six_frames = [[100, None], [109, None], [118, [200, 200, 800, 400]],
                   [128, [200, 400, 800, 600]], [137, None], [146, None]]
     kicker_box = [500, 600, 625, 700]
     assert_same(run_one_row(block, **given),
-                dict(frame=123, confidence=0.8, kicker_box=kicker_box, why=None,
+                dict(frame=123, confidence=0.8, kicker_box=kicker_box, why=None, ball="gone",
                      boxes_seen=dict(six_frames=six_frames, contact_frame=[123, kicker_box])))
+    # Gemini's other ways to say it; and nobody found in the six frames, which costs nothing
+    for change in (dict(kicker_answer='{"box_2d": [400, 200, 600, 400]}'),
+                   dict(kicker_answer='[{"box_2d": [400, 200, 600, 400]}, {"box_2d": [1, 1, 9, 9]}]'),
+                   dict(kicker_answer='{"box": [null, [400, 200, 600, 400], [1, 1, 9, 9]]}'),
+                   dict(boxes_answer="{}")):
+        answer = run_one_row(block, **dict(given, **change))
+        assert (answer["frame"], answer["kicker_box"]) == (123, kicker_box)
 
     failures = (
-        (dict(boxes_answer="{}"), "the kicker was not found"),
         (dict(search_answer=tile_named(None)), "no contact seen in the stretch"),
         (dict(last_answer=tile_named(None)), "no contact seen in the consecutive frames"),
         # the boxes of the frames on both sides are there, and still none is made up from them
@@ -508,6 +514,8 @@ def test_the_kicker_is_asked_about_on_the_contact_frame_itself(place: int) -> No
     around = [min(max(place + away, 0), 46) for away in (-2, -1, 1, 2)]
     assert [answer["picture"][850, 160 + 320 * tile, 0] for tile in range(4)] == [
         5 * shade for shade in around]
+    namespace["_named_place"] = lambda *_: (None, 0.8, "no contact")
+    assert namespace["run_kicker"](None, frames, boxes, "", "", "")["picture"] is None
     left, top, width, height = answer["window"]
     assert left >= 0 and top >= 0 and left + width <= 1000 and top + height <= 1000
 
