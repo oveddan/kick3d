@@ -97,13 +97,13 @@ On a Mac with Apple silicon or on Linux, with [uv](https://docs.astral.sh/uv/get
     python3 tools/setup/setup.py                  # the same, and 7.9 GB of model weights
     python3 tools/setup/check.py                  # what is there and what is missing
 
-Or in Docker: `docker compose run --rm tests`.
+Or in Docker: `docker compose run --build --rm tests`.
 
     pipeline/workflow/.venv/bin/python -B -m pytest tests -q
     pipeline/workflow/.venv/bin/python -B app/explorer/serve_live.py        # then open http://localhost:8781/live.html
 
 Tests that need a video, weights or stored runs are skipped when those are missing. [`docs/setup.md`](docs/setup.md) has the rest: what each part is for, sizes, the
-two programs a full run needs, and what was tested where. `app/explorer/README.md` describes the page and its events.
+program a full run needs beside it, and what was tested where. `app/explorer/README.md` describes the page and its events.
 
 **A full run still needs your own Roboflow workspace.** What you do not get here:
 
