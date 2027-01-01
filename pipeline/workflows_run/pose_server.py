@@ -1,6 +1,6 @@
 """The 17 joints and the tips of the boots of one person in one look, from ViTPose's whole-body head.
 
-    pipeline/vitpose/.venv/bin/python -B pipeline/workflows_run/pose_server.py
+    pipeline/workflow/.venv/bin/python -B pipeline/workflows_run/pose_server.py
 
 kit.py starts one for each run and stops it. It is not the page's own service on port 8782, which
 stays free. It takes a free port and prints "ready on port N". It ends when the program that started

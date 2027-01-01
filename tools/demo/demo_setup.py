@@ -20,7 +20,6 @@ EXPLORER = PROJECT / "app/explorer"
 RUNS = EXPLORER / "runs"
 CLIP = PROJECT / "video/4ow3pfN9g88/source.mp4"
 WORKFLOW_PYTHON = "pipeline/workflow/.venv/bin/python"
-POSE_PYTHON = "pipeline/vitpose/.venv/bin/python"
 
 sys.path.insert(0, str(PROJECT / "tools/keyhelper"))
 import client as key_helper  # noqa: E402
@@ -59,7 +58,7 @@ class Process(NamedTuple):
 
 def pose_service() -> Server:
     return Server("pose service", 8782, "http://127.0.0.1:8782/",
-                  [POSE_PYTHON, "-B", "pipeline/live/vitpose_server.py"],
+                  [WORKFLOW_PYTHON, "-B", "pipeline/live/vitpose_server.py"],
                   {"HF_HOME": "pipeline/vitpose/hf_cache", "HF_HUB_OFFLINE": "1"},
                   "pose_service.log", 180)
 

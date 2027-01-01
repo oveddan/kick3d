@@ -1,7 +1,7 @@
 """Pick the pictures. From the project folder, with ViTPose's environment (offline, free):
 
-    pipeline/vitpose/.venv/bin/python -B training/labels/select.py track     # follow the kicker through every shot of shots.json -> work/tracks.json, work/track_*.jpg
-    pipeline/vitpose/.venv/bin/python -B training/labels/select.py pick      # choose the pictures -> pictures.json, crops/
+    pipeline/workflow/.venv/bin/python -B training/labels/select.py track     # follow the kicker through every shot of shots.json -> work/tracks.json, work/track_*.jpg
+    pipeline/workflow/.venv/bin/python -B training/labels/select.py pick      # choose the pictures -> pictures.json, crops/
 
 Following: ViTPose is asked on his last box moved along by the picture's own motion; its points give the next box. No other player is ever looked for,
 so a wrong player can only come in through a crossing: work/track_*.jpg are there to be looked at, and `skip` / `keep` in shots.json cut such stretches.

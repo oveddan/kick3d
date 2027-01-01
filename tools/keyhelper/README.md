@@ -1,24 +1,24 @@
 # Session key helper
 
-Approve the 1Password prompts once at the start of a work session. After that, scripts call OpenRouter, Roboflow and fal through a small
+Approve the 1Password prompts once at the start of a work session, or give the keys once without 1Password (below). After that, scripts call OpenRouter, Roboflow and fal through a small
 local program, with no further prompts. The program holds the keys in memory and adds them to each request itself.
 
 ## The trade-off
 
-While it runs, **any program running as your user on this Mac can make calls on these keys, within the limits below.** The helper has no
+While it runs, **any program running as your user on this machine can make calls on these keys, within the limits below.** The helper has no
 command that hands out a key, but that is not a guarantee that a key can never be read:
 
 - Keys are removed from every answer in their raw, URL-encoded and base64 forms. If an allowed service echoed a key in some other encoding
   (hex, for example), the helper would not notice and the caller would see it.
 - The limits count calls, not money. One model call can cost far more than another, so set a spending limit at each provider too.
-- The keys are never written to disk, logs, environment variables or command lines. The helper blocks debuggers from
+- The helper never writes the keys to disk, logs, environment variables or command lines. It blocks debuggers from
   attaching to it. None of this protects against an administrator, or against something that edits these files before you next start the helper.
 - When the helper is not running, another program could listen on its port and receive what the scripts send (pictures and prompts, not keys).
 - Stop it when you are done.
 
 ## Name your keys
 
-The helper reads the keys with the 1Password command line tool (`op`, looked for at `/opt/homebrew/bin/op`). No account, vault or item name is
+The helper reads the keys with the 1Password command line tool (`op`, looked for at `/opt/homebrew/bin/op`, `/usr/local/bin/op` and `/usr/bin/op`). No account, vault or item name is
 in the code. Set these before you start it; a service whose variables are unset is reported as unavailable, and the others still work.
 
 | Variable | What it holds |
@@ -31,6 +31,22 @@ in the code. Set these before you start it; a service whose variables are unset 
 | `KICK3D_OP_FAL_ACCOUNT` | the 1Password account it is in |
 
 The scripts that can read a key without the helper (`run_sam3d.py`, `seg_mask.py`, `training/dataset/upload_roboflow.py`) use the same variables.
+
+## Without 1Password
+
+Give the key itself in a variable when you start the helper: `KICK3D_ROBOFLOW_KEY`, `KICK3D_OPENROUTER_KEY` or `KICK3D_FAL_KEY`. A full run needs
+only the Roboflow one. 1Password is not asked for a key given this way. The helper takes the variable out of its environment at once
+and then holds the key in memory as it holds the others.
+
+```sh
+printf 'Roboflow key: '; read -rs KEY; echo          # typed or pasted, not shown, not in the shell's history
+KICK3D_ROBOFLOW_KEY="$KEY" python3 -I -B tools/keyhelper/keyhelper.py --only roboflow
+unset KEY                                            # after the helper has stopped
+```
+
+Do not `export` the variable or put it in a shell start-up file: then every program started from there gets the key. What remains less safe
+than with 1Password: on a Mac, another program of your user can read the variables a process was started with (`ps -E`), so it could read the key
+while the helper runs. On Linux the helper closes that way.
 
 ## Start, check, stop
 

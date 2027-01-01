@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Session key helper: read the keys from 1Password once, then forward calls to three services and add the keys itself.
+"""Session key helper: read the keys once, from 1Password or from environment variables, then forward calls to three services and add the keys itself.
 
     python3 -I -B tools/keyhelper/keyhelper.py                     # all three services, port 8799, stops after 8 hours
     python3 -I -B tools/keyhelper/keyhelper.py --only fal,roboflow --ttl-hours 3
@@ -26,7 +26,9 @@ import time
 import urllib.parse
 from pathlib import Path
 
-REAL_OP = "/opt/homebrew/bin/op"
+# Fixed places, never a search of PATH: a program of the same name elsewhere must not be asked for keys
+OP_PLACES = ("/opt/homebrew/bin/op", "/usr/local/bin/op", "/usr/bin/op")
+REAL_OP = next((place for place in OP_PLACES if os.path.exists(place)), OP_PLACES[0])
 OP = REAL_OP                       # rehearse.py replaces this with a fake
 LOG_DIR = Path(__file__).resolve().parent / "log"
 OP_WAIT = 300                      # seconds to wait for a 1Password prompt to be answered
@@ -35,6 +37,8 @@ OP_WAIT = 300                      # seconds to wait for a 1Password prompt to b
 OPENROUTER_REFERENCE, OPENROUTER_ACCOUNT = "KICK3D_OP_OPENROUTER_REFERENCE", "KICK3D_OP_OPENROUTER_ACCOUNT"
 ROBOFLOW_ITEM, ROBOFLOW_ACCOUNT = "KICK3D_OP_ROBOFLOW_ITEM", "KICK3D_OP_ROBOFLOW_ACCOUNT"
 FAL_ITEM, FAL_ACCOUNT = "KICK3D_OP_FAL_ITEM", "KICK3D_OP_FAL_ACCOUNT"
+# Without 1Password: a variable with the key itself. If it is set, 1Password is not asked for that key.
+KEY_VARIABLES = {"openrouter": "KICK3D_OPENROUTER_KEY", "roboflow": "KICK3D_ROBOFLOW_KEY", "fal": "KICK3D_FAL_KEY"}
 
 SERVICES = ("openrouter", "roboflow", "fal")
 AUTH = {"openrouter": "Bearer", "roboflow": "Bearer", "fal": "Key"}
@@ -200,11 +204,18 @@ def read_fal():        # as experiments/body/baseline/sam3d/run_sam3d.py
 READERS = {"openrouter": read_openrouter, "roboflow": read_roboflow, "fal": read_fal}
 
 
-def read_keys(wanted):
-    keys = {}
+def take_given_keys():
+    """{service: key} of the keys given in KEY_VARIABLES, all taken out of the environment so that no program started from here gets them."""
+    given = {service: os.environ.pop(variable, "").strip() for service, variable in KEY_VARIABLES.items()}
+    return {service: key for service, key in given.items() if key}
+
+
+def read_keys(wanted, given=None):
+    """given: keys that came from the environment (take_given_keys); only the others are asked of 1Password."""
+    keys, given = {}, given or {}
     for service in wanted:
         try:
-            key = READERS[service]()
+            key = given[service] if service in given else READERS[service]()
             if len(key) < 8 or not all(33 <= ord(c) <= 126 for c in key):
                 raise ValueError("what came back does not look like a key")
         except ValueError as error:
@@ -636,12 +647,14 @@ def harden():
         resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     except (ImportError, OSError, ValueError):
         pass
-    if sys.platform == "darwin":
-        try:
-            import ctypes
+    try:
+        import ctypes
+        if sys.platform == "darwin":
             ctypes.CDLL(None).ptrace(31, 0, None, 0)   # PT_DENY_ATTACH: no debugger may attach and read memory
-        except Exception:  # noqa: BLE001
-            pass
+        elif sys.platform.startswith("linux"):
+            ctypes.CDLL(None).prctl(4, 0, 0, 0, 0)     # PR_SET_DUMPABLE off: the same, and /proc no longer shows this process's environment
+    except Exception:  # noqa: BLE001
+        pass
 
 
 def parse_upstreams(values, parser):
@@ -680,6 +693,7 @@ def main(argv=None):
         parser.error("--allow-test-upstream is for rehearse.py only: it is refused when the real 1Password CLI is in use")
     upstreams = parse_upstreams(args.allow_test_upstream, parser)
     harden()
+    given = take_given_keys()
 
     # take the port before asking 1Password, so that a taken port does not cost a prompt
     server = Server(("127.0.0.1", args.port), Handler, bind_and_activate=False)
@@ -689,8 +703,12 @@ def main(argv=None):
         say("cannot use port %d (%s): is a helper already running?" % (args.port, error.strerror))
         server.server_close()
         return 1
-    say("reading keys from 1Password (approve the prompts): %s" % ", ".join(wanted))
-    keys = read_keys(wanted)
+    asked = [service for service in wanted if service not in given]
+    if len(asked) < len(wanted):
+        say("keys given in the environment: %s" % ", ".join(service for service in wanted if service in given))
+    if asked:
+        say("reading keys from 1Password (approve the prompts): %s" % ", ".join(asked))
+    keys = read_keys(wanted, given)
     if not keys:
         say("no key could be read; not starting")
         server.server_close()

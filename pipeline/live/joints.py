@@ -182,7 +182,7 @@ def look_with(pose, picture, box):
         try:
             return dict(look_vitpose(picture, box), pose="vitpose", note=None)
         except PoseError as error:
-            note = "%s; RF-DETR was used instead. Start it with: pipeline/vitpose/.venv/bin/python -B pipeline/live/vitpose_server.py" % error
+            note = "%s; RF-DETR was used instead. Start it with: pipeline/workflow/.venv/bin/python -B pipeline/live/vitpose_server.py" % error
     if pose == "ours":
         try:
             return dict(look(picture, box, ask_ours, SCORE_OURS), pose="ours", note=None)

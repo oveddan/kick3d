@@ -33,11 +33,11 @@ WORKERS = max(FEWEST_WORKERS,
               min(MOST_WORKERS, (os.cpu_count() or CORES_IF_UNKNOWN) - CORES_LEFT_FREE))
 OPENCV_THREADS = 2  # in this process, beside the workers
 
-# This run's own ViTPose, in the Python environment that has the model.
-POSE_PROGRAM = [str(ROOT / "vitpose/.venv/bin/python"), "-B",
+# This run's own ViTPose, a process of its own.
+POSE_PROGRAM = [str(ROOT / "workflow/.venv/bin/python"), "-B",
                 str(ROOT / "workflows_run/pose_server.py")]
 SAYS_IT_IS_READY = "ready on port "
-MOST_SECONDS_TO_LOAD_POSES = 60
+MOST_SECONDS_TO_LOAD_POSES = 300  # 8 on a Mac, over 100 in a container on its CPU; one that stops is noticed at once
 MOST_SECONDS_FOR_A_POSE = 20
 
 # Pictures wanted from the file that lie closer than this are read in one go.
@@ -69,7 +69,8 @@ def start() -> None:
 
     They load while the engine is still being imported.
     """
-    os.environ["VECLIB_MAXIMUM_THREADS"] = "1"
+    os.environ["VECLIB_MAXIMUM_THREADS"] = "1"   # numpy's arithmetic library on a Mac
+    os.environ["OPENBLAS_NUM_THREADS"] = "1"     # and on Linux
     paths()
     import end_with_parent
     import nets

@@ -79,7 +79,7 @@ Afterwards, and only if asked for, `pipeline/whole_move/` adds the rest of the m
 | `training/` | labels, label tools, and the fine-tunes of the pose model (`pose_finetunes/`) and the ball detector |
 | `experiments/` | studies done once, by topic, with their write-ups |
 | `handmarks/` | joints marked by hand: the reference that other results are measured against |
-| `tools/` | a local helper that holds API keys for a session (`keyhelper/`), scripts that start and check the live page (`demo/`) |
+| `tools/` | a local helper that holds API keys for a session (`keyhelper/`), scripts that set up and check a working copy (`setup/`), scripts that start and check the live page (`demo/`) |
 | `tests/` | the test suite |
 | `docs/` | pages that draw how a run works, and the pictures on this page (`media/`) |
 | `scene/`, `v2/` | one data file each, from earlier versions, still read by the code |
@@ -91,31 +91,30 @@ name them, and some experiment scripts cannot run without them.
 
 ## Running it
 
-**You cannot run the full chain from this repository alone.** It has only been run on the author's Mac. What you do not get:
+On a Mac with Apple silicon or on Linux, with [uv](https://docs.astral.sh/uv/getting-started/installation/) and Node.js 22.18 or later:
 
-- **The hosted models and Workflows.** The model ids and Workflow addresses point at a private Roboflow workspace. You would need your own
-  workspace, your own trained models and your own ids. The ids are in `pipeline/` (`live/ball.py`, `live/joints.py`, `live/sequence.py`,
-  `workflows_hosted/`, `workflows_run/`, `workflows_local/engine.py`), `training/` (`pose_finetunes/`, `ball_detector/`), some folders of
-  `experiments/`, `app/explorer/src/live/workflow_link.ts` and `tools/keyhelper/keyhelper.py`.
-- **The videos.** They are broadcast footage, so neither the clips nor pictures cut from them are included, except in the GIF and the step 5 picture above.
-- **The model weights.** PnLCalib's code and weights are expected in `pipeline/autocam/downloads/`; ViTPose comes from Hugging Face.
-- **A tested setup.** The live chain and the tests use a Python environment at `pipeline/workflow/.venv` that also holds Roboflow's `inference`
-  package. No file here lists everything in it. `pyproject.toml` lists only `numpy`, `scipy` and `opencv-python-headless` (Python 3.10 or
-  later), with `pytest` for development.
+    python3 tools/setup/setup.py --no-weights     # the Python environment and the page
+    python3 tools/setup/setup.py                  # the same, and 7.9 GB of model weights
+    python3 tools/setup/check.py                  # what is there and what is missing
 
-What the files do define:
-
-    npm ci                  # the web page's packages, from package-lock.json
-    npm run typecheck
-    npm run build           # compiles the pages in app/explorer/
-
-With that Python environment in place, these are the commands the author uses:
+Or in Docker: `docker compose run --rm tests`.
 
     pipeline/workflow/.venv/bin/python -B -m pytest tests -q
     pipeline/workflow/.venv/bin/python -B app/explorer/serve_live.py        # then open http://localhost:8781/live.html
 
-Tests that need a video, weights or stored runs are skipped when those are missing. `app/explorer/README.md` describes the page and its
-events. Scripts that call paid services read their keys from 1Password; `tools/keyhelper/README.md` lists the environment variables to set.
+Tests that need a video, weights or stored runs are skipped when those are missing. [`docs/setup.md`](docs/setup.md) has the rest: what each part is for, sizes, the
+two programs a full run needs, and what was tested where. `app/explorer/README.md` describes the page and its events.
+
+**A full run still needs your own Roboflow workspace.** What you do not get here:
+
+- **The hosted models and Workflows.** The model ids and Workflow addresses point at the author's private workspace. You need your own
+  workspace, your own trained models and your own ids. The ids are in `pipeline/` (`live/ball.py`, `live/joints.py`, `live/sequence.py`,
+  `workflows_hosted/`, `workflows_run/`, `workflows_local/engine.py`), `training/` (`pose_finetunes/`, `ball_detector/`), some folders of
+  `experiments/`, `app/explorer/src/live/workflow_link.ts` and `tools/keyhelper/keyhelper.py`.
+- **The videos.** They are broadcast footage, so neither the clips nor pictures cut from them are included, except in the GIF and the step 5 picture above.
+
+A full run has only been done on the author's Mac. Scripts that call paid services get their keys from a local helper, which reads them from 1Password or from a
+variable: `tools/keyhelper/README.md`.
 
 ## License
 
@@ -137,4 +136,4 @@ Licenses are given only where a file in this repository states them.
 | SAM 3D Body | an experiment, hosted by fal | Meta's SAM License |
 | MHR rig, Momentum | an experiment, `experiments/body/body_rig/`; not included | Apache-2.0, MIT |
 
-The other packages are in `pyproject.toml`, `package.json` and `package-lock.json`.
+The other packages are in `pyproject.toml`, `pipeline/workflow/pyproject.toml` and `package.json`, each with a lock file beside it.
