@@ -1,9 +1,10 @@
-"""What start.py and preflight.py both need: how the demo is set up, and how to find out what is running.
+"""What start.py, preflight.py and tools/setup/check.py need: how the demo is set up, and how to find out what is running.
 
 Nothing here starts, stops or changes anything. Standard library only.
 """
 from __future__ import annotations
 
+import http.client
 import json
 import os
 import re
@@ -23,6 +24,7 @@ WORKFLOW_PYTHON = "pipeline/workflow/.venv/bin/python"
 
 sys.path.insert(0, str(PROJECT / "tools/keyhelper"))
 import client as key_helper  # noqa: E402
+from keyhelper import KEY_VARIABLES  # noqa: E402
 
 PAGE_ADDRESS = "http://localhost:8781"
 PAGES = {
@@ -35,6 +37,10 @@ HELPER_COMMAND = ("python3 -I -B tools/keyhelper/keyhelper.py --port %d --only r
                   "--ttl-hours 24 --cap-roboflow 30000")
 # pipeline/workflows_run/run.py starts no run once the helper has counted more calls than this
 MOST_CALLS = 29000
+LEAST_HOURS_LEFT = 2
+CALLS_FOR_TWO_RUNS = 500  # one run of the clip with its whole move takes a little over 200
+
+NOT_SHOWN = "(a key, not shown)"
 
 WAITING_RUN = re.compile(r"pipeline/workflows_run/run\.py --wait\b")
 
@@ -77,15 +83,18 @@ def page_server(helper_port: int) -> Server:
 _without_proxy = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 
-def fetch(address: str, timeout: float = 10) -> bytes:
-    """The body of a page of this machine. Raises OSError if it does not come."""
-    with _without_proxy.open(address, timeout=timeout) as answer:
-        return answer.read()
+def fetch(address: str, timeout: float = 10, headers: dict[str, str] | None = None) -> bytes:
+    """The body of a page of this machine. Raises OSError if it does not come, also if what answers does not speak http."""
+    try:
+        with _without_proxy.open(urllib.request.Request(address, headers=headers or {}), timeout=timeout) as answer:
+            return answer.read()
+    except http.client.HTTPException as error:
+        raise ConnectionError("what answers at %s does not speak http (%s)" % (address, type(error).__name__))
 
 
-def fetch_json(address: str, timeout: float = 10) -> Any:
+def fetch_json(address: str, timeout: float = 10, headers: dict[str, str] | None = None) -> Any:
     """Raises OSError or ValueError."""
-    return json.loads(fetch(address, timeout))
+    return json.loads(fetch(address, timeout, headers))
 
 
 def answers(server: Server) -> bool:
@@ -155,10 +164,11 @@ def port_is_taken(port: int) -> bool:
 
 
 def switches_of(pid: int) -> dict[str, str]:
-    """The KICK3D_... switches a process was started with. Nothing else of its environment is kept or shown."""
+    """The KICK3D_... switches a process was started with. Nothing else of its environment is kept or shown, and no key."""
     listed = subprocess.run(["ps", "-E", "-ww", "-o", "command=", "-p", str(pid)], stdout=subprocess.PIPE,
                             text=True, errors="replace").stdout
-    return dict(re.findall(r"(?:^|\s)(KICK3D_\w+)=(\S*)", listed))
+    return {name: NOT_SHOWN if name in KEY_VARIABLES.values() else value
+            for name, value in re.findall(r"(?:^|\s)(KICK3D_\w+)=(\S*)", listed)}
 
 
 def switches_that_differ(server: Server, pid: int) -> list[str]:
@@ -174,10 +184,34 @@ def switches_that_differ(server: Server, pid: int) -> list[str]:
 def helper_status(port: int) -> dict[str, Any]:
     """What the key helper says about itself. Raises OSError or ValueError if none answers on the port."""
     os.environ[key_helper.ENV] = "http://127.0.0.1:%d" % port
-    status = key_helper.status()
+    try:
+        status = key_helper.status()
+    except http.client.HTTPException as error:
+        raise ConnectionError("what answers on port %d does not speak http (%s)" % (port, type(error).__name__))
     if not isinstance(status, dict) or status.get("keyhelper") != 1:
         raise ValueError("something else answers on this port")
     return status
+
+
+class HelperState(NamedTuple):
+    about: str  # how long it still runs and how many calls are left
+    trouble: str | None  # why it will not do for two runs
+
+
+def state_of_helper(status: dict[str, Any], most_calls: int) -> HelperState:
+    """status: what it says about itself. most_calls: no run starts once it has counted more. Raises KeyError or TypeError
+    if this is not a key helper's answer."""
+    roboflow, seconds_left = status["services"]["roboflow"], status["seconds_left"]
+    used, limit, has_key = roboflow["calls"], roboflow["limit"], roboflow["available"]
+    about = "%s left, %d of %d calls used, no run starts above %d" % (in_hours(seconds_left), used, limit, most_calls)
+    trouble = None
+    if not has_key:
+        trouble = "it holds no Roboflow key"
+    elif seconds_left <= LEAST_HOURS_LEFT * 3600:
+        trouble = "that is not more than %d hours" % LEAST_HOURS_LEFT
+    elif min(limit, most_calls) - used < CALLS_FOR_TWO_RUNS:
+        trouble = "too few calls are left for two runs"
+    return HelperState(about, trouble)
 
 
 def in_hours(seconds: float) -> str:

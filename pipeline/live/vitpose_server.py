@@ -146,24 +146,49 @@ def picture(item):
     return cv2.cvtColor(im, cv2.COLOR_BGR2RGB)
 
 
+THIS_MACHINE = frozenset(("127.0.0.1", "localhost"))
+
+
 class Handler(BaseHTTPRequestHandler):
     pose = None
 
+    allowed_hosts = THIS_MACHINE
+
     def answer(self, code, data):
         body = json.dumps(data).encode()
-        self.send_response(code)
-        self.send_header("Content-Type", "application/json")
-        self.send_header("Content-Length", str(len(body)))
-        self.end_headers()
         try:
+            self.send_response(code)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
             self.wfile.write(body)
         except ConnectionError:
             pass        # the asker did not wait, such as a health check while the model loads
 
+    def is_refused(self, needs_json):
+        """Answers 403 to what a web page could send: it always tells its Origin, cannot claim to send JSON without asking first, and one that
+        points a name of its own at this machine sends that name as Host."""
+        host = (self.headers.get("Host") or "").rsplit(":", 1)[0].lower()
+        why = None
+        if self.headers.get("Origin") is not None:
+            why = "requests from web pages are refused"
+        elif host not in self.allowed_hosts:
+            why = "wrong Host header"
+        elif needs_json and self.headers.get_content_type() != "application/json":
+            why = "Content-Type: application/json is required"
+        if why:
+            self.close_connection = True
+            self.answer(403, dict(error=why))
+        return why is not None
+
     def do_GET(self):
+        if self.is_refused(needs_json=False):
+            return
         self.answer(200, dict(ready=True, model=NAME, device=DEVICE, load_seconds=self.pose.load_seconds, toes=self.pose.toe_head is not None, note=self.pose.no_toes))
 
     def do_POST(self):
+        if self.is_refused(needs_json=True):
+            return
         t = time.perf_counter()
         try:
             n = int(self.headers.get("Content-Length") or 0)
@@ -193,7 +218,12 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--port", type=int, default=8782)
     ap.add_argument("--host", default="127.0.0.1", help="0.0.0.0 in a container, so that its port can be published")
-    port, host = ap.parse_args().port, ap.parse_args().host
+    ap.add_argument("--allow-host", action="append", default=[], help="a name by which others ask it, such as its container's; may be given more than once")
+    arguments = ap.parse_args()
+    port, host = arguments.port, arguments.host
+    Handler.allowed_hosts = THIS_MACHINE | {name.lower() for name in arguments.allow_host}
+    if host not in THIS_MACHINE:
+        print("WARNING: with --host %s, programs on other machines may reach this service. It has no password." % host, flush=True)
     server = ThreadingHTTPServer((host, port), BaseHTTPRequestHandler)      # takes the port first: a second copy stops here, before loading
     Handler.pose = Pose()
     server.RequestHandlerClass = Handler

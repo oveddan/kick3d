@@ -39,6 +39,7 @@ POSE_PROGRAM = [str(ROOT / "workflow/.venv/bin/python"), "-B",
 SAYS_IT_IS_READY = "ready on port "
 MOST_SECONDS_TO_LOAD_POSES = 300  # 8 on a Mac, over 100 in a container on its CPU; one that stops is noticed at once
 MOST_SECONDS_FOR_A_POSE = 20
+MOST_SECONDS_FOR_A_POSE_ON_CPU = 300  # there 16 questions at once took 47 s and 32 took 121, and a later one waits for the earlier
 
 # Pictures wanted from the file that lie closer than this are read in one go.
 LARGEST_GAP_IN_ONE_READ = 60
@@ -101,7 +102,9 @@ def _wait_for_poses(process: "subprocess.Popen[str]", address: "Future[str]", lo
     """Sets the address of the ViTPose process as soon as it says that it is ready."""
     for line in process.stdout:
         if line.startswith(SAYS_IT_IS_READY):
-            address.set_result("http://127.0.0.1:%d/" % int(line.removeprefix(SAYS_IT_IS_READY)))
+            port, _, device = line.removeprefix(SAYS_IT_IS_READY).strip().partition(" on ")
+            _one["seconds_for_a_pose"] = MOST_SECONDS_FOR_A_POSE_ON_CPU if device == "cpu" else MOST_SECONDS_FOR_A_POSE
+            address.set_result("http://127.0.0.1:%d/" % int(port))
             return
     address.set_exception(RuntimeError("ViTPose did not start, see %s" % log.name))
 
@@ -118,7 +121,7 @@ def look_at_person(picture: "Picture", box: Any) -> list[dict[str, Any]]:
     question = json.dumps({"items": [{"image": image, "box": box_in_crop}]}).encode()
     address = _one["poses_at"].result(MOST_SECONDS_TO_LOAD_POSES)
     request = urllib.request.Request(address, question, {"Content-Type": "application/json"})
-    with joints.client._OPENER.open(request, timeout=MOST_SECONDS_FOR_A_POSE) as answer:
+    with joints.client._OPENER.open(request, timeout=_one["seconds_for_a_pose"]) as answer:
         people = json.loads(answer.read())["items"][0]["people"]
     corner = [left, top]
     return [dict(person, xy=np.array(person["xy"]) + corner, conf=np.array(person["conf"]),

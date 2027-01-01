@@ -1,14 +1,16 @@
 # A run on a clip, the key helper, the pose service and the tests, all from the image of ./Dockerfile. See docs/setup.md.
 #
-#     docker compose run --rm tests                # needs nothing else
+#     docker compose run --build --rm tests        # needs nothing else
 #     docker compose up --detach --wait keyhelper
+#     mkdir -p out
 #     docker compose run --rm --no-deps pipeline video/CLIP.mp4 --out out/NAME
 #     docker compose --profile '*' down
 #
 # Variables, all optional but the key:
-#     KICK3D_ROBOFLOW_KEY   the key, given on the command line of `up`; never in a file here
+#     KICK3D_ROBOFLOW_KEY   the key, given on the command line of `up`. The helper gets it as a file of its own, not as a variable
 #     KICK3D_DATA           a checkout that has the weights and the videos (this folder)
-#     KICK3D_OUT            where runs are written (./out)
+#     KICK3D_OUT            where runs are written (./out); the folder must be there
+#     KICK3D_USER           user and group who own what a run writes, on Linux "$(id -u):$(id -g)" (1000:1000)
 #     KICK3D_POSE_PORT      the pose service's port on this machine (8782)
 #     KICK3D_TORCH          cpu or gpu, when the image is built (cpu)
 name: kick3d
@@ -16,6 +18,8 @@ name: kick3d
 x-image: &image
   image: kick3d
   init: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
   build:
     context: .
     args:
@@ -24,9 +28,10 @@ x-image: &image
 services:
   keyhelper:
     <<: *image
-    command: [pipeline/workflow/.venv/bin/python, -I, -B, tools/keyhelper/keyhelper.py, --only, roboflow]
+    command: [pipeline/workflow/.venv/bin/python, -I, -B, tools/keyhelper/keyhelper.py, --only, roboflow, --key-file, roboflow=/run/secrets/roboflow_key]
+    secrets:
+      - {source: roboflow_key, uid: "1000", gid: "1000", mode: 0400}
     environment:
-      KICK3D_ROBOFLOW_KEY:
       KICK3D_KEYHELPER: http://127.0.0.1:8799
     healthcheck:
       test: [CMD, pipeline/workflow/.venv/bin/python, -c, "import sys; sys.path.insert(0, 'tools/keyhelper'); import client; assert client.available('roboflow')"]
@@ -41,7 +46,9 @@ services:
     profiles: [run]
     entrypoint: [pipeline/workflow/.venv/bin/python, -B, pipeline/workflows_run/run.py]
     network_mode: service:keyhelper
+    user: ${KICK3D_USER:-1000:1000}
     environment:
+      HOME: /tmp
       KICK3D_KEYHELPER: http://127.0.0.1:8799
       KICK3D_VITPOSE: http://pose:8782
     volumes:
@@ -49,13 +56,13 @@ services:
       - &toes {type: bind, source: '${KICK3D_DATA:-.}/pipeline/vitpose_wholebody/weights', target: /kick3d/pipeline/vitpose_wholebody/weights, read_only: true, bind: {create_host_path: false}}
       - &markings {type: bind, source: '${KICK3D_DATA:-.}/pipeline/autocam/downloads', target: /kick3d/pipeline/autocam/downloads, read_only: true, bind: {create_host_path: false}}
       - {type: bind, source: '${KICK3D_DATA:-.}/video', target: /kick3d/video, read_only: true, bind: {create_host_path: false}}
-      - ${KICK3D_OUT:-./out}:/kick3d/out
+      - {type: bind, source: '${KICK3D_OUT:-./out}', target: /kick3d/out, bind: {create_host_path: false}}
 
   # Only for single steps that find joints, such as pipeline/live/joints.py: a run does not ask it
   pose:
     <<: *image
     profiles: [pose]
-    command: [pipeline/workflow/.venv/bin/python, -B, pipeline/live/vitpose_server.py, --host, 0.0.0.0]
+    command: [pipeline/workflow/.venv/bin/python, -B, pipeline/live/vitpose_server.py, --host, 0.0.0.0, --allow-host, pose]
     volumes: [*joints, *toes]
     ports:
       - 127.0.0.1:${KICK3D_POSE_PORT:-8782}:8782
@@ -70,3 +77,7 @@ services:
     <<: *image
     profiles: [tests]
     network_mode: none
+
+secrets:
+  roboflow_key:
+    environment: KICK3D_ROBOFLOW_KEY

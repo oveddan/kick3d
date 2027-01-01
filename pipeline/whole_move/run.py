@@ -66,6 +66,7 @@ REFUSED_BY_ROBOFLOW = re.compile(r"\bHTTP (?:Error )?(402|429)\b")
 WHY_REFUSED = {"402": "the workspace is out of credits", "429": "too many calls at once"}
 POSE_PYTHON = HERE.parent / "workflow/.venv/bin/python"
 POSE_SERVICE = "KICK3D_VITPOSE"  # the variable with its address, as pipeline/live/joints.py reads it
+POSE_SECONDS, SECONDS_ON_CPU = "KICK3D_VITPOSE_SECONDS", "300"  # the same for the longest wait; 32 questions at once took 121 s there
 LONGEST_LOADING = 300.0  # seconds; on a CPU it takes over 100
 ANOTHER_MAN = 0.25  # of his height: hips further apart than this are not the same man's
 
@@ -164,7 +165,10 @@ class WholeMove:
         self.going[service] = self.folder
         until = time.time() + LONGEST_LOADING
         while time.time() < until and service.poll() is None and not self.stopped.is_set():
-            if "ready on port" in (self.folder / "pose_server.txt").read_text():
+            said_so_far = (self.folder / "pose_server.txt").read_text()
+            if "ready on port" in said_so_far:
+                if "ready on port %d on cpu" % port in said_so_far:
+                    os.environ.setdefault(POSE_SECONDS, SECONDS_ON_CPU)
                 os.environ[POSE_SERVICE] = "http://127.0.0.1:%d" % port
                 return True
             time.sleep(LOOK_FOR_EVENTS)

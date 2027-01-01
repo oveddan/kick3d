@@ -238,3 +238,15 @@ def test_a_block_does_not_start_without_its_weights(tmp_path: Path, monkeypatch:
     monkeypatch.setattr(kick3d.programs, "end_orderly", lambda: None)
     monkeypatch.setattr(sys, "argv", ["kick3d.py", "camera", str(tmp_path / "video.mp4"), "--frame", "3"])
     assert kick3d.main() == WRONG
+
+
+@pytest.mark.parametrize(("calls", "seconds_left", "trouble"), [
+    (0, 80_000, None), (900, 80_000, "too few calls are left"), (0, 3_000, "not more than 2 hours")])
+def test_a_helper_that_is_about_to_stop_is_not_enough(monkeypatch: pytest.MonkeyPatch, calls: int, seconds_left: int,
+                                                      trouble: str | None) -> None:
+    status = {"services": {"roboflow": {"calls": calls, "limit": 1_000, "available": True}}, "seconds_left": seconds_left}
+    monkeypatch.setattr(services.check.demo_setup, "fetch_json", lambda *_: status)
+    monkeypatch.setenv("KICK3D_KEYHELPER", "http://127.0.0.1:9")
+    monkeypatch.delenv("KICK3D_MOST_CALLS", raising=False)
+    missing = services.missing_key_helper()
+    assert missing is None if trouble is None else trouble in missing

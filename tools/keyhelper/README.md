@@ -34,19 +34,24 @@ The scripts that can read a key without the helper (`run_sam3d.py`, `seg_mask.py
 
 ## Without 1Password
 
-Give the key itself in a variable when you start the helper: `KICK3D_ROBOFLOW_KEY`, `KICK3D_OPENROUTER_KEY` or `KICK3D_FAL_KEY`. A full run needs
-only the Roboflow one. 1Password is not asked for a key given this way. The helper takes the variable out of its environment at once
-and then holds the key in memory as it holds the others.
+Give the helper the key itself when you start it. A full run needs only the Roboflow one. 1Password is not asked for a key given this way.
+Over standard input it is in no program's start-up environment and in no file:
 
 ```sh
 printf 'Roboflow key: '; read -rs KEY; echo          # typed or pasted, not shown, not in the shell's history
-KICK3D_ROBOFLOW_KEY="$KEY" python3 -I -B tools/keyhelper/keyhelper.py --only roboflow
+printf '%s\n' "$KEY" | python3 -I -B tools/keyhelper/keyhelper.py --only roboflow --key-file roboflow=-
 unset KEY                                            # after the helper has stopped
 ```
 
-Do not `export` the variable or put it in a shell start-up file: then every program started from there gets the key. What remains less safe
-than with 1Password: on a Mac, another program of your user can read the variables a process was started with (`ps -E`), so it could read the key
-while the helper runs. On Linux the helper closes that way.
+`--key-file roboflow=PATH` reads it from a file instead, as `compose.yaml` does. The helper also takes the variables `KICK3D_ROBOFLOW_KEY`,
+`KICK3D_OPENROUTER_KEY` and `KICK3D_FAL_KEY`. It drops them from its environment at once, but the system keeps a copy of what a program was started with:
+
+- On a Mac, another program of your user can read it while the helper runs (`ps -E`).
+- On Linux the helper closes `/proc/PID/environ` to other programs of your user. It stays readable for root, and so for every root process of a container;
+  if the system refuses to close it, in which case the helper prints a WARNING; and in the parent, if something else started the helper, such as
+  `uv run`: the parent keeps its own copy. So start it with Python directly.
+
+Do not `export` such a variable or put it in a shell start-up file: then every program started from there gets the key.
 
 ## Start, check, stop
 

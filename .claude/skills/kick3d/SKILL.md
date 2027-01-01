@@ -31,7 +31,7 @@ Before the first run:
 
 1. **The key helper is up.** It holds the Roboflow key and passes on every paid request. The owner of the key starts
    it in a terminal of their own: `python3 -I -B tools/keyhelper/keyhelper.py --only roboflow --port PORT`
-   (`tools/keyhelper/README.md`; there also: without 1Password).
+   (`tools/keyhelper/README.md`; there also: without 1Password, with `--key-file`).
 2. **`KICK3D_KEYHELPER` is set** to its address: `export KICK3D_KEYHELPER=http://127.0.0.1:PORT`. The port is free to
    choose; the ports on other pages are examples. The commands read this variable and nothing else.
 3. **`check.py` says READY.** The pose service may be "not here": a run starts its own ViTPose. Only the commands
@@ -44,7 +44,8 @@ If one of the first three is missing, the command says so in one line and stops 
 
 **Ask before you pay.** Before `run`, `whole-move`, a hosted `workflow` or `rerun --ball`, tell the user how many paid calls
 to expect (table below) and get a yes, unless they asked for that very run in so many words. The hard ceiling is the key
-helper's own limit: its owner can set it low when starting it, `--cap-roboflow NUMBER`.
+helper's own limit, which its owner sets when starting it: `--cap-roboflow NUMBER`. Not under 500: no run starts with fewer
+calls left, or with two hours or less until the helper stops.
 
 ```
 python tools/kick3d/kick3d.py run video/clip.mp4 --out pipeline/workflows_run/out/my-clip --whole-move

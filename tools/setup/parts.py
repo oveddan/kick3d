@@ -4,6 +4,7 @@ setup.py puts these in place, check.py says which are there. Standard library on
 """
 from __future__ import annotations
 
+import hashlib
 import sys
 from pathlib import Path
 from typing import NamedTuple
@@ -14,6 +15,7 @@ OLDEST_NODE = (22, 18)  # the page's tests are TypeScript files that Node runs a
 
 HELPER_VARIABLE, HELPER_DEFAULT = "KICK3D_KEYHELPER", "http://127.0.0.1:8799"
 POSE_VARIABLE, POSE_DEFAULT = "KICK3D_VITPOSE", "http://127.0.0.1:8782"
+MOST_CALLS_VARIABLE, MOST_CALLS_DEFAULT = "KICK3D_MOST_CALLS", 10_600  # as pipeline/workflows_run/run.py has them
 
 GET_UV = "see https://docs.astral.sh/uv/getting-started/installation/"
 GET_NODE = "get version 24 from https://nodejs.org/en/download"
@@ -23,9 +25,9 @@ SETUP = "python3 tools/setup/setup.py"
 # The one Python environment: pyproject.toml and uv.lock in this folder say what is in its .venv
 ENVIRONMENT_FOLDER = "pipeline/workflow"
 ENVIRONMENT_PYTHON = "pipeline/workflow/.venv/bin/python"
-MODULES = ("numpy", "scipy", "cv2", "av", "yaml", "requests", "supervision", "pytest", "torch")
-# Too slow to import for a check; that they can be found is enough
-LARGE_MODULES = ("inference", "inference_sdk", "roboflow_workflows", "transformers", "huggingface_hub", "safetensors")
+# What a run and the tests import. The last is the Workflow engine, which needs most of the others.
+MODULES = ("numpy", "scipy", "cv2", "av", "yaml", "requests", "supervision", "pytest", "torch", "torchvision", "transformers", "huggingface_hub",
+           "safetensors", "inference", "inference_sdk", "roboflow_workflows.execution_engine.core")
 
 
 class Download(NamedTuple):
@@ -42,6 +44,19 @@ class Download(NamedTuple):
         """By its size: reading gigabytes for the checksum takes too long for every check."""
         return self.file.is_file() and self.file.stat().st_size == self.size
 
+    def is_right(self) -> bool:
+        return self.is_there() and sha256_of(self.file) == self.sha256
+
+    @property
+    def unfinished(self) -> Path:
+        """Where it is until all of it is there."""
+        return self.file.with_name(self.file.name + ".part")
+
+    def bytes_so_far(self) -> int:
+        """Of an earlier try. 0 if that is more than the whole file, which cannot be gone on with."""
+        size = self.unfinished.stat().st_size if self.unfinished.is_file() else 0
+        return size if size <= self.size else 0
+
 
 class Weights(NamedTuple):
     """Files that are used together: a model's weights, and its code or settings if those are not in a package."""
@@ -50,8 +65,9 @@ class Weights(NamedTuple):
     license: str
     files: tuple[Download, ...]
 
-    def missing(self) -> list[Download]:
-        return [download for download in self.files if not download.is_there()]
+    def missing(self, with_checksums: bool = False) -> list[Download]:
+        """The files that are not there or have a wrong size; with_checksums reads them whole and finds wrong contents too."""
+        return [download for download in self.files if not (download.is_right() if with_checksums else download.is_there())]
 
 
 def from_pnlcalib(place: str, size: int, sha256: str) -> Download:
@@ -94,6 +110,14 @@ WEIGHTS = (
                  3723960207, "a714ae5f0b45f7a3f1a86624cf7382913454ee1d61a4ae5f06c40573d5b6a459"),
     )),
 )
+
+
+def sha256_of(file: Path) -> str:
+    digest = hashlib.sha256()
+    with open(file, "rb") as content:
+        for block in iter(lambda: content.read(1 << 20), b""):
+            digest.update(block)
+    return digest.hexdigest()
 
 
 def in_words(size: float) -> str:
