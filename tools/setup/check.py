@@ -15,7 +15,8 @@ Exit status: 0 if everything needed is there, 1 if something is missing.
     environment   workflow
     page          page-build
     weights       pnlcalib, vitpose, vitpose-toes    compared by size; --checksums reads them whole
-    service       key-helper, pose-service
+    service       key-helper, pose-service         the second is not needed for a run, which starts its own ViTPose;
+                                                   only single steps that find joints ask it (KICK3D_VITPOSE)
 Names are unique within a kind; in `missing` they are written kind:name.
 """
 from __future__ import annotations
@@ -144,11 +145,11 @@ def check_pose_service() -> Item:
         about = ask(address + "/", {})
         is_ready, finds_toes, device = about["ready"], about["toes"], about["device"]
     except (OSError, ValueError, KeyError, TypeError):
-        return Item("pose-service", "service", True, False, "no pose service answers at %s" % address, START_POSES)
+        return Item("pose-service", "service", False, False, "none answers at %s; a full run starts its own" % address, START_POSES)
     if not is_ready or not finds_toes:
-        return Item("pose-service", "service", True, False, "answers at %s but finds no toes: %s" % (address, about.get("note")),
+        return Item("pose-service", "service", False, False, "answers at %s but finds no toes: %s" % (address, about.get("note")),
                     "%s, then start it again" % parts.SETUP)
-    return Item("pose-service", "service", True, True, "answers at %s, on %s" % (address, device), None)
+    return Item("pose-service", "service", False, True, "answers at %s, on %s" % (address, device), None)
 
 
 def check_all(kinds: list[str], with_checksums: bool) -> list[Item]:

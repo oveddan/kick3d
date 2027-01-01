@@ -24,12 +24,11 @@ npm run typecheck && npm test
 
 ## For a full run
 
-Two programs must answer, each in a terminal of its own. The first holds your Roboflow key; give it from 1Password or
+One program must answer, in a terminal of its own: the key helper. It holds your Roboflow key; give it from 1Password or
 [without it](../tools/keyhelper/README.md#without-1password).
 
 ```sh
 python3 -I -B tools/keyhelper/keyhelper.py --only roboflow
-pipeline/workflow/.venv/bin/python -B pipeline/live/vitpose_server.py
 ```
 
 ```sh
@@ -37,6 +36,10 @@ export KICK3D_KEYHELPER=http://127.0.0.1:8799
 python3 tools/setup/check.py                                                            # should say READY
 pipeline/workflow/.venv/bin/python -B pipeline/workflows_run/run.py VIDEO --out FOLDER
 ```
+
+A run (`pipeline/workflows_run/run.py`, and the whole move, `pipeline/whole_move/run.py`) starts its own ViTPose for the joints, from the same
+environment and weights. The pose service on port 8782 is another copy, for single steps such as `pipeline/live/joints.py`, and for the whole move if its own
+does not start. Start it only for those: `pipeline/workflow/.venv/bin/python -B pipeline/live/vitpose_server.py`.
 
 **READY is about your machine only.** The model ids and Workflow addresses in the code point at the author's private Roboflow workspace. With
 your own key, the hosted steps are refused until you have trained your own models, saved the Workflows in your own workspace and put your ids in
@@ -71,7 +74,7 @@ for a program:
  "items": [{"name": "vitpose", "kind": "weights", "needed": true, "ok": false, "detail": "...", "fix": "python3 tools/setup/setup.py"}]}
 ```
 
-Kinds: `program`, `environment`, `page`, `weights`, `service`. `--skip weights --skip service` leaves out what the tests and the page do not
+The pose service is listed but not needed: without it the check still says READY. Kinds: `program`, `environment`, `page`, `weights`, `service`. `--skip weights --skip service` leaves out what the tests and the page do not
 need. `--checksums` reads all weights instead of comparing sizes. It looks for the key helper at `KICK3D_KEYHELPER` (else port 8799) and for the pose service at `KICK3D_VITPOSE` (else port 8782).
 
 ## Docker
@@ -89,17 +92,19 @@ A run needs the weights and a video on your machine. Plain Python is enough to f
 ```sh
 python3 tools/setup/setup.py --only-weights
 printf 'Roboflow key: '; read -rs KEY; echo          # typed or pasted, not shown
-KICK3D_ROBOFLOW_KEY="$KEY" docker compose up --detach --wait pose keyhelper; unset KEY
-docker compose run --rm --entrypoint pipeline/workflow/.venv/bin/python pipeline tools/setup/check.py      # should say READY
-docker compose run --rm pipeline video/CLIP.mp4 --out out/NAME    # reads ./video, writes ./out
-docker compose down
+KICK3D_ROBOFLOW_KEY="$KEY" docker compose up --detach --wait keyhelper; unset KEY
+docker compose run --rm --no-deps --entrypoint pipeline/workflow/.venv/bin/python pipeline tools/setup/check.py      # should say READY
+docker compose run --rm --no-deps pipeline video/CLIP.mp4 --out out/NAME    # reads ./video, writes ./out
+docker compose --profile '*' down
 ```
 
-- `KICK3D_DATA=FOLDER` takes weights and videos from another checkout, `KICK3D_OUT=FOLDER` writes elsewhere, and `KICK3D_POSE_PORT=8792` moves the pose
-  service's port on your machine, which you need if one already runs there. Colima shares only your home folder: output to a folder outside it is lost.
+- `KICK3D_DATA=FOLDER` takes weights and videos from another checkout, and `KICK3D_OUT=FOLDER` writes elsewhere. Colima shares only your home folder:
+  output to a folder outside it is lost.
+- **The pipeline's container** starts its own ViTPose, as outside Docker. `--no-deps` leaves the helper that is running, and its key, alone.
+- **The pose service**, for single steps: `docker compose up --detach --wait pose`. `KICK3D_POSE_PORT=8792` moves its port on your machine.
 - **The key** is in no file and not in the image, but whoever may use Docker on your machine can read it with `docker inspect` while the helper's container
   exists. The helper listens inside the containers' network only. A key helper that runs outside Docker does not answer containers; it refuses them on purpose.
-- **On a Mac** a container cannot use the Apple GPU. The pose service took 5.7 s a picture there and 0.5 s outside Docker, so run it outside for real work.
+- **On a Mac** a container cannot use the Apple GPU. ViTPose took 3 to 6 s a picture there and 0.5 s outside Docker, and over a minute to load, so use Docker there for the tests and run outside it for real work.
 - **NVIDIA card on Linux:** no special base image is needed, as PyTorch's CUDA build brings its libraries. Install the
   [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html), write the file below as
   `compose.override.yaml`, and build with `KICK3D_TORCH=gpu docker compose build`. Not tested yet.
@@ -125,7 +130,7 @@ services:
 | | Mac, Apple silicon | Linux |
 |---|---|---|
 | Setup without weights, all tests, the page | yes, also on every pull request | x86_64 on every pull request; arm64 in Docker |
-| The pose service and the camera networks with their weights | yes, with Metal | arm64 in Docker, on the CPU; the same joints as on the Mac |
+| ViTPose (a run's own and the service) and the camera networks with their weights | yes, with Metal | arm64 in Docker, on the CPU; the same joints as on the Mac |
 | A full run | only on the author's Mac | not yet |
 | CUDA | | not yet |
 

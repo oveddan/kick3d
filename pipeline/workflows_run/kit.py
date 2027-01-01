@@ -37,7 +37,7 @@ OPENCV_THREADS = 2  # in this process, beside the workers
 POSE_PROGRAM = [str(ROOT / "workflow/.venv/bin/python"), "-B",
                 str(ROOT / "workflows_run/pose_server.py")]
 SAYS_IT_IS_READY = "ready on port "
-MOST_SECONDS_TO_LOAD_POSES = 60
+MOST_SECONDS_TO_LOAD_POSES = 300  # 8 on a Mac, over 100 in a container on its CPU; one that stops is noticed at once
 MOST_SECONDS_FOR_A_POSE = 20
 
 # Pictures wanted from the file that lie closer than this are read in one go.
