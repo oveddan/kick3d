@@ -310,15 +310,18 @@ def _fits_one_request(pictures: list[dict[str, str]]) -> bool:
 JUDGE_TILE_SIZE = (400, 225)  # pixels
 JUDGE_ROW_NUMBER_WIDTH = 90  # pixels, left of each row
 JUDGE_BORDER = 5  # pixels round each tile
+JUDGE_GAP = 14  # pixels, between one shot and the next
 JUDGE_QUALITY = 90  # JPEG
 YELLOW, WHITE, BLACK = (0, 255, 255), (255, 255, 255), (0, 0, 0)  # blue-green-red
 
 
 def run_judge_sheet(self, path: str, rows: list[dict[str, Any]]) -> BlockOutput:
     """One row of pictures a shot, as contact_judge.py `plan_row` plans it, each with its number:
-    0 is the contact, with a yellow border and the kicker's box in white. Black: no such frame."""
+    0 is the contact, with a yellow border and the kicker's box in white. Black: no such frame.
+    Below it the whole shot in small pictures without numbers, the contact with a yellow border."""
     import kit
-    wanted = sorted({frame for row in rows for frame in row["frames"] if frame is not None})
+    wanted = sorted({frame for row in rows for frame in row["frames"] + row["overview"]
+                     if frame is not None})
     frames = kit.film(path).grab(wanted)
     drawn = []
     for row_number, row in enumerate(rows, start=1):
@@ -328,7 +331,10 @@ def run_judge_sheet(self, path: str, rows: list[dict[str, Any]]) -> BlockOutput:
         margin = np.zeros((tiles[0].shape[0], JUDGE_ROW_NUMBER_WIDTH, 3), np.uint8)
         cv2.putText(margin, "row %d" % row_number, (8, tiles[0].shape[0] // 2),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.65, WHITE, 2, cv2.LINE_AA)
-        drawn.append(np.hstack([margin, *tiles]))
+        strip = np.hstack([margin, *tiles])
+        overview = _judge_overview([frames[frame] for frame in row["overview"]],
+                                   row["overview"].index(row["frames"][middle]), strip.shape[1])
+        drawn += [strip, overview, np.zeros((JUDGE_GAP, strip.shape[1], 3), np.uint8)]
     return {"sheet": _jpeg(np.vstack(drawn), JUDGE_QUALITY)}
 
 
@@ -351,6 +357,24 @@ def _judge_tile(frame: Picture | None, row: dict[str, Any], number: int) -> Pict
                     YELLOW, 2, cv2.LINE_AA)
     return cv2.copyMakeBorder(tile, *[JUDGE_BORDER] * 4, cv2.BORDER_CONSTANT,
                               value=BLACK if number else YELLOW)
+
+
+def _judge_overview(pictures: list[Picture], contact: int, width: int) -> Picture:
+    """These pictures in one line of this width, the one at place `contact` with a yellow border."""
+    across = (width - JUDGE_ROW_NUMBER_WIDTH) // len(pictures) - 2 * JUDGE_BORDER
+    size = across, round(across * JUDGE_TILE_SIZE[1] / JUDGE_TILE_SIZE[0])
+    tiles = [cv2.copyMakeBorder(cv2.resize(picture, size, interpolation=cv2.INTER_AREA),
+                                *[JUDGE_BORDER] * 4, cv2.BORDER_CONSTANT,
+                                value=YELLOW if place == contact else BLACK)
+             for place, picture in enumerate(pictures)]
+    line = np.zeros((tiles[0].shape[0], width, 3), np.uint8)
+    drawn = np.hstack(tiles)
+    line[:, JUDGE_ROW_NUMBER_WIDTH:JUDGE_ROW_NUMBER_WIDTH + drawn.shape[1]] = drawn
+    cv2.putText(line, "whole", (8, line.shape[0] // 2 - 4), cv2.FONT_HERSHEY_SIMPLEX, 0.6, WHITE, 1,
+                cv2.LINE_AA)
+    cv2.putText(line, "shot", (8, line.shape[0] // 2 + 18), cv2.FONT_HERSHEY_SIMPLEX, 0.6, WHITE, 1,
+                cv2.LINE_AA)
+    return line
 
 
 # ---- contact-to-camera: the camera of the contact picture (the steps of `camera` in pipeline/live/run.py)

@@ -14,6 +14,7 @@ import { stateOf } from './step_words.js';
 import type { WholeEvent } from './whole_events.js';
 import { failedCall, roboflowRefusal } from './wording.js';
 
+const AFTER_CONTACT: readonly StepName[] = ['camera', 'joints', 'body3d', 'body3d_seq', 'ball'];
 const isOfWhole = (event: RunEvent): event is WholeEvent => event.step.startsWith('whole_');
 
 // Returns the run after one more event, which came at this time of the page's own clock.
@@ -92,6 +93,7 @@ function apply(run: Run, event: LiveEvent, now: number): void {
     case 'pick': run.picks.set(event.shot, event); break;
     case 'contact':
       if (!run.picks.has(event.shot)) run.isEarly = true; // the shots do not wait for the labels
+      if (run.contacts.has(event.shot) && run.contacts.get(event.shot)?.frame !== event.frame) forgetView(run, event.shot);
       run.contacts.set(event.shot, event);
       break;
     case 'camera': applyCamera(run, event, now); break;
@@ -118,6 +120,23 @@ function apply(run: Run, event: LiveEvent, now: number): void {
   }
 }
 
+// The contact of a shot was changed: what came from the old one goes, until the run has made it again.
+function forgetView(run: Run, shot: number): void {
+  for (const ofEachShot of [run.cameras, run.joints, run.jointsFound, run.crops, run.tracks]) ofEachShot.delete(shot);
+  for (const step of AFTER_CONTACT) {
+    const others = (run.failures.get(step) ?? []).filter((failure) => failure.shot !== shot);
+    if (others.length) run.failures.set(step, others); else run.failures.delete(step);
+  }
+  if (run.lastTrack === shot) run.lastTrack = null;
+  const isIn = (views: readonly { readonly shot: number }[] | undefined) => views?.some((view) => view.shot === shot) ?? false;
+  if (!isIn(run.body?.views) && !isIn(run.motion?.views)) return;
+  run.body = null;
+  run.motion = null;
+  run.solved = null;
+  run.whyNotSolved = null;
+  run.ball = null;
+  run.hasScene = false;
+}
 function applyCamera(run: Run, event: CameraEvent, now: number): void {
   const numbers = event.accepted && event.camera ? pack(event.camera) : null;
   run.cameras.set(event.shot, { event, numbers, cameAt: run.stored ? 0 : now });

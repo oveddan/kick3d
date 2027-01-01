@@ -40,6 +40,16 @@ def test_a_row_has_the_contact_in_the_middle_and_stays_in_its_shot() -> None:
     assert row["frames"] == [None, None, 105, 110, 115, None, None]
 
 
+@pytest.mark.parametrize("frame, shot_range, place", [
+    (110, [0, 239, "cut"], 5), (0, [0, 239, "cut"], 0), (239, [0, 239, "cut"], 11), (103, [100, 107, "cut"], 5)])
+def test_the_overview_shows_the_whole_shot_with_the_contact(frame: int, shot_range: list[Any],
+                                                            place: int) -> None:
+    """In the order of time and inside the shot, also in one of eight pictures."""
+    overview = contact_judge.plan_row(contact(frame), shot_range, 25)["overview"]
+    assert len(overview) == 12 and overview == sorted(overview) and overview[place] == frame
+    assert shot_range[0] <= overview[0] and overview[-1] <= shot_range[1]
+
+
 @pytest.mark.parametrize("box", [BOX, [0, 0, 900, 300], [900, 980, 1000, 1000]])
 def test_what_is_shown_lies_in_the_frame(box: list[int]) -> None:
     """Also for a kicker at the edge, or a very large one. Width and height are the same part."""
@@ -87,16 +97,21 @@ def test_a_wrong_contact_is_replaced_or_dropped() -> None:
     assert "asked again: assist" in contacts[4]["why"] and "none seen" in contacts[5]["why"]
 
 
-def test_the_judge_alone_never_leaves_fewer_than_two() -> None:
-    """The best come back: a doubtful second answer before a pass, a pass before nothing."""
+def test_no_view_judged_wrong_is_kept_to_have_enough() -> None:
+    """Two views of different events give a wrong body. A doubt keeps its view."""
     first = {1: contact(140), 2: contact(240), 3: contact(340)}
     contacts, rows = contact_judge.decide(
-        first, {1: GONE, 2: A_PASS, 3: GONE}, {1: contact(145), 2: contact(None), 3: contact(None)},
-        {1: contact_judge.unknown_verdict()})
-    assert [contacts[shot]["frame"] for shot in first] == [145, 240, None]
-    assert [row["outcome"] for row in rows] == ["kept_for_want_of_views"] * 2 + ["dropped"]
-    alone, _ = contact_judge.decide({1: first[1]}, {1: A_PASS}, {1: contact(None)}, {})
-    assert alone[1] is first[1]
+        first, {1: GONE, 2: A_PASS, 3: contact_judge.unknown_verdict()},
+        {1: contact(145), 2: contact(None)}, {1: contact_judge.unknown_verdict()})
+    assert [contacts[shot]["frame"] for shot in first] == [None, None, 340]
+    assert contact_judge.why_too_few(contacts, rows).startswith(
+        "the views do not show the same contact")
+
+
+def test_few_views_without_a_drop_are_not_the_judges_doing() -> None:
+    """Then the later steps say themselves why they refuse."""
+    contacts, rows = contact_judge.decide({1: contact(140)}, {1: RIGHT}, {}, {})
+    assert contact_judge.why_too_few(contacts, rows) is None
 
 
 # ---- the blocks
@@ -257,6 +272,27 @@ def test_the_judge_has_the_wrong_ones_asked_again(tmp_path: Path, chain_class: t
     assert [row["shot"] for row in stored["without_contact"]] == [3, 4]
     assert len(run.events("contact_judged")) == 4
     assert run.events("body3d")[-1]["verdict"] == "good"
+
+
+@pytest.mark.parametrize("chain_class", CHAINS)
+def test_with_too_few_views_left_every_later_step_says_why(
+        tmp_path: Path, chain_class: type, monkeypatch: pytest.MonkeyPatch) -> None:
+    """And nobody is asked for a body of views that were judged wrong."""
+    def all_wrong(self: Any, *_: Any) -> Any:
+        rows = [dict(A_PASS, row=number) for number in range(1, len(self.judged_frames) + 1)]
+        return dict(rows=rows, same_contact_in_all_rows=False)
+
+    monkeypatch.setattr(JudgedWorkflows, "answer_kick3d_contact_judge", all_wrong)
+    run = run_chain(tmp_path / "run", chain_class, BOTH, monkeypatch)
+    assert all(event["frame"] is None for event in run.events("contact")[-4:])
+    for step in ("body3d", "body3d_seq", "ball"):
+        event = run.events(step)[-1]
+        assert event["verdict"] == "refused"
+        assert event["why"] == [contact_judge.TOO_FEW_VIEWS]
+    assert not {"contact-to-camera", "kick3d-body", "kick3d-motion-further"} & {
+        name for name, _ in run.workflows.asked}
+    stored = json.loads((run.out / runner.CORRECTIONS_FILE).read_text())
+    assert stored["why_no_3d"] == contact_judge.TOO_FEW_VIEWS
 
 
 @pytest.mark.parametrize("chain_class", CHAINS)

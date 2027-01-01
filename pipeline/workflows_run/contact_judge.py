@@ -23,6 +23,7 @@ Correction = dict[str, Any]
 # ---- the sheet
 PICTURES_EACH_SIDE = 3  # of the chosen frame
 SECONDS_BETWEEN_PICTURES = 0.2
+OVERVIEW_PICTURES = 12  # of the whole shot, below its row
 # The part of the frame that is shown, 16:9, round the kicker: so many of his heights high.
 HEIGHTS_OF_KICKER_SHOWN = 2.5
 LEAST_PART_SHOWN, MOST_PART_SHOWN = 0.35, 0.8  # of the frame's width
@@ -37,9 +38,8 @@ IN_WORDS = {"assist": "a pass or a cross before the scoring contact",
             "other_touch": "another touch, not the scoring contact",
             NO_CONTACT: "nobody touches the ball in the chosen frame"}
 
-FEWEST_VIEWS = 2  # the judge alone never leaves fewer
-# How near a verdict is to being right, to choose which dropped views come back.
-RANK_BY_EVENT = {SCORING_CONTACT: 3, CANNOT_TELL: 2, "assist": 1, "other_touch": 1, NO_CONTACT: 0}
+FEWEST_VIEWS = 2  # for anything in 3D
+TOO_FEW_VIEWS = "the views do not show the same contact: fewer than %d are left" % FEWEST_VIEWS
 
 
 def plan_row(contact: Contact, shot_range: list[Any], pictures_per_second: float) -> Row:
@@ -47,7 +47,8 @@ def plan_row(contact: Contact, shot_range: list[Any], pictures_per_second: float
 
     frames: the frame numbers from left to right, None where the shot has no such frame; the middle
     one is the contact. window: [left, top, width, height] of what is shown, and box: the kicker's,
-    [left, top, right, bottom]; both as parts of the frame, 0 to 1.
+    [left, top, right, bottom]; both as parts of the frame, 0 to 1. overview: frames over the whole
+    shot, evenly spaced, the contact in the place of the nearest.
     """
     step = max(1, round(SECONDS_BETWEEN_PICTURES * pictures_per_second))
     wanted = [contact["frame"] + place * step
@@ -59,7 +60,18 @@ def plan_row(contact: Contact, shot_range: list[Any], pictures_per_second: float
                MOST_PART_SHOWN)
     corner = [min(max(middle - part / 2, 0), 1 - part)
               for middle in ((left + right) / 2, (top + bottom) / 2)]
-    return dict(frames=frames, window=[*corner, part, part], box=[left, top, right, bottom])
+    return dict(frames=frames, window=[*corner, part, part], box=[left, top, right, bottom],
+                overview=plan_overview(contact["frame"], shot_range))
+
+
+def plan_overview(contact_frame: int, shot_range: list[Any]) -> list[int]:
+    """OVERVIEW_PICTURES frames over the whole shot, in order; the contact is one of them."""
+    first, last = shot_range[:2]
+    spacing = (last + 1 - first) / OVERVIEW_PICTURES
+    frames = [first + int((place + 0.5) * spacing) for place in range(OVERVIEW_PICTURES)]
+    place_of_contact = min(max(int((contact_frame - first) / spacing), 0), OVERVIEW_PICTURES - 1)
+    frames[place_of_contact] = contact_frame
+    return frames
 
 
 def read_verdicts(said_rows: list[Any], count: int) -> list[Verdict]:
@@ -110,8 +122,7 @@ def decide(first: dict[ShotNumber, Contact], first_verdicts: dict[ShotNumber, Ve
 
     first: contacts with a frame, all judged. second: the new answers for the wrong ones, those with
     a frame judged too. A wrong one is replaced if its new answer is now the scoring contact, else
-    dropped: its contact then has no frame and says why. If fewer than FEWEST_VIEWS are left, the
-    best of the dropped come back.
+    dropped: its contact then has no frame and says why. Also if too few views are left then.
     """
     contacts, corrections = {}, {}
     for shot, contact in first.items():
@@ -131,7 +142,6 @@ def decide(first: dict[ShotNumber, Contact], first_verdicts: dict[ShotNumber, Ve
         row.update(outcome="dropped", kept_frame=None,
                    reason=why_dropped(verdict, redone, new_verdict))
         contacts[shot] = no_contact(row["reason"])
-    bring_back_the_best(contacts, corrections, first, second)
     return contacts, [corrections[shot] for shot in sorted(corrections)]
 
 
@@ -148,29 +158,12 @@ def no_contact(why: str) -> Contact:
     return dict(frame=None, confidence=None, kicker_box=None, why=why)
 
 
-def best_answer(row: Correction, first: dict[ShotNumber, Contact], second: dict[ShotNumber, Contact]
-                ) -> tuple[tuple[int, float], ShotNumber, Contact]:
-    """Of the two answers about a dropped shot the better one: (how good it is, shot, contact)."""
-    shot = row["shot"]
-    judged = [(row["first_verdict"], first[shot])]
-    if row["second_verdict"]:
-        judged.append((row["second_verdict"], second[shot]))
-    ranked = [((RANK_BY_EVENT[verdict["event"]], contact.get("confidence") or 0), shot, contact)
-              for verdict, contact in judged]
-    return max(ranked, key=lambda answer: answer[0])
-
-
-def bring_back_the_best(contacts: dict[ShotNumber, Contact], corrections: dict[ShotNumber, Correction],
-                        first: dict[ShotNumber, Contact], second: dict[ShotNumber, Contact]) -> None:
-    """Undoes drops until FEWEST_VIEWS are left, the verdict nearest to right first."""
-    dropped = [best_answer(row, first, second)
-               for row in corrections.values() if row["outcome"] == "dropped"]
-    missing = max(FEWEST_VIEWS - (len(corrections) - len(dropped)), 0)
-    for _, shot, contact in sorted(dropped, key=lambda answer: answer[0], reverse=True)[:missing]:
-        contacts[shot] = contact
-        corrections[shot].update(
-            outcome="kept_for_want_of_views", kept_frame=contact["frame"],
-            reason="kept though judged wrong: fewer than %d views would be left" % FEWEST_VIEWS)
+def why_too_few(contacts: dict[ShotNumber, Contact], corrections: list[Correction]) -> str | None:
+    """Why there can be no 3D after the judge dropped views; None if enough are left or none was
+    dropped."""
+    left = sum(contact["frame"] is not None for contact in contacts.values())
+    has_dropped = any(row["outcome"] == "dropped" for row in corrections)
+    return TOO_FEW_VIEWS if has_dropped and left < FEWEST_VIEWS else None
 
 
 class WaitingForJudge:

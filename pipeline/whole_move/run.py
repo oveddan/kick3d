@@ -37,7 +37,7 @@ import sys
 import threading
 import time
 import traceback
-from concurrent.futures import Future, ThreadPoolExecutor
+from concurrent.futures import Future, ThreadPoolExecutor, wait
 from functools import cached_property
 from pathlib import Path
 from typing import NamedTuple
@@ -212,6 +212,14 @@ class WholeMove:
             if where == folder:
                 process.terminate()
 
+    def give_up_view(self, shot: int, folder: Path) -> None:
+        """Ends the work on a view whose camera was solved again since, before its files are deleted."""
+        before = self.early.pop(shot, None)
+        if before:
+            jobs = [job for job in (before.cameras, before.ball, before.scorer) if job]
+            while wait(jobs, 0.1).not_done and not self.stopped.is_set():
+                self.end_in(folder)  # again and again: the next program may just have started
+
     # ---- before the live run's 3D body
     def watch_cameras(self) -> dict:
         """Starts on a view at its `camera` event. Returns the `body3d` event when it comes."""
@@ -238,6 +246,7 @@ class WholeMove:
         shot, cuts = event["shot"], self.live.last("cuts")
         folder = self.folder / "views" / str(shot)
         folder.mkdir(parents=True, exist_ok=True)
+        self.give_up_view(shot, folder)
         forget_last_run(folder)
         shutil.copyfile(self.folder / "pts.json", folder / "pts.json")
         (folder / "clocks.json").write_text(json.dumps({"late": {str(shot): 0.0}}))
