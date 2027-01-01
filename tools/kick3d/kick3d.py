@@ -4,7 +4,7 @@
     python tools/kick3d/kick3d.py run VIDEO --out DIR [--whole-move]    video in, 3D out; events on stdout
     python tools/kick3d/kick3d.py whole-move RUN_DIR VIDEO              the whole move from a finished run
     python tools/kick3d/kick3d.py report RUN_DIR [--json]               what came out of each step, and why not
-    python tools/kick3d/kick3d.py pictures RUN_DIR [--all] [--json]     the few pictures to judge a run by, or all
+    python tools/kick3d/kick3d.py pictures RUN_DIR [--crops DIR]        the few pictures to judge a run by (--all: every one)
 
 and single blocks, which print JSON:
 
@@ -14,6 +14,10 @@ and single blocks, which print JSON:
     python tools/kick3d/kick3d.py body VIEWS.json
     python tools/kick3d/kick3d.py workflow NAME --inputs INPUTS.json
     python tools/kick3d/kick3d.py rerun RUN_DIR --out DIR
+
+`run`, `whole-move` and a hosted `workflow` are paid. Before them: a key helper is up (tools/keyhelper/README.md), its
+address is in KICK3D_KEYHELPER, the model files are on this machine (tools/setup/check.py), and for the whole move the
+video is inside this repository's folder. The rest is in .claude/skills/kick3d/SKILL.md.
 
 Exit status: 0 it is there; 1 it broke off; 2 the command is wrong, nothing was started; 3 it came to its end
 but something was refused, and the output says what and why.
@@ -30,6 +34,7 @@ from typing import Any
 sys.dont_write_bytecode = True
 
 import chain_steps  # noqa: E402
+import picture_crops  # noqa: E402
 import run_chain  # noqa: E402
 import run_folder  # noqa: E402
 import run_pictures  # noqa: E402
@@ -38,6 +43,13 @@ import services  # noqa: E402
 import single_blocks  # noqa: E402
 
 WRONG_COMMAND = 2
+BEFORE_A_RUN = """Video in, 3D of the kick out. Events on stdout, one JSON object a line.
+
+Needed first: a key helper that is up (tools/keyhelper/README.md) with its address in KICK3D_KEYHELPER, the model files
+on this machine (tools/setup/check.py), and for --whole-move a video inside this repository's folder. If one is missing,
+nothing starts and nothing is paid.
+Costs 35 to 86 paid requests to Roboflow, and with --whole-move 7 to 179 more (stored runs).
+The rest is in .claude/skills/kick3d/SKILL.md."""
 
 
 def read_arguments() -> tuple[argparse.Namespace, list[str]]:
@@ -45,8 +57,8 @@ def read_arguments() -> tuple[argparse.Namespace, list[str]]:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
 
-    def add(name: str, *paths: str, as_json: bool = False) -> argparse.ArgumentParser:
-        command = commands.add_parser(name)
+    def add(name: str, *paths: str, as_json: bool = False, about: str | None = None) -> argparse.ArgumentParser:
+        command = commands.add_parser(name, description=about, formatter_class=argparse.RawDescriptionHelpFormatter)
         for path in paths:
             command.add_argument(path, type=Path)
         if as_json:
@@ -57,7 +69,9 @@ def read_arguments() -> tuple[argparse.Namespace, list[str]]:
     add("report", "run_folder", as_json=True)
     pictures = add("pictures", "run_folder", as_json=True)
     pictures.add_argument("--all", action="store_true", help="not only one shot for each camera position")
-    run = add("run", "video")
+    pictures.add_argument("--crops", type=Path, metavar="DIR",
+                          help="also cut the kicker out of each contact picture listed, enlarged, into this folder")
+    run = add("run", "video", about=BEFORE_A_RUN)
     run.add_argument("--out", type=Path, required=True, help="a new folder")
     run.add_argument("--whole-move", action="store_true", help="then the whole move, named after the folder")
     add("whole-move", "run_folder", "video")
@@ -125,9 +139,13 @@ def main() -> int:
             report = run_report.make_report(run_folder.read_run(arguments.run_folder))
             return show(report, run_report.as_text(report), arguments.json)
         if command == "pictures":
-            pictures = run_pictures.list_pictures(run_folder.read_run(arguments.run_folder))
+            run = run_folder.read_run(arguments.run_folder)
+            pictures = run_pictures.list_pictures(run)
             chosen = [picture for picture in pictures if arguments.all or picture["look_first"]]
-            return show(chosen, run_pictures.as_text(pictures, arguments.all), arguments.json)
+            if arguments.crops:
+                chosen = picture_crops.add_crops(run, chosen, arguments.crops)
+            listed = chosen + [picture for picture in pictures if not arguments.all and not picture["look_first"]]
+            return show(chosen, run_pictures.as_text(run, listed, arguments.all), arguments.json)
         if command == "run":
             return run_chain.run_chain(arguments.video, arguments.out, arguments.whole_move)
         if command == "whole-move":
@@ -139,7 +157,7 @@ def main() -> int:
                                                     arguments.video and arguments.video.resolve(), more)
         with contextlib.redirect_stdout(sys.stderr):  # the engine prints too; stdout is for the answer
             answer, is_there = run_block(arguments)
-    except (run_chain.CannotStart, run_folder.NotARun) as error:
+    except (run_chain.CannotStart, run_folder.NotARun, picture_crops.CannotCrop) as error:
         print("kick3d: %s" % error, file=sys.stderr)
         return WRONG_COMMAND
     except (single_blocks.BlockFailed, OSError, ValueError, RuntimeError) as error:

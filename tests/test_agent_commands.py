@@ -247,21 +247,89 @@ def test_reasons_are_in_words() -> None:
         "may be exchanged: legs -0.1 to 0.2 s and 0.3 to 0.4 s", "views: 2 to 3"]
 
 
-def test_pictures_are_one_shot_for_each_camera_position_behind_the_body(tmp_path: Path) -> None:
-    write_lines(tmp_path / "events.jsonl", events_with_replays())
-    (tmp_path / "sheets").mkdir()
+def make_run_with_pictures(folder: Path) -> list[str]:
+    """Returns the names of its pictures. They are empty files."""
+    write_lines(folder / "events.jsonl", events_with_replays())
+    (folder / "sheets").mkdir()
     names = ["contact_%d.jpg" % shot for shot in range(5)] + [
         "camera_1_40_classical.jpg", "camera_1_40_learned.jpg", "camera_2_40_learned.jpg", "camera_3_40_learned.jpg",
         "sheets/shot_0.jpg", "sheets/coarse_0.jpg"]
     for name in [*names, "something_else.jpg"]:
-        (tmp_path / name).touch()
+        (folder / name).touch()
+    return names
+
+
+def test_pictures_are_one_shot_for_each_camera_position_behind_the_3d(tmp_path: Path) -> None:
+    names = make_run_with_pictures(tmp_path)
     first = json.loads(call("pictures", tmp_path, "--json").stdout)
     assert [Path(picture["file"]).name for picture in first] == [
         "contact_1.jpg", "contact_2.jpg", "camera_1_40_learned.jpg", "camera_2_40_learned.jpg"], "1 is surer than 0"
     assert first[0]["about"] == "shot 1, frame 40" and all(picture["check"] for picture in first)
     everything = json.loads(call("pictures", tmp_path, "--json", "--all").stdout)
     assert len(everything) == len(names) and everything[:4] == first
-    assert "7 more with --all." in call("pictures", tmp_path).stdout
+    text = call("pictures", tmp_path).stdout
+    assert "7 more with --all." in text
+    assert "  shots 0 and 1: body, motion, ball at contact; shown by shot 1" in text and "  shot 2: body, motion" in text
+
+
+def test_pictures_have_the_position_that_only_the_whole_move_uses(tmp_path: Path) -> None:
+    make_run_with_pictures(tmp_path)
+    whole_folder = tmp_path / "whole"
+    write_lines(whole_folder / "events.jsonl", [])
+    (whole_folder / "scene.json").write_text(json.dumps({"views": [
+        {"shot": 2, "used": True}, {"shot": 3, "used": True}, {"shot": 4, "used": False}]}))
+    (tmp_path / "whole_move.json").write_text(json.dumps({"folder": str(whole_folder)}))
+    pictures = json.loads(call("pictures", tmp_path, "--json").stdout)
+    assert {picture["shot"]: picture["results"] for picture in pictures} == {
+        1: ["body", "motion", "ball at contact"], 2: ["body", "motion", "whole move"], 3: ["whole move"]}
+
+
+def test_crops_are_the_enlarged_kicker_with_the_ball(tmp_path: Path) -> None:
+    import cv2
+    import numpy as np
+    run, crops = tmp_path / "run", tmp_path / "crops"
+    make_run_with_pictures(run)
+    events = [dict(event, kicker_box=[400, 450, 460, 475]) if (event["step"], event.get("shot")) == ("contact", 1)
+              else event for event in events_with_replays()]
+    write_lines(run / "events.jsonl", events)
+    picture = np.zeros((1080, 1920, 3), np.uint8)
+    picture[432:497, 864:912] = (0, 0, 255)  # the kicker, where the box is
+    picture[485:497, 915:927] = (255, 255, 255)  # the ball, beside it
+    cv2.imwrite(str(run / "contact_1.jpg"), picture)
+    before = sorted(run.rglob("*"))
+    listed = {picture["shot"]: picture for picture in json.loads(
+        call("pictures", run, "--json", "--crops", crops).stdout) if picture["kind"] == "contact"}
+    crop = cv2.imread(listed[1]["crop"])
+    assert Path(listed[1]["crop"]).parent == crops and max(crop.shape) == 900
+    assert (crop.min(axis=2) > 200).sum() > 5000, "the ball is in it, and large"
+    assert listed[2]["crop"] is None and "no box" in listed[2]["why_no_crop"]
+    assert "no crop: the run has no box" in call("pictures", run, "--crops", crops).stdout
+    assert sorted(run.rglob("*")) == before
+
+
+def test_crops_are_never_written_into_the_run(tmp_path: Path) -> None:
+    make_run_with_pictures(tmp_path)
+    answer = call("pictures", tmp_path, "--crops", tmp_path / "crops")
+    assert answer.returncode == 2 and not (tmp_path / "crops").exists()
+
+
+def test_few_pictures_for_the_motion_is_not_said_as_if_it_were_about_contact(tmp_path: Path) -> None:
+    few = {"shot": 3, "used": False, "why": "only 0 pictures with a camera and joints"}
+    counted = {**few, "pictures": {"asked": 22, "had_people": 22, "had_camera": 21, "accepted": 0},
+               "stopped": ["the kicker was lost at picture +3"]}
+    for view, says in ((few, "round contact, 0 of its pictures have both a camera and joints"),
+                       (counted, "of the 22 pictures round contact that were looked at, 21 have a camera, and the kicker "
+                                 "was recognized in 0; the kicker was lost at picture +3")):
+        write_lines(tmp_path / "events.jsonl", [
+            *events_with_replays(), {"t": 9.0, "step": "body3d_seq", "verdict": "rough", "times": [0.0],
+                                     "views": [{"shot": 0, "used": True}, view]}])
+        assert "shot 3 left out: too few for a motion: " + says in report_of(tmp_path)["motion"]["notes"]
+
+
+def test_help_says_what_a_run_needs_and_costs() -> None:
+    for words in (call("run", "--help").stdout, call("--help").stdout):
+        assert "KICK3D_KEYHELPER" in words and "check.py" in words and "SKILL.md" in words
+    assert "paid requests" in call("run", "--help").stdout
 
 
 def test_pictures_of_a_run_without_any(finished_run: Path) -> None:

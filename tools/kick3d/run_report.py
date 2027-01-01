@@ -4,6 +4,7 @@ paid requests.
 No limit is set here. Every verdict ("good", "rough", "refused") is the one the run itself gave, and every
 check comes with the limit that the code which made it wrote beside it.
 """
+import re
 from collections.abc import Callable
 from typing import Any
 
@@ -124,7 +125,7 @@ def row_of_contact(run: RunFolder) -> Row:
 def row_of_camera(run: RunFolder) -> Row:
     """Which cameras were solved, and from how many places they look. The score is how well a camera explains the picture, 0 to 1; whether
     it is accepted is decided by the limits in pipeline/live/cam/judge.py, not by the score alone."""
-    row = row_of_shots(run, "camera", lambda event: bool(event.get("accepted")), "have a camera",
+    row = row_of_shots(run, "camera", lambda event: bool(event.get("accepted")), "have a camera at contact",
                        ("frame", "method", "score", "markings_on_paint", "why"))
     scores = ["%d: %.2f" % (shot["shot"], shot["score"]) for shot in row.get("shots", ())
               if shot["found"] and shot.get("score") is not None]
@@ -138,7 +139,7 @@ def row_of_joints(run: RunFolder) -> Row:
     def has_joints(event: Event) -> bool:
         return bool(event.get("xy") or event.get("frames"))
 
-    row = row_of_shots(run, "joints", has_joints, "have the kicker's joints",
+    row = row_of_shots(run, "joints", has_joints, "have the kicker's joints at contact",
                        ("frame", "pose", "pose_name", "score", "pose_note", "toe_note", "why"))
     models = sorted({shot["pose_name"] for shot in row.get("shots", ()) if shot.get("pose_name")})
     if models:
@@ -156,13 +157,28 @@ def add_places(row: Row, run: RunFolder, shots: list[int], says: str) -> Row:
                 camera_positions=None if places is None else len(places), shots_by_camera_position=places)
 
 
+def say_why_left_out(view: Event) -> str | None:
+    """Why a shot is not used, or None if the run does not say. "only 0 pictures with a camera and joints" is
+    about the pictures round contact that a motion is made from, not about the contact picture."""
+    why = "; ".join(as_reasons(view.get("why")))
+    few = re.fullmatch(r"only (\d+) pictures with a camera and joints", why)
+    if not few:
+        return why or None
+    pictures = view.get("pictures") or {}
+    if None in (pictures.get("asked"), pictures.get("had_camera"), pictures.get("accepted")):
+        return "too few for a motion: round contact, %s of its pictures have both a camera and joints" % few[1]
+    says = ("too few for a motion: of the %d pictures round contact that were looked at, %d have a camera, and the "
+            "kicker was recognized in %d" % (pictures["asked"], pictures["had_camera"], pictures["accepted"]))
+    return "; ".join([says, *as_reasons(view.get("stopped"))])
+
+
 def left_out_shots(run: RunFolder, event: Event) -> list[dict[str, Any]]:
     """[{shot, why}] of the shots that had a camera and joints, but are not in a body or a motion."""
     with_joints = {shot for shot, joints in events_of_kick_shots(run, "joints").items()
                    if joints.get("xy") or joints.get("frames")}
     rows = {view["shot"]: view for view in event.get("views") or [] if "shot" in view}
     shots = (set(rows) | (with_joints & set(solved_cameras(run.events)))) - set(used_shots(event))
-    return [{"shot": shot, "why": "; ".join(as_reasons(rows.get(shot, {}).get("why"))) or None}
+    return [{"shot": shot, "why": say_why_left_out(rows.get(shot, {}))}
             for shot in sorted(shots)]
 
 

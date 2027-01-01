@@ -18,7 +18,8 @@ python3 tools/setup/check.py
 It says what of the environment is there and how to get the rest. `docs/setup.md` has the setup. Below,
 `python` is the pipeline's: `pipeline/workflow/.venv/bin/python`. Call everything from the root of the repository.
 
-`steps`, `report` and `pictures` need only Python 3.10 or newer, no packages. They are free and change nothing.
+`steps`, `report` and `pictures` need only Python 3.10 or newer, no packages (`--crops` needs the
+pipeline's). They are free and change nothing.
 
 ## Run a clip
 
@@ -42,7 +43,7 @@ If one of the first three is missing, the command says so in one line and stops 
 ```
 python tools/kick3d/kick3d.py run video/clip.mp4 --out pipeline/workflows_run/out/my-clip --whole-move
 python tools/kick3d/kick3d.py report pipeline/workflows_run/out/my-clip
-python tools/kick3d/kick3d.py pictures pipeline/workflows_run/out/my-clip
+python tools/kick3d/kick3d.py pictures pipeline/workflows_run/out/my-clip --crops /tmp/my-clip-crops
 ```
 
 - The clip needs the kick from at least two angles, better three, with painted lines or the goal in view.
@@ -78,13 +79,19 @@ Never call a run good from the report alone. In this order:
    shots, so a `good` from 2 positions is weaker than one from 3. From 1 position there is no 3D to trust.
 3. **Who was left out.** Under `body` and `motion`: shots with a camera and joints that were not used, and why. Is it
    the same kick? A shot of the pass can be picked too.
-4. **Open the pictures** that `pictures` lists: for each camera position behind the body, one contact picture and one
-   camera overlay. In the first the kicker's foot touches the ball, not before, not after, and it is the same kick in
-   all. In the second the cyan lines lie on the painted lines and the goal frame. If something is wrong there, or a
-   shot is missing, open the rest: `pictures RUN_DIR --all`.
+4. **Open the pictures** that `pictures RUN_DIR --crops DIR` lists: for each camera position behind any 3D result, one
+   contact picture and one camera overlay. The kicker is small in the whole picture, so look at his crop, which goes
+   into DIR: his foot touches the ball, not before, not after, and it is the same kick in all. In the overlay the cyan
+   lines lie on the painted lines and the goal frame. If something is wrong there, or a shot is missing, open the
+   rest: `--all`.
+   For a camera, go by the report's `camera` row: a camera that is listed there passed the chain's limits, and the
+   score says how sure it is beside the others (0.50 can be right). The overlay is the cross-check.
 5. **Each verdict.** `good`: every check passed. `rough`: it was made and is shown, but at least one check failed; `why`
    says which, by how much and the limit. Say so whenever you quote it. `refused`: not made, or not shown. That is an
    answer: report it with its reason, and do not loosen a limit to get rid of it.
+6. **Good enough to show?** The live page's own rule: `good` and `rough` are both drawn, `rough` with that word and the
+   failed checks beside it. A ball that is not `good` gets a dashed gray path and no speed. `refused` is not drawn,
+   only its reason; if the whole move is refused, the kick alone stays.
 
 The ball has two rows:
 

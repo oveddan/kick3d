@@ -39,21 +39,35 @@ def describe(run: RunFolder, kind: str, shot: int, frame: str | None) -> str:
     return "shot %d, frame %s%s" % (shot, frame, ", later not picked" if without_kick else "")
 
 
-def shots_to_look_at(run: RunFolder) -> list[int]:
-    """One shot for each camera position behind the 3D body at contact: the one with the surest camera. If
-    there is no body, one for each position of a solved camera."""
-    cameras = solved_cameras(run.events)
-    shots = used_shots(last_event(run.events, "body3d")) or [
+def shots_of_results(run: RunFolder) -> dict[str, list[int]]:
+    """{3D result: the shots it was made from}, of those the run has."""
+    ball = last_event(run.events, "ball") or {}
+    whole_scene = run.whole_move.scene if run.whole_move else {}
+    shots = {"body": used_shots(last_event(run.events, "body3d")),
+             "motion": used_shots(last_event(run.events, "body3d_seq")),
+             "ball at contact": [view["shot"] for view in ball.get("views") or [] if view.get("at_contact")],
+             "whole move": used_shots(whole_scene)}
+    return {result: of_result for result, of_result in shots.items() if of_result}
+
+
+def positions_to_look_at(run: RunFolder) -> list[dict[str, Any]]:
+    """[{shot, shots, results}], one for each camera position behind any 3D result: the shot to look at, which
+    is the one with the surest camera, all shots from there, and the results they are in. If there is no 3D,
+    the positions of all solved cameras."""
+    cameras, results = solved_cameras(run.events), shots_of_results(run)
+    shots = sorted({shot for of_result in results.values() for shot in of_result}) or [
         shot for shot in cameras if shot not in shots_without_kick(run.events)]
     places = places_of(run.events, shots) or [[shot] for shot in shots]
-    return sorted(max(place, key=lambda shot: cameras.get(shot, {}).get("score") or 0) for place in places)
+    return [{"shot": max(place, key=lambda shot: cameras.get(shot, {}).get("score") or 0), "shots": place,
+             "results": [result for result, of_result in results.items() if set(place) & set(of_result)]}
+            for place in places]
 
 
 def files_to_look_at(run: RunFolder, pictures: list[dict[str, Any]]) -> set[str]:
     """The contact picture and the camera overlay of those shots. A shot can have an overlay of every method
     that was tried: then that of the method the run took."""
     chosen = set()
-    for shot in shots_to_look_at(run):
+    for shot in (position["shot"] for position in positions_to_look_at(run)):
         method = last_event_of_each_shot(run.events, "camera").get(shot, {}).get("method")
         for kind in (CONTACT, CAMERA):
             files = [picture["file"] for picture in pictures if (picture["kind"], picture["shot"]) == (kind, shot)]
@@ -75,7 +89,9 @@ def list_pictures(run: RunFolder) -> list[dict[str, Any]]:
                               "about": describe(run, kind, shot, match.groupdict().get("frame")),
                               "check": CHECKS[kind]})
     first, order = files_to_look_at(run, found), list(NAMES)
-    found = [dict(picture, look_first=picture["file"] in first) for picture in found]
+    serves = {position["shot"]: position["results"] for position in positions_to_look_at(run)}
+    found = [dict(picture, look_first=picture["file"] in first, **(
+        {"results": serves[picture["shot"]]} if picture["file"] in first else {})) for picture in found]
     found.sort(key=lambda picture: (not picture["look_first"], order.index(picture["kind"]), picture["shot"],
                                     picture["file"]))
     return found + pictures_of_whole_move(run)
@@ -90,17 +106,33 @@ def pictures_of_whole_move(run: RunFolder) -> list[dict[str, Any]]:
             for file in files for name, check in OF_WHOLE_MOVE.items() if re.fullmatch(name, file.name)]
 
 
-def as_text(pictures: list[dict[str, Any]], with_all: bool) -> str:
-    """Two lines a picture: those to look at first, and the others only if asked for."""
+def say_position(position: dict[str, Any]) -> str:
+    """Which shots look from one place, and which results they are in."""
+    shots, results = position["shots"], ", ".join(position["results"]) or "no 3D result"
+    if len(shots) == 1:
+        return "  shot %d: %s" % (shots[0], results)
+    return "  shots %s: %s; shown by shot %d" % (" and ".join(map(str, shots)), results, position["shot"])
+
+
+def as_text(run: RunFolder, pictures: list[dict[str, Any]], with_all: bool) -> str:
+    """The camera positions, then two lines a picture: those to look at first, and the others only if asked
+    for. A picture with a crop has a third line."""
     if not pictures:
         return "No pictures in this run."
     first = [picture for picture in pictures if picture["look_first"]]
     others = [picture for picture in pictures if not picture["look_first"]]
 
     def lines_of(chosen: list[dict[str, Any]]) -> list[str]:
-        return ["  %s\n      %s: %s" % (picture["file"], picture["about"], picture["check"]) for picture in chosen]
+        lines = []
+        for picture in chosen:
+            lines += ["  " + picture["file"], "      %s: %s" % (picture["about"], picture["check"])]
+            if "crop" in picture:
+                lines.append("      " + ("crop: " + picture["crop"] if picture["crop"] else
+                                         "no crop: " + picture["why_no_crop"]))
+        return lines
 
-    lines = ["Look at these, one shot for each camera position:", *lines_of(first)] if first else [
+    lines = ["Camera positions, and the results each one serves:", *map(say_position, positions_to_look_at(run)),
+             "Look at these, one shot for each camera position:", *lines_of(first)] if first else [
         "No camera was solved, so there is none to look at first."]
     if with_all:
         return "\n".join([*lines, "The others:", *lines_of(others)])
