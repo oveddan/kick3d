@@ -1,5 +1,5 @@
 """Run the ViTPose++ huge whole-body head (133 points) on the 36 hand-marked pictures. Reads no hand mark.
-    pipeline/vitpose/.venv/bin/python pipeline/vitpose_wholebody/run.py            (from the project folder) -> predictions.json, work/sanity.jpg
+    pipeline/workflow/.venv/bin/python pipeline/vitpose_wholebody/run.py            (from the project folder) -> predictions.json, work/sanity.jpg
 
 Needs pipeline/vitpose_wholebody/weights/vitpose+_huge.pth (sources.md) and the port already in pipeline/vitpose/hf_cache.
 Same player box and crops as pipeline/vitpose/run.py. Points are stored as pixel index in the 1920x1080 frame.

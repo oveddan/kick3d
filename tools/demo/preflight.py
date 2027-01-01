@@ -21,8 +21,6 @@ from urllib.parse import urljoin
 sys.dont_write_bytecode = True
 import demo_setup as setup  # noqa: E402
 
-LEAST_HOURS_LEFT = 2
-CALLS_FOR_TWO_RUNS = 500  # one run of the clip with its whole move takes a little over 200
 HIGHEST_LOAD = 4.0
 LEAST_FREE_GIGABYTES = 10
 STORED_RUNS = ["20261229-162502-1ec2aa", "20261229-151627-d4c77a"]
@@ -49,21 +47,13 @@ class NotChecked(Exception):
 # ---- the checks: each gives back the words after "ok", or raises Problem
 def check_helper(port: int) -> str:
     try:
-        status = setup.helper_status(port)
-        roboflow, seconds_left = status["services"]["roboflow"], status["seconds_left"]
-        used, limit, has_key = roboflow["calls"], roboflow["limit"], roboflow["available"]
+        state = setup.state_of_helper(setup.helper_status(port), setup.MOST_CALLS)
     except (OSError, ValueError, KeyError, TypeError):
         raise Problem("no key helper answers on port %d. Start it: %s" % (port, setup.HELPER_COMMAND % port))
-    about = "key helper: %s left, %d of %d calls used, no run starts above %d" % (
-        setup.in_hours(seconds_left), used, limit, setup.MOST_CALLS)
-    again = "Stop it (Ctrl-C in its tab) and start it again: " + setup.HELPER_COMMAND % port
-    if not has_key:
-        raise Problem("the key helper holds no Roboflow key. " + again)
-    if seconds_left <= LEAST_HOURS_LEFT * 3600:
-        raise Problem("%s; that is not more than %d hours. %s" % (about, LEAST_HOURS_LEFT, again))
-    if min(limit, setup.MOST_CALLS) - used < CALLS_FOR_TWO_RUNS:
-        raise Problem("%s; too few are left for two runs. %s" % (about, again))
-    return about
+    if state.trouble:
+        raise Problem("key helper: %s; %s. Stop it (Ctrl-C in its tab) and start it again: %s"
+                      % (state.about, state.trouble, setup.HELPER_COMMAND % port))
+    return "key helper: " + state.about
 
 
 def check_pose_service() -> str:

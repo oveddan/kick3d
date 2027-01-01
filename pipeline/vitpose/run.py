@@ -1,5 +1,5 @@
 """Run ViTPose+ base and huge on the 36 hand-marked pictures. Reads no hand mark. Writes predictions.json.
-    pipeline/vitpose/.venv/bin/python pipeline/vitpose/run.py            (from the project folder; first run downloads the weights)
+    pipeline/workflow/.venv/bin/python pipeline/vitpose/run.py            (from the project folder; first run downloads the weights)
 
 Box: the stored player box of handmarks/frames.json (his outline joined with the crop box), not taken from the marks.
 Image: the lossless 256 px (or larger) crop of handmarks/crops. Points are stored as pixel index in the 1920x1080 frame.

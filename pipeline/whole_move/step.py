@@ -3,6 +3,7 @@
     KICK3D_WHOLE_MOVE=FOLDER pipeline/workflow/.venv/bin/python -B pipeline/whole_move/step.py long_cameras
 """
 import importlib
+import multiprocessing
 import sys
 from pathlib import Path
 
@@ -18,4 +19,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    # the default on a Mac; on Linux a worker would otherwise copy this process, threads and all
+    multiprocessing.set_start_method("spawn")
     main()

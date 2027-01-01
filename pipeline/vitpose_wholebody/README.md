@@ -38,4 +38,4 @@ both models are scored with their **big toe**. "Surer" keeps the upright or turn
 - SAM 3D Body uses the three-view left/right naming of `experiments/body/heels/` (same toe numbers with its own naming).
 - Upright ViTPose runs have no flip test, as in `pipeline/vitpose/`.
 
-From the project folder: `pipeline/vitpose/.venv/bin/python pipeline/vitpose_wholebody/run.py`, then the same with `score.py`. Nothing was installed.
+From the project folder: `pipeline/workflow/.venv/bin/python pipeline/vitpose_wholebody/run.py`, then the same with `score.py`. Nothing was installed.
