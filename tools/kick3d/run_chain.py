@@ -42,11 +42,10 @@ def make_environment(with_whole_move: bool) -> dict[str, str]:
     return {**settings_of_page(), **os.environ, "KICK3D_WHOLE_MOVE": "1" if with_whole_move else "0"}
 
 
-def check_answers(*missing: str | None) -> None:
+def check_answers(missing: str | None) -> None:
     """missing: what services.py found, None if all is there."""
-    for problem in missing:
-        if problem:
-            raise CannotStart(problem)
+    if missing:
+        raise CannotStart(missing)
 
 
 def check_out(out: Path) -> None:
@@ -101,7 +100,7 @@ def run_chain(video: Path, out: Path, with_whole_move: bool) -> int:
     check_out(out)
     if with_whole_move:
         check_name(out.name)
-    check_answers(services.missing_key_helper(), services.missing_files_of_a_run())
+    check_answers(services.missing_for_a_run())
     program = start([str(CHAIN), str(video), "--out", str(out)], make_environment(with_whole_move))
     try:
         for line in whole_lines(out / "events.jsonl", program.stdout):
@@ -124,7 +123,7 @@ def run_whole_move(run_folder: Path, video: Path) -> int:
     events_file = run_folder / "events.jsonl"
     if not events_file.is_file():
         raise CannotStart("no events.jsonl in %s" % run_folder)
-    check_answers(services.missing_key_helper(), services.missing_files_of_a_run())
+    check_answers(services.missing_for_a_run())
     folder = PROJECT / WHOLE_MOVES / run_folder.name
     SCENES.mkdir(parents=True, exist_ok=True)  # the scene goes there, and a fresh checkout does not have it
     (run_folder / LINK_TO_WHOLE_MOVE).write_text(json.dumps({"folder": str(folder)}))

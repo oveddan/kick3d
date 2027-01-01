@@ -368,7 +368,7 @@ def test_run_does_not_start_without_a_key_helper(tmp_path: Path) -> None:
     (tmp_path / "video.mp4").touch()
     for variables in ({}, {"KICK3D_KEYHELPER": "http://127.0.0.1:9"}):  # nothing answers on port 9
         answer = call("run", tmp_path / "video.mp4", "--out", tmp_path / "out", **variables)
-        assert answer.returncode == 2 and "tools/keyhelper/keyhelper.py" in answer.stderr
+        assert answer.returncode == 2 and "key-helper: " in answer.stderr
         assert len(answer.stderr.splitlines()) == 1 and not (tmp_path / "out").exists()
 
 

@@ -15,8 +15,9 @@ together into one 3D body and ball. Each step says "good", "rough" or "refused",
 python3 tools/setup/check.py
 ```
 
-It says what of the environment is there and how to get the rest. `docs/setup.md` has the setup. Below,
-`python` is the pipeline's: `pipeline/workflow/.venv/bin/python`. Call everything from the root of the repository.
+It says READY, or what is missing and how to fix it (`--json` for a program). The setup is one command,
+`python3 tools/setup/setup.py`, on a Mac or on Linux; `docs/setup.md` has the rest, also Docker. Below, `python` is the
+one it makes: `pipeline/workflow/.venv/bin/python`. Call everything from the root of the repository.
 
 `steps`, `report` and `pictures` need only Python 3.10 or newer, no packages (`--crops` needs the
 pipeline's). They are free and change nothing.
@@ -27,14 +28,12 @@ Before the first run:
 
 1. **The key helper is up.** It holds the Roboflow key and passes on every paid request. The owner of the key starts
    it in a terminal of their own: `python3 -I -B tools/keyhelper/keyhelper.py --only roboflow --port PORT`
-   (`tools/keyhelper/README.md`; without 1Password: `docs/setup.md`).
+   (`tools/keyhelper/README.md`; there also: without 1Password).
 2. **`KICK3D_KEYHELPER` is set** to its address: `export KICK3D_KEYHELPER=http://127.0.0.1:PORT`. The port is free to
-   choose. Other pages here show 8796, 8797 or 8799: those are only examples. The commands read this variable and
-   nothing else.
-3. **The models of this machine are there:** `check.py` says READY. A run starts its own ViTPose. Only the commands
-   `joints` and `rerun` need the pose service, in a terminal of its own:
-   `pipeline/vitpose/.venv/bin/python -B pipeline/live/vitpose_server.py` (port 8782; another one goes in
-   `KICK3D_VITPOSE`).
+   choose; the ports on other pages are examples. The commands read this variable and nothing else.
+3. **`check.py` says READY.** The pose service may be "not here": a run starts its own ViTPose. Only the commands
+   `joints` and `rerun` need the service, in a terminal of its own:
+   `python -B pipeline/live/vitpose_server.py` (port 8782; another one goes in `KICK3D_VITPOSE`).
 4. **The key is of the workspace that has the models.** The model ids in the code are those of the author's private
    workspace; with another key the hosted steps are refused (`docs/setup.md`).
 
