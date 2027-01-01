@@ -61,6 +61,29 @@ test('another step ends the view, as it does the other switches', () => {
   assert.equal(after(through, { type: 'step clicked', step: 'cuts' }).isThroughEyes, false);
 });
 
+test('a new run opens in the usual view', () => {
+  const through = after(pageWith(SCENE), { type: 'through the eyes', isThrough: true });
+  assert.equal(after(through, { type: 'new run', wantedMode: null }).isThroughEyes, false);
+});
+
+test('without any head the shoulders say where he looks; without those either there is no view, also where it was on', () => {
+  const scorerWithout = (hiddenJoints: number) => { // the first ones: the head, then the shoulders
+    const scorer = playerAt('scorer', SCORER_STANDS);
+    return sceneWith({ ...scorer, joints: scorer.joints.map((body) => body.map((joint, index) => (index < hiddenJoints ? null : joint))) });
+  };
+  assert.equal(screenOf(pageWith(scorerWithout(5))).isThroughEyes, false);
+  const on = after(pageWith(scorerWithout(7)), { type: 'through the eyes', isThrough: true });
+  assert.equal(screenOf(on).isThroughEyes, null);
+  assert.equal(scorerEyes(played(scorerWithout(7)), 0, SIZE), null);
+});
+
+test('in a move that is not finished, with ten bodies a second, he counts as measured between two of them', () => {
+  const sparse = playerAt('scorer', SCORER_STANDS);
+  const isKept = (_: unknown, index: number) => index % 3 === 0;
+  const scene = sceneWith({ ...sparse, times: sparse.times.filter(isKept), joints: sparse.joints.filter(isKept), track: sparse.track.filter(isKept) });
+  assert.equal(present(scorerEyes(played(scene, 0.15), 0.05, SIZE)).isMeasured, true);
+});
+
 test('the view stands at his eyes, looks where his head looks, and goes down with it', () => {
   const nodding = played(sceneWith(playerAt('scorer', SCORER_STANDS, (time) => (time > 0 ? 0.1 : 0))));
   const level = present(scorerEyes(nodding, -0.7, SIZE));

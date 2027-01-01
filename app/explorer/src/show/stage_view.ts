@@ -262,10 +262,16 @@ export class StageView {
 
   // ---- moving the camera
 
+  // Has the free view go with the head of the player a viewpoint names, if it names one.
+  #lookThroughEyesOf(viewpoint?: Viewpoint): void {
+    this.#eyesOf = viewpoint?.eyesOf ?? '';
+    this.stage.toggleAttribute('data-eyes', this.#eyesOf !== ''); // there is nothing to drag then
+  }
+
   // Flies from the replay angle out to the free view, or between two places of the free view.
   flyToFreeView(viewpoint?: Viewpoint): void {
     if (this.state === 'flight') return;
-    this.#eyesOf = viewpoint?.eyesOf ?? '';
+    this.#lookThroughEyesOf(viewpoint);
     if (this.isThroughEyes) return; // a cut: his head is nowhere near the way of a flight
     if (this.state === 'free') {
       const to = this.#rigOfViewpoint(viewpoint ?? this.world.viewpoints()[0]);
@@ -294,7 +300,7 @@ export class StageView {
 
   // Starts in the free view without a flight: at a viewpoint, or near the shot's own camera.
   showAtOnce(viewpoint?: Viewpoint): void {
-    this.#eyesOf = viewpoint?.eyesOf ?? '';
+    this.#lookThroughEyesOf(viewpoint);
     const { angle } = this.clock;
     const camera = this.#nearestCamera(angle);
     if (viewpoint || !camera) {
