@@ -1,11 +1,16 @@
 """The pure parts: the swap and the measures."""
 import json
+import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from types import SimpleNamespace
 
+import numpy as np
 import pytest
 
 import compare
 import measures
+import pictures
 import swap
 
 LINE = {step: [0.5 * step, 0.0, 0.1] for step in range(5)}
@@ -39,6 +44,8 @@ def test_apart_only_where_both_have_a_place() -> None:
 def test_place_between_instants_and_in_a_hole() -> None:
     assert measures.place_at(LINE, 0.06) == [0.75, 0.0, 0.1]
     assert measures.place_at({0: [0, 0, 0], 9: [1, 0, 0]}, 0.18) is None
+    assert measures.place_at({0: [0, 0, 0], 2: [1, 0, 0]}, 0.04) is None
+    assert all(measures.place_at({step: [step, 0, 0]}, step * 0.04 + error) == [step, 0, 0] for step in range(-9, 9) for error in (-1e-12, 1e-12))
 
 
 def test_who_saw_the_ball_of_the_path() -> None:
@@ -72,6 +79,7 @@ def data(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     monkeypatch.setattr(compare, "MOVES", tmp_path / "moves")
     monkeypatch.setattr(compare, "OUT", tmp_path / "out")
     monkeypatch.setattr(compare, "SKIPS_SAID", set())
+    monkeypatch.setattr(compare, "STARTS", {})
     (tmp_path / "moves").mkdir()
     return tmp_path
 
@@ -111,15 +119,34 @@ def test_a_skipped_run_is_named_once_with_the_reason(data: Path, capsys: pytest.
         "skipped 2-hosted-cuts: no cuts event with frames_read", "skipped 1-no-video: no video found"]
 
 
-def test_a_failed_kick_step_leaves_the_stored_place(data: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture) -> None:
-    contact = {"contact": {"position": [1.0, 2.0, 0.1]}}
-    (data / "motion.json").write_text(json.dumps({"ball": contact}))
-    (data / "live_events.jsonl").write_text(json.dumps({"step": "ball", **contact}))
+@pytest.mark.parametrize("new_answer, expected", [
+    ({"contact": {"position": [3.0, 0.0, 0.1]}}, {"current": [2.0, 0.0, 0.1], "new": [3.0, 0.0, 0.1]}),
+    ({"contact": None}, {"current": [1.0, 0.0, 0.1], "new": [1.0, 0.0, 0.1]}),
+    (None, {"current": [1.0, 0.0, 0.1], "new": [1.0, 0.0, 0.1]})])
+def test_both_detectors_start_a_move_by_the_same_rule(
+        data: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture, new_answer: dict | None, expected: dict) -> None:
+    """new_answer None: that kick step failed."""
+    stored = {"contact": {"position": [1.0, 0.0, 0.1]}}
+    answers, started = {"current": {"contact": {"position": [2.0, 0.0, 0.1]}}, "new": new_answer}, []
+
+    def kick_step(command: list[str], log: Path) -> bool:
+        started.append(command[1])
+        if answers[command[1]]:
+            (log.parent / "kick.json").write_text(json.dumps({"ball": answers[command[1]]}))
+        return bool(answers[command[1]])
+
+    (data / "motion.json").write_text(json.dumps({"ball": stored}))
+    (data / "live_events.jsonl").write_text(json.dumps({"step": "ball", **stored}))
     monkeypatch.setattr(compare, "kicks", lambda: [compare.Kick("clip", "run", data / "motion.json", data / "film.mp4", 25.0)])
-    monkeypatch.setattr(compare, "run_step", lambda *command, **more: False)
-    move = compare.Move("clip", "move", data, {"launch_place": [1.0, 2.0, 0.1]}, {})
-    assert compare.launch_place(move, "new") == [1.0, 2.0, 0.1]
-    assert "the kick step of run FAILED" in capsys.readouterr().out
+    monkeypatch.setattr(compare, "run_step", kick_step)
+    move = compare.Move("clip", "move", data, {"launch_place": [1.0, 0.0, 0.1]}, {})
+    with ThreadPoolExecutor(4) as pool:
+        places = list(pool.map(lambda tag: compare.launch_place(move, tag), ["current", "new", "current", "new"]))
+    assert places == [expected["current"], expected["new"]] * 2
+    assert started == ["current", "new"]
+    said = capsys.readouterr().out.splitlines()
+    assert said == ([] if expected["new"] == [3.0, 0.0, 0.1] else [
+        "clip run both detectors start at the stored ball: no contact place from the kick step of new"])
 
 
 def test_a_folder_of_another_detector_is_refused(data: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -136,6 +163,8 @@ def test_a_folder_of_another_detector_is_refused(data: Path, monkeypatch: pytest
         compare.make_whole(move._replace(name="older"), "new", same_film=folder)
     with pytest.raises(swap.OtherDetector):
         measures.both_moves(folder.parent)
+    with pytest.raises(swap.OtherDetector):
+        pictures.folders_of(move)
     unrecorded = data / "out/kick/run/new"
     unrecorded.mkdir(parents=True)
     (unrecorded / "kick.json").touch()
@@ -143,3 +172,43 @@ def test_a_folder_of_another_detector_is_refused(data: Path, monkeypatch: pytest
         compare.make_kick(compare.Kick("clip", "run", data, data, 25.0), "new")
     with pytest.raises(swap.OtherDetector):
         measures.both_kicks_there(unrecorded.parent)
+
+
+def test_finds_are_drawn_on_the_picture_they_were_made_in() -> None:
+    assert pictures.shown_on({"current": {"frame": 7}, "new": {"frame": 7}}) == {"current": (7, ["current", "new"]), "new": (7, ["current", "new"])}
+    assert pictures.shown_on({"new": {"frame": 8}, "current": {"frame": 7}}) == {"current": (7, ["current"]), "new": (8, ["new"])}
+    assert pictures.shown_on({"new": {"frame": 8}}) == {"current": (8, ["new"]), "new": (8, ["new"])}
+    assert pictures.shown_on({}) == {}
+
+
+def test_no_finished_move_draws_no_paths(capsys: pytest.CaptureFixture) -> None:
+    pictures.draw_paths([])
+    assert "no paths.png" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("new_frame, finds_drawn", [
+    (7, [("current", 7, ["current", "new"]), ("new", 7, ["current", "new"])]),
+    (8, [("current", 7, ["current"]), ("new", 8, ["new"])])])
+def test_a_sheet_crops_each_detector_from_its_own_picture(
+        data: Path, monkeypatch: pytest.MonkeyPatch, new_frame: int, finds_drawn: list) -> None:
+    for tag, frame, across in (("current", 7, 0.0), ("new", new_frame, 2.0)):
+        folder = data / "out/whole/move" / tag
+        swap.claim_folder(folder, tag)
+        (folder / "ball.json").write_text(json.dumps({"ball": [{"t": 0.04, "xyz": [across, 0, 0], "kind": "measured"}]}))
+        (folder / "sightings.json").write_text(json.dumps([{"shot": 1, "t": 0.04, "frame": frame, "finds": [{"xy": [500, 500]}]}]))
+    camera = SimpleNamespace(project=lambda points: points[:, :2] * 100 + 500)
+    source = SimpleNamespace(grab=lambda frames: {frame: np.full((1080, 1920, 3), frame, np.uint8) for frame in frames})
+    monkeypatch.setitem(sys.modules, "finish", SimpleNamespace(stored_video=lambda video: source))
+    monkeypatch.setattr(pictures, "cameras_of", lambda folder: {1: {7: camera, 8: camera}})
+    monkeypatch.setattr(pictures, "PICTURES", data)
+    drawn, crop_of = [], pictures.crop_of
+
+    def remember(picture: np.ndarray, middle: np.ndarray, marks: list, words: str) -> np.ndarray:
+        assert [tag for _, tag, half in marks if half is None] == ["current", "new"]
+        drawn.append((words.split()[-1], int(picture[0, 0, 0]), [tag for _, tag, half in marks if half]))
+        return crop_of(picture, middle, marks, words)
+
+    monkeypatch.setattr(pictures, "crop_of", remember)
+    pictures.draw_sheets(compare.Move("clip", "move", data, {"video": "film.mp4", "shots": [1]}, {}), "clip")
+    assert drawn == finds_drawn
+    assert (data / "clip_sheet_1.jpg").exists()

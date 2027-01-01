@@ -15,7 +15,7 @@ import swap
 STEP_SECONDS = 0.04
 FASTEST_BALL = 45.0  # m/s, as in pipeline/whole_move/verdicts.py: a faster step is no ball
 ON_PATH = 0.4  # meters from a line of sight to the path: the find is the ball of the path (SPARE_BALL_LINE there)
-NEAR_IN_TIME = 0.1  # seconds to the next place of the path on each side
+SAME_TIME = 1e-9  # seconds: nearer than this is the same moment
 CLEARLY_APART = 0.5  # meters
 Places = dict[int, list[float]]  # by instant, counted from the shot
 
@@ -50,13 +50,14 @@ def apart(places: Places, other: Places) -> dict[int, float]:
 
 
 def place_at(places: Places, seconds: float) -> list[float] | None:
-    """The path at a picture's own time, between its places on both sides; None in a hole."""
-    steps = [step for step in places if abs(step * STEP_SECONDS - seconds) <= NEAR_IN_TIME]
-    before = [step for step in steps if step * STEP_SECONDS <= seconds]
-    after = [step for step in steps if step * STEP_SECONDS >= seconds]
+    """The path at a picture's own time: its place then, or between those of two instants in a row; None in a hole."""
+    before = [step for step in places if step * STEP_SECONDS <= seconds + SAME_TIME]
+    after = [step for step in places if step * STEP_SECONDS >= seconds - SAME_TIME]
     if not before or not after:
         return None
     first, last = max(before), min(after)
+    if last - first > 1:
+        return None
     share = 0.0 if first == last else (seconds / STEP_SECONDS - first) / (last - first)
     return [(1 - share) * one + share * two for one, two in zip(places[first], places[last])]
 

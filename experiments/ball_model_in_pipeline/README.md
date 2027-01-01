@@ -41,6 +41,8 @@ The jump test (45 m/s) does not catch the two wrong places of WjlY: both steps a
   g4SP (no 3D body, or one view). Modric has no stored live run, so no row for the kick.
 - Modric and Ronaldo start from the stored place of the ball at the shot, for both detectors.
 - The moment of contact and the scorer come from other models, so they cannot change here.
+- The counts of "the detector had the ball" in the committed table were made with an earlier rule, which also counted
+  finds inside holes of up to 0.2 s in the path, for both detectors alike.
 - The bodies were not made again. A different passer would change which second body is made.
 
 An instant is 0.04 s. "The detector had the ball" means one of its finds is within 0.4 m of the finished path.

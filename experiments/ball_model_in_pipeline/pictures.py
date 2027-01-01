@@ -29,8 +29,19 @@ HALF_CROP, CELL = 70, 300  # pixels
 ROWS_ON_SHEET, MOST_INSTANTS, MOST_VIEWS = 7, 21, 3
 
 
+def folders_of(move: compare.Move) -> dict[str, Path]:
+    """Both detectors' folders of a move, if they were made with the detectors that swap.MODELS names now."""
+    folders = {tag: compare.OUT / "whole" / move.name / tag for tag in TAGS}
+    for tag, folder in folders.items():
+        swap.check_detector(folder, tag)
+    return folders
+
+
 def draw_paths(moves: list) -> None:
     """Both paths from above, meters, on one scale within a panel."""
+    if not moves:
+        print("no move is finished with both detectors: no paths.png")
+        return
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -39,8 +50,9 @@ def draw_paths(moves: list) -> None:
     for axis in axes.flat[len(moves):]:
         axis.axis("off")
     for move, axis in zip(moves, axes.flat):
+        folders = folders_of(move)
         for tag, size in zip(TAGS, (34, 9)):
-            places = measures.places_of(measures.read(compare.OUT / "whole" / move.name / tag / "ball.json"))
+            places = measures.places_of(measures.read(folders[tag] / "ball.json"))
             points = np.array([places[step] for step in sorted(places)]).reshape(-1, 3)
             axis.scatter(points[:, 1], points[:, 0], s=size, color=COLORS[tag], linewidths=0, label={"current": "today's detector", "new": "new detector"}[tag])
             if 0 in places:
@@ -92,10 +104,18 @@ def crop_of(picture: np.ndarray, middle: np.ndarray, marks: list, words: str) ->
     return cell
 
 
+def shown_on(look: dict) -> dict[str, tuple[int, list[str]]]:
+    """For each detector's cell: the picture, and the detectors whose finds were made in that picture. The two can have
+    looked at different pictures for one instant. One that did not look is shown on the other's."""
+    frames = {tag: look[tag]["frame"] for tag in TAGS if tag in look}
+    of_cell = {tag: frames.get(tag, next(iter(frames.values()))) for tag in TAGS} if frames else {}
+    return {tag: (frame, [finder for finder in frames if frames[finder] == frame]) for tag, frame in of_cell.items()}
+
+
 def draw_sheets(move: compare.Move, title: str) -> None:
     """The contact sheets of one run, in files that start with `title`."""
     from finish import stored_video
-    folders = {tag: compare.OUT / "whole" / move.name / tag for tag in TAGS}
+    folders = folders_of(move)
     places = {tag: measures.places_of(measures.read(folder / "ball.json")) for tag, folder in folders.items()}
     steps = steps_to_show(places)
     print(move.clip, "instants that differ:", len(steps))
@@ -110,22 +130,29 @@ def draw_sheets(move: compare.Move, title: str) -> None:
         cells = []
         for shot in move.state["shots"]:
             look = looks.get((shot, step), {})
-            frame = next((row["frame"] for row in look.values()), None)
-            if frame is None or frame not in cameras[shot]:
-                continue
-            marks, middles = [], {}
-            for tag in TAGS:
-                if step in places[tag]:
-                    middles[tag] = cameras[shot][frame].project(np.array([places[tag][step]]))[0]
-                    marks.append((middles[tag], tag, None))
-                marks += [(find["xy"], tag, 7 if tag == "current" else 9) for find in look.get(tag, {}).get("finds", [])]
-            inside = {tag: middle for tag, middle in middles.items() if 0 <= middle[0] < 1920 and 0 <= middle[1] < 1080}
+            inside = {}
+            for cell_tag, (frame, finders) in shown_on(look).items():
+                if frame not in cameras[shot]:
+                    continue
+                marks, middles = [], {}
+                for tag in TAGS:
+                    if step in places[tag]:
+                        middles[tag] = cameras[shot][frame].project(np.array([places[tag][step]]))[0]
+                        marks.append((middles[tag], tag, None))
+                    if tag in finders:
+                        marks += [(find["xy"], tag, 7 if tag == "current" else 9) for find in look[tag].get("finds", [])]
+                middle = middles.get(cell_tag)
+                if middle is not None and 0 <= middle[0] < 1920 and 0 <= middle[1] < 1080:
+                    inside[cell_tag] = (frame, middle, marks)
             if not inside:
                 continue
-            picture = source.grab([frame])[frame]
+            grabbed = source.grab([frame for frame, _, _ in inside.values()])
             for tag in TAGS:
-                cells.append(crop_of(picture, inside[tag], marks, "%+.2f s view %d %s" % (step * measures.STEP_SECONDS, shot, tag))
-                             if tag in inside else np.full((CELL, CELL, 3), 60, np.uint8))
+                if tag in inside:
+                    frame, middle, marks = inside[tag]
+                    cells.append(crop_of(grabbed[frame], middle, marks, "%+.2f s view %d %s" % (step * measures.STEP_SECONDS, shot, tag)))
+                else:
+                    cells.append(np.full((CELL, CELL, 3), 60, np.uint8))
         cells = cells[:2 * MOST_VIEWS]
         if cells:
             rows.append(np.hstack([*cells, *[np.zeros((CELL, CELL, 3), np.uint8)] * (2 * MOST_VIEWS - len(cells))]))
@@ -137,7 +164,7 @@ def draw_sheets(move: compare.Move, title: str) -> None:
 def main() -> None:
     PICTURES.mkdir(parents=True, exist_ok=True)
     moves = [move for move in compare.first_of_each(compare.moves())
-             if all((compare.OUT / "whole" / move.name / tag / "ball.json").exists() for tag in TAGS)]
+             if all((folder / "ball.json").exists() for folder in folders_of(move).values())]
     if len(sys.argv) > 1:  # runs by name, also those that are not the newest of their clip
         for move in compare.moves():
             if move.name in sys.argv[1:]:

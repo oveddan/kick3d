@@ -17,6 +17,7 @@ import os
 import shutil
 import subprocess
 import sys
+import threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import NamedTuple
@@ -36,6 +37,8 @@ FRAMES_TO_FILM = {7519: "4ow3pfN9g88", 6244: "7fq5-PfVlCg", 5310: "pulisic-bicyc
                   1355: "RNVDMLhgVbk", 3699: "Nt8198a0acA", 3687: "PfofPAS4M2I"}
 AT_ONCE = 6
 SKIPS_SAID: set[str] = set()  # the lines of skipped() so far: kicks() is called more than once
+KICK_LOCKS: dict[str, threading.Lock] = {}  # by run: its kick steps are not started twice at once
+STARTS: dict[str, dict[str, list[float]]] = {}  # by run: what starts_of() decided, the same for both detectors
 
 
 class Move(NamedTuple):
@@ -165,6 +168,24 @@ def make_kick(kick: Kick, tag: str) -> str:
     return "%s %s %s: %s" % (kick.clip, kick.name, tag, "done" if (folder / "kick.json").exists() else "FAILED")
 
 
+def starts_of(kick: Kick, stored: list[float]) -> dict[str, list[float]]:
+    """Where each detector's whole move starts: at the contact place of its own kick step if both have one, else both
+    at the stored place, which today's detector made. Decided once, so that no side gets a start the other does not."""
+    with KICK_LOCKS.setdefault(kick.name, threading.Lock()):
+        if kick.name not in STARTS:
+            places = {}
+            for tag in swap.MODELS:
+                make_kick(kick, tag)
+                answer = OUT / "kick" / kick.name / tag / "kick.json"
+                places[tag] = (read(answer)["ball"].get("contact") or {}).get("position") if answer.exists() else None
+            without = [tag for tag, place in places.items() if not place]
+            if without:
+                print(kick.clip, kick.name, "both detectors start at the stored ball: no contact place from the kick step of",
+                      " and ".join(without), flush=True)
+            STARTS[kick.name] = {tag: stored if without else place for tag, place in places.items()}
+        return STARTS[kick.name]
+
+
 def launch_place(move: Move, tag: str) -> list[float]:
     """Where the search of the whole move starts. It is the live run's ball at contact if that was there when the move
     began, else the middle of the kicker's feet: then no detector had a part in it and it stays as stored."""
@@ -175,13 +196,7 @@ def launch_place(move: Move, tag: str) -> list[float]:
         return move.state["launch_place"]
     for kick in kicks():
         if kick.clip == move.clip and (read(kick.motion)["ball"].get("contact") or {}).get("position") == stored:
-            make_kick(kick, tag)
-            answer = OUT / "kick" / kick.name / tag / "kick.json"
-            if not answer.exists():
-                print(move.clip, move.name, tag, "starts at the stored ball: the kick step of", kick.name, "FAILED", flush=True)
-                return stored
-            ours = read(answer)["ball"].get("contact") or {}
-            return ours.get("position") or stored
+            return starts_of(kick, stored)[tag]
     print(move.clip, move.name, "starts at the stored ball: its live run is not stored", flush=True)
     return stored
 
