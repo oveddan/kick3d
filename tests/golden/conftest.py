@@ -14,6 +14,7 @@ import names  # noqa: E402
 # Recordings that only the kind of machine they were made on answers alike, even with the allowance in codec.py. They
 # still run elsewhere, and a difference is reported as expected (xfail), with the reason.
 HASHED = "the recording is a hash, which one different last bit changes"
+TIED = "choices that are equally good are taken in another order"
 ROUNDED = "a number right between two roundings falls on the other side"
 DIFFERENT_ELSEWHERE = {
     "laptop.pictures_by_number-usual": HASHED, "laptop.pictures_by_number-small": HASHED, "laptop.pictures_by_number-large": HASHED,
@@ -22,7 +23,8 @@ DIFFERENT_ELSEWHERE = {
     "missing_number.motion_stages-vinicius/camera": HASHED, "missing_number.motion_stages-debruyne/pixel": HASHED,
     "missing_number.motion_stages-debruyne/confidence": HASHED, "missing_number.motion_stages-debruyne/camera": HASHED,
     "track.ball_track-strict": ROUNDED, "track.ball_track-loose": ROUNDED,
-    "body3d.person": "two choices that are equally good to the last bits are taken in the other order",
+    "body3d.person": TIED, "sequence.candidates": TIED, "missing_number.motion_candidates": TIED,
+    "blocks.streaks-seriea": "OpenCV finds the corner of a box half a pixel away on other processors",
     "contact.tile_found_in_frame": "OpenCV scales a picture slightly differently on other processors",
     "passer.ball_after_the_shot": "a search for the best flight stops a hundred-thousandth away",
 }

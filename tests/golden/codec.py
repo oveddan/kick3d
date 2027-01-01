@@ -7,7 +7,7 @@ A NamedTuple is written as the plain tuple it is, so that turning a tuple into o
 """
 import json
 import math
-import platform
+import subprocess
 import sys
 from collections.abc import Callable
 from typing import Any
@@ -255,9 +255,18 @@ def through_text(written: Written) -> Written:
     return json.loads(json.dumps(written))
 
 
-# The recordings were made on a Mac with Apple silicon, and the last bits of a sum depend on the processor and on
-# numpy's arithmetic library. Only there are numbers compared to the last bit; elsewhere up to this much, relative.
-IS_RECORDING_MACHINE = sys.platform == "darwin" and platform.machine() == "arm64"
+
+def _chip() -> str:
+    """The name of a Mac's chip; empty elsewhere."""
+    if sys.platform != "darwin":
+        return ""
+    return subprocess.run(["/usr/sbin/sysctl", "-n", "machdep.cpu.brand_string"], stdout=subprocess.PIPE, text=True).stdout.strip()
+
+
+# The last bits of a sum depend on the processor and on numpy's arithmetic library, even between two Apple chips. Only on
+# the chip that answers as recorded are numbers compared to the last bit; elsewhere up to this much, relative.
+RECORDING_CHIP = "Apple M5 Max"
+IS_RECORDING_MACHINE = _chip() == RECORDING_CHIP
 SAME_NUMBER_ELSEWHERE = 1e-6
 
 

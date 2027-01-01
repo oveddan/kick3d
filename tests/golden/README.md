@@ -64,8 +64,8 @@ came out. Each line is one fixture, `[name, content]`, sorted by name.
 Clock readings are replaced or left out. The thread pool of the runner works at once, so that orders
 are fixed; with real threads only counts and results are pinned. `build` in `sequence.py` has threads
 of its own: the notes under `stopped` are sorted. Nothing here is random. The hashes of JPEGs depend on the installed OpenCV, and the last bits of
-sums on numpy and the processor. The fixtures were recorded on a Mac with Apple silicon, and only there are numbers compared to the last bit.
-On other machines they may differ by one part in a million (`codec.py`), and the recordings listed in `conftest.py` under
+sums on numpy and the processor. Only on an Apple M5 Max, which answers as recorded, are numbers compared to the last bit.
+On other machines, other Macs too, they may differ by one part in a million (`codec.py`), and the recordings listed in `conftest.py` under
 `DIFFERENT_ELSEWHERE`, mostly hashes, are expected to differ. To check those too on another machine, record again there from `d28-all` first.
 
 ## What is not covered
