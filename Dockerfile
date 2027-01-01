@@ -5,6 +5,8 @@
 FROM ghcr.io/astral-sh/uv:0.13.15 AS uv
 
 FROM node:24-bookworm-slim
+# The list of trusted certificates, without which the key helper cannot reach Roboflow
+RUN apt-get update && apt-get install --yes --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*
 COPY --from=uv /uv /uvx /usr/local/bin/
 ENV UV_LINK_MODE=copy UV_PYTHON_INSTALL_DIR=/opt/python
 WORKDIR /kick3d

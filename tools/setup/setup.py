@@ -3,6 +3,7 @@
 
     python3 tools/setup/setup.py                  # everything, with 7.9 GB of model weights
     python3 tools/setup/setup.py --no-weights     # enough for the tests and the page
+    python3 tools/setup/setup.py --only-weights   # for Docker, which has the rest in its image
 
 1. checks that uv and Node are there (it installs neither)
 2. makes the Python environment pipeline/workflow/.venv from its lock file, pipeline/workflow/uv.lock
@@ -20,6 +21,7 @@ import http.client
 import os
 import re
 import shutil
+import ssl
 import subprocess
 import sys
 import urllib.request
@@ -100,6 +102,14 @@ def sha256_of(file: Path) -> str:
     return digest.hexdigest()
 
 
+def trusted_certificates() -> ssl.SSLContext:
+    """Python's own list, or the one of macOS: Python from python.org comes without any."""
+    context = ssl.create_default_context()
+    if sys.platform == "darwin" and not context.cert_store_stats()["x509_ca"]:
+        context.load_verify_locations("/etc/ssl/cert.pem")
+    return context
+
+
 def fetch(download: parts.Download) -> None:
     """Downloads one file beside its place, goes on where an earlier try stopped, and moves it there once its checksum is right."""
     unfinished = download.file.with_name(download.file.name + ".part")
@@ -109,7 +119,7 @@ def fetch(download: parts.Download) -> None:
         request = urllib.request.Request(download.address, headers={"User-Agent": "kick3d-setup"})
         if have:
             request.add_header("Range", "bytes=%d-" % have)
-        with urllib.request.urlopen(request, timeout=60) as answer:
+        with urllib.request.urlopen(request, timeout=60, context=trusted_certificates()) as answer:
             goes_on = answer.status == 206
             have = have if goes_on else 0
             told = have
