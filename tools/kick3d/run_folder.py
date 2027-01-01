@@ -135,8 +135,9 @@ def read_whole_move(folder: Path, reader: Reader) -> WholeMove:
 
 
 def made_from(whole_folder: Path, reader: Reader) -> str | None:
-    """The events file of the run that a whole move read, as it wrote it down."""
-    return next((run for name in ("state.json", MADE_FROM) if (run := reader.read_object(whole_folder / name).get("run"))), None)
+    """The events file of the run that a whole move was made from. state.json names what it read, and that is a copy in its
+    own folder if the whole move came right after the run."""
+    return next((run for name in (MADE_FROM, "state.json") if (run := reader.read_object(whole_folder / name).get("run"))), None)
 
 
 def folder_of_live_run(whole_folder: Path, reader: Reader) -> Path:

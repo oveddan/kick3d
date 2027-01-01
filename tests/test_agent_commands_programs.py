@@ -54,11 +54,14 @@ with open(out / "events.jsonl", "w") as file:
     file.write(last + "\\n")
 """
 WHOLE_MOVE = """
-import sys
+import json, sys
 from pathlib import Path
 here = Path(__file__).parent
 (here / "whole_started").touch()
-(here / "pipeline/whole_move/out" / sys.argv[3] / "events.jsonl").write_text("")
+folder = here / "pipeline/whole_move/out" / sys.argv[3]
+(folder / "events.jsonl").write_text((here / "events_of_whole_move.jsonl").read_text())
+(folder / "live_events.jsonl").write_text("")  # as the real one: its copy of the run's events, and that is what it names
+(folder / "state.json").write_text(json.dumps({"run": str(folder / "live_events.jsonl")}))
 for line in (here / "events_of_whole_move.jsonl").read_text().splitlines():
     print("EVENT " + line)
 """
@@ -157,6 +160,12 @@ def test_a_part_that_is_left_out_is_refused(here: Path, end: dict, status: int) 
     write_lines(here / "events_of_whole_move.jsonl", [{"step": "whole_done", "verdict": "rough", **end}])
     assert run(here, "run", here / "video.mp4", "--out", here / "goal", "--whole-move")[0] == status
     assert sorted(file.name for file in (here / "goal").iterdir()) == ["events.jsonl", "sheets"], "nothing is added to the run"
+
+
+def test_the_report_of_a_run_finds_the_whole_move_made_with_it(here: Path) -> None:
+    assert run(here, "run", here / "video.mp4", "--out", here / "goal", "--whole-move")[0] == FINISHED
+    rows = {row["step"]: row for row in json.loads(run(here, "report", here / "goal", "--json")[1])["rows"]}
+    assert rows["whole move"]["state"] == "done" and rows["whole move"]["verdict"] == "good"
 
 
 def test_a_name_with_any_scene_is_taken(here: Path) -> None:
