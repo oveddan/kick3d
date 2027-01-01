@@ -93,9 +93,11 @@ name them, and some experiment scripts cannot run without them.
 
 On a Mac with Apple silicon or on Linux, with [uv](https://docs.astral.sh/uv/getting-started/installation/) and Node.js 22.18 or later:
 
-    python3 tools/setup/setup.py --no-weights     # the Python environments and the page
+    python3 tools/setup/setup.py --no-weights     # the Python environment and the page
     python3 tools/setup/setup.py                  # the same, and 7.9 GB of model weights
     python3 tools/setup/check.py                  # what is there and what is missing
+
+Or in Docker: `docker compose run --rm tests`.
 
     pipeline/workflow/.venv/bin/python -B -m pytest tests -q
     pipeline/workflow/.venv/bin/python -B app/explorer/serve_live.py        # then open http://localhost:8781/live.html
@@ -134,4 +136,4 @@ Licenses are given only where a file in this repository states them.
 | SAM 3D Body | an experiment, hosted by fal | Meta's SAM License |
 | MHR rig, Momentum | an experiment, `experiments/body/body_rig/`; not included | Apache-2.0, MIT |
 
-The other packages are in `pyproject.toml`, `pipeline/workflow/pyproject.toml`, `pipeline/vitpose/pyproject.toml` and `package.json`, each with a lock file beside it.
+The other packages are in `pyproject.toml`, `pipeline/workflow/pyproject.toml` and `package.json`, each with a lock file beside it.

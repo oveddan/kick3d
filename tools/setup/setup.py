@@ -157,12 +157,16 @@ def main() -> int:
     parser.add_argument("--no-page", action="store_true", help="leave out the web page; Node is not needed then")
     parser.add_argument("--torch", choices=("auto", "gpu", "cpu"), default="auto",
                         help="which PyTorch on Linux; auto: gpu (CUDA, about 3 GB more to download) if nvidia-smi is there, else cpu")
+    parser.add_argument("--only-weights", action="store_true", help="fetch the model weights and nothing else, for Docker; needs neither uv nor Node")
     arguments = parser.parse_args()
+    if arguments.no_weights and arguments.only_weights:
+        parser.error("--no-weights and --only-weights leave nothing to do")
     try:
-        check_programs(with_page=not arguments.no_page)
-        make_environment(torch_build(arguments.torch))
-        if not arguments.no_page:
-            build_page()
+        if not arguments.only_weights:
+            check_programs(with_page=not arguments.no_page)
+            make_environment(torch_build(arguments.torch))
+            if not arguments.no_page:
+                build_page()
         if arguments.no_weights:
             say("\nModel weights left out (--no-weights)")
         else:

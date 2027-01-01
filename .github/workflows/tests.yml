@@ -42,3 +42,13 @@ jobs:
         run: npm run build
       - name: Tests of the page
         run: npm test
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the image without the model weights
+        run: docker compose build
+      - name: Python tests in the image
+        run: docker compose run --rm tests

@@ -29,7 +29,7 @@ Two programs must answer, each in a terminal of its own. The first holds your Ro
 
 ```sh
 python3 -I -B tools/keyhelper/keyhelper.py --only roboflow
-pipeline/vitpose/.venv/bin/python -B pipeline/live/vitpose_server.py
+pipeline/workflow/.venv/bin/python -B pipeline/live/vitpose_server.py
 ```
 
 ```sh
@@ -46,20 +46,19 @@ the code (the [README](../README.md#running-it) lists where).
 
 | Part | Where | What for | Download | On disk |
 |---|---|---|---|---|
-| Environment `workflow` | `pipeline/workflow/.venv` | the pipeline, the page server, the tests: Roboflow's `inference`, OpenCV, PyTorch | Mac 0.5 GB, Linux 0.6 GB | Mac 1.6 GB, Linux 1.6 GB |
-| Environment `vitpose` | `pipeline/vitpose/.venv` | the pose service: PyTorch, Hugging Face `transformers` | Mac 0.2 GB, Linux 0.4 GB | Mac 0.9 GB, Linux 1.1 GB |
+| Environment `workflow` | `pipeline/workflow/.venv` | the pipeline, the pose service, the page server, the tests: Roboflow's `inference`, OpenCV, PyTorch, `transformers` | Mac 0.5 GB, Linux 0.6 GB | 1.6 GB |
 | Page | `node_modules/`, `app/explorer/` | the web page | small | 0.1 GB |
 | Weights `pnlcalib` | `pipeline/autocam/downloads/` | the pitch markings, for the cameras | 0.5 GB | 0.5 GB |
 | Weights `vitpose` | `pipeline/vitpose/hf_cache/` | the joints | 3.6 GB | 3.6 GB |
 | Weights `vitpose-toes` | `pipeline/vitpose_wholebody/weights/` | the toes | 3.7 GB | 3.7 GB |
 
-Each environment has a `pyproject.toml` and a `uv.lock` in its folder. To change a package, edit the first and run `uv lock --project pipeline/workflow`.
-`pyproject.toml` in the root is only for the small camera package `pitchcam`. Some studies in `experiments/` and `training/` need more
-packages; their files say which.
+The packages are listed once, in `pipeline/workflow/pyproject.toml`, and pinned in the `uv.lock` beside it. To change one, edit the first and run
+`uv lock --project pipeline/workflow`. Two lists are kept apart on purpose: `training/exp_unlabelled/`, because its datasets can only be made again
+with its exact OpenCV build, and the root's `pyproject.toml`, for the small camera package `pitchcam` and the `uv run` commands of some studies.
 
 Every weight file is checked against its SHA-256 after the download; the addresses, sizes and checksums are in `tools/setup/parts.py`.
 
-**PyTorch on Linux.** With an NVIDIA card (`nvidia-smi` is there) setup installs the CUDA build, about 3 GB more to download for each environment. Otherwise
+**PyTorch on Linux.** With an NVIDIA card (`nvidia-smi` is there) setup installs the CUDA build, about 3 GB more to download. Otherwise
 it installs the CPU build. `--torch gpu` or `--torch cpu` decides it yourself. The networks use CUDA, Metal or the CPU, whichever is there.
 
 ## The check
@@ -75,12 +74,58 @@ for a program:
 Kinds: `program`, `environment`, `page`, `weights`, `service`. `--skip weights --skip service` leaves out what the tests and the page do not
 need. `--checksums` reads all weights instead of comparing sizes. It looks for the key helper at `KICK3D_KEYHELPER` (else port 8799) and for the pose service at `KICK3D_VITPOSE` (else port 8782).
 
+## Docker
+
+One image has everything but weights, videos and keys; `compose.yaml` mounts the first two read-only and passes the key at start. The image is filled by
+the same `tools/setup/setup.py`.
+
+```sh
+docker compose build
+docker compose run --rm tests                                     # needs nothing else
+```
+
+A run needs the weights and a video on your machine. Plain Python is enough to fetch them:
+
+```sh
+python3 tools/setup/setup.py --only-weights
+printf 'Roboflow key: '; read -rs KEY; echo          # typed or pasted, not shown
+KICK3D_ROBOFLOW_KEY="$KEY" docker compose up --detach --wait pose keyhelper; unset KEY
+docker compose run --rm --entrypoint pipeline/workflow/.venv/bin/python pipeline tools/setup/check.py      # should say READY
+docker compose run --rm pipeline video/CLIP.mp4 --out out/NAME    # reads ./video, writes ./out
+docker compose down
+```
+
+- `KICK3D_DATA=FOLDER` takes weights and videos from another checkout, `KICK3D_OUT=FOLDER` writes elsewhere, and `KICK3D_POSE_PORT=8792` moves the pose
+  service's port on your machine, which you need if one already runs there. Colima shares only your home folder: output to a folder outside it is lost.
+- **The key** is in no file and not in the image, but whoever may use Docker on your machine can read it with `docker inspect` while the helper's container
+  exists. The helper listens inside the containers' network only. A key helper that runs outside Docker does not answer containers; it refuses them on purpose.
+- **On a Mac** a container cannot use the Apple GPU. The pose service took 5.7 s a picture there and 0.5 s outside Docker, so run it outside for real work.
+- **NVIDIA card on Linux:** no special base image is needed, as PyTorch's CUDA build brings its libraries. Install the
+  [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html), write the file below as
+  `compose.override.yaml`, and build with `KICK3D_TORCH=gpu docker compose build`. Not tested yet.
+
+```yaml
+services:
+  pose: {gpus: all}
+  pipeline: {gpus: all}
+```
+
+## What Mac, Linux and Docker share
+
+| Shared | Different |
+|---|---|
+| the package list and lock file, `pipeline/workflow/` | PyTorch's build: Metal on a Mac, CPU or CUDA on Linux (`--torch`) |
+| the setup command, also in the image and on every pull request | `zxing-cpp` is newer on arm64 Linux, where the pinned one has no package |
+| the check command | Docker: uv and Node come from the base images, weights and videos are mounted |
+| the weights, their folders and checksums | |
+| the tests; off a Mac, recorded numbers may differ by one part in a million (`tests/golden/README.md`) | |
+
 ## What was tested where
 
 | | Mac, Apple silicon | Linux |
 |---|---|---|
-| Setup without weights, all tests, the page | yes, also on every pull request | x86_64 on every pull request; arm64 in a container |
-| The pose service and the camera networks with their weights | yes, with Metal | @LW@ |
+| Setup without weights, all tests, the page | yes, also on every pull request | x86_64 on every pull request; arm64 in Docker |
+| The pose service and the camera networks with their weights | yes, with Metal | arm64 in Docker, on the CPU; the same joints as on the Mac |
 | A full run | only on the author's Mac | not yet |
 | CUDA | | not yet |
 

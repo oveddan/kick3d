@@ -155,7 +155,10 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
-        self.wfile.write(body)
+        try:
+            self.wfile.write(body)
+        except ConnectionError:
+            pass        # the asker did not wait, such as a health check while the model loads
 
     def do_GET(self):
         self.answer(200, dict(ready=True, model=NAME, device=DEVICE, load_seconds=self.pose.load_seconds, toes=self.pose.toe_head is not None, note=self.pose.no_toes))

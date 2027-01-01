@@ -1,0 +1,65 @@
+# Only code and its small data files enter the image. First everything is left out, then the project's folders are let in,
+# then what those folders may hold on a working machine is left out again.
+*
+!app
+!experiments
+!handmarks
+!pipeline
+!scene
+!tests
+!tools
+!training
+!v2
+!docs
+!package.json
+!package-lock.json
+!pyproject.toml
+!tsconfig*.json
+!vite.config.mjs
+
+# environments, packages and caches
+**/.venv
+**/node_modules
+**/__pycache__
+**/.pytest_cache
+**/.DS_Store
+**/.env*
+
+# weights
+pipeline/vitpose/hf_cache
+pipeline/vitpose_wholebody/weights
+pipeline/autocam/downloads
+**/*.safetensors
+**/*.pth
+**/*.part
+
+# outputs of runs, except the few that are in git
+**/work
+**/out
+**/runs
+**/frames
+**/crops
+**/log
+**/logs
+**/downloads
+**/*backup*
+**/*_examples
+!pipeline/step1/pick/out
+!pipeline/workflow/out
+!pipeline/ronaldo/work
+
+# videos and everything cut from them, and large arrays
+**/*.mp4
+**/*.mov
+**/*.m4v
+**/*.webm
+**/*.mkv
+**/*.jpg
+**/*.jpeg
+**/*.png
+**/*.gif
+**/*.ply
+**/*.glb
+**/*.zip
+**/*.npz
+**/*.npy
