@@ -1,5 +1,5 @@
 """Score ViTPose, stock RF-DETR and SAM 3D Body against the hand marks. Offline, stored predictions only.
-    pipeline/vitpose/.venv/bin/python pipeline/vitpose/score.py          (from the project folder) -> results.json, compare.jpg
+    pipeline/workflow/.venv/bin/python pipeline/vitpose/score.py          (from the project folder) -> results.json, compare.jpg
 Same pictures, height (H_px) and "over 10% of height = clear miss" as handmarks/score. Ankles: the blind marks.
 Knees and wrists: the step-2 marks, made with the fitted body in view (so they flatter anything close to that fit).
 """

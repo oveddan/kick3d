@@ -3,7 +3,7 @@
 **Verdict.** On this one kick, ViTPose+ huge is better than stock RF-DETR. Against SAM 3D Body we cannot tell.
 This rests on 36 pictures of Pulisic (69 marked ankles, 15 of them within 6 frames of contact, from 8 pictures).
 
-From the project folder: `pipeline/vitpose/.venv/bin/python pipeline/vitpose/run.py`, then `pipeline/vitpose/.venv/bin/python pipeline/vitpose/score.py`.
+From the project folder: `pipeline/workflow/.venv/bin/python pipeline/vitpose/run.py`, then `pipeline/workflow/.venv/bin/python pipeline/vitpose/score.py`.
 
 ## Downloaded (anonymous, official `usyd-community` ports, into `hf_cache/`)
 | model | revision | weights |

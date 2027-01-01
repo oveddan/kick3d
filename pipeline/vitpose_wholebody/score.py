@@ -1,5 +1,5 @@
 """Score the whole-body ViTPose foot points against the hand marks, next to SAM 3D Body and the 17-point ViTPose+ huge.
-    pipeline/vitpose/.venv/bin/python pipeline/vitpose_wholebody/score.py          (from the project folder) -> results.json, feet.jpg
+    pipeline/workflow/.venv/bin/python pipeline/vitpose_wholebody/score.py          (from the project folder) -> results.json, feet.jpg
 Offline, stored predictions only. Same 36 pictures, height (H_px) and "over 10% of height = clear miss" as pipeline/vitpose/score.py.
 Main numbers use the two left/right fixes to the hand marks that experiments/body/heels/measure.py uses; "as_marked" leaves them out.
 """
