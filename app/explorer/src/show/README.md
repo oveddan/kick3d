@@ -72,7 +72,7 @@ Example: `show.html?run=run4-pulisic&view=tiles&shots=0,7,8&t=-0.4&speed=0.25`
   looks. The picture is 90° wide. His own head and the replay cameras are not drawn. Dragging does nothing there.
 - The view is averaged over 0.3 s for the direction (`TURN_WINDOW`) and 0.2 s for the place (`PLACE_WINDOW`), weighted to
   the middle. Tried on all players of the four examples from 0.1 to 0.5 s: at 0.3 s the shake from one picture to the next
-  is 2 to 8 times less, while how far a head turns in half a second stays within about 6%.
+  is 2 to 9 times less, while how far a head turns in half a second stays within about 5%.
 
 - `min_views` and the `fit` limits are one rule, in `confidence.ts`, for the video, the tiles and the 3D. Where a
   scene does not say how many views saw a joint, or how far a pose is off, nothing is hidden. A joint that the
