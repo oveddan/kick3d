@@ -1,34 +1,49 @@
 """The pictures to upload, in COCO form: whole frames, crops round a ball, crops with no ball, as in ../crops.py.
 
-    python -B training/ball_detector/missed_balls/build.py    -> work/data/{train,valid}/, manifest.json, work/built.jpg
+    python -B training/ball_detector/missed_balls/build.py          -> work/data/{train,valid}/, manifest.json
+    python -B training/ball_detector/missed_balls/build.py match    -> work/data_match/, manifest_match.json
+                                                                    both: work/built_*.jpg, contact sheets
 
 A whole frame is used only when every ball in it has a box. Where there are other balls (spares on cones by the
 boards, a ball held by a ball boy) only close crops are used, and none that touches a place that was not settled.
 No recolored copies: the older set needed them because its balls were nearly all white, and this one has real yellow
 and orange balls.
+
+`match` is the set for the match ball only: the same pictures, without the boxes of spare balls and without the pictures that
+had no other box. A spare ball that stays in sight without a box teaches the model to leave it alone.
 """
 import hashlib
 import json
 import math
 import random
 import shutil
+import sys
 from collections import Counter
-from typing import Any
+from typing import Any, NamedTuple
 
 import cv2
 import numpy as np
 
 from guard import reason_to_leave_out, rules_from
+from kinds import SPARE, Kinds, kind_of, round_kinds
 from places import FRAMES, HERE, WORK, read, write
 
-DATA_SET = WORK / "data"
-MANIFEST = HERE / "manifest.json"
+DATA_SETS = {"all": (WORK / "data", HERE / "manifest.json"), "match": (WORK / "data_match", HERE / "manifest_match.json")}
 VALID_SHARE, APART = 0.12, 5
 MOST_CLOSE = 500  # pixels: the widest crop from a picture that has unmarked balls
 HARD_KINDS = ("missed", "wrong", "silent")  # these get a second crop
 
 Box = list[float]
 Square = tuple[int, int, int]  # left, top, side
+
+
+class Made(NamedTuple):
+    """One picture to upload."""
+
+    kind: str  # whole, ball1, ball1b, ball2 or none
+    picture: np.ndarray
+    square: Square | None  # none: the whole frame
+    boxes: list[Box]  # in the picture's own pixels
 
 
 def inside(boxes: list[Box], square: Square) -> list[Box] | None:
@@ -98,12 +113,12 @@ def split_of(labels: list[dict[str, Any]]) -> dict[str, str]:
     return split
 
 
-def pictures_of(label: dict[str, Any]) -> list[tuple[str, np.ndarray, list[Box]]]:
-    """[(name, picture, boxes)] made from one checked frame."""
+def pictures_of(label: dict[str, Any]) -> list[Made]:
+    """The pictures made from one checked frame."""
     chance = random.Random(label["id"])
     picture = cv2.imread(str(FRAMES / (label["id"] + ".png")))
     boxes = [ball["box"] for ball in label["balls"]]
-    made = [("whole", picture, boxes)] if label["all_boxed"] else []
+    made = [Made("whole", picture, None, boxes)] if label["all_boxed"] else []
     rounds = 2 if label["kind"] in HARD_KINDS else 1
     taken: set[Square] = set()  # a big ball gives a crop of the full height more than once
     for number, ball in enumerate(boxes[:2]):
@@ -111,13 +126,23 @@ def pictures_of(label: dict[str, Any]) -> list[tuple[str, np.ndarray, list[Box]]
             crop = crop_round(label, ball, chance)
             if crop and crop[0] not in taken:
                 taken.add(crop[0])
-                (left, top, side), found = crop
-                made.append(("ball%d%s" % (number + 1, "b" * turn), picture[top:top + side, left:left + side], found))
+                square, found = crop
+                left, top, side = square
+                made.append(Made("ball%d%s" % (number + 1, "b" * turn), picture[top:top + side, left:left + side], square,
+                                 found))
     if label["all_boxed"] and (not boxes or chance.random() < 0.5):
         if square := crop_without_ball(label, chance):
             left, top, side = square
-            made.append(("none", picture[top:top + side, left:left + side], []))
+            made.append(Made("none", picture[top:top + side, left:left + side], square, []))
     return made
+
+
+def without_spares(made: Made, label: dict[str, Any], kinds: Kinds) -> tuple[Made | None, int]:
+    """(the picture without its spare-ball boxes, how many those were). No picture if it had no other box."""
+    wanted = [ball["box"] for ball in label["balls"] if kind_of(kinds, label["id"], ball["box"]) != SPARE]
+    kept = wanted if made.square is None else inside(wanted, made.square) or []
+    dropped = len(made.boxes) - len(kept)
+    return (None if dropped and not kept else made._replace(boxes=kept)), dropped
 
 
 def sheet(rows: list[tuple[str, list[Box]]]) -> np.ndarray:
@@ -136,11 +161,15 @@ def sheet(rows: list[tuple[str, list[Box]]]) -> np.ndarray:
     return np.vstack([np.hstack(tiles[start:start + 10]) for start in range(0, len(tiles), 10)])
 
 
-def main() -> None:
+def main(which: str = "all") -> None:
+    data_set, manifest_file = DATA_SETS[which]
+    kinds = round_kinds() if which == "match" else None
+    left_out: list[str] = []  # pictures whose only boxes were spare balls
+    boxes_left_out: dict[str, int] = {}  # {picture that stays: how many spare-ball boxes it lost}
     rules = rules_from()
     labels = [label for label in read(WORK / "labels.json") if not label["held_out"]]
     held = [(row["video"], row["frame"]) for row in read(HERE / "held_out.json")]
-    shutil.rmtree(DATA_SET, ignore_errors=True)
+    shutil.rmtree(data_set, ignore_errors=True)
     split = split_of(labels)
     sets = {name: dict(images=[], annotations=[], categories=[dict(id=0, name="ball", supercategory="none")])
             for name in ("train", "valid")}
@@ -153,10 +182,21 @@ def main() -> None:
             raise SystemExit("STOP: %s is held out: %s" % (label["id"], reason))
         if any(video == label["video"] and abs(frame - label["frame"]) < APART for video, frame in held):
             raise SystemExit("STOP: %s is next to this round's test set" % label["id"])
-        folder, coco = DATA_SET / split[label["id"]], sets[split[label["id"]]]
+        folder, coco = data_set / split[label["id"]], sets[split[label["id"]]]
         folder.mkdir(parents=True, exist_ok=True)
-        for kind, picture, boxes in pictures_of(label):
-            name = "mb_%s__%s.jpg" % (label["id"], kind)
+        for made in pictures_of(label):
+            name = "mb_%s__%s.jpg" % (label["id"], made.kind)
+            if kinds is not None:
+                filtered, dropped = without_spares(made, label, kinds)
+                counts["spare-ball boxes left out"] += dropped
+                if filtered is None:
+                    left_out.append(name)
+                    counts["pictures left out", label["clip"]] += 1
+                    continue
+                made = filtered
+                if dropped:
+                    boxes_left_out[name] = dropped
+            kind, picture, _, boxes = made
             cv2.imwrite(str(folder / name), picture, [cv2.IMWRITE_JPEG_QUALITY, 93])
             image = dict(id=len(coco["images"]), file_name=name, width=picture.shape[1], height=picture.shape[0])
             coco["images"].append(image)
@@ -167,16 +207,20 @@ def main() -> None:
                     bbox=[round(float(value), 1) for value in (box[0], box[1], wide, high)]))
             counts[split[label["id"]], kind.rstrip("12b") if kind != "none" else kind] += 1
             shown.append((str(folder / name), boxes))
-    manifest = dict(files={}, sha256={})
+    manifest: dict[str, Any] = dict(files={}, sha256={})
+    if kinds is not None:
+        manifest["left_out"] = dict(
+            why="the only balls with a box are spare balls (kinds.py)", pictures=sorted(left_out),
+            why_boxes="a spare ball; the picture stays, for the match ball in it", boxes=boxes_left_out)
     for name, coco in sets.items():
-        file = DATA_SET / name / "_annotations.coco.json"
+        file = data_set / name / "_annotations.coco.json"
         write(file, coco)
         manifest["files"][name] = sorted(image["file_name"] for image in coco["images"])
         manifest["sha256"][name] = hashlib.sha256(file.read_bytes()).hexdigest()
-    MANIFEST.write_text(json.dumps(manifest, indent=1) + "\n")
+    manifest_file.write_text(json.dumps(manifest, indent=1) + "\n")
     random.Random(1).shuffle(shown)
     for number in range(2):
-        cv2.imwrite(str(WORK / ("built_%d.jpg" % number)), sheet(shown[number * 80:number * 80 + 80]))
+        cv2.imwrite(str(WORK / ("built_%s_%d.jpg" % (which, number))), sheet(shown[number * 80:number * 80 + 80]))
     for key, many in sorted(counts.items(), key=str):
         print(key, many)
     print({name: len(coco["images"]) for name, coco in sets.items()}, "boxes",
@@ -184,4 +228,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] and sys.argv[1:] != ["match"]:
+        raise SystemExit(__doc__)
+    main(*sys.argv[1:])

@@ -3,7 +3,8 @@ import random
 
 import pytest
 
-from build import APART, crop_round, crop_without_ball, inside, split_of, touches
+from build import APART, Made, crop_round, crop_without_ball, inside, split_of, touches, without_spares
+from kinds import MATCH, SPARE, place
 from verdicts import parse, verdicts
 
 
@@ -58,3 +59,30 @@ def test_validation_is_one_run_apart_from_training():
     train = [int(name) for name, part in split.items() if part == "train"]
     assert max(valid) - min(valid) == 3 * (len(valid) - 1)
     assert min(abs(one - other) for one in valid for other in train) >= APART
+
+
+MATCH_BOX, SPARE_BOX = [600.0, 500.0, 620.0, 520.0], [700.0, 500.0, 720.0, 520.0]
+BOTH = dict(id="modric_00001", balls=[dict(box=MATCH_BOX), dict(box=SPARE_BOX)])
+KINDS = {place("modric_00001", MATCH_BOX): MATCH, place("modric_00001", SPARE_BOX): SPARE}
+
+
+def made(square):
+    boxes = [ball["box"] for ball in BOTH["balls"]]
+    return Made("whole" if square is None else "ball1", None, square, boxes if square is None else inside(boxes, square))
+
+
+def test_a_picture_with_both_balls_keeps_the_match_box_only():
+    kept, dropped = without_spares(made(None), BOTH, KINDS)
+    assert (kept.boxes, dropped) == ([MATCH_BOX], 1)
+    kept, dropped = without_spares(made((500, 400, 300)), BOTH, KINDS)
+    assert (kept.boxes, dropped) == ([[100, 100, 120, 120]], 1)
+
+
+def test_a_picture_with_only_a_spare_ball_is_left_out():
+    assert without_spares(made((650, 450, 200)), BOTH, KINDS) == (None, 1)
+
+
+def test_a_picture_with_only_the_match_ball_or_no_ball_stays_as_it_is():
+    for square in ((500, 450, 180), (0, 0, 200)):
+        picture = made(square)
+        assert without_spares(picture, BOTH, KINDS) == (picture, 0)
