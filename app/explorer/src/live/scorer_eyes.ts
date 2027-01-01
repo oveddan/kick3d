@@ -19,7 +19,7 @@ export interface ScorerEyes {
 }
 export const hasScorerEyes = ({ scorer, from }: PlayedScene): boolean => scorer !== null && eyeViewOf(scorer, from) !== null;
 // Returns what the scorer sees at a time, on a canvas of this size; null where nothing says where he looks. The canvas has the
-// whole picture of 90 by 59 degrees in it, and more at the sides where it is wider.
+// whole picture of 120 by 89 degrees in it, and more at the sides where it is wider.
 export function scorerEyes({ scorer }: PlayedScene, time: number, { width, height }: ViewSize): ScorerEyes | null {
   const view = scorer && eyeViewOf(scorer, time);
   if (!view) return null;

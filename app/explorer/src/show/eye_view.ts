@@ -13,7 +13,8 @@ import type { Camera, Place, Rows } from './space.js';
 import { averageTurn, degreesApart, rowsOfTurn, turnBetween, turnOfRows } from './turning.js';
 import type { Quaternion } from './turning.js';
 
-export const VIEW_DEGREES = 90; // from the left edge of the picture to the right one
+// From the left edge of the picture to the right one. Wide, so that the ball at his feet is in it more often.
+export const VIEW_DEGREES = 120;
 // The whole width of the measured instants that are averaged for one moment, in seconds. README.md says
 // how they were chosen.
 export const TURN_WINDOW = 0.3;

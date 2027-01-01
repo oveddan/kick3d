@@ -82,10 +82,11 @@ test('what is to his left is on the left of the picture, and what is high is at 
   assert.equal(down < 540, true);
 });
 
-test('the picture is 90 degrees wide', () => {
+test('the picture is 120 degrees wide', () => {
   const camera = cameraAt(sceneOf(() => bodyLooking(AHEAD)), 1);
   const [right, , forward] = rowsOf(camera);
-  const edge: Place = [camera[0] + forward[0] + right[0], camera[1] + forward[1] + right[1], camera[2] + forward[2] + right[2]];
+  const wide = Math.sqrt(3); // of 60 degrees to either side
+  const edge: Place = [camera[0] + forward[0] + wide * right[0], camera[1] + forward[1] + wide * right[1], camera[2] + forward[2] + wide * right[2]];
   isNear(present(toPicture(camera, edge))[0], 1920, 0.001);
 });
 

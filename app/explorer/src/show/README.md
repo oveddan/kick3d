@@ -68,7 +68,8 @@ Example: `show.html?run=run4-pulisic&view=tiles&shots=0,7,8&t=-0.4&speed=0.25`
   the ball. His right goes from ear to ear; ahead goes from between the ears to halfway between his nose and his eyes. A
   direction no neck allows (over 110° from the trunk), or that comes faster than a head turns (1200° in a second), is
   left out: a hole is crossed on the way between its two sides, and after 0.5 s without a head the shoulders say where he
-  looks. The picture is 90° wide. His own head and the replay cameras are not drawn. Dragging does nothing there.
+  looks. The picture is 120° wide, and more on a wide stage of the live page, where things at the far sides look
+  stretched. His own head and the replay cameras are not drawn. Dragging does nothing there.
 - The view is averaged over 0.3 s for the direction (`TURN_WINDOW`) and 0.2 s for the place (`PLACE_WINDOW`), weighted to
   the middle. Tried on all players of the four examples from 0.1 to 0.5 s: at 0.3 s the shake from one picture to the next
   is 2 to 9 times less, while how far a head turns in half a second stays within 8%. (Measured before the neck check and the
