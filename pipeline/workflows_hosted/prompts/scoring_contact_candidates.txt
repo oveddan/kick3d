@@ -1,0 +1,6 @@
+These are contact sheets of 36 frames evenly spaced through one shot of a football (soccer) video, in time order, tiles numbered 1 to 36, left to right then top to bottom. In this shot a player makes the kick (the main kick of the shot, usually a shot at goal).
+Which tile is nearest the moment the kicker's boot strikes the ball?
+If another moment in this shot could be meant instead, name that too: for example the pass or cross before the shot at goal, a header, a second attempt, or the same kick shown a second time. Give at most three different moments, the most likely first. Two tiles of one and the same touch are one moment. If there is only one, give only one.
+Reply with strict JSON only:
+{"candidates": [{"contact_tile": 17, "shows": "shot at goal"}]}
+"contact_tile" is a whole number from 1 to 36. "shows" is a few words: "shot at goal", "header", "pass", "cross", "dribbling touch", "save" or what else it is.

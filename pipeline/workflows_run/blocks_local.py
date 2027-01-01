@@ -329,8 +329,9 @@ def run_judge_sheet(self, path: str, rows: list[dict[str, Any]]) -> BlockOutput:
         tiles = [_judge_tile(None if frame is None else frames[frame], row, place - middle)
                  for place, frame in enumerate(row["frames"])]
         margin = np.zeros((tiles[0].shape[0], JUDGE_ROW_NUMBER_WIDTH, 3), np.uint8)
-        cv2.putText(margin, "row %d" % row_number, (8, tiles[0].shape[0] // 2),
-                    cv2.FONT_HERSHEY_SIMPLEX, 0.65, WHITE, 2, cv2.LINE_AA)
+        for line, words in enumerate(("row %d" % row_number, "view %d" % row["view"])):
+            cv2.putText(margin, words, (8, tiles[0].shape[0] // 2 + 28 * line),
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.6, WHITE, 2, cv2.LINE_AA)
         strip = np.hstack([margin, *tiles])
         overview = _judge_overview([frames[frame] for frame in row["overview"]],
                                    row["overview"].index(row["frames"][middle]), strip.shape[1])

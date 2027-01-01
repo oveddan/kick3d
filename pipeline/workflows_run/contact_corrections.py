@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any
 
 FILE = "contact_corrections.json"  # CORRECTIONS_FILE in run.py
-OUTCOMES = ("fixed", "dropped")
+OUTCOMES = ("another_candidate", "fixed", "dropped")
 RIGHT_EVENTS = ("scoring_contact", "cannot_tell")
 
 Run = dict[str, Any]

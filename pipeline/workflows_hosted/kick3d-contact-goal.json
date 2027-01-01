@@ -60,12 +60,18 @@
       "kind": [
        "integer"
       ]
+     },
+     "candidates": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "list_of_values"
+      ]
      }
     }
    },
    "code": {
     "type": "PythonCode",
-    "run_function_code": "import json\n\n\nimport re\n\n\ndef _json(text):\n    try:\n        return json.loads(re.search(r\"\\{.*\\}\", str(text), re.S).group(0))\n    except (AttributeError, ValueError):\n        return {}\n\n\ndef run_scoring_contact(self, tile_answer, frames):\n    \"\"\"The tile of the scoring contact as a frame number of the video, None if the shot does not show it. `seen`: what it shows, None if the answer cannot be read.\n    `ball_in_net`: the frame in which the ball is in the goal, where the question asked for it.\"\"\"\n    d = _json(tile_answer)\n\n    def frame_of(tile):\n        return frames[tile - 1] if type(tile) is int and 1 <= tile <= len(frames) else None\n    seen = d.get(\"seen\")\n    return {\"frame\": frame_of(d.get(\"contact_tile\")) if seen == \"scoring_contact\" else None, \"ball_in_net\": frame_of(d.get(\"ball_in_net_tile\")),\n            \"seen\": seen if isinstance(seen, str) else None}\n",
+    "run_function_code": "import json\n\n\nimport re\n\n\ndef _json(text):\n    try:\n        return json.loads(re.search(r\"\\{.*\\}\", str(text), re.S).group(0))\n    except (AttributeError, ValueError):\n        return {}\n\n\ndef run_scoring_contact(self, tile_answer, frames):\n    \"\"\"The tile of the scoring contact as a frame number of the video, None if the shot does not show it. `seen`: what it shows, None if the answer cannot be read.\n    `ball_in_net`: the frame in which the ball is in the goal, where the question asked for it.\n    `candidates`: the moments it may be, the likeliest first, each {frame, shows}; the first is `frame`. One if the question asked for one.\"\"\"\n    d = _json(tile_answer)\n\n    def frame_of(tile):\n        return frames[tile - 1] if type(tile) is int and 1 <= tile <= len(frames) else None\n    seen, listed = d.get(\"seen\"), d.get(\"candidates\")\n    if isinstance(listed, list):\n        named = [(frame_of(one.get(\"contact_tile\")), one.get(\"shows\")) for one in listed if isinstance(one, dict)]\n        seen = \"scoring_contact\" if any(frame is not None for frame, _ in named) else \"no_touch\"\n    else:\n        named = [(frame_of(d.get(\"contact_tile\")), None)] if seen == \"scoring_contact\" else []\n    candidates = [{\"frame\": frame, \"shows\": shows if isinstance(shows, str) else None} for frame, shows in named if frame is not None]\n    return {\"frame\": candidates[0][\"frame\"] if candidates else None, \"ball_in_net\": frame_of(d.get(\"ball_in_net_tile\")),\n            \"seen\": seen if isinstance(seen, str) else None, \"candidates\": candidates}\n",
     "run_function_name": "run_scoring_contact",
     "imports": [
      "import cv2",
@@ -109,6 +115,11 @@
    "type": "JsonField",
    "name": "ball_in_net",
    "selector": "$steps.coarse.ball_in_net"
+  },
+  {
+   "type": "JsonField",
+   "name": "candidates",
+   "selector": "$steps.coarse.candidates"
   }
  ]
 }

@@ -7,11 +7,15 @@ Words used here:
   contact   kick3d-contact-exact's answer about one shot: {frame, confidence, kicker_box, why, ...}
   verdict   the judge's answer about one contact: {event, timing, number_at_contact, player, feedback}
   row       one contact on the judge's sheet: its frame in the middle, a few either side
+  candidates  the contacts of one shot that come into question, the likeliest first. The first one is
+            its contact unless the judge chooses another.
 """
+import math
 import threading
 import traceback
 from collections.abc import Callable, Iterable
 from concurrent.futures import Future
+from itertools import zip_longest
 from typing import Any
 
 ShotNumber = int
@@ -24,6 +28,14 @@ Correction = dict[str, Any]
 PICTURES_EACH_SIDE = 3  # of the chosen frame
 SECONDS_BETWEEN_PICTURES = 0.2
 OVERVIEW_PICTURES = 12  # of the whole shot, below its row
+# On one sheet. Asked three times about 13 views of one clip, the judge called 10 of 12 right contacts
+# wrong on one sheet of 13 rows, and 1 of them on two sheets of 6 and 7: it saw each too small.
+MOST_ROWS = 8
+ROWS_BESIDE = 3  # of contacts that are right, at least, on a sheet of a later request
+
+# ---- candidates
+SECONDS_APART = 0.6  # two rough frames nearer than this are one moment: the exact step looks that far
+SECONDS_OF_ONE_CONTACT = 0.2  # two exact frames this near are one contact
 # The part of the frame that is shown, 16:9, round the kicker: so many of his heights high.
 HEIGHTS_OF_KICKER_SHOWN = 2.5
 LEAST_PART_SHOWN, MOST_PART_SHOWN = 0.35, 0.8  # of the frame's width
@@ -40,6 +52,15 @@ IN_WORDS = {"assist": "a pass or a cross before the scoring contact",
 
 FEWEST_VIEWS = 2  # for anything in 3D
 TOO_FEW_VIEWS = "the views do not show the same contact: fewer than %d are left" % FEWEST_VIEWS
+
+
+def different_moments(frames: list[int], pictures_per_second: float, seconds: float) -> list[int]:
+    """The places in the list of the frames that are further than this from every one before them."""
+    kept: list[int] = []
+    for place, frame in enumerate(frames):
+        if all(abs(frame - frames[other]) > seconds * pictures_per_second for other in kept):
+            kept.append(place)
+    return kept
 
 
 def plan_row(contact: Contact, shot_range: list[Any], pictures_per_second: float) -> Row:
@@ -113,6 +134,54 @@ def is_wrong(verdict: Verdict) -> bool:
 def feedback_sentence(verdict: Verdict) -> str:
     """What is put behind a prompt when the contact is asked for again."""
     return "A first answer was judged wrong: %s" % (verdict["feedback"] or IN_WORDS[verdict["event"]])
+
+
+def plan_sheets(rows_by_shot: dict[ShotNumber, int], beside: list[ShotNumber]
+                ) -> list[list[ShotNumber]]:
+    """Which shots go on which sheet, so that no sheet has more than MOST_ROWS rows; all rows of a
+    shot stay together. beside: shots with one right contact each, to fill every sheet with."""
+    room = MOST_ROWS - min(len(beside), ROWS_BESIDE)
+    count = math.ceil(sum(rows_by_shot.values()) / room)
+    while True:  # dealt out in turn, so that each sheet has shots from the whole clip
+        sheets = [sorted(rows_by_shot)[place::count] for place in range(count)]
+        used = [sum(rows_by_shot[shot] for shot in sheet) for sheet in sheets]
+        if max(used) <= room or count >= len(rows_by_shot):
+            return [sorted(sheet + beside[:max(MOST_ROWS - rows, 0)])
+                    for sheet, rows in zip(sheets, used)]
+        count += 1
+
+
+def choose(verdicts: list[Verdict]) -> int | None:
+    """Which candidate of a shot is its contact, by what the judge says of each: the first that shows
+    the scoring contact, else the first of all if the judge cannot tell, else none."""
+    for place, verdict in enumerate(verdicts):
+        if verdict["event"] == SCORING_CONTACT:
+            return place
+    return None if is_wrong(verdicts[0]) else 0
+
+
+def decide_between(candidates: dict[ShotNumber, list[Contact]],
+                   verdicts: dict[ShotNumber, list[Verdict]], second: dict[ShotNumber, Contact],
+                   second_verdicts: dict[ShotNumber, Verdict]
+                   ) -> tuple[dict[ShotNumber, Contact], list[Correction]]:
+    """As `decide`, with more than one contact a shot to choose from. Each correction also says what
+    the `candidates` were and which was chosen, counted from 1; None after a new search or a drop."""
+    chosen = {shot: choose(said) for shot, said in verdicts.items()}
+    contacts, corrections = decide({shot: some[0] for shot, some in candidates.items()},
+                                   {shot: said[0] for shot, said in verdicts.items()},
+                                   second, second_verdicts)
+    for row in corrections:
+        shot = row["shot"]
+        place, others = chosen[shot], candidates[shot]
+        if place:
+            contacts[shot] = others[place]
+            row.update(outcome="another_candidate", kept_frame=others[place]["frame"], reason=None)
+        row["chosen_candidate"] = None if place is None else place + 1
+        row["candidates"] = [
+            dict(frame=contact["frame"], coarse=contact.get("coarse"), shows=contact.get("shows"),
+                 event=verdict["event"] if verdict else None)  # None: the judge did not see it
+            for contact, verdict in zip_longest(others, verdicts[shot])]
+    return contacts, corrections
 
 
 def decide(first: dict[ShotNumber, Contact], first_verdicts: dict[ShotNumber, Verdict],

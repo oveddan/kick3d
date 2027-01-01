@@ -364,8 +364,10 @@ def contact() -> Definition:
 
 def contact_goal() -> Definition:
     """kick3d-contact-goal: the rough frame of the scoring contact, or none. The question is an
-    input. prompts/scoring_contact_net_first.txt is another value of it, not yet compared."""
-    names = {"frame": "integer", "seen": "string", "ball_in_net": "integer"}
+    input. Other values of it are in prompts/: with scoring_contact_candidates.txt it names up to
+    three moments."""
+    names = {"frame": "integer", "seen": "string", "ball_in_net": "integer",
+             "candidates": "list_of_values"}
     read_tile = ours("ScoringContact", "The named tile as a frame number, or none and what is seen.",
                      ["tile_answer", "frames"], names, shots_code(), "run_scoring_contact")
     steps = [gemini("name_tile", "$inputs.sheet", "$inputs.prompt", TOKENS_FOR_ONE_SHOT),

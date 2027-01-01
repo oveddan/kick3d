@@ -114,6 +114,38 @@ def test_few_views_without_a_drop_are_not_the_judges_doing() -> None:
     assert contact_judge.why_too_few(contacts, rows) is None
 
 
+# ---- candidates
+def test_near_frames_are_one_moment() -> None:
+    """At 25 pictures a second, 0.6 s are 15."""
+    assert contact_judge.different_moments([100, 110, 130, 84, 120], 25, 0.6) == [0, 2, 3]
+
+
+def test_no_sheet_has_more_rows_than_the_judge_can_see() -> None:
+    """The rows of a shot stay together, every shot is there once, and later sheets have right
+    contacts beside the others."""
+    sheets = contact_judge.plan_sheets(dict.fromkeys(range(13), 1), [])
+    assert sorted(map(len, sheets)) == [6, 7] and sorted(sum(sheets, [])) == list(range(13))
+    rows = {1: 2, 4: 3, 6: 3}
+    sheets = contact_judge.plan_sheets(rows, [0, 2, 3, 5])
+    for sheet in sheets:
+        assert sum(rows.get(shot, 1) for shot in sheet) <= contact_judge.MOST_ROWS
+        assert {0, 2, 3} <= set(sheet)
+    assert sorted(shot for sheet in sheets for shot in sheet if shot in rows) == [1, 4, 6]
+
+
+DOUBT = contact_judge.unknown_verdict()
+
+
+@pytest.mark.parametrize("verdicts, chosen", [
+    ([RIGHT, A_PASS], 0), ([A_PASS, RIGHT], 1), ([A_PASS, GONE, RIGHT], 2), ([A_PASS, GONE], None),
+    ([DOUBT, A_PASS], 0), ([DOUBT, RIGHT], 1), ([A_PASS, DOUBT], None), ([RIGHT, RIGHT], 0),
+    ([RIGHT], 0), ([A_PASS], None)])
+def test_the_candidate_that_shows_the_scoring_contact_is_chosen(
+        verdicts: list[dict[str, Any]], chosen: int | None) -> None:
+    """In doubt the likeliest stays; where none is right there is a new search."""
+    assert contact_judge.choose(verdicts) == chosen
+
+
 # ---- the blocks
 @pytest.mark.parametrize("answer, expected", [
     ('{"seen": "scoring_contact", "contact_tile": 2}', (20, "scoring_contact", None)),
@@ -129,6 +161,20 @@ def test_the_rough_answer_may_be_none(answer: str, expected: tuple[Any, ...]) ->
                                                                  "tile_answer": "string"}),
                       tile_answer=[answer], frames=[[10, 20, 30]])
     assert (row["frame"], row["seen"], row["ball_in_net"]) == expected
+
+
+@pytest.mark.parametrize("answer, candidates", [
+    ('{"candidates": [{"contact_tile": 3, "shows": "shot at goal"}, {"contact_tile": 1, "shows": "pass"}]}',
+     [(30, "shot at goal"), (10, "pass")]),
+    ('{"candidates": [{"contact_tile": 9, "shows": "x"}, "?", {"contact_tile": 2}]}', [(20, None)]),
+    ('{"candidates": []}', []), ('{"seen": "scoring_contact", "contact_tile": 2}', [(20, None)])])
+def test_the_rough_answer_may_name_several(answer: str, candidates: list[Any]) -> None:
+    """The first is the rough frame. A prompt that asks for one tile gives one."""
+    row = run_one_row(block_alone("kick3d-contact-goal", "coarse", {"frames": "list_of_values",
+                                                                 "tile_answer": "string"}),
+                      tile_answer=[answer], frames=[[10, 20, 30]])
+    assert [(one["frame"], one["shows"]) for one in row["candidates"]] == candidates
+    assert row["frame"] == (candidates[0][0] if candidates else None)
 
 
 @pytest.mark.parametrize("answer, rows, same", [
@@ -154,6 +200,7 @@ class JudgedWorkflows(FakeWorkflows):
     """Shot 1 and 2 are passes at first. Asked again, 1 is right and 2 is still a pass."""
 
     judge_fails = False
+    candidates_of_shot: dict[int, list[int]] = {}  # frames after the usual rough one
 
     def __init__(self, hold: Any) -> None:
         super().__init__(hold)
@@ -177,8 +224,11 @@ class JudgedWorkflows(FakeWorkflows):
 
     def answer_kick3d_contact_goal(self, shot: int, inputs: Any) -> Any:
         if shot == order.SHOT_WITHOUT_TILE:
-            return dict(frame=None, seen="pass_or_cross_only", ball_in_net=None)
-        return dict(frame=100 * shot + 40, seen="scoring_contact", ball_in_net=None)
+            return dict(frame=None, seen="pass_or_cross_only", ball_in_net=None, candidates=[])
+        named = [dict(frame=100 * shot + 40 + later, shows="a kick")
+                 for later in self.candidates_of_shot.get(shot, [0])]
+        return dict(frame=named[0]["frame"], seen="scoring_contact", ball_in_net=None,
+                    candidates=named)
 
     def answer_kick3d_contact_exact(self, shot: int, inputs: Any) -> Any:
         answer = super().answer_kick3d_contact_exact(shot, inputs)
@@ -272,6 +322,60 @@ def test_the_judge_has_the_wrong_ones_asked_again(tmp_path: Path, chain_class: t
     assert [row["shot"] for row in stored["without_contact"]] == [3, 4]
     assert len(run.events("contact_judged")) == 4
     assert run.events("body3d")[-1]["verdict"] == "good"
+
+
+class CandidateWorkflows(JudgedWorkflows):
+    """Of shot 0 the first of two candidates is right, of shot 1 the second, of shot 2 neither but a
+    new search; shot 5 has one."""
+
+    candidates_of_shot = {0: [0, 20], 1: [0, 5, 20], 2: [0, 20]}
+
+    def answer_contact_frames(self, shot: int, inputs: Any) -> Any:
+        return dict(pictures=[], numbers=[inputs["coarse"]])
+
+    def answer_kick3d_contact_exact(self, shot: int, inputs: Any) -> Any:
+        answer = super().answer_kick3d_contact_exact(shot, inputs)
+        if answer["frame"]:
+            answer["frame"] += inputs["numbers"][0] - (100 * shot + 40)
+        return answer
+
+    def answer_kick3d_contact_judge(self, *_: Any) -> Any:
+        rows = [dict(RIGHT if frame in (42, 162, 251, 542) else A_PASS, row=number)
+                for number, frame in enumerate(self.judged_frames, start=1)]
+        return dict(rows=rows, same_contact_in_all_rows=False)
+
+
+@pytest.mark.parametrize("most_rows, sheets", [
+    (16, [[42, 62, 142, 162, 242, 262, 542], [42, 162, 251, 542]]),
+    (6, [[42, 142, 242, 542], [42, 162, 262, 542], [42, 162, 251, 542]])])
+@pytest.mark.parametrize("chain_class", CHAINS)
+def test_the_judge_chooses_among_the_candidates_of_a_shot(
+        tmp_path: Path, chain_class: type, most_rows: int, sheets: list[list[int]],
+        monkeypatch: pytest.MonkeyPatch) -> None:
+    """On one sheet if they fit, else the others only of a shot whose first is wrong. A new search is
+    made only where none is right."""
+    monkeypatch.setattr(contact_judge, "MOST_ROWS", most_rows)
+    monkeypatch.setattr(order, "FakeWorkflows", CandidateWorkflows)
+    run = order.RunInBackground(tmp_path / "run", functools.partial(
+        chain_class, contact_settings=runner.ContactSettings(judge=True)), [])
+    run.job.result(order.LONGEST_WAIT)
+    shown = [[row["frames"][3] for row in inputs["rows"]]
+             for inputs in run.workflows.given("judge-sheet")]
+    assert shown == sheets
+    last = {event["shot"]: (event["frame"], event["coarse"]) for event in run.events("contact")}
+    assert {shot: last[shot] for shot in (0, 1, 2, 5)} == {
+        0: (42, 40), 1: (162, 160), 2: (251, 240), 5: (542, 540)}
+    searches = [inputs["prompt"] for inputs in run.workflows.given("kick3d-contact-goal")]
+    assert len([prompt for prompt in searches if "judged wrong" in prompt]) == 1
+    assert not run.workflows.given("kick3d-contact")
+    stored = json.loads((run.out / runner.CORRECTIONS_FILE).read_text())["shots"]
+    assert [(row["shot"], row["outcome"], row["chosen_candidate"], len(row["candidates"]))
+            for row in stored] == [(0, "kept", 1, 2), (1, "another_candidate", 2, 2),
+                                   (2, "fixed", None, 2), (5, "kept", 1, 1)]
+    assert stored[1]["candidates"][1] == dict(frame=162, coarse=160, shows="a kick",
+                                              event="scoring_contact")
+    cameras = {event["shot"]: event["frame"] for event in run.events("camera")}
+    assert (cameras[0], cameras[1], cameras[2]) == (42, 162, 251)
 
 
 @pytest.mark.parametrize("chain_class", CHAINS)
