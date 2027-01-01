@@ -262,8 +262,10 @@ WORDS_ABOUT_THE_SCORING_CONTACT = (
 SEEN_INSTEAD = {"pass_or_cross_only": "only a pass or a cross is seen",
                 "other_touch_only": "only other touches are seen", "no_touch": "no touch is seen",
                 "uncertain": "it cannot be told", "scoring_contact": "no tile was named"}
-# With the judge the rough step names up to three moments a shot, and the judge chooses.
-QUESTION_FOR_CANDIDATES = ROOT / "workflows_hosted/prompts/scoring_contact_candidates.txt"
+# With the judge the rough step names up to three moments a shot, and the judge chooses. Read now: a
+# run opens no such file once it has started (`forbid_stored_runs`).
+QUESTION_FOR_CANDIDATES = (
+    ROOT / "workflows_hosted/prompts/scoring_contact_candidates.txt").read_text()
 MOST_CANDIDATES = 3
 CORRECTIONS_FILE = "contact_corrections.json"  # of a run; contact_corrections.py adds them up
 SECONDS_LATER = 0.8  # the stretch of the last ask: a rough frame at a cross is before the shot
@@ -1223,7 +1225,7 @@ class KickChain:
         """The likeliest rough frame, or None and why there is none. All go to `rough_candidates`."""
         import contact_judge
         sheet, frames = self.rough_sheet_by_shot[shot]
-        question = self.contact_settings.rough_prompt or QUESTION_FOR_CANDIDATES.read_text()
+        question = self.contact_settings.rough_prompt or QUESTION_FOR_CANDIDATES
         named = self.workflows.ask(
             "kick3d-contact-goal", dict(sheet=[sheet], frames=[frames], prompt=question),
             asked_definitions)["candidates"]

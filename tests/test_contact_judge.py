@@ -345,6 +345,12 @@ class CandidateWorkflows(JudgedWorkflows):
         return dict(rows=rows, same_contact_in_all_rows=False)
 
 
+def test_the_question_for_candidates_is_read_before_a_run_starts() -> None:
+    """A run may not open files beside its own once it has started."""
+    assert isinstance(runner.QUESTION_FOR_CANDIDATES, str)
+    assert '"candidates"' in runner.QUESTION_FOR_CANDIDATES
+
+
 @pytest.mark.parametrize("most_rows, sheets", [
     (16, [[42, 62, 142, 162, 242, 262, 542], [42, 162, 251, 542]]),
     (6, [[42, 142, 242, 542], [42, 162, 262, 542], [42, 162, 251, 542]])])
