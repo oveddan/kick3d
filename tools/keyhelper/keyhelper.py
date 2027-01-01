@@ -210,8 +210,20 @@ def take_given_keys():
     return {service: key for service, key in given.items() if key}
 
 
+def key_from_file(value):
+    """(service, key) of --key-file SERVICE=PATH; the path - is standard input. Raises ValueError, which never quotes what is in the file."""
+    service, _, path = value.partition("=")
+    if service not in SERVICES or not path:
+        raise ValueError("--key-file wants SERVICE=PATH, with one of %s" % ", ".join(SERVICES))
+    try:
+        text = sys.stdin.readline() if path == "-" else Path(path).read_text()
+    except (OSError, UnicodeError) as error:
+        raise ValueError("--key-file: %s cannot be read (%s)" % (path, type(error).__name__))
+    return service, text.strip()
+
+
 def read_keys(wanted, given=None):
-    """given: keys that came from the environment (take_given_keys); only the others are asked of 1Password."""
+    """given: keys that came from the environment (take_given_keys) or a file (key_from_file); only the others are asked of 1Password."""
     keys, given = {}, given or {}
     for service in wanted:
         try:
@@ -647,14 +659,18 @@ def harden():
         resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     except (ImportError, OSError, ValueError):
         pass
+    failed = "unknown system"
     try:
         import ctypes
         if sys.platform == "darwin":
-            ctypes.CDLL(None).ptrace(31, 0, None, 0)   # PT_DENY_ATTACH: no debugger may attach and read memory
+            failed = ctypes.CDLL(None).ptrace(31, 0, None, 0)   # PT_DENY_ATTACH: no debugger may attach and read memory
         elif sys.platform.startswith("linux"):
-            ctypes.CDLL(None).prctl(4, 0, 0, 0, 0)     # PR_SET_DUMPABLE off: the same, and /proc no longer shows this process's environment
-    except Exception:  # noqa: BLE001
-        pass
+            failed = ctypes.CDLL(None).prctl(4, 0, 0, 0, 0)     # PR_SET_DUMPABLE off: the same, and /proc shows this process's environment to root only
+    except Exception as error:  # noqa: BLE001
+        failed = type(error).__name__
+    if failed:
+        say("WARNING: this process could not be closed to other programs of your user (%s): they can read the keys in its memory%s"
+            % (failed, ", and in /proc those given in a variable" if sys.platform.startswith("linux") else ""))
 
 
 def parse_upstreams(values, parser):
@@ -682,6 +698,8 @@ def main(argv=None):
     parser.add_argument("--cap-cloud-job-starts", type=int, default=MOST_CLOUD_JOB_STARTS,
                         help="most Cloud Jobs started this session (default %d)"
                         % MOST_CLOUD_JOB_STARTS)
+    parser.add_argument("--key-file", action="append", default=[], metavar="SERVICE=PATH",
+                        help="read this service's key from a file, or from standard input with the path -; 1Password is not asked for it")
     parser.add_argument("--allow-test-upstream", action="append", default=[], help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
     wanted = list(dict.fromkeys(s.strip() for s in args.only.split(",") if s.strip()))
@@ -694,6 +712,10 @@ def main(argv=None):
     upstreams = parse_upstreams(args.allow_test_upstream, parser)
     harden()
     given = take_given_keys()
+    try:
+        given.update(key_from_file(value) for value in args.key_file)
+    except ValueError as error:
+        parser.error(str(error))
 
     # take the port before asking 1Password, so that a taken port does not cost a prompt
     server = Server(("127.0.0.1", args.port), Handler, bind_and_activate=False)
@@ -705,7 +727,7 @@ def main(argv=None):
         return 1
     asked = [service for service in wanted if service not in given]
     if len(asked) < len(wanted):
-        say("keys given in the environment: %s" % ", ".join(service for service in wanted if service in given))
+        say("keys given without 1Password: %s" % ", ".join(service for service in wanted if service in given))
     if asked:
         say("reading keys from 1Password (approve the prompts): %s" % ", ".join(asked))
     keys = read_keys(wanted, given)
