@@ -34,7 +34,7 @@ def programs_needed(definition: dict[str, Any]) -> list[str]:
     text = json.dumps(definition)
     found = [program for mark, program in LOCAL_PROGRAMS.items() if mark in text]
     if LOCAL_PROGRAMS["kit.look_at_person"] in found:  # then it does not ask the service
-        found.remove(LOCAL_PROGRAMS["ViTPose"])
+        return [program for program in found if program != LOCAL_PROGRAMS["ViTPose"]]
     return found
 
 

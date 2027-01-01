@@ -9,9 +9,10 @@ from collections.abc import Callable
 from typing import Any
 
 from camera_places import places_of, say_places, solved_cameras
+from clean_text import in_one_line
 from reason_words import as_reasons, in_american, say_reasons
-from run_folder import (Event, RunFolder, WholeMove, last_event, last_event_of_each_shot, shots_without_kick,
-                        used_shots)
+from run_folder import (Event, RunFolder, WholeMove, is_final, is_part_refused, last_event, last_event_of_each_shot,
+                        parts_of_whole_move, shots_without_kick, used_shots)
 
 Row = dict[str, Any]  # step, state, verdict, says, why, and what else a step has to tell
 
@@ -42,6 +43,7 @@ HOSTED = "workflow, hosted"  # as pipeline/workflows_run/run.py writes it
 LETTERS_OF_REASON = 500
 NO_REASON = "the run does not record why"
 PRICE = "the price of a request depends on the Roboflow plan and is not known here"
+PAID_CALLS = "Paid calls, retries not counted"  # a call that Roboflow fails to answer is sent up to four times
 WIDTHS = (22, 15, 8, 5)  # letters of the columns of the text
 
 
@@ -131,7 +133,7 @@ def row_of_camera(run: RunFolder) -> Row:
               if shot["found"] and shot.get("score") is not None]
     if scores:
         row["says"] += " (score, 0 to 1, of shot %s)" % ", ".join(scores)
-    return add_places(row, run, [shot["shot"] for shot in row.get("shots", ()) if shot["found"]], "")
+    return add_places(row, run, [shot["shot"] for shot in row.get("shots", ()) if shot["found"]])
 
 
 def row_of_joints(run: RunFolder) -> Row:
@@ -147,14 +149,19 @@ def row_of_joints(run: RunFolder) -> Row:
     return row
 
 
-def add_places(row: Row, run: RunFolder, shots: list[int], says: str) -> Row:
-    """Puts into a row from how many places its shots look. says: with %s where that is told, or "" to add it."""
+def facts_of_places(run: RunFolder, shots: list[int]) -> Row:
+    """What a row has on the places its shots look from."""
+    places = places_of(run.events, shots)
+    return dict(views=len(shots), camera_positions=None if places is None else len(places), shots_by_camera_position=places)
+
+
+def add_places(row: Row, run: RunFolder, shots: list[int]) -> Row:
+    """Adds to a row from how many places its shots look."""
     if row["state"] == MISSING or not shots:
         return row
-    places = places_of(run.events, shots)
-    told = say_places(shots, places)
-    return dict(row, says=says % told if says else "%s; %s" % (row["says"], told), views=len(shots),
-                camera_positions=None if places is None else len(places), shots_by_camera_position=places)
+    facts = facts_of_places(run, shots)
+    told = say_places(shots, facts["shots_by_camera_position"])
+    return dict(row, says="; ".join(filter(None, (row["says"], told))), **facts)
 
 
 def say_why_left_out(view: Event) -> str | None:
@@ -207,27 +214,27 @@ def row_of_verdict(run: RunFolder, step: str, event_name: str, says: Callable[[E
     verdict = event.get("verdict")
     row = make_row(step, REFUSED if verdict == REFUSED else DONE, says(event), verdict=verdict,
                    why=say_reasons(event), failed_checks=failed_checks(event))
-    if event.get("provisional"):
+    if not is_final(event):
         row.update(state=UNFINISHED, says="only an early one, from shots %s; %s" % (
-            in_words(event.get("from_shots") or []), row["says"]))
+            in_words(event.get("from_shots") or used_shots(event)), row["says"]))
     return row
 
 
-def say_motion(event: Event) -> str:
-    """How long the motion is, and %s where the shots it is made from are told."""
+def say_motion(event: Event, from_shots: str) -> str:
+    """How long the motion is. from_shots: the shots it is made from, in words."""
     times = event.get("times") or []
     if not times:
         return "no motion"
-    says = "from %.2f to %.2f s around contact, " % (times[0], times[-1]) + "%s"
+    says = "from %.2f to %.2f s around contact, %s" % (times[0], times[-1], from_shots)
     if event.get("peak_foot_speed") is not None:
         says += ", kicking foot %.1f m/s" % event["peak_foot_speed"]
     return says
 
 
-def say_ball(event: Event) -> str:
-    """The ball at contact and its speed, with what the code says about quoting it."""
+def say_ball(event: Event, from_shots: str) -> str:
+    """The ball at contact and its speed, with what the code says about quoting it. from_shots: as in say_motion."""
     contact, launch = event.get("contact"), event.get("launch")
-    parts = ["placed at contact, %s" if contact else "not found at contact"]
+    parts = ["placed at contact, " + from_shots if contact else "not found at contact"]
     if launch and launch.get("speed_ms") is not None:
         parts.append("leaves at %.1f m/s%s" % (launch["speed_ms"], "" if launch.get("use") else
                                                ", not to be quoted: " + (launch.get("why_not") or NO_REASON)))
@@ -236,28 +243,30 @@ def say_ball(event: Event) -> str:
     return ", ".join(parts)
 
 
-def row_of_views(run: RunFolder, step: str, event_name: str, says: Callable[[Event], str]) -> Row:
-    """The row of a body or a motion: with the shots it was made from, and those left out. says: has %s where
-    the shots are told."""
-    row, event = row_of_verdict(run, step, event_name, says), last_event(run.events, event_name)
+def row_of_views(run: RunFolder, step: str, event_name: str, says: Callable[[Event, str], str]) -> Row:
+    """The row of a body or a motion: with the shots it was made from, and those left out. says: is given the
+    event and those shots in words."""
+    event = last_event(run.events, event_name)
     if not event:
-        return row
+        return missing_row(step)
     shots = used_shots(event)
-    row = add_places(row, run, shots, row["says"]) if "%s" in row["says"] else row
+    facts = facts_of_places(run, shots) if shots else {"views": 0}
+    told = say_places(shots, facts.get("shots_by_camera_position"))
     left_out = left_out_shots(run, event)
-    return dict(row, views=len(shots), left_out=left_out, notes=say_left_out(left_out, event_name == "body3d"))
+    return dict(row_of_verdict(run, step, event_name, lambda found: says(found, told)), **facts, left_out=left_out,
+                notes=say_left_out(left_out, event_name == "body3d"))
 
 
 def row_of_body(run: RunFolder) -> Row:
     """The one 3D body at contact."""
-    return row_of_views(run, "body", "body3d", lambda event: "3D body at contact, %s" if used_shots(event) and (
+    return row_of_views(run, "body", "body3d", lambda event, from_shots: "3D body at contact, " + from_shots if used_shots(event) and (
         event.get("joints") or event.get("xyz")) else "no 3D body at contact")
 
 
 def row_of_motion(run: RunFolder) -> Row:
     """The body through the kick."""
     return row_of_views(run, "motion", "body3d_seq",
-                        lambda event: say_motion(event) if used_shots(event) else "no motion")
+                        lambda event, from_shots: say_motion(event, from_shots) if used_shots(event) else "no motion")
 
 
 def is_left_over(run: RunFolder, event_name: str, made_from: str) -> bool:
@@ -280,13 +289,12 @@ def row_of_fitted_body(run: RunFolder) -> Row:
 
 def row_of_ball(run: RunFolder) -> Row:
     """The ball at contact and just after it."""
-    row, event = row_of_verdict(run, BALL, "ball", say_ball), last_event(run.events, "ball") or {}
-    shots = sorted(view["shot"] for view in event.get("views") or [] if view.get("at_contact"))
-    if "%s" not in row["says"]:
-        return row
-    if not shots:  # an older run tells only their number
-        return dict(row, says=row["says"] % ("%s shots" % (event.get("contact") or {}).get("n_views", "?")))
-    return add_places(row, run, shots, row["says"])
+    event = last_event(run.events, "ball") or {}
+    shots = sorted(view["shot"] for view in event.get("views") or [] if view.get("at_contact")) if event.get("contact") else []
+    facts = facts_of_places(run, shots) if shots else {}
+    told = (say_places(shots, facts["shots_by_camera_position"]) if shots else  # an older run tells only their number
+            "%s shots" % (event.get("contact") or {}).get("n_views", "?"))
+    return dict(row_of_verdict(run, BALL, "ball", lambda found: say_ball(found, told)), **facts)
 
 
 def row_of_scene(run: RunFolder) -> Row:
@@ -334,11 +342,10 @@ def rows_of_whole_move(run: RunFolder) -> list[Row]:
     verdict = end.get("verdict")
     rows = [make_row("whole move", REFUSED if verdict == REFUSED else DONE, "all its parts together",
                      verdict=verdict, why=as_reasons(end.get("stopped")) or as_reasons(end.get("reasons")),
-                     seconds=end.get("seconds"), paid_requests=end.get("paid"))]
-    parts = dict(end.get("parts") or {}, **({"goalkeeper": end["goalkeeper"]} if end.get("goalkeeper") else {}))
-    for name, part in parts.items():
+                     seconds=end.get("seconds"), paid_calls=end.get("paid"))]
+    for name, part in parts_of_whole_move(end).items():
         given = part.get("verdict")
-        row = make_row("whole move: " + name, {REFUSED: REFUSED, "none": MISSING}.get(given, DONE), "", verdict=given,
+        row = make_row("whole move: " + name, REFUSED if is_part_refused(part) else MISSING if given == "none" else DONE, "", verdict=given,
                        why=as_reasons(part.get("why")))
         coverage = coverage_of_ball(whole_move.scene) if name == "ball" else None
         if coverage:
@@ -347,7 +354,7 @@ def rows_of_whole_move(run: RunFolder) -> list[Row]:
             row.update(coverage=coverage, says="in 3D at %d of %d instants from %.2f to %.2f s: %d measured, %d fitted"
                        % (coverage["measured"] + coverage["fitted"], coverage["instants"], coverage["from"],
                           coverage["to"], coverage["measured"], coverage["fitted"]))
-            row = add_places(row, run, shots, "")
+            row = add_places(row, run, shots)
         rows.append(row)
     return rows
 
@@ -364,7 +371,7 @@ def add_times(rows: list[Row], run: RunFolder) -> None:
             started = min(request["start"] for request in mine)
             ended = max(request["start"] + request["seconds"] for request in mine)
             row.update(started=round(started, 1), ended=round(ended, 1), seconds=round(ended - started, 1),
-                       paid_requests=sum(request.get("where") == HOSTED for request in mine),
+                       paid_calls=sum(request.get("where") == HOSTED for request in mine),
                        failed_requests=sum(bool(request.get("error")) for request in mine))
             if row["state"] == MISSING:
                 row.update(state=UNFINISHED, says="it was worked on, but has no event of its own")
@@ -400,10 +407,10 @@ def total_of_requests(run: RunFolder) -> dict[str, Any]:
     """
     done = last_event(run.events, "done") or {}
     whole_move = end_of_whole_move(run.whole_move) if run.whole_move else {}
-    total = {"paid_requests": sum(request.get("where") == HOSTED for request in run.requests)
+    total = {"paid_calls": sum(request.get("where") == HOSTED for request in run.requests)
                               if run.requests else None,
-             "paid_requests_of_whole_move": whole_move.get("paid"), "cost_usd": done.get("cost_usd"),
-             "price": PRICE}
+             "paid_calls_of_whole_move": whole_move.get("paid"), "cost_usd": done.get("cost_usd"),
+             "paid_calls_are": PAID_CALLS, "price": PRICE}
     return total if run.requests else dict(total, calls_counted_by_key_helper=done.get("calls"))
 
 
@@ -414,7 +421,7 @@ def make_report(run: RunFolder) -> dict[str, Any]:
     rows = [make(run) for make in makers]
     add_times(rows, run)
     settings = last_event(run.events, "settings") or {}
-    return {"run": run.folder.name, "folder": str(run.folder),
+    return {"run": in_one_line(run.folder.name), "folder": str(run.folder),
             "outcome": dict(outcome_of_run(run), **total_of_requests(run)),
             "settings": {key: value for key, value in settings.items() if key not in ("t", "step")},
             "rows": rows + rows_of_whole_move(run), "unreadable": run.unreadable}
@@ -423,14 +430,13 @@ def make_report(run: RunFolder) -> dict[str, Any]:
 # ---- as text
 def shorten(text: str) -> str:
     """A reason in one line. Of a very long one, such as an error with paths in it, the middle goes."""
-    text, half = " ".join(text.split()), LETTERS_OF_REASON // 2
-    return text if len(text) <= LETTERS_OF_REASON else text[:half] + " ... " + text[-half:]
+    return in_one_line(text, LETTERS_OF_REASON)
 
 
 def line_of_row(row: Row) -> str:
     """One row of the table."""
     state = row["verdict"] if row["verdict"] in ("good", "rough") and row["state"] == DONE else row["state"]
-    seconds, paid = row.get("seconds"), row.get("paid_requests")
+    seconds, paid = row.get("seconds"), row.get("paid_calls")
     cells = (row["step"], state, "" if seconds is None else "%.1f" % seconds, "" if paid is None else str(paid))
     return "  ".join(cell.ljust(width) for cell, width in zip(cells, WIDTHS)) + "  " + row["says"]
 
@@ -441,14 +447,15 @@ def say_cost(outcome: dict[str, Any]) -> list[str]:
     if outcome.get("seconds") is not None:
         lines.append("Time: %.1f seconds. Steps overlap: their seconds do not add up." % outcome["seconds"])
     requests = []
-    if outcome["paid_requests"] is not None:
-        requests.append("%d" % outcome["paid_requests"])
+    if outcome["paid_calls"] is not None:
+        requests.append("%d" % outcome["paid_calls"])
     elif outcome.get("calls_counted_by_key_helper") is not None:
         requests.append("%s calls counted by the key helper, with those of any other program that ran then"
                         % outcome["calls_counted_by_key_helper"])
-    if outcome["paid_requests_of_whole_move"] is not None:
-        requests.append("%d for the whole move after it" % outcome["paid_requests_of_whole_move"])
-    return lines + (["Paid requests: %s; %s." % (", and ".join(requests), PRICE)] if requests else [])
+    if outcome["paid_calls_of_whole_move"] is not None:
+        requests.append("%d for the whole move after it" % outcome["paid_calls_of_whole_move"])
+    return lines + (["%s: %s; %s." % (
+        PAID_CALLS if outcome["paid_calls"] is not None else "Paid calls", ", and ".join(requests), PRICE)] if requests else [])
 
 
 def say_settings(settings: dict[str, Any]) -> str:

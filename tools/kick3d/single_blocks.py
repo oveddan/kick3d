@@ -4,13 +4,13 @@ Places in a picture are pixels of 1920 x 1080, as everywhere in the pipeline; pl
 from the middle of the goal line. The imports are in the functions: each block needs other packages.
 """
 import json
-import subprocess
 import sys
 import tempfile
 from pathlib import Path
 from typing import Any
 
-from chain_steps import PIPELINE, PROJECT, load_chain
+import services
+from chain_steps import LOCAL_PROGRAMS, PIPELINE, load_chain, programs_needed
 
 Answer = dict[str, Any]
 WHOLE_PICTURE = [0, 0, 1000, 1000]  # as a kicker's box: top, left, bottom, right in thousandths
@@ -36,6 +36,30 @@ def is_hosted(name: str) -> bool:
     return name in chain.STEPS and chain.STEPS[name][0] == chain.HOSTED
 
 
+def read_definition(name: str) -> Answer:
+    """The Workflow definition of a step."""
+    return json.loads((PIPELINE / load_chain().STEPS[name][1]).read_text())
+
+
+def needs_kit(definition: Answer) -> bool:
+    """Whether a definition uses the camera workers and the networks (pipeline/workflows_run/kit.py)."""
+    return "kit." in json.dumps(definition)
+
+
+def starts_poses(definition: Answer) -> bool:
+    """Whether a definition asks the ViTPose that `start_poses` starts."""
+    return LOCAL_PROGRAMS["kit.look_at_person"] in programs_needed(definition)
+
+
+def weights_needed(name: str) -> tuple[str, ...]:
+    """The weights that must be on this machine for a Workflow that runs here."""
+    if name not in load_chain().STEPS or is_hosted(name):
+        return ()
+    definition = read_definition(name)
+    return (services.CAMERA_WEIGHTS if needs_kit(definition) else ()) + (
+        services.POSE_WEIGHTS if starts_poses(definition) else ())
+
+
 def ask_workflow(name: str, inputs: Answer) -> list[Answer]:
     """The answer of one Workflow definition of the chain, a row for each picture given: at Roboflow, which
     is a paid request, or by the engine on this machine, whichever `steps` says."""
@@ -48,10 +72,18 @@ def ask_workflow(name: str, inputs: Answer) -> list[Answer]:
     inputs = with_pictures(inputs, hosted.image)
     if where == chain.HOSTED:
         return hosted.run("../" + file.removesuffix(".json"), inputs)[0]
+    definition = read_definition(name)
+    if not needs_kit(definition):  # then the engine is enough
+        sys.path[:0] = [str(PIPELINE / "workflows_run"), str(PIPELINE / "workflows_local")]
+        import engine
+        import kit
+        kit.paths()
+        return engine.plain(engine.run(definition, inputs)[0])
     with tempfile.NamedTemporaryFile(prefix="kick3d-poses-", suffix=".txt") as log_of_poses:
-        modules = chain.start_everything(Path(log_of_poses.name))
+        modules = chain.load_modules()
         try:
-            definition = json.loads((PIPELINE / file).read_text())
+            if starts_poses(definition):
+                modules.kit.start_poses(Path(log_of_poses.name))
             return modules.engine.plain(modules.engine.run(definition, inputs)[0])
         finally:
             modules.kit.stop()
@@ -107,11 +139,3 @@ def solve_body(views: list[Answer]) -> Answer:
     sys.path[:0] = [str(PIPELINE / "live")]
     import body3d
     return body3d.solve(views)
-
-
-def rerun_from_cameras(run_folder: Path, out: Path, video: Path | None, more: list[str]) -> int:
-    """Joints and 3D again from the contact frames and cameras of a stored run, by the older chain. Returns
-    its exit status. Free without the ball and with ViTPose."""
-    command = [sys.executable, "-B", "-u", str(PIPELINE / "live/run.py"), *([str(video)] if video else []),
-               "--from-run", str(run_folder), "--out", str(out), "--pose", "vitpose", *more]
-    return subprocess.run(command, cwd=PROJECT, check=False).returncode

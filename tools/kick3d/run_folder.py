@@ -8,14 +8,20 @@ Four kinds of folder are known:
     the whole move's       summary.json, live_events.jsonl (the run it was made from), its own events.jsonl
 
 A file that is missing or cannot be read is left empty; `unreadable` names those that could not be read.
+
+A run can come from anywhere. So every text in its files is cleaned as it is read (clean_text.py), a file that is a
+link is not followed, and a folder that a file names is looked into only if it is one of the project's own for runs.
 """
 import json
 from pathlib import Path
 from typing import Any, NamedTuple
 
+from clean_text import cleaned
+
 PROJECT = Path(__file__).resolve().parents[2]
 WHOLE_MOVES = "pipeline/whole_move/out"  # its folders, by the name of the run
-LINK_TO_WHOLE_MOVE = "whole_move.json"  # written by `run --whole-move`: {"folder"}
+RUNS = ("pipeline/workflows_run/out", "pipeline/live/out", "app/explorer/runs")  # where the programs put runs
+MADE_FROM = "made_from.json"  # in a whole move's folder, {"run"}: for one that stopped before its state.json
 FILES_OF_A_RUN = ("events.jsonl", "recorded.jsonl", "live_events.jsonl", "summary.json", "timing.json",
                   "requests.jsonl", "scene.json")
 
@@ -54,20 +60,27 @@ class Reader:
     def __init__(self) -> None:
         self.unreadable: list[str] = []
 
+    def may_read(self, file: Path) -> bool:
+        """Whether the file is there, and not a link to one elsewhere."""
+        if file.is_symlink():
+            self.unreadable.append(file.name + ", a link")
+            return False
+        return file.is_file()
+
     def read_object(self, file: Path) -> dict[str, Any]:
         """A JSON object, or an empty one if there is none."""
-        if not file.is_file():
+        if not self.may_read(file):
             return {}
         try:
             found = json.loads(file.read_text())
         except (ValueError, OSError):
             self.unreadable.append(file.name)
             return {}
-        return found if isinstance(found, dict) else {}
+        return cleaned(found) if isinstance(found, dict) else {}
 
     def read_lines(self, file: Path) -> list[dict[str, Any]]:
         """The JSON objects of a file with one a line. A run that was stopped can end in half a line."""
-        if not file.is_file():
+        if not self.may_read(file):
             return []
         found, broken = [], False
         for line in file.read_text(errors="replace").splitlines():
@@ -77,7 +90,7 @@ class Reader:
                 broken = True
                 continue
             if isinstance(row, dict):
-                found.append(row)
+                found.append(cleaned(row))
         if broken:
             self.unreadable.append("some lines of " + file.name)
         return found
@@ -90,7 +103,7 @@ def is_of_whole_move(event: Event) -> bool:
 
 def is_folder_of_whole_move(folder: Path) -> bool:
     """Whether the whole move worked in this folder."""
-    return any((folder / name).is_file() for name in ("live_events.jsonl", "summary.json", "state.json"))
+    return any((folder / name).is_file() for name in ("live_events.jsonl", "summary.json", "state.json", MADE_FROM))
 
 
 def read_run(folder: Path) -> RunFolder:
@@ -121,30 +134,49 @@ def read_whole_move(folder: Path, reader: Reader) -> WholeMove:
                      reader.read_object(folder / "summary.json"), reader.read_object(folder / "scene.json"))
 
 
+def made_from(whole_folder: Path, reader: Reader) -> str | None:
+    """The events file of the run that a whole move read, as it wrote it down."""
+    return next((run for name in ("state.json", MADE_FROM) if (run := reader.read_object(whole_folder / name).get("run"))), None)
+
+
 def folder_of_live_run(whole_folder: Path, reader: Reader) -> Path:
     """The folder of the run a whole move was made from, if it is still there, else its own."""
-    events_file = reader.read_object(whole_folder / "state.json").get("run")
-    return Path(events_file).parent if events_file and Path(events_file).is_file() else whole_folder
+    events_file = made_from(whole_folder, reader)
+    return Path(events_file).resolve().parent if events_file and is_of_project(Path(events_file), whole_folder) else whole_folder
+
+
+def is_of_project(events_file: Path, whole_folder: Path) -> bool:
+    """Whether a whole move's file names a run in the project that the whole move is in, where runs are put."""
+    project = whole_folder.parents[len(Path(WHOLE_MOVES).parts)] if str(whole_folder.parent).endswith(WHOLE_MOVES) else PROJECT
+    places = [(project / place).resolve() for place in RUNS]
+    return events_file.is_file() and any(events_file.resolve().is_relative_to(place) for place in places)
 
 
 def find_whole_move(folder: Path, chain_folder: Path, reader: Reader) -> Path | None:
     """The folder of the whole move that was made from this run, or None.
 
-    It has the run's name. Another run can have the same name, so it counts only if `run --whole-move`
-    wrote it down, if it says that it read this run, or if the run is one of the live page's, whose
-    names are not used twice.
+    It has the run's name. Another run can have the same name, so it counts only if it says that it read this
+    run, or if the run is one of the live page's, whose names are not used twice.
     """
-    linked = reader.read_object(chain_folder / LINK_TO_WHOLE_MOVE).get("folder")
-    if linked and Path(linked).is_dir():
-        return Path(linked)
     for project in (PROJECT, *folder.parents):
         whole_folder = project / WHOLE_MOVES / folder.name
-        if not is_folder_of_whole_move(whole_folder):
+        if whole_folder.is_symlink() or not is_folder_of_whole_move(whole_folder):
             continue
-        made_from = reader.read_object(whole_folder / "state.json").get("run")
-        if folder != chain_folder or made_from and Path(made_from).resolve().parent == chain_folder:
+        source = made_from(whole_folder, reader)
+        if folder != chain_folder or source and Path(source).resolve().parent == chain_folder:
             return whole_folder
     return None
+
+
+def parts_of_whole_move(end: Event) -> dict[str, dict[str, Any]]:
+    """{part: {verdict, why, ...}} of the event or the summary a whole move ended with, the goalkeeper with them."""
+    return dict(end.get("parts") or {}, **({"goalkeeper": end["goalkeeper"]} if end.get("goalkeeper") else {}))
+
+
+def is_part_refused(part: dict[str, Any]) -> bool:
+    """Whether a part was refused. One that had nothing to show is left out, and its verdict is then "none", as
+    that of a passer whom nobody was (pipeline/whole_move/verdicts.py)."""
+    return part.get("verdict") == "refused" or bool(part.get("left_out"))
 
 
 def is_final(event: Event) -> bool:

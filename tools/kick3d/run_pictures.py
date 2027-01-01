@@ -76,10 +76,15 @@ def files_to_look_at(run: RunFolder, pictures: list[dict[str, Any]]) -> set[str]
     return chosen
 
 
+def is_plain(file: Path) -> bool:
+    """Whether a file is in the run itself, not a link to one elsewhere, and has a name that can be printed."""
+    return not file.is_symlink() and file.name.isprintable()
+
+
 def list_pictures(run: RunFolder) -> list[dict[str, Any]]:
     """[{file, kind, shot, about, check, look_first}], those to look at first in front."""
     found = []
-    files = [*run.pictures.glob("*.jpg"), *(run.pictures / "sheets").glob("*.jpg")]
+    files = list(filter(is_plain, [*run.pictures.glob("*.jpg"), *(run.pictures / "sheets").glob("*.jpg")]))
     for file in sorted(files):
         for kind, name in NAMES.items():
             match = name.fullmatch(file.name)
@@ -100,7 +105,7 @@ def list_pictures(run: RunFolder) -> list[dict[str, Any]]:
 def pictures_of_whole_move(run: RunFolder) -> list[dict[str, Any]]:
     """Those that the whole move and its goalkeeper left. Most leave none."""
     folder = run.whole_move.folder if run.whole_move else None
-    files: list[Path] = sorted([*folder.glob("*.jpg"), *(folder / "keeper").glob("*.jpg")]) if folder else []
+    files: list[Path] = sorted(filter(is_plain, [*folder.glob("*.jpg"), *(folder / "keeper").glob("*.jpg")])) if folder else []
     return [{"file": str(file), "kind": "whole move", "shot": None, "about": "the whole move", "check": check,
              "look_first": False}
             for file in files for name, check in OF_WHOLE_MOVE.items() if re.fullmatch(name, file.name)]

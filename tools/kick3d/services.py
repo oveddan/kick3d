@@ -8,6 +8,9 @@ PROJECT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT / "tools/setup"))
 import check  # noqa: E402
 
+PYTHON = PROJECT / check.parts.ENVIRONMENT_PYTHON  # of the programs of the pipeline, whichever Python runs this
+CAMERA_WEIGHTS, POSE_WEIGHTS = ("pnlcalib",), ("vitpose", "vitpose-toes")  # names in tools/setup/parts.py
+
 
 def in_one_line(item: check.Item) -> str | None:
     return None if item.ok else "%s: %s. To fix: %s. Everything at once: python3 tools/setup/check.py" % (item.name, item.detail, item.fix)
@@ -23,9 +26,17 @@ def missing_pose_service() -> str | None:
     return in_one_line(check.check_pose_service())
 
 
+def missing_weights(names: tuple[str, ...]) -> str | None:
+    """The first of these weights that is not there."""
+    items = (check.check_weights(weights, with_checksums=False) for weights in check.parts.WEIGHTS if weights.name in names)
+    return next(filter(None, map(in_one_line, items)), None)
+
+
+def missing_environment() -> str | None:
+    """Whether the Python environment is there and has its packages."""
+    return in_one_line(check.check_environment())
+
+
 def missing_for_a_run() -> str | None:
     """The first thing that a run lacks. The built page is not asked for: only the live page needs it."""
-    missing = missing_key_helper()
-    for weights in check.parts.WEIGHTS:
-        missing = missing or in_one_line(check.check_weights(weights, with_checksums=False))
-    return missing or in_one_line(check.check_environment())
+    return missing_key_helper() or missing_weights(CAMERA_WEIGHTS + POSE_WEIGHTS) or missing_environment()

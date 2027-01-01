@@ -9,13 +9,15 @@ import statistics
 from collections.abc import Callable
 from typing import Any
 
+from clean_text import in_one_line
+
 SIDES = ("left", "right")
 FEW = 6  # a longer list of numbers is said as its smallest and largest
 
 
 def as_reasons(why: Any) -> list[str]:
     """`why` of an event as texts: it is a list, one text, or nothing."""
-    return [in_american(without_lists(str(reason))) for reason in (why if isinstance(why, list) else [why]) if reason]
+    return [in_american(without_lists(in_one_line(str(reason)))) for reason in (why if isinstance(why, list) else [why]) if reason]
 
 
 NUMBER = r"-?\d+(?:\.\d+)?"
@@ -26,15 +28,24 @@ def without_lists(text: str) -> str:
     """Values that Python wrote into a reason, in words: "there: [[-0.2, 0.1]]" as "there: -0.2 to 0.1 s", a long
     row of numbers as its smallest and largest, and a failed check that is told within another reason."""
     for name in WORDS:
-        text = re.sub(r"%s: (\{.*?\}) \(should be ((?:[^()]|\([^()]*\))*)\)" % name, lambda found: say_check(
-            name, {"value": ast.literal_eval(found[1]), "limit": found[2]}), text)
+        text = re.sub(r"%s: (\{.*?\}) \(should be ((?:[^()]|\([^()]*\))*)\)" % name,
+                      lambda found: say_check_within(name, found), text)
     text = re.sub(r"(there: |'(?:arms|legs)': )\[(%s(?:, %s)*)\]" % (STRETCH, STRETCH), lambda found: (
         found[1] + " and ".join("%s to %s s" % stretch for stretch in re.findall(
             r"\[(%s), (%s)\]" % (NUMBER, NUMBER), found[2]))), text)
     text = re.sub(r"\[(%s(?:, %s){%d,})\]" % (NUMBER, NUMBER, FEW),
                   lambda found: say_value(list(map(float, found[1].split(", ")))), text)
-    return re.sub(r"\{((?:'(?:arms|legs)': [^{}\[\]]+)+)\}",
+    return re.sub(r"\{('(?:arms|legs)': [^{}\[\]]+)\}",
                   lambda found: re.sub(r"'(arms|legs)':", r"\1", found[1]), text)
+
+
+def say_check_within(name: str, found: "re.Match[str]") -> str:
+    """A failed check that was found in a text, in words, or as it is there if its value is not Python's."""
+    try:
+        value = ast.literal_eval(found[1])
+    except (SyntaxError, ValueError, TypeError, RecursionError):
+        return found[0]
+    return say_check(name, {"value": value, "limit": found[2]})
 
 
 def in_american(text: str) -> str:
@@ -111,7 +122,7 @@ def say_check(name: str, check: dict[str, Any]) -> str:
     if name in WORDS and isinstance(value, dict):
         try:
             says = WORDS[name](value, limit)
-        except (IndexError, KeyError, TypeError, ValueError, ZeroDivisionError, statistics.StatisticsError):
+        except (AttributeError, IndexError, KeyError, TypeError, ValueError, ZeroDivisionError, statistics.StatisticsError):
             pass  # an older run wrote it in another form: then as any other
     return in_american(says or "%s: %s (should be %s)" % (name, say_value(value), limit))
 
