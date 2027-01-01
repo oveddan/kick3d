@@ -3,6 +3,1100 @@
   "old": "3d-sports/kick-pose-v9-ball-2-rfdetr-small-t1",
   "new": "3d-sports/kick-pose-v9-ball-3-rfdetr-small-t1"
  },
+ "match_and_spare_apart": {
+  "0.5": {
+   "before / yamal (never trained on)": {
+    "old": {
+     "found": 107,
+     "missed": 17,
+     "false find": 2,
+     "no match ball, silent": 37,
+     "no match ball, false find": 1
+    },
+    "new": {
+     "found": 101,
+     "missed": 23,
+     "false find": 2,
+     "no match ball, silent": 38
+    }
+   },
+   "before / pulisic live": {
+    "old": {
+     "found": 32,
+     "took a spare": 5,
+     "missed": 4
+    },
+    "new": {
+     "found": 32,
+     "took a spare": 6,
+     "missed": 3
+    }
+   },
+   "before / pulisic side": {
+    "old": {
+     "took a spare": 14,
+     "found": 26,
+     "missed": 1
+    },
+    "new": {
+     "found": 34,
+     "missed": 1,
+     "took a spare": 6
+    }
+   },
+   "before / pulisic front (never trained on)": {
+    "old": {
+     "found": 37,
+     "false find": 1,
+     "missed": 3
+    },
+    "new": {
+     "found": 37,
+     "missed": 4
+    }
+   },
+   "before / seriea at contact": {
+    "old": {
+     "found": 13
+    },
+    "new": {
+     "found": 13
+    }
+   },
+   "before / debruyne at contact": {
+    "old": {
+     "found": 6
+    },
+    "new": {
+     "found": 6
+    }
+   },
+   "before / bellingham at contact": {
+    "old": {
+     "found": 9
+    },
+    "new": {
+     "found": 9
+    }
+   },
+   "before / vinicius at contact": {
+    "old": {
+     "missed": 1,
+     "found": 4
+    },
+    "new": {
+     "missed": 1,
+     "found": 4
+    }
+   },
+   "before / ronaldo at contact": {
+    "old": {
+     "found": 1
+    },
+    "new": {
+     "found": 1
+    }
+   },
+   "held out / bellingham": {
+    "old": {
+     "no match ball, silent": 9,
+     "missed": 6,
+     "found": 5
+    },
+    "new": {
+     "no match ball, took a spare": 9,
+     "found": 8,
+     "took a spare": 2,
+     "missed": 1
+    }
+   },
+   "held out / ALL": {
+    "old": {
+     "no match ball, silent": 14,
+     "missed": 20,
+     "found": 95,
+     "took a spare": 3,
+     "no match ball, took a spare": 23,
+     "false find": 2
+    },
+    "new": {
+     "no match ball, took a spare": 33,
+     "found": 108,
+     "took a spare": 4,
+     "missed": 8,
+     "no match ball, silent": 4
+    }
+   },
+   "held out / brazil": {
+    "old": {
+     "found": 18
+    },
+    "new": {
+     "found": 18
+    }
+   },
+   "held out / debruyne": {
+    "old": {
+     "found": 2,
+     "missed": 3
+    },
+    "new": {
+     "found": 2,
+     "missed": 3
+    }
+   },
+   "held out / everton": {
+    "old": {
+     "found": 6,
+     "took a spare": 2
+    },
+    "new": {
+     "found": 7,
+     "took a spare": 1
+    }
+   },
+   "held out / ipswich_chelsea": {
+    "old": {
+     "found": 5
+    },
+    "new": {
+     "found": 5
+    }
+   },
+   "held out / ipswich_chelsea_2": {
+    "old": {
+     "found": 5,
+     "no match ball, silent": 1
+    },
+    "new": {
+     "found": 5,
+     "no match ball, silent": 1
+    }
+   },
+   "held out / milan_como": {
+    "old": {
+     "found": 11
+    },
+    "new": {
+     "found": 11
+    }
+   },
+   "held out / milan_frosinone": {
+    "old": {
+     "found": 14,
+     "no match ball, took a spare": 4,
+     "no match ball, silent": 2
+    },
+    "new": {
+     "found": 14,
+     "no match ball, took a spare": 5,
+     "no match ball, silent": 1
+    }
+   },
+   "held out / modric": {
+    "old": {
+     "found": 11,
+     "no match ball, took a spare": 2,
+     "false find": 1,
+     "no match ball, silent": 1
+    },
+    "new": {
+     "found": 11,
+     "no match ball, took a spare": 2,
+     "missed": 1,
+     "no match ball, silent": 1
+    }
+   },
+   "held out / pulisic": {
+    "old": {
+     "no match ball, took a spare": 6,
+     "found": 4,
+     "no match ball, silent": 1,
+     "took a spare": 1
+    },
+    "new": {
+     "no match ball, took a spare": 6,
+     "found": 4,
+     "no match ball, silent": 1,
+     "took a spare": 1
+    }
+   },
+   "held out / salah": {
+    "old": {
+     "found": 8,
+     "false find": 1,
+     "missed": 4
+    },
+    "new": {
+     "found": 12,
+     "missed": 1
+    }
+   },
+   "held out / seriea": {
+    "old": {
+     "no match ball, took a spare": 11,
+     "missed": 7,
+     "found": 6
+    },
+    "new": {
+     "no match ball, took a spare": 11,
+     "found": 11,
+     "missed": 2
+    }
+   }
+  },
+  "0.3": {
+   "before / yamal (never trained on)": {
+    "old": {
+     "found": 113,
+     "false find": 3,
+     "no match ball, silent": 36,
+     "missed": 10,
+     "no match ball, false find": 2
+    },
+    "new": {
+     "found": 105,
+     "missed": 19,
+     "false find": 2,
+     "no match ball, silent": 38
+    }
+   },
+   "before / pulisic live": {
+    "old": {
+     "found": 33,
+     "took a spare": 5,
+     "missed": 3
+    },
+    "new": {
+     "found": 33,
+     "took a spare": 6,
+     "false find": 1,
+     "missed": 1
+    }
+   },
+   "before / pulisic side": {
+    "old": {
+     "took a spare": 14,
+     "found": 27
+    },
+    "new": {
+     "found": 34,
+     "took a spare": 7
+    }
+   },
+   "before / pulisic front (never trained on)": {
+    "old": {
+     "found": 37,
+     "false find": 1,
+     "missed": 3
+    },
+    "new": {
+     "found": 38,
+     "missed": 3
+    }
+   },
+   "before / seriea at contact": {
+    "old": {
+     "found": 13
+    },
+    "new": {
+     "found": 13
+    }
+   },
+   "before / debruyne at contact": {
+    "old": {
+     "found": 6
+    },
+    "new": {
+     "found": 6
+    }
+   },
+   "before / bellingham at contact": {
+    "old": {
+     "found": 9
+    },
+    "new": {
+     "found": 9
+    }
+   },
+   "before / vinicius at contact": {
+    "old": {
+     "missed": 1,
+     "found": 4
+    },
+    "new": {
+     "found": 5
+    }
+   },
+   "before / ronaldo at contact": {
+    "old": {
+     "found": 1
+    },
+    "new": {
+     "found": 1
+    }
+   },
+   "held out / bellingham": {
+    "old": {
+     "no match ball, silent": 8,
+     "missed": 5,
+     "no match ball, took a spare": 1,
+     "found": 6
+    },
+    "new": {
+     "no match ball, took a spare": 9,
+     "found": 8,
+     "took a spare": 2,
+     "missed": 1
+    }
+   },
+   "held out / ALL": {
+    "old": {
+     "no match ball, silent": 11,
+     "missed": 18,
+     "no match ball, took a spare": 26,
+     "found": 97,
+     "took a spare": 3,
+     "false find": 2
+    },
+    "new": {
+     "no match ball, took a spare": 33,
+     "found": 108,
+     "took a spare": 4,
+     "missed": 7,
+     "no match ball, silent": 4,
+     "false find": 1
+    }
+   },
+   "held out / brazil": {
+    "old": {
+     "found": 18
+    },
+    "new": {
+     "found": 18
+    }
+   },
+   "held out / debruyne": {
+    "old": {
+     "found": 2,
+     "missed": 3
+    },
+    "new": {
+     "found": 2,
+     "missed": 3
+    }
+   },
+   "held out / everton": {
+    "old": {
+     "found": 6,
+     "took a spare": 2
+    },
+    "new": {
+     "found": 7,
+     "took a spare": 1
+    }
+   },
+   "held out / ipswich_chelsea": {
+    "old": {
+     "found": 5
+    },
+    "new": {
+     "found": 5
+    }
+   },
+   "held out / ipswich_chelsea_2": {
+    "old": {
+     "found": 5,
+     "no match ball, silent": 1
+    },
+    "new": {
+     "found": 5,
+     "no match ball, silent": 1
+    }
+   },
+   "held out / milan_como": {
+    "old": {
+     "found": 11
+    },
+    "new": {
+     "found": 11
+    }
+   },
+   "held out / milan_frosinone": {
+    "old": {
+     "found": 14,
+     "no match ball, took a spare": 6
+    },
+    "new": {
+     "found": 14,
+     "no match ball, took a spare": 5,
+     "no match ball, silent": 1
+    }
+   },
+   "held out / modric": {
+    "old": {
+     "found": 11,
+     "no match ball, took a spare": 2,
+     "false find": 1,
+     "no match ball, silent": 1
+    },
+    "new": {
+     "found": 11,
+     "no match ball, took a spare": 2,
+     "false find": 1,
+     "no match ball, silent": 1
+    }
+   },
+   "held out / pulisic": {
+    "old": {
+     "no match ball, took a spare": 6,
+     "found": 4,
+     "no match ball, silent": 1,
+     "took a spare": 1
+    },
+    "new": {
+     "no match ball, took a spare": 6,
+     "found": 4,
+     "no match ball, silent": 1,
+     "took a spare": 1
+    }
+   },
+   "held out / salah": {
+    "old": {
+     "found": 9,
+     "false find": 1,
+     "missed": 3
+    },
+    "new": {
+     "found": 12,
+     "missed": 1
+    }
+   },
+   "held out / seriea": {
+    "old": {
+     "no match ball, took a spare": 11,
+     "missed": 7,
+     "found": 6
+    },
+    "new": {
+     "no match ball, took a spare": 11,
+     "found": 11,
+     "missed": 2
+    }
+   }
+  }
+ },
+ "match_and_spare_as_judged": {
+  "0.5": {
+   "held out / bellingham": {
+    "old": {
+     "no match ball, silent": 5,
+     "missed": 10,
+     "found": 5
+    },
+    "new": {
+     "no match ball, took a spare": 5,
+     "found": 12,
+     "took a spare": 2,
+     "missed": 1
+    }
+   },
+   "held out / ALL": {
+    "old": {
+     "no match ball, silent": 10,
+     "missed": 24,
+     "found": 104,
+     "took a spare": 3,
+     "no match ball, took a spare": 17,
+     "no match ball, false find": 1,
+     "false find": 1
+    },
+    "new": {
+     "no match ball, took a spare": 23,
+     "found": 121,
+     "took a spare": 4,
+     "missed": 7,
+     "no match ball, silent": 5
+    }
+   },
+   "held out / brazil": {
+    "old": {
+     "found": 18
+    },
+    "new": {
+     "found": 18
+    }
+   },
+   "held out / debruyne": {
+    "old": {
+     "found": 2,
+     "missed": 3
+    },
+    "new": {
+     "found": 2,
+     "missed": 3
+    }
+   },
+   "held out / everton": {
+    "old": {
+     "found": 6,
+     "took a spare": 2
+    },
+    "new": {
+     "found": 7,
+     "took a spare": 1
+    }
+   },
+   "held out / ipswich_chelsea": {
+    "old": {
+     "found": 5
+    },
+    "new": {
+     "found": 5
+    }
+   },
+   "held out / ipswich_chelsea_2": {
+    "old": {
+     "found": 5,
+     "no match ball, silent": 1
+    },
+    "new": {
+     "found": 5,
+     "no match ball, silent": 1
+    }
+   },
+   "held out / milan_como": {
+    "old": {
+     "found": 11
+    },
+    "new": {
+     "found": 11
+    }
+   },
+   "held out / milan_frosinone": {
+    "old": {
+     "found": 14,
+     "no match ball, took a spare": 4,
+     "no match ball, silent": 2
+    },
+    "new": {
+     "found": 14,
+     "no match ball, took a spare": 5,
+     "no match ball, silent": 1
+    }
+   },
+   "held out / modric": {
+    "old": {
+     "found": 11,
+     "no match ball, took a spare": 2,
+     "no match ball, false find": 1,
+     "no match ball, silent": 1
+    },
+    "new": {
+     "found": 11,
+     "no match ball, took a spare": 2,
+     "no match ball, silent": 2
+    }
+   },
+   "held out / pulisic": {
+    "old": {
+     "found": 13,
+     "no match ball, silent": 1,
+     "took a spare": 1
+    },
+    "new": {
+     "found": 13,
+     "no match ball, silent": 1,
+     "took a spare": 1
+    }
+   },
+   "held out / salah": {
+    "old": {
+     "found": 8,
+     "false find": 1,
+     "missed": 4
+    },
+    "new": {
+     "found": 12,
+     "missed": 1
+    }
+   },
+   "held out / seriea": {
+    "old": {
+     "no match ball, took a spare": 11,
+     "missed": 7,
+     "found": 6
+    },
+    "new": {
+     "no match ball, took a spare": 11,
+     "found": 11,
+     "missed": 2
+    }
+   }
+  },
+  "0.3": {
+   "held out / bellingham": {
+    "old": {
+     "no match ball, silent": 4,
+     "missed": 9,
+     "no match ball, took a spare": 1,
+     "found": 6
+    },
+    "new": {
+     "no match ball, took a spare": 5,
+     "found": 12,
+     "took a spare": 2,
+     "missed": 1
+    }
+   },
+   "held out / ALL": {
+    "old": {
+     "no match ball, silent": 7,
+     "missed": 22,
+     "no match ball, took a spare": 20,
+     "found": 106,
+     "took a spare": 3,
+     "no match ball, false find": 1,
+     "false find": 1
+    },
+    "new": {
+     "no match ball, took a spare": 23,
+     "found": 121,
+     "took a spare": 4,
+     "missed": 7,
+     "no match ball, silent": 4,
+     "no match ball, false find": 1
+    }
+   },
+   "held out / brazil": {
+    "old": {
+     "found": 18
+    },
+    "new": {
+     "found": 18
+    }
+   },
+   "held out / debruyne": {
+    "old": {
+     "found": 2,
+     "missed": 3
+    },
+    "new": {
+     "found": 2,
+     "missed": 3
+    }
+   },
+   "held out / everton": {
+    "old": {
+     "found": 6,
+     "took a spare": 2
+    },
+    "new": {
+     "found": 7,
+     "took a spare": 1
+    }
+   },
+   "held out / ipswich_chelsea": {
+    "old": {
+     "found": 5
+    },
+    "new": {
+     "found": 5
+    }
+   },
+   "held out / ipswich_chelsea_2": {
+    "old": {
+     "found": 5,
+     "no match ball, silent": 1
+    },
+    "new": {
+     "found": 5,
+     "no match ball, silent": 1
+    }
+   },
+   "held out / milan_como": {
+    "old": {
+     "found": 11
+    },
+    "new": {
+     "found": 11
+    }
+   },
+   "held out / milan_frosinone": {
+    "old": {
+     "found": 14,
+     "no match ball, took a spare": 6
+    },
+    "new": {
+     "found": 14,
+     "no match ball, took a spare": 5,
+     "no match ball, silent": 1
+    }
+   },
+   "held out / modric": {
+    "old": {
+     "found": 11,
+     "no match ball, took a spare": 2,
+     "no match ball, false find": 1,
+     "no match ball, silent": 1
+    },
+    "new": {
+     "found": 11,
+     "no match ball, took a spare": 2,
+     "no match ball, false find": 1,
+     "no match ball, silent": 1
+    }
+   },
+   "held out / pulisic": {
+    "old": {
+     "found": 13,
+     "no match ball, silent": 1,
+     "took a spare": 1
+    },
+    "new": {
+     "found": 13,
+     "no match ball, silent": 1,
+     "took a spare": 1
+    }
+   },
+   "held out / salah": {
+    "old": {
+     "found": 9,
+     "false find": 1,
+     "missed": 3
+    },
+    "new": {
+     "found": 12,
+     "missed": 1
+    }
+   },
+   "held out / seriea": {
+    "old": {
+     "no match ball, took a spare": 11,
+     "missed": 7,
+     "found": 6
+    },
+    "new": {
+     "no match ball, took a spare": 11,
+     "found": 11,
+     "missed": 2
+    }
+   }
+  }
+ },
+ "pictures_with_both_balls": {
+  "0.5": {
+   "old": {
+    "bellingham": {
+     "nothing found": 6,
+     "match ball": 4
+    },
+    "ALL": {
+     "nothing found": 6,
+     "match ball": 15,
+     "spare ball": 12
+    },
+    "everton": {
+     "spare ball": 2
+    },
+    "milan_frosinone": {
+     "match ball": 4
+    },
+    "modric": {
+     "match ball": 1
+    },
+    "pulisic": {
+     "match ball": 3,
+     "spare ball": 2
+    },
+    "seriea": {
+     "spare ball": 8,
+     "match ball": 3
+    }
+   },
+   "new": {
+    "bellingham": {
+     "match ball": 4,
+     "spare ball": 6
+    },
+    "ALL": {
+     "match ball": 18,
+     "spare ball": 15
+    },
+    "everton": {
+     "spare ball": 1,
+     "match ball": 1
+    },
+    "milan_frosinone": {
+     "match ball": 4
+    },
+    "modric": {
+     "match ball": 1
+    },
+    "pulisic": {
+     "match ball": 3,
+     "spare ball": 2
+    },
+    "seriea": {
+     "match ball": 5,
+     "spare ball": 6
+    }
+   }
+  },
+  "0.3": {
+   "old": {
+    "bellingham": {
+     "nothing found": 4,
+     "spare ball": 1,
+     "match ball": 5
+    },
+    "ALL": {
+     "nothing found": 4,
+     "spare ball": 13,
+     "match ball": 16
+    },
+    "everton": {
+     "spare ball": 2
+    },
+    "milan_frosinone": {
+     "match ball": 4
+    },
+    "modric": {
+     "match ball": 1
+    },
+    "pulisic": {
+     "match ball": 3,
+     "spare ball": 2
+    },
+    "seriea": {
+     "spare ball": 8,
+     "match ball": 3
+    }
+   },
+   "new": {
+    "bellingham": {
+     "match ball": 4,
+     "spare ball": 6
+    },
+    "ALL": {
+     "match ball": 18,
+     "spare ball": 15
+    },
+    "everton": {
+     "spare ball": 1,
+     "match ball": 1
+    },
+    "milan_frosinone": {
+     "match ball": 4
+    },
+    "modric": {
+     "match ball": 1
+    },
+    "pulisic": {
+     "match ball": 3,
+     "spare ball": 2
+    },
+    "seriea": {
+     "match ball": 5,
+     "spare ball": 6
+    }
+   }
+  }
+ },
+ "match_ball_not_found": {
+  "old": {
+   "yamal_1_+0": "missed",
+   "yamal_2_+4": "missed",
+   "yamal_2_+8": "missed",
+   "yamal_2_+16": "false find",
+   "yamal_3_-12": "missed",
+   "yamal_4_-12": "false find",
+   "yamal_4_-8": "missed",
+   "yamal_4_-6": "missed",
+   "yamal_4_-4": "missed",
+   "yamal_4_-2": "missed",
+   "yamal_4_+0": "missed",
+   "yamal_4_+20": "missed",
+   "yamal_5_+2": "missed",
+   "yamal_6_-8": "missed",
+   "yamal_6_+6": "missed",
+   "yamal_7_+2": "missed",
+   "yamal_7_+16": "missed",
+   "yamal_7_+20": "missed",
+   "yamal_9_+6": "missed",
+   "yamal_10_-10": "no match ball, false find",
+   "pulisic_test_live_-32": "took a spare",
+   "pulisic_test_live_-26": "took a spare",
+   "pulisic_test_live_-24": "took a spare",
+   "pulisic_test_live_-20": "took a spare",
+   "pulisic_test_live_-14": "missed",
+   "pulisic_test_live_-12": "missed",
+   "pulisic_test_live_-10": "took a spare",
+   "pulisic_test_live_+0": "missed",
+   "pulisic_test_live_+36": "missed",
+   "pulisic_test_side_-40": "took a spare",
+   "pulisic_test_side_-38": "took a spare",
+   "pulisic_test_side_-36": "took a spare",
+   "pulisic_test_side_-26": "took a spare",
+   "pulisic_test_side_-24": "took a spare",
+   "pulisic_test_side_-4": "took a spare",
+   "pulisic_test_side_+2": "missed",
+   "pulisic_test_side_+10": "took a spare",
+   "pulisic_test_side_+12": "took a spare",
+   "pulisic_test_side_+20": "took a spare",
+   "pulisic_test_side_+24": "took a spare",
+   "pulisic_test_side_+26": "took a spare",
+   "pulisic_test_side_+28": "took a spare",
+   "pulisic_test_side_+30": "took a spare",
+   "pulisic_test_side_+36": "took a spare",
+   "pulisic_test_front_+10": "false find",
+   "pulisic_test_front_+26": "missed",
+   "pulisic_test_front_+28": "missed",
+   "pulisic_test_front_+30": "missed",
+   "pfof_0_00331": "missed",
+   "bellingham_00824__ball2": "missed",
+   "bellingham_00834__ball3": "missed",
+   "bellingham_00855__ball3": "missed",
+   "bellingham_00860__ball2": "missed",
+   "bellingham_00884__ball2": "missed",
+   "bellingham_00956__ball2": "missed",
+   "debruyne_01187": "missed",
+   "debruyne_01191": "missed",
+   "debruyne_01199": "missed",
+   "everton_01075": "took a spare",
+   "everton_01087": "took a spare",
+   "milan_frosinone_03780__ball2": "no match ball, took a spare",
+   "milan_frosinone_03792__ball2": "no match ball, took a spare",
+   "milan_frosinone_03792__ball3": "no match ball, took a spare",
+   "milan_frosinone_03804__ball2": "no match ball, took a spare",
+   "modric_02045": "no match ball, took a spare",
+   "modric_02049__ball2": "no match ball, took a spare",
+   "modric_05050": "false find",
+   "pulisic_00149": "no match ball, took a spare",
+   "pulisic_00161": "no match ball, took a spare",
+   "pulisic_03079": "no match ball, took a spare",
+   "pulisic_03087": "took a spare",
+   "pulisic_03278": "no match ball, took a spare",
+   "pulisic_03293": "no match ball, took a spare",
+   "pulisic_03326": "no match ball, took a spare",
+   "salah_02149": "false find",
+   "salah_02155": "missed",
+   "salah_02159": "missed",
+   "salah_02502": "missed",
+   "salah_04492": "missed",
+   "seriea_00372": "no match ball, took a spare",
+   "seriea_00372__ball2": "missed",
+   "seriea_00380": "no match ball, took a spare",
+   "seriea_00380__ball2": "missed",
+   "seriea_00383": "no match ball, took a spare",
+   "seriea_00383__ball2": "missed",
+   "seriea_00386": "no match ball, took a spare",
+   "seriea_00386__ball2": "missed",
+   "seriea_00391": "no match ball, took a spare",
+   "seriea_00391__ball2": "missed",
+   "seriea_00400": "no match ball, took a spare",
+   "seriea_00400__ball2": "missed",
+   "seriea_00403": "no match ball, took a spare",
+   "seriea_00403__ball2": "missed",
+   "seriea_03446__ball2": "no match ball, took a spare",
+   "seriea_03708": "no match ball, took a spare",
+   "seriea_03723__ball2": "no match ball, took a spare",
+   "seriea_03726__ball2": "no match ball, took a spare"
+  },
+  "new": {
+   "yamal_2_+2": "missed",
+   "yamal_2_+4": "missed",
+   "yamal_2_+16": "false find",
+   "yamal_4_-12": "missed",
+   "yamal_4_-8": "missed",
+   "yamal_4_-6": "missed",
+   "yamal_4_-4": "missed",
+   "yamal_4_-2": "missed",
+   "yamal_4_+0": "missed",
+   "yamal_4_+20": "missed",
+   "yamal_5_+2": "false find",
+   "yamal_6_-8": "missed",
+   "yamal_6_-2": "missed",
+   "yamal_6_+0": "missed",
+   "yamal_6_+2": "missed",
+   "yamal_6_+6": "missed",
+   "yamal_7_+16": "missed",
+   "yamal_7_+20": "missed",
+   "yamal_8_-18": "missed",
+   "yamal_8_-16": "missed",
+   "yamal_8_-14": "missed",
+   "yamal_8_-12": "missed",
+   "yamal_8_-10": "missed",
+   "yamal_8_-2": "missed",
+   "yamal_9_+6": "missed",
+   "pulisic_test_live_-32": "took a spare",
+   "pulisic_test_live_-30": "took a spare",
+   "pulisic_test_live_-26": "took a spare",
+   "pulisic_test_live_-20": "took a spare",
+   "pulisic_test_live_-18": "took a spare",
+   "pulisic_test_live_-14": "missed",
+   "pulisic_test_live_-10": "took a spare",
+   "pulisic_test_live_+0": "missed",
+   "pulisic_test_live_+36": "missed",
+   "pulisic_test_side_+2": "missed",
+   "pulisic_test_side_+12": "took a spare",
+   "pulisic_test_side_+20": "took a spare",
+   "pulisic_test_side_+26": "took a spare",
+   "pulisic_test_side_+34": "took a spare",
+   "pulisic_test_side_+36": "took a spare",
+   "pulisic_test_side_+38": "took a spare",
+   "pulisic_test_front_+10": "missed",
+   "pulisic_test_front_+26": "missed",
+   "pulisic_test_front_+28": "missed",
+   "pulisic_test_front_+30": "missed",
+   "pfof_0_00331": "missed",
+   "bellingham_00824": "no match ball, took a spare",
+   "bellingham_00824__ball3": "no match ball, took a spare",
+   "bellingham_00834": "no match ball, took a spare",
+   "bellingham_00834__ball2": "no match ball, took a spare",
+   "bellingham_00834__ball3": "took a spare",
+   "bellingham_00855__ball2": "no match ball, took a spare",
+   "bellingham_00860__ball3": "no match ball, took a spare",
+   "bellingham_00875__ball2": "no match ball, took a spare",
+   "bellingham_00875__ball3": "no match ball, took a spare",
+   "bellingham_00884__ball2": "took a spare",
+   "bellingham_00884__ball3": "no match ball, took a spare",
+   "bellingham_00956__ball2": "missed",
+   "debruyne_01187": "missed",
+   "debruyne_01191": "missed",
+   "debruyne_01199": "missed",
+   "everton_01075": "took a spare",
+   "milan_frosinone_03780__ball2": "no match ball, took a spare",
+   "milan_frosinone_03792__ball2": "no match ball, took a spare",
+   "milan_frosinone_03792__ball3": "no match ball, took a spare",
+   "milan_frosinone_03804__ball2": "no match ball, took a spare",
+   "milan_frosinone_03816__ball3": "no match ball, took a spare",
+   "modric_02045": "no match ball, took a spare",
+   "modric_02049__ball2": "no match ball, took a spare",
+   "modric_05050": "missed",
+   "pulisic_00149": "no match ball, took a spare",
+   "pulisic_00161": "no match ball, took a spare",
+   "pulisic_03079": "no match ball, took a spare",
+   "pulisic_03087": "took a spare",
+   "pulisic_03278": "no match ball, took a spare",
+   "pulisic_03293": "no match ball, took a spare",
+   "pulisic_03326": "no match ball, took a spare",
+   "salah_02502": "missed",
+   "seriea_00372": "no match ball, took a spare",
+   "seriea_00380": "no match ball, took a spare",
+   "seriea_00383": "no match ball, took a spare",
+   "seriea_00383__ball2": "missed",
+   "seriea_00386": "no match ball, took a spare",
+   "seriea_00386__ball2": "missed",
+   "seriea_00391": "no match ball, took a spare",
+   "seriea_00400": "no match ball, took a spare",
+   "seriea_00403": "no match ball, took a spare",
+   "seriea_03446__ball2": "no match ball, took a spare",
+   "seriea_03708": "no match ball, took a spare",
+   "seriea_03723__ball2": "no match ball, took a spare",
+   "seriea_03726__ball2": "no match ball, took a spare"
+  }
+ },
  "tables": {
   "0.5": {
    "before / yamal (never trained on)": {
