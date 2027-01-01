@@ -18,7 +18,7 @@ import { isTruthy } from '../show/type_helpers.js';
 export type PictureOf = 'contact' | 'camera' | 'missed' | 'joints' | 'ball';
 export type OverviewOf = 'cuts' | 'labels' | 'contact' | 'joints';
 export interface StageNote { readonly words: string; readonly tone?: 'joints' | 'body' | 'refused'; readonly link?: string }
-// A short excerpt of the video: it plays once and holds at its end.
+// A shot of the video, or an excerpt of it (footage.ts): it plays once and holds at its end.
 export interface VideoOnStage {
   readonly kind: 'video';
   readonly shot: number | null;
