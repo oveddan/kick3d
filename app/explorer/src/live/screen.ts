@@ -9,6 +9,7 @@ import { partsJudged, startedWith } from './how_sure.js';
 import type { MoveFacts } from './move_facts.js';
 import { moveFacts, momentsOf } from './move_facts.js';
 import { wholeMoveOf } from './scene_play.js';
+import { hasScorerEyes } from './scorer_eyes.js';
 import type { StageWords } from './stage_words.js';
 import { stageWords } from './stage_words.js';
 import { shotsOfStep } from './step_shots.js';
@@ -93,6 +94,7 @@ export interface Screen {
   readonly controls: ReadonlySet<Control>; // those of the step on show
   readonly isBeforeSolver: boolean; // the body on the stage is the one before the solver
   readonly isWithClips: boolean | null; // beside the whole move; null: there are none, or it is not on show
+  readonly isThroughEyes: boolean | null; // the whole move is seen through the scorer's eyes; null: nobody knows where he looks, or it is not on show
   readonly isOutOfCamera: boolean; // of a clip in 3D
   readonly isStageMaximised: boolean;
   readonly shotBar: readonly ShotOnBar[];
@@ -131,10 +133,11 @@ export function screenOf(state: PageState): Screen {
     explanation,
     stage,
     sound: state.soundFile !== null && (stage.kind === 'video' || isOnKickClock(stage)) && !state.isAsking ? { isOn: state.isSoundOn } : null,
-    words: stageWords(run, stage, { isMetric: state.isMetric, isBeforeSolver, moveFacts: stage.kind === 'whole move in 3D' ? factsOfMove(run) : null }),
+    words: stageWords(run, stage, { isMetric: state.isMetric, isBeforeSolver, moveFacts: stage.kind === 'whole move in 3D' ? moveKnown(run)?.facts ?? null : null }),
     controls: new Set((['shot to shot', 'before or after', 'clock', 'size'] as const).filter((control) => hasControl(showsMove(stage) ? 'whole' : step, control))),
     isBeforeSolver,
     isWithClips: stage.kind === 'whole move in 3D' && run.whole?.scene?.views?.some(({ used }) => used) ? state.isWithClips : null,
+    isThroughEyes: stage.kind === 'whole move in 3D' && moveKnown(run)?.hasEyes ? state.isThroughEyes : null,
     isOutOfCamera: state.isOutOfCamera && stage.kind === 'clip in 3D',
     isStageMaximised: state.isStageMaximised && !state.isAsking && isIn3d(stage),
     shotBar,
@@ -155,12 +158,13 @@ function factsOf({ run, selection: { step, shot } }: PageState, stage: Stage, ex
   const shown = step ?? newestStepOf(run) ?? (run.video ? 'video' : null);
   return shown && stepFacts(run, shown, explanation?.isProblem || shown === 'video' ? '' : whatItDoes(run, shown));
 }
-const knownMoves = new WeakMap<Run, MoveFacts | null>(); // a cache: the run is the same object until its next event
-function factsOfMove(run: Run): MoveFacts | null {
+interface MoveKnown { readonly facts: MoveFacts; readonly hasEyes: boolean }
+const knownMoves = new WeakMap<Run, MoveKnown | null>(); // a cache: the run is the same object until its next event
+function moveKnown(run: Run): MoveKnown | null {
   const known = knownMoves.get(run);
   if (known !== undefined) return known;
   const shown = wholeMoveOf(run);
-  const found = shown && moveFacts(shown, momentsOf(run));
+  const found = shown && { facts: moveFacts(shown, momentsOf(run)), hasEyes: hasScorerEyes(shown) };
   knownMoves.set(run, found);
   return found;
 }

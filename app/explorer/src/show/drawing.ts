@@ -2,7 +2,7 @@
 // `solidity` goes from 0 (on the video: thin lines, no grass) to 1 (the free 3D view: full bodies).
 import { depthOf } from '../geometry.js';
 import {
-  PICTURE_HEIGHT, PICTURE_WIDTH, directionOfPixel, isInPicture, pixelsPerMetre, positionOf, toPicture,
+  PICTURE_HEIGHT, PICTURE_WIDTH, cutPiece, directionOfPixel, isInPicture, pixelsPerMetre, positionOf, toPicture,
 } from './camera_math.js';
 import type { BallKind } from './ball_kind.js';
 import { coneOf } from './camera_stands.js';
@@ -84,30 +84,6 @@ function fillShape(
   context.fill();
 }
 
-// The part of a straight piece that is before the camera. The shares say where on the piece it starts and
-// ends, from 0 to 1.
-interface CutPiece {
-  readonly start: Place;
-  readonly end: Place;
-  readonly startShare: number;
-  readonly endShare: number;
-}
-
-// Returns a straight piece without what is behind the camera or too close to it, or null where all of it is.
-export function cutPiece(camera: Camera, start: Place, end: Place): CutPiece | null {
-  const [startDepth, endDepth] = [start, end].map((point) => depthOf(camera, point) - NEAREST_DEPTH);
-  if (startDepth < 0 && endDepth < 0) return null;
-  const crossing = startDepth / (startDepth - endDepth);
-  const startShare = startDepth < 0 ? crossing : 0;
-  const endShare = endDepth < 0 ? crossing : 1;
-  return {
-    start: startShare ? mix(start, end, startShare) : start,
-    end: endShare < 1 ? mix(start, end, endShare) : end,
-    startShare,
-    endShare,
-  };
-}
-
 // Draws a line piece by piece, each as wide as it looks from the camera.
 function strokePieces(
   context: CanvasRenderingContext2D,
@@ -118,7 +94,7 @@ function strokePieces(
 ): void {
   context.strokeStyle = colour;
   for (let index = 1; index < points.length; index += 1) {
-    const piece = cutPiece(camera, points[index - 1], points[index]);
+    const piece = cutPiece(camera, points[index - 1], points[index], NEAREST_DEPTH);
     if (!piece) continue;
     const { start, end } = piece;
     const from = toPicture(camera, start);
@@ -373,7 +349,7 @@ function roundShade(
 
 // Returns a part of the body without what is behind the camera or too close to it; null where all of it is.
 function cutPart(camera: Camera, part: BodyPart): BodyPart | null {
-  const piece = cutPiece(camera, part.start, part.end);
+  const piece = cutPiece(camera, part.start, part.end, NEAREST_DEPTH);
   if (!piece) return null;
   const radiusAt = (share: number) => mix(part.startRadius, part.endRadius, share);
   return {

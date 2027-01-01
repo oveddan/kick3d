@@ -6,8 +6,8 @@ import { sureJoints } from './confidence.js';
 import { HEAD_ABOVE_SHOULDERS, betweenEars, degreesBetween } from './head.js';
 import { mix } from './interpolation.js';
 import { dot, lengthOf, middleOf, minus } from './kick_numbers.js';
-import { JOINT, bodyAtTime, hasMotion } from './scene_model.js';
-import type { Body, Joint, Player, SceneModel } from './scene_model.js';
+import { JOINT, bodyAtTime } from './scene_model.js';
+import type { Body, Joint, Motion, Player, SceneModel } from './scene_model.js';
 import { eachAxis, placeFrom } from './space.js';
 import type { Camera, Place, Rows } from './space.js';
 import { averageTurn, degreesApart, rowsOfTurn, turnBetween, turnOfRows } from './turning.js';
@@ -31,6 +31,9 @@ const LONGEST_BRIDGE = 0.5; // seconds for which the directions round a hole fil
 const SHORTEST_SHOULDER_LINE = 0.1; // metres
 const WORLD_UP: Place = [0, 0, 1];
 const NO_BODY: Body = Object.values(JOINT).map(() => null);
+
+// What is needed of a player. The live page knows nothing of how many views measured a joint.
+export type Onlooker = Motion & Partial<Pick<Player, 'support' | 'placedFromBall'>>;
 
 // How a player looks at a time.
 export interface EyeView {
@@ -190,7 +193,7 @@ function withShoulders(
 }
 
 // Returns the way a player's eyes go, or null where nothing says where they are or where they look.
-function trackOf(player: Player): EyeTrack | null {
+function trackOf(player: Onlooker): EyeTrack | null {
   const { times, bodies } = withoutGaps(player.times, player.times.map((_, instant) => sureJoints(player, instant)));
   const goodPlaces = withoutJumps(times, bodies.map(placeOfEyes), { apart: metresApart, fastest: FASTEST_MOVE });
   const goodTurns = withoutJumps(times, bodies.map(turnOfHead), { apart: degreesApart, fastest: FASTEST_TURN });
@@ -200,8 +203,8 @@ function trackOf(player: Player): EyeTrack | null {
 }
 
 // Each player's way is worked out once.
-const tracksOfPlayers = new WeakMap<Player, { readonly track: EyeTrack | null }>();
-function knownTrackOf(player: Player): EyeTrack | null {
+const tracksOfPlayers = new WeakMap<Onlooker, { readonly track: EyeTrack | null }>();
+function knownTrackOf(player: Onlooker): EyeTrack | null {
   const known = tracksOfPlayers.get(player) ?? { track: trackOf(player) };
   tracksOfPlayers.set(player, known);
   return known.track;
@@ -236,10 +239,9 @@ function turnAt({ times, turns }: EyeTrack, time: number): Quaternion {
 
 // Returns what a player sees at a time. Before and after he was measured, his first and his last view are
 // held. Null for a player without any 3D.
-export function eyeViewAt(model: SceneModel, playerId: string, time: number): EyeView | null {
-  const player = model.players.find(({ id }) => id === playerId) ?? null;
-  const track = hasMotion(player) ? knownTrackOf(player) : null;
-  if (!player || !track) return null;
+export function eyeViewOf(player: Onlooker, time: number): EyeView | null {
+  const track = knownTrackOf(player);
+  if (!track) return null;
   const { times } = track;
   const heldTime = Math.min(times[times.length - 1], Math.max(times[0], time));
   const rows = rowsOfTurn(turnAt(track, heldTime));
@@ -250,7 +252,8 @@ export function eyeViewAt(model: SceneModel, playerId: string, time: number): Ey
   };
 }
 
-// Returns the players whose eyes can be looked through.
-export const playersWithEyes = (model: SceneModel): Player[] => (
-  model.players.filter((player) => eyeViewAt(model, player.id, player.times[0] ?? 0) !== null)
-);
+// Returns what the player of a scene with this id sees at a time, or null.
+export function eyeViewAt(model: SceneModel, playerId: string, time: number): EyeView | null {
+  const player = model.players.find(({ id }) => id === playerId);
+  return player ? eyeViewOf(player, time) : null;
+}

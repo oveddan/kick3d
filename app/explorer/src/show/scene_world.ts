@@ -3,6 +3,7 @@
 import type { Rig } from './camera_math.js';
 import { fitsPicture } from './confidence.js';
 import { displayTrack, isSamePlace } from './display_track.js';
+import { eyeViewAt } from './eye_view.js';
 import { mixColours } from './drawing.js';
 import type { BallToDraw, BallTrack, FootPathPoint } from './drawing.js';
 import { mix, valueAt } from './interpolation.js';
@@ -57,6 +58,7 @@ export interface Viewpoint extends Pick<Rig, 'target' | 'distance' | 'azimuth' |
   readonly name: string;
   readonly follows?: (time: number) => Place; // the target moves along with the time
   readonly frames?: (time: number) => readonly Place[]; // these points stay in the picture
+  readonly eyesOf?: string; // the view goes with the head of the player with this id, in place of the angles
 }
 
 // A player at a time. `joints` are drawn, null where he is not; `wholeJoints` is all there is.
@@ -233,6 +235,13 @@ export class SceneWorld {
       key: 'above', name: 'Above', ...this.#wholeGround(), azimuth: fromSide, elevation: 1.35,
       frames: (time) => this.pointsToFrame(time),
     };
+    const scorer: Viewpoint = {
+      key: 'scorer', name: 'Follow the scorer', target: followScorer(now), follows: followScorer,
+      distance: 8, azimuth: 0.5, elevation: 0.2,
+    };
+    const kickerId = this.kicker?.id ?? '';
+    const eyes: Viewpoint[] = eyeViewAt(this.model, kickerId, now)
+      ? [{ ...scorer, key: 'eyes', name: 'The scorer\u2019s eyes', eyesOf: kickerId }] : [];
     const others: Viewpoint[] = [
       {
         key: 'whole', name: 'Players', ...this.#wholeGround(), azimuth: fromSide, elevation: 0.3,
@@ -243,17 +252,15 @@ export class SceneWorld {
         key: 'ball', name: 'Follow the ball', target: followBall(now), follows: followBall,
         distance: 17, azimuth: fromSide + 0.45, elevation: 0.2,
       },
-      {
-        key: 'scorer', name: 'Follow the scorer', target: followScorer(now), follows: followScorer,
-        distance: 8, azimuth: 0.5, elevation: 0.2,
-      },
+      scorer,
+      ...eyes,
       {
         key: 'goal', name: 'Behind the goal', target: [7, 1.5, 0.8],
         distance: 19, azimuth: Math.PI, elevation: 0.27,
       },
     ];
     // a comparison is about where its bodies stand: that is seen from above, and it has no ball
-    if (this.model.comparison) return [above, ...others.filter(({ key }) => key !== 'ball')];
+    if (this.model.comparison) return [above, ...others.filter(({ key }) => key !== 'ball' && key !== 'eyes')];
     return [...others, above];
   }
 

@@ -26,8 +26,7 @@ export const DEFAULTS = {
   t: '0', //              the time to open at, in seconds from contact
   speed: '', //           1, 0.5, 0.25 or 0.1; empty: 1 on video, 0.25 in the 3D of a kick
   look: '', //            where the 3D is seen from: side, goal, above, wide; empty: near the shot's
-  //                      own camera. In a scene: whole, pitch, ball, scorer, goal
-  eyes: '', //            in the 3D: through whose eyes, by his id; empty: the free camera
+  //                      own camera. In a scene: whole, pitch, ball, scorer, eyes, goal
   video: 'on', //         the video behind the 3D at an angle; a second click on its picture hides it
   fly: String(FLIGHT_SECONDS), // seconds a flight between cameras takes; 0 cuts
   pose: 'on', //          the 3D pose on the video

@@ -18,8 +18,7 @@ page up as you want it, then copy the address.
 | `no_camera` | `on`, `off`: also the angles without a solved camera in the row of angles | `off` |
 | `t` | seconds from contact to open at, such as `-0.4` | `0` |
 | `speed` | `1`, `0.5`, `0.25`, `0.1` | `1`; in the 3D of one kick `0.25` |
-| `look` | `side`, `goal`, `above`, `wide`; in a whole move `whole` (the ball and the players but for the scorer's team mates, always filling about 60% of the picture), `pitch`, `ball`, `scorer`, `goal`, `above` | near the shot's own camera |
-| `eyes` | in the 3D, through whose eyes it is seen, by his id in the scene, such as `scorer`, `keeper`; alone it opens the 3D | the free camera |
+| `look` | `side`, `goal`, `above`, `wide`; in a whole move `whole` (the ball and the players but for the scorer's team mates, always filling about 60% of the picture), `pitch`, `ball`, `scorer`, `eyes` (the scorer's), `goal`, `above` | near the shot's own camera |
 | `video` | `on`, `off`: at an angle, the 3D alone from that same camera | `on` |
 | `fly` | seconds the camera takes from one angle to another, or into and out of the 3D; `0` cuts | `0.4` |
 | `pose` | `on`, `off` | `on` |
@@ -65,7 +64,7 @@ Example: `show.html?run=run4-pulisic&view=tiles&shots=0,7,8&t=-0.4&speed=0.25`
   poses. Where a shot has no camera for that moment, its marker keeps the nearest one and is drawn faint. A click on
   a marker flies into that camera, like a click on its picture.
 
-- "Through the eyes of" puts the camera at a player's eyes and turns it with his head (`eye_view.ts`), never towards
+- "The scorer's eyes", here and on the live page, puts the camera at his eyes and turns it with his head (`eye_view.ts`), never towards
   the ball. His right goes from ear to ear; ahead goes from between the ears to halfway between his nose and his eyes. A
   direction no neck allows (over 110° from the trunk), or that comes faster than a head turns (1200° in a second), is
   left out: a hole is crossed on the way between its two sides, and after 0.5 s without a head the shoulders say where he

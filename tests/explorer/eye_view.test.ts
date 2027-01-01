@@ -2,9 +2,8 @@
 // not measured.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { cross, rowsOf, toPicture } from '../../app/explorer/src/show/camera_math.js';
-import { cutPiece } from '../../app/explorer/src/show/drawing.js';
-import { eyeViewAt, placeOfEyes, playersWithEyes, rowsOfHead } from '../../app/explorer/src/show/eye_view.js';
+import { cross, cutPiece, rowsOf, toPicture } from '../../app/explorer/src/show/camera_math.js';
+import { eyeViewAt, placeOfEyes, rowsOfHead } from '../../app/explorer/src/show/eye_view.js';
 import { degreesBetween } from '../../app/explorer/src/show/head.js';
 import { sceneNumbers } from '../../app/explorer/src/show/kick_numbers.js';
 import { HEAD, JOINT } from '../../app/explorer/src/show/scene_model.js';
@@ -174,7 +173,6 @@ test('a player without 3D, or one who is not there, has no eyes to look through'
   const scene = sceneOf(() => bodyLooking(AHEAD));
   assert.equal(eyeViewAt(scene, 'keeper', 1), null);
   assert.equal(eyeViewAt(scene, 'nobody', 1), null);
-  assert.deepEqual(playersWithEyes(scene).map(({ id }) => id), ['scorer']);
 });
 
 test('he does not see his own head, but the rest of himself', () => {
@@ -186,6 +184,15 @@ test('he does not see his own head, but the rest of himself', () => {
   assert.equal(himself.joints[JOINT.leftHip] !== null, true);
   const [other] = withoutHeadOf(things, 'keeper').players;
   assert.equal(other.joints[HEAD.centre] !== null, true);
+});
+
+test('his eyes are one of the places to look from in a whole move, and only where he has 3D', () => {
+  const viewpointsOf = (scene: SceneModel) => new SceneWorld(scene, sceneNumbers(scene)).viewpoints();
+  const scene = { ...sceneOf(() => bodyLooking(AHEAD)), name: 'k3d-made-up-all' };
+  const move: SceneModel = { ...scene, players: [...scene.players.slice(0, 1), { ...scene.players[0], id: 'passer', role: 'passer' }] };
+  assert.deepEqual(viewpointsOf(move).filter(({ eyesOf }) => eyesOf).map(({ key, eyesOf }) => [key, eyesOf]), [['eyes', 'scorer']]);
+  const without3d: SceneModel = { ...move, players: move.players.map((player) => ({ ...player, times: [], joints: [] })) };
+  assert.equal(viewpointsOf(without3d).some(({ eyesOf }) => eyesOf), false);
 });
 
 test('a turn goes to a quaternion and back, and half the way between two is half the angle', () => {
@@ -202,8 +209,8 @@ test('a turn goes to a quaternion and back, and half the way between two is half
 
 test('a limb that reaches behind the camera is cut there, not left out', () => {
   const camera = cameraAt(sceneOf(() => bodyLooking(AHEAD)), 1);
-  const piece = present(cutPiece(camera, [2.08, 0, 1.7], [-1.92, 0, 1.7]));
+  const piece = present(cutPiece(camera, [2.08, 0, 1.7], [-1.92, 0, 1.7], 0.3));
   assert.equal(piece.startShare, 0);
   isNear(piece.end[0], camera[0] + 0.3, 0.01);
-  assert.equal(cutPiece(camera, [-1, 0, 1.7], [-2, 0, 1.7]), null);
+  assert.equal(cutPiece(camera, [-1, 0, 1.7], [-2, 0, 1.7], 0.3), null);
 });

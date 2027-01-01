@@ -1,7 +1,7 @@
 // The page's one virtual camera. A camera is the 14 numbers of geometry.js: position (3), rotation by
 // rows (9: right, down, forward), focal length in pixels of a 1920 x 1080 picture, lens term k1.
 // To move between two cameras, each is first written as a "rig": how it stands round a target point.
-import { projectIn } from '../geometry.js';
+import { depthOf, projectIn } from '../geometry.js';
 import { dot, lengthOf, minus } from './kick_numbers.js';
 import { mix } from './interpolation.js';
 import { eachAxis, placeFrom } from './space.js';
@@ -230,4 +230,31 @@ export function transformOntoCorners(
     topLeft[0], topLeft[1], 0, 1,
   ];
   return `matrix3d(${columns.join(',')})`;
+}
+
+// ---- what is behind the camera
+
+// The part of a straight piece that is before the camera. The shares say where on the piece it starts and
+// ends, from 0 to 1.
+interface CutPiece {
+  readonly start: Place;
+  readonly end: Place;
+  readonly startShare: number;
+  readonly endShare: number;
+}
+
+// Returns a straight piece without what is behind the camera or nearer to it than `nearest` metres, or null
+// where all of it is.
+export function cutPiece(camera: Camera, start: Place, end: Place, nearest: number): CutPiece | null {
+  const [startDepth, endDepth] = [start, end].map((point) => depthOf(camera, point) - nearest);
+  if (startDepth < 0 && endDepth < 0) return null;
+  const crossing = startDepth / (startDepth - endDepth);
+  const startShare = startDepth < 0 ? crossing : 0;
+  const endShare = endDepth < 0 ? crossing : 1;
+  return {
+    start: startShare ? mix(start, end, startShare) : start,
+    end: endShare < 1 ? mix(start, end, endShare) : end,
+    startShare,
+    endShare,
+  };
 }
