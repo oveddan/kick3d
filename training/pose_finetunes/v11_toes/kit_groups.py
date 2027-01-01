@@ -31,7 +31,8 @@ def run(self, box):
     """The player's box as a detection, which is what dynamic_crop takes."""
     return {"player": sv.Detections(
         xyxy=np.array([box], float), confidence=np.array([1.0]), class_id=np.array([0]),
-        data={"class_name": np.array(["player"]), "detection_id": np.array(["player"])})}
+        data={"class_name": np.array(["player"]), "detection_id": np.array(["player"]),
+              "image_dimensions": np.array([[1080, 1920]])})}        # the engine fails without it
 '''
 
 

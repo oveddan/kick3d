@@ -21,7 +21,8 @@ WORK = HERE / "work"
 TRAINING_C = DATA / "training/pose_finetunes/v10/work/c"
 
 # Scripts of other folders, not an installed package.
-sys.path[:0] = [str(DATA / folder) for folder in (
+# This folder comes first: others have a score.py and a build.py too.
+sys.path[:0] = [str(HERE)] + [str(DATA / folder) for folder in (
     "experiments/embeddings/training", "experiments/embeddings/pose", "pipeline/live",
     "pipeline/workflows_hosted", "tools/keyhelper")]
 
@@ -39,6 +40,16 @@ PUBLIC_CLIPS = {
     "milan_como": Clip("video/OfxGQEaQDvc-goal/source.mp4", "20261229-174000-cross-and-finish-2-views"),
     "milan_frosinone": Clip("video/dC6DwrxLmkA-goal-trimmed/source.mp4", "20261229-203240-b5243b"),
     "brazil": Clip("video/Y1YgnpYyQfc/source.mp4", "20261229-134034-351d5c"),
+}
+# Training c's clips with solved cameras: {name in the old run: (video, name in c's label files)}. Their
+# contact windows are used again, with labels that several cameras agree on.
+OLD_RUN = "pipeline/workflows_run/out/run5"
+OLD_CLIPS = {
+    "bellingham": ("video/yfbTTmvIGG0/source.mp4", "yfb"),
+    "debruyne": ("video/RNVDMLhgVbk/source.f137.mp4", "rnvd"),
+    "pulisic": ("video/pulisic-bicycle-kick.mp4", "pulisic"),
+    "ronaldo": ("video/Nt8198a0acA/source.f616.mp4", "ronaldo"),
+    "seriea": ("video/4ow3pfN9g88/source.mp4", "seriea"),
 }
 # Whole clips kept for scoring. Never uploaded.
 HELD_OUT_CLIPS = {
@@ -77,3 +88,18 @@ def events(clip: Clip) -> list[dict[str, Any]]:
     """What the stored run wrote, in order."""
     path = DATA / "app/explorer/runs" / clip.run / "recorded.jsonl"
     return [json.loads(line) for line in path.read_text().splitlines()]
+
+
+def solved_motion(name: str) -> dict[str, Any] | None:
+    """The stored 3D motion of a clip with its cameras; None if there is none or it was refused."""
+    if name in OLD_CLIPS:
+        motion = read(DATA / OLD_RUN / name / "motion.json")["motion"]
+    else:
+        motions = [event for event in events(training_clips()[name]) if event["step"] == "body3d_seq"]
+        motion = motions[-1] if motions else {}
+    return motion if motion.get("joints") and motion.get("verdict") != "refused" else None
+
+
+def video_of(name: str) -> str:
+    """The path of a clip's video, from the data checkout."""
+    return OLD_CLIPS[name][0] if name in OLD_CLIPS else training_clips()[name].video

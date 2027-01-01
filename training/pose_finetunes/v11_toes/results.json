@@ -614,5 +614,677 @@
     }
    }
   }
+ },
+ "B": {
+  "Pulisic, front view": {
+   "pictures": 31,
+   "player_found": 31,
+   "swaps": 0,
+   "toes": {
+    "points": 21,
+    "found": 21,
+    "median": 4.0,
+    "p90": 14.7,
+    "over_10": 23.8
+   },
+   "ankles": {
+    "points": 24,
+    "found": 24,
+    "median": 1.6,
+    "p90": 6.2,
+    "over_10": 8.3
+   }
+  },
+  "Pulisic, 36 pictures": {
+   "pictures": 36,
+   "player_found": 36,
+   "swaps": 3,
+   "toes": {
+    "points": 60,
+    "found": 60,
+    "median": 3.1,
+    "p90": 23.9,
+    "over_10": 20.0
+   },
+   "ankles": {
+    "points": 69,
+    "found": 69,
+    "median": 1.8,
+    "p90": 10.8,
+    "over_10": 11.6
+   }
+  },
+  "Ronaldo test set": {
+   "pictures": 25,
+   "player_found": 25,
+   "swaps": 2,
+   "toes": {
+    "points": 43,
+    "found": 43,
+    "median": 7.3,
+    "p90": 64.8,
+    "over_10": 37.2
+   },
+   "ankles": {
+    "points": 43,
+    "found": 43,
+    "median": 5.1,
+    "p90": 52.9,
+    "over_10": 32.6
+   }
+  },
+  "Lamine Yamal, 44 pictures": {
+   "pictures": 44,
+   "player_found": 44,
+   "swaps": 1,
+   "toes": {
+    "points": 80,
+    "found": 80,
+    "median": 2.1,
+    "p90": 33.3,
+    "over_10": 13.8
+   },
+   "ankles": {
+    "points": 88,
+    "found": 88,
+    "median": 1.0,
+    "p90": 35.3,
+    "over_10": 13.6
+   }
+  },
+  "cameras: yamal": {
+   "own": {
+    "point": {
+     "points": 72,
+     "found": 72,
+     "median": 13.8,
+     "p90": 40.2,
+     "over_10": 59.7,
+     "coverage": "72 of 72"
+    }
+   },
+   "against_vitpose": {
+    "point": {
+     "points": 56,
+     "found": 56,
+     "median": 4.6,
+     "p90": 52.2,
+     "over_10": 35.7,
+     "coverage": "56 of 72"
+    }
+   }
+  },
+  "cameras: seriea": {
+   "own": {
+    "point": {
+     "points": 54,
+     "found": 54,
+     "median": 4.8,
+     "p90": 24.3,
+     "over_10": 27.8,
+     "coverage": "54 of 54"
+    }
+   },
+   "against_vitpose": {
+    "point": {
+     "points": 32,
+     "found": 32,
+     "median": 4.1,
+     "p90": 7.9,
+     "over_10": 9.4,
+     "coverage": "32 of 54"
+    }
+   }
+  },
+  "cameras: pulisic": {
+   "own": {
+    "point": {
+     "points": 54,
+     "found": 54,
+     "median": 4.2,
+     "p90": 20.8,
+     "over_10": 22.2,
+     "coverage": "54 of 54"
+    }
+   },
+   "against_vitpose": {
+    "point": {
+     "points": 28,
+     "found": 28,
+     "median": 3.0,
+     "p90": 7.2,
+     "over_10": 10.7,
+     "coverage": "28 of 54"
+    }
+   }
+  },
+  "cameras: ronaldo": {
+   "own": {
+    "point": {
+     "points": 70,
+     "found": 70,
+     "median": 29.6,
+     "p90": 72.9,
+     "over_10": 82.9,
+     "coverage": "70 of 70"
+    }
+   },
+   "against_vitpose": {
+    "point": {
+     "points": 16,
+     "found": 16,
+     "median": 15.0,
+     "p90": 83.5,
+     "over_10": 62.5,
+     "coverage": "16 of 70"
+    }
+   }
+  },
+  "cameras: bellingham": {
+   "own": {
+    "point": {
+     "points": 70,
+     "found": 70,
+     "median": 4.2,
+     "p90": 24.2,
+     "over_10": 31.4,
+     "coverage": "70 of 70"
+    }
+   },
+   "against_vitpose": {
+    "point": {
+     "points": 46,
+     "found": 46,
+     "median": 3.2,
+     "p90": 15.4,
+     "over_10": 23.9,
+     "coverage": "46 of 70"
+    }
+   }
+  },
+  "cameras: debruyne": {
+   "own": {
+    "point": {
+     "points": 54,
+     "found": 54,
+     "median": 15.5,
+     "p90": 33.6,
+     "over_10": 64.8,
+     "coverage": "54 of 54"
+    }
+   },
+   "against_vitpose": {
+    "point": {
+     "points": 22,
+     "found": 22,
+     "median": 10.6,
+     "p90": 24.7,
+     "over_10": 54.5,
+     "coverage": "22 of 54"
+    }
+   }
+  },
+  "cameras: salah": {
+   "own": {
+    "point": {
+     "points": 60,
+     "found": 60,
+     "median": 23.4,
+     "p90": 93.0,
+     "over_10": 65.0,
+     "coverage": "60 of 60"
+    }
+   },
+   "against_vitpose": {
+    "point": {
+     "points": 31,
+     "found": 31,
+     "median": 6.4,
+     "p90": 47.2,
+     "over_10": 32.3,
+     "coverage": "31 of 60"
+    }
+   }
+  },
+  "cameras: ipswich_chelsea": {
+   "own": {
+    "line": {
+     "points": 36,
+     "found": 36,
+     "median": 3.3,
+     "p90": 14.2,
+     "over_10": 16.7,
+     "coverage": "36 of 36"
+    }
+   },
+   "against_vitpose": {
+    "line": {
+     "points": 29,
+     "found": 29,
+     "median": 3.0,
+     "p90": 11.1,
+     "over_10": 13.8,
+     "coverage": "29 of 36"
+    }
+   }
+  },
+  "cameras: milan_como": {
+   "own": {
+    "line": {
+     "points": 36,
+     "found": 36,
+     "median": 3.8,
+     "p90": 23.9,
+     "over_10": 38.9,
+     "coverage": "36 of 36"
+    }
+   },
+   "against_vitpose": {
+    "line": {
+     "points": 17,
+     "found": 17,
+     "median": 3.0,
+     "p90": 24.1,
+     "over_10": 41.2,
+     "coverage": "17 of 36"
+    }
+   }
+  },
+  "cameras: everton": {
+   "own": {
+    "line": {
+     "points": 36,
+     "found": 36,
+     "median": 1.9,
+     "p90": 23.6,
+     "over_10": 16.7,
+     "coverage": "36 of 36"
+    }
+   },
+   "against_vitpose": {
+    "line": {
+     "points": 32,
+     "found": 32,
+     "median": 2.2,
+     "p90": 8.1,
+     "over_10": 9.4,
+     "coverage": "32 of 36"
+    }
+   }
+  },
+  "cameras: modric": {
+   "own": {
+    "point": {
+     "points": 48,
+     "found": 48,
+     "median": 6.7,
+     "p90": 15.6,
+     "over_10": 29.2,
+     "coverage": "48 of 48"
+    },
+    "line": {
+     "points": 4,
+     "found": 4,
+     "median": 1.7,
+     "p90": 3.1,
+     "over_10": 0.0,
+     "coverage": "4 of 4"
+    }
+   },
+   "against_vitpose": {
+    "point": {
+     "points": 37,
+     "found": 37,
+     "median": 5.2,
+     "p90": 14.7,
+     "over_10": 18.9,
+     "coverage": "37 of 48"
+    },
+    "line": {
+     "points": 4,
+     "found": 4,
+     "median": 2.1,
+     "p90": 3.0,
+     "over_10": 0.0,
+     "coverage": "4 of 4"
+    }
+   }
+  }
+ },
+ "A": {
+  "Pulisic, front view": {
+   "pictures": 31,
+   "player_found": 31,
+   "swaps": 0,
+   "toes": {
+    "points": 21,
+    "found": 21,
+    "median": 3.5,
+    "p90": 15.9,
+    "over_10": 19.0
+   },
+   "ankles": {
+    "points": 24,
+    "found": 0,
+    "median": null,
+    "p90": null,
+    "over_10": 100.0
+   }
+  },
+  "Pulisic, 36 pictures": {
+   "pictures": 36,
+   "player_found": 36,
+   "swaps": 0,
+   "toes": {
+    "points": 60,
+    "found": 60,
+    "median": 3.5,
+    "p90": 37.1,
+    "over_10": 25.0
+   },
+   "ankles": {
+    "points": 69,
+    "found": 0,
+    "median": null,
+    "p90": null,
+    "over_10": 100.0
+   }
+  },
+  "Ronaldo test set": {
+   "pictures": 25,
+   "player_found": 25,
+   "swaps": 2,
+   "toes": {
+    "points": 43,
+    "found": 43,
+    "median": 6.4,
+    "p90": 65.7,
+    "over_10": 37.2
+   },
+   "ankles": {
+    "points": 43,
+    "found": 0,
+    "median": null,
+    "p90": null,
+    "over_10": 100.0
+   }
+  },
+  "Lamine Yamal, 44 pictures": {
+   "pictures": 44,
+   "player_found": 44,
+   "swaps": 0,
+   "toes": {
+    "points": 80,
+    "found": 80,
+    "median": 2.4,
+    "p90": 16.6,
+    "over_10": 15.0
+   },
+   "ankles": {
+    "points": 88,
+    "found": 0,
+    "median": null,
+    "p90": null,
+    "over_10": 100.0
+   }
+  },
+  "cameras: yamal": {
+   "own": {
+    "point": {
+     "points": 72,
+     "found": 72,
+     "median": 9.7,
+     "p90": 38.4,
+     "over_10": 50.0,
+     "coverage": "72 of 72"
+    }
+   },
+   "against_vitpose": {
+    "point": {
+     "points": 56,
+     "found": 56,
+     "median": 4.7,
+     "p90": 39.4,
+     "over_10": 23.2,
+     "coverage": "56 of 72"
+    }
+   }
+  },
+  "cameras: seriea": {
+   "own": {
+    "point": {
+     "points": 54,
+     "found": 54,
+     "median": 4.5,
+     "p90": 37.2,
+     "over_10": 27.8,
+     "coverage": "54 of 54"
+    }
+   },
+   "against_vitpose": {
+    "point": {
+     "points": 32,
+     "found": 32,
+     "median": 4.1,
+     "p90": 7.4,
+     "over_10": 9.4,
+     "coverage": "32 of 54"
+    }
+   }
+  },
+  "cameras: pulisic": {
+   "own": {
+    "point": {
+     "points": 54,
+     "found": 54,
+     "median": 5.7,
+     "p90": 20.1,
+     "over_10": 29.6,
+     "coverage": "54 of 54"
+    }
+   },
+   "against_vitpose": {
+    "point": {
+     "points": 28,
+     "found": 28,
+     "median": 3.2,
+     "p90": 22.0,
+     "over_10": 21.4,
+     "coverage": "28 of 54"
+    }
+   }
+  },
+  "cameras: ronaldo": {
+   "own": {
+    "point": {
+     "points": 70,
+     "found": 70,
+     "median": 29.8,
+     "p90": 70.8,
+     "over_10": 92.9,
+     "coverage": "70 of 70"
+    }
+   },
+   "against_vitpose": {
+    "point": {
+     "points": 16,
+     "found": 16,
+     "median": 34.6,
+     "p90": 99.7,
+     "over_10": 75.0,
+     "coverage": "16 of 70"
+    }
+   }
+  },
+  "cameras: bellingham": {
+   "own": {
+    "point": {
+     "points": 70,
+     "found": 70,
+     "median": 3.8,
+     "p90": 37.7,
+     "over_10": 34.3,
+     "coverage": "70 of 70"
+    }
+   },
+   "against_vitpose": {
+    "point": {
+     "points": 46,
+     "found": 46,
+     "median": 3.8,
+     "p90": 17.5,
+     "over_10": 28.3,
+     "coverage": "46 of 70"
+    }
+   }
+  },
+  "cameras: debruyne": {
+   "own": {
+    "point": {
+     "points": 54,
+     "found": 54,
+     "median": 14.1,
+     "p90": 35.6,
+     "over_10": 64.8,
+     "coverage": "54 of 54"
+    }
+   },
+   "against_vitpose": {
+    "point": {
+     "points": 22,
+     "found": 22,
+     "median": 11.1,
+     "p90": 26.9,
+     "over_10": 54.5,
+     "coverage": "22 of 54"
+    }
+   }
+  },
+  "cameras: salah": {
+   "own": {
+    "point": {
+     "points": 60,
+     "found": 60,
+     "median": 12.0,
+     "p90": 50.5,
+     "over_10": 55.0,
+     "coverage": "60 of 60"
+    }
+   },
+   "against_vitpose": {
+    "point": {
+     "points": 31,
+     "found": 31,
+     "median": 5.5,
+     "p90": 34.0,
+     "over_10": 35.5,
+     "coverage": "31 of 60"
+    }
+   }
+  },
+  "cameras: ipswich_chelsea": {
+   "own": {
+    "line": {
+     "points": 36,
+     "found": 36,
+     "median": 3.5,
+     "p90": 11.5,
+     "over_10": 11.1,
+     "coverage": "36 of 36"
+    }
+   },
+   "against_vitpose": {
+    "line": {
+     "points": 29,
+     "found": 29,
+     "median": 2.9,
+     "p90": 14.7,
+     "over_10": 13.8,
+     "coverage": "29 of 36"
+    }
+   }
+  },
+  "cameras: milan_como": {
+   "own": {
+    "line": {
+     "points": 36,
+     "found": 36,
+     "median": 3.6,
+     "p90": 22.2,
+     "over_10": 22.2,
+     "coverage": "36 of 36"
+    }
+   },
+   "against_vitpose": {
+    "line": {
+     "points": 17,
+     "found": 17,
+     "median": 2.8,
+     "p90": 22.6,
+     "over_10": 23.5,
+     "coverage": "17 of 36"
+    }
+   }
+  },
+  "cameras: everton": {
+   "own": {
+    "line": {
+     "points": 36,
+     "found": 36,
+     "median": 1.7,
+     "p90": 5.3,
+     "over_10": 5.6,
+     "coverage": "36 of 36"
+    }
+   },
+   "against_vitpose": {
+    "line": {
+     "points": 32,
+     "found": 32,
+     "median": 2.0,
+     "p90": 6.8,
+     "over_10": 6.2,
+     "coverage": "32 of 36"
+    }
+   }
+  },
+  "cameras: modric": {
+   "own": {
+    "point": {
+     "points": 48,
+     "found": 48,
+     "median": 6.9,
+     "p90": 24.1,
+     "over_10": 35.4,
+     "coverage": "48 of 48"
+    },
+    "line": {
+     "points": 4,
+     "found": 4,
+     "median": 1.2,
+     "p90": 2.0,
+     "over_10": 0.0,
+     "coverage": "4 of 4"
+    }
+   },
+   "against_vitpose": {
+    "point": {
+     "points": 37,
+     "found": 37,
+     "median": 5.3,
+     "p90": 19.3,
+     "over_10": 24.3,
+     "coverage": "37 of 48"
+    },
+    "line": {
+     "points": 4,
+     "found": 4,
+     "median": 1.4,
+     "p90": 2.4,
+     "over_10": 0.0,
+     "coverage": "4 of 4"
+    }
+   }
+  }
  }
 }

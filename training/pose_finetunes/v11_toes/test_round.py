@@ -3,6 +3,8 @@ import numpy as np
 import pytest
 
 import cameras
+import consensus
+import contact_window
 import score
 from build_sets import farthest_first, is_near_duplicate
 from scored_pictures import Scored
@@ -94,3 +96,31 @@ def test_near_duplicates():
     assert is_near_duplicate(0.3, 0.1)
     assert not is_near_duplicate(0.3, 0.9)
     assert not is_near_duplicate(2.0, 0.0)
+
+
+def heard_toes(*shifts: float) -> list[consensus.Heard]:
+    """SPOT as each camera's teacher saw it, moved down by these pixels; he is 200 pixels tall in all."""
+    return [consensus.Heard(str(number), camera, cameras.project(camera, SPOT[None])[0] + [0, shift], 0.9, 200.0)
+            for number, (camera, shift) in enumerate(zip(CAMERAS, shifts))]
+
+
+def test_consensus_drops_the_camera_that_is_wrong():
+    assert np.allclose(consensus.agreed_point(heard_toes(0, 0, 90)), SPOT, atol=1e-3)
+
+
+def test_consensus_says_nothing_when_two_cameras_disagree():
+    assert consensus.agreed_point(heard_toes(0, 120)) is None
+
+
+def test_smoothing_keeps_a_curved_swing_and_leaves_gaps_alone():
+    swing = [np.array([number ** 2, number, 1.0]) for number in range(8)]
+    assert np.allclose(consensus.smoothed(swing), swing)
+    with_gap = [*swing[:4], None, *swing[5:]]
+    assert consensus.smoothed(with_gap)[4] is None
+    assert consensus.smoothed(with_gap)[3] is swing[3]
+
+
+def test_box_between_looks():
+    boxes = {10: [0.0, 0.0, 10.0, 10.0], 12: [2.0, 0.0, 12.0, 10.0], 30: [0.0, 0.0, 1.0, 1.0]}
+    assert contact_window.box_between(boxes, 11) == [1.0, 0.0, 11.0, 10.0]
+    assert contact_window.box_between(boxes, 20) is None        # too long between looks

@@ -1,7 +1,7 @@
 """The Roboflow side of one attempt: a private project, its version, and its trainings.
 
     export KICK3D_KEYHELPER=http://127.0.0.1:8799       # the key stays in the helper
-    $SDK_PYTHON roboflow_round.py <a or b> upload | generate | verify | train | watch [hours]
+    $SDK_PYTHON roboflow_round.py <a, b or b3> upload | generate | verify | train | watch [hours]
 
 State is kept in work/state_<attempt>.json, and a step that was done is not done again. Nothing is
 ever deleted or overwritten on Roboflow. Only the annotated pictures of build_sets.py are sent.
@@ -23,12 +23,13 @@ import requests
 
 import places
 from places import DATA, WORK
-from slots import COCO_JOINTS, SLOTS
+from slots import COCO_JOINTS
 
 sys.path.insert(0, str(DATA / "training/exp_unlabelled"))
 from shared import sdk  # noqa: E402
 
 WORKSPACE = "3d-sports"
+SETS = ("a", "b", "b3")          # b3: training 3, in b's slots, with the new pictures and labels
 PROJECT = "kick-pose-v11-toes-{attempt}"
 # Labels are shared by every project of a workspace with the same annotation group, so each has its own.
 ANNOTATION_GROUP = "kicker-toes-{attempt}"
@@ -232,6 +233,6 @@ def self_report(this: Round) -> list[dict[str, Any]]:
 STEPS: dict[str, Callable[..., None]] = dict(upload=upload, generate=generate, verify=verify, train=train, watch=watch)
 
 if __name__ == "__main__":
-    if len(sys.argv) < 3 or sys.argv[1] not in SLOTS or sys.argv[2] not in STEPS:
+    if len(sys.argv) < 3 or sys.argv[1] not in SETS or sys.argv[2] not in STEPS:
         raise SystemExit(__doc__)
     STEPS[sys.argv[2]](Round(sys.argv[1]), *sys.argv[3:])
