@@ -1,7 +1,7 @@
 """The training without spare balls, in a project of its own. Two commands, each safe to run again: what is done is skipped.
 
     export KICK3D_DATA=... KICK3D_KEYHELPER=http://127.0.0.1:8798
-    python -B match_round.py start [--dry-run] [--from-coco]
+    python -B match_round.py start [--dry-run] [--from-coco] [--fresh-project]
         judges the older scoring labels, uploads the older pictures and this round's (build.py match) to a new private
         project, makes a version, checks it, starts the training. Ids go to run.json, under "match"
     python -B match_round.py finish [--dry-run] [--minutes 600]
@@ -28,7 +28,11 @@ import roboflow_round as rounds
 from guard import Rules, reason_to_leave_out, rules_from
 from places import CLIPS, DATA, HERE, WORK, read, write
 
-NAME = "kick-pose-v9-ball-match"
+NAME = "kick-pose-v9-ball-match-2"
+# Roboflow: projects of one annotation group share the labels of the pictures they have in common. The older ball projects are
+# of the group "ball". In that group a picture they hold keeps their boxes, or overwriting changes the boxes in them too.
+ANNOTATION_GROUP = "match-ball"
+SET_ASIDE = "match_shared_labels"  # where run.json keeps the record of the first project, which is of the group "ball"
 SPLITS = ("train", "valid", "test")
 TARGET = rounds.Target(NAME, "match", dict.fromkeys(SPLITS, 0))
 OLDER = DATA / "training/ball_detector"
@@ -137,6 +141,32 @@ def target() -> rounds.Target:
     return TARGET._replace(project=rounds.state(TARGET).get("project", NAME))
 
 
+def shares_labels(record: dict[str, Any]) -> bool:
+    """Whether the project on record is of another annotation group than this set's own."""
+    return "project" in record and record.get("annotation_group") != ANNOTATION_GROUP
+
+
+def leave_shared_project(fresh_project: bool) -> None:
+    """Sets the record of a project that shares its labels aside, if asked to. Nothing changes on Roboflow."""
+    record = rounds.state(TARGET)
+    if not shares_labels(record):
+        return
+    if not fresh_project:
+        rounds.stop("%s shares its labels with the older ball projects, so this set's boxes cannot be put there without "
+                    "changing theirs. --fresh-project makes %s, with labels of its own" % (record["project"], NAME))
+    if "training" in record or "training_asked" in record or SET_ASIDE in rounds.state():
+        rounds.stop("the record of %s cannot be set aside: a training or an earlier record is there" % record["project"])
+    everything = {name: value for name, value in rounds.state().items() if name != TARGET.section}
+    write(rounds.RUN, dict(everything, **{SET_ASIDE: record}))
+
+
+def upload_landed(record: dict[str, Any], many: int) -> bool:
+    """Every picture taken, and every one with its labels: put on now, or there from an earlier try (a duplicate)."""
+    taken, already_there = record.get("uploaded", 0) + record.get("duplicates", 0), record.get("duplicates", 0)
+    return (record.get("status") == "completed" and taken == many and not record.get("failedChunks")
+            and record.get("annotated", 0) + already_there >= many)
+
+
 def judge_older_labels() -> None:
     """The judge on the older scoring pictures' balls, which it never saw. Pictures only go to the model, never to a project."""
     import cv2
@@ -159,8 +189,10 @@ def create_project(workspace: Any) -> None:
         return
     if any(NAME in (project.get("name"), project["id"].split("/")[-1]) for project in workspace.project_list):
         rounds.stop("%s exists already, and run.json does not know it. Nothing was sent to it" % NAME)
-    project = workspace.create_project(NAME, "object-detection", "Private", "ball")
-    rounds.remember(TARGET, project=project.id.split("/")[-1])
+    if any(project.get("annotation") == ANNOTATION_GROUP for project in workspace.project_list):
+        rounds.stop("another project has the annotation group %s already, and would share its labels" % ANNOTATION_GROUP)
+    project = workspace.create_project(NAME, "object-detection", "Private", ANNOTATION_GROUP)
+    rounds.remember(TARGET, project=project.id.split("/")[-1], annotation_group=ANNOTATION_GROUP)
     if project.public or project.type != "object-detection":
         rounds.remember(TARGET, not_private=True)
     print("created", project.id)
@@ -171,7 +203,7 @@ def upload(workspace: Any) -> None:
     now, many = rounds.state(TARGET), sum(len(names) for part in parts().values() for names in part.files.values())
     if now.get("not_private"):
         rounds.stop("the new project is not a private detection project. Nothing was sent to it")
-    if now.get("upload", {}).get("complete"):
+    if upload_landed(now.get("upload", {}), many):
         return
     with tempfile.TemporaryDirectory(prefix="ball-match-") as folder:
         for split, labels in labels_by_split().items():
@@ -184,18 +216,20 @@ def upload(workspace: Any) -> None:
             folder, target().project, project_license="Private", project_type="object-detection", use_zip_upload=True,
             annotation_overwrite=False, batch_name=NAME, tags=[NAME])
     result = answer.get("result") or {}
-    taken = result.get("uploaded", 0) + result.get("duplicates", 0)
-    complete = answer.get("status") == "completed" and taken == many and not result.get("failedChunks")
-    rounds.remember(TARGET, upload=dict(
-        status=answer.get("status"), sent=many, complete=complete,
-        **{name: value for name, value in result.items() if not isinstance(value, (list, dict))}))
+    record = dict({name: value for name, value in result.items() if not isinstance(value, (list, dict))},
+                  status=answer.get("status"), sent=many)
+    complete = upload_landed(record, many)
+    rounds.remember(TARGET, upload=dict(record, complete=complete))
     print(json.dumps(answer)[:900])
     if not complete:
-        rounds.stop("not all of the %d pictures were taken. Run the command again: pictures sent twice are kept once" % many)
+        rounds.stop("of %d pictures %d were taken, %d of them were there before, and %d got their labels. First label error: %s" % (
+            many, record.get("uploaded", 0) + record.get("duplicates", 0), record.get("duplicates", 0),
+            record.get("annotated", 0), json.dumps((result.get("annotationErrors") or ["none"])[0])[:300]))
 
 
-def start(from_coco: bool) -> None:
+def start(from_coco: bool, fresh_project: bool = False) -> None:
     checked_sources()  # before the first call
+    leave_shared_project(fresh_project)
     judge_older_labels()
     calls.count_for_match()
     with rounds.counted_calls():
@@ -203,6 +237,8 @@ def start(from_coco: bool) -> None:
         create_project(workspace)
         upload(workspace)
         if "version" not in rounds.state(TARGET):
+            rounds.wait_for_dataset(rfapi, key, target(), {
+                split: len(labels["images"]) for split, labels in labels_by_split().items()})
             rounds.generate(rfapi, key, workspace, target())
         elif "about" not in rounds.state(TARGET):
             rounds.wait_for_version(rfapi, key, target())
@@ -230,9 +266,14 @@ def finish(minutes: float) -> None:
 
 
 # ---- the dry runs
-def describe_start(from_coco: bool) -> None:
+def describe_start(from_coco: bool, fresh_project: bool = False) -> None:
     import score_round
     now = rounds.state(TARGET)
+    stays = shares_labels(now) and not fresh_project
+    if shares_labels(now):
+        print("%s shares its labels with the older ball projects. %s\n" % (now["project"], (
+            "start STOPS here, before any call; what follows needs --fresh-project" if stays else "Its record is set aside")))
+        now = {}
     answered = judge.answers_so_far()
     rows = [dict(row, prompt=judge.PROMPT_NAME) for row in older_rows(score_round.cases_before({}))]
     waiting = Counter(row["clip"] for row in rows if judge.key_of(row) not in answered)
@@ -251,11 +292,13 @@ def describe_start(from_coco: bool) -> None:
     for split, labels in labels_by_split().items():
         print("   %-5s %5d pictures, %5d boxes" % (split, len(labels["images"]), len(labels["annotations"])))
     print("   guard: %d pictures asked, 0 refused" % sum(map(len, sources.values())))
-    print("\n3. One version, %d x %d, no added copies, then check every box in it" % (rounds.SIDE, rounds.SIDE))
+    print("\n3. Once the dataset holds all of them: one version, %d x %d, no added copies, then check every box in it" % (rounds.SIDE, rounds.SIDE))
     print("4. One training: %s, %d epochs, from %s%s" % (
         rounds.MODEL_TYPE, rounds.EPOCHS, rounds.CHECKPOINT,
         ", or from COCO if that is refused" if from_coco else ". If that is refused, stop"))
-    done = [step for step in ("project", "upload", "version", "verified", "training") if step in now]
+    many = sum(map(len, sources.values()))
+    done = [step for step in ("project", "upload", "version", "verified", "training")
+            if step in now and (step != "upload" or upload_landed(now["upload"], many))]
     print("\nDone already:", ", ".join(done) or "nothing")
 
 
@@ -282,12 +325,14 @@ def main(words: list[str] | None = None) -> None:
     parser.add_argument("command", choices=("start", "finish"))
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--from-coco", action="store_true", help="start: allowed if version 2's model is refused as the start")
+    parser.add_argument("--fresh-project", action="store_true",
+                        help="start: leave a project that shares its labels with the older ones, and make %s" % NAME)
     parser.add_argument("--minutes", type=float, default=600, help="finish: how long to watch")
     given = parser.parse_args(words)
     if not given.dry_run:
         need_helper()
     if given.command == "start":
-        (describe_start if given.dry_run else start)(given.from_coco)
+        (describe_start if given.dry_run else start)(given.from_coco, given.fresh_project)
     elif given.dry_run:
         describe_finish()
     else:

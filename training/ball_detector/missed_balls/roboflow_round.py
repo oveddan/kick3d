@@ -34,6 +34,8 @@ MODEL_TYPE, EPOCHS, SIDE = "rfdetr-small", 40, 1024
 CHECKPOINT = "3d-sports/kick-pose-v9-ball-2-rfdetr-small-t1"
 ENDED = ("finished", "failed", "stopped", "cancelled", "canceled", "error")
 RUN = HERE / "run.json"
+DATASET_LOOKS = 15  # 20 seconds apart
+EMPTY_LOOKS = 3  # a version that says so this many times in a row, 20 seconds apart, is finished and empty
 # the same as for version 2 (../rf.py)
 CHANGES_WHILE_TRAINING = [
     dict(name="flip", params=dict(horizontal=True, vertical=False, probability=0.5)),
@@ -131,6 +133,20 @@ def upload(rfapi: Any, key: str, workspace: Any) -> None:
         stop("not all of the %d pictures were taken with labels" % many)
 
 
+def wait_for_dataset(rfapi: Any, key: str, target: Target, wanted: dict[str, int]) -> None:
+    """Goes on only when the project's dataset holds the wanted number of pictures in every split."""
+    address, splits = "%s/%s/%s" % (rfapi.API_URL, WORKSPACE, target.project), {}
+    for attempt in range(DATASET_LOOKS):
+        if attempt:
+            time.sleep(20)
+        answer = requests.get(address, params=dict(api_key=key, nocache="true"), timeout=120)
+        answer.raise_for_status()
+        splits = answer.json()["project"].get("splits") or {}
+        if all(splits.get(split, 0) == many for split, many in wanted.items()):
+            return
+    stop("the dataset of %s holds %s and not %s, so no version is made" % (target.project, splits, wanted))
+
+
 def generate(rfapi: Any, key: str, workspace: Any, target: Target = ROUND_3) -> None:
     if "version" in state(target):
         stop("version %s was made already" % state(target)["version"])
@@ -143,12 +159,17 @@ def generate(rfapi: Any, key: str, workspace: Any, target: Target = ROUND_3) -> 
 
 
 def wait_for_version(rfapi: Any, key: str, target: Target) -> None:
-    version = state(target)["version"]
+    version, empty_looks = state(target)["version"], 0
     for _ in range(40):
         time.sleep(20)
         about = rfapi.get_version(key, WORKSPACE, target.project, version, nocache=True)["version"]
         if not about.get("generating") and about.get("images"):
             break
+        empty_looks = 0 if about.get("generating") else empty_looks + 1
+        if empty_looks == EMPTY_LOOKS:  # kept on record, and no longer the version to go on with
+            remember(target, empty_versions=state(target).get("empty_versions", []) + [version])
+            forget(target, "version")
+            stop("version %s was made with 0 pictures: the project's dataset was empty" % version)
     else:
         stop("version %s is not ready" % version)
     remember(target, about={name: about.get(name) for name in ("images", "splits", "preprocessing", "augmentation")})

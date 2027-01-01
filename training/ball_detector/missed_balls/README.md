@@ -108,8 +108,13 @@ and makes no call.
     python -B match_round.py start     # judge the older scoring labels, upload, make a version, check it, start the training
     python -B match_round.py finish    # watch the training, then score versions 2 and 3 and the new model
 
-It uploads the 2,698 older pictures and the 760 of this round to a new private project, `kick-pose-v9-ball-match`; the older
-project is not touched. Settings and starting model are those of version 3, so the two differ only by this round's spare balls. If
+**Stopped on 2026-12-31, nothing is trained.** The first project, `kick-pose-v9-ball-match`, was made with the annotation group
+"ball", like the older ball projects. Roboflow shares labels within a group, so it refused all 3,458 label sets ("already
+annotated"), and version 1 came out empty. Overwriting there would also change the older projects' boxes. `start` therefore stops
+on that project; `start --fresh-project` leaves it as it is and makes one with a label group of its own.
+
+It uploads the 2,698 older pictures and the 760 of this round to a new private project, `kick-pose-v9-ball-match-2`; the older
+projects are not touched. Settings and starting model are those of version 3, so the two differ only by this round's spare balls. If
 Roboflow refuses that starting model the command stops; `--from-coco` allows starting from COCO instead.
 
 The judge's word on the older scoring labels goes into the "as judged" table of `scores.json` only; the main table keeps their

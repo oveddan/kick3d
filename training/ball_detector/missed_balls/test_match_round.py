@@ -69,19 +69,22 @@ class Service:
     class RoboflowError(Exception):
         status_code = 400
 
-    def __init__(self, refuses_checkpoint: bool = False, existing: tuple[str, ...] = (), public: bool = False) -> None:
+    def __init__(self, refuses_checkpoint: bool = False, existing: tuple[str, ...] = (), public: bool = False,
+                 labels_taken: bool = True) -> None:
         self.asked: list[str] = []
-        self.refuses_checkpoint, self.public = refuses_checkpoint, public
+        self.refuses_checkpoint, self.public, self.labels_taken = refuses_checkpoint, public, labels_taken
         self.project_list = [dict(id="3d-sports/" + name, name=name) for name in existing]
 
     def create_project(self, name: str, kind: str, license_name: str, annotation: str) -> SimpleNamespace:
-        self.asked.append("create %s %s" % (name, license_name))
+        self.asked.append("create %s %s, labels of %s" % (name, license_name, annotation))
         return SimpleNamespace(id="3d-sports/kick-pose-v9-ball-match-x1", public=self.public, type=kind)
 
     def upload_dataset(self, folder: str, project: str, **options: Any) -> dict[str, Any]:
         many = len(list(Path(folder).glob("*/*.jpg")))
         self.asked.append("upload %d to %s, overwrite %s" % (many, project, options["annotation_overwrite"]))
-        return dict(status="completed", result=dict(uploaded=many, duplicates=0, failedChunks=0))
+        return dict(status="completed", result=dict(
+            uploaded=many, duplicates=0, failedChunks=0, annotated=many if self.labels_taken else 0,
+            annotationErrors=[] if self.labels_taken else ["Image was already annotated"] * many))
 
     def get_train_recipe(self, key: str, workspace: str, project: str, version: str, model_type: str) -> dict[str, Any]:
         return dict(template={})
@@ -110,6 +113,7 @@ def prepared(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Path:
     monkeypatch.setattr(match_round, "checked_sources", lambda: {})
     monkeypatch.setattr(match_round, "judge_older_labels", lambda: None)
     monkeypatch.setattr(match_round.calls, "count_for_match", lambda: None)
+    monkeypatch.setattr(rounds, "wait_for_dataset", lambda *_: None)
     monkeypatch.setattr(rounds, "generate", lambda *given: rounds.remember(given[-1], version="1", about={}))
     monkeypatch.setattr(rounds, "verify", lambda *given: rounds.remember(given[3], verified=True))
     return tmp_path / "run.json"
@@ -124,7 +128,7 @@ def test_start_goes_to_the_new_project_only_and_once(prepared: Path, monkeypatch
     connect_to(service, monkeypatch)
     match_round.start(from_coco=False)
     assert service.asked == [
-        "create kick-pose-v9-ball-match Private", "upload 2 to kick-pose-v9-ball-match-x1, overwrite False",
+        "create kick-pose-v9-ball-match-2 Private, labels of match-ball", "upload 2 to kick-pose-v9-ball-match-x1, overwrite False",
         "train kick-pose-v9-ball-match-x1/1, rfdetr-small, 40 epochs, from " + rounds.CHECKPOINT]
     records = read(prepared)
     assert records["match"]["training"]["trainingId"] == "t1" and "training_asked" not in records["match"]
@@ -147,7 +151,7 @@ def test_nothing_is_uploaded_to_a_public_project(prepared: Path, monkeypatch: py
     for _ in range(2):  # and not on a second try either
         with pytest.raises(SystemExit, match="not a private"):
             match_round.start(from_coco=False)
-    assert service.asked == ["create kick-pose-v9-ball-match Private"]
+    assert service.asked == ["create kick-pose-v9-ball-match-2 Private, labels of match-ball"]
 
 
 def test_a_refused_checkpoint_stops_unless_coco_was_allowed(prepared: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -197,3 +201,69 @@ def test_older_kinds_wait_for_the_judge(monkeypatch: pytest.MonkeyPatch) -> None
     monkeypatch.setattr(kinds, "answers_so_far", lambda: {
         "one": dict(row, group="calibration"), "two": dict(row, id="yamal_1_+16", group="older scoring")})
     assert set(kinds.older_kinds().values()) == {kinds.SPARE} and len(kinds.older_kinds()) == 2
+
+
+def test_an_upload_whose_labels_were_refused_is_not_complete(prepared: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    service = Service(labels_taken=False)
+    connect_to(service, monkeypatch)
+    with pytest.raises(SystemExit, match="0 got their labels.*already annotated"):
+        match_round.start(from_coco=False)
+    records = read(prepared)["match"]
+    assert records["upload"]["complete"] is False and "version" not in records
+
+
+def test_labels_count_when_put_on_now_or_by_an_earlier_try() -> None:
+    answer = dict(status="completed", failedChunks=0)
+    assert match_round.upload_landed(dict(answer, uploaded=10, duplicates=0, annotated=10), 10)
+    assert match_round.upload_landed(dict(answer, uploaded=0, duplicates=10, annotated=0), 10)
+    assert not match_round.upload_landed(dict(answer, uploaded=10, duplicates=0, annotated=0, complete=True), 10)
+    assert not match_round.upload_landed(dict(answer, uploaded=9, duplicates=0, annotated=9), 10)
+    assert not match_round.upload_landed({}, 10)
+
+
+def test_a_project_that_shares_labels_is_left_only_when_asked(prepared: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    shared = dict(project="kick-pose-v9-ball-match", version="1", upload=dict(complete=True))
+    rounds.remember(match_round.TARGET, **shared)
+    service = Service()
+    connect_to(service, monkeypatch)
+    with pytest.raises(SystemExit, match="shares its labels"):
+        match_round.start(from_coco=False)
+    assert service.asked == [] and read(prepared)["match"] == shared
+    for _ in range(2):
+        match_round.start(from_coco=False, fresh_project=True)
+    records = read(prepared)
+    assert len(service.asked) == 3 and records[match_round.SET_ASIDE] == shared
+    assert records["match"]["annotation_group"] == match_round.ANNOTATION_GROUP and records["version"] == "3"
+
+
+def test_no_project_is_made_in_an_annotation_group_in_use(prepared: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    service = Service()
+    service.project_list = [dict(id="3d-sports/other", name="other", annotation=match_round.ANNOTATION_GROUP)]
+    connect_to(service, monkeypatch)
+    with pytest.raises(SystemExit, match="would share its labels"):
+        match_round.start(from_coco=False)
+    assert service.asked == []
+
+
+@pytest.mark.parametrize("held, goes_on", [(dict(train=2, valid=1), True), (dict(train=0, valid=0), False), ({}, False)])
+def test_a_version_waits_for_a_full_dataset(held: dict[str, int], goes_on: bool, monkeypatch: pytest.MonkeyPatch) -> None:
+    answer = SimpleNamespace(raise_for_status=lambda: None, json=lambda: dict(project=dict(splits=held)))
+    monkeypatch.setattr(rounds.requests, "get", lambda *_, **__: answer)
+    monkeypatch.setattr(rounds.time, "sleep", lambda _: None)
+    wanted = dict(train=2, valid=1)
+    if goes_on:
+        rounds.wait_for_dataset(Service(), "placeholder", match_round.TARGET, wanted)
+    else:
+        with pytest.raises(SystemExit, match="no version is made"):
+            rounds.wait_for_dataset(Service(), "placeholder", match_round.TARGET, wanted)
+
+
+def test_an_empty_version_fails_soon_and_is_not_gone_on_with(prepared: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    rounds.remember(match_round.TARGET, version="1")
+    sleeps: list[float] = []
+    monkeypatch.setattr(rounds.time, "sleep", sleeps.append)
+    service = SimpleNamespace(get_version=lambda *_, **__: dict(version=dict(generating=False, progress=1, images=0, splits={})))
+    with pytest.raises(SystemExit, match="0 pictures"):
+        rounds.wait_for_version(service, "placeholder", match_round.TARGET)
+    records = read(prepared)["match"]
+    assert len(sleeps) == rounds.EMPTY_LOOKS and "version" not in records and records["empty_versions"] == ["1"]
