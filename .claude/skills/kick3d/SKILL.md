@@ -61,7 +61,8 @@ python tools/kick3d/kick3d.py pictures pipeline/workflows_run/out/my-clip --crop
 - stdout has one JSON event a line (format: `app/explorer/README.md`), stderr has the log. Run it in the
   background and read `report` at any time: it copes with a run that is still going.
 - The whole move starts only if the run came to its end with a 3D body that was not refused.
-- To stop a command, end it with Ctrl-C or SIGTERM, never SIGKILL: then it also ends the programs it started, which pay.
+- To stop a command, end it with Ctrl-C or SIGTERM (in the background of a shell: SIGTERM), never
+  SIGKILL: then it also ends the programs it started, which pay.
 - Exit status: 0 all there; 1 broke off, or stopped; 2 wrong command, nothing started; 3 came to its end but refused
   something, also if that is only one part of the whole move, such as the goalkeeper. `report` says what.
 - The settings are those of the live page. To change one, set its `KICK3D_...` variable

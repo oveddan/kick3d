@@ -89,7 +89,9 @@ def make_project(tmp_path: Path) -> Path:
 def start(here: Path, *arguments: object, **variables: str) -> "subprocess.Popen[str]":
     others = {name: value for name, value in os.environ.items() if not name.startswith("KICK3D_")}
     return subprocess.Popen([sys.executable, "-B", str(here / "command.py"), str(here), *map(str, arguments)], text=True,
-                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env={**others, **variables})
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env={**others, **variables},
+                            # tests in the background of a shell ignore Ctrl-C, and so would this
+                            preexec_fn=lambda: signal.signal(signal.SIGINT, signal.default_int_handler))
 
 
 def run(here: Path, *arguments: object, **variables: str) -> tuple[int, str, str]:
