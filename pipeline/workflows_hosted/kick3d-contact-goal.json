@@ -1,0 +1,114 @@
+{
+ "version": "1.0",
+ "inputs": [
+  {
+   "type": "WorkflowImage",
+   "name": "sheet"
+  },
+  {
+   "type": "WorkflowBatchInput",
+   "name": "frames",
+   "kind": [
+    "list_of_values"
+   ],
+   "dimensionality": 1
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "prompt",
+   "default_value": "These are contact sheets of 36 frames evenly spaced through one shot of a football (soccer) video, in time order, tiles numbered 1 to 36, left to right then top to bottom.\nFind the scoring contact: the touch by an attacker that produces the goal this highlight is about. It may be a kick, a header or a penalty, and it still counts if the ball is then deflected in by a defender or the goalkeeper. For an own goal it is the defender's touch that sends the ball in.\nThese are NOT it: a pass or a cross to the scorer before it, a dribbling touch, an earlier attempt that is saved or blocked before someone else scores, a touch by the goalkeeper.\nIf this shot does not show the scoring contact (for example it shows only the build-up, the pass, the save, the ball already in flight, or the celebration), or you cannot tell, give no tile.\nThe contact may fall between two tiles. Look for the change from the approach to the follow-through and the ball leaving. Do not choose a later follow-through tile only because the player is clearer there.\nReply with strict JSON only, with exactly these keys:\n{\"seen\": \"scoring_contact\", \"contact_tile\": 17}\n\"seen\" is one of \"scoring_contact\", \"pass_or_cross_only\", \"other_touch_only\", \"no_touch\", \"uncertain\".\n\"contact_tile\" is a whole number from 1 to 36 when \"seen\" is \"scoring_contact\", and null otherwise."
+  }
+ ],
+ "dynamic_blocks_definitions": [
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "ScoringContact",
+    "description": "The named tile as a frame number, or none and what is seen.",
+    "inputs": {
+     "tile_answer": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     },
+     "frames": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     }
+    },
+    "outputs": {
+     "frame": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "integer"
+      ]
+     },
+     "seen": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "string"
+      ]
+     },
+     "ball_in_net": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "integer"
+      ]
+     }
+    }
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "import json\n\n\nimport re\n\n\ndef _json(text):\n    try:\n        return json.loads(re.search(r\"\\{.*\\}\", str(text), re.S).group(0))\n    except (AttributeError, ValueError):\n        return {}\n\n\ndef run_scoring_contact(self, tile_answer, frames):\n    \"\"\"The tile of the scoring contact as a frame number of the video, None if the shot does not show it. `seen`: what it shows, None if the answer cannot be read.\n    `ball_in_net`: the frame in which the ball is in the goal, where the question asked for it.\"\"\"\n    d = _json(tile_answer)\n\n    def frame_of(tile):\n        return frames[tile - 1] if type(tile) is int and 1 <= tile <= len(frames) else None\n    seen = d.get(\"seen\")\n    return {\"frame\": frame_of(d.get(\"contact_tile\")) if seen == \"scoring_contact\" else None, \"ball_in_net\": frame_of(d.get(\"ball_in_net_tile\")),\n            \"seen\": seen if isinstance(seen, str) else None}\n",
+    "run_function_name": "run_scoring_contact",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "import supervision as sv"
+    ]
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": "roboflow_core/google_gemini@v8",
+   "name": "name_tile",
+   "images": "$inputs.sheet",
+   "task_type": "unconstrained",
+   "prompt": "$inputs.prompt",
+   "model_version": "gemini-4-argon",
+   "thinking_level": "low",
+   "max_tokens": 6000,
+   "api_key": "rf_key:account"
+  },
+  {
+   "type": "ScoringContact",
+   "name": "coarse",
+   "tile_answer": "$steps.name_tile.output",
+   "frames": "$inputs.frames"
+  }
+ ],
+ "outputs": [
+  {
+   "type": "JsonField",
+   "name": "frame",
+   "selector": "$steps.coarse.frame"
+  },
+  {
+   "type": "JsonField",
+   "name": "seen",
+   "selector": "$steps.coarse.seen"
+  },
+  {
+   "type": "JsonField",
+   "name": "ball_in_net",
+   "selector": "$steps.coarse.ball_in_net"
+  }
+ ]
+}

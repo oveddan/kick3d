@@ -1,0 +1,87 @@
+{
+ "version": "1.0",
+ "inputs": [
+  {
+   "type": "WorkflowImage",
+   "name": "sheet"
+  },
+  {
+   "type": "WorkflowParameter",
+   "name": "prompt",
+   "default_value": "Each row of this sheet is one camera shot of the same goal in a football (soccer) video; the rows are different angles or replays. In each row the middle picture, with the yellow border and the number 0, is the frame an earlier step chose as the moment of the scoring contact. The pictures left and right of it are a few frames before (negative numbers) and after (positive numbers), in time order. The white box marks the player it took for the scorer.\nThe scoring contact is the touch by an attacker that produces the goal: a kick, a header or a penalty. A pass or cross before it, a dribbling touch, an earlier attempt that is saved or blocked, and the goalkeeper's touch are not it.\nJudge each row by what is visible in it. Then compare the rows: they should show the same player, in the same pose, making the same contact. Do not assume that the majority of rows is right. Do not say where in a shot a contact is that the pictures do not show.\nReply with strict JSON only:\n{\"rows\": [{\"row\": 1, \"event\": \"scoring_contact\", \"timing\": \"on_time\", \"number_at_contact\": 0, \"player\": \"white kit, number 20\", \"feedback\": \"\"}], \"same_contact_in_all_rows\": true}\nOne entry per row, in order.\n\"event\" is one of \"scoring_contact\", \"assist\", \"other_touch\", \"no_contact\", \"cannot_tell\".\n\"timing\" is judged only when the event is the scoring contact: \"early\", \"on_time\", \"late\" or \"cannot_tell\"; otherwise \"cannot_tell\".\n\"number_at_contact\" is the number printed on the picture where the contact is, only if the contact is visible in one of the pictures; otherwise null.\n\"player\" is the kit colour, and the shirt number if readable, of the boxed player.\n\"feedback\" is empty when the row is right. When it is wrong: one or two plain sentences saying what the chosen frame shows instead, and what the scorer looks like in the rows that are right (kit, number, pose, where on the pitch).\n\"same_contact_in_all_rows\" is true, false, or null if you cannot tell."
+  }
+ ],
+ "dynamic_blocks_definitions": [
+  {
+   "type": "DynamicBlockDefinition",
+   "manifest": {
+    "type": "ManifestDescription",
+    "block_type": "ReadJudge",
+    "description": "The judge's rows.",
+    "inputs": {
+     "answer": {
+      "type": "DynamicInputDefinition",
+      "selector_types": [
+       "input_parameter",
+       "step_output"
+      ]
+     }
+    },
+    "outputs": {
+     "rows": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "list_of_values"
+      ]
+     },
+     "same_contact_in_all_rows": {
+      "type": "DynamicOutputDefinition",
+      "kind": [
+       "boolean"
+      ]
+     }
+    }
+   },
+   "code": {
+    "type": "PythonCode",
+    "run_function_code": "import json\n\n\nimport re\n\n\ndef _json(text):\n    try:\n        return json.loads(re.search(r\"\\{.*\\}\", str(text), re.S).group(0))\n    except (AttributeError, ValueError):\n        return {}\n\n\ndef run_read_judge(self, answer):\n    \"\"\"The judge's rows as it wrote them; workflows_run/contact_judge.py checks each. Empty if the answer is no JSON.\"\"\"\n    said = _json(answer)\n    rows, same = said.get(\"rows\"), said.get(\"same_contact_in_all_rows\")\n    return {\"rows\": rows if isinstance(rows, list) else [], \"same_contact_in_all_rows\": same if isinstance(same, bool) else None}\n",
+    "run_function_name": "run_read_judge",
+    "imports": [
+     "import cv2",
+     "import numpy as np",
+     "import supervision as sv"
+    ]
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": "roboflow_core/google_gemini@v8",
+   "name": "judge",
+   "images": "$inputs.sheet",
+   "task_type": "unconstrained",
+   "prompt": "$inputs.prompt",
+   "model_version": "gemini-4-argon",
+   "thinking_level": "low",
+   "max_tokens": 16000,
+   "api_key": "rf_key:account"
+  },
+  {
+   "type": "ReadJudge",
+   "name": "read",
+   "answer": "$steps.judge.output"
+  }
+ ],
+ "outputs": [
+  {
+   "type": "JsonField",
+   "name": "rows",
+   "selector": "$steps.read.rows"
+  },
+  {
+   "type": "JsonField",
+   "name": "same_contact_in_all_rows",
+   "selector": "$steps.read.same_contact_in_all_rows"
+  }
+ ]
+}

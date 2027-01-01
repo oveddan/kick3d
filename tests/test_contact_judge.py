@@ -1,0 +1,288 @@
+"""The contact step with its two switches: what is asked, what the judge's answer does, and that
+nothing changes without them. Every answer is made up here; nobody is asked."""
+import functools
+import hashlib
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+import pytest
+import tests.test_workflow_order as order
+from tests.test_workflow_order import (FakeWorkflows,
+                                       our_own_model_draws)  # noqa: F401  (a fixture)
+from tests.workflow_engine import ROOT, block_alone, load_definition, run_one_row, runner
+
+sys.path.insert(0, str(ROOT / "pipeline/workflows_run"))
+import contact_corrections  # noqa: E402
+import contact_judge  # noqa: E402
+
+BOX = [400, 480, 600, 520]  # top, left, bottom, right in thousandths
+RIGHT = dict(event="scoring_contact", timing="on_time", number_at_contact=0, player="blue, 7", feedback="")
+A_PASS = dict(event="assist", timing="cannot_tell", number_at_contact=None, player="blue, 10",
+              feedback="The chosen frame shows a cross.")
+GONE = dict(RIGHT, event="no_contact", feedback="")
+CHAINS = [runner.KickChain, runner.EarlyKickChain, runner.PerShotKickChain]
+BOTH = runner.ContactSettings(goal_words=True, judge=True)
+
+
+def contact(frame: int | None, confidence: float = 0.9) -> dict[str, Any]:
+    """An answer of the exact step."""
+    return dict(frame=frame, confidence=confidence, kicker_box=BOX, why=None if frame else "none seen")
+
+
+# ---- the sheet
+def test_a_row_has_the_contact_in_the_middle_and_stays_in_its_shot() -> None:
+    """0.2 s apart; no picture of the next shot."""
+    row = contact_judge.plan_row(contact(110), [95, 125, "cut"], 25)
+    assert row["frames"] == [95, 100, 105, 110, 115, 120, 125]
+    row = contact_judge.plan_row(contact(110), [101, 119, "cut"], 25)
+    assert row["frames"] == [None, None, 105, 110, 115, None, None]
+
+
+@pytest.mark.parametrize("box", [BOX, [0, 0, 900, 300], [900, 980, 1000, 1000]])
+def test_what_is_shown_lies_in_the_frame(box: list[int]) -> None:
+    """Also for a kicker at the edge, or a very large one. Width and height are the same part."""
+    left, top, across, down = contact_judge.plan_row(dict(contact(110), kicker_box=box), [0, 200],
+                                                     25)["window"]
+    assert across == down and 0.35 <= across <= 0.8
+    assert 0 <= left <= 1 - across and 0 <= top <= 1 - down
+
+
+# ---- its answer
+def test_an_answer_is_read_by_row_number() -> None:
+    """Rows in another order, one missing, one with an event nobody knows."""
+    said = [dict(A_PASS, row=3, number_at_contact=9), dict(RIGHT, row=1), dict(RIGHT, row=4, event="goal"), "?"]
+    verdicts = contact_judge.read_verdicts(said, 4)
+    assert [verdict["event"] for verdict in verdicts] == [
+        "scoring_contact", "cannot_tell", "assist", "cannot_tell"]
+    assert verdicts[2]["number_at_contact"] is None  # no picture has that number
+
+
+@pytest.mark.parametrize("verdict, wrong", [
+    (RIGHT, False), (dict(RIGHT, timing="late", number_at_contact=-2), False), (A_PASS, True),
+    (GONE, True), (contact_judge.unknown_verdict(), False)])
+def test_only_another_event_is_asked_for_again(verdict: dict[str, Any], wrong: bool) -> None:
+    """The judge's word on the timing moves nothing, and a doubt keeps the contact."""
+    assert contact_judge.is_wrong(verdict) is wrong
+
+
+def test_the_feedback_is_a_sentence_even_without_one() -> None:
+    """It goes behind a prompt."""
+    assert contact_judge.feedback_sentence(A_PASS) == (
+        "A first answer was judged wrong: The chosen frame shows a cross.")
+    assert contact_judge.feedback_sentence(GONE).endswith("nobody touches the ball in the chosen frame")
+
+
+# ---- what follows
+def test_a_wrong_contact_is_replaced_or_dropped() -> None:
+    """Right ones stay as they are."""
+    first = {shot: contact(100 * shot + 40) for shot in (1, 2, 3, 4, 5)}
+    second = {3: contact(345), 4: contact(445), 5: contact(None)}
+    contacts, rows = contact_judge.decide(
+        first, {1: RIGHT, 2: RIGHT, 3: A_PASS, 4: A_PASS, 5: GONE}, second, {3: RIGHT, 4: A_PASS})
+    assert [contacts[shot]["frame"] for shot in first] == [140, 240, 345, None, None]
+    assert contacts[1] is first[1]
+    assert [row["outcome"] for row in rows] == ["kept", "kept", "fixed", "dropped", "dropped"]
+    assert "asked again: assist" in contacts[4]["why"] and "none seen" in contacts[5]["why"]
+
+
+def test_the_judge_alone_never_leaves_fewer_than_two() -> None:
+    """The best come back: a doubtful second answer before a pass, a pass before nothing."""
+    first = {1: contact(140), 2: contact(240), 3: contact(340)}
+    contacts, rows = contact_judge.decide(
+        first, {1: GONE, 2: A_PASS, 3: GONE}, {1: contact(145), 2: contact(None), 3: contact(None)},
+        {1: contact_judge.unknown_verdict()})
+    assert [contacts[shot]["frame"] for shot in first] == [145, 240, None]
+    assert [row["outcome"] for row in rows] == ["kept_for_want_of_views"] * 2 + ["dropped"]
+    alone, _ = contact_judge.decide({1: first[1]}, {1: A_PASS}, {1: contact(None)}, {})
+    assert alone[1] is first[1]
+
+
+# ---- the blocks
+@pytest.mark.parametrize("answer, expected", [
+    ('{"seen": "scoring_contact", "contact_tile": 2}', (20, "scoring_contact", None)),
+    ('```json\n{"ball_in_net_tile": 3, "seen": "scoring_contact", "contact_tile": 2}\n```',
+     (20, "scoring_contact", 30)),
+    ('{"seen": "pass_or_cross_only", "contact_tile": null}', (None, "pass_or_cross_only", None)),
+    ('{"seen": "uncertain", "contact_tile": 2}', (None, "uncertain", None)),
+    ('{"seen": "scoring_contact", "contact_tile": 9}', (None, "scoring_contact", None)),
+    ("no idea", (None, None, None))])
+def test_the_rough_answer_may_be_none(answer: str, expected: tuple[Any, ...]) -> None:
+    """With the keys of both prompts."""
+    row = run_one_row(block_alone("kick3d-contact-goal", "coarse", {"frames": "list_of_values",
+                                                                 "tile_answer": "string"}),
+                      tile_answer=[answer], frames=[[10, 20, 30]])
+    assert (row["frame"], row["seen"], row["ball_in_net"]) == expected
+
+
+@pytest.mark.parametrize("answer, rows, same", [
+    ('{"rows": [{"row": 1}], "same_contact_in_all_rows": null}', [{"row": 1}], None),
+    ('{"rows": [], "same_contact_in_all_rows": false}', [], False), ("sorry", [], None)])
+def test_the_judges_rows_are_taken_out(answer: str, rows: list[Any], same: bool | None) -> None:
+    """Whatever it wrote."""
+    row = run_one_row(block_alone("kick3d-contact-judge", "read", {"answer": "string"}), answer=[answer])
+    assert (row["rows"], row["same_contact_in_all_rows"]) == (rows, same)
+
+
+def test_the_exact_step_has_the_words_of_the_rough_prompt() -> None:
+    """One definition of the contact, in two places."""
+    [prompt] = [wanted["default_value"] for wanted in load_definition("kick3d-contact-goal")["inputs"]
+                if wanted["name"] == "prompt"]
+    words = runner.WORDS_ABOUT_THE_SCORING_CONTACT.removeprefix("The main kick is ")
+    for sentence in words.split(". "):
+        assert sentence.removeprefix("the scoring contact: ").rstrip(".") in prompt.replace("\n", " ")
+
+
+# ---- the chain
+class JudgedWorkflows(FakeWorkflows):
+    """Shot 1 and 2 are passes at first. Asked again, 1 is right and 2 is still a pass."""
+
+    judge_fails = False
+
+    def __init__(self, hold: Any) -> None:
+        super().__init__(hold)
+        self.definitions = {name: load_definition(name)
+                            for name in ("kick3d-contact-goal", "kick3d-contact-judge")}
+        self.inputs: list[tuple[str, dict[str, Any]]] = []
+        self.judged_frames: list[int] = []
+
+    def ask(self, name: str, inputs: dict[str, Any], asked_definitions: list[str]) -> Any:
+        self.inputs.append((name, inputs))
+        return super().ask(name, inputs, asked_definitions)
+
+    def given(self, name: str) -> list[dict[str, Any]]:
+        """The inputs of every request to this definition."""
+        return [inputs for asked, inputs in self.inputs if asked == name]
+
+    @staticmethod
+    def shot_of(name: str, inputs: dict[str, Any]) -> int | None:
+        return FakeWorkflows.shot_of(
+            "kick3d-contact" if name == "kick3d-contact-goal" else name, inputs)
+
+    def answer_kick3d_contact_goal(self, shot: int, inputs: Any) -> Any:
+        if shot == order.SHOT_WITHOUT_TILE:
+            return dict(frame=None, seen="pass_or_cross_only", ball_in_net=None)
+        return dict(frame=100 * shot + 40, seen="scoring_contact", ball_in_net=None)
+
+    def answer_kick3d_contact_exact(self, shot: int, inputs: Any) -> Any:
+        answer = super().answer_kick3d_contact_exact(shot, inputs)
+        if answer["frame"] and "A first answer was judged wrong: " in inputs["words"]:
+            answer["frame"] += 9
+        return answer
+
+    def answer_judge_sheet(self, _: Any, inputs: Any) -> Any:
+        self.judged_frames = [row["frames"][3] for row in inputs["rows"]]
+        return dict(sheet=dict(type="base64", value=order.A_PICTURE))
+
+    def answer_kick3d_contact_judge(self, *_: Any) -> Any:
+        if self.judge_fails:
+            raise RuntimeError("no answer")
+        rows = [dict(A_PASS if frame in (142, 242, 251) else RIGHT, row=number)
+                for number, frame in enumerate(self.judged_frames, start=1)]
+        return dict(rows=rows, same_contact_in_all_rows=False)
+
+
+def run_chain(folder: Path, chain_class: type, settings: Any, monkeypatch: pytest.MonkeyPatch) -> Any:
+    """A whole run with these settings."""
+    monkeypatch.setattr(order, "FakeWorkflows", JudgedWorkflows)
+    run = order.RunInBackground(folder, functools.partial(chain_class, contact_settings=settings), [])
+    run.job.result(order.LONGEST_WAIT)
+    return run
+
+
+# sha256 of the definitions that are sent with these requests, as they were before the switches
+AS_BEFORE = {
+    "kick3d-contact": "7a3e034b2669f342874a8e463bbbf9c27b2aae95ac7bd19dcb0e9830bc51b404",
+    "kick3d-contact-exact": "1308764220ab474472959fdfd11e7b7cc1919f0e2cc57e07da84594d4ccf1759"}
+
+
+@pytest.mark.parametrize("chain_class", CHAINS)
+def test_without_the_switches_the_requests_are_what_they_were(
+        tmp_path: Path, chain_class: type, monkeypatch: pytest.MonkeyPatch) -> None:
+    """The same definitions, byte for byte, with the same inputs, and no others."""
+    run = run_chain(tmp_path / "run", chain_class, runner.ContactSettings(), monkeypatch)
+    for name, before in AS_BEFORE.items():
+        file = ROOT / "pipeline" / runner.STEPS[name][1]
+        assert hashlib.sha256(file.read_bytes()).hexdigest() == before
+    for inputs in run.workflows.given("kick3d-contact"):
+        assert inputs == dict(sheet=[dict(type="base64", value=order.A_PICTURE)],
+                              frames=[[inputs["frames"][0][0]]])
+    words = "words" if chain_class is runner.KickChain else ""
+    for inputs in run.workflows.given("kick3d-contact-exact"):
+        assert inputs == dict(frames=[], numbers=inputs["numbers"], words=words)
+    asked = {name for name, _ in run.workflows.asked}
+    assert not asked & {"kick3d-contact-goal", "judge-sheet", "kick3d-contact-judge"}
+    assert not run.events("contact_judged") and not (run.out / runner.CORRECTIONS_FILE).exists()
+
+
+def test_the_switches_are_off_by_default() -> None:
+    """Nothing in the environment turns them on here."""
+    assert runner.CONTACT_SETTINGS == (False, False, None, None)
+
+
+@pytest.mark.parametrize("chain_class", CHAINS)
+def test_a_shot_may_have_no_scoring_contact(tmp_path: Path, chain_class: type,
+                                            monkeypatch: pytest.MonkeyPatch) -> None:
+    """Then it gets no camera, and the events say why. The others are told which contact is meant."""
+    run = run_chain(tmp_path / "run", chain_class, runner.ContactSettings(goal_words=True), monkeypatch)
+    [event] = [event for event in run.events("contact") if event["shot"] == order.SHOT_WITHOUT_TILE]
+    assert event["frame"] is None
+    assert event["why"] == "no scoring contact in this shot: only a pass or a cross is seen"
+    assert {inputs["words"] for inputs in run.workflows.given("kick3d-contact-exact")} == {
+        runner.WORDS_ABOUT_THE_SCORING_CONTACT}
+    assert not run.workflows.given("kick3d-contact") and not run.events("contact_judged")
+
+
+@pytest.mark.parametrize("chain_class", CHAINS)
+def test_the_judge_has_the_wrong_ones_asked_again(tmp_path: Path, chain_class: type,
+                                                  monkeypatch: pytest.MonkeyPatch) -> None:
+    """One is fixed, one is dropped, before any camera is looked for."""
+    run = run_chain(tmp_path / "run", chain_class, BOTH, monkeypatch)
+    last = {event["shot"]: event["frame"] for event in run.events("contact")}
+    assert {shot: last[shot] for shot in order.PICKED_SHOTS} == {0: 42, 1: 151, 2: None, 3: None,
+                                                                 4: None, 5: 542}
+    order_of_calls = [name for name, _ in run.workflows.asked]
+    last_judging = max(place for place, name in enumerate(order_of_calls)
+                       if name == "kick3d-contact-judge")
+    assert order_of_calls.count("kick3d-contact-judge") == 2
+    assert order_of_calls.index("contact-to-camera") > last_judging
+    assert sorted(inputs["frame"] for inputs in run.workflows.given("contact-to-camera")) == [42, 151, 542]
+    again = [inputs for inputs in run.workflows.given("kick3d-contact-goal")
+             if inputs["prompt"].endswith("A first answer was judged wrong: The chosen frame shows a cross.")]
+    assert sorted(inputs["frames"][0][0] // 100 for inputs in again) == [1, 2]
+    stored = json.loads((run.out / runner.CORRECTIONS_FILE).read_text())
+    assert {row["shot"]: row["outcome"] for row in stored["shots"]} == {
+        0: "kept", 1: "fixed", 2: "dropped", 5: "kept"}
+    assert [row["shot"] for row in stored["without_contact"]] == [3, 4]
+    assert len(run.events("contact_judged")) == 4
+    assert run.events("body3d")[-1]["verdict"] == "good"
+
+
+@pytest.mark.parametrize("chain_class", CHAINS)
+def test_without_an_answer_of_the_judge_the_contacts_stay(
+        tmp_path: Path, chain_class: type, monkeypatch: pytest.MonkeyPatch) -> None:
+    """The run goes on as without it."""
+    monkeypatch.setattr(JudgedWorkflows, "judge_fails", True)
+    run = run_chain(tmp_path / "run", chain_class, BOTH, monkeypatch)
+    last = {event["shot"]: event["frame"] for event in run.events("contact")}
+    assert (last[0], last[1], last[2]) == (42, 142, 242)
+
+
+def test_the_step_by_itself_gives_what_the_chain_finds(tmp_path: Path,
+                                                       monkeypatch: pytest.MonkeyPatch) -> None:
+    """`find_contacts`, as the eval calls it."""
+    (tmp_path / "out").mkdir()
+    workflows = JudgedWorkflows({})
+    workflows.events = runner.Events(tmp_path / "out")
+    shots = [[100 * shot, 100 * shot + 99, "cut"] for shot in range(6)]
+    found = runner.find_contacts(Path("video"), shots, 25, tmp_path / "out", BOTH,
+                                 workflows=workflows)
+    assert {shot: row["frame"] for shot, row in found.contacts.items()} == {
+        0: 42, 1: 151, 2: None, 3: None, 4: None, 5: 542}
+    assert [row["outcome"] for row in found.corrections] == ["kept", "fixed", "dropped", "kept"]
+    # the table over runs reads what was written
+    runs = contact_corrections.read_runs([tmp_path])
+    text = contact_corrections.table(runs)
+    assert "1 runs, 4 contacts judged, 2 called wrong" in text
+    assert "fixed | assist | video shot 1 | 142 -> 151 | A first answer was judged wrong" in text
