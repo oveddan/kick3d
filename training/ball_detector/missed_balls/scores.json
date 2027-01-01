@@ -1,7 +1,8 @@
 {
  "models": {
   "old": "3d-sports/kick-pose-v9-ball-2-rfdetr-small-t1",
-  "new": "3d-sports/kick-pose-v9-ball-3-rfdetr-small-t1"
+  "new": "3d-sports/kick-pose-v9-ball-3-rfdetr-small-t1",
+  "match": "3d-sports/kick-pose-v9-ball-match-2-1-rfdetr-small-t1"
  },
  "match_and_spare_apart": {
   "0.5": {
@@ -18,6 +19,11 @@
      "missed": 23,
      "false find": 2,
      "no match ball, silent": 38
+    },
+    "match": {
+     "found": 111,
+     "missed": 15,
+     "no match ball, silent": 38
     }
    },
    "before / pulisic live": {
@@ -30,6 +36,11 @@
      "found": 32,
      "took a spare": 6,
      "missed": 3
+    },
+    "match": {
+     "found": 32,
+     "took a spare": 7,
+     "missed": 2
     }
    },
    "before / pulisic side": {
@@ -42,6 +53,11 @@
      "found": 34,
      "missed": 1,
      "took a spare": 6
+    },
+    "match": {
+     "took a spare": 14,
+     "found": 26,
+     "missed": 1
     }
    },
    "before / pulisic front (never trained on)": {
@@ -53,6 +69,11 @@
     "new": {
      "found": 37,
      "missed": 4
+    },
+    "match": {
+     "found": 38,
+     "missed": 2,
+     "false find": 1
     }
    },
    "before / seriea at contact": {
@@ -60,6 +81,9 @@
      "found": 13
     },
     "new": {
+     "found": 13
+    },
+    "match": {
      "found": 13
     }
    },
@@ -69,6 +93,9 @@
     },
     "new": {
      "found": 6
+    },
+    "match": {
+     "found": 6
     }
    },
    "before / bellingham at contact": {
@@ -76,6 +103,9 @@
      "found": 9
     },
     "new": {
+     "found": 9
+    },
+    "match": {
      "found": 9
     }
    },
@@ -87,6 +117,10 @@
     "new": {
      "missed": 1,
      "found": 4
+    },
+    "match": {
+     "missed": 1,
+     "found": 4
     }
    },
    "before / ronaldo at contact": {
@@ -94,6 +128,9 @@
      "found": 1
     },
     "new": {
+     "found": 1
+    },
+    "match": {
      "found": 1
     }
    },
@@ -108,6 +145,12 @@
      "found": 8,
      "took a spare": 2,
      "missed": 1
+    },
+    "match": {
+     "no match ball, silent": 5,
+     "found": 8,
+     "missed": 3,
+     "no match ball, took a spare": 4
     }
    },
    "held out / ALL": {
@@ -125,6 +168,13 @@
      "took a spare": 4,
      "missed": 8,
      "no match ball, silent": 4
+    },
+    "match": {
+     "no match ball, silent": 16,
+     "found": 110,
+     "missed": 8,
+     "no match ball, took a spare": 21,
+     "took a spare": 2
     }
    },
    "held out / brazil": {
@@ -133,6 +183,10 @@
     },
     "new": {
      "found": 18
+    },
+    "match": {
+     "found": 17,
+     "missed": 1
     }
    },
    "held out / debruyne": {
@@ -143,6 +197,10 @@
     "new": {
      "found": 2,
      "missed": 3
+    },
+    "match": {
+     "found": 4,
+     "missed": 1
     }
    },
    "held out / everton": {
@@ -153,6 +211,10 @@
     "new": {
      "found": 7,
      "took a spare": 1
+    },
+    "match": {
+     "found": 7,
+     "took a spare": 1
     }
    },
    "held out / ipswich_chelsea": {
@@ -160,6 +222,9 @@
      "found": 5
     },
     "new": {
+     "found": 5
+    },
+    "match": {
      "found": 5
     }
    },
@@ -171,6 +236,10 @@
     "new": {
      "found": 5,
      "no match ball, silent": 1
+    },
+    "match": {
+     "found": 5,
+     "no match ball, silent": 1
     }
    },
    "held out / milan_como": {
@@ -179,6 +248,10 @@
     },
     "new": {
      "found": 11
+    },
+    "match": {
+     "found": 10,
+     "missed": 1
     }
    },
    "held out / milan_frosinone": {
@@ -191,6 +264,10 @@
      "found": 14,
      "no match ball, took a spare": 5,
      "no match ball, silent": 1
+    },
+    "match": {
+     "found": 14,
+     "no match ball, silent": 6
     }
    },
    "held out / modric": {
@@ -205,6 +282,10 @@
      "no match ball, took a spare": 2,
      "missed": 1,
      "no match ball, silent": 1
+    },
+    "match": {
+     "found": 12,
+     "no match ball, silent": 3
     }
    },
    "held out / pulisic": {
@@ -215,6 +296,12 @@
      "took a spare": 1
     },
     "new": {
+     "no match ball, took a spare": 6,
+     "found": 4,
+     "no match ball, silent": 1,
+     "took a spare": 1
+    },
+    "match": {
      "no match ball, took a spare": 6,
      "found": 4,
      "no match ball, silent": 1,
@@ -230,6 +317,10 @@
     "new": {
      "found": 12,
      "missed": 1
+    },
+    "match": {
+     "found": 12,
+     "missed": 1
     }
    },
    "held out / seriea": {
@@ -242,6 +333,11 @@
      "no match ball, took a spare": 11,
      "found": 11,
      "missed": 2
+    },
+    "match": {
+     "no match ball, took a spare": 11,
+     "found": 12,
+     "missed": 1
     }
    }
   },
@@ -259,6 +355,11 @@
      "missed": 19,
      "false find": 2,
      "no match ball, silent": 38
+    },
+    "match": {
+     "found": 115,
+     "no match ball, silent": 38,
+     "missed": 11
     }
    },
    "before / pulisic live": {
@@ -272,6 +373,11 @@
      "took a spare": 6,
      "false find": 1,
      "missed": 1
+    },
+    "match": {
+     "found": 32,
+     "took a spare": 7,
+     "missed": 2
     }
    },
    "before / pulisic side": {
@@ -282,6 +388,11 @@
     "new": {
      "found": 34,
      "took a spare": 7
+    },
+    "match": {
+     "took a spare": 14,
+     "found": 26,
+     "missed": 1
     }
    },
    "before / pulisic front (never trained on)": {
@@ -293,6 +404,11 @@
     "new": {
      "found": 38,
      "missed": 3
+    },
+    "match": {
+     "found": 38,
+     "missed": 2,
+     "false find": 1
     }
    },
    "before / seriea at contact": {
@@ -300,6 +416,9 @@
      "found": 13
     },
     "new": {
+     "found": 13
+    },
+    "match": {
      "found": 13
     }
    },
@@ -309,6 +428,9 @@
     },
     "new": {
      "found": 6
+    },
+    "match": {
+     "found": 6
     }
    },
    "before / bellingham at contact": {
@@ -316,6 +438,9 @@
      "found": 9
     },
     "new": {
+     "found": 9
+    },
+    "match": {
      "found": 9
     }
    },
@@ -326,6 +451,10 @@
     },
     "new": {
      "found": 5
+    },
+    "match": {
+     "missed": 1,
+     "found": 4
     }
    },
    "before / ronaldo at contact": {
@@ -333,6 +462,9 @@
      "found": 1
     },
     "new": {
+     "found": 1
+    },
+    "match": {
      "found": 1
     }
    },
@@ -348,6 +480,12 @@
      "found": 8,
      "took a spare": 2,
      "missed": 1
+    },
+    "match": {
+     "no match ball, silent": 3,
+     "found": 9,
+     "no match ball, took a spare": 6,
+     "missed": 2
     }
    },
    "held out / ALL": {
@@ -366,6 +504,13 @@
      "missed": 7,
      "no match ball, silent": 4,
      "false find": 1
+    },
+    "match": {
+     "no match ball, silent": 11,
+     "found": 112,
+     "no match ball, took a spare": 26,
+     "missed": 6,
+     "took a spare": 2
     }
    },
    "held out / brazil": {
@@ -374,6 +519,10 @@
     },
     "new": {
      "found": 18
+    },
+    "match": {
+     "found": 17,
+     "missed": 1
     }
    },
    "held out / debruyne": {
@@ -384,6 +533,10 @@
     "new": {
      "found": 2,
      "missed": 3
+    },
+    "match": {
+     "found": 4,
+     "missed": 1
     }
    },
    "held out / everton": {
@@ -394,6 +547,10 @@
     "new": {
      "found": 7,
      "took a spare": 1
+    },
+    "match": {
+     "found": 7,
+     "took a spare": 1
     }
    },
    "held out / ipswich_chelsea": {
@@ -401,6 +558,9 @@
      "found": 5
     },
     "new": {
+     "found": 5
+    },
+    "match": {
      "found": 5
     }
    },
@@ -412,6 +572,10 @@
     "new": {
      "found": 5,
      "no match ball, silent": 1
+    },
+    "match": {
+     "found": 5,
+     "no match ball, silent": 1
     }
    },
    "held out / milan_como": {
@@ -420,6 +584,10 @@
     },
     "new": {
      "found": 11
+    },
+    "match": {
+     "found": 10,
+     "missed": 1
     }
    },
    "held out / milan_frosinone": {
@@ -431,6 +599,11 @@
      "found": 14,
      "no match ball, took a spare": 5,
      "no match ball, silent": 1
+    },
+    "match": {
+     "found": 14,
+     "no match ball, took a spare": 3,
+     "no match ball, silent": 3
     }
    },
    "held out / modric": {
@@ -445,6 +618,10 @@
      "no match ball, took a spare": 2,
      "false find": 1,
      "no match ball, silent": 1
+    },
+    "match": {
+     "found": 12,
+     "no match ball, silent": 3
     }
    },
    "held out / pulisic": {
@@ -455,6 +632,12 @@
      "took a spare": 1
     },
     "new": {
+     "no match ball, took a spare": 6,
+     "found": 4,
+     "no match ball, silent": 1,
+     "took a spare": 1
+    },
+    "match": {
      "no match ball, took a spare": 6,
      "found": 4,
      "no match ball, silent": 1,
@@ -470,6 +653,10 @@
     "new": {
      "found": 12,
      "missed": 1
+    },
+    "match": {
+     "found": 12,
+     "missed": 1
     }
    },
    "held out / seriea": {
@@ -482,12 +669,150 @@
      "no match ball, took a spare": 11,
      "found": 11,
      "missed": 2
+    },
+    "match": {
+     "no match ball, took a spare": 11,
+     "found": 13
     }
    }
   }
  },
  "match_and_spare_as_judged": {
   "0.5": {
+   "before / yamal (never trained on)": {
+    "old": {
+     "found": 107,
+     "missed": 17,
+     "false find": 2,
+     "no match ball, silent": 37,
+     "no match ball, false find": 1
+    },
+    "new": {
+     "found": 101,
+     "missed": 23,
+     "false find": 2,
+     "no match ball, silent": 38
+    },
+    "match": {
+     "found": 111,
+     "missed": 15,
+     "no match ball, silent": 38
+    }
+   },
+   "before / pulisic live": {
+    "old": {
+     "found": 32,
+     "took a spare": 5,
+     "missed": 4
+    },
+    "new": {
+     "found": 32,
+     "took a spare": 6,
+     "missed": 3
+    },
+    "match": {
+     "found": 32,
+     "took a spare": 7,
+     "missed": 2
+    }
+   },
+   "before / pulisic side": {
+    "old": {
+     "no match ball, took a spare": 5,
+     "found": 24,
+     "took a spare": 11,
+     "missed": 1
+    },
+    "new": {
+     "no match ball, took a spare": 5,
+     "found": 29,
+     "missed": 1,
+     "took a spare": 6
+    },
+    "match": {
+     "no match ball, took a spare": 5,
+     "found": 24,
+     "took a spare": 11,
+     "missed": 1
+    }
+   },
+   "before / pulisic front (never trained on)": {
+    "old": {
+     "found": 36,
+     "no match ball, took a spare": 1,
+     "false find": 1,
+     "missed": 3
+    },
+    "new": {
+     "found": 36,
+     "no match ball, took a spare": 1,
+     "missed": 4
+    },
+    "match": {
+     "found": 37,
+     "no match ball, took a spare": 1,
+     "missed": 2,
+     "false find": 1
+    }
+   },
+   "before / seriea at contact": {
+    "old": {
+     "found": 13
+    },
+    "new": {
+     "found": 13
+    },
+    "match": {
+     "found": 13
+    }
+   },
+   "before / debruyne at contact": {
+    "old": {
+     "found": 6
+    },
+    "new": {
+     "found": 6
+    },
+    "match": {
+     "found": 6
+    }
+   },
+   "before / bellingham at contact": {
+    "old": {
+     "found": 9
+    },
+    "new": {
+     "found": 9
+    },
+    "match": {
+     "found": 9
+    }
+   },
+   "before / vinicius at contact": {
+    "old": {
+     "missed": 1,
+     "found": 4
+    },
+    "new": {
+     "missed": 1,
+     "found": 4
+    },
+    "match": {
+     "missed": 1,
+     "found": 4
+    }
+   },
+   "before / ronaldo at contact": {
+    "old": {
+     "found": 1
+    },
+    "new": {
+     "found": 1
+    },
+    "match": {
+     "found": 1
+    }
+   },
    "held out / bellingham": {
     "old": {
      "no match ball, silent": 5,
@@ -499,6 +824,12 @@
      "found": 12,
      "took a spare": 2,
      "missed": 1
+    },
+    "match": {
+     "no match ball, silent": 3,
+     "found": 10,
+     "missed": 5,
+     "no match ball, took a spare": 2
     }
    },
    "held out / ALL": {
@@ -517,6 +848,13 @@
      "took a spare": 4,
      "missed": 7,
      "no match ball, silent": 5
+    },
+    "match": {
+     "no match ball, silent": 14,
+     "found": 120,
+     "missed": 10,
+     "no match ball, took a spare": 14,
+     "took a spare": 2
     }
    },
    "held out / brazil": {
@@ -525,6 +863,10 @@
     },
     "new": {
      "found": 18
+    },
+    "match": {
+     "found": 17,
+     "missed": 1
     }
    },
    "held out / debruyne": {
@@ -535,6 +877,10 @@
     "new": {
      "found": 2,
      "missed": 3
+    },
+    "match": {
+     "found": 4,
+     "missed": 1
     }
    },
    "held out / everton": {
@@ -545,6 +891,10 @@
     "new": {
      "found": 7,
      "took a spare": 1
+    },
+    "match": {
+     "found": 7,
+     "took a spare": 1
     }
    },
    "held out / ipswich_chelsea": {
@@ -552,6 +902,9 @@
      "found": 5
     },
     "new": {
+     "found": 5
+    },
+    "match": {
      "found": 5
     }
    },
@@ -563,6 +916,10 @@
     "new": {
      "found": 5,
      "no match ball, silent": 1
+    },
+    "match": {
+     "found": 5,
+     "no match ball, silent": 1
     }
    },
    "held out / milan_como": {
@@ -571,6 +928,10 @@
     },
     "new": {
      "found": 11
+    },
+    "match": {
+     "found": 10,
+     "missed": 1
     }
    },
    "held out / milan_frosinone": {
@@ -583,6 +944,10 @@
      "found": 14,
      "no match ball, took a spare": 5,
      "no match ball, silent": 1
+    },
+    "match": {
+     "found": 14,
+     "no match ball, silent": 6
     }
    },
    "held out / modric": {
@@ -596,6 +961,11 @@
      "found": 11,
      "no match ball, took a spare": 2,
      "no match ball, silent": 2
+    },
+    "match": {
+     "found": 11,
+     "no match ball, silent": 3,
+     "no match ball, took a spare": 1
     }
    },
    "held out / pulisic": {
@@ -605,6 +975,11 @@
      "took a spare": 1
     },
     "new": {
+     "found": 13,
+     "no match ball, silent": 1,
+     "took a spare": 1
+    },
+    "match": {
      "found": 13,
      "no match ball, silent": 1,
      "took a spare": 1
@@ -619,6 +994,10 @@
     "new": {
      "found": 12,
      "missed": 1
+    },
+    "match": {
+     "found": 12,
+     "missed": 1
     }
    },
    "held out / seriea": {
@@ -631,10 +1010,147 @@
      "no match ball, took a spare": 11,
      "found": 11,
      "missed": 2
+    },
+    "match": {
+     "no match ball, took a spare": 11,
+     "found": 12,
+     "missed": 1
     }
    }
   },
   "0.3": {
+   "before / yamal (never trained on)": {
+    "old": {
+     "found": 113,
+     "false find": 3,
+     "no match ball, silent": 36,
+     "missed": 10,
+     "no match ball, false find": 2
+    },
+    "new": {
+     "found": 105,
+     "missed": 19,
+     "false find": 2,
+     "no match ball, silent": 38
+    },
+    "match": {
+     "found": 115,
+     "no match ball, silent": 38,
+     "missed": 11
+    }
+   },
+   "before / pulisic live": {
+    "old": {
+     "found": 33,
+     "took a spare": 5,
+     "missed": 3
+    },
+    "new": {
+     "found": 33,
+     "took a spare": 6,
+     "false find": 1,
+     "missed": 1
+    },
+    "match": {
+     "found": 32,
+     "took a spare": 7,
+     "missed": 2
+    }
+   },
+   "before / pulisic side": {
+    "old": {
+     "no match ball, took a spare": 5,
+     "found": 25,
+     "took a spare": 11
+    },
+    "new": {
+     "no match ball, took a spare": 5,
+     "found": 29,
+     "took a spare": 7
+    },
+    "match": {
+     "no match ball, took a spare": 5,
+     "found": 24,
+     "took a spare": 11,
+     "missed": 1
+    }
+   },
+   "before / pulisic front (never trained on)": {
+    "old": {
+     "found": 36,
+     "no match ball, took a spare": 1,
+     "false find": 1,
+     "missed": 3
+    },
+    "new": {
+     "found": 37,
+     "no match ball, took a spare": 1,
+     "missed": 3
+    },
+    "match": {
+     "found": 37,
+     "no match ball, took a spare": 1,
+     "missed": 2,
+     "false find": 1
+    }
+   },
+   "before / seriea at contact": {
+    "old": {
+     "found": 13
+    },
+    "new": {
+     "found": 13
+    },
+    "match": {
+     "found": 13
+    }
+   },
+   "before / debruyne at contact": {
+    "old": {
+     "found": 6
+    },
+    "new": {
+     "found": 6
+    },
+    "match": {
+     "found": 6
+    }
+   },
+   "before / bellingham at contact": {
+    "old": {
+     "found": 9
+    },
+    "new": {
+     "found": 9
+    },
+    "match": {
+     "found": 9
+    }
+   },
+   "before / vinicius at contact": {
+    "old": {
+     "missed": 1,
+     "found": 4
+    },
+    "new": {
+     "found": 5
+    },
+    "match": {
+     "missed": 1,
+     "found": 4
+    }
+   },
+   "before / ronaldo at contact": {
+    "old": {
+     "found": 1
+    },
+    "new": {
+     "found": 1
+    },
+    "match": {
+     "found": 1
+    }
+   },
    "held out / bellingham": {
     "old": {
      "no match ball, silent": 4,
@@ -647,6 +1163,12 @@
      "found": 12,
      "took a spare": 2,
      "missed": 1
+    },
+    "match": {
+     "no match ball, silent": 3,
+     "found": 13,
+     "no match ball, took a spare": 2,
+     "missed": 2
     }
    },
    "held out / ALL": {
@@ -666,6 +1188,13 @@
      "missed": 7,
      "no match ball, silent": 4,
      "no match ball, false find": 1
+    },
+    "match": {
+     "no match ball, silent": 11,
+     "found": 124,
+     "no match ball, took a spare": 17,
+     "missed": 6,
+     "took a spare": 2
     }
    },
    "held out / brazil": {
@@ -674,6 +1203,10 @@
     },
     "new": {
      "found": 18
+    },
+    "match": {
+     "found": 17,
+     "missed": 1
     }
    },
    "held out / debruyne": {
@@ -684,6 +1217,10 @@
     "new": {
      "found": 2,
      "missed": 3
+    },
+    "match": {
+     "found": 4,
+     "missed": 1
     }
    },
    "held out / everton": {
@@ -694,6 +1231,10 @@
     "new": {
      "found": 7,
      "took a spare": 1
+    },
+    "match": {
+     "found": 7,
+     "took a spare": 1
     }
    },
    "held out / ipswich_chelsea": {
@@ -701,6 +1242,9 @@
      "found": 5
     },
     "new": {
+     "found": 5
+    },
+    "match": {
      "found": 5
     }
    },
@@ -712,6 +1256,10 @@
     "new": {
      "found": 5,
      "no match ball, silent": 1
+    },
+    "match": {
+     "found": 5,
+     "no match ball, silent": 1
     }
    },
    "held out / milan_como": {
@@ -720,6 +1268,10 @@
     },
     "new": {
      "found": 11
+    },
+    "match": {
+     "found": 10,
+     "missed": 1
     }
    },
    "held out / milan_frosinone": {
@@ -731,6 +1283,11 @@
      "found": 14,
      "no match ball, took a spare": 5,
      "no match ball, silent": 1
+    },
+    "match": {
+     "found": 14,
+     "no match ball, took a spare": 3,
+     "no match ball, silent": 3
     }
    },
    "held out / modric": {
@@ -745,6 +1302,11 @@
      "no match ball, took a spare": 2,
      "no match ball, false find": 1,
      "no match ball, silent": 1
+    },
+    "match": {
+     "found": 11,
+     "no match ball, silent": 3,
+     "no match ball, took a spare": 1
     }
    },
    "held out / pulisic": {
@@ -754,6 +1316,11 @@
      "took a spare": 1
     },
     "new": {
+     "found": 13,
+     "no match ball, silent": 1,
+     "took a spare": 1
+    },
+    "match": {
      "found": 13,
      "no match ball, silent": 1,
      "took a spare": 1
@@ -768,6 +1335,10 @@
     "new": {
      "found": 12,
      "missed": 1
+    },
+    "match": {
+     "found": 12,
+     "missed": 1
     }
    },
    "held out / seriea": {
@@ -780,6 +1351,10 @@
      "no match ball, took a spare": 11,
      "found": 11,
      "missed": 2
+    },
+    "match": {
+     "no match ball, took a spare": 11,
+     "found": 13
     }
    }
   }
@@ -841,6 +1416,36 @@
      "match ball": 5,
      "spare ball": 6
     }
+   },
+   "match": {
+    "bellingham": {
+     "match ball": 7,
+     "nothing found": 2,
+     "spare ball": 1
+    },
+    "ALL": {
+     "match ball": 24,
+     "nothing found": 2,
+     "spare ball": 7
+    },
+    "everton": {
+     "spare ball": 1,
+     "match ball": 1
+    },
+    "milan_frosinone": {
+     "match ball": 4
+    },
+    "modric": {
+     "match ball": 1
+    },
+    "pulisic": {
+     "match ball": 2,
+     "spare ball": 3
+    },
+    "seriea": {
+     "match ball": 9,
+     "spare ball": 2
+    }
    }
   },
   "0.3": {
@@ -899,6 +1504,36 @@
     "seriea": {
      "match ball": 5,
      "spare ball": 6
+    }
+   },
+   "match": {
+    "bellingham": {
+     "match ball": 8,
+     "spare ball": 1,
+     "nothing found": 1
+    },
+    "ALL": {
+     "match ball": 25,
+     "spare ball": 7,
+     "nothing found": 1
+    },
+    "everton": {
+     "spare ball": 1,
+     "match ball": 1
+    },
+    "milan_frosinone": {
+     "match ball": 4
+    },
+    "modric": {
+     "match ball": 1
+    },
+    "pulisic": {
+     "match ball": 2,
+     "spare ball": 3
+    },
+    "seriea": {
+     "match ball": 9,
+     "spare ball": 2
     }
    }
   }
@@ -1095,6 +1730,82 @@
    "seriea_03708": "no match ball, took a spare",
    "seriea_03723__ball2": "no match ball, took a spare",
    "seriea_03726__ball2": "no match ball, took a spare"
+  },
+  "match": {
+   "yamal_1_+0": "missed",
+   "yamal_4_-12": "missed",
+   "yamal_4_-8": "missed",
+   "yamal_4_-6": "missed",
+   "yamal_4_-4": "missed",
+   "yamal_4_-2": "missed",
+   "yamal_4_+0": "missed",
+   "yamal_4_+20": "missed",
+   "yamal_5_+2": "missed",
+   "yamal_6_-8": "missed",
+   "yamal_6_+0": "missed",
+   "yamal_6_+6": "missed",
+   "yamal_7_+20": "missed",
+   "yamal_8_-2": "missed",
+   "yamal_9_+6": "missed",
+   "pulisic_test_live_-34": "took a spare",
+   "pulisic_test_live_-32": "took a spare",
+   "pulisic_test_live_-30": "took a spare",
+   "pulisic_test_live_-26": "took a spare",
+   "pulisic_test_live_-24": "took a spare",
+   "pulisic_test_live_-20": "took a spare",
+   "pulisic_test_live_-10": "took a spare",
+   "pulisic_test_live_+0": "missed",
+   "pulisic_test_live_+36": "missed",
+   "pulisic_test_side_-40": "took a spare",
+   "pulisic_test_side_-38": "took a spare",
+   "pulisic_test_side_-36": "took a spare",
+   "pulisic_test_side_-26": "took a spare",
+   "pulisic_test_side_-24": "took a spare",
+   "pulisic_test_side_-8": "took a spare",
+   "pulisic_test_side_-4": "took a spare",
+   "pulisic_test_side_+2": "missed",
+   "pulisic_test_side_+10": "took a spare",
+   "pulisic_test_side_+12": "took a spare",
+   "pulisic_test_side_+20": "took a spare",
+   "pulisic_test_side_+26": "took a spare",
+   "pulisic_test_side_+28": "took a spare",
+   "pulisic_test_side_+30": "took a spare",
+   "pulisic_test_side_+36": "took a spare",
+   "pulisic_test_front_+26": "missed",
+   "pulisic_test_front_+28": "missed",
+   "pulisic_test_front_+30": "false find",
+   "pfof_0_00331": "missed",
+   "bellingham_00834__ball3": "missed",
+   "bellingham_00855__ball2": "no match ball, took a spare",
+   "bellingham_00860__ball2": "missed",
+   "bellingham_00860__ball3": "no match ball, took a spare",
+   "bellingham_00875__ball3": "no match ball, took a spare",
+   "bellingham_00884__ball3": "no match ball, took a spare",
+   "bellingham_00956__ball2": "missed",
+   "brazil_00336": "missed",
+   "debruyne_01187": "missed",
+   "everton_01075": "took a spare",
+   "milan_como_03548": "missed",
+   "pulisic_00149": "no match ball, took a spare",
+   "pulisic_00161": "no match ball, took a spare",
+   "pulisic_03079": "no match ball, took a spare",
+   "pulisic_03087": "took a spare",
+   "pulisic_03278": "no match ball, took a spare",
+   "pulisic_03293": "no match ball, took a spare",
+   "pulisic_03326": "no match ball, took a spare",
+   "salah_02502": "missed",
+   "seriea_00372": "no match ball, took a spare",
+   "seriea_00380": "no match ball, took a spare",
+   "seriea_00383": "no match ball, took a spare",
+   "seriea_00386": "no match ball, took a spare",
+   "seriea_00386__ball2": "missed",
+   "seriea_00391": "no match ball, took a spare",
+   "seriea_00400": "no match ball, took a spare",
+   "seriea_00403": "no match ball, took a spare",
+   "seriea_03446__ball2": "no match ball, took a spare",
+   "seriea_03708": "no match ball, took a spare",
+   "seriea_03723__ball2": "no match ball, took a spare",
+   "seriea_03726__ball2": "no match ball, took a spare"
   }
  },
  "tables": {
@@ -1112,6 +1823,14 @@
      "found": 99,
      "wrong": 4,
      "missed": 61,
+     "wrong, ball-like": 0,
+     "rightly silent": 0,
+     "false alarm": 0
+    },
+    "match": {
+     "found": 108,
+     "missed": 53,
+     "wrong": 3,
      "wrong, ball-like": 0,
      "rightly silent": 0,
      "false alarm": 0
@@ -1133,6 +1852,14 @@
      "wrong, ball-like": 0,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "match": {
+     "found": 32,
+     "wrong": 7,
+     "missed": 2,
+     "wrong, ball-like": 0,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "before / pulisic side": {
@@ -1148,6 +1875,14 @@
      "found": 34,
      "missed": 1,
      "wrong": 6,
+     "wrong, ball-like": 0,
+     "rightly silent": 0,
+     "false alarm": 0
+    },
+    "match": {
+     "wrong": 14,
+     "found": 26,
+     "missed": 1,
      "wrong, ball-like": 0,
      "rightly silent": 0,
      "false alarm": 0
@@ -1169,6 +1904,14 @@
      "wrong": 0,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "match": {
+     "found": 38,
+     "missed": 2,
+     "wrong": 1,
+     "wrong, ball-like": 0,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "before / seriea at contact": {
@@ -1181,6 +1924,14 @@
      "false alarm": 0
     },
     "new": {
+     "found": 13,
+     "wrong, ball-like": 0,
+     "missed": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
+    },
+    "match": {
      "found": 13,
      "wrong, ball-like": 0,
      "missed": 0,
@@ -1205,6 +1956,14 @@
      "wrong": 0,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "match": {
+     "found": 6,
+     "wrong, ball-like": 0,
+     "missed": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "before / bellingham at contact": {
@@ -1217,6 +1976,14 @@
      "false alarm": 0
     },
     "new": {
+     "found": 9,
+     "wrong, ball-like": 0,
+     "missed": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
+    },
+    "match": {
      "found": 9,
      "wrong, ball-like": 0,
      "missed": 0,
@@ -1241,6 +2008,14 @@
      "wrong": 0,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "match": {
+     "missed": 1,
+     "found": 4,
+     "wrong, ball-like": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "before / ronaldo at contact": {
@@ -1253,6 +2028,14 @@
      "false alarm": 0
     },
     "new": {
+     "found": 1,
+     "wrong, ball-like": 0,
+     "missed": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
+    },
+    "match": {
      "found": 1,
      "wrong, ball-like": 0,
      "missed": 0,
@@ -1277,6 +2060,14 @@
      "wrong, ball-like": 0,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "match": {
+     "missed": 15,
+     "found": 12,
+     "wrong, ball-like": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "held out / ALL": {
@@ -1294,6 +2085,14 @@
      "wrong": 1,
      "wrong, ball-like": 1,
      "rightly silent": 3,
+     "false alarm": 0
+    },
+    "match": {
+     "missed": 31,
+     "found": 135,
+     "wrong, ball-like": 1,
+     "rightly silent": 3,
+     "wrong": 1,
      "false alarm": 0
     }
    },
@@ -1313,6 +2112,14 @@
      "wrong, ball-like": 1,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "match": {
+     "missed": 17,
+     "found": 46,
+     "wrong, ball-like": 1,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "held out / brazil": {
@@ -1328,6 +2135,14 @@
      "found": 18,
      "wrong, ball-like": 0,
      "missed": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
+    },
+    "match": {
+     "found": 17,
+     "missed": 1,
+     "wrong, ball-like": 0,
      "wrong": 0,
      "rightly silent": 0,
      "false alarm": 0
@@ -1349,6 +2164,14 @@
      "wrong": 0,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "match": {
+     "found": 4,
+     "missed": 1,
+     "wrong, ball-like": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "held out / everton": {
@@ -1361,6 +2184,14 @@
      "false alarm": 0
     },
     "new": {
+     "found": 7,
+     "wrong, ball-like": 1,
+     "missed": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
+    },
+    "match": {
      "found": 7,
      "wrong, ball-like": 1,
      "missed": 0,
@@ -1385,6 +2216,14 @@
      "wrong": 0,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "match": {
+     "found": 5,
+     "wrong, ball-like": 0,
+     "missed": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "held out / ipswich_chelsea_2": {
@@ -1397,6 +2236,14 @@
      "false alarm": 0
     },
     "new": {
+     "found": 5,
+     "rightly silent": 1,
+     "wrong, ball-like": 0,
+     "missed": 0,
+     "wrong": 0,
+     "false alarm": 0
+    },
+    "match": {
      "found": 5,
      "rightly silent": 1,
      "wrong, ball-like": 0,
@@ -1421,6 +2268,14 @@
      "wrong": 0,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "match": {
+     "found": 10,
+     "missed": 1,
+     "wrong, ball-like": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "held out / milan_frosinone": {
@@ -1437,6 +2292,14 @@
      "missed": 1,
      "wrong, ball-like": 0,
      "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
+    },
+    "match": {
+     "found": 14,
+     "missed": 7,
+     "wrong": 1,
+     "wrong, ball-like": 0,
      "rightly silent": 0,
      "false alarm": 0
     }
@@ -1457,6 +2320,14 @@
      "wrong, ball-like": 0,
      "wrong": 0,
      "false alarm": 0
+    },
+    "match": {
+     "found": 12,
+     "missed": 2,
+     "rightly silent": 1,
+     "wrong, ball-like": 0,
+     "wrong": 0,
+     "false alarm": 0
     }
    },
    "held out / pulisic": {
@@ -1469,6 +2340,14 @@
      "false alarm": 0
     },
     "new": {
+     "found": 14,
+     "rightly silent": 1,
+     "missed": 1,
+     "wrong, ball-like": 0,
+     "wrong": 0,
+     "false alarm": 0
+    },
+    "match": {
      "found": 14,
      "rightly silent": 1,
      "missed": 1,
@@ -1493,6 +2372,14 @@
      "wrong": 0,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "match": {
+     "found": 12,
+     "missed": 1,
+     "wrong, ball-like": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "held out / seriea": {
@@ -1507,6 +2394,14 @@
     "new": {
      "found": 22,
      "missed": 3,
+     "wrong, ball-like": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
+    },
+    "match": {
+     "found": 23,
+     "missed": 2,
      "wrong, ball-like": 0,
      "wrong": 0,
      "rightly silent": 0,
@@ -1531,6 +2426,14 @@
      "wrong, ball-like": 0,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "match": {
+     "found": 111,
+     "wrong": 4,
+     "missed": 49,
+     "wrong, ball-like": 0,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "before / pulisic live": {
@@ -1546,6 +2449,14 @@
      "found": 33,
      "wrong": 7,
      "missed": 1,
+     "wrong, ball-like": 0,
+     "rightly silent": 0,
+     "false alarm": 0
+    },
+    "match": {
+     "found": 32,
+     "wrong": 7,
+     "missed": 2,
      "wrong, ball-like": 0,
      "rightly silent": 0,
      "false alarm": 0
@@ -1567,6 +2478,14 @@
      "missed": 0,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "match": {
+     "wrong": 14,
+     "found": 26,
+     "missed": 1,
+     "wrong, ball-like": 0,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "before / pulisic front (never trained on)": {
@@ -1585,6 +2504,14 @@
      "wrong": 0,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "match": {
+     "found": 38,
+     "missed": 2,
+     "wrong": 1,
+     "wrong, ball-like": 0,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "before / seriea at contact": {
@@ -1597,6 +2524,14 @@
      "false alarm": 0
     },
     "new": {
+     "found": 13,
+     "wrong, ball-like": 0,
+     "missed": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
+    },
+    "match": {
      "found": 13,
      "wrong, ball-like": 0,
      "missed": 0,
@@ -1621,6 +2556,14 @@
      "wrong": 0,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "match": {
+     "found": 6,
+     "wrong, ball-like": 0,
+     "missed": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "before / bellingham at contact": {
@@ -1633,6 +2576,14 @@
      "false alarm": 0
     },
     "new": {
+     "found": 9,
+     "wrong, ball-like": 0,
+     "missed": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
+    },
+    "match": {
      "found": 9,
      "wrong, ball-like": 0,
      "missed": 0,
@@ -1657,6 +2608,14 @@
      "wrong": 0,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "match": {
+     "missed": 1,
+     "found": 4,
+     "wrong, ball-like": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "before / ronaldo at contact": {
@@ -1669,6 +2628,14 @@
      "false alarm": 0
     },
     "new": {
+     "found": 1,
+     "wrong, ball-like": 0,
+     "missed": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
+    },
+    "match": {
      "found": 1,
      "wrong, ball-like": 0,
      "missed": 0,
@@ -1693,6 +2660,14 @@
      "wrong, ball-like": 0,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "match": {
+     "missed": 12,
+     "found": 15,
+     "wrong, ball-like": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "held out / ALL": {
@@ -1710,6 +2685,14 @@
      "wrong": 1,
      "wrong, ball-like": 2,
      "rightly silent": 3,
+     "false alarm": 0
+    },
+    "match": {
+     "missed": 24,
+     "found": 142,
+     "wrong, ball-like": 1,
+     "rightly silent": 3,
+     "wrong": 1,
      "false alarm": 0
     }
    },
@@ -1729,6 +2712,14 @@
      "wrong, ball-like": 2,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "match": {
+     "missed": 13,
+     "found": 50,
+     "wrong, ball-like": 1,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "held out / brazil": {
@@ -1744,6 +2735,14 @@
      "found": 18,
      "wrong, ball-like": 0,
      "missed": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
+    },
+    "match": {
+     "found": 17,
+     "missed": 1,
+     "wrong, ball-like": 0,
      "wrong": 0,
      "rightly silent": 0,
      "false alarm": 0
@@ -1765,6 +2764,14 @@
      "wrong": 0,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "match": {
+     "found": 4,
+     "missed": 1,
+     "wrong, ball-like": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "held out / everton": {
@@ -1777,6 +2784,14 @@
      "false alarm": 0
     },
     "new": {
+     "found": 7,
+     "wrong, ball-like": 1,
+     "missed": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
+    },
+    "match": {
      "found": 7,
      "wrong, ball-like": 1,
      "missed": 0,
@@ -1801,6 +2816,14 @@
      "wrong": 0,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "match": {
+     "found": 5,
+     "wrong, ball-like": 0,
+     "missed": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "held out / ipswich_chelsea_2": {
@@ -1813,6 +2836,14 @@
      "false alarm": 0
     },
     "new": {
+     "found": 5,
+     "rightly silent": 1,
+     "wrong, ball-like": 0,
+     "missed": 0,
+     "wrong": 0,
+     "false alarm": 0
+    },
+    "match": {
      "found": 5,
      "rightly silent": 1,
      "wrong, ball-like": 0,
@@ -1837,6 +2868,14 @@
      "wrong": 0,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "match": {
+     "found": 10,
+     "missed": 1,
+     "wrong, ball-like": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "held out / milan_frosinone": {
@@ -1853,6 +2892,14 @@
      "missed": 1,
      "wrong, ball-like": 0,
      "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
+    },
+    "match": {
+     "found": 17,
+     "wrong": 1,
+     "missed": 4,
+     "wrong, ball-like": 0,
      "rightly silent": 0,
      "false alarm": 0
     }
@@ -1873,6 +2920,14 @@
      "missed": 0,
      "wrong": 0,
      "false alarm": 0
+    },
+    "match": {
+     "found": 12,
+     "missed": 2,
+     "rightly silent": 1,
+     "wrong, ball-like": 0,
+     "wrong": 0,
+     "false alarm": 0
     }
    },
    "held out / pulisic": {
@@ -1885,6 +2940,14 @@
      "false alarm": 0
     },
     "new": {
+     "found": 14,
+     "rightly silent": 1,
+     "missed": 1,
+     "wrong, ball-like": 0,
+     "wrong": 0,
+     "false alarm": 0
+    },
+    "match": {
      "found": 14,
      "rightly silent": 1,
      "missed": 1,
@@ -1909,6 +2972,14 @@
      "wrong": 0,
      "rightly silent": 0,
      "false alarm": 0
+    },
+    "match": {
+     "found": 12,
+     "missed": 1,
+     "wrong, ball-like": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
     }
    },
    "held out / seriea": {
@@ -1923,6 +2994,14 @@
     "new": {
      "found": 23,
      "missed": 2,
+     "wrong, ball-like": 0,
+     "wrong": 0,
+     "rightly silent": 0,
+     "false alarm": 0
+    },
+    "match": {
+     "found": 24,
+     "missed": 1,
      "wrong, ball-like": 0,
      "wrong": 0,
      "rightly silent": 0,
@@ -2159,6 +3238,125 @@
    "yamal_8_-14",
    "yamal_8_-16",
    "yamal_8_-18",
+   "yamal_8_-2",
+   "yamal_9_+10",
+   "yamal_9_+12",
+   "yamal_9_+14",
+   "yamal_9_+16",
+   "yamal_9_+20",
+   "yamal_9_+6",
+   "yamal_9_+8"
+  ],
+  "match": [
+   "bellingham_00824",
+   "bellingham_00824__ball3",
+   "bellingham_00834",
+   "bellingham_00834__ball2",
+   "bellingham_00834__ball3",
+   "bellingham_00855",
+   "bellingham_00860",
+   "bellingham_00860__ball2",
+   "bellingham_00875__ball2",
+   "bellingham_00884",
+   "bellingham_00953__ball2",
+   "bellingham_00956",
+   "bellingham_00956__ball2",
+   "bellingham_00959",
+   "bellingham_00966",
+   "brazil_00336",
+   "debruyne_01187",
+   "everton_01075",
+   "milan_como_03548",
+   "milan_frosinone_03780__ball2",
+   "milan_frosinone_03780__ball3",
+   "milan_frosinone_03792__ball2",
+   "milan_frosinone_03792__ball3",
+   "milan_frosinone_03804__ball2",
+   "milan_frosinone_03804__ball3",
+   "milan_frosinone_03816__ball2",
+   "milan_frosinone_03816__ball3",
+   "modric_02045",
+   "modric_02049__ball2",
+   "pfof_0_00331",
+   "pulisic_03087",
+   "pulisic_test_front_+26",
+   "pulisic_test_front_+28",
+   "pulisic_test_front_+30",
+   "pulisic_test_live_+0",
+   "pulisic_test_live_+36",
+   "pulisic_test_live_-10",
+   "pulisic_test_live_-20",
+   "pulisic_test_live_-24",
+   "pulisic_test_live_-26",
+   "pulisic_test_live_-30",
+   "pulisic_test_live_-32",
+   "pulisic_test_live_-34",
+   "pulisic_test_side_+10",
+   "pulisic_test_side_+12",
+   "pulisic_test_side_+2",
+   "pulisic_test_side_+20",
+   "pulisic_test_side_+26",
+   "pulisic_test_side_+28",
+   "pulisic_test_side_+30",
+   "pulisic_test_side_+36",
+   "pulisic_test_side_-24",
+   "pulisic_test_side_-26",
+   "pulisic_test_side_-36",
+   "pulisic_test_side_-38",
+   "pulisic_test_side_-4",
+   "pulisic_test_side_-40",
+   "pulisic_test_side_-8",
+   "salah_02502",
+   "seriea_00386__ball2",
+   "seriea_03446__ball3",
+   "yamal_10_+0",
+   "yamal_10_+12",
+   "yamal_10_+16",
+   "yamal_10_+18",
+   "yamal_10_+2",
+   "yamal_10_+4",
+   "yamal_10_+6",
+   "yamal_10_-10",
+   "yamal_10_-12",
+   "yamal_10_-14",
+   "yamal_10_-16",
+   "yamal_10_-18",
+   "yamal_10_-2",
+   "yamal_10_-20",
+   "yamal_10_-4",
+   "yamal_10_-6",
+   "yamal_10_-8",
+   "yamal_1_+0",
+   "yamal_2_+0",
+   "yamal_3_+16",
+   "yamal_4_+0",
+   "yamal_4_+20",
+   "yamal_4_-12",
+   "yamal_4_-2",
+   "yamal_4_-4",
+   "yamal_4_-6",
+   "yamal_4_-8",
+   "yamal_5_+18",
+   "yamal_5_+2",
+   "yamal_5_+20",
+   "yamal_6_+0",
+   "yamal_6_+10",
+   "yamal_6_+12",
+   "yamal_6_+14",
+   "yamal_6_+18",
+   "yamal_6_+20",
+   "yamal_6_+6",
+   "yamal_6_+8",
+   "yamal_6_-10",
+   "yamal_6_-12",
+   "yamal_6_-14",
+   "yamal_6_-16",
+   "yamal_6_-18",
+   "yamal_6_-20",
+   "yamal_6_-4",
+   "yamal_6_-6",
+   "yamal_6_-8",
+   "yamal_7_+20",
    "yamal_8_-2",
    "yamal_9_+10",
    "yamal_9_+12",
