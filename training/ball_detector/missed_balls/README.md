@@ -129,8 +129,8 @@ Videos, stored runs and the pictures cut from them are not in git; everything ma
 4. `score_round.py` (the same Python) writes `scores.json`. It asks a model only for answers not in `work/answers`.
 5. `judge.py calibrate`, `run`, `report`.
 
-`propose.py`, `roboflow_round.py`, `match_round.py`, `score_round.py` and `judge.py` make paid calls; `judge.py report` does not. `guard.py` keeps the
-never-trained-on clips out. `label_record.json` says where every box came from. The uploaded pictures carry the tag
+`propose.py`, `roboflow_round.py`, `match_round.py`, `score_round.py` and `judge.py` make paid calls; `judge.py report` does
+not. `guard.py` keeps the never-trained-on clips out. `label_record.json` says where every box came from. The uploaded pictures carry the tag
 `missed-balls-2026-12-30` on Roboflow.
 
 Tests: `python -m pytest .`
