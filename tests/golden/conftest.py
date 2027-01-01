@@ -8,7 +8,34 @@ import pytest
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import closed_network  # noqa: E402
+import codec  # noqa: E402
 import names  # noqa: E402
+
+# Recordings that only the kind of machine they were made on answers alike, even with the allowance in codec.py. They
+# still run elsewhere, and a difference is reported as expected (xfail), with the reason.
+HASHED = "the recording is a hash, which one different last bit changes"
+ROUNDED = "a number right between two roundings falls on the other side"
+DIFFERENT_ELSEWHERE = {
+    "laptop.pictures_by_number-usual": HASHED, "laptop.pictures_by_number-small": HASHED, "laptop.pictures_by_number-large": HASHED,
+    "missing_number.motion_numbers": HASHED,
+    "missing_number.motion_stages-vinicius/pixel": HASHED, "missing_number.motion_stages-vinicius/confidence": HASHED,
+    "missing_number.motion_stages-vinicius/camera": HASHED, "missing_number.motion_stages-debruyne/pixel": HASHED,
+    "missing_number.motion_stages-debruyne/confidence": HASHED, "missing_number.motion_stages-debruyne/camera": HASHED,
+    "track.ball_track-strict": ROUNDED, "track.ball_track-loose": ROUNDED,
+    "body3d.person": "two choices that are equally good to the last bits are taken in the other order",
+    "contact.tile_found_in_frame": "OpenCV scales a picture slightly differently on other processors",
+    "passer.ball_after_the_shot": "a search for the best flight stops a hundred-thousandth away",
+}
+
+
+def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
+    """Marks the recordings of DIFFERENT_ELSEWHERE, except on the kind of machine they were made on."""
+    if codec.IS_RECORDING_MACHINE:
+        return
+    for item in items:
+        case = item.name.partition("[")[2].rstrip("]")
+        if case in DIFFERENT_ELSEWHERE:
+            item.add_marker(pytest.mark.xfail(reason=DIFFERENT_ELSEWHERE[case], raises=AssertionError, strict=False))
 
 
 def pytest_configure(config: pytest.Config) -> None:

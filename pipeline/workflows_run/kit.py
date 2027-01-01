@@ -33,8 +33,8 @@ WORKERS = max(FEWEST_WORKERS,
               min(MOST_WORKERS, (os.cpu_count() or CORES_IF_UNKNOWN) - CORES_LEFT_FREE))
 OPENCV_THREADS = 2  # in this process, beside the workers
 
-# This run's own ViTPose, in the Python environment that has the model.
-POSE_PROGRAM = [str(ROOT / "vitpose/.venv/bin/python"), "-B",
+# This run's own ViTPose, a process of its own.
+POSE_PROGRAM = [str(ROOT / "workflow/.venv/bin/python"), "-B",
                 str(ROOT / "workflows_run/pose_server.py")]
 SAYS_IT_IS_READY = "ready on port "
 MOST_SECONDS_TO_LOAD_POSES = 60

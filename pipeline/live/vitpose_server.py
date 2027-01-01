@@ -1,6 +1,6 @@
-"""ViTPose+ huge as a small service on this machine, for step 5. It has its own Python environment, so the pipeline asks it over http.
+"""ViTPose+ huge as a small service on this machine, for step 5. It is a program of its own, loaded once, and the pipeline asks it over http.
 
-    pipeline/vitpose/.venv/bin/python -B pipeline/live/vitpose_server.py [--port 8782]        from the project folder; start it before the demo, stop it with Ctrl-C
+    pipeline/workflow/.venv/bin/python -B pipeline/live/vitpose_server.py [--port 8782] [--host 127.0.0.1]        from the project folder; start it before the demo, stop it with Ctrl-C
 
 GET /   -> {"ready": true, "model", "device", "load_seconds", "toes": true if it can also find toes}
 POST /  {"items": [{"image": base64 png or jpg, "box": [x0, y0, x1, y1]}, ...]}
@@ -189,11 +189,12 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--port", type=int, default=8782)
-    port = ap.parse_args().port
-    server = ThreadingHTTPServer(("127.0.0.1", port), BaseHTTPRequestHandler)      # takes the port first: a second copy stops here, before loading
+    ap.add_argument("--host", default="127.0.0.1", help="0.0.0.0 in a container, so that its port can be published")
+    port, host = ap.parse_args().port, ap.parse_args().host
+    server = ThreadingHTTPServer((host, port), BaseHTTPRequestHandler)      # takes the port first: a second copy stops here, before loading
     Handler.pose = Pose()
     server.RequestHandlerClass = Handler
-    print("%s ready on http://127.0.0.1:%d (%s), loaded in %.1f s, process %d" % (NAME, port, DEVICE, Handler.pose.load_seconds, os.getpid()), flush=True)
+    print("%s ready on http://%s:%d (%s), loaded in %.1f s, process %d" % (NAME, host, port, DEVICE, Handler.pose.load_seconds, os.getpid()), flush=True)
     print(Handler.pose.no_toes or "toes: %s" % TOES_NAME, flush=True)
     try:
         server.serve_forever()

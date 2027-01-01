@@ -12,7 +12,7 @@ Exit status: 0 if everything needed is there, 1 if something is missing.
      "items": [{"name", "kind", "needed": bool, "ok": bool, "detail": what was found, "fix": what to do, or null}, ...]}
 `ready` is true when `missing` is empty: the items that are needed and not ok. Kinds and names:
     program       uv, node                           not needed for a run, only for the setup
-    environment   workflow, vitpose
+    environment   workflow
     page          page-build
     weights       pnlcalib, vitpose, vitpose-toes    compared by size; --checksums reads them whole
     service       key-helper, pose-service
@@ -40,7 +40,7 @@ KINDS = ("program", "environment", "page", "weights", "service")
 SECONDS_FOR_AN_ENVIRONMENT = 180  # the first import after an installation is slow
 SECONDS_FOR_A_SERVICE = 5
 START_HELPER = "start it in a terminal of its own: python3 -I -B tools/keyhelper/keyhelper.py --only roboflow (keys: tools/keyhelper/README.md)"
-START_POSES = "start it in a terminal of its own: pipeline/vitpose/.venv/bin/python -B pipeline/live/vitpose_server.py"
+START_POSES = "start it in a terminal of its own: pipeline/workflow/.venv/bin/python -B pipeline/live/vitpose_server.py"
 
 # Run by the environment's own Python: names what it lacks and the device that PyTorch will use
 LOOK_INSIDE = """
@@ -77,22 +77,23 @@ def check_programs() -> list[Item]:
             Item("node", "program", False, has_node, about_node, None if has_node else parts.GET_NODE)]
 
 
-def check_environment(environment: parts.Environment) -> Item:
+def check_environment() -> Item:
     def item(ok: bool, detail: str) -> Item:
-        return Item(environment.name, "environment", True, ok, detail, None if ok else parts.SETUP + " --no-weights")
+        return Item("workflow", "environment", True, ok, "%s/.venv %s" % (parts.ENVIRONMENT_FOLDER, detail), None if ok else parts.SETUP + " --no-weights")
 
-    if not environment.python.exists():
-        return item(False, "%s/.venv is not there (%s)" % (environment.folder, environment.purpose))
-    modules = json.dumps([environment.modules, parts.LARGE_MODULES[environment.name]])
+    python_program = parts.PROJECT / parts.ENVIRONMENT_PYTHON
+    if not python_program.exists():
+        return item(False, "is not there")
+    modules = json.dumps([parts.MODULES, parts.LARGE_MODULES])
     try:
-        told = subprocess.run([str(environment.python), "-B", "-c", LOOK_INSIDE, modules], cwd=parts.PROJECT,
+        told = subprocess.run([str(python_program), "-B", "-c", LOOK_INSIDE, modules], cwd=parts.PROJECT,
                               stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=SECONDS_FOR_AN_ENVIRONMENT)
         python, device, missing = json.loads(told.stdout.splitlines()[-1])
     except (OSError, ValueError, IndexError, subprocess.TimeoutExpired) as error:
-        return item(False, "%s/.venv does not work (%s)" % (environment.folder, type(error).__name__))
+        return item(False, "does not work (%s)" % type(error).__name__)
     if missing:
-        return item(False, "%s/.venv lacks %s" % (environment.folder, ", ".join(missing)))
-    return item(True, "%s/.venv, Python %s, PyTorch on %s" % (environment.folder, python, device))
+        return item(False, "lacks %s" % ", ".join(missing))
+    return item(True, "has Python %s, PyTorch on %s" % (python, device))
 
 
 def check_page() -> Item:
@@ -155,7 +156,7 @@ def check_all(kinds: list[str], with_checksums: bool) -> list[Item]:
     if "program" in kinds:
         items += check_programs()
     if "environment" in kinds:
-        items += [check_environment(environment) for environment in parts.ENVIRONMENTS]
+        items.append(check_environment())
     if "page" in kinds:
         items.append(check_page())
     if "weights" in kinds:

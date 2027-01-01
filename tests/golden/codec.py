@@ -7,6 +7,8 @@ A NamedTuple is written as the plain tuple it is, so that turning a tuple into o
 """
 import json
 import math
+import platform
+import sys
 from collections.abc import Callable
 from typing import Any
 
@@ -253,10 +255,19 @@ def through_text(written: Written) -> Written:
     return json.loads(json.dumps(written))
 
 
+# The recordings were made on a Mac with Apple silicon, and the last bits of a sum depend on the processor and on
+# numpy's arithmetic library. Only there are numbers compared to the last bit; elsewhere up to this much, relative.
+IS_RECORDING_MACHINE = sys.platform == "darwin" and platform.machine() == "arm64"
+SAME_NUMBER_ELSEWHERE = 1e-6
+
+
 def _is_same_value(got: Written, wanted: Written) -> bool:
     """Same type and value; two missing numbers (NaN) are the same."""
     if type(got) is not type(wanted):
         return False
+    if isinstance(got, float) and not IS_RECORDING_MACHINE:
+        if math.isclose(got, wanted, rel_tol=SAME_NUMBER_ELSEWHERE, abs_tol=SAME_NUMBER_ELSEWHERE):
+            return True
     both_missing = isinstance(got, float) and math.isnan(got) and math.isnan(wanted)
     return both_missing or got == wanted
 

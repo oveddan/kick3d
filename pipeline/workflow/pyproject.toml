@@ -1,11 +1,13 @@
-# The environment of the pipeline, the page server and the tests: pipeline/workflow/.venv
-# Install it with tools/setup/setup.py, or by hand: uv sync --frozen --project pipeline/workflow
+# The one environment of a run: the pipeline, the pose service (ViTPose), the page server and the tests. pipeline/workflow/.venv
+# The same list and lock file for a Mac, for Linux and for Docker.
+# Install it with tools/setup/setup.py, or by hand: uv sync --frozen --project pipeline/workflow --extra gpu
 [project]
 name = "kick3d-workflow"
 version = "0"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "av",
+    "huggingface-hub",
     "inference==1.10.2",
     "inference-sdk==1.10.2",
     "matplotlib",
@@ -15,9 +17,11 @@ dependencies = [
     "pyyaml",
     "requests",
     "roboflow-workflows==0.7.0",
+    "safetensors",
     "scipy",
     "supervision",
     "torch",
+    "transformers",
 ]
 
 # Which build of PyTorch: exactly one of the two. tools/setup/setup.py picks it.

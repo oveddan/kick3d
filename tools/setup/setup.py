@@ -5,11 +5,12 @@
     python3 tools/setup/setup.py --no-weights     # enough for the tests and the page
 
 1. checks that uv and Node are there (it installs neither)
-2. makes the two Python environments, pipeline/workflow/.venv and pipeline/vitpose/.venv, from their lock files
+2. makes the Python environment pipeline/workflow/.venv from its lock file, pipeline/workflow/uv.lock
 3. installs the web page's packages and builds the page
 4. downloads the model weights and checks each file's SHA-256
 
-Nothing is installed outside this folder, except in uv's and npm's own caches. Then: python3 tools/setup/check.py
+The same command for a Mac, for Linux and inside the Docker image. Nothing is installed outside this folder, except in uv's and npm's
+own caches. Then: python3 tools/setup/check.py
 """
 from __future__ import annotations
 
@@ -50,14 +51,14 @@ def node_version() -> tuple[int, int] | None:
     return (int(found.group(1)), int(found.group(2))) if found else None
 
 
-def check_programs() -> None:
+def check_programs(with_page: bool) -> None:
     wrong = []
     if not shutil.which("uv"):
         wrong.append("uv is not installed: " + parts.GET_UV)
     version, oldest = node_version(), "%d.%d" % parts.OLDEST_NODE
-    if version is None or not shutil.which("npm"):
+    if with_page and (version is None or not shutil.which("npm")):
         wrong.append("Node.js with npm is not installed (%s or later): %s" % (oldest, parts.GET_NODE))
-    elif version < parts.OLDEST_NODE:
+    elif with_page and version < parts.OLDEST_NODE:
         wrong.append("Node.js %d.%d is too old, %s or later is needed: %s" % (*version, oldest, parts.GET_NODE))
     if wrong:
         raise Problem("\n".join(wrong))
@@ -71,7 +72,7 @@ def run(command: list[str]) -> None:
         raise Problem("this command failed: " + " ".join(command))
 
 
-# ---- the environments and the page
+# ---- the environment and the page
 def torch_build(asked: str) -> str:
     """"gpu" or "cpu": which of the two builds of PyTorch in the lock files to install."""
     if asked != "auto":
@@ -79,10 +80,9 @@ def torch_build(asked: str) -> str:
     return "gpu" if sys.platform == "darwin" or shutil.which("nvidia-smi") else "cpu"
 
 
-def make_environments(build: str) -> None:
-    for environment in parts.ENVIRONMENTS:
-        say("\nEnvironment %s/.venv: %s (PyTorch for %s)" % (environment.folder, environment.purpose, build.upper()))
-        run(["uv", "sync", "--frozen", "--project", environment.folder, "--extra", build])
+def make_environment(build: str) -> None:
+    say("\nThe Python environment, %s/.venv (PyTorch for %s)" % (parts.ENVIRONMENT_FOLDER, build.upper()))
+    run(["uv", "sync", "--frozen", "--project", parts.ENVIRONMENT_FOLDER, "--extra", build])
 
 
 def build_page() -> None:
@@ -154,13 +154,15 @@ def fetch_weights() -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--no-weights", action="store_true", help="leave out the model weights: enough for the tests and the page")
+    parser.add_argument("--no-page", action="store_true", help="leave out the web page; Node is not needed then")
     parser.add_argument("--torch", choices=("auto", "gpu", "cpu"), default="auto",
-                        help="which PyTorch on Linux; auto: gpu (CUDA, about 3 GB more to download for each environment) if nvidia-smi is there, else cpu")
+                        help="which PyTorch on Linux; auto: gpu (CUDA, about 3 GB more to download) if nvidia-smi is there, else cpu")
     arguments = parser.parse_args()
     try:
-        check_programs()
-        make_environments(torch_build(arguments.torch))
-        build_page()
+        check_programs(with_page=not arguments.no_page)
+        make_environment(torch_build(arguments.torch))
+        if not arguments.no_page:
+            build_page()
         if arguments.no_weights:
             say("\nModel weights left out (--no-weights)")
         else:

@@ -3,7 +3,7 @@
 ```sh
 KICK3D_KEYHELPER=http://127.0.0.1:8798 pipeline/workflow/.venv/bin/python pipeline/live/run.py VIDEO [--out DIR] [--contact direct|hybrid|decision|v2] [--cap 1.5]
 KICK3D_KEYHELPER=http://127.0.0.1:8798 pipeline/workflow/.venv/bin/python -B pipeline/live/run.py --from-run DIR --out NEWDIR     # only joints and 3D, from a stored run: 2 to 5 s, no paid models
-pipeline/vitpose/.venv/bin/python -B pipeline/live/vitpose_server.py      # only for --pose vitpose (or KICK3D_POSE=vitpose): start it before the demo, stop it with Ctrl-C
+pipeline/workflow/.venv/bin/python -B pipeline/live/vitpose_server.py      # only for --pose vitpose (or KICK3D_POSE=vitpose): start it before the demo, stop it with Ctrl-C
 python3 pipeline/live/score.py pipeline/live/out/<name>/events.jsonl experiments/fresh/<name>/truth/<name>.json     # scoring only; run.py never reads an answer key
 ```
 Output: `DIR/events.jsonl` (default `pipeline/live/out/<name>/`), contact frames `contact_<shot>.jpg`, accepted cameras drawn on the picture `camera_<shot>_<frame>_<method>.jpg`. `pipeline/live/out/` holds footage: not in git.

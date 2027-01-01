@@ -1,18 +1,29 @@
 """tools/setup/: what it downloads is checked, and the check says what is missing. Nothing here leaves this machine."""
 import hashlib
+import importlib.util
 import json
 import sys
 import threading
 from functools import partial
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from types import ModuleType
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools/setup"))
-import check  # noqa: E402
-import parts  # noqa: E402
-import setup as setup_tool  # noqa: E402
+TOOLS = Path(__file__).resolve().parents[1] / "tools/setup"
+
+
+def load_tool(name: str) -> ModuleType:
+    """By its file: other folders of this project have a check.py too."""
+    found = importlib.util.spec_from_file_location("kick3d_" + name, TOOLS / (name + ".py"))
+    module = importlib.util.module_from_spec(found)
+    found.loader.exec_module(module)
+    return module
+
+
+check = load_tool("check")
+parts, setup_tool = check.parts, check.setup
 
 CONTENT = b"made-up weights " * 1000
 
@@ -112,7 +123,7 @@ def test_the_json_names_what_is_missing(project, monkeypatch, capsys):
     assert check.main() == 1
     told = json.loads(capsys.readouterr().out)
     assert told["ready"] is False
-    assert told["missing"] == ["environment:workflow", "environment:vitpose", "weights:pnlcalib", "weights:vitpose", "weights:vitpose-toes"]
+    assert told["missing"] == ["environment:workflow", "weights:pnlcalib", "weights:vitpose", "weights:vitpose-toes"]
     assert all(set(item) == {"name", "kind", "needed", "ok", "detail", "fix"} for item in told["items"])
 
 

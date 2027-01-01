@@ -64,7 +64,7 @@ WHAT_FAILED = "refused: "
 # The same as in pipeline/workflows_run/run.py, with in_plain_words below: change both together.
 REFUSED_BY_ROBOFLOW = re.compile(r"\bHTTP (?:Error )?(402|429)\b")
 WHY_REFUSED = {"402": "the workspace is out of credits", "429": "too many calls at once"}
-POSE_PYTHON = HERE.parent / "vitpose/.venv/bin/python"
+POSE_PYTHON = HERE.parent / "workflow/.venv/bin/python"
 POSE_SERVICE = "KICK3D_VITPOSE"  # the variable with its address, as pipeline/live/joints.py reads it
 LONGEST_LOADING = 60.0  # seconds
 ANOTHER_MAN = 0.25  # of his height: hips further apart than this are not the same man's

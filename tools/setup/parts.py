@@ -1,4 +1,4 @@
-"""What a working copy of this project consists of: its environments, its downloaded files and its built page.
+"""What a working copy of this project consists of: its Python environment, its downloaded files and its built page.
 
 setup.py puts these in place, check.py says which are there. Standard library only, and Python 3.9 is enough.
 """
@@ -20,26 +20,12 @@ GET_NODE = "get version 24 from https://nodejs.org/en/download"
 SETUP = "python3 tools/setup/setup.py"
 
 
-class Environment(NamedTuple):
-    """A Python environment: FOLDER/pyproject.toml and FOLDER/uv.lock say what is in FOLDER/.venv."""
-    name: str
-    folder: str
-    purpose: str
-    modules: tuple[str, ...]  # imported by the check; PyTorch is among them
-
-    @property
-    def python(self) -> Path:
-        return PROJECT / self.folder / ".venv/bin/python"
-
-
-ENVIRONMENTS = (
-    Environment("workflow", "pipeline/workflow", "the pipeline, the page server and the tests",
-                ("numpy", "scipy", "cv2", "av", "yaml", "requests", "supervision", "pytest", "torch")),
-    Environment("vitpose", "pipeline/vitpose", "the pose service, ViTPose",
-                ("numpy", "cv2", "safetensors", "huggingface_hub", "transformers", "torch")),
-)
+# The one Python environment: pyproject.toml and uv.lock in this folder say what is in its .venv
+ENVIRONMENT_FOLDER = "pipeline/workflow"
+ENVIRONMENT_PYTHON = "pipeline/workflow/.venv/bin/python"
+MODULES = ("numpy", "scipy", "cv2", "av", "yaml", "requests", "supervision", "pytest", "torch")
 # Too slow to import for a check; that they can be found is enough
-LARGE_MODULES = {"workflow": ("inference", "inference_sdk", "roboflow_workflows"), "vitpose": ()}
+LARGE_MODULES = ("inference", "inference_sdk", "roboflow_workflows", "transformers", "huggingface_hub", "safetensors")
 
 
 class Download(NamedTuple):
