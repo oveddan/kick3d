@@ -1,39 +1,58 @@
 # Ball detector round 3: missed balls
 
-**Not adopted.** The new model (version 3) finds more balls on the clips it was trained on, but most of the extra ones are
-spare balls, and it finds fewer on a clip it never saw. The pipeline stays on version 2.
+**Not adopted.** Counting the match ball alone, the new model (version 3) finds more on the clips it was trained on and fewer on
+Lamine Yamal's, which it never saw. It also takes more spare balls. The pipeline stays on version 2. A training set without spare
+balls is built; it is not uploaded or trained yet.
 
-Found / missed / false find, surest find at cut-off 0.5 (`scores.json`):
+## The match ball alone
 
-| Pictures | Version 2 (current) | Version 3 (new) |
-|---|---|---|
-| Lamine Yamal, never trained on | 104 / 54 / 6 | 99 / 61 / 4 |
-| Pulisic front view, never trained on | 37 / 3 / 1 | 37 / 4 / 0 |
-| Held-out pictures of the 12 training clips | 125 / 40 / 3 | 154 / 12 / 2 |
+The pipeline takes the surest find for the match ball, so each match ball is counted by what the surest find is on, at cut-off 0.5:
+**found / missed / a spare ball taken instead / false find** (`scores.json`, `match_and_spare_apart`).
 
-The held-out pictures, by clip:
-
-| Clip | Balls | Version 2 | Version 3 |
+| Pictures | Match balls | Version 2 (current) | Version 3 (new) |
 |---|---|---|---|
-| bellingham | 27 | 5 / 22 / 0 | 24 / 2 / 1 |
-| brazil | 18 | 18 / 0 / 0 | 18 / 0 / 0 |
-| debruyne | 5 | 2 / 3 / 0 | 2 / 3 / 0 |
-| everton | 8 | 7 / 0 / 1 | 7 / 0 / 1 |
-| ipswich_chelsea | 5 | 5 / 0 / 0 | 5 / 0 / 0 |
-| ipswich_chelsea_2 | 5 | 5 / 0 / 0 | 5 / 0 / 0 |
-| milan_como | 11 | 11 / 0 / 0 | 11 / 0 / 0 |
-| milan_frosinone | 22 | 20 / 2 / 0 | 21 / 1 / 0 |
-| modric | 14 | 13 / 0 / 1 | 13 / 1 / 0 |
-| pulisic | 15 | 14 / 1 / 0 | 14 / 1 / 0 |
-| salah | 13 | 8 / 4 / 1 | 12 / 1 / 0 |
-| seriea | 25 | 17 / 8 / 0 | 22 / 3 / 0 |
+| Lamine Yamal, never trained on | 126 | 107 / 17 / 0 / 2 | 101 / 23 / 0 / 2 |
+| Pulisic front view, never trained on | 41 | 37 / 3 / 0 / 1 | 37 / 4 / 0 / 0 |
+| Pulisic live view | 41 | 32 / 4 / 5 / 0 | 32 / 3 / 6 / 0 |
+| Pulisic side view | 41 | 26 / 1 / 14 / 0 | 34 / 1 / 6 / 0 |
+| At contact, 5 other clips | 34 | 33 / 1 / 0 / 0 | 33 / 1 / 0 / 0 |
+| Held-out pictures of the 12 training clips | 120 | 95 / 20 / 3 / 2 | 108 / 8 / 4 / 0 |
 
+The held-out pictures, by clip. The last columns are crops that show a spare ball or no ball, but no match ball: how many of them
+got a find, which is always wrong.
+
+| Clip | Match balls | Version 2 | Version 3 | Crops with no match ball | Version 2 fires | Version 3 fires |
+|---|---|---|---|---|---|---|
+| bellingham | 11 | 5 / 6 / 0 / 0 | 8 / 1 / 2 / 0 | 9 | 0 | 9 |
+| brazil | 18 | 18 / 0 / 0 / 0 | 18 / 0 / 0 / 0 | 0 | | |
+| debruyne | 5 | 2 / 3 / 0 / 0 | 2 / 3 / 0 / 0 | 0 | | |
+| everton | 8 | 6 / 0 / 2 / 0 | 7 / 0 / 1 / 0 | 0 | | |
+| ipswich_chelsea | 5 | 5 / 0 / 0 / 0 | 5 / 0 / 0 / 0 | 0 | | |
+| ipswich_chelsea_2 | 5 | 5 / 0 / 0 / 0 | 5 / 0 / 0 / 0 | 1 | 0 | 0 |
+| milan_como | 11 | 11 / 0 / 0 / 0 | 11 / 0 / 0 / 0 | 0 | | |
+| milan_frosinone | 14 | 14 / 0 / 0 / 0 | 14 / 0 / 0 / 0 | 6 | 4 | 5 |
+| modric | 12 | 11 / 0 / 0 / 1 | 11 / 1 / 0 / 0 | 3 | 2 | 2 |
+| pulisic | 5 | 4 / 0 / 1 / 0 | 4 / 0 / 1 / 0 | 7 | 6 | 6 |
+| salah | 13 | 8 / 4 / 0 / 1 | 12 / 1 / 0 / 0 | 0 | | |
+| seriea | 13 | 6 / 7 / 0 / 0 | 11 / 2 / 0 / 0 | 11 | 11 | 11 |
+| all | 120 | 95 / 20 / 3 / 2 | 108 / 8 / 4 / 0 | 37 | 23 | 33 |
+
+- **Both models take spare balls.** 33 held-out pictures have a match ball and a spare one. With the finds of all their crops put
+  together, the surest is a spare ball in 12 of them for version 2 and 15 for version 3.
+- **The loss on Lamine Yamal is small.** Version 3 loses 10 match balls that version 2 finds and gains 4. No spare ball is involved.
+- In 38 more Yamal pictures the ball is outside the crop, so no model could find it. The older numbers count 37 of them as missed.
 - The held-out pictures come from the same clips as the training pictures, at least 9 frames away. They do not show how the
   model does on a new match.
-- Of the 29 extra balls found there, 17 are spare balls and 12 are the match ball. Bellingham's gain of 19 is 16 finds of the
-  same two spare balls and 3 of the match ball.
-- Only 3 held-out pictures have no ball, so false alarms are barely tested.
 - No person has checked any label or count here. "By eye" means an AI looking at contact sheets.
+
+**Which ball is which** (`kinds.py`): the stored answers of the judge below, with 37 of the 657 boxes corrected by eye
+(`kinds_by_eye.json`), 14 of them in the scoring. 21 of them are still spare balls in Pulisic's clip that the judge did not call spare.
+Without the corrections the held-out line reads 104 / 24 / 3 / 1 and 121 / 7 / 4 / 0. The judge has not been asked about the older
+scoring pictures (Yamal, Pulisic's three views, at contact): their one labeled ball is taken to be the match ball.
+`spares_unboxed.json` adds spare balls there that had no box.
+
+**The older numbers**, where a spare ball counts as a ball, are still in `scores.json` (`tables`). Found / missed / false find:
+Yamal 104 / 54 / 6 and 99 / 61 / 4, Pulisic front 37 / 3 / 1 and 37 / 4 / 0, held out 125 / 40 / 3 and 154 / 12 / 2.
 
 ## Spare balls
 
@@ -41,12 +60,32 @@ The round added 917 boxes (465 distinct balls on frames, before cropping) from 1
 
 - The judge below calls 149 of the 465 a spare ball: on a cone, by the boards, or held by a ball boy. That is 307 of the 917.
   Of 24 drawn at random across the clips, 19 are spare by eye, 3 are the match ball and 2 are unclear.
-- 57 frames have a spare-ball box and no match-ball box. After cropping that is 199 of the 799 uploaded pictures with a box.
-- Both models take a spare ball for the match ball on Pulisic's live and side views: version 2 in 19 of 82 pictures, version 3
-  in 12. Version 3 gains the match ball in 12 of the 82 and loses it in 4. Those views are close to, or in, the training pictures.
+- After cropping, 199 of the 799 uploaded pictures with a box show a spare ball and no match ball.
 
-So the spare-ball labels are a flaw, but they are not shown to be why version 3 does worse on Lamine Yamal: there it mostly finds
-nothing, rather than another ball. What causes that was not tested.
+**The set without them** (`build.py match`, `manifest_match.json`): the same pictures, but spare balls lose their box and a picture
+with no other box is left out. Boxes the judge called "not a ball" stay,
+but for 3 on a spare ball of Pulisic's clip, corrected by eye. 760 of 951 pictures and 608 of 917 boxes remain.
+
+| Clip | Pictures before | Left out | Kept, a spare ball's box removed | Boxes before | Boxes now |
+|---|---|---|---|---|---|
+| bellingham | 113 | 10 | 21 | 123 | 88 |
+| brazil | 108 | 0 | 0 | 68 | 68 |
+| debruyne | 28 | 4 | 7 | 29 | 18 |
+| everton | 25 | 0 | 0 | 21 | 21 |
+| ipswich_chelsea | 23 | 0 | 0 | 19 | 19 |
+| ipswich_chelsea_2 | 10 | 0 | 0 | 6 | 6 |
+| milan_como | 65 | 11 | 0 | 56 | 45 |
+| milan_frosinone | 99 | 4 | 28 | 130 | 76 |
+| modric | 113 | 51 | 14 | 116 | 51 |
+| pulisic | 120 | 55 | 22 | 132 | 55 |
+| salah | 134 | 0 | 0 | 105 | 105 |
+| seriea | 113 | 56 | 0 | 112 | 56 |
+
+To revisit:
+
+- The older training pictures of rounds 1 and 2 were never judged. At least 80 of their whole frames (Serie A and Pulisic) have a
+  spare ball boxed as "ball", and so may crops made from them.
+- A match ball wrongly called a spare is lost, and its picture with it if it has no other ball.
 
 ## The judge
 
@@ -59,10 +98,13 @@ nothing, rather than another ball. What causes that was not tested.
 - **Frames left out of the round because the ball was hidden or unclear (169):** it sees a match ball in 101. By eye about 60% of
   24 sampled do show one, so some usable frames were left out.
 
-## What would fix the round
+## What is next
 
-Leave out pictures whose only box is a spare ball, or give spare balls their own class. Add a real set of pictures with no ball to
-the scoring. Have a person check the scoring labels, and score match balls apart from spare ones.
+Upload the set without spare balls, with the older pictures, to a project of its own and train it with the settings of version 3.
+The older pictures
+hold 559 of the Vinicius clip, which `guard.py` refuses as an unknown video; that has to be settled first. Ask the judge about the
+older scoring pictures. Add a real set of pictures with no ball to the scoring, and have a person check the
+scoring labels.
 
 ## Running it
 
@@ -72,9 +114,10 @@ Videos, stored runs and the pictures cut from them are not in git; everything ma
     export KICK3D_KEYHELPER=http://127.0.0.1:8798
 
 1. `mine.py`, `choose.py`, `propose.py`, `review_sheets.py`: find the failed frames, hold some out, propose boxes, make sheets.
-2. Write the check into `verdicts.txt` and `hand_boxes.json`, then `labels.py` and `build.py`.
+2. Write the check into `verdicts.txt` and `hand_boxes.json`, then `labels.py` and `build.py`. `build.py match`, after
+   step 5, makes the set without spare balls.
 3. `roboflow_round.py upload`, `generate`, `verify`, `train`, `watch` (with the Python of `training/exp_unlabelled`).
-4. `score_round.py` (the same Python) writes `scores.json`.
+4. `score_round.py` (the same Python) writes `scores.json`. It asks a model only for answers not in `work/answers`.
 5. `judge.py calibrate`, `run`, `report`.
 
 `propose.py`, `roboflow_round.py`, `score_round.py` and `judge.py` make paid calls; `judge.py report` does not. `guard.py` keeps the
