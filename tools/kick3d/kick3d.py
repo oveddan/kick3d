@@ -4,7 +4,7 @@
     python tools/kick3d/kick3d.py run VIDEO --out DIR [--whole-move]    video in, 3D out; events on stdout
     python tools/kick3d/kick3d.py whole-move RUN_DIR VIDEO              the whole move from a finished run
     python tools/kick3d/kick3d.py report RUN_DIR [--json]               what came out of each step, and why not
-    python tools/kick3d/kick3d.py pictures RUN_DIR [--json]             the pictures to look at to judge a run
+    python tools/kick3d/kick3d.py pictures RUN_DIR [--all] [--json]     the few pictures to judge a run by, or all
 
 and single blocks, which print JSON:
 
@@ -34,6 +34,7 @@ import run_chain  # noqa: E402
 import run_folder  # noqa: E402
 import run_pictures  # noqa: E402
 import run_report  # noqa: E402
+import services  # noqa: E402
 import single_blocks  # noqa: E402
 
 WRONG_COMMAND = 2
@@ -54,7 +55,8 @@ def read_arguments() -> tuple[argparse.Namespace, list[str]]:
 
     add("steps", as_json=True)
     add("report", "run_folder", as_json=True)
-    add("pictures", "run_folder", as_json=True)
+    pictures = add("pictures", "run_folder", as_json=True)
+    pictures.add_argument("--all", action="store_true", help="not only one shot for each camera position")
     run = add("run", "video")
     run.add_argument("--out", type=Path, required=True, help="a new folder")
     run.add_argument("--whole-move", action="store_true", help="then the whole move, named after the folder")
@@ -100,11 +102,14 @@ def run_block(arguments: argparse.Namespace) -> tuple[Any, bool]:
                                            arguments.drawing and arguments.drawing.resolve())
         return found, found["accepted"]
     if arguments.command == "joints":
+        run_chain.check_answers(services.missing_pose_service())
         found = single_blocks.find_joints(arguments.picture, arguments.box)
         return found, bool(found["people"])
     if arguments.command == "body":
         body = single_blocks.solve_body(json.loads(arguments.views.read_text()))
         return body, body["verdict"] != "refused"
+    if single_blocks.is_hosted(arguments.name):
+        run_chain.check_answers(services.missing_key_helper())
     return single_blocks.ask_workflow(arguments.name, json.loads(arguments.inputs.read_text())), True
 
 
@@ -121,13 +126,15 @@ def main() -> int:
             return show(report, run_report.as_text(report), arguments.json)
         if command == "pictures":
             pictures = run_pictures.list_pictures(run_folder.read_run(arguments.run_folder))
-            return show(pictures, run_pictures.as_text(pictures), arguments.json)
+            chosen = [picture for picture in pictures if arguments.all or picture["look_first"]]
+            return show(chosen, run_pictures.as_text(pictures, arguments.all), arguments.json)
         if command == "run":
             return run_chain.run_chain(arguments.video, arguments.out, arguments.whole_move)
         if command == "whole-move":
             return run_chain.run_whole_move(arguments.run_folder, arguments.video)
         if command == "rerun":
             run_chain.check_out(arguments.out)
+            run_chain.check_answers(services.missing_pose_service())
             return single_blocks.rerun_from_cameras(arguments.run_folder.resolve(), arguments.out.resolve(),
                                                     arguments.video and arguments.video.resolve(), more)
         with contextlib.redirect_stdout(sys.stderr):  # the engine prints too; stdout is for the answer

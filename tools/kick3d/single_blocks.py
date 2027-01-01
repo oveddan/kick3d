@@ -30,6 +30,12 @@ def with_pictures(value: Any, as_picture: Any) -> Any:
     return [with_pictures(part, as_picture) for part in value] if isinstance(value, list) else value
 
 
+def is_hosted(name: str) -> bool:
+    """Whether a Workflow runs at Roboflow, where each request is paid."""
+    chain = load_chain()
+    return name in chain.STEPS and chain.STEPS[name][0] == chain.HOSTED
+
+
 def ask_workflow(name: str, inputs: Answer) -> list[Answer]:
     """The answer of one Workflow definition of the chain, a row for each picture given: at Roboflow, which
     is a paid request, or by the engine on this machine, whichever `steps` says."""

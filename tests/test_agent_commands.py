@@ -1,5 +1,6 @@
 """tools/kick3d on small made-up runs: what `steps`, `report` and `pictures` say, and when `run` does not start."""
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -16,10 +17,11 @@ def write_lines(file: Path, rows: list[dict]) -> None:
     file.write_text("".join(json.dumps(row) + "\n" for row in rows))
 
 
-def call(*arguments: object) -> subprocess.CompletedProcess:
-    """The command as an agent calls it."""
+def call(*arguments: object, **variables: str) -> subprocess.CompletedProcess:
+    """The command as an agent calls it. variables: the KICK3D_... ones; none of this shell's are used."""
+    others = {name: value for name, value in os.environ.items() if not name.startswith("KICK3D_")}
     return subprocess.run([sys.executable, "-B", str(COMMAND), *map(str, arguments)], capture_output=True, text=True,
-                          check=False)
+                          check=False, env={**others, **variables})
 
 
 def report_of(folder: Path) -> dict:
@@ -75,7 +77,7 @@ def test_report_says_what_each_step_made(finished_run: Path) -> None:
     assert report["contact"]["views"] == 2, "the shot that was not picked does not count"
     assert report["camera"]["views"] == 1 and report["camera"]["why"] == ["shot 1: no camera found"]
     assert (report["body"]["state"], report["body"]["verdict"], report["body"]["views"]) == ("done", "good", 1)
-    assert report["ball"]["state"] == "refused" and report["ball"]["why"] == ["no ball found"]
+    assert report["ball at contact"]["state"] == "refused" and report["ball at contact"]["why"] == ["no ball found"]
     assert report["fitted body"]["state"] == report["whole move"]["state"] == "not in this run"
 
 
@@ -87,14 +89,15 @@ def test_report_gives_the_limit_the_run_wrote(finished_run: Path) -> None:
 def test_report_counts_its_own_paid_requests(finished_run: Path) -> None:
     report = report_of(finished_run)
     assert report["outcome"]["paid_requests"] == 3, "not the key helper's count, which has other programs in it"
-    assert report["ball"]["paid_requests"] == 2 and report["ball"]["failed_requests"] == 1
-    assert report["ball"]["seconds"] == 1.0, "from the first start to the last end"
+    assert report["ball at contact"]["paid_requests"] == 2 and report["ball at contact"]["failed_requests"] == 1
+    assert report["ball at contact"]["seconds"] == 1.0, "from the first start to the last end"
     assert report["camera"]["paid_requests"] == 0
 
 
 def test_report_as_text_has_a_line_for_each_step(finished_run: Path) -> None:
     text = call("report", finished_run).stdout
-    for step in ("cuts", "pick", "contact", "camera", "joints", "body", "motion", "ball", "scene", "whole move"):
+    for step in ("cuts", "pick", "contact", "camera", "joints", "body", "motion", "ball at contact", "scene",
+                 "whole move"):
         assert any(line.startswith(step + " ") for line in text.splitlines()), step
 
 
@@ -127,7 +130,7 @@ def test_report_of_a_run_of_the_page_with_its_whole_move(tmp_path: Path) -> None
     write_lines(tmp_path / "recorded.jsonl", events)
     report = report_of(tmp_path)
     assert report["whole move"]["verdict"] == "rough" and report["whole move"]["paid_requests"] == 7
-    assert report["- ball"]["verdict"] == "good" and report["- passer"]["state"] == "not in this run"
+    assert report["whole move: ball"]["verdict"] == "good" and report["whole move: passer"]["state"] == "not in this run"
 
 
 def test_report_of_a_whole_move_folder_says_how_much_of_the_ball_is_known(tmp_path: Path) -> None:
@@ -139,7 +142,7 @@ def test_report_of_a_whole_move_folder_says_how_much_of_the_ball_is_known(tmp_pa
         {"ball": {"points": [{"t": -2.0}, {"t": 1.0}]},
          "quality": {"ball": {"instants": 10, "measured": 7, "fitted": 2}}}))
     report = report_of(tmp_path)
-    assert report["- ball"]["coverage"] == {"instants": 10, "measured": 7, "fitted": 2, "from": -2.0, "to": 1.0}
+    assert report["whole move: ball"]["coverage"] == {"instants": 10, "measured": 7, "fitted": 2, "from": -2.0, "to": 1.0}
     assert report["camera"]["views"] == 1
 
 
@@ -160,18 +163,105 @@ def test_a_folder_without_a_run_is_a_wrong_command(tmp_path: Path) -> None:
         assert answer.returncode == 2 and "no run in" in answer.stderr
 
 
-def test_pictures_puts_the_views_behind_the_3d_first(finished_run: Path) -> None:
-    for name in ("contact_0.jpg", "contact_1.jpg", "camera_0_40_learned.jpg", "sheets/shot_0.jpg",
-                 "sheets/shot_2.jpg", "sheets/coarse_0.jpg", "something_else.jpg"):
-        file = finished_run / name
-        file.parent.mkdir(exist_ok=True)
-        file.touch()
-    pictures = json.loads(call("pictures", finished_run, "--json").stdout)
-    assert [(Path(picture["file"]).name, picture["look_first"]) for picture in pictures] == [
-        ("contact_0.jpg", True), ("camera_0_40_learned.jpg", True), ("contact_1.jpg", False),
-        ("shot_0.jpg", False), ("shot_2.jpg", False), ("coarse_0.jpg", False)]
-    assert all(picture["check"] for picture in pictures)
-    assert pictures[0]["about"] == "shot 0, frame 40" and "not picked" in pictures[4]["about"]
+def events_with_replays() -> list[dict]:
+    """Shots 0 and 1 from one place, 2 from another, 3 with a camera and joints but not in the body, 4 refused."""
+    places = {0: [50.0, -60.0, 15.0], 1: [50.1, -60.0, 15.0], 2: [-40.0, 0.0, 30.0], 3: [80.0, -60.0, 15.0]}
+    return [
+        *({"t": 1.0, "step": "pick", "shot": shot, "picked": True} for shot in range(5)),
+        *({"t": 2.0, "step": "contact", "shot": shot, "frame": 40} for shot in range(5)),
+        *({"t": 3.0, "step": "camera", "shot": shot, "accepted": True, "score": 0.5 + shot / 10, "method": "learned",
+           "camera": {"position": place}} for shot, place in places.items()),
+        {"t": 3.0, "step": "camera", "shot": 4, "accepted": False, "why": "no camera found"},
+        *({"t": 4.0, "step": "joints", "shot": shot, "xy": [[1, 2]]} for shot in places),
+        {"t": 5.0, "step": "body3d", "verdict": "good", "joints": [[0, 0, 0]], "why": [], "views": [
+            *({"shot": shot, "used": True} for shot in (0, 1, 2)), {"shot": 3, "used": False, "why": "another man"}]},
+        {"t": 6.0, "step": "body3d_seq", "verdict": "good", "times": [0.0, 0.1], "views": [
+            {"shot": 0, "used": True}, {"shot": 1, "used": False, "why": "the same camera as shot 0"},
+            {"shot": 2, "used": True}]},
+        {"t": 7.0, "step": "ball", "verdict": "rough", "contact": {"n_views": 2}, "views": [
+            {"shot": 0, "at_contact": True}, {"shot": 1, "at_contact": True}],
+         "launch": {"speed_ms": 20.0, "use": False, "why_not": "only 2 views see the ball at contact"}},
+        {"t": 8.0, "step": "done", "seconds": 8.0, "calls": 999},
+    ]
+
+
+def test_report_counts_camera_positions_beside_shots(tmp_path: Path) -> None:
+    write_lines(tmp_path / "events.jsonl", events_with_replays())
+    report = report_of(tmp_path)
+    counted = {step: (report[step]["views"], report[step]["camera_positions"])
+               for step in ("camera", "body", "motion", "ball at contact")}
+    assert counted == {"camera": (4, 3), "body": (3, 2), "motion": (2, 2), "ball at contact": (2, 1)}
+    assert report["body"]["shots_by_camera_position"] == [[0, 1], [2]]
+    assert "3 shots from 2 camera positions (0 and 1; 2)" in report["body"]["says"]
+
+
+def test_report_names_the_shots_that_were_left_out(tmp_path: Path) -> None:
+    write_lines(tmp_path / "events.jsonl", events_with_replays())
+    report = report_of(tmp_path)
+    assert report["body"]["left_out"] == [{"shot": 3, "why": "another man"}]
+    assert report["body"]["notes"] == ["shot 3 left out: another man (the run does not record by how much)"]
+    assert report["motion"]["notes"] == ["shot 1 left out: the same camera as shot 0",
+                                         "shot 3 left out: the run does not record why"]
+
+
+def test_report_says_why_a_speed_is_not_to_be_quoted(tmp_path: Path) -> None:
+    write_lines(tmp_path / "events.jsonl", events_with_replays())
+    assert ("leaves at 20.0 m/s, not to be quoted: only 2 views see the ball at contact"
+            in report_of(tmp_path)["ball at contact"]["says"])
+
+
+def test_report_says_the_price_is_not_known_and_which_settings_were_used(tmp_path: Path, finished_run: Path) -> None:
+    write_lines(tmp_path / "old/events.jsonl", [
+        {"t": 0.0, "step": "settings", "pose": "vitpose", "whole_move": True}, *events_with_replays()])
+    text = call("report", tmp_path / "old").stdout
+    assert "Settings: pose vitpose, whole move on." in text
+    assert "999 calls counted by the key helper, with those of any other program" in text
+    assert "price of a request depends on the Roboflow plan" in text
+    assert "calls_counted_by_key_helper" not in report_of(finished_run)["outcome"], "its own requests are known"
+
+
+def test_reasons_are_in_words() -> None:
+    sys.path.insert(0, str(COMMAND.parent))
+    import reason_words
+    checks = {
+        "limbs keep their length": {
+            "ok": False, "limit": "8 in 10 instants within 8% (middle limb), 20% (worst); values: metres, cm off",
+            "value": {"forearm": [[0.25, 7.5], [0.25, 2.5]], "shin": [[0.4, 4.0], [0.4, 2.0]], "thigh": [None, None]}},
+        "same body as at contact": {"ok": False, "value": {"as named": 24, "legs swapped": 12},
+                                    "limit": "within 10 cm of the one 3D body, and closest with the names as they are"},
+        "left and right limbs alike": {"ok": False, "value": {"shin": [0.4, 0.2], "thigh": [0.4, 0.39]},
+                                       "limit": "within 25%"},
+        "joints without enough agreement": {"ok": False, "value": ["left_elbow"], "limit": "none"},
+        "ball centre, m": {"ok": False, "value": 1, "limit": "2 metres"}}
+    event = {"checks": checks, "why": ["%s: %s (should be %s)" % (name, check["value"], check["limit"])
+                                       for name, check in checks.items()]
+             + ["may be exchanged: {'legs': [[-0.1, 0.2], [0.3, 0.4]]}", "views: [2, 2, 2, 2, 2, 2, 3]"]}
+    assert reason_words.say_reasons(event) == [
+        "limbs change their length during the motion: left forearm by 30% (at most 20% for any limb); "
+        "the middle one of all limbs by 10% (at most 8%)",
+        "at contact the motion is 24 cm from the 3D body of the contact step (at most 10 cm), "
+        "and nearer with legs swapped (12 cm)",
+        "left and right limbs differ in length: shin 40 cm left, 20 cm right (at most 25%)",
+        "joints without enough agreement: left elbow (should be none)",
+        "ball center, m: 1 (should be 2 meters)",
+        "may be exchanged: legs -0.1 to 0.2 s and 0.3 to 0.4 s", "views: 2 to 3"]
+
+
+def test_pictures_are_one_shot_for_each_camera_position_behind_the_body(tmp_path: Path) -> None:
+    write_lines(tmp_path / "events.jsonl", events_with_replays())
+    (tmp_path / "sheets").mkdir()
+    names = ["contact_%d.jpg" % shot for shot in range(5)] + [
+        "camera_1_40_classical.jpg", "camera_1_40_learned.jpg", "camera_2_40_learned.jpg", "camera_3_40_learned.jpg",
+        "sheets/shot_0.jpg", "sheets/coarse_0.jpg"]
+    for name in [*names, "something_else.jpg"]:
+        (tmp_path / name).touch()
+    first = json.loads(call("pictures", tmp_path, "--json").stdout)
+    assert [Path(picture["file"]).name for picture in first] == [
+        "contact_1.jpg", "contact_2.jpg", "camera_1_40_learned.jpg", "camera_2_40_learned.jpg"], "1 is surer than 0"
+    assert first[0]["about"] == "shot 1, frame 40" and all(picture["check"] for picture in first)
+    everything = json.loads(call("pictures", tmp_path, "--json", "--all").stdout)
+    assert len(everything) == len(names) and everything[:4] == first
+    assert "7 more with --all." in call("pictures", tmp_path).stdout
 
 
 def test_pictures_of_a_run_without_any(finished_run: Path) -> None:
@@ -204,6 +294,19 @@ def test_run_does_not_start_into_a_folder_with_files(tmp_path: Path) -> None:
 def test_run_does_not_start_without_the_video(tmp_path: Path) -> None:
     answer = call("run", tmp_path / "none.mp4", "--out", tmp_path / "out")
     assert answer.returncode == 2 and not (tmp_path / "out").exists()
+
+
+def test_run_does_not_start_without_a_key_helper(tmp_path: Path) -> None:
+    (tmp_path / "video.mp4").touch()
+    for variables in ({}, {"KICK3D_KEYHELPER": "http://127.0.0.1:9"}):  # nothing answers on port 9
+        answer = call("run", tmp_path / "video.mp4", "--out", tmp_path / "out", **variables)
+        assert answer.returncode == 2 and "tools/keyhelper/keyhelper.py" in answer.stderr
+        assert len(answer.stderr.splitlines()) == 1 and not (tmp_path / "out").exists()
+
+
+def test_joints_does_not_start_without_the_pose_service(tmp_path: Path) -> None:
+    answer = call("joints", tmp_path / "picture.jpg", "--box", 1, 2, 3, 4, KICK3D_VITPOSE="http://127.0.0.1:9")
+    assert answer.returncode == 2 and "pipeline/live/vitpose_server.py" in answer.stderr
 
 
 def test_whole_move_does_not_start_with_a_video_outside_the_project(tmp_path: Path) -> None:

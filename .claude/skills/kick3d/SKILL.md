@@ -22,6 +22,23 @@ It says what of the environment is there and how to get the rest. `docs/setup.md
 
 ## Run a clip
 
+Before the first run:
+
+1. **The key helper is up.** It holds the Roboflow key and passes on every paid request. The owner of the key starts
+   it in a terminal of their own: `python3 -I -B tools/keyhelper/keyhelper.py --only roboflow --port PORT`
+   (`tools/keyhelper/README.md`; without 1Password: `docs/setup.md`).
+2. **`KICK3D_KEYHELPER` is set** to its address: `export KICK3D_KEYHELPER=http://127.0.0.1:PORT`. The port is free to
+   choose. Other pages here show 8796, 8797 or 8799: those are only examples. The commands read this variable and
+   nothing else.
+3. **The models of this machine are there:** `check.py` says READY. A run starts its own ViTPose. Only the commands
+   `joints` and `rerun` need the pose service, in a terminal of its own:
+   `pipeline/vitpose/.venv/bin/python -B pipeline/live/vitpose_server.py` (port 8782; another one goes in
+   `KICK3D_VITPOSE`).
+4. **The key is of the workspace that has the models.** The model ids in the code are those of the author's private
+   workspace; with another key the hosted steps are refused (`docs/setup.md`).
+
+If one of the first three is missing, the command says so in one line and stops with exit status 2. Nothing is paid.
+
 ```
 python tools/kick3d/kick3d.py run video/clip.mp4 --out pipeline/workflows_run/out/my-clip --whole-move
 python tools/kick3d/kick3d.py report pipeline/workflows_run/out/my-clip
@@ -31,9 +48,9 @@ python tools/kick3d/kick3d.py pictures pipeline/workflows_run/out/my-clip
 - The clip needs the kick from at least two angles, better three, with painted lines or the goal in view.
   Footage is not in the repository: ask for a file, and put it in `video/`, which git ignores.
 - `--out` must be new or empty. `pipeline/workflows_run/out/` is ignored by git.
-- `--whole-move` (only for a clip inside the repository's folder) adds the pass, the shot, the scorer, the passer and the goalkeeper over several seconds. Its
-  files go to `pipeline/whole_move/out/NAME` and `pipeline/live/out/scenes/auto-NAME.json`, NAME being the last
-  part of `--out` (letters, digits, hyphens). Later, from a finished run: `kick3d.py whole-move RUN_DIR video/clip.mp4`.
+- `--whole-move` adds the pass, the shot, the scorer, the passer and the goalkeeper over several seconds. It takes
+  only a clip inside the repository's folder. Its files go to `pipeline/whole_move/out/NAME` and
+  `pipeline/live/out/scenes/auto-NAME.json`, NAME being the last part of `--out` (letters, digits, hyphens). Later, from a finished run: `kick3d.py whole-move RUN_DIR video/clip.mp4`.
 - stdout has one JSON event a line (format: `app/explorer/README.md`), stderr has the log. Run it in the
   background and read `report` at any time: it copes with a run that is still going.
 - Exit status: 0 all there; 1 broke off; 2 wrong command, nothing started; 3 came to its end but refused something.
@@ -47,35 +64,47 @@ What it costs, over the stored runs that came to their end:
 | the chain | 35 to 86, half of them under 60 | 47 s to 5 min, half of them under 2 min 20 s |
 | the whole move, on top | 7 to 179, half of them under 125 | 40 s to 4 min 10 s, half of them under 2 min 25 s |
 
+The price of a request depends on the Roboflow plan. It is not known here: give the number of requests, not money.
+
 Slower if anything else runs on the machine. Everything but `run`, `whole-move` and a hosted `workflow` is free.
 
-## Judge a run
+## How to judge a run
 
-Read `report` first (`--json` has every field, such as `failed_checks` with each value and its limit), then open
-the pictures. Never call a run good from the report alone.
+Never call a run good from the report alone. In this order:
 
-| row | good | look closer |
-|---|---|---|
-| pick | the shots with the kick, and only those | a replay left out: open its `sheets/shot_N.jpg` |
-| contact | a frame in every picked shot | one wrong frame spoils the 3D: open every `contact_N.jpg` |
-| camera | 3 or more shots have one | close-ups without lines are refused, and rightly. Fewer than 2: no 3D |
-| joints | as many as there are cameras | a shot with joints that is not among the body's: it did not agree with the others. Is it the same kick? |
-| body, motion, fitted body, ball | `good` | `rough`: shown, but a check failed; `why` says which, with its limit |
-| whole move | `good`, and so each part | the ball's row says how much of the move has it in 3D |
+1. **The end.** First lines of `report`: did it come to its end, and without what?
+2. **Count camera positions, not shots.** Two replays from one camera are two shots but one line of sight, and do not
+   check each other. The rows say both: "4 shots from 2 camera positions (2 and 8; 3 and 6)". The verdicts count
+   shots, so a `good` from 2 positions is weaker than one from 3. From 1 position there is no 3D to trust.
+3. **Who was left out.** Under `body` and `motion`: shots with a camera and joints that were not used, and why. Is it
+   the same kick? A shot of the pass can be picked too.
+4. **Open the pictures** that `pictures` lists: for each camera position behind the body, one contact picture and one
+   camera overlay. In the first the kicker's foot touches the ball, not before, not after, and it is the same kick in
+   all. In the second the cyan lines lie on the painted lines and the goal frame. If something is wrong there, or a
+   shot is missing, open the rest: `pictures RUN_DIR --all`.
+5. **Each verdict.** `good`: every check passed. `rough`: it was made and is shown, but at least one check failed; `why`
+   says which, by how much and the limit. Say so whenever you quote it. `refused`: not made, or not shown. That is an
+   answer: report it with its reason, and do not loosen a limit to get rid of it.
 
-Pictures, in the order `pictures` lists them:
+The ball has two rows:
 
-1. `contact_N.jpg`: the kicker's foot touches the ball. Not before, not after. It is the same kick in every
-   picture: a shot of the pass can be picked too.
-2. `camera_N_FRAME_METHOD.jpg`: the cyan lines lie on the painted lines and the goal frame.
-3. `sheets/shot_N.jpg`: the shot shows the kick, or not, as the pick says.
+| question | row |
+|---|---|
+| Where was the ball when it was struck, and how fast did it leave? | `ball at contact`. If it says "not to be quoted", give no speed, or give the reason with it |
+| Where was the ball during the whole move, from the pass to after the shot? | `whole move: ball`. It says at how many instants it is known |
 
-A verdict says how well the angles agree, not how right the 3D is: nobody measured the real thing. `refused` is
-an answer. Report it with its reason; do not loosen a limit to get rid of it.
+One can be good and the other rough: they are made by different steps from different shots.
+
+Camera: close-ups without lines are refused, and rightly. Fewer than 2 positions: no 3D.
+
+Two runs of one clip can differ, also in their verdicts: the models do not always pick the same contact frame.
+
+A verdict says how well the shots agree, not how right the 3D is: nobody measured the real thing. `--json` has every
+field, such as `camera_positions`, `left_out` and `failed_checks` with each value and its limit.
 
 ## The steps, in order
 
-cuts, sheets, pick, contact, camera, joints, body at contact, motion, fitted body, ball, scene; then the whole move.
+cuts, sheets, pick, contact, camera, joints, body at contact, motion, fitted body, ball at contact, scene; then the whole move.
 What each needs and gives, where it runs and its Workflow definition, read from the code:
 
 ```
@@ -97,7 +126,7 @@ python tools/kick3d/kick3d.py rerun RUN_DIR --out pipeline/live/out/again
 ```
 
 - `camera` without `--shot` finds the cuts first. Exit status 3: refused, see `why`.
-- `joints` asks the pose service (`docs/setup.md`).
+- `joints` and `rerun` ask the pose service (see above).
 - `body` takes a list, one item a view: `{"shot": 0, "camera": ..., "score": ..., "people": [...]}`, with `camera`
   and `score` from `camera` and `people` from `joints`. At least two views of the same instant.
 - `workflow` takes any name that `steps` lists. Hosted ones are paid. In the inputs,

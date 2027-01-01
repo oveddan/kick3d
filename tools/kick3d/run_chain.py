@@ -1,7 +1,7 @@
 """Starts the chain and the whole move as they are, in programs of their own, and hands their events on.
 
 The settings are those the live page is started with (tools/demo/demo_setup.py). A KICK3D_... variable that is
-already set wins.
+already set wins. The address of the key helper is never guessed: it is in KICK3D_KEYHELPER.
 """
 import json
 import os
@@ -13,15 +13,16 @@ from pathlib import Path
 from typing import TextIO
 
 from chain_steps import CHAIN, PIPELINE, PROJECT
+import services
 from run_folder import LINK_TO_WHOLE_MOVE, WHOLE_MOVES, last_event, read_run
 
 WHOLE_MOVE = PIPELINE / "whole_move/run.py"
 SCENES = PIPELINE / "live/out/scenes"
-KEY_HELPER_PORT = 8798
 FINISHED, FAILED, REFUSED = 0, 1, 3  # exit status; 2 is a wrong command line
 START_OF_EVENT = "EVENT "  # of a line of the whole move that is an event
 NAME_OF_WHOLE_MOVE = re.compile(r"[A-Za-z0-9-]+")  # as the page server's address of a scene takes it
 ONLY_FOR_THE_PAGE = ("KICK3D_WARM", "KICK3D_KEYHELPER_ROBOFLOW")
+NO_PORT = 0  # of the page's key helper: that setting is left out here
 
 
 class CannotStart(Exception):
@@ -32,14 +33,20 @@ def settings_of_page() -> dict[str, str]:
     """The KICK3D_... variables the live page is started with, for the chain and the whole move."""
     sys.path.insert(0, str(PROJECT / "tools/demo"))
     import demo_setup
-    switches = dict(demo_setup.page_server(KEY_HELPER_PORT).switches)
-    switches["KICK3D_KEYHELPER"] = switches["KICK3D_KEYHELPER_ROBOFLOW"]
+    switches = dict(demo_setup.page_server(NO_PORT).switches)
     return {name: value for name, value in switches.items() if name not in ONLY_FOR_THE_PAGE}
 
 
 def make_environment(with_whole_move: bool) -> dict[str, str]:
     """The environment of the programs. The chain only reports whether a whole move follows."""
     return {**settings_of_page(), **os.environ, "KICK3D_WHOLE_MOVE": "1" if with_whole_move else "0"}
+
+
+def check_answers(*missing: str | None) -> None:
+    """missing: what services.py found, None if all is there."""
+    for problem in missing:
+        if problem:
+            raise CannotStart(problem)
 
 
 def check_out(out: Path) -> None:
@@ -94,6 +101,7 @@ def run_chain(video: Path, out: Path, with_whole_move: bool) -> int:
     check_out(out)
     if with_whole_move:
         check_name(out.name)
+    check_answers(services.missing_key_helper(), services.missing_files_of_a_run())
     program = start([str(CHAIN), str(video), "--out", str(out)], make_environment(with_whole_move))
     try:
         for line in whole_lines(out / "events.jsonl", program.stdout):
@@ -116,6 +124,7 @@ def run_whole_move(run_folder: Path, video: Path) -> int:
     events_file = run_folder / "events.jsonl"
     if not events_file.is_file():
         raise CannotStart("no events.jsonl in %s" % run_folder)
+    check_answers(services.missing_key_helper(), services.missing_files_of_a_run())
     folder = PROJECT / WHOLE_MOVES / run_folder.name
     SCENES.mkdir(parents=True, exist_ok=True)  # the scene goes there, and a fresh checkout does not have it
     (run_folder / LINK_TO_WHOLE_MOVE).write_text(json.dumps({"folder": str(folder)}))
