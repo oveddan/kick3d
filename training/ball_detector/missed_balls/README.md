@@ -2,7 +2,7 @@
 
 **Not adopted.** Counting the match ball alone, the new model (version 3) finds more on the clips it was trained on and fewer on
 Lamine Yamal's, which it never saw. It also takes more spare balls. The pipeline stays on version 2. A training set without spare
-balls is built; it is not uploaded or trained yet.
+balls is built and the commands to train on it are written; nothing of it is uploaded or trained yet.
 
 ## The match ball alone
 
@@ -40,13 +40,15 @@ got a find, which is always wrong.
 - **Both models take spare balls.** 33 held-out pictures have a match ball and a spare one. With the finds of all their crops put
   together, the surest is a spare ball in 12 of them for version 2 and 15 for version 3.
 - **The loss on Lamine Yamal is small.** Version 3 loses 10 match balls that version 2 finds and gains 4. No spare ball is involved.
-- In 38 more Yamal pictures the ball is outside the crop, so no model could find it. The older numbers count 37 of them as missed.
+- **What was wrong with the older numbers:** in 38 Yamal pictures the ball is outside the crop, so no model could find it, and they were
+  scored all the same: 37 of version 2's misses and 38 of version 3's. The older numbers overstate misses for that reason. Only
+  Yamal's row is touched: in every other clip's pictures the ball is in the crop.
 - The held-out pictures come from the same clips as the training pictures, at least 9 frames away. They do not show how the
   model does on a new match.
 - No person has checked any label or count here. "By eye" means an AI looking at contact sheets.
 
-**Which ball is which** (`kinds.py`): the stored answers of the judge below, with 37 of the 657 boxes corrected by eye
-(`kinds_by_eye.json`), 14 of them in the scoring. 21 of them are still spare balls in Pulisic's clip that the judge did not call spare.
+**Which ball is which** (`kinds.py`): the stored answers of the judge below, with 37 of the 657 boxes corrected
+(`kinds_by_eye.json`), 14 of them in the scoring. An AI made the corrections, looking at contact sheets; no person has checked them. 21 of them are still spare balls in Pulisic's clip that the judge did not call spare.
 Without the corrections the held-out line reads 104 / 24 / 3 / 1 and 121 / 7 / 4 / 0. The judge has not been asked about the older
 scoring pictures (Yamal, Pulisic's three views, at contact): their one labeled ball is taken to be the match ball.
 `spares_unboxed.json` adds spare balls there that had no box.
@@ -98,13 +100,20 @@ To revisit:
 - **Frames left out of the round because the ball was hidden or unclear (169):** it sees a match ball in 101. By eye about 60% of
   24 sampled do show one, so some usable frames were left out.
 
-## What is next
+## What is next: training without spare balls
 
-Upload the set without spare balls, with the older pictures, to a project of its own and train it with the settings of version 3.
-The older pictures
-hold 559 of the Vinicius clip, which `guard.py` refuses as an unknown video; that has to be settled first. Ask the judge about the
-older scoring pictures. Add a real set of pictures with no ball to the scoring, and have a person check the
-scoring labels.
+`match_round.py` does it in two commands, once the key helper is running. With `--dry-run` either one prints what it would send
+and makes no call.
+
+    python -B match_round.py start     # judge the older scoring labels, upload, make a version, check it, start the training
+    python -B match_round.py finish    # watch the training, then score versions 2 and 3 and the new model
+
+It uploads the 2,698 older pictures and the 760 of this round to a new private project, `kick-pose-v9-ball-match`; the older
+project is not touched. Settings and starting model are those of version 3, so the two differ only by this round's spare balls. If
+Roboflow refuses that starting model the command stops; `--from-coco` allows starting from COCO instead.
+
+The judge's word on the older scoring labels goes into the "as judged" table of `scores.json` only; the main table keeps their
+older truth. Still missing: a real set of pictures with no ball in the scoring, and a person's check of the scoring labels.
 
 ## Running it
 
@@ -120,7 +129,7 @@ Videos, stored runs and the pictures cut from them are not in git; everything ma
 4. `score_round.py` (the same Python) writes `scores.json`. It asks a model only for answers not in `work/answers`.
 5. `judge.py calibrate`, `run`, `report`.
 
-`propose.py`, `roboflow_round.py`, `score_round.py` and `judge.py` make paid calls; `judge.py report` does not. `guard.py` keeps the
+`propose.py`, `roboflow_round.py`, `match_round.py`, `score_round.py` and `judge.py` make paid calls; `judge.py report` does not. `guard.py` keeps the
 never-trained-on clips out. `label_record.json` says where every box came from. The uploaded pictures carry the tag
 `missed-balls-2026-12-30` on Roboflow.
 

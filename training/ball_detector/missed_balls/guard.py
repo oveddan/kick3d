@@ -9,6 +9,9 @@ from places import CLIP_OF_VIDEO, DATA, read, video_name
 
 YAMAL_VIDEO_ID = "7fq5-PfVlCg"
 PULISIC_VIDEO = "pulisic-bicycle-kick.mp4"
+# The Vinicius clip of the older set, not one of this round's CLIPS: versions 1 to 3 already trained on its 559 pictures. Only its
+# name is let through; every rule below still applies to its frames.
+KNOWN_TRAINING_VIDEOS = ("PfofPAS4M2I/source.mp4",)
 NEAR = 2  # frames each side of a held-out frame
 
 
@@ -48,7 +51,7 @@ def reason_to_leave_out(video: str, frame: int, rules: Rules) -> str | None:
     if YAMAL_VIDEO_ID in video:
         return "yamal"
     name = video_name(video)
-    if name not in CLIP_OF_VIDEO and name not in rules.ronaldo_test:
+    if name not in CLIP_OF_VIDEO and name not in rules.ronaldo_test and name not in KNOWN_TRAINING_VIDEOS:
         return "unknown video"  # also copies of a clip under another name, whose frames could not be compared
     if is_near(frame, rules.ronaldo_test.get(name, ())):
         return "ronaldo test"

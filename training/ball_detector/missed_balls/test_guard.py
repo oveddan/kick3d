@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from guard import PULISIC_VIDEO, Rules, reason_to_leave_out  # noqa: E402
+from guard import KNOWN_TRAINING_VIDEOS, PULISIC_VIDEO, Rules, reason_to_leave_out  # noqa: E402
 
 RONALDO_VIDEO = "Nt8198a0acA/source.f616.mp4"
 SERIE_A_VIDEO = "4ow3pfN9g88/source.mp4"
@@ -39,3 +39,11 @@ def test_folder_in_front_of_the_video_changes_nothing() -> None:
 
 def test_copy_under_another_name_is_refused() -> None:
     assert reason_to_leave_out("_dropped/seriea-55089056.mp4", 10, RULES) == "unknown video"
+
+
+def test_the_vinicius_clip_is_a_known_training_clip_and_still_under_the_rules() -> None:
+    vinicius = "PfofPAS4M2I/source.mp4"
+    assert KNOWN_TRAINING_VIDEOS == (vinicius,)
+    assert reason_to_leave_out("video/" + vinicius, 2578, RULES) is None
+    assert reason_to_leave_out(vinicius, 2578, RULES._replace(label_test={vinicius: {2577}})) == "label test picture"
+    assert reason_to_leave_out("copy/" + vinicius, 2578, RULES) == "unknown video"

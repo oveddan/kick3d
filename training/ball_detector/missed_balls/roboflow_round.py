@@ -1,4 +1,5 @@
 """The Roboflow side of this round: one project, one new version, one training. Nothing is deleted there.
+match_round.py uses the same steps for the set without spare balls, in a project of its own.
 
     KICK3D_KEYHELPER=http://127.0.0.1:8798 python -B training/ball_detector/missed_balls/roboflow_round.py STEP
         upload | generate | verify | train | watch [minutes]
@@ -15,8 +16,9 @@ import tempfile
 import time
 import zipfile
 from collections import defaultdict
+from contextlib import contextmanager
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator, NamedTuple
 
 import requests
 
@@ -30,7 +32,6 @@ from shared import sdk  # noqa: E402
 WORKSPACE, PROJECT = "3d-sports", "kick-pose-v9-ball"
 MODEL_TYPE, EPOCHS, SIDE = "rfdetr-small", 40, 1024
 CHECKPOINT = "3d-sports/kick-pose-v9-ball-2-rfdetr-small-t1"
-BEFORE = dict(train=2444, valid=252, test=2)  # version 2
 ENDED = ("finished", "failed", "stopped", "cancelled", "canceled", "error")
 RUN = HERE / "run.json"
 # the same as for version 2 (../rf.py)
@@ -42,26 +43,54 @@ CHANGES_WHILE_TRAINING = [
     dict(name="motion-blur", params=dict(pixels=14, angle=45, hdr_frames=1, probability=0.2))]
 
 
+class Target(NamedTuple):
+    """One project to build up and train in."""
+
+    project: str
+    section: str | None  # where run.json keeps its records; none: at the top, as for version 3
+    before: dict[str, int]  # the pictures the project has already, by split
+
+
+ROUND_3 = Target(PROJECT, None, dict(train=2444, valid=252, test=2))  # version 2
+
+
 def stop(reason: str) -> None:
     raise SystemExit("STOP: " + reason)
 
 
-def state() -> dict[str, Any]:
-    return read(RUN) if RUN.exists() else {}
+def state(target: Target = ROUND_3) -> dict[str, Any]:
+    everything = read(RUN) if RUN.exists() else {}
+    return everything.get(target.section, {}) if target.section else everything
 
 
-def remember(**what: Any) -> None:
-    write(RUN, dict(state(), **what))
+def remember(target: Target = ROUND_3, **what: Any) -> None:
+    now = dict(state(target), **what)
+    write(RUN, dict(state(), **{target.section: now}) if target.section else now)
 
 
-def count_calls() -> None:
-    """Every request the SDK makes from here on is counted with the rest of the round's."""
+def forget(target: Target, name: str) -> None:
+    now = {key: value for key, value in state(target).items() if key != name}
+    write(RUN, dict(state(), **{target.section: now}) if target.section else now)
+
+
+@contextmanager
+def counted_calls() -> Iterator[None]:
+    """Every request the SDK makes inside is counted with the rest of the round's."""
     plain = requests.Session.request
 
     def counted(session: requests.Session, method: str, url: str, **options: Any) -> requests.Response:
         calls.count("%s %s" % (method.upper(), re.sub(r"\?.*", "", url).split("/sdk/")[-1][:90]))
         return plain(session, method, url, **options)
     requests.Session.request = counted
+    try:
+        yield
+    finally:
+        requests.Session.request = plain
+
+
+def sent_places(files: dict[str, list[str]]) -> dict[str, dict[str, list[tuple[float, float]]]]:
+    """{split: {picture: corners of its boxes}} as build.py made them."""
+    return {split: places_of(read(WORK / "data" / split / "_annotations.coco.json")) for split in files}
 
 
 def check_files() -> dict[str, list[str]]:
@@ -102,23 +131,28 @@ def upload(rfapi: Any, key: str, workspace: Any) -> None:
         stop("not all of the %d pictures were taken with labels" % many)
 
 
-def generate(rfapi: Any, key: str, workspace: Any) -> None:
-    if "version" in state():
-        stop("version %s was made already" % state()["version"])
+def generate(rfapi: Any, key: str, workspace: Any, target: Target = ROUND_3) -> None:
+    if "version" in state(target):
+        stop("version %s was made already" % state(target)["version"])
     settings = {"preprocessing": {"auto-orient": True,
                                   "resize": {"width": SIDE, "height": SIDE, "format": "Stretch to"}},
                 "augmentation": {}}
-    version = str(workspace.project(PROJECT).generate_version(settings=settings))
-    remember(version=version, settings=settings)
+    version = str(workspace.project(target.project).generate_version(settings=settings))
+    remember(target, version=version, settings=settings)
+    wait_for_version(rfapi, key, target)
+
+
+def wait_for_version(rfapi: Any, key: str, target: Target) -> None:
+    version = state(target)["version"]
     for _ in range(40):
         time.sleep(20)
-        about = rfapi.get_version(key, WORKSPACE, PROJECT, version, nocache=True)["version"]
+        about = rfapi.get_version(key, WORKSPACE, target.project, version, nocache=True)["version"]
         if not about.get("generating") and about.get("images"):
             break
     else:
         stop("version %s is not ready" % version)
-    remember(about={name: about.get(name) for name in ("images", "splits", "preprocessing", "augmentation")})
-    print(version, state()["about"])
+    remember(target, about={name: about.get(name) for name in ("images", "splits", "preprocessing", "augmentation")})
+    print(version, state(target)["about"])
 
 
 def places_of(coco: dict[str, Any]) -> dict[str, list[tuple[float, float]]]:
@@ -134,11 +168,12 @@ def places_of(coco: dict[str, Any]) -> dict[str, list[tuple[float, float]]]:
     return found
 
 
-def verify(rfapi: Any, key: str, workspace: Any) -> None:
-    """The version as Roboflow gives it back: the counts, and every box of this round where it was sent."""
-    files, version = check_files(), state()["version"]
+def verify(rfapi: Any, key: str, workspace: Any, target: Target = ROUND_3,
+           sent_by_split: dict[str, dict[str, list[tuple[float, float]]]] | None = None) -> None:
+    """The version as Roboflow gives it back: the counts, and every box where it was sent."""
+    sent_by_split, version = sent_by_split or sent_places(check_files()), state(target)["version"]
     for _ in range(40):
-        answer = rfapi.get_version_export(key, WORKSPACE, PROJECT, version, "coco")
+        answer = rfapi.get_version_export(key, WORKSPACE, target.project, version, "coco")
         if "export" in answer:
             break
         time.sleep(20)
@@ -147,10 +182,10 @@ def verify(rfapi: Any, key: str, workspace: Any) -> None:
     archive = zipfile.ZipFile(io.BytesIO(requests.get(answer["export"]["link"], timeout=900).content))
     report: dict[str, Any] = defaultdict(int)
     counts = {}
-    for split in BEFORE:
+    for split in target.before:
         got = places_of(json.loads(archive.read(split + "/_annotations.coco.json")))
         counts[split] = len(got)
-        sent = places_of(read(WORK / "data" / split / "_annotations.coco.json")) if split in files else {}
+        sent = sent_by_split.get(split, {})
         for name in sent:  # nine crops were sent twice under two names, and Roboflow kept one of each
             twins = [other for other in got if other not in sent and other.split("__")[0] == name.split("__")[0]]
             if name not in got and len(twins) == 1:
@@ -164,58 +199,65 @@ def verify(rfapi: Any, key: str, workspace: Any) -> None:
             report["with another count"] += len(back) != len(corners)
             report["moved"] += sum(max(abs(one[0] - other[0]), abs(one[1] - other[1])) > 0.003
                                    for one, other in zip(sorted(corners), back))
-    remember(check=dict(report, splits=counts))
+    remember(target, check=dict(report, splits=counts))
     print(counts, dict(report))
-    wanted = {split: BEFORE[split] + len(files.get(split, [])) for split in BEFORE}
+    wanted = {split: many + len(sent_by_split.get(split, {})) for split, many in target.before.items()}
     if counts != wanted or report["moved"] or report["with another count"]:
         stop("the version is not old + new: wanted %s" % wanted)
-    remember(verified=True)
+    remember(target, verified=True)
 
 
-def train(rfapi: Any, key: str, workspace: Any) -> None:
-    """The round's only training. From COCO only when Roboflow refuses to go on from version 2's model."""
-    now = state()
+def train(rfapi: Any, key: str, workspace: Any, target: Target = ROUND_3, from_coco: bool = True) -> None:
+    """The project's only training. From COCO only when Roboflow refuses to go on from version 2's model, and only if allowed."""
+    now = state(target)
     if not now.get("verified"):
         stop("verify the version first")
     if "training" in now:
         stop("one training was allowed and it was started")
-    recipe = rfapi.get_train_recipe(key, WORKSPACE, PROJECT, now["version"], model_type=MODEL_TYPE)["template"]
+    if "training_asked" in now:
+        stop("a training was asked for and no answer came. Look in the project before asking again")
+    recipe = rfapi.get_train_recipe(key, WORKSPACE, target.project, now["version"], model_type=MODEL_TYPE)["template"]
     recipe["hyperparameters"] = dict(recipe.get("hyperparameters") or {}, epochs=EPOCHS)
     recipe["online_augmentation"] = dict(recipe.get("online_augmentation") or {}, splits=["train"],
                                          steps=CHANGES_WHILE_TRAINING)
-    for checkpoint in (CHECKPOINT, None):
+    for checkpoint in (CHECKPOINT, None) if from_coco else (CHECKPOINT,):
+        remember(target, training_asked=round(time.time()))
         try:
-            answer = rfapi.create_training_v2(key, WORKSPACE, PROJECT, now["version"], checkpoint=checkpoint,
+            answer = rfapi.create_training_v2(key, WORKSPACE, target.project, now["version"], checkpoint=checkpoint,
                                               model_type=MODEL_TYPE, epochs=EPOCHS, train_recipe=recipe)
         except rfapi.RoboflowError as error:
-            remember(**{"refused_" + ("checkpoint" if checkpoint else "coco"): str(error)[:1500]})
+            forget(target, "training_asked")
+            remember(target, **{"refused_" + ("checkpoint" if checkpoint else "coco"): str(error)[:1500]})
             print("refused, checkpoint", checkpoint, str(error)[:900])
             if getattr(error, "status_code", None) not in (400, 404, 422):
                 stop("not a refusal of the checkpoint: nothing more is started")
             continue
-        remember(training=dict(answer, started_from=checkpoint or "COCO", recipe=recipe))
+        forget(target, "training_asked")
+        remember(target, training=dict(answer, started_from=checkpoint or "COCO", recipe=recipe))
         print(json.dumps(answer), "from", checkpoint or "COCO")
         return
     stop("no training was started")
 
 
-def watch(rfapi: Any, key: str, workspace: Any, minutes: str = "60") -> None:
+def watch(rfapi: Any, key: str, workspace: Any, minutes: str = "60", target: Target = ROUND_3) -> None:
     """Asks every five minutes, until the training has ended or the time is up."""
-    training, until = state()["training"], time.time() + 60 * float(minutes)
-    address = "%s/%s/%s/%s/v2/trainings/get" % (rfapi.API_URL, WORKSPACE, PROJECT, state()["version"])
+    training, until = state(target)["training"], time.time() + 60 * float(minutes)
+    address = "%s/%s/%s/%s/v2/trainings/get" % (rfapi.API_URL, WORKSPACE, target.project, state(target)["version"])
     while True:
         try:
             answer = requests.get(address, timeout=120, params=dict(
                 api_key=key, trainingId=training["trainingId"], includeEpochs="true"))
             answer.raise_for_status()
             about = answer.json()
-            write(WORK / "epochs.json", about)
-            remember(training=dict(training, status=about["status"], models=about.get("models"),
+            write(WORK / ("epochs%s.json" % ("_" + target.section if target.section else "")), about)
+            remember(target, training=dict(training, status=about["status"], models=about.get("models"),
                                    epochs_done=len(about.get("epochs") or [])))
             print(time.strftime("%H:%M:%S"), about["status"], len(about.get("epochs") or []), about.get("exception"),
                   flush=True)
             if about["status"] in ENDED:
                 return
+        except requests.ConnectionError:  # every call goes to the key helper on this machine
+            stop("the key helper is gone. The training goes on; run this again when the helper is back")
         except requests.RequestException as error:
             print(time.strftime("%H:%M:%S"), "trying again after", type(error).__name__, flush=True)
         if time.time() > until:
@@ -224,15 +266,20 @@ def watch(rfapi: Any, key: str, workspace: Any, minutes: str = "60") -> None:
         time.sleep(300)
 
 
-def main() -> None:
+def connect() -> tuple[Any, str, Any]:
+    """-> (rfapi, placeholder key, workspace), through the key helper."""
     _, rfapi, key = sdk()
-    count_calls()
     import roboflow
     workspace = roboflow.Roboflow(api_key=key).workspace()
     if workspace.url != WORKSPACE:
         stop("wrong workspace")
+    return rfapi, key, workspace
+
+
+def main() -> None:
     steps = dict(upload=upload, generate=generate, verify=verify, train=train, watch=watch)
-    steps[sys.argv[1]](rfapi, key, workspace, *sys.argv[2:])
+    with counted_calls():
+        steps[sys.argv[1]](*connect(), *sys.argv[2:])
 
 
 if __name__ == "__main__":

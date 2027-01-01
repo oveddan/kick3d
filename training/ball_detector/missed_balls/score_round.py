@@ -1,7 +1,7 @@
-"""Version 2's model against this round's, on the same crops: one row a clip.
+"""Version 2's model against this round's two, on the same crops: one row a clip.
 
-    KICK3D_KEYHELPER=http://127.0.0.1:8798 python -B training/ball_detector/missed_balls/score_round.py [old] [new]
-        -> scores.json and the table. Without a name: both models. Answers are kept, so nothing is asked twice.
+    KICK3D_KEYHELPER=http://127.0.0.1:8798 python -B training/ball_detector/missed_balls/score_round.py [old] [new] [match]
+        -> scores.json and the table. Without a name: every model there is; `match` is the one of match_round.py. Answers are kept, so nothing is asked twice.
 
 Python: the one with the `roboflow` SDK (training/exp_unlabelled). Two sets of pictures:
   before    the truth ../score.py had already. Lamine Yamal's clip and Pulisic's front view were never trained on. Pulisic's
@@ -25,13 +25,14 @@ import zlib
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from functools import cache
+from pathlib import Path
 from typing import Any
 
 import cv2
 import numpy as np
 
 import calls
-from kinds import MATCH, SPARE, SPARES_UNBOXED, Kinds, kind_of, round_kinds
+from kinds import MATCH, SPARE, SPARES_UNBOXED, Kinds, kind_of, older_kinds, place, round_kinds
 from places import CLIP_OF_VIDEO, CODE, DATA, FRAMES, HERE, WORK, read, write
 from split_score import Box, Case, in_crop, pictures_with_both, split_table, split_verdict
 
@@ -46,16 +47,20 @@ OLDER_CLIPS = {"yamal": "yamal (never trained on)", "seriea": "seriea at contact
                "yfb": "bellingham at contact", "pfof": "vinicius at contact", "ronaldo": "ronaldo at contact"}
 
 def models() -> dict[str, str]:
-    """{old, new: the address of a hosted model}. The new one is known once the training has ended."""
+    """{old, new, match: the address of a hosted model}. A new one is known once its training has ended."""
     found = dict(old="3d-sports/kick-pose-v9-ball-2-rfdetr-small-t1")
-    for model in (read(RUN).get("training") or {}).get("models") or []:
-        name = model if isinstance(model, str) else model.get("id") or model.get("modelId") or model.get("url")
-        if name:
-            found["new"] = name if name.startswith("3d-sports/") else "3d-sports/" + name
+    for tag, records in (("new", read(RUN)), ("match", read(RUN).get("match") or {})):
+        for model in (records.get("training") or {}).get("models") or []:
+            name = model if isinstance(model, str) else model.get("id") or model.get("modelId") or model.get("url")
+            if name:
+                found[tag] = name if name.startswith("3d-sports/") else "3d-sports/" + name
     return found
 
 
-def cases_before(unboxed: dict[str, list[Box]]) -> list[Case]:
+def cases_before(unboxed: dict[str, list[Box]], judged: Kinds | None = None) -> list[Case]:
+    """`judged`: the judge's word on the older balls, for the table "as judged". Without it their older truth stands."""
+    def kind(name: str, box: Box, older: str) -> str:
+        return (judged or {}).get(place(name, box), older)
     cases = []
     for clip in ("yamal", "pulisic", "seriea", "rnvd", "yfb", "pfof", "ronaldo"):
         rows = [row for row in score.pictures(clip) if row["boxes"] and row["boxes"][0][0] is not None
@@ -69,10 +74,10 @@ def cases_before(unboxed: dict[str, list[Box]]) -> list[Case]:
             title = "pulisic " + row["group"] + (" (never trained on)" if row["group"] == "front" else "") \
                 if clip == "pulisic" else OLDER_CLIPS[clip]
             cases.append(Case("before", title, row["id"], "contact" if row["contact"] else "other", score.crop_of(row),
-                              [box for box, kind in row["boxes"] if kind == "match"],
-                              [box for box, kind in row["boxes"] if kind != "match" and box], picture,
-                              matches=[box for box, kind in row["boxes"] if kind == MATCH],
-                              spares=[box for box, kind in row["boxes"] if kind == SPARE] + unboxed.get(row["id"], [])))
+                              [box for box, older in row["boxes"] if older == "match"],
+                              [box for box, older in row["boxes"] if older != "match" and box], picture,
+                              matches=[box for box, older in row["boxes"] if kind(row["id"], box, older) == MATCH],
+                              spares=[box for box, older in row["boxes"] if kind(row["id"], box, older) == SPARE] + unboxed.get(row["id"], [])))
     return cases
 
 
@@ -128,10 +133,21 @@ def hosted(what: str, model: str, body: bytes) -> dict[str, Any]:
     raise SystemExit("STOP: no answer from " + model)
 
 
+def older_answer(case: Case) -> Path:
+    return score.ANS / "all_crop" / (case.name + ".json")
+
+
+def answer_file(model: str, case: Case) -> Path:
+    return WORK / "answers" / model.split("/")[-1] / (case.name + ".json")
+
+
+def is_stored(tag: str, model: str, case: Case) -> bool:
+    return answer_file(model, case).exists() or tag == "old" and older_answer(case).exists()
+
+
 def ask(tag: str, model: str, case: Case) -> list[dict[str, Any]]:
     """The balls the model finds, surest first. Version 2's older answers are used where there are any."""
-    file = WORK / "answers" / model.split("/")[-1] / (case.name + ".json")
-    older = score.ANS / "all_crop" / (case.name + ".json")
+    file, older = answer_file(model, case), older_answer(case)
     if tag == "old" and older.exists():
         return read(older)["balls"]
     if not file.exists():
@@ -187,13 +203,23 @@ def table(verdicts: dict[str, dict[str, str]], cases: list[Case]) -> dict[str, d
     return counts
 
 
+def all_cases() -> list[Case]:
+    unboxed = read(SPARES_UNBOXED)
+    return cases_before(unboxed) + cases_held_out(round_kinds(), unboxed)
+
+
 def main() -> None:
-    known, wanted = models(), sys.argv[1:] or ["old", "new"]
+    known = models()
+    wanted = sys.argv[1:] or list(known)
     if missing := [tag for tag in wanted if tag not in known]:
-        raise SystemExit("STOP: no model yet for %s. Run roboflow_round.py watch first" % missing)
-    unboxed = read(SPARES_UNBOXED) if SPARES_UNBOXED.exists() else {}
-    cases = cases_before(unboxed) + cases_held_out(round_kinds(), unboxed)
-    as_judged = cases_held_out(round_kinds(by_eye=False), unboxed)  # the same crops, without the corrections by eye
+        raise SystemExit("STOP: no model yet for %s. Its training has not ended" % missing)
+    if "match" in wanted:
+        calls.count_for_match()
+    cases, unboxed, judged = all_cases(), read(SPARES_UNBOXED), older_kinds()
+    # the same crops, by the judge's word alone: no corrections by eye, and the older pictures once it was asked about them
+    as_judged = (cases_before(unboxed, judged) if judged else []) + cases_held_out(round_kinds(by_eye=False), unboxed)
+    if judged:
+        print("older balls the judge calls spare:", sum(kind == SPARE for kind in judged.values()), "of", len(judged))
     answers = {}
     for tag in wanted:
         ask(tag, known[tag], cases[-1])  # the first call loads the model

@@ -63,7 +63,8 @@ is no ball."""
 
 CONTENTS = ("match_ball", "other_ball", "not_a_ball", "cannot_tell")
 UNREADABLE = "unreadable"
-KEPT, LEFT_OUT = "kept", "left out"
+KEPT, LEFT_OUT, CALIBRATION_GROUP = "kept", "left out", "calibration"
+OLDER_SCORING = "older scoring"  # the balls of ../score.py's pictures, asked about by match_round.py
 Row = dict[str, Any]
 
 
@@ -94,7 +95,7 @@ def boxes_to_judge(records: list[Row], proposals: dict[str, list[Row]], shown: d
 
 
 def calibration_boxes() -> list[Row]:
-    return [dict(row, clip=clip_of(row["id"]), group="calibration") for row in read(CALIBRATION)]
+    return [dict(row, clip=clip_of(row["id"]), group=CALIBRATION_GROUP) for row in read(CALIBRATION)]
 
 
 def key_of(row: Row) -> str:

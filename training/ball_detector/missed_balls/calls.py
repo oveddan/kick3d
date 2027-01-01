@@ -12,6 +12,13 @@ import client  # noqa: E402
 MOST = 2500
 LOG = WORK / "calls.jsonl"
 LOCK = threading.Lock()
+MOST_MATCH = 1200  # the training without spare balls: about 500 to score it, the rest for upload and watching
+
+
+def count_for_match() -> None:
+    """From here on the calls belong to the training without spare balls, which has a log and a limit of its own."""
+    global LOG, MOST
+    LOG, MOST = WORK / "calls_match.jsonl", MOST_MATCH
 
 
 def count(what: str) -> None:
