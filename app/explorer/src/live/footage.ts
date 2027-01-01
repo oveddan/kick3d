@@ -36,11 +36,13 @@ export function footageAround(run: Run, shot: number, moment: number | null): Ex
   return excerptOfFrames(run, Math.max(first, Math.min(wanted, last - AFTER_CUT - longest)), last - AFTER_CUT);
 }
 // Returns the excerpt that stands for the whole video: the first shot's kick. Until the run has found that it is the one the presenter
-// chose to open with (`open` in the address), which is no result of the run.
+// chose to open with (`open` in the address), which is no result of the run: without a limit it plays on to the end of the video.
 export function highlightOf(run: Run, opensAt: number): Excerpt {
   const kick = foundContacts(run)[0];
   return kick ? footageAround(run, kick.shot, kick.frame) : { from: opensAt, to: opensAt + run.longestFootage };
 }
+// Whether a video has come to the end of its excerpt. One without an end stops where the file does, and is then `ended`.
+export const hasPlayedOut = ({ to }: Excerpt, { ended, paused, currentTime }: Pick<HTMLVideoElement, 'ended' | 'paused' | 'currentTime'>): boolean => ended || (paused && currentTime >= to - 0.05);
 // Returns the part of a clock from contact that is heard, or seen as footage: all of a short one, else the last part up to a little after the shot.
 export function playedPart([from, to]: readonly [from: number, to: number], run: Run): Excerpt {
   if (isLimitOff(run)) return { from, to };
