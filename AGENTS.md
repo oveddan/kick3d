@@ -1,0 +1,11 @@
+# For agents
+
+This repository turns broadcast replays of a soccer kick into 3D.
+
+- How to run a clip, read what came out, judge it, and use one block alone: `.claude/skills/kick3d/SKILL.md`.
+  Read it first, whichever agent you are.
+- What must be installed: `docs/setup.md`. What is missing: `python3 tools/setup/check.py`.
+- All commands: `python3 tools/kick3d/kick3d.py --help`.
+- Tests: `pipeline/workflow/.venv/bin/python -m pytest tests -q`. Those that need footage or weights skip.
+
+Footage, runs and API keys are never committed.
