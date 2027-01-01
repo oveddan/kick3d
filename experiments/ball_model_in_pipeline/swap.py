@@ -13,7 +13,29 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 MODELS = {"current": "3d-sports/kick-pose-v9-ball-2-rfdetr-small-t1",
           "new": "3d-sports/kick-pose-v9-ball-match-2-1-rfdetr-small-t1"}
+RECORD = "detector.txt"  # in every output folder: the model it was made with
 LOCK = threading.Lock()
+
+
+class OtherDetector(Exception):
+    """An output folder was made with another detector than its tag stands for now, or does not say with which."""
+
+
+def check_detector(folder: Path, tag: str) -> None:
+    """Raises OtherDetector if what is in `folder` was not made with today's MODELS[tag]. An empty folder is fine."""
+    if not folder.exists() or not any(folder.iterdir()):
+        return
+    made_with = (folder / RECORD).read_text().strip() if (folder / RECORD).exists() else "an unknown detector (no %s)" % RECORD
+    if made_with != MODELS[tag]:
+        raise OtherDetector("%s was made with %s, but \"%s\" is now %s: delete or move that folder" % (folder, made_with, tag, MODELS[tag]))
+
+
+def claim_folder(folder: Path, tag: str) -> None:
+    """Makes the output folder and writes down its detector, after check_detector."""
+    with LOCK:
+        check_detector(folder, tag)
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / RECORD).write_text(MODELS[tag] + "\n")
 
 
 def swapped(body: bytes, tag: str) -> bytes:

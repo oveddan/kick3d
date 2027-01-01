@@ -35,6 +35,7 @@ FILMS = {"4ow3pfN9g88": "Serie A", "7fq5-PfVlCg": "Lamine Yamal", "pulisic-bicyc
 FRAMES_TO_FILM = {7519: "4ow3pfN9g88", 6244: "7fq5-PfVlCg", 5310: "pulisic-bicycle-kick", 4743: "yfbTTmvIGG0",
                   1355: "RNVDMLhgVbk", 3699: "Nt8198a0acA", 3687: "PfofPAS4M2I"}
 AT_ONCE = 6
+SKIPS_SAID: set[str] = set()  # the lines of skipped() so far: kicks() is called more than once
 
 
 class Move(NamedTuple):
@@ -66,6 +67,25 @@ def film_of(video: str) -> str:
     return Path(video).parent.name if Path(video).parent.name not in ("video", "_dropped") else Path(video).stem
 
 
+def clip_of(video: str) -> str:
+    """The clip's short name, or the film's own name where FILMS has none."""
+    return FILMS.get(film_of(video), film_of(video))
+
+
+def clip_order(clip: str) -> tuple[int, str]:
+    """Sorts clips as FILMS lists them, the ones it does not have after those, by name."""
+    known = list(FILMS.values())
+    return (known.index(clip) if clip in known else len(known), clip)
+
+
+def skipped(name: str, reason: str) -> None:
+    """Names a live run that is left out, once."""
+    line = "skipped %s: %s" % (name, reason)
+    if line not in SKIPS_SAID:
+        SKIPS_SAID.add(line)
+        print(line, flush=True)
+
+
 def moves() -> list[Move]:
     """Every stored move with cameras, the scorer and clocks from before the ball; the newest of a clip first, copies once.
 
@@ -84,32 +104,45 @@ def moves() -> list[Move]:
         same = json.dumps([state["shots"], state["kick_frame"], state["launch_place"], clocks["late"]], sort_keys=True)
         if same not in known:
             known.add(same)
-            found.append(Move(FILMS[film_of(state["video"])], folder.name, folder, state, clocks))
+            found.append(Move(clip_of(state["video"]), folder.name, folder, state, clocks))
     newest_first = sorted(found, key=lambda move: (move.name[:1].isdigit(), move.name), reverse=True)
-    return sorted(newest_first, key=lambda move: list(FILMS.values()).index(move.clip))
+    return sorted(newest_first, key=lambda move: clip_order(move.clip))
 
 
 def kicks() -> list[Kick]:
-    """Every stored live run with a motion.json, newest first within a clip, the same inputs once."""
+    """Every stored live run with a motion.json, newest first within a clip, the same inputs once. A run that
+    cannot be used is named, with the reason."""
     found, known = [], set()
     files = [*sorted(DATA.glob("app/explorer/runs/*/out/motion.json"), reverse=True),
              *sorted(DATA.glob("pipeline/workflows_run/out/run*/*/motion.json"), reverse=True)]
     for file in files:
+        name = file.parent.parent.name if file.parent.name == "out" else "%s-%s" % (file.parent.parent.name, file.parent.name)
         given = read(file).get("given")
+        if not given:
+            skipped(name, "its motion.json has no given")
+            continue
+        if not (file.parent / "events.jsonl").exists():
+            skipped(name, "no events.jsonl")
+            continue
         events = [json.loads(line) for line in (file.parent / "events.jsonl").read_text().splitlines() if line.strip()]
         cuts = [event for event in events if event["step"] == "cuts" and event.get("frames_read")]
+        if not cuts:
+            skipped(name, "no cuts event with frames_read")
+            continue
         recorded = file.parent.parent / "recorded.jsonl"
         video = DATA / json.loads(recorded.open().readline())["video"] if recorded.exists() and file.parent.name == "out" else None
         if not video or not video.exists() or video.parent.name == "_dropped":
-            name = FRAMES_TO_FILM.get(cuts[-1]["frames_read"]) if cuts else None
-            options = [*DATA.glob("video/%s/source*.mp4" % name), *DATA.glob("video/%s.mp4" % name)] if name else []
-            video = options[0] if options else None
+            film = FRAMES_TO_FILM.get(cuts[-1]["frames_read"])
+            options = [*DATA.glob("video/%s/source*.mp4" % film), *DATA.glob("video/%s.mp4" % film)] if film else []
+            video = options[0] if options else video if video and video.exists() else None
+        if not video:
+            skipped(name, "no video found")
+            continue
         same = json.dumps(given, sort_keys=True)
-        if given and video and same not in known:
+        if same not in known:
             known.add(same)
-            name = file.parent.parent.name if file.parent.name == "out" else "%s-%s" % (file.parent.parent.name, file.parent.name)
-            found.append(Kick(FILMS[film_of(str(video))], name, file, video, cuts[-1]["fps"]))
-    return sorted(found, key=lambda kick: list(FILMS.values()).index(kick.clip))
+            found.append(Kick(clip_of(str(video)), name, file, video, cuts[-1]["fps"]))
+    return sorted(found, key=lambda kick: clip_order(kick.clip))
 
 
 def first_of_each(cases: list) -> list:
@@ -126,8 +159,8 @@ def run_step(command: list[str], log: Path, **more: str) -> bool:
 def make_kick(kick: Kick, tag: str) -> str:
     """The live ball step of one run with one detector."""
     folder = OUT / "kick" / kick.name / tag
+    swap.claim_folder(folder, tag)
     if not (folder / "kick.json").exists():
-        folder.mkdir(parents=True, exist_ok=True)
         run_step([str(HERE / "kick_step.py"), tag, str(kick.motion), str(kick.video), str(kick.frames_per_second), str(folder)], folder / "said.txt")
     return "%s %s %s: %s" % (kick.clip, kick.name, tag, "done" if (folder / "kick.json").exists() else "FAILED")
 
@@ -143,7 +176,11 @@ def launch_place(move: Move, tag: str) -> list[float]:
     for kick in kicks():
         if kick.clip == move.clip and (read(kick.motion)["ball"].get("contact") or {}).get("position") == stored:
             make_kick(kick, tag)
-            ours = read(OUT / "kick" / kick.name / tag / "kick.json")["ball"].get("contact") or {}
+            answer = OUT / "kick" / kick.name / tag / "kick.json"
+            if not answer.exists():
+                print(move.clip, move.name, tag, "starts at the stored ball: the kick step of", kick.name, "FAILED", flush=True)
+                return stored
+            ours = read(answer)["ball"].get("contact") or {}
             return ours.get("position") or stored
     print(move.clip, move.name, "starts at the stored ball: its live run is not stored", flush=True)
     return stored
@@ -167,8 +204,11 @@ def make_whole(move: Move, tag: str, same_film: Path | None = None) -> str:
     """The ball steps of one move with one detector. same_film: a finished folder whose answers are used where the
     very same pictures are asked about."""
     folder = OUT / "whole" / move.name / tag
+    swap.claim_folder(folder, tag)
     if (folder / "who.json").exists():
         return "%s %s %s: there" % (move.clip, move.name, tag)
+    if same_film:
+        swap.check_detector(same_film, tag)
     prepare(move, tag)
     if same_film and (same_film / "answers").exists():
         shutil.copytree(same_film / "answers", folder / "answers", dirs_exist_ok=True)
@@ -181,11 +221,12 @@ def make_whole(move: Move, tag: str, same_film: Path | None = None) -> str:
 
 def plan() -> None:
     """What there is, and the requests the stored moves needed."""
+    all_kicks, all_moves = kicks(), moves()
     print("| clip | runs for the kick | runs for the whole move | newest move | views | pictures in the film | requests of a move, stored |\n|" + "---|" * 7)
     total = 0
-    for clip in FILMS.values():
-        of_kick = [kick for kick in kicks() if kick.clip == clip]
-        of_move = [move for move in moves() if move.clip == clip]
+    for clip in sorted({*FILMS.values(), *(case.clip for case in [*all_kicks, *all_moves])}, key=clip_order):
+        of_kick = [kick for kick in all_kicks if kick.clip == clip]
+        of_move = [move for move in all_moves if move.clip == clip]
         asked = [len(list(move.folder.glob("answers/kick3d-ball-looks*"))) or 50 for move in of_move]
         total += 2 * (sum(asked) + 3 * len(of_kick) + 30 * len(of_move))
         print("| %s | %d | %d | %s | %s | %s | %s |" % (
@@ -211,7 +252,10 @@ def main() -> None:
             jobs = [pool.submit(make_whole, move, tag, None if newest[move.clip] == move else OUT / "whole" / newest[move.clip].name / tag)
                     for move in cases for tag in swap.MODELS]
         for job in jobs:
-            print(job.result(), flush=True)
+            try:
+                print(job.result(), flush=True)
+            except swap.OtherDetector as refusal:
+                print("REFUSED:", refusal, flush=True)
 
 
 if __name__ == "__main__":

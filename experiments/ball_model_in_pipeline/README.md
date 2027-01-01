@@ -10,6 +10,8 @@ The numbers, one row a clip, are in [results.md](results.md); everything behind 
 The pipeline sends each hosted Workflow as its whole definition with every request. `swap.py` replaces the
 detector's name in that request as it leaves. No file of the pipeline and nothing saved at Roboflow changes, and
 SAM 3, the cameras, the clocks at the start and every rule stay the same.
+Each output folder records its detector in `detector.txt`; after a change of `MODELS` in `swap.py`, a folder made with
+another detector, or without that record, is refused until it is deleted or moved.
 
 ## What was read off the contact sheets
 

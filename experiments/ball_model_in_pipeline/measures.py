@@ -10,6 +10,8 @@ from typing import Any
 
 import numpy as np
 
+import swap
+
 STEP_SECONDS = 0.04
 FASTEST_BALL = 45.0  # m/s, as in pipeline/whole_move/verdicts.py: a faster step is no ball
 ON_PATH = 0.4  # meters from a line of sight to the path: the find is the ball of the path (SPARE_BALL_LINE there)
@@ -105,9 +107,18 @@ def one_kick(folder: Path) -> dict[str, Any]:
                 foot=ball.get("kicking_foot") or answer["foot_of_motion"])
 
 
+def both_kicks_there(folder: Path) -> bool:
+    """Whether a run has the kick of both detectors, the ones that MODELS names now."""
+    for tag in ("current", "new"):
+        swap.check_detector(folder / tag, tag)
+    return all((folder / tag / "kick.json").exists() for tag in ("current", "new"))
+
+
 def both_moves(folder: Path) -> dict[str, Any] | None:
     """The row of a move, or None if a side is missing."""
     sides = {"current": folder / "current", "new": folder / "new"}
+    for tag, side in sides.items():
+        swap.check_detector(side, tag)
     if not all((side / "who.json").exists() for side in sides.values()):
         return None
     meters = apart(*(places_of(read(side / "ball.json")) for side in sides.values()))
@@ -130,7 +141,7 @@ def write_table(moves: list, kicks: list, all_moves: list, all_kicks: list) -> N
     of_kicks = {}
     for kick in kicks:
         folder = here / "out/kick" / kick.name
-        if all((folder / tag / "kick.json").exists() for tag in ("current", "new")):
+        if both_kicks_there(folder):
             of_kicks[kick.clip] = dict(run=kick.name, current=one_kick(folder / "current"), new=one_kick(folder / "new"))
     lines = ["# Both detectors through the same ball steps", "", "Each cell: today's detector / the new one.", "", "## The whole move", "",
              "| clip | pictures looked at, whole + close | close looks where the detector had the ball | only SAM 3 had it | instants placed | share | holes, longest | jumps | apart: middle, most (m) | instants over 0.5 m apart, of those both have | pass |",
@@ -156,7 +167,7 @@ def write_table(moves: list, kicks: list, all_moves: list, all_kicks: list) -> N
             repeats.setdefault(move.clip, []).append(dict(run=move.name, **row))
     for kick in all_kicks:
         folder = here / "out/kick" / kick.name
-        if all((folder / tag / "kick.json").exists() for tag in ("current", "new")):
+        if both_kicks_there(folder):
             kick_repeats.setdefault(kick.clip, []).append({tag: one_kick(folder / tag) for tag in ("current", "new")})
     lines += ["", "## All stored runs of the same clips", "", "Middle over the runs, least to most in brackets.", "",
               "| clip | moves | share placed | jumps, all runs | most instants over 0.5 m apart | kicks | kicks good | kicks refused |", "|" + "---|" * 8]
