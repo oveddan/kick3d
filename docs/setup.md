@@ -104,7 +104,7 @@ docker compose --profile '*' down
 - **The pose service**, for single steps: `docker compose up --detach --wait pose`. `KICK3D_POSE_PORT=8792` moves its port on your machine.
 - **The key** is in no file and not in the image, but whoever may use Docker on your machine can read it with `docker inspect` while the helper's container
   exists. The helper listens inside the containers' network only. A key helper that runs outside Docker does not answer containers; it refuses them on purpose.
-- **On a Mac** a container cannot use the Apple GPU. ViTPose took 3 to 6 s a picture there and 0.5 s outside Docker, and over a minute to load, so use Docker there for the tests and run outside it for real work.
+- **On a Mac** a container cannot use the Apple GPU. ViTPose took 2 to 6 s a picture there and 0.5 s outside Docker, and one to two minutes to load, so use Docker there for the tests and run outside it for real work.
 - **NVIDIA card on Linux:** no special base image is needed, as PyTorch's CUDA build brings its libraries. Install the
   [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html), write the file below as
   `compose.override.yaml`, and build with `KICK3D_TORCH=gpu docker compose build`. Not tested yet.
