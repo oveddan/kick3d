@@ -7,7 +7,34 @@ A hosted `rfdetr-keypoint-two-stage` training fails at export with our 20-joint 
 
 **The toe is the tip of the boot**, in the labels, in the marks and in every score.
 
-RESULTS_GO_HERE
+## Result
+
+**Both ways work.** All four trainings passed export, and the repurposed slots moved to the feet. Toes on Pulisic's front view miss by 3.3 to 4.5% of his height, where v9 missed by 10.3%. ViTPose misses by 3.2% and has fewer big misses, so it stays the best.
+
+Median / 90th percentile / share over 10%, in percent of the player's height:
+
+| Model | Toes, front view (21 marks) | Ankles, front view (24) | Swaps | Toes, 36 pictures (60) | Ankles, 36 pictures (69) | Swaps |
+|---|---|---|---|---|---|---|
+| ViTPose | 3.2 / 9.7 / 9.5% | 1.6 / 4.3 / 4.2% | 3 of 31 | 2.8 / 17.2 / 15.0% | 1.4 / 13.4 / 11.6% | 3 of 36 |
+| v9 | 10.3 / 27.4 / 52.4% | 4.0 / 35.5 / 33.3% | 3 of 31 | not stored | not stored | |
+| c, no toes | none | 2.0 / 6.4 / 8.3% | 0 of 31 | none | 1.8 / 12.5 / 11.6% | 3 of 36 |
+| A | 3.5 / 15.9 / 19.0% | none | 0 of 31 | 3.5 / 37.1 / 25.0% | none | 0 of 36 |
+| B | 4.0 / 14.7 / 23.8% | 1.6 / 6.2 / 8.3% | 0 of 31 | 3.1 / 23.9 / 20.0% | 1.8 / 10.8 / 11.6% | 3 of 36 |
+| B3 | 4.5 / 12.3 / 19.0% | 2.0 / 11.3 / 16.7% | 1 of 31 | 3.9 / 15.3 / 16.7% | 2.0 / 13.0 / 13.0% | 3 of 36 |
+| B3 again | 3.3 / 15.6 / 23.8% | 1.6 / 9.1 / 12.5% | 1 of 31 | 3.7 / 34.3 / 21.7% | 2.0 / 35.0 / 15.9% | 3 of 36 |
+
+- **Where the toe slot starts makes no difference we can measure.** A and B are level on toes. B keeps the ankles, so B is the one to use.
+- **More pictures and better labels (B3) show no gain on a person's marks.** Two runs of the same training differ as much as B and B3 do.
+- **On Lamine Yamal's clip, never trained on, B3 has fewer big misses in both runs**: toes 6.2 and 5.2% at the 90th percentile, B 33.3%. That is against ViTPose, not a person. Between cameras, Everton points the same way and Modrić is level.
+- **A new kind of error in B3**: in a few pictures a toe sits on the other foot than its ankle.
+- **An AI looked at 100 boots** of the held-out clips, 25 for each model, blind (`judge.py`). On the tip or near it: ViTPose 18, A 20, B 22, B3 23 of 25. Too few to rank, and it can be wrong. Nearly all are "near", few are on the tip.
+
+| | Model id | Training | Ran, January 1, 2027 |
+|---|---|---|---|
+| A | `3d-sports/kick-pose-v11-toes-a-1-rfdetr-keypoint-two-stage-t1` | `211e73bc58e4e6137f31` | 14:49 to 15:20 |
+| B | `3d-sports/kick-pose-v11-toes-b-1-rfdetr-keypoint-two-stage-t1` | `5379321e7fb494c434f3` | 14:49 to 15:05 |
+| B3 | `3d-sports/kick-pose-v11-toes-b3-1-rfdetr-keypoint-two-stage-t1` | `8e350695b985773e87fa` | 15:11 to 15:40 |
+| B3 again | the same, `-t2` | `59b432c8340bc658d1c7` | 15:43 to 16:08 |
 
 ## Scoring, fixed before the first training
 
