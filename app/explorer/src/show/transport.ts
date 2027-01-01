@@ -1,9 +1,11 @@
 // The controls under the stage: play, the timeline, the speed, the switches and the replay angles.
 import { showPanel } from './look_switch.js';
 import { areNumbersShown } from './numbers_shown.js';
+import { playersWithEyes } from './eye_view.js';
 import { byId, element, markPressed, secondsText } from './page_parts.js';
 import type { SwitchButtonName } from './page_parts.js';
 import type { ReplayClock } from './replay_clock.js';
+import { nameOf } from './scene_model.js';
 import type { SceneEvent, ShownAngle, Span } from './scene_model.js';
 import type { DisplayChoice } from './scene_world.js';
 import { changeSetting, setting } from './settings.js';
@@ -69,6 +71,7 @@ export class Transport {
     slider.oninput = () => this.seek(Number(slider.value));
     byId('fly').onclick = () => this.toggleFreeView();
     this.#fillViewpoints();
+    this.#wireEyes();
     this.#wireSwitches();
     addEventListener('keydown', (event) => this.#onKey(event));
   }
@@ -170,6 +173,28 @@ export class Transport {
     byId('viewpoints').replaceChildren(...buttons);
   }
 
+  // Ties the choice between the free camera and a player's eyes. It starts at the one who kicks.
+  #wireEyes(): void {
+    const { model, kicker } = this.view.world;
+    const players = playersWithEyes(model);
+    const menu = byId('eyes-of');
+    menu.replaceChildren(...players.map((player) => new Option(nameOf(player), player.id)));
+    menu.value = (players.find(({ id }) => id === kicker?.id) ?? players.at(0))?.id ?? '';
+    menu.onchange = () => this.views.lookThrough(menu.value);
+    byId('through-eyes').onclick = () => this.views.lookThrough(menu.value);
+    byId('free-camera').onclick = () => this.views.lookThrough('');
+    this.views.onEyesChange = (playerId) => this.#showEyes(playerId);
+    this.#showEyes(this.view.eyesOf);
+  }
+
+  // Marks whose eyes the 3D is seen through. The places to look from belong to the free camera.
+  #showEyes(playerId: string): void {
+    if (playerId) byId('eyes-of').value = playerId;
+    markPressed(byId('through-eyes'), playerId !== '');
+    markPressed(byId('free-camera'), playerId === '');
+    byId('viewpoints').hidden = this.views.current !== '3d' || playerId !== '';
+  }
+
   // Ties each switch to its setting and to what it turns on and off on the stage.
   #wireSwitches(): void {
     const onStage = (property: StageChoice) => (isWanted: boolean) => { this.view[property] = isWanted; };
@@ -216,7 +241,8 @@ export class Transport {
   fitTo(viewName: ViewName): void {
     const isIn3d = viewName === '3d';
     byId('fly').textContent = isIn3d ? 'Back to the replay' : 'Fly into 3D';
-    byId('viewpoints').hidden = !isIn3d;
+    byId('viewpoints').hidden = !isIn3d || this.view.eyesOf !== '';
+    byId('eyes').hidden = !isIn3d || byId('eyes-of').options.length === 0;
     const { span } = this.view.world;
     this.clock.loop = isIn3d && span ? span : this.clock.axis;
     const usualRate = isIn3d ? this.clock.freeRate : RATE_ON_VIDEO;

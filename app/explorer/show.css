@@ -60,6 +60,8 @@ body.show { font-size: 1.05rem; line-height: 1.3; grid-template-rows: auto minma
 #fly { position: absolute; right: 1rem; bottom: 1rem; padding: .55rem 1.2rem; border: 0; border-radius: .6rem; background: var(--solid); color: #0c0e12; font-size: 1.25rem; font-weight: 700; }
 #fly:disabled { opacity: .4; }
 #viewpoints { position: absolute; left: 1rem; top: 1rem; display: flex; gap: .4rem; } #viewpoints button { background: #0c0e12d9; }
+/* whose eyes the 3D is seen through */
+#eyes { position: absolute; left: 1rem; top: 3.6rem; } #eyes button { background: #0c0e12d9; } #eyes [aria-pressed=true] { background: #2b3442; }
 
 /* the controls: one row */
 #controls { display: flex; align-items: center; gap: 1.1rem; }
@@ -186,6 +188,9 @@ body.new-look {
 .new-look #viewpoints { left: .7rem; top: .7rem; gap: 2px; padding: 2px; border-radius: 4px; background: var(--plate); }
 .new-look #viewpoints button { padding: .15rem .6rem; border: 0; border-radius: 3px; background: none; color: #e0e0db; font: 600 .95rem/1.45 var(--display); letter-spacing: .03em; text-transform: uppercase; }
 .new-look #viewpoints button:hover { background: var(--raised); color: #fff; }
+.new-look #eyes { left: auto; right: .7rem; top: .7rem; background: var(--plate); }
+.new-look #eyes button { padding: .15rem .6rem; background: none; color: #e0e0db; font-size: .95rem; } .new-look #eyes [aria-pressed=true] { background: var(--accent); color: #fff; }
+.new-look #eyes select { padding: 0 .4rem; font: 600 .95rem/1.45 var(--display); }
 .new-look #stage-mark { left: .6rem; bottom: .6rem; padding: .1rem .6rem; border-radius: 3px; background: var(--plate); color: #e0e0db; font-size: .9rem; }
 
 /* the controls: with the readings of the chart, which is the timeline */

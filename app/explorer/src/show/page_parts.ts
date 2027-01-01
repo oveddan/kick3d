@@ -18,6 +18,10 @@ interface PageElements extends Record<`switch-${SwitchButtonName}`, HTMLButtonEl
   'stage-mark': HTMLDivElement;
   'display-note': HTMLDivElement;
   'viewpoints': HTMLDivElement;
+  'eyes': HTMLDivElement;
+  'free-camera': HTMLButtonElement;
+  'through-eyes': HTMLButtonElement;
+  'eyes-of': HTMLSelectElement;
   'fly': HTMLButtonElement;
   'problem': HTMLDivElement;
 

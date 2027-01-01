@@ -1,5 +1,6 @@
 // Which of the three views is on: one video, the tiles, or the 3D.
 import { markVideoOff } from './angle_strip.js';
+import { playersWithEyes } from './eye_view.js';
 import { byId, markPressed } from './page_parts.js';
 import type { ReplayClock } from './replay_clock.js';
 import type { ShownAngle } from './scene_model.js';
@@ -18,6 +19,7 @@ const viewNamed = (text: string) => VIEWS.find((name) => name === text);
 
 export class ViewSwitch {
   current: ViewName = 'single';
+  onEyesChange: (playerId: string) => void = () => {};
   #fittedTo: ViewName | null = null; // the view the controls were last fitted to
   readonly clock: ReplayClock;
   readonly view: StageView;
@@ -43,7 +45,10 @@ export class ViewSwitch {
     this.view.onVideoChange = (showsVideo) => this.#onVideo(showsVideo);
     const isVideoWanted = isOn('video');
     const asked = viewNamed(setting('view')) ?? 'single';
-    if (asked === '3d') this.view.showAtOnce(this.#lookAskedFor());
+    if (asked === '3d') {
+      this.view.showAtOnce(this.#lookAskedFor());
+      this.lookThrough(setting('eyes'));
+    }
     else if (asked === 'tiles' && this.wall) this.#openTiles(this.wall);
     else this.#settle('single');
     this.view.showVideo(isVideoWanted || this.current !== 'single');
@@ -84,6 +89,14 @@ export class ViewSwitch {
     this.show('single');
   }
 
+  // Looks at the 3D through a player's eyes, or with '' from the free camera, where that was left.
+  lookThrough(playerId: string): void {
+    const isThere = playersWithEyes(this.view.world.model).some(({ id }) => id === playerId);
+    this.view.eyesOf = isThere ? playerId : '';
+    changeSetting('eyes', this.view.eyesOf);
+    this.onEyesChange(this.view.eyesOf);
+  }
+
   #openTiles(wall: TileWall): void {
     wall.open();
     this.#settle('tiles');
@@ -106,7 +119,10 @@ export class ViewSwitch {
   #settle(name: ViewName): void {
     this.#mark(name);
     changeSetting('view', name);
-    if (name !== '3d') changeSetting('look', '');
+    if (name !== '3d') {
+      changeSetting('look', '');
+      this.lookThrough('');
+    }
     if (name !== this.#fittedTo) present(this.#transport).fitTo(name);
     this.#fittedTo = name;
   }

@@ -84,6 +84,30 @@ function fillShape(
   context.fill();
 }
 
+// The part of a straight piece that is before the camera. The shares say where on the piece it starts and
+// ends, from 0 to 1.
+interface CutPiece {
+  readonly start: Place;
+  readonly end: Place;
+  readonly startShare: number;
+  readonly endShare: number;
+}
+
+// Returns a straight piece without what is behind the camera or too close to it, or null where all of it is.
+export function cutPiece(camera: Camera, start: Place, end: Place): CutPiece | null {
+  const [startDepth, endDepth] = [start, end].map((point) => depthOf(camera, point) - NEAREST_DEPTH);
+  if (startDepth < 0 && endDepth < 0) return null;
+  const crossing = startDepth / (startDepth - endDepth);
+  const startShare = startDepth < 0 ? crossing : 0;
+  const endShare = endDepth < 0 ? crossing : 1;
+  return {
+    start: startShare ? mix(start, end, startShare) : start,
+    end: endShare < 1 ? mix(start, end, endShare) : end,
+    startShare,
+    endShare,
+  };
+}
+
 // Draws a line piece by piece, each as wide as it looks from the camera.
 function strokePieces(
   context: CanvasRenderingContext2D,
@@ -94,9 +118,9 @@ function strokePieces(
 ): void {
   context.strokeStyle = colour;
   for (let index = 1; index < points.length; index += 1) {
-    const start = points[index - 1];
-    const end = points[index];
-    if (depthOf(camera, start) < NEAREST_DEPTH || depthOf(camera, end) < NEAREST_DEPTH) continue;
+    const piece = cutPiece(camera, points[index - 1], points[index]);
+    if (!piece) continue;
+    const { start, end } = piece;
     const from = toPicture(camera, start);
     const to = toPicture(camera, end);
     if (!from || !to) continue;
@@ -347,6 +371,17 @@ function roundShade(
   return shade;
 }
 
+// Returns a part of the body without what is behind the camera or too close to it; null where all of it is.
+function cutPart(camera: Camera, part: BodyPart): BodyPart | null {
+  const piece = cutPiece(camera, part.start, part.end);
+  if (!piece) return null;
+  const radiusAt = (share: number) => mix(part.startRadius, part.endRadius, share);
+  return {
+    ...part, start: piece.start, end: piece.end,
+    startRadius: radiusAt(piece.startShare), endRadius: radiusAt(piece.endShare),
+  };
+}
+
 // Returns the radius in pixels of a part of the body at a point.
 function radiusInPicture(
   camera: Camera, point: Place, metres: number, solidity: number, { isHead, thinness = 1 }: BodyPart,
@@ -410,8 +445,8 @@ export function drawPlayer(
   const { joints, colour, kickingJoints = [], kickingColour, sureJoints, thinness = 1 } = player;
   const depthOfPart = (part: BodyPart) => depthOf(camera, middleOf(part.start, part.end));
   const isDrawn = (part: BodyPart) => sureJoints && part.joints.every((joint) => sureJoints[joint]);
-  const parts = partsOfBody(joints)
-    .filter((part) => depthOfPart(part) > NEAREST_DEPTH && !isDrawn(part));
+  const parts = partsOfBody(joints).filter((part) => !isDrawn(part))
+    .map((part) => cutPart(camera, part)).filter(isTruthy);
   parts.sort((first, second) => depthOfPart(second) - depthOfPart(first));
   for (const part of parts) {
     const isKickingLeg = part.joints.length === 2

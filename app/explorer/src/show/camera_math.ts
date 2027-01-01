@@ -80,7 +80,7 @@ export function pointAtPixel(camera: Camera, pixel: Pixel, depth: number): Place
 // ---- rotations
 
 // Returns the vector square to two others.
-function cross(first: Place, second: Place): Place {
+export function cross(first: Place, second: Place): Place {
   return [
     first[1] * second[2] - first[2] * second[1],
     first[2] * second[0] - first[0] * second[2],
@@ -89,7 +89,7 @@ function cross(first: Place, second: Place): Place {
 }
 
 // Returns a vector of length 1 in the same direction.
-function unit(vector: Place): Place {
+export function unit(vector: Place): Place {
   const length = lengthOf(vector);
   return eachAxis(vector, (value) => value / length);
 }

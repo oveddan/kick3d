@@ -483,6 +483,19 @@ export class SceneWorld {
   }
 }
 
+// Returns what to draw as a player sees it himself: without his own head, and without the labels on him.
+export function withoutHeadOf(things: ThingsToDraw, playerId: string): ThingsToDraw {
+  const headless = <Shown extends DrawnPlayer>(player: Shown): Shown => (player.id !== playerId ? player : {
+    ...player, joints: player.joints.map((joint, index) => (index >= HEAD.centre ? null : joint)),
+  });
+  return {
+    ...things,
+    players: things.players.map(headless),
+    weakPlayers: things.weakPlayers.map(headless),
+    labels: things.labels.filter((label) => !(label.tone === 'name' && label.id === playerId)),
+  };
+}
+
 // Returns the lowest and the highest point of a player with his name, from where he stands.
 const standingAt = ([across, along]: Place): Place[] => (
   [[across, along, 0], [across, along, NAME_HEIGHT]]

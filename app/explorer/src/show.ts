@@ -52,6 +52,7 @@ declare global {
 
 // Returns the small remark on the stage: why there is no pose on this picture, or ''.
 function remarkOnStage(clock: ReplayClock, view: StageView): string {
+  if (view.isThroughEyes) return view.hasEyesNow() ? '' : 'Not measured at this moment';
   if (view.isVideoOff) return view.has3dNow() ? '' : 'No 3D at this moment';
   const isExpected = view.state === 'angle' && view.showsPose && clock.isPictureReady();
   if (!isExpected) return '';
@@ -140,6 +141,7 @@ function goToOpening(clock: ReplayClock, model: SceneModel): void {
   const asked = clock.angles.find((angle) => angle.key === setting('shot'));
   clock.showAngle(asked ?? clock.angle, Number(setting('t')) || 0);
   const isWorthPlaying = clock.angles.some((angle) => angle.moments.length >= FEWEST_MOMENTS);
+  if (setting('eyes') && !isAsked('view')) changeSetting('view', '3d');
   if (isAsked('view') || isWorthPlaying || !isWholeMove(model)) return;
   changeSetting('view', '3d');
   if (!setting('look')) changeSetting('look', 'whole');
