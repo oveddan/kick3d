@@ -30,12 +30,22 @@ DIFFERENT_ELSEWHERE = {
 }
 
 
+def case_of(test: str) -> str:
+    """test_scenario[track.ball_track-loose] -> track.ball_track-loose"""
+    return test.partition("[")[2].rstrip("]")
+
+
+def pytest_terminal_summary(terminalreporter: pytest.TerminalReporter) -> None:
+    """Says whether the numbers were compared exactly, so that a lenient run is not taken for an exact one."""
+    terminalreporter.write_line(codec.how_exact(leave_out=lambda test: case_of(test) in DIFFERENT_ELSEWHERE))
+
+
 def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
     """Marks the recordings of DIFFERENT_ELSEWHERE, except on the kind of machine they were made on."""
     if codec.IS_RECORDING_MACHINE:
         return
     for item in items:
-        case = item.name.partition("[")[2].rstrip("]")
+        case = case_of(item.name)
         if case in DIFFERENT_ELSEWHERE:
             item.add_marker(pytest.mark.xfail(reason=DIFFERENT_ELSEWHERE[case], raises=AssertionError, strict=False))
 
@@ -47,8 +57,9 @@ def pytest_configure(config: pytest.Config) -> None:
 
 
 @pytest.fixture(autouse=True)
-def kept_apart(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
+def kept_apart(request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
     """No network, no key helper; the import path is put back afterwards."""
+    codec.test_now = request.node.name
     monkeypatch.delenv("KICK3D_KEYHELPER", raising=False)
     path_before = list(sys.path)
     names.put_import_folders_first()

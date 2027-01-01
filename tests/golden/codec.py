@@ -257,17 +257,37 @@ def through_text(written: Written) -> Written:
 
 
 def _chip() -> str:
-    """The name of a Mac's chip; empty elsewhere."""
+    """The name of a Mac's chip; empty elsewhere, and if it cannot be read."""
     if sys.platform != "darwin":
         return ""
-    return subprocess.run(["/usr/sbin/sysctl", "-n", "machdep.cpu.brand_string"], stdout=subprocess.PIPE, text=True).stdout.strip()
+    try:
+        told = subprocess.run(["/usr/sbin/sysctl", "-n", "machdep.cpu.brand_string"], stdout=subprocess.PIPE, text=True)
+    except OSError:
+        return ""
+    return told.stdout.strip()
 
 
 # The last bits of a sum depend on the processor and on numpy's arithmetic library, even between two Apple chips. Only on
 # the chip that answers as recorded are numbers compared to the last bit; elsewhere up to this much, relative.
 RECORDING_CHIP = "Apple M5 Max"
-IS_RECORDING_MACHINE = _chip() == RECORDING_CHIP
+CHIP = _chip()
+IS_RECORDING_MACHINE = CHIP == RECORDING_CHIP
 SAME_NUMBER_ELSEWHERE = 1e-6
+# A number near zero is the rest of a subtraction, so it is allowed this much whatever its size.
+SAME_NEAR_ZERO = 1e-6
+# By test: the largest difference that only SAME_NEAR_ZERO let pass. conftest.py sets the test, and the end of a run tells the largest.
+passed_near_zero: dict[str, float] = {}
+test_now = ""
+
+
+def how_exact(leave_out: Callable[[str], bool]) -> str:
+    """One line for the end of a test run. leave_out: tests whose differences do not count."""
+    most = max((largest for test, largest in passed_near_zero.items() if not leave_out(test)), default=0)
+    if IS_RECORDING_MACHINE:
+        return "golden tests: numbers compared to the last bit (%s)" % CHIP
+    chip = CHIP or ("a Mac whose chip could not be read" if sys.platform == "darwin" else "not a Mac")
+    return "golden tests: LENIENT, as this is %s and not an %s: numbers may differ by %g of their size, or by %g near zero; the most that needed: %.1e" % (
+        chip, RECORDING_CHIP, SAME_NUMBER_ELSEWHERE, SAME_NEAR_ZERO, most)
 
 
 def _is_same_value(got: Written, wanted: Written) -> bool:
@@ -275,7 +295,10 @@ def _is_same_value(got: Written, wanted: Written) -> bool:
     if type(got) is not type(wanted):
         return False
     if isinstance(got, float) and not IS_RECORDING_MACHINE:
-        if math.isclose(got, wanted, rel_tol=SAME_NUMBER_ELSEWHERE, abs_tol=SAME_NUMBER_ELSEWHERE):
+        if math.isclose(got, wanted, rel_tol=SAME_NUMBER_ELSEWHERE):
+            return True
+        if abs(got - wanted) <= SAME_NEAR_ZERO:
+            passed_near_zero[test_now] = max(abs(got - wanted), passed_near_zero.get(test_now, 0))
             return True
     both_missing = isinstance(got, float) and math.isnan(got) and math.isnan(wanted)
     return both_missing or got == wanted
