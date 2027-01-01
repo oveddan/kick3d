@@ -47,7 +47,7 @@ HEAD_NAMES = {"deconv_layers.0.": "deconv1.", "deconv_layers.1.": "batchnorm1.",
 BATCH = 16                  # crops at once
 DIFFERENT = 0.10            # of the box: the second answer is given if a body joint moved by more than this
 MOST_BYTES = 100_000_000
-DEVICE = "mps" if torch.backends.mps.is_available() else "cpu"
+DEVICE = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
 
 
 class Pose:

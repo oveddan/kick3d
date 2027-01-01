@@ -14,7 +14,7 @@ def load():
     sys.path.append(str(D / "pnlcalib_code"))
     from model.cls_hrnet import get_cls_net
     from model.cls_hrnet_l import get_cls_net as get_l
-    dev = "mps" if torch.backends.mps.is_available() else "cpu"
+    dev = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
     for make, cfg, w in ((get_cls_net, "hrnetv2_w48.yaml", "MV_kp"), (get_l, "hrnetv2_w48_l.yaml", "MV_lines")):
         m = make(yaml.safe_load(open(D / "pnlcalib_code/config" / cfg)))
         m.load_state_dict(torch.load(D / "pnlcalib_weights" / w, map_location="cpu", weights_only=True))

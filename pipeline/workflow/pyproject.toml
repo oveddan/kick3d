@@ -1,0 +1,54 @@
+# The environment of the pipeline, the page server and the tests: pipeline/workflow/.venv
+# Install it with tools/setup/setup.py, or by hand: uv sync --frozen --project pipeline/workflow
+[project]
+name = "kick3d-workflow"
+version = "0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "av",
+    "inference==1.10.2",
+    "inference-sdk==1.10.2",
+    "matplotlib",
+    "numpy",
+    "opencv-contrib-python-headless==4.13.0.92",
+    "pytest",
+    "pyyaml",
+    "requests",
+    "roboflow-workflows==0.7.0",
+    "scipy",
+    "supervision",
+    "torch",
+]
+
+# Which build of PyTorch: exactly one of the two. tools/setup/setup.py picks it.
+[project.optional-dependencies]
+gpu = ["torch==2.15.0", "torchvision==0.29.2"]    # PyPI's: Metal on a Mac, CUDA on Linux (about 3 GB more to download)
+cpu = ["torch==2.15.0", "torchvision==0.29.2"]    # on Linux without an NVIDIA card
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", extra = "cpu", marker = "sys_platform == 'linux'" }]
+torchvision = [{ index = "pytorch-cpu", extra = "cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv]
+conflicts = [[{ extra = "gpu" }, { extra = "cpu" }]]
+package = false
+environments = [
+    "sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "sys_platform == 'linux' and platform_machine == 'aarch64'",
+]
+# Four OpenCV packages write into the same cv2 folder, and the packages above ask for three of them. Only the
+# headless one with the extra modules is installed: it has all the code used here and needs no window libraries on Linux.
+override-dependencies = [
+    "opencv-python ; sys_platform == 'never'",
+    "opencv-contrib-python ; sys_platform == 'never'",
+    "opencv-python-headless ; sys_platform == 'never'",
+    # inference wants 2.2, which has no ready-made package for Linux on ARM and would need a C++ compiler there
+    "zxing-cpp==2.2.0 ; platform_machine != 'aarch64'",
+    "zxing-cpp==3.0.0 ; platform_machine == 'aarch64'",
+]

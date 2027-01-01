@@ -22,6 +22,7 @@ import time
 T0 = time.time()
 import argparse  # noqa: E402
 import json  # noqa: E402
+import multiprocessing  # noqa: E402
 import os  # noqa: E402
 import sys  # noqa: E402
 import threading  # noqa: E402
@@ -31,6 +32,7 @@ from pathlib import Path  # noqa: E402
 
 sys.dont_write_bytecode = True
 os.environ["VECLIB_MAXIMUM_THREADS"] = "1"          # the camera workers are one process per core already
+os.environ["OPENBLAS_NUM_THREADS"] = "1"            # the same on Linux
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path[:0] = [str(HERE), str(HERE / "cam")]
@@ -303,4 +305,5 @@ def main():
 
 
 if __name__ == "__main__":
+    multiprocessing.set_start_method("spawn")  # the default on a Mac; on Linux a worker would otherwise copy this process, threads and all
     main()

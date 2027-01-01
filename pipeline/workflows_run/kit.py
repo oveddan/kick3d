@@ -69,7 +69,8 @@ def start() -> None:
 
     They load while the engine is still being imported.
     """
-    os.environ["VECLIB_MAXIMUM_THREADS"] = "1"
+    os.environ["VECLIB_MAXIMUM_THREADS"] = "1"   # numpy's arithmetic library on a Mac
+    os.environ["OPENBLAS_NUM_THREADS"] = "1"     # and on Linux
     paths()
     import end_with_parent
     import nets
