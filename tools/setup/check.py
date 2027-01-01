@@ -3,7 +3,8 @@
 
     python3 tools/setup/check.py            # one line for each thing, then READY or NOT READY
     python3 tools/setup/check.py --json     # the same for a program, see below
-    python3 tools/setup/check.py --skip weights --skip service      # only what the tests and the page need
+    python3 tools/setup/check.py --page     # the web page is needed too; a run from the command line does without
+    python3 tools/setup/check.py --page --skip weights --skip service      # only what the tests and the page need
 
 Exit status: 0 if everything needed is there, 1 if something is missing.
 
@@ -13,7 +14,7 @@ Exit status: 0 if everything needed is there, 1 if something is missing.
 `ready` is true when `missing` is empty: the items that are needed and not ok. Kinds and names:
     program       uv, node                           not needed for a run, only for the setup
     environment   workflow
-    page          page-build
+    page          page-build                         needed only with --page
     weights       pnlcalib, vitpose, vitpose-toes    compared by size; --checksums reads them whole
     service       key-helper, pose-service         the second is not needed for a run, which starts its own ViTPose;
                                                    only single steps that find joints ask it (KICK3D_VITPOSE)
@@ -27,9 +28,11 @@ import os
 import shutil
 import subprocess
 import sys
-import urllib.request
 from pathlib import Path
 from typing import Any, NamedTuple
+
+if sys.version_info < (3, 9):
+    sys.exit("Python 3.9 or later is needed, this is %d.%d. With uv: uv run --no-project --python 3.12 tools/setup/check.py" % sys.version_info[:2])
 
 sys.dont_write_bytecode = True
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[1] / "demo")]
@@ -45,14 +48,13 @@ START_POSES = "start it in a terminal of its own: pipeline/workflow/.venv/bin/py
 
 # Run by the environment's own Python: names what it lacks and the device that PyTorch will use
 LOOK_INSIDE = """
-import importlib, importlib.util, json, sys
-imported, found = json.loads(sys.argv[1])
-missing = [name for name in found if importlib.util.find_spec(name) is None]
-for name in imported:
+import importlib, json, sys
+missing = []
+for name in json.loads(sys.argv[1]):
     try:
         importlib.import_module(name)
-    except Exception as error:
-        missing.append("%s (%s)" % (name, str(error)[:150]))
+    except BaseException as error:
+        missing.append("%s (%s: %s)" % (name, type(error).__name__, str(error)[:150]))
 device = None
 if "torch" in sys.modules:
     import torch
@@ -85,10 +87,12 @@ def check_environment() -> Item:
     python_program = parts.PROJECT / parts.ENVIRONMENT_PYTHON
     if not python_program.exists():
         return item(False, "is not there")
-    modules = json.dumps([parts.MODULES, parts.LARGE_MODULES])
+    modules = json.dumps(parts.MODULES)
     try:
         told = subprocess.run([str(python_program), "-B", "-c", LOOK_INSIDE, modules], cwd=parts.PROJECT,
                               stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=SECONDS_FOR_AN_ENVIRONMENT)
+        if told.returncode:
+            return item(False, "does not work (Python ended with %d)" % told.returncode)
         python, device, missing = json.loads(told.stdout.splitlines()[-1])
     except (OSError, ValueError, IndexError, subprocess.TimeoutExpired) as error:
         return item(False, "does not work (%s)" % type(error).__name__)
@@ -97,27 +101,19 @@ def check_environment() -> Item:
     return item(True, "has Python %s, PyTorch on %s" % (python, device))
 
 
-def check_page() -> Item:
+def check_page(needed: bool) -> Item:
     why_not = demo_setup.stale_page_scripts()
-    return Item("page-build", "page", True, why_not is None, why_not or "built, as new as its sources", "npm ci && npm run build" if why_not else None)
+    return Item("page-build", "page", needed, why_not is None, why_not or "built, as new as its sources", "npm ci && npm run build" if why_not else None)
 
 
 def check_weights(weights: parts.Weights, with_checksums: bool) -> Item:
-    wrong = weights.missing()
-    if with_checksums:
-        wrong += [download for download in weights.files if download not in wrong and setup.sha256_of(download.file) != download.sha256]
+    wrong = weights.missing(with_checksums)
     size = parts.in_words(sum(download.size for download in weights.files))
     if not wrong:
         return Item(weights.name, "weights", True, True, "%s, %s" % (weights.purpose, size), None)
     return Item(weights.name, "weights", True, False, "%s; %d of %d files missing or not right, the first: %s"
-                % (weights.purpose, len(wrong), len(weights.files), wrong[0].place), parts.SETUP)
-
-
-def ask(address: str, headers: dict[str, str]) -> Any:
-    """Raises OSError or ValueError. No proxy: both services are on this machine."""
-    without_proxy = urllib.request.build_opener(urllib.request.ProxyHandler({}))
-    with without_proxy.open(urllib.request.Request(address, headers=headers), timeout=SECONDS_FOR_A_SERVICE) as answer:
-        return json.loads(answer.read())
+                % (weights.purpose, len(wrong), len(weights.files), wrong[0].place),
+                parts.SETUP + " --only-weights" + (" --checksums" if with_checksums else ""))
 
 
 def check_key_helper() -> Item:
@@ -127,22 +123,21 @@ def check_key_helper() -> Item:
     is_set = bool(os.environ.get(parts.HELPER_VARIABLE))
     address = (os.environ.get(parts.HELPER_VARIABLE) or parts.HELPER_DEFAULT).rstrip("/")
     try:
-        status = ask(address + "/status", {"X-Keyhelper": "1", "Content-Type": "application/json"})
-        roboflow, seconds_left = status["services"]["roboflow"], status["seconds_left"]
-        has_key, calls, limit = roboflow["available"], roboflow["calls"], roboflow["limit"]
+        status = demo_setup.fetch_json(address + "/status", SECONDS_FOR_A_SERVICE, {"X-Keyhelper": "1", "Content-Type": "application/json"})
+        state = demo_setup.state_of_helper(status, int(os.environ.get(parts.MOST_CALLS_VARIABLE) or parts.MOST_CALLS_DEFAULT))
     except (OSError, ValueError, KeyError, TypeError):
         return item(False, "no key helper answers at %s" % address, START_HELPER)
-    if not has_key:
-        return item(False, "the key helper at %s holds no Roboflow key" % address, "stop it, then " + START_HELPER)
+    if state.trouble:
+        return item(False, "answers at %s: %s; %s" % (address, state.about, state.trouble), "stop it (Ctrl-C in its terminal), then " + START_HELPER)
     if not is_set:
         return item(False, "answers at %s, but %s is not set" % (address, parts.HELPER_VARIABLE), "export %s=%s" % (parts.HELPER_VARIABLE, address))
-    return item(True, "answers at %s, %d of %d Roboflow calls used, %s left" % (address, calls, limit, demo_setup.in_hours(seconds_left)))
+    return item(True, "answers at %s: %s" % (address, state.about))
 
 
 def check_pose_service() -> Item:
     address = (os.environ.get(parts.POSE_VARIABLE) or parts.POSE_DEFAULT).rstrip("/")
     try:
-        about = ask(address + "/", {})
+        about = demo_setup.fetch_json(address + "/", SECONDS_FOR_A_SERVICE)
         is_ready, finds_toes, device = about["ready"], about["toes"], about["device"]
     except (OSError, ValueError, KeyError, TypeError):
         return Item("pose-service", "service", False, False, "none answers at %s; a full run starts its own" % address, START_POSES)
@@ -152,14 +147,14 @@ def check_pose_service() -> Item:
     return Item("pose-service", "service", False, True, "answers at %s, on %s" % (address, device), None)
 
 
-def check_all(kinds: list[str], with_checksums: bool) -> list[Item]:
+def check_all(kinds: list[str], with_checksums: bool, page_needed: bool) -> list[Item]:
     items: list[Item] = []
     if "program" in kinds:
         items += check_programs()
     if "environment" in kinds:
         items.append(check_environment())
     if "page" in kinds:
-        items.append(check_page())
+        items.append(check_page(page_needed))
     if "weights" in kinds:
         items += [check_weights(weights, with_checksums) for weights in parts.WEIGHTS]
     if "service" in kinds:
@@ -171,10 +166,11 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--json", action="store_true", help="print one JSON object")
     parser.add_argument("--skip", action="append", choices=KINDS, default=[], help="leave out a kind; may be given more than once")
+    parser.add_argument("--page", action="store_true", help="the web page is needed too; a run from the command line does without")
     parser.add_argument("--checksums", action="store_true", help="read all weights and compare their SHA-256, not only their sizes")
     arguments = parser.parse_args()
 
-    items = check_all([kind for kind in KINDS if kind not in arguments.skip], arguments.checksums)
+    items = check_all([kind for kind in KINDS if kind not in arguments.skip], arguments.checksums, arguments.page)
     missing = ["%s:%s" % (item.kind, item.name) for item in items if item.needed and not item.ok]
     if arguments.json:
         print(json.dumps({"ready": not missing, "missing": missing, "items": [item._asdict() for item in items]}, indent=2))
