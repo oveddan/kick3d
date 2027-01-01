@@ -134,7 +134,7 @@ services:
 | the setup command, also in the image and on every pull request | `zxing-cpp` is newer on arm64 Linux, where the pinned one has no package |
 | the check command | Docker: uv and Node come from the base images, weights and videos are mounted |
 | the weights, their folders and checksums | |
-| the tests; recorded numbers may differ by one part in a million of their size, except on the chip they were recorded with (`tests/golden/README.md`) | |
+| the tests; recorded numbers may differ by one part in a million of their size, or by 1e-13 near zero, except on the chip they were recorded with (`tests/golden/README.md`) | |
 
 ## What was tested where
 

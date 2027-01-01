@@ -65,8 +65,10 @@ Clock readings are replaced or left out. The thread pool of the runner works at 
 are fixed; with real threads only counts and results are pinned. `build` in `sequence.py` has threads
 of its own: the notes under `stopped` are sorted. Nothing here is random. The hashes of JPEGs depend on the installed OpenCV, and the last bits of
 sums on numpy and the processor. Only on an Apple M5 Max, which answers as recorded, are numbers compared to the last bit.
-On other machines, other Macs too, they may differ by one part in a million (`codec.py`), and the recordings listed in `conftest.py` under
+On other machines, other Macs too, they may differ by one part in a million of their size, or by 1e-13 near zero (`codec.py`), and the recordings listed in `conftest.py` under
 `DIFFERENT_ELSEWHERE`, mostly hashes, are expected to differ. To check those too on another machine, record again there from `d28-all` first.
+So a real change in the listed ones is noticed only on an M5 Max, not by the checks on GitHub. The last lines of a test run say which comparison was used,
+also when the name of a Mac's chip could not be read: then it is the lenient one.
 
 ## What is not covered
 

@@ -273,8 +273,9 @@ RECORDING_CHIP = "Apple M5 Max"
 CHIP = _chip()
 IS_RECORDING_MACHINE = CHIP == RECORDING_CHIP
 SAME_NUMBER_ELSEWHERE = 1e-6
-# A number near zero is the rest of a subtraction, so it is allowed this much whatever its size.
-SAME_NEAR_ZERO = 1e-6
+# A number near zero is the rest of a subtraction, so it is allowed this much whatever its size. The checks on GitHub need 6.0e-15 on
+# Ubuntu and nothing on macOS; the rest is room for the other processors that GitHub may give.
+SAME_NEAR_ZERO = 1e-13
 # By test: the largest difference that only SAME_NEAR_ZERO let pass. conftest.py sets the test, and the end of a run tells the largest.
 passed_near_zero: dict[str, float] = {}
 test_now = ""
@@ -285,8 +286,8 @@ def how_exact(leave_out: Callable[[str], bool]) -> str:
     most = max((largest for test, largest in passed_near_zero.items() if not leave_out(test)), default=0)
     if IS_RECORDING_MACHINE:
         return "golden tests: numbers compared to the last bit (%s)" % CHIP
-    chip = CHIP or ("a Mac whose chip could not be read" if sys.platform == "darwin" else "not a Mac")
-    return "golden tests: LENIENT, as this is %s and not an %s: numbers may differ by %g of their size, or by %g near zero; the most that needed: %.1e" % (
+    chip = CHIP or ("a Mac whose chip could not be read" if sys.platform == "darwin" else "another system")
+    return "golden tests: LENIENT, as this is %s, not an %s: numbers may differ by %g of their size, or by %g near zero; the most that needed: %.1e" % (
         chip, RECORDING_CHIP, SAME_NUMBER_ELSEWHERE, SAME_NEAR_ZERO, most)
 
 
