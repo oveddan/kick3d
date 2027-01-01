@@ -1,6 +1,6 @@
-"""ViTPose+ huge as a small service on this machine, for step 5. It has its own Python environment, so the pipeline asks it over http.
+"""ViTPose+ huge as a small service on this machine, for step 5. It is a program of its own, loaded once, and the pipeline asks it over http.
 
-    pipeline/vitpose/.venv/bin/python -B pipeline/live/vitpose_server.py [--port 8782]        from the project folder; start it before the demo, stop it with Ctrl-C
+    pipeline/workflow/.venv/bin/python -B pipeline/live/vitpose_server.py [--port 8782] [--host 127.0.0.1]        from the project folder; start it before the demo, stop it with Ctrl-C
 
 GET /   -> {"ready": true, "model", "device", "load_seconds", "toes": true if it can also find toes}
 POST /  {"items": [{"image": base64 png or jpg, "box": [x0, y0, x1, y1]}, ...]}
@@ -47,7 +47,7 @@ HEAD_NAMES = {"deconv_layers.0.": "deconv1.", "deconv_layers.1.": "batchnorm1.",
 BATCH = 16                  # crops at once
 DIFFERENT = 0.10            # of the box: the second answer is given if a body joint moved by more than this
 MOST_BYTES = 100_000_000
-DEVICE = "mps" if torch.backends.mps.is_available() else "cpu"
+DEVICE = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
 
 
 class Pose:
@@ -146,21 +146,49 @@ def picture(item):
     return cv2.cvtColor(im, cv2.COLOR_BGR2RGB)
 
 
+THIS_MACHINE = frozenset(("127.0.0.1", "localhost"))
+
+
 class Handler(BaseHTTPRequestHandler):
     pose = None
 
+    allowed_hosts = THIS_MACHINE
+
     def answer(self, code, data):
         body = json.dumps(data).encode()
-        self.send_response(code)
-        self.send_header("Content-Type", "application/json")
-        self.send_header("Content-Length", str(len(body)))
-        self.end_headers()
-        self.wfile.write(body)
+        try:
+            self.send_response(code)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+        except ConnectionError:
+            pass        # the asker did not wait, such as a health check while the model loads
+
+    def is_refused(self, needs_json):
+        """Answers 403 to what a web page could send: it always tells its Origin, cannot claim to send JSON without asking first, and one that
+        points a name of its own at this machine sends that name as Host."""
+        host = (self.headers.get("Host") or "").rsplit(":", 1)[0].lower()
+        why = None
+        if self.headers.get("Origin") is not None:
+            why = "requests from web pages are refused"
+        elif host not in self.allowed_hosts:
+            why = "wrong Host header"
+        elif needs_json and self.headers.get_content_type() != "application/json":
+            why = "Content-Type: application/json is required"
+        if why:
+            self.close_connection = True
+            self.answer(403, dict(error=why))
+        return why is not None
 
     def do_GET(self):
+        if self.is_refused(needs_json=False):
+            return
         self.answer(200, dict(ready=True, model=NAME, device=DEVICE, load_seconds=self.pose.load_seconds, toes=self.pose.toe_head is not None, note=self.pose.no_toes))
 
     def do_POST(self):
+        if self.is_refused(needs_json=True):
+            return
         t = time.perf_counter()
         try:
             n = int(self.headers.get("Content-Length") or 0)
@@ -189,11 +217,17 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--port", type=int, default=8782)
-    port = ap.parse_args().port
-    server = ThreadingHTTPServer(("127.0.0.1", port), BaseHTTPRequestHandler)      # takes the port first: a second copy stops here, before loading
+    ap.add_argument("--host", default="127.0.0.1", help="0.0.0.0 in a container, so that its port can be published")
+    ap.add_argument("--allow-host", action="append", default=[], help="a name by which others ask it, such as its container's; may be given more than once")
+    arguments = ap.parse_args()
+    port, host = arguments.port, arguments.host
+    Handler.allowed_hosts = THIS_MACHINE | {name.lower() for name in arguments.allow_host}
+    if host not in THIS_MACHINE:
+        print("WARNING: with --host %s, programs on other machines may reach this service. It has no password." % host, flush=True)
+    server = ThreadingHTTPServer((host, port), BaseHTTPRequestHandler)      # takes the port first: a second copy stops here, before loading
     Handler.pose = Pose()
     server.RequestHandlerClass = Handler
-    print("%s ready on http://127.0.0.1:%d (%s), loaded in %.1f s, process %d" % (NAME, port, DEVICE, Handler.pose.load_seconds, os.getpid()), flush=True)
+    print("%s ready on http://%s:%d (%s), loaded in %.1f s, process %d" % (NAME, host, port, DEVICE, Handler.pose.load_seconds, os.getpid()), flush=True)
     print(Handler.pose.no_toes or "toes: %s" % TOES_NAME, flush=True)
     try:
         server.serve_forever()

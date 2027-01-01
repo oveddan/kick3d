@@ -1,6 +1,6 @@
 """The ViTPose service of pipeline/live/vitpose_server.py for many questions at once. run.py starts and stops it.
 
-    pipeline/vitpose/.venv/bin/python -B pipeline/whole_move/pose_server.py --port 8783
+    pipeline/workflow/.venv/bin/python -B pipeline/whole_move/pose_server.py --port 8783
 
 Same model, weights, questions and answers (POST / only). Two differences make it faster:
 - Questions that wait at the same time are answered together, up to MOST_TOGETHER crops.
@@ -109,7 +109,7 @@ def main() -> None:
     server = ThreadingHTTPServer(("127.0.0.1", port), service.BaseHTTPRequestHandler)
     service.Handler.pose = PoseTogether()
     server.RequestHandlerClass = service.Handler
-    print("ready on port %d, loaded in %.1f s" % (port, service.Handler.pose.load_seconds), flush=True)
+    print("ready on port %d on %s, loaded in %.1f s" % (port, DEVICE, service.Handler.pose.load_seconds), flush=True)
     server.serve_forever()
 
 
