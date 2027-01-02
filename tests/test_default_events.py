@@ -72,7 +72,11 @@ def write_stored() -> None:
             with tempfile.TemporaryDirectory() as folder:
                 stored["%s, %s" % (chain_class.__name__, "vitpose" if vitpose else "our model")] = (
                     stream_of(run_by_default(Path(folder) / "run", chain_class)))
-    STORED.write_text(json.dumps(stored, indent=1, sort_keys=True) + "\n")
+    # a line for the events of each shot
+    runs = ["%s: {\n%s\n}" % (json.dumps(name), ",\n".join(
+        " %s: %s" % (json.dumps(about), json.dumps(told)) for about, told in sorted(stream.items())))
+            for name, stream in sorted(stored.items())]
+    STORED.write_text("{\n%s\n}\n" % ",\n".join(runs))
 
 
 if __name__ == "__main__":
