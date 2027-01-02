@@ -1070,7 +1070,7 @@ def test_a_contact_that_the_other_views_move_is_told_again(
     camera = [0.0] * 14
 
     def moves(views: Any, body: Any, solve: Any) -> dict[int, int]:
-        assert body["verdict"] == "good"
+        assert body["verdict"] == "rough"
         assert len(solve([[dict(shot=0, people=[1])], [dict(shot=1, people=[1])]])) == 2
         if fails:
             raise RuntimeError("no")
@@ -1080,6 +1080,7 @@ def test_a_contact_that_the_other_views_move_is_told_again(
         return dict(numbers=dict(shot=shot, looks=len(inputs["seen"]), people={},
                                  cameras={"-5": camera}), toe_note="")
 
+    monkeypatch.setitem(A_GOOD_BODY, "verdict", "rough")
     monkeypatch.setattr(runner, "CONTACT_BY_VIEWS", True)
     monkeypatch.setattr(contact_in_step, "find_moves", moves)
     monkeypatch.setattr(FakeWorkflows, "answer_view_to_numbers", numbers)
@@ -1087,8 +1088,9 @@ def test_a_contact_that_the_other_views_move_is_told_again(
     run.job.result(LONGEST_WAIT)
     moved = [event for event in run.events("contact") if event.get("moved_by")]
     assert [(event["shot"], event["frame"]) for event in moved] == ([] if fails else [(1, 137)])
-    assert len([event for event in run.events("camera") if event.get("moved_by")]) == len(moved)
-    assert run.events("body3d")[-1]["verdict"] == "good"
+    cameras = [event["frame"] for event in run.events("camera") if event["shot"] == 1]
+    assert cameras == ([142] if fails else [142, 137])
+    assert run.events("body3d")[-1]["verdict"] == "rough"
     assert run.events("body3d_seq")[-1]["verdict"] == "good"
 
 

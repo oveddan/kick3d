@@ -114,6 +114,9 @@ def local() -> Iterable[tuple[str, Definition]]:
             "ContactFrames", "Every picture round the rough contact frame, from the video file.",
             ["path", "shot", "coarse"], {"pictures": WHOLE, "numbers": WHOLE}, code,
             "run_contact_frames"),
+        "judge-sheet": single_block_workflow(
+            "JudgeSheet", "One row a shot: its contact frame and a few either side, cropped on the "
+            "kicker.", ["path", "rows"], {"sheet": WHOLE}, code, "run_judge_sheet"),
         "contact-to-camera": contact_to_camera_definition(code),
         "follow-camera": single_block_workflow(
             "FollowCamera", "The camera of every picture round contact, and which pictures to ask "

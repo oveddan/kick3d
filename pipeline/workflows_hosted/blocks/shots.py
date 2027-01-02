@@ -69,3 +69,22 @@ def run_coarse(self, tile_answer, frames):
     d = _json(tile_answer)
     tile = d.get("contact_tile")
     return {"frame": frames[tile - 1] if isinstance(tile, int) and 1 <= tile <= len(frames) else None, "confidence": d.get("confidence")}
+
+
+def run_scoring_contact(self, tile_answer, frames):
+    """The tile of the scoring contact as a frame number of the video, None if the shot does not show it. `seen`: what it shows, None if the answer cannot be read.
+    `ball_in_net`: the frame in which the ball is in the goal, where the question asked for it.
+    `candidates`: the moments it may be, the likeliest first, each {frame, shows}; the first is `frame`. One if the question asked for one."""
+    d = _json(tile_answer)
+
+    def frame_of(tile):
+        return frames[tile - 1] if type(tile) is int and 1 <= tile <= len(frames) else None
+    seen, listed = d.get("seen"), d.get("candidates")
+    if isinstance(listed, list):
+        named = [(frame_of(one.get("contact_tile")), one.get("shows")) for one in listed if isinstance(one, dict)]
+        seen = "scoring_contact" if any(frame is not None for frame, _ in named) else "no_touch"
+    else:
+        named = [(frame_of(d.get("contact_tile")), None)] if seen == "scoring_contact" else []
+    candidates = [{"frame": frame, "shows": shows if isinstance(shows, str) else None} for frame, shows in named if frame is not None]
+    return {"frame": candidates[0]["frame"] if candidates else None, "ball_in_net": frame_of(d.get("ball_in_net_tile")),
+            "seen": seen if isinstance(seen, str) else None, "candidates": candidates}
