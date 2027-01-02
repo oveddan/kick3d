@@ -9,25 +9,28 @@ A hosted `rfdetr-keypoint-two-stage` training fails at export with our 20-joint 
 
 ## Result
 
-**Both ways work.** All four trainings passed export, and the repurposed slots moved to the feet. Toes on Pulisic's front view miss by 3.3 to 4.5% of his height, where v9 missed by 10.3%. ViTPose misses by 3.2% and has fewer big misses, so it stays the best.
+**Both ways work.** All four trainings passed export, and the repurposed slots moved to the feet. In the median, toes on Pulisic's front view miss by 3.3 to 4.5% of his height, where v9 missed by 10.3%. **ViTPose is still more accurate**: 3.2%, and 9.5% of its toes miss by more than 10%, against 19 to 24% of ours.
 
 Median / 90th percentile / share over 10%, in percent of the player's height:
 
 | Model | Toes, front view (21 marks) | Ankles, front view (24) | Swaps | Toes, 36 pictures (60) | Ankles, 36 pictures (69) | Swaps |
 |---|---|---|---|---|---|---|
-| ViTPose | 3.2 / 9.7 / 9.5% | 1.6 / 4.3 / 4.2% | 3 of 31 | 2.8 / 17.2 / 15.0% | 1.4 / 13.4 / 11.6% | 3 of 36 |
+| ViTPose | 3.2 / 9.7 / 9.5% | 1.6 / 4.3 / 4.2% | 3 of 31 | 2.8 / 17.2 / 15.0% | 1.4 / 13.4 / 11.6% | 3 of 33 |
 | v9 | 10.3 / 27.4 / 52.4% | 4.0 / 35.5 / 33.3% | 3 of 31 | not stored | not stored | |
-| c, no toes | none | 2.0 / 6.4 / 8.3% | 0 of 31 | none | 1.8 / 12.5 / 11.6% | 3 of 36 |
-| A | 3.5 / 15.9 / 19.0% | none | 0 of 31 | 3.5 / 37.1 / 25.0% | none | 0 of 36 |
-| B | 4.0 / 14.7 / 23.8% | 1.6 / 6.2 / 8.3% | 0 of 31 | 3.1 / 23.9 / 20.0% | 1.8 / 10.8 / 11.6% | 3 of 36 |
-| B3 | 4.5 / 12.3 / 19.0% | 2.0 / 11.3 / 16.7% | 1 of 31 | 3.9 / 15.3 / 16.7% | 2.0 / 13.0 / 13.0% | 3 of 36 |
-| B3 again | 3.3 / 15.6 / 23.8% | 1.6 / 9.1 / 12.5% | 1 of 31 | 3.7 / 34.3 / 21.7% | 2.0 / 35.0 / 15.9% | 3 of 36 |
+| c, no toes | none | 2.0 / 6.4 / 8.3% | 0 of 31 | none | 1.8 / 12.5 / 11.6% | 3 of 33 |
+| A | 3.5 / 15.9 / 19.0% | none | 0 of 31 | 3.5 / 37.1 / 25.0% | none | cannot be seen |
+| B | 4.0 / 14.7 / 23.8% | 1.6 / 6.2 / 8.3% | 0 of 31 | 3.1 / 23.9 / 20.0% | 1.8 / 10.8 / 11.6% | 3 of 33 |
+| B3 | 4.5 / 12.3 / 19.0% | 2.0 / 11.3 / 16.7% | 1 of 31 | 3.9 / 15.3 / 16.7% | 2.0 / 13.0 / 13.0% | 3 of 33 |
+| B3 again | 3.3 / 15.6 / 23.8% | 1.6 / 9.1 / 12.5% | 1 of 31 | 3.7 / 34.3 / 21.7% | 2.0 / 35.0 / 15.9% | 3 of 33 |
+
+The two sets of marks are not independent: 12 of the 36 pictures are the front view, so its 21 toe and 24 ankle marks are in both columns. A swap is a picture whose left and right joints fit clearly better exchanged. Toes are not counted, and it is given out of the pictures in which it could be seen: A has no ankles, and the 36 pictures have only feet marked.
 
 - **Where the toe slot starts makes no difference we can measure.** A and B are level on toes. B keeps the ankles, so B is the one to use.
-- **More pictures and better labels (B3) show no gain on a person's marks.** Two runs of the same training differ as much as B and B3 do.
+- **More pictures and better labels (B3) show no gain on a person's marks.** Two runs of the same training differ as much as B and B3 do, so these tests cannot rank the recipes.
+- **On the 25 Ronaldo pictures the order is the other way round**: ViTPose's toes miss by 12.8%, ours by 6.4 to 7.7%. An AI placed those marks by eye and every model is poor there (37 to 51% over 10%), so we do not build on it.
 - **On Lamine Yamal's clip, never trained on, B3 has fewer big misses in both runs**: toes 6.2 and 5.2% at the 90th percentile, B 33.3%. That is against ViTPose, not a person. Between cameras, Everton points the same way and Modrić is level.
 - **A new kind of error in B3**: in a few pictures a toe sits on the other foot than its ankle.
-- **An AI looked at 100 boots** of the held-out clips, 25 for each model, blind (`judge.py`). On the tip or near it: ViTPose 18, A 20, B 22, B3 23 of 25. Too few to rank, and it can be wrong. Nearly all are "near", few are on the tip.
+- **An AI looked at 100 boots** of the held-out clips, 25 for each model, blind (`judge.py`). On the tip or near it: ViTPose 18, A 20, B 22, B3 23 of 25. Too few to rank, and it can be wrong. 70 of the 100 are "near"; only 13 are on the tip.
 
 | | Model id | Training | Ran, January 1, 2027 |
 |---|---|---|---|
@@ -38,10 +41,10 @@ Median / 90th percentile / share over 10%, in percent of the player's height:
 
 ## Scoring, fixed before the first training
 
-`held_out.json` lists the pictures and `score.py` measures. Both were committed before a training was started and not changed since. Full table: [`score_table.md`](score_table.md).
+`held_out.json` lists the pictures and `score.py` measures. Both were committed before a training was started. The list has not changed. In the script one thing did, in review: swaps are given out of the pictures in which one could be seen, not out of all. Full table: [`score_table.md`](score_table.md).
 
-- **Never trained on**: Everton, Modrić and Lamine Yamal (whole clips), Pulisic's front view, the 36 Pulisic pictures that a person marked, the 25 Ronaldo test pictures. 24 of the 36 are views that c, A, B and B3 saw at other frames.
-- **Other clips in the camera table** are in training at other frames or, for B3, near them. Read those rows as a check, not as a test.
+- **Never trained on**: Everton, Modrić and Lamine Yamal (whole clips), Pulisic's front view, the 36 Pulisic pictures that a person marked, the 25 Ronaldo test pictures. 24 of the 36 are views that c, A, B and B3 saw at other frames. `build_sets.py` stops if one of these pictures is about to be written into a training or validation set.
+- **Other clips in the camera table are in training**, and B3 was trained on the very frames of 63 of those 217 pictures (c, A and B on 14). Those rows are no test, and least of all for B3.
 - **Camera rows are consistency, not truth**: each toe is compared with where the toes in the other cameras put it. Coverage is how many could be measured.
 - Lamine Yamal's 44 pictures are compared with ViTPose, so ViTPose cannot lose there.
 
@@ -72,7 +75,7 @@ New pictures in B3, by clip:
 
 Private clips: 128 pictures.
 
-Pulisic's clip gives no new pictures, because most scoring pictures come from it. Frames near a scoring picture were never candidates.
+Pulisic's clip gives no new pictures, because most scoring pictures come from it. In the clips of earlier rounds, frames near a marked scoring picture were never candidates. Frames of the camera table were.
 
 Is the cameras' word better than ViTPose's? On Pulisic's hand-marked frames (never in training), median / 90th percentile / share over 10%:
 
@@ -81,7 +84,7 @@ Is the cameras' word better than ViTPose's? On Pulisic's hand-marked frames (nev
 | Toes | 40 | 3.1 / 32.2 / 15.0% | 3.4 / 10.0 / 10.0% |
 | Ankles | 49 | 1.6 / 45.3 / 16.3% | 1.8 / 5.2 / 8.2% |
 
-It removes the big misses and costs a little in the middle.
+It removes most of the big misses and costs a little in the middle. Three more marked toes are not in the table, because the cameras disagreed there and gave no label. `label_check.py` prints these numbers; they need the local data.
 
 ## What the platform does with the slots
 
@@ -98,7 +101,7 @@ Definitions were sent with the request; nothing was saved on Roboflow.
 | Player crops and CLIP embeddings, for the balance of kits | Workflow: Python block, `dynamic_crop@v1`, `clip@v1` (`kit_groups.py`) | The blocks exist and work. Public clips only | Our block had to give `image_dimensions`, or the engine answers 500 with a `NoneType` error. A clear message would do |
 | Labels by ViTPose | Local service | No ViTPose block | A ViTPose block, or any pose model with toes |
 | Consensus of cameras, near-duplicates by pose | Local scripts | Needs several videos and solved cameras at once | A step over a whole set of pictures, not one batch |
-| Upload with labels | Test on 3 pictures: `roboflow_dataset_upload@v2` (`upload_block_test.py`). Real upload: SDK, one zip | The block said all 3 were registered, but they wait for a person's approval and are in no split. Its limits start at 10 pictures a minute | A split setting, a way past the approval queue, and the joint order of the project |
+| Upload with labels | Test on 3 pictures: `roboflow_dataset_upload@v2` (`upload_block_test.py`). Real upload: SDK, one zip | The block said all 3 were registered, but they wait for a person's approval and are in no split. They went to project A with B's slots by mistake, so they must not be approved there. Its limits start at 10 pictures a minute | A split setting, a way past the approval queue, and the joint order of the project |
 | Version, training | API | No block | A training block |
 | Toe judge | Workflow: `google_gemini@v8` (`judge.py`) | Works | Nothing |
 
@@ -121,12 +124,12 @@ Definitions were sent with the request; nothing was saved on Roboflow.
 
 ## Limits
 
-- The labels come from ViTPose, so a model can at best match it, except where several cameras corrected it.
+- The labels are ViTPose's own positions, except where a person placed them or several cameras moved them. Apart from those, a model can at best match ViTPose.
 - A and B also differ in where the toe slots start: an ankle slot begins next to the toe, an ear slot far from it.
-- Front-view toes are 21 marks from one clip. A few marks move the share over 10% by 5 points each.
+- The test is small: 21 toe marks and 24 ankle marks on the front view, all from one clip. One toe mark moves the share over 10% by 5 points.
 - v9 could not be asked again, because its project is gone. Its rows are answers stored on December 24.
 
-## Revisit
+## Not done
 
 - Single-view crops from many more matches, for variety. Needs clips.
 - A native 19-joint model, once export works.

@@ -1,11 +1,11 @@
 | Clip | placed by | model | toes: median / p90 / over 10% (n) | ankles: median / p90 / over 10% (n) | swaps |
 |---|---|---|---|---|---|
-| Pulisic, 36 pictures | a person's marks | ViTPose | 2.8 / 17.2 / 15.0% (60) | 1.4 / 13.4 / 11.6% (69) | 3 of 36 |
-| Pulisic, 36 pictures | a person's marks | c | none (60) | 1.8 / 12.5 / 11.6% (69) | 3 of 36 |
-| Pulisic, 36 pictures | a person's marks | B | 3.1 / 23.9 / 20.0% (60) | 1.8 / 10.8 / 11.6% (69) | 3 of 36 |
-| Pulisic, 36 pictures | a person's marks | A | 3.5 / 37.1 / 25.0% (60) | none (69) | 0 of 36 |
-| Pulisic, 36 pictures | a person's marks | B3 | 3.9 / 15.3 / 16.7% (60) | 2.0 / 13.0 / 13.0% (69) | 3 of 36 |
-| Pulisic, 36 pictures | a person's marks | B3 again | 3.7 / 34.3 / 21.7% (60) | 2.0 / 35.0 / 15.9% (69) | 3 of 36 |
+| Pulisic, 36 pictures | a person's marks | ViTPose | 2.8 / 17.2 / 15.0% (60) | 1.4 / 13.4 / 11.6% (69) | 3 of 33 |
+| Pulisic, 36 pictures | a person's marks | c | none (60) | 1.8 / 12.5 / 11.6% (69) | 3 of 33 |
+| Pulisic, 36 pictures | a person's marks | B | 3.1 / 23.9 / 20.0% (60) | 1.8 / 10.8 / 11.6% (69) | 3 of 33 |
+| Pulisic, 36 pictures | a person's marks | A | 3.5 / 37.1 / 25.0% (60) | none (69) | cannot be seen |
+| Pulisic, 36 pictures | a person's marks | B3 | 3.9 / 15.3 / 16.7% (60) | 2.0 / 13.0 / 13.0% (69) | 3 of 33 |
+| Pulisic, 36 pictures | a person's marks | B3 again | 3.7 / 34.3 / 21.7% (60) | 2.0 / 35.0 / 15.9% (69) | 3 of 33 |
 | Pulisic, front view | a person's marks | ViTPose | 3.2 / 9.7 / 9.5% (21) | 1.6 / 4.3 / 4.2% (24) | 3 of 31 |
 | Pulisic, front view | a person's marks | v9 | 10.3 / 27.4 / 52.4% (21) | 4.0 / 35.5 / 33.3% (24) | 3 of 31 |
 | Pulisic, front view | a person's marks | c | none (21) | 2.0 / 6.4 / 8.3% (24) | 0 of 31 |
@@ -13,12 +13,12 @@
 | Pulisic, front view | a person's marks | A | 3.5 / 15.9 / 19.0% (21) | none (24) | 0 of 31 |
 | Pulisic, front view | a person's marks | B3 | 4.5 / 12.3 / 19.0% (21) | 2.0 / 11.3 / 16.7% (24) | 1 of 31 |
 | Pulisic, front view | a person's marks | B3 again | 3.3 / 15.6 / 23.8% (21) | 1.6 / 9.1 / 12.5% (24) | 1 of 31 |
-| Ronaldo test set | marked by eye, by an AI | ViTPose | 12.8 / 73.0 / 51.2% (43) | 6.8 / 58.2 / 44.2% (43) | 4 of 25 |
-| Ronaldo test set | marked by eye, by an AI | c | none (43) | 5.2 / 55.2 / 37.2% (43) | 3 of 25 |
-| Ronaldo test set | marked by eye, by an AI | B | 7.3 / 64.8 / 37.2% (43) | 5.1 / 52.9 / 32.6% (43) | 2 of 25 |
-| Ronaldo test set | marked by eye, by an AI | A | 6.4 / 65.7 / 37.2% (43) | none (43) | 2 of 25 |
-| Ronaldo test set | marked by eye, by an AI | B3 | 7.7 / 65.1 / 37.2% (43) | 4.5 / 52.9 / 32.6% (43) | 2 of 25 |
-| Ronaldo test set | marked by eye, by an AI | B3 again | 7.6 / 72.2 / 39.5% (43) | 4.3 / 52.8 / 32.6% (43) | 2 of 25 |
+| Ronaldo test set | marked by eye, by an AI | ViTPose | 12.8 / 73.0 / 51.2% (43) | 6.8 / 58.2 / 44.2% (43) | 4 of 23 |
+| Ronaldo test set | marked by eye, by an AI | c | none (43) | 5.2 / 55.2 / 37.2% (43) | 3 of 23 |
+| Ronaldo test set | marked by eye, by an AI | B | 7.3 / 64.8 / 37.2% (43) | 5.1 / 52.9 / 32.6% (43) | 2 of 23 |
+| Ronaldo test set | marked by eye, by an AI | A | 6.4 / 65.7 / 37.2% (43) | none (43) | 2 of 23 |
+| Ronaldo test set | marked by eye, by an AI | B3 | 7.7 / 65.1 / 37.2% (43) | 4.5 / 52.9 / 32.6% (43) | 2 of 23 |
+| Ronaldo test set | marked by eye, by an AI | B3 again | 7.6 / 72.2 / 39.5% (43) | 4.3 / 52.8 / 32.6% (43) | 2 of 23 |
 | Lamine Yamal, 44 pictures | ViTPose, not truth | ViTPose | 0.8 / 1.9 / 0.0% (80) | 0.5 / 1.1 / 0.0% (88) | 0 of 44 |
 | Lamine Yamal, 44 pictures | ViTPose, not truth | v9 | 6.7 / 43.8 / 30.0% (80) | 2.4 / 39.4 / 31.8% (88) | 10 of 44 |
 | Lamine Yamal, 44 pictures | ViTPose, not truth | c | none (80) | 0.9 / 3.5 / 4.5% (88) | 1 of 44 |

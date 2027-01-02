@@ -4,7 +4,8 @@
     $PYTHON score.py table [model ...]      # no network; writes results.json and score_table.md
 
 Fixed before the first training of this round was started, together with held_out.json. A new model
-is added in models.json only.
+is added in models.json only. One change since: swaps are given out of the pictures in which a swap could be
+seen, not out of all. No distance and no number of swaps changed.
 
 Three kinds of numbers, and only the first is accuracy:
 - marks: distance to a mark, percent of his height. Who placed the mark is in the table.
@@ -110,13 +111,22 @@ def count_swaps(pictures: list[Scored], found: dict[str, Found]) -> int:
     a model without them must not be easier to fit."""
     swaps = 0
     for picture in pictures:
-        here = found[picture.name]
-        pairs = [(joint, other_side(joint)) for joint in picture.marks
-                 if not joint.endswith("toe") and joint in here and other_side(joint) in here and other_side(joint) in picture.marks]
+        here, pairs = found[picture.name], pairs_to_compare(picture, found[picture.name])
         as_named = sum(np.linalg.norm(here[joint][:2] - picture.marks[joint]) for joint, _ in pairs)
         renamed = sum(np.linalg.norm(here[other][:2] - picture.marks[joint]) for joint, other in pairs)
         swaps += bool(renamed < EXCHANGED_FITS_BETTER * as_named)
     return swaps
+
+
+def pairs_to_compare(picture: Scored, here: Found) -> list[tuple[str, str]]:
+    """(joint, the same joint of the other side), where both are marked and found; no toes."""
+    return [(joint, other_side(joint)) for joint in picture.marks
+            if not joint.endswith("toe") and joint in here and other_side(joint) in here and other_side(joint) in picture.marks]
+
+
+def count_comparable(pictures: list[Scored], found: dict[str, Found]) -> int:
+    """Pictures in which a swap could be seen at all. In the others count_swaps finds none."""
+    return sum(bool(pairs_to_compare(picture, found[picture.name])) for picture in pictures)
 
 
 def other_side(joint: str) -> str:
@@ -207,7 +217,7 @@ def measure(group: str, pictures: list[Scored], found: dict[str, Found], referen
         return dict(own={kind: summary_of_measured(values) for kind, values in own.items() if values},
                     against_vitpose={kind: summary_of_measured(values) for kind, values in against.items() if values})
     return dict(pictures=len(pictures), player_found=sum(bool(one) for one in found.values()),
-                swaps=count_swaps(pictures, found),
+                swaps=count_swaps(pictures, found), swaps_could_be_seen_in=count_comparable(pictures, found),
                 **{part: summary(misses_of_marks(pictures, found, joints)) for part, joints in FEET.items()})
 
 
@@ -227,8 +237,9 @@ def as_markdown(results: dict[str, Any], groups: dict[str, list[Scored]]) -> str
         for name, rows in results.items():
             if group not in rows:
                 continue
-            row = rows[group]
-            lines.append(f"| {group} | {placed} | {name} | {cell(row['toes'])} | {cell(row['ankles'])} | {row['swaps']} of {row['pictures']} |")
+            row, comparable = rows[group], rows[group]["swaps_could_be_seen_in"]
+            swaps = f"{row['swaps']} of {comparable}" if comparable else "cannot be seen"
+            lines.append(f"| {group} | {placed} | {name} | {cell(row['toes'])} | {cell(row['ankles'])} | {swaps} |")
     lines += ["", "Consistency between cameras, toes only. Not accuracy.", "",
               "| Clip | measured | model | its own toes in the other cameras (coverage) | ViTPose's toes there (coverage) |", "|---|---|---|---|---|"]
     for group in (group for group in groups if group.startswith(CAMERAS)):

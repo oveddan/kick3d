@@ -15,6 +15,7 @@ import importlib.util
 import json
 import sys
 from collections import Counter, defaultdict
+from collections.abc import Collection
 from dataclasses import dataclass, replace
 from pathlib import Path
 from types import ModuleType
@@ -82,7 +83,7 @@ def existing() -> None:
         for split in ("train", "valid", "test"):
             pictures = pictures_of_c(split)
             write_set(WORK / "sets" / attempt / split, pictures, attempt)
-            print(attempt, split, len(pictures), "pictures,", sum(int((p.points[17:, 2] > 0).sum()) for p in pictures), "toes")
+            print(attempt, split, len(pictures), "pictures,", toes_in(pictures), "toes")
 
 
 def main(attempt: str) -> None:
@@ -118,8 +119,12 @@ def main(attempt: str) -> None:
     for clip, row in counts.items():
         print(clip, dict(row))
     for split, pictures in sets.items():
-        toes = sum(int((picture.points[17:, 2] > 0).sum()) for picture in pictures)
-        print(split, len(pictures), "pictures,", toes, "toes,", dict(Counter(p.clip for p in pictures)))
+        print(split, len(pictures), "pictures,", toes_in(pictures), "toes,", dict(Counter(picture.clip for picture in pictures)))
+
+
+def toes_in(pictures: list[Labeled]) -> int:
+    """How many toes have a label."""
+    return sum(int((picture.points[17:, 2] > 0).sum()) for picture in pictures)
 
 
 # ---- training c's pictures, with their toes
@@ -421,8 +426,23 @@ def new_validation(held: list[Labeled], training: list[Labeled],
 
 
 # ---- the files
+def refuse_held_out(pictures: list[Labeled], scoring_frames: Collection[tuple[str, int]]) -> None:
+    """Stop if a picture is from a clip or view kept for scoring, or is itself a scoring picture.
+
+    The choice above leaves them out already; this looks at what is about to be written.
+    scoring_frames: (the label files' short clip name, frame of its video).
+    """
+    for picture in pictures:
+        short = places.OLD_CLIPS[picture.clip][1] if picture.clip in places.OLD_CLIPS else picture.clip
+        if (short in {held_out.UNSEEN_CLIP, *places.HELD_OUT_CLIPS} or picture.shot in held_out.NEVER_USED_SHOTS
+                or (short, picture.frame) in scoring_frames):
+            raise SystemExit(f"STOP: {picture.name} is kept for scoring")
+
+
 def write_set(folder: Path, pictures: list[Labeled], attempt: str) -> None:
     """The pictures, encoded anew, and their labels in this attempt's slots; folder is sets/<set>/<split>."""
+    # Training c's own two test pictures are on the list of scoring pictures; they stay in the test split.
+    refuse_held_out(pictures, set() if folder.name == "test" else held_out.held_out_frames().keys())
     folder.mkdir(parents=True, exist_ok=True)
     for stale in folder.iterdir():      # an earlier build by this script
         stale.unlink()

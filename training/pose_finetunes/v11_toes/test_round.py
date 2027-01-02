@@ -5,8 +5,10 @@ import pytest
 import cameras
 import consensus
 import contact_window
+import places
+import roboflow_round
 import score
-from build_sets import farthest_first, is_near_duplicate
+from build_sets import Labeled, farthest_first, is_near_duplicate, refuse_held_out
 from scored_pictures import Scored
 from slots import ALL_POINTS, COCO_JOINTS, SLOTS, fit_into_slots, read_from_slots
 from toe_rule import trusted_toes
@@ -70,6 +72,20 @@ def test_a_point_that_was_not_found_counts_as_a_big_miss():
     assert score.summary([1.0, 2.0, np.nan, 30.0])["over_10"] == 50.0
 
 
+def test_swaps_are_counted_only_where_they_can_be_seen():
+    marks = {"left_ankle": [0.0, 0.0], "right_ankle": [50.0, 0.0], "left_toe": [0.0, 9.0], "right_toe": [50.0, 9.0]}
+    picture = Scored("marks", "one", "", [0, 0, 60, 200], 200.0, marks, {})
+    as_marked = {joint: np.array([*place, 0.9]) for joint, place in marks.items()}
+    exchanged = {score.other_side(joint): place for joint, place in as_marked.items()}
+    toes_only = {joint: place for joint, place in exchanged.items() if joint.endswith("toe")}
+
+    def swaps(found):
+        return score.count_swaps([picture], {"one": found}), score.count_comparable([picture], {"one": found})
+    assert swaps(as_marked) == (0, 1)
+    assert swaps(exchanged) == (1, 1)
+    assert swaps(toes_only) == (0, 0)       # a model without ankles: nothing to compare
+
+
 def test_toe_rule():
     ankles, toes = np.array([[50.0, 180.0], [70.0, 180.0]]), np.array([[58.0, 190.0], [78.0, 190.0]])
     film = (0.0, 0.0, 400.0, 400.0)
@@ -89,6 +105,33 @@ def test_choice_spreads_and_keeps_the_limits():
     among = np.abs(np.subtract.outer(places_on_a_line, places_on_a_line))
     taken = farthest_first(among[:, :1], among, [["x", "x", "x", "x", "y"]], 3, [1])
     assert taken == [4, 2]         # 2 is 4 from both neighbors that are in; then the first clip is full
+
+
+def picture_of(clip: str, shot: str, frame: int) -> Labeled:
+    """A picture that is about to go into a training set."""
+    return Labeled(f"{shot}_{frame}", clip, shot, frame, 0.0, places.HERE, 1.0, [], [], np.zeros((19, 3)))
+
+
+@pytest.mark.parametrize("clip, shot, frame", [
+    ("yamal", "yamal_1", 5), ("everton", "everton_1", 5), ("modric", "modric_1", 5),
+    ("pulisic", "pulisic_front", 5), ("ronaldo", "ronaldo_side_slow", 5),
+    ("pulisic", "pulisic_live", 200),           # one of the scoring frames below
+    ("bellingham", "bellingham_1", 640),        # the same under the clip's long name
+])
+def test_a_scoring_picture_cannot_be_written_into_a_training_set(clip, shot, frame):
+    scoring_frames = {("pulisic", 200), ("yfb", 640)}
+    refuse_held_out([picture_of("pulisic", "pulisic_live", 210), picture_of("salah", "salah_1", 200)], scoring_frames)
+    with pytest.raises(SystemExit, match="kept for scoring"):
+        refuse_held_out([picture_of(clip, shot, frame)], scoring_frames)
+
+
+def test_two_steps_at_once_keep_each_others_facts(tmp_path):
+    watching, uploading = (object.__new__(roboflow_round.Round) for _ in range(2))     # without the key
+    for one in (watching, uploading):
+        one.path, one.state = tmp_path / "state_a.json", {}
+    uploading.remember(upload_block="done")
+    watching.remember(trainings=[])
+    assert places.read(watching.path) == {"upload_block": "done", "trainings": []}
 
 
 def test_near_duplicates():

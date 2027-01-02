@@ -1,9 +1,12 @@
-"""Can a Workflow's dataset upload block carry our labels? Three public pictures, tagged, into project A.
+"""Can a Workflow's dataset upload block carry our labels? Three public pictures, tagged, into project B.
 
     export KICK3D_KEYHELPER=http://127.0.0.1:8799
     $SDK_PYTHON upload_block_test.py        # once; the definition goes with the request and is saved nowhere
 
 Version 1 of the project was frozen before, so no training sees these pictures.
+
+On January 1, 2027 this ran against project A by mistake. The labels are in B's slots (toes in the ears,
+ankles kept), so the three pictures that wait for approval in project A must not be approved there.
 """
 import json
 import sys
@@ -56,7 +59,7 @@ def definition(project: str) -> dict:
 
 def main() -> None:
     """Send, then look at what the project got."""
-    this = Round("a")
+    this = Round("b")         # the slots of sets/b3
     if "upload_block" in this.state:
         sys.exit("done before")
     folder = WORK / "sets/b3/train"

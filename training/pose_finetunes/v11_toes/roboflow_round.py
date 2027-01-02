@@ -60,15 +60,19 @@ class Round:
         self.project = PROJECT.format(attempt=attempt)
         self.data = WORK / "sets" / attempt
         self.path = WORK / f"state_{attempt}.json"
-        self.state: dict[str, Any] = places.read(self.path) if self.path.is_file() else {}
+        self.state: dict[str, Any] = self.stored()
         roboflow, self.rfapi, self.key = sdk()
         self.workspace = roboflow.Roboflow(api_key=self.key).workspace()
         if self.workspace.url != WORKSPACE:
             stop("another workspace: " + self.workspace.url)
 
+    def stored(self) -> dict[str, Any]:
+        """The state as it is in the file."""
+        return places.read(self.path) if self.path.is_file() else {}
+
     def remember(self, **facts: Any) -> None:
-        """Add to the state and store it."""
-        self.state |= facts
+        """Add to the stored state, which another step, such as a running watch, may have changed since."""
+        self.state = self.stored() | facts
         places.write(self.path, self.state)
 
 
@@ -201,6 +205,7 @@ def watch(this: Round, hours: str = "2") -> None:
     """Look every two minutes until all trainings ended; then keep the model's name."""
     until, said = time.time() + 3600 * float(hours), {}
     while time.time() < until:
+        this.state = this.stored()      # another training may have been started
         for training in this.state["trainings"]:
             if training.get("status") in ENDED:
                 continue
@@ -218,7 +223,7 @@ def watch(this: Round, hours: str = "2") -> None:
             if about["status"] in ENDED:
                 models = about.get("models") or [{}]
                 training |= dict(status=about["status"], ended=now(), model=models[0].get("modelId"))
-                this.remember()
+                this.remember(trainings=this.state["trainings"])
         if all(training.get("status") in ENDED for training in this.state["trainings"]):
             print("all ended", self_report(this))
             return

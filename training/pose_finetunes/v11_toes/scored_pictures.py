@@ -2,8 +2,8 @@
 
     $PYTHON scored_pictures.py      # writes held_out.json (tracked) and the crops (work/scored/)
 
-Nothing here is ever a training picture, except in the clips marked TRAINED_ON: their camera views
-are scored too, as the round's brief asks, and say nothing about new kicks.
+The pictures with marks are never training pictures. The camera views of clips outside UNSEEN are
+scored too, and some of those are: they say nothing about new kicks.
 """
 import importlib.util
 import json
