@@ -19,6 +19,7 @@ the scorer, or if the views cannot be put together. Without a ball the scorer is
 | `KICK3D_WHOLE_STRICT=1` | one refused part refuses the whole move | what there is, is shown |
 | `KICK3D_WHOLE_SPARE_BALL=0` | a second ball that lies about is not taken out of the ball's path | it is, with one more request |
 | `KICK3D_WHOLE_KICK_IN_HOLE=0` | a clear kick while the ball is hidden, or beside a single wrong point, is not looked for | it is, and such points are left out |
+| `KICK3D_WHOLE_REPAIR_JUMPS=0` | places that the ball cannot have flown through, out of its way and back (`ball_jumps.py`), stay | at most two in a row become the way between the places beside them, as `interpolated` points (`ball_repair.py`); more are a hole. `quality.ball.repaired` tells each |
 | `KICK3D_WHOLE_BALL_FLIGHT=0` | after the shot, points the ball cannot have come to stay, and its flight is not carried on (`ball_flight.py`) | such points are left out, and where the views lose the ball its flight is calculated on to the goal line, as `fitted` points |
 | `KICK3D_WHOLE_SOLVER=1` | one body of fixed limb lengths is fitted to each man (`one_body.py`, the Workflow `body-solver` on this laptop) | the triangulated bodies stay |
 | `KICK3D_GOALKEEPER=0` | no goalkeeper, as `--no-goalkeeper` | he is made |

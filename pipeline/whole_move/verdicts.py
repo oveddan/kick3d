@@ -84,11 +84,29 @@ def longest_hole(times: list[float]) -> float:
     return max((later - earlier for earlier, later in zip(times, times[1:])), default=0.0)
 
 
+def judge_way(quality: dict) -> None:
+    """What was wrong on the ball's way (ball_repair.py), and what still is: numbers and times, in words."""
+    repaired = quality.get("repaired", [])
+    for rows, done in (([row for row in repaired if row["moved_m"] is not None], "its way between the places beside it"),
+                       ([row for row in repaired if row["moved_m"] is None], "a hole")):
+        if rows:
+            said = "at %s s it was measured where no ball can have been; there it is now %s" % (
+                ", ".join("%.2f" % row["t"] for row in rows), done)
+            say("ball", "good", said, "the ball: " + said)
+    if quality.get("jumps_left"):
+        say("ball", "rough", "%d places are still where no ball can have been" % quality["jumps_left"])
+    turns = quality.get("unexplained_turns", [])
+    if turns:
+        said = "it turns in the air at %s s with nobody near it" % ", ".join("%.2f" % turn["t"] for turn in turns)
+        say("ball", "rough", said, "the ball: " + said)
+
+
 def judge_ball(answer: dict, first: float, step: float) -> list[float]:
     """The ball from `first` (the pass, or where its track begins) to the shot, and after it.
     Returns when it jumps on its way to the shot."""
-    times = [point["t"] for point in answer["ball"] if first - step / 2 <= point["t"] <= step / 2]
-    points = [point for point in answer["ball"] if point["t"] in times]
+    judge_way(answer.get("quality", {}))
+    points = [point for point in answer["ball"] if first - step / 2 <= point["t"] <= step / 2]
+    times = [point["t"] for point in points if point["kind"] != "interpolated"]
     jumps = [later["t"] for earlier, later in zip(points, points[1:])
              if math.dist(earlier["xyz"], later["xyz"]) > FASTEST_BALL * (later["t"] - earlier["t"])]
     if jumps:
@@ -98,7 +116,8 @@ def judge_ball(answer: dict, first: float, step: float) -> list[float]:
     hole = longest_hole([first, *times, 0.0])
     said = "%.0f%% of the instants from %.2f s to the shot are measured, longest hole %.2f s" % (
         100 * share, first, hole)
-    after = [0.0, *(point["t"] for point in answer["ball"] if point["t"] > step / 2)]
+    after = [0.0, *(
+        point["t"] for point in answer["ball"] if point["t"] > step / 2 and point["kind"] != "interpolated")]
     if longest_hole(after) > LONGEST_BALL_HOLE or after[-1] < LEAST_AFTER_SHOT:
         say("ball", "rough", "after the shot it is known until %.2f s, longest hole %.2f s" % (
             after[-1], longest_hole(after)))

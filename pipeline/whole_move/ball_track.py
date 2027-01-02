@@ -8,8 +8,10 @@ where the ball ends: state.json's window.
 """
 import math
 import os
+import sys
 
 import ball_flight
+import ball_repair
 import clip
 from shared import OUT, np
 from ask_workflow import ask
@@ -19,6 +21,9 @@ from clip import CLIP
 from file_io import read_json, write_json
 from tell import HOSTED_WORKFLOW, tell
 from verdicts import FASTEST_BALL, LONGEST_BALL_HOLE, say
+
+sys.path.append(str(clip.ROOT / "workflows_run"))
+import blocks_track  # noqa: E402
 
 TRACK = "workflows_run/hosted/kick3d-ball-track"
 
@@ -33,6 +38,8 @@ CLEAR_KICK = 10.0  # m/s by which the ball's velocity changes over a hole in its
 EACH_SIDE, EACH_SIDE_SECONDS = 4, 0.25  # points and seconds beside a hole from which its velocity is taken
 SPARE_BALL_OUT = os.environ.get("KICK3D_WHOLE_SPARE_BALL") != "0"
 KICK_IN_HOLE = os.environ.get("KICK3D_WHOLE_KICK_IN_HOLE") != "0"
+TOUCH_RULE = blocks_track.TouchRule(window=0.12, change=3.5, friction=0.7, low=0.2)  # as in the definition
+REPAIR_JUMPS = os.environ.get("KICK3D_WHOLE_REPAIR_JUMPS") != "0"
 SPARE_LIES_WITHIN = 0.5  # metres: a ball that stays this near one place lies still
 FEWEST_OF_SPARE = 3  # points there
 MOVED_BEFORE = 1.0  # metres in the as many points before the jump: that ball was on its way
@@ -205,6 +212,23 @@ def kicks_in_holes(points: list[dict], touches: list[dict]) -> list[dict]:
     return found
 
 
+def touches_of(points: list[dict]) -> list[dict]:
+    """The touches that these points have, by the rule of the definition and then by those above."""
+    found = blocks_track.find_touches(
+        np.array([point["t"] for point in points]), np.array([point["xyz"] for point in points]), TOUCH_RULE)[0]
+    if KICK_IN_HOLE:
+        found += kicks_in_holes(points, found)
+    return merge_touches(found, {point["t"]: point["xyz"] for point in points})
+
+
+def without_jumps(answer: dict) -> dict:
+    """The answer with the ball's way in place of every jump out of it (ball_repair.py)."""
+    answer = ball_repair.repair(answer, touches_of)
+    for row in answer["quality"]["repaired"]:
+        print("at %.2f s %s" % (row["t"], row["why"]), "" if row["moved_m"] is None else "%.2f m" % row["moved_m"])
+    return answer
+
+
 def spare_balls(points: list[dict]) -> list[list[float]]:
     """Where a second ball lies: the path jumps there before the shot, faster than a ball can, and stays."""
     points, places = [point for point in points if point["t"] < 0], []
@@ -329,6 +353,8 @@ def main() -> None:
             answer["touches"] += kicks_in_holes(answer["ball"], answer["touches"])
         answer["touches"] = merge_touches(
             answer["touches"], {point["t"]: point["xyz"] for point in answer["ball"]})
+        if REPAIR_JUMPS:
+            answer = without_jumps(answer)
         if ball_flight.IS_ON:
             follow_flight(answer, sightings)
         answer = with_short_holes_filled(answer, [*touched, *(touch["t"] for touch in answer["touches"])])

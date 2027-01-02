@@ -200,7 +200,7 @@ def says_where(where: dict | None, error: dict) -> str:
 
 def carry_on(answer: dict, sightings: list[dict]) -> dict:
     """What is known of the ball at the goal line, measured or carried on; `points` are those carried on."""
-    after = [point for point in answer["ball"] if point["t"] >= 0]
+    after = [point for point in answer["ball"] if point["t"] >= 0 and point["kind"] != "interpolated"]
     none = dict(points=[], measured_until=after[-1]["t"] if after else None, goal_line=None, where="not reached")
     if not after:
         return none

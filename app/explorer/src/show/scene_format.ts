@@ -4,7 +4,7 @@
 //
 // Metres and seconds; time 0 is the foot meeting the ball at the shot. `null` means not known. Lists
 // described as "one for each time" run side by side with the `times` next to them.
-import type { BallKind } from './ball_kind.js';
+import type { PointKind } from './ball_kind.js';
 import type { Camera, Place } from './space.js';
 
 export type FileVerdict = 'good' | 'rough' | 'refused';
@@ -101,7 +101,7 @@ export interface FileBall {
 export interface FileBallPoint {
   readonly t: number;
   readonly xyz: Place;
-  readonly kind: BallKind;
+  readonly kind: PointKind;
 }
 
 export interface FileBallSpeed {
