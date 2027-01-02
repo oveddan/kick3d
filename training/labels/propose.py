@@ -1,6 +1,6 @@
 """Propose the joints for every picture of pictures.json. From the project folder, with ViTPose's environment:
 
-    P="pipeline/vitpose/.venv/bin/python -B training/labels/propose.py"
+    P="pipeline/workflow/.venv/bin/python -B training/labels/propose.py"
     $P check                                                          # free: the flag rule against the 36 hand-marked pictures -> check36.json
     $P vit                                                            # free, local: ViTPose+ huge -> work/vit.json
     KICK3D_KEYHELPER=http://127.0.0.1:8798 $P sam [--limit N]         # paid, $0.02 a call: SAM 3D Body, as is and mirrored -> work/answers/ (never pays twice)
