@@ -29,6 +29,7 @@ definitions that were really asked for one event; an event names them.
 """
 import argparse
 import base64
+import functools
 import hashlib
 import itertools
 import json
@@ -118,6 +119,15 @@ class LoadedModules(NamedTuple):
     client: ModuleType
     engine: ModuleType
     hosted: ModuleType
+
+
+class RememberedView(NamedTuple):
+    """What there was about one shot before its contact was moved: `KickChain.remember_view`."""
+
+    contact: dict[str, Any]  # the fields of its event
+    told: dict[str, Event]  # the last event of each of STEPS_OF_A_VIEW
+    facts: list[tuple[bool, Any]]  # for each of `facts_by_shot`: whether it is there, and what it is
+    is_in_sets: list[bool]  # for each of `sets_of_shots`
 
 
 class MotionResult(NamedTuple):
@@ -262,12 +272,11 @@ WORDS_ABOUT_THE_SCORING_CONTACT = (
 SEEN_INSTEAD = {"pass_or_cross_only": "only a pass or a cross is seen",
                 "other_touch_only": "only other touches are seen", "no_touch": "no touch is seen",
                 "uncertain": "it cannot be told", "scoring_contact": "no tile was named"}
-# With the judge the rough step names up to three moments a shot, and the judge chooses. Read now: a
-# run opens no such file once it has started (`forbid_stored_runs`).
-QUESTION_FOR_CANDIDATES = (
-    ROOT / "workflows_hosted/prompts/scoring_contact_candidates.txt").read_text()
+# With the judge the rough step names up to three moments a shot, and the judge chooses.
+FILE_OF_QUESTION_FOR_CANDIDATES = "workflows_hosted/prompts/scoring_contact_candidates.txt"
 MOST_CANDIDATES = 3
 CORRECTIONS_FILE = "contact_corrections.json"  # of a run; contact_corrections.py adds them up
+TRIES_WITH_THE_JUDGE = 2  # of its requests, and of a search after its word, if one fails
 SECONDS_LATER = 0.8  # the stretch of the last ask: a rough frame at a cross is before the shot
 PICTURES_OF_ONE_ANSWER = 2
 # kick3d-contact-exact looks once more at the picture it named. If it sees that the ball has left the
@@ -328,6 +337,7 @@ VIEWS_WITHOUT_STRAGGLERS = 3
 # Asked for early and again for the final result. The same question is not sent twice.
 REMEMBERED = {"kick3d-body", "kick3d-motion-further", "ball-crops", "kick3d-ball-looks",
               "kick3d-ball", "kick3d-ball-streaks"}
+STEPS_OF_A_VIEW = ("camera", "joints")  # their events rest on the contact frame of one shot
 STEPS_SHOWN_EARLY = ("body3d", "body3d_seq", "ball")
 # Roboflow's own refusals, in the text of an error, and what they mean.
 REFUSED_BY_ROBOFLOW = re.compile(r"\bHTTP (?:Error )?(402|429)\b")
@@ -796,6 +806,7 @@ class Events:
         self.final_steps: set[str] = set()
         # The best body at contact shown so far, the last of equals: {verdict, from_shots}.
         self.best_early_body: Event | None = None
+        self.told_of_view: dict[ShotNumber, dict[str, Event]] = {}  # the last of STEPS_OF_A_VIEW
 
     def write(self, step: str, asked_definitions: AskedDefinitions, main: str | None = None, /,
               **data: Any) -> None:
@@ -831,7 +842,23 @@ class Events:
                 **self._fields_about_definitions(list(asked_definitions), main)
             })
             self.last_time_of_step[step] = round(seconds_since_start(), 1)
+            if step in STEPS_OF_A_VIEW:
+                self.told_of_view.setdefault(shot, {})[step] = json.loads(line)
             self._write_line(line)
+
+    def tell_again(self, told: dict[str, Event]) -> None:
+        """Writes events of a view once more, as they were: its old contact counts again."""
+        with self.events_lock:
+            for step, event in told.items():
+                self.told_of_view.setdefault(event["shot"], {})[step] = event
+                again = {name: value for name, value in event.items() if name != "provisional"}
+                self._write_line(json.dumps({**again, "t": round(seconds_since_start(), 2)}))
+
+    def forget_early_body(self, shot: ShotNumber) -> None:
+        """A provisional body made with this view is no longer one to compare with."""
+        with self.events_lock:
+            if self.best_early_body and shot in (self.best_early_body["from_shots"] or []):
+                self.best_early_body = None
 
     def write_call(self, call: Event) -> None:
         """That a call has started, or has ended: then with its `seconds` and `error`. Nothing is
@@ -986,6 +1013,7 @@ class KickChain:
         every shot; see `wait_for_shots`."""
         self.contact_settings = contact_settings
         self.waiting_for_judge: Any = None  # contact_judge.py `WaitingForJudge`
+        self.judged_so_far: Any = None  # contact_judge.py `JudgedSoFar`
         self.corrections: list[dict[str, Any]] = []
         self.rough_sheet_by_shot: dict[ShotNumber, tuple[dict[str, str], list[FrameNumber]]] = {}
         self.why_no_rough_contact: dict[ShotNumber, str] = {}
@@ -1225,7 +1253,7 @@ class KickChain:
         """The likeliest rough frame, or None and why there is none. All go to `rough_candidates`."""
         import contact_judge
         sheet, frames = self.rough_sheet_by_shot[shot]
-        question = self.contact_settings.rough_prompt or QUESTION_FOR_CANDIDATES
+        question = self.contact_settings.rough_prompt or question_for_candidates()
         named = self.workflows.ask(
             "kick3d-contact-goal", dict(sheet=[sheet], frames=[frames], prompt=question),
             asked_definitions)["candidates"]
@@ -1296,7 +1324,10 @@ class KickChain:
         if not view:
             return
         at_contact = self.thread_pool.submit(self.look_at_contact, view, picture)
-        self.follow_kicker(view, [])
+        try:
+            self.follow_kicker(view, [])
+        finally:  # nothing about this contact is told after this has ended
+            wait([at_contact])
         at_contact.result()
 
     def find_view(self, shot: ShotNumber,
@@ -1312,14 +1343,24 @@ class KickChain:
 
     def forget_view(self, shot: ShotNumber) -> None:
         """Throws away everything that was worked out from the contact frame of this shot."""
-        for of_each_shot in (self.view_by_shot, self.looks_by_shot, self.failure_by_shot,
-                             self.picture_by_shot, self.camera_found_by_shot):
+        if shot in self.view_by_shot:
+            self.events.forget_early_body(shot)
+        for of_each_shot in self.facts_by_shot():
             of_each_shot.pop(shot, None)
-        for shots in (self.vitpose_at_contact, self.vitpose_in_motion, self.asked_again,
-                      self.without_kicker):
+        for shots in self.sets_of_shots():
             shots.discard(shot)
         if shot in self.better_by_second:
             self.better_by_second.remove(shot)
+
+    def facts_by_shot(self) -> list[dict[ShotNumber, Any]]:
+        """Every {shot: what follows from its contact frame}."""
+        return [self.view_by_shot, self.looks_by_shot, self.failure_by_shot, self.picture_by_shot,
+                self.camera_found_by_shot]
+
+    def sets_of_shots(self) -> list[set[ShotNumber]]:
+        """Every set of shots that follows from their contact frames."""
+        return [self.vitpose_at_contact, self.vitpose_in_motion, self.asked_again,
+                self.without_kicker]
 
     def find_contact(self, shot: ShotNumber, description: str | None, rough_contact_job: Future,
                      asked_definitions: AskedDefinitions) -> Contact:
@@ -1408,23 +1449,31 @@ class KickChain:
         """With a judge, every picked shot waits for it after its contact."""
         if self.contact_settings.judge:
             import contact_judge
-            self.waiting_for_judge = contact_judge.WaitingForJudge(range(len(self.shots)),
-                                                                   self.judge_contacts)
+            self.judged_so_far = contact_judge.JudgedSoFar()
+            longest = self.cutoff_seconds
+            self.waiting_for_judge = contact_judge.WaitingForJudge(
+                range(len(self.shots)), self.judge_contacts,
+                SECONDS_AFTER_THE_OTHERS if longest is None else longest)
 
     def judge_contacts(self, contacts: dict[ShotNumber, Contact]) -> dict[ShotNumber, Contact]:
         """The contacts that count: of each shot the candidate that shows the scoring contact, else
         what a second search found.
 
-        contacts: of every picked shot. Writes a `contact_judged` event a shot and CORRECTIONS_FILE.
+        contacts: of every picked shot, or in a later pass of those that came late. Those are
+        compared with the right ones of the passes before. Writes a `contact_judged` event a shot
+        and CORRECTIONS_FILE.
         """
         import contact_judge
-        started, asked_definitions = time.time(), []
-        first = {shot: contact for shot, contact in contacts.items() if contact["frame"] is not None}
-        if not first:
-            return contacts
+        started, asked_definitions, so_far = time.time(), [], self.judged_so_far
+        contacts = {shot: contact for shot, contact in contacts.items() if not self.is_left_out(shot)}
+        so_far.passes += 1
+        so_far.contacts.update(contacts)
         candidates = {shot: [contact, *self.other_contacts.get(shot, [])]
-                      for shot, contact in first.items()}
-        verdicts, same = self.judge_candidates(candidates, asked_definitions)
+                      for shot, contact in contacts.items() if contact["frame"] is not None}
+        if not candidates:
+            return contacts
+        right_before = {shot: [contact] for shot, contact in so_far.right.items()}
+        verdicts, same = self.judge_candidates(candidates, right_before, asked_definitions)
         wrong = {shot: contact_judge.feedback_sentence(said[0]) for shot, said in verdicts.items()
                  if contact_judge.choose(said) is None}
         second, second_verdicts = {}, {}
@@ -1432,80 +1481,102 @@ class KickChain:
             with ThreadPoolExecutor(len(wrong)) as own_pool:
                 answers = own_pool.map(lambda shot: self.find_contact_again(shot, wrong[shot]), wrong)
                 second = dict(zip(wrong, answers))
-            found_again = {shot: contact for shot, contact in second.items()
+            found_again = {shot: [contact] for shot, contact in second.items()
                            if contact["frame"] is not None}
             if found_again:
                 # beside those that were right, to compare; what is said of these now does not count
                 beside = {shot: [candidates[shot][contact_judge.choose(said)]]
                           for shot, said in verdicts.items() if shot not in wrong}
-                said_again = self.ask_judge_once_more(
-                    {shot: [contact] for shot, contact in found_again.items()}, beside, "second",
-                    asked_definitions)
+                said_again, _ = self.ask_judge(found_again, {**right_before, **beside}, "second",
+                                               asked_definitions)
                 second_verdicts = {shot: said_again[shot][0] for shot in found_again}
         judged, corrections = contact_judge.decide_between(candidates, verdicts, second,
                                                            second_verdicts)
-        self.why_no_3d = contact_judge.why_too_few(judged, corrections)
-        self.write_corrections(contacts, corrections, wrong, second, same,
-                               round(time.time() - started, 1), asked_definitions)
+        so_far.add(judged, corrections, same, time.time() - started)
+        self.corrections = so_far.corrections
+        self.why_no_3d = contact_judge.why_too_few({**so_far.contacts, **so_far.judged},
+                                                   so_far.corrections)
+        self.write_corrections(corrections, wrong, second, asked_definitions)
         return {**contacts, **judged}
 
     def judge_candidates(self, candidates: dict[ShotNumber, list[Contact]],
+                         right_before: dict[ShotNumber, list[Contact]],
                          asked_definitions: AskedDefinitions
                          ) -> tuple[dict[ShotNumber, list[Answer]], bool | None]:
         """The verdicts on the candidates of each shot, and whether all rows show the same contact.
 
         All at once if they fit one sheet. Else the first of each shot, and then the others of those
-        shots whose first is not the scoring contact, beside the right ones.
+        shots whose first is not the scoring contact, beside the right ones. right_before: the right
+        contacts of an earlier pass.
         """
         import contact_judge
-        if sum(map(len, candidates.values())) <= contact_judge.MOST_ROWS:
-            return self.ask_judge(candidates, {}, "first", asked_definitions)
+        if contact_judge.is_one_sheet(sum(map(len, candidates.values())), len(right_before)):
+            return self.ask_judge(candidates, right_before, "first", asked_definitions)
         verdicts, same = self.ask_judge({shot: some[:1] for shot, some in candidates.items()},
-                                        {}, "first", asked_definitions)
+                                        right_before, "first", asked_definitions)
         is_right = {shot: said[0]["event"] == contact_judge.SCORING_CONTACT
                     for shot, said in verdicts.items()}
         others = {shot: some[1:] for shot, some in candidates.items()
                   if some[1:] and not is_right[shot]}
         if others:
             beside = {shot: some[:1] for shot, some in candidates.items() if is_right[shot]}
-            said = self.ask_judge_once_more(others, beside, "candidates", asked_definitions)
+            said, _ = self.ask_judge(others, {**right_before, **beside}, "candidates",
+                                     asked_definitions)
             for shot in others:
                 verdicts[shot] = verdicts[shot] + said[shot]
         return verdicts, same
-
-    def ask_judge_once_more(self, contacts: dict[ShotNumber, list[Contact]],
-                            beside: dict[ShotNumber, list[Contact]], which: str,
-                            asked_definitions: AskedDefinitions) -> dict[ShotNumber, list[Answer]]:
-        """The verdicts of a later request. If it fails, the judge cannot tell."""
-        import contact_judge
-        try:
-            return self.ask_judge(contacts, beside, which, asked_definitions)[0]
-        except Exception:  # noqa: BLE001
-            traceback.print_exc()
-            return {shot: [contact_judge.unknown_verdict()] * len(some)
-                    for shot, some in contacts.items()}
 
     def ask_judge(self, contacts: dict[ShotNumber, list[Contact]],
                   beside: dict[ShotNumber, list[Contact]], which: str,
                   asked_definitions: AskedDefinitions
                   ) -> tuple[dict[ShotNumber, list[Answer]], bool | None]:
-        """The verdict on each of these contacts, and whether all on a sheet show the same one.
+        """The verdict on each of these contacts, and whether all show the same one.
 
         beside: right contacts, to compare with. which: "first", "candidates" or "second", for the
-        names of the sheets' files. With too many rows for one sheet, a request a sheet, all at once.
+        names of the sheets' files. With too many rows for one sheet, a request a sheet. Every sheet
+        has some of `beside`. If there are none, the first sheet is judged alone, and the contacts it
+        is surest of stand on all others; without such a one the sheets cannot be compared.
         """
         import contact_judge
-        sheets = contact_judge.plan_sheets({shot: len(some) for shot, some in contacts.items()},
-                                           sorted(beside))
-        shown = {**beside, **contacts}
+        rows_by_shot = {shot: len(some) for shot, some in contacts.items()}
+        sheets = contact_judge.plan_sheets(rows_by_shot, sorted(beside))
+        name = which + ("_pass%d" % self.judged_so_far.passes if self.judged_so_far.passes > 1 else "")
+        verdicts, same = {}, []
+        if len(sheets) > 1 and not beside:
+            shots = sheets[0]
+            verdicts, same_on_first = self.ask_about_sheet_twice(
+                {shot: contacts[shot] for shot in shots}, name, asked_definitions)
+            same.append(same_on_first)
+            beside = {shot: [contacts[shot][place]]
+                      for shot, place in contact_judge.surest(verdicts).items()}
+            sheets = [shots, *contact_judge.plan_sheets(
+                {shot: rows for shot, rows in rows_by_shot.items() if shot not in shots},
+                sorted(beside))]
+        asked_before, shown = len(same), {**contacts, **beside}
         with ThreadPoolExecutor(len(sheets)) as own_pool:
-            answers = list(own_pool.map(lambda number: self.ask_about_sheet(
+            answers = list(own_pool.map(lambda number: self.ask_about_sheet_twice(
                 {shot: shown[shot] for shot in sheets[number]},
-                which + ("_%d" % (number + 1) if number else ""), asked_definitions),
-                range(len(sheets))))
-        verdicts = {shot: said for of_sheet, _ in answers for shot, said in of_sheet.items()}
-        same = [same_on_sheet for _, same_on_sheet in answers]
-        return verdicts, False if False in same else None if None in same else True
+                name + ("_%d" % (number + 1) if number else ""), asked_definitions),
+                range(asked_before, len(sheets))))
+        for of_sheet, same_on_sheet in answers:
+            same.append(same_on_sheet)
+            verdicts.update({shot: said for shot, said in of_sheet.items() if shot not in beside})
+        are_tied = beside or len(sheets) == 1 and self.judged_so_far.passes == 1
+        return verdicts, contact_judge.all_same([*same, *([] if are_tied else [None])])
+
+    def ask_about_sheet_twice(self, contacts: dict[ShotNumber, list[Contact]], name: str,
+                              asked_definitions: AskedDefinitions
+                              ) -> tuple[dict[ShotNumber, list[Answer]], bool | None]:
+        """As `ask_about_sheet`. A request that fails is made once more; then the verdicts say that
+        it failed."""
+        import contact_judge
+        for _ in range(TRIES_WITH_THE_JUDGE):
+            try:
+                return self.ask_about_sheet(contacts, name, asked_definitions)
+            except Exception:  # noqa: BLE001
+                traceback.print_exc()
+        return {shot: [contact_judge.failed_request()] * len(some)
+                for shot, some in contacts.items()}, None
 
     def ask_about_sheet(self, contacts: dict[ShotNumber, list[Contact]], name: str,
                         asked_definitions: AskedDefinitions
@@ -1527,36 +1598,44 @@ class KickChain:
                 answer["same_contact_in_all_rows"])
 
     def find_contact_again(self, shot: ShotNumber, feedback: str) -> Contact:
-        """Rough and exact contact once more, told what was wrong. Has the rough frame in `coarse`."""
-        coarse, asked_definitions = None, []
-        try:
-            coarse, why = self.ask_rough_scoring_contact(shot, asked_definitions, feedback)
-            if coarse is not None:
+        """Rough and exact contact once more, told what was wrong. Has the rough frame in `coarse`.
+
+        A request that fails is made once more; then the answer has `request_failed`.
+        """
+        missing_contact = dict(frame=None, confidence=None, kicker_box=None)
+        for _ in range(TRIES_WITH_THE_JUDGE):
+            coarse, asked_definitions = None, []
+            try:
+                coarse, why = self.ask_rough_scoring_contact(shot, asked_definitions, feedback)
+                if coarse is None:
+                    return dict(missing_contact, why=why, coarse=None)
                 contact = self.ask_exact_contact(shot, None, coarse, asked_definitions, feedback)
                 return dict(contact, coarse=coarse)
-        except Exception as error:  # noqa: BLE001
-            why = describe_failure(error)
-        return dict(frame=None, confidence=None, kicker_box=None, why=why, coarse=coarse)
+            except Exception as error:  # noqa: BLE001
+                why = describe_failure(error)
+        return dict(missing_contact, why=why, coarse=coarse, request_failed=True)
 
-    def write_corrections(self, contacts: dict[ShotNumber, Contact], corrections: list[Event],
-                          wrong: dict[ShotNumber, str], second: dict[ShotNumber, Contact],
-                          same: bool | None, seconds: float,
+    def write_corrections(self, corrections: list[Event], wrong: dict[ShotNumber, str],
+                          second: dict[ShotNumber, Contact],
                           asked_definitions: AskedDefinitions) -> None:
-        """What the judge said and what came of it: an event a shot, and one file."""
+        """What the judge said and what came of it: an event for each shot of this pass, and one file
+        for all passes."""
+        import contact_judge
+        so_far = self.judged_so_far
         for row in corrections:
             shot = row["shot"]
             row.update(first_coarse=self.contact_by_shot[shot]["coarse"],
                        second_coarse=second.get(shot, {}).get("coarse"),
                        added_to_prompt=wrong.get(shot),
-                       second_why=second.get(shot, {}).get("why"))
+                       second_why=second.get(shot, {}).get("why"), judged_in_pass=so_far.passes)
             self.events.write("contact_judged", asked_definitions, "kick3d-contact-judge", **row)
-        judged = {row["shot"] for row in corrections}
-        self.corrections = corrections
-        content = dict(video=Path(self.video).name, seconds=seconds, same_contact_in_all_rows=same,
+        content = dict(video=Path(self.video).name, seconds=round(so_far.seconds, 1),
+                       same_contact_in_all_rows=contact_judge.all_same(so_far.same),
                        goal_words=self.contact_settings.goal_words, why_no_3d=self.why_no_3d,
-                       shots=corrections,
+                       shots=so_far.corrections,
                        without_contact=[dict(shot=shot, why=contact["why"])
-                                        for shot, contact in contacts.items() if shot not in judged])
+                                        for shot, contact in sorted(so_far.contacts.items())
+                                        if shot not in so_far.judged])
         (self.out / CORRECTIONS_FILE).write_text(json.dumps(content, indent=1) + "\n")
 
     def contacts_of(self, descriptions: dict[ShotNumber, str | None]) -> ContactsFound:
@@ -2073,18 +2152,57 @@ class KickChain:
 
     def move_contact(self, shot: ShotNumber, offset: int, numbers: Answer) -> None:
         """Makes the picture `offset` pictures away the contact of this view. All that follows from a
-        contact is made and told again; a view without a camera there is used no more.
+        contact is made and told again. If that gives no view, the contact stays as it was found.
 
         Of the old answers only one thing is used: where the kicker is in the new picture.
         """
         import contact_in_step
-        view = self.view_by_shot[shot]
-        box = contact_in_step.moved_box(view["box"], numbers["people"], offset)
-        contact = Contact(frame=view["contact"] + offset, confidence=None, why=None,
-                          kicker_box=contact_in_step.in_thousandths(box))
-        self.write_contact(shot, contact, self.contact_by_shot[shot]["coarse"], ["kick3d-body"],
-                           method="the other views", moved_by=offset)
-        self.work_from_contact(shot, contact)
+        before = self.remember_view(shot)
+        try:
+            view = self.view_by_shot[shot]
+            box = contact_in_step.moved_box(view["box"], numbers["people"], offset)
+            contact = Contact(frame=view["contact"] + offset, confidence=None, why=None,
+                              kicker_box=contact_in_step.in_thousandths(box))
+            self.write_contact(shot, contact, before.contact["coarse"], ["kick3d-body"],
+                               method="the other views", moved_by=offset)
+            self.work_from_contact(shot, contact)
+            why = self.why_move_failed(shot)
+        except Exception as error:  # noqa: BLE001
+            traceback.print_exc()
+            why = describe_failure(error)
+        if why:
+            self.take_back_move(shot, before, dict(moved_by=offset, why=why))
+
+    def why_move_failed(self, shot: ShotNumber) -> str | None:
+        """Why there is no view at the contact it was moved to, or None if there is one."""
+        if shot not in self.view_by_shot:
+            return "no camera was found there"
+        return "no player was found there" if shot in self.without_kicker else None
+
+    def remember_view(self, shot: ShotNumber) -> RememberedView:
+        """All there is about a view, to come back to."""
+        return RememberedView(
+            self.contact_by_shot[shot], dict(self.events.told_of_view.get(shot, {})),
+            [(shot in of_each_shot, of_each_shot.get(shot)) for of_each_shot in self.facts_by_shot()],
+            [shot in shots for shots in self.sets_of_shots()])
+
+    def take_back_move(self, shot: ShotNumber, before: RememberedView, move_undone: Event) -> None:
+        """Makes the contact count that was found first, with its camera and joints as they were.
+        Nothing is asked again. move_undone: {moved_by, why}, for the event."""
+        found = before.contact
+        more = {name: value for name, value in found.items()
+                if name not in ("frame", "confidence", "why", "coarse", "kicker_box")}
+        self.write_contact(shot, found, found["coarse"], ["kick3d-body"],
+                           **dict(more, move_undone=move_undone))
+        for of_each_shot, (is_there, fact) in zip(self.facts_by_shot(), before.facts):
+            if is_there:
+                of_each_shot[shot] = fact
+        for shots, is_in in zip(self.sets_of_shots(), before.is_in_sets):
+            if is_in:
+                shots.add(shot)
+        if shot in self.picture_by_shot:
+            self.save_picture("contact_%d.jpg" % shot, self.picture_by_shot[shot]["value"])
+        self.events.tell_again(before.told)
 
     def write_motion(self, motion: Event, started: float, asked_definitions: AskedDefinitions,
                      toe_notes: list[str], further: dict[ShotNumber, list[int]],
@@ -2401,10 +2519,23 @@ class EarlyKickChain(KickChain):
                                                                  View(**view))
         self.look_at_contact(view, picture)
 
-    def forget_view(self, shot: ShotNumber) -> None:
+    def facts_by_shot(self) -> list[dict[ShotNumber, Any]]:
         """Also the numbers that were asked for early."""
-        super().forget_view(shot)
-        self.numbers_job_by_shot.pop(shot, None)
+        return [*super().facts_by_shot(), self.numbers_job_by_shot]
+
+    def why_move_failed(self, shot: ShotNumber) -> str | None:
+        """Also if its numbers, asked for early, cannot be had: that raises their error."""
+        numbers_job = self.numbers_job_by_shot.get(shot)
+        if numbers_job:
+            numbers_job.result()
+        return super().why_move_failed(shot)
+
+    def take_back_move(self, shot: ShotNumber, before: RememberedView, move_undone: Event) -> None:
+        """Not while the numbers at the other contact are still being made."""
+        numbers_job = self.numbers_job_by_shot.get(shot)
+        if numbers_job:
+            wait([numbers_job])
+        super().take_back_move(shot, before, move_undone)
 
     def wait_for_early_work(self) -> None:
         """For the body that is shown early."""
@@ -2509,7 +2640,11 @@ class PerShotKickChain(EarlyKickChain):
         seen_at_contact = View(shot=shot, contact=contact["frame"],
                                box=box_in_pixels(contact["kicker_box"]))
         joints_job = self.waiting_threads.submit(self.find_joints_at_contact, seen_at_contact)
-        view, _ = self.find_camera(shot, contact)
+        try:
+            view, _ = self.find_camera(shot, contact)
+        except Exception:  # nothing about this contact is told after this has ended
+            wait([joints_job])
+            raise
         if view and not self.is_left_out(shot):
             self.looks_by_shot[shot] = []
             self.numbers_job_by_shot[shot] = self.waiting_threads.submit(
@@ -2699,6 +2834,13 @@ def is_free(job: Future | None) -> bool:
 
 
 # ---- the whole program
+@functools.cache
+def question_for_candidates() -> str:
+    """Only for runs with the judge. They read it before `forbid_stored_runs`; from then on no such
+    file can be opened."""
+    return (ROOT / FILE_OF_QUESTION_FOR_CANDIDATES).read_text()
+
+
 def forbid_stored_runs(out: Path) -> None:
     """Stops the program if this process opens a file of any earlier run or an answer key.
 
@@ -2847,6 +2989,8 @@ def main() -> None:
     arguments = read_arguments()
     modules = wait_for_video(arguments) if arguments.wait else None
     out = arguments.out.resolve()
+    if CONTACT_SETTINGS.judge:
+        question_for_candidates()
     forbid_stored_runs(out)
     make_empty_folder(out)
     events = Events(out)

@@ -9,6 +9,6 @@ One entry per row, in order.
 "event" is one of "scoring_contact", "assist", "other_touch", "no_contact", "cannot_tell".
 "timing" is judged only when the event is the scoring contact: "early", "on_time", "late" or "cannot_tell"; otherwise "cannot_tell".
 "number_at_contact" is the number printed on the picture where the contact is, only if the contact is visible in one of the numbered pictures; otherwise null.
-"player" is the kit colour, and the shirt number if readable, of the boxed player.
+"player" is the kit color, and the shirt number if readable, of the boxed player.
 "feedback" is empty when the row is right. When it is wrong: one or two plain sentences saying what the chosen frame shows instead, and what the scorer looks like in the rows that are right (kit, number, pose, where on the pitch).
 "same_contact_in_all_rows" is true, false, or null if you cannot tell.

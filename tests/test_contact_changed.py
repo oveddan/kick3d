@@ -125,15 +125,79 @@ def test_everything_after_a_moved_contact_is_made_again(
         assert last_judging < names.index("contact-to-camera")
 
 
+def no_camera(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The solver refuses the new frame."""
+    monkeypatch.setattr(WorkflowsWithFrames, "refused_frame", 142 + MOVE)
+
+
+def an_error(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Something breaks once the new contact has been written."""
+    real = runner.KickChain.find_camera
+
+    def find_camera(self: Any, shot: int, contact: Any) -> Any:
+        if contact["frame"] == 142 + MOVE:
+            raise RuntimeError("something broke")
+        return real(self, shot, contact)
+
+    monkeypatch.setattr(runner.KickChain, "find_camera", find_camera)
+
+
+def no_player(monkeypatch: pytest.MonkeyPatch) -> None:
+    """ViTPose sees nobody in the box of the new frame."""
+    monkeypatch.setattr(runner, "VITPOSE_DRAWS", True)
+    real = WorkflowsWithFrames.answer_contact_joints
+
+    def answer(self: Any, shot: Any, inputs: Any) -> Any:
+        people = real(self, shot, inputs)["people"]
+        nobody = [dict(person, conf=[0] * 17) for person in people]
+        return dict(people=nobody if inputs["view"]["contact"] == 142 + MOVE else people)
+
+    monkeypatch.setattr(WorkflowsWithFrames, "answer_contact_joints", answer)
+
+
+@pytest.mark.parametrize("break_it, why", [
+    (no_camera, "no camera was found there"), (an_error, "something broke"),
+    (no_player, "no player was found there")])
 @pytest.mark.parametrize("chain_class", CHAINS)
-def test_a_moved_view_without_a_camera_is_used_no_more(tmp_path: Path, chain_class: type,
-                                                       monkeypatch: pytest.MonkeyPatch) -> None:
-    """The camera of the old frame does not stand in for it."""
-    run = run_with_move(tmp_path / "run", chain_class, OFF, 142, monkeypatch, refused_frame=137)
-    assert [event["accepted"] for event in run.events("camera") if event["shot"] == MOVED_SHOT] == [
-        True, False]
-    assert MOVED_SHOT not in run.workflows.views_of_body + run.workflows.views_of_motion
-    assert MOVED_SHOT not in json.loads((run.out / "scene.json").read_text())["shots"]
+def test_a_move_that_fails_is_taken_back(tmp_path: Path, chain_class: type, break_it: Any, why: str,
+                                         monkeypatch: pytest.MonkeyPatch) -> None:
+    """The contact counts as it was found, with its camera and joints, and nothing is asked again."""
+    break_it(monkeypatch)
+    run = run_with_move(tmp_path / "run", chain_class, OFF, 142, monkeypatch)
+    contacts = [event for event in run.events("contact") if event["shot"] == MOVED_SHOT]
+    assert [event["frame"] for event in contacts] == [142, 137, 142]
+    assert contacts[-1]["move_undone"]["moved_by"] == MOVE and why in contacts[-1]["move_undone"]["why"]
+    ignored = {"t", "where", "workflow", "parts", "move_undone", "provisional"}
+    first, last = ({name: value for name, value in event.items() if name not in ignored}
+                   for event in (contacts[0], contacts[-1]))
+    assert first == last
+    after = run.events()[run.events().index(contacts[-1]) + 1:]
+    told = [event for event in after if event.get("shot") == MOVED_SHOT
+            and event["step"] in ("camera", "joints")]
+    assert sorted((event["step"], event["frame"]) for event in told) == [("camera", 142),
+                                                                         ("joints", 142)]
+    assert all("provisional" not in event for event in told)
+    used = [inputs for name, inputs in run.workflows.inputs if name == "kick3d-motion-further"]
+    assert {view["contact"] for view in used[-1]["views"] if view["shot"] == MOVED_SHOT} == {142}
+    assert MOVED_SHOT in json.loads((run.out / "scene.json").read_text())["shots"]
+    asked = [inputs["frame"] for name, inputs in run.workflows.inputs
+             if name == "contact-to-camera" and inputs["n"] == MOVED_SHOT]
+    assert asked.count(142) == 1
+    assert json.loads((run.out / ("trace_%d.json" % MOVED_SHOT)).read_text())["centre"] == 142
+
+
+def test_an_earlier_body_of_a_moved_view_is_not_cited(tmp_path: Path) -> None:
+    """The page compares the final body with the best one shown before; that one rested on the old
+    contact."""
+    for shot, is_cited in ((MOVED_SHOT, False), (7, True)):
+        folder = tmp_path / str(shot)
+        folder.mkdir()
+        events = runner.Events(folder)
+        events.write("body3d", [], verdict="good", from_shots=[0, MOVED_SHOT], provisional=True)
+        events.forget_early_body(shot)
+        events.write("body3d", [], verdict="rough")
+        last = json.loads((folder / "events.jsonl").read_text().splitlines()[-1])
+        assert ("replaces_provisional" in last) == is_cited
 
 
 @pytest.mark.parametrize("chain_class", CHAINS)

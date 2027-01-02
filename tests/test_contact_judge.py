@@ -1,9 +1,14 @@
 """The contact step with its two switches: what is asked, what the judge's answer does, and that
 nothing changes without them. Every answer is made up here; nobody is asked."""
+import argparse
 import functools
 import hashlib
+import itertools
 import json
+import os
+import subprocess
 import sys
+import threading
 from pathlib import Path
 from typing import Any
 
@@ -345,10 +350,174 @@ class CandidateWorkflows(JudgedWorkflows):
         return dict(rows=rows, same_contact_in_all_rows=False)
 
 
-def test_the_question_for_candidates_is_read_before_a_run_starts() -> None:
+WHAT_IS_OPENED = """
+import json, sys
+opened = []
+sys.addaudithook(lambda event, given: opened.append(str(given[0])) if event == "open" else None)
+sys.path.insert(0, sys.argv[1])
+import run
+print(json.dumps([[path for path in opened if path.endswith(".txt")],
+                  [name for name in sys.modules if name.startswith("contact_")]]))
+"""
+
+
+def test_a_default_run_needs_no_new_file() -> None:
+    """Neither the question for candidates, which may be missing, nor the code of the switches."""
+    environment = {name: value for name, value in os.environ.items() if not name.startswith("KICK3D_")}
+    done = subprocess.run([sys.executable, "-B", "-c", WHAT_IS_OPENED,
+                           str(ROOT / "pipeline/workflows_run")],
+                          capture_output=True, text=True, check=True, env=environment)
+    assert json.loads(done.stdout.splitlines()[-1]) == [[], []]
+
+
+class Stop(Exception):
+    """Ends `main` where the test has seen enough."""
+
+
+@pytest.mark.parametrize("judge, times_read", [(True, 1), (False, 0)])
+def test_the_question_for_candidates_is_read_before_a_run_starts(
+        tmp_path: Path, judge: bool, times_read: int, monkeypatch: pytest.MonkeyPatch) -> None:
     """A run may not open files beside its own once it has started."""
-    assert isinstance(runner.QUESTION_FOR_CANDIDATES, str)
-    assert '"candidates"' in runner.QUESTION_FOR_CANDIDATES
+    def stop(_: Path) -> None:
+        raise Stop
+
+    runner.question_for_candidates.cache_clear()
+    monkeypatch.setattr(runner, "CONTACT_SETTINGS", runner.ContactSettings(judge=judge))
+    monkeypatch.setattr(runner, "read_arguments",
+                        lambda: argparse.Namespace(wait=False, out=tmp_path / "run"))
+    monkeypatch.setattr(runner, "forbid_stored_runs", stop)
+    with pytest.raises(Stop):
+        runner.main()
+    assert runner.question_for_candidates.cache_info().misses == times_read
+    assert '"candidates"' in runner.question_for_candidates()
+
+
+# ---- requests that fail
+def fail_sometimes(name: str, which: list[int], monkeypatch: pytest.MonkeyPatch,
+                   is_meant: Any = lambda inputs: True) -> None:
+    """The requests of these numbers, counted from 0, to a definition fail."""
+    answer, numbers = getattr(JudgedWorkflows, name), itertools.count()
+
+    def answer_or_fail(self: Any, shot: Any, inputs: Any) -> Any:
+        if is_meant(inputs) and next(numbers) in which:
+            raise RuntimeError("the connection was lost")
+        return answer(self, shot, inputs)
+
+    monkeypatch.setattr(JudgedWorkflows, name, answer_or_fail)
+
+
+def judged_outcomes(run: Any) -> dict[int, tuple[str, int | None]]:
+    """{shot: (what came of it, the frame that counts)} of the corrections file."""
+    stored = json.loads((run.out / runner.CORRECTIONS_FILE).read_text())
+    return {row["shot"]: (row["outcome"], row["kept_frame"]) for row in stored["shots"]}
+
+
+AS_USUAL = {0: ("kept", 42), 1: ("fixed", 151), 2: ("dropped", None), 5: ("kept", 542)}
+KEPT = {**AS_USUAL, 1: ("request_failed", 142), 2: ("request_failed", 242)}
+
+
+@pytest.mark.parametrize("failing, outcomes", [([1], AS_USUAL), ([1, 2], KEPT), ([0], AS_USUAL)])
+@pytest.mark.parametrize("chain_class", CHAINS)
+def test_a_failed_judging_drops_no_view(tmp_path: Path, chain_class: type, failing: list[int],
+                                        outcomes: dict[int, Any],
+                                        monkeypatch: pytest.MonkeyPatch) -> None:
+    """Request 0 is the first judging, 1 the second. One failure is made good by asking again; two
+    leave the contact as it was first found, and the file says so."""
+    fail_sometimes("answer_kick3d_contact_judge", failing, monkeypatch)
+    run = run_chain(tmp_path / "run", chain_class, BOTH, monkeypatch)
+    assert judged_outcomes(run) == outcomes
+    last = {event["shot"]: event["frame"] for event in run.events("contact")}
+    assert {shot: last[shot] for shot in outcomes} == {
+        shot: frame for shot, (_, frame) in outcomes.items()}
+    for event in run.events("contact_judged"):
+        assert ("failed" in (event["reason"] or "")) == (event["outcome"] == "request_failed")
+    contact_corrections.table(contact_corrections.read_runs([tmp_path]))
+
+
+@pytest.mark.parametrize("failing, outcome", [([0], ("fixed", 151)),
+                                              ([0, 1], ("request_failed", 142))])
+def test_a_failed_second_search_drops_no_view(tmp_path: Path, failing: list[int], outcome: Any,
+                                              monkeypatch: pytest.MonkeyPatch) -> None:
+    """That of shot 1. Shot 2 was looked for again and is still wrong: it is dropped."""
+    fail_sometimes("answer_kick3d_contact_goal", failing, monkeypatch, lambda inputs: (
+        "judged wrong" in inputs["prompt"] and inputs["frames"][0][0] // 100 == 1))
+    run = run_chain(tmp_path / "run", runner.KickChain, BOTH, monkeypatch)
+    assert judged_outcomes(run) == {**AS_USUAL, 1: outcome}
+
+
+def test_candidates_that_nobody_saw_are_not_called_wrong() -> None:
+    """The first is wrong, and the request about the other failed. A right new one still counts."""
+    candidates = {1: [contact(140), contact(160)]}
+    verdicts = {1: [A_PASS, contact_judge.failed_request()]}
+    contacts, [row] = contact_judge.decide_between(candidates, verdicts, {1: contact(None)}, {})
+    assert contacts[1]["frame"] == 140
+    assert (row["outcome"], row["chosen_candidate"]) == ("request_failed", 1)
+    contacts, [row] = contact_judge.decide_between(candidates, verdicts, {1: contact(145)}, {1: RIGHT})
+    assert (contacts[1]["frame"], row["outcome"]) == (145, "fixed")
+
+
+# ---- more than one sheet
+@pytest.mark.parametrize("wrong, shown, same", [
+    ((), [[42, 242], [42, 142, 242], [42, 242, 542]], True),
+    ((42,), [[42, 242], [142, 242, 542]], True),
+    ((42, 242), [[42, 242], [142, 542]], None)])
+def test_every_sheet_has_contacts_of_the_first(tmp_path: Path, wrong: tuple[int, ...],
+                                               shown: list[list[int]], same: bool | None,
+                                               monkeypatch: pytest.MonkeyPatch) -> None:
+    """Those it was sure of. Without one the sheets are not tied together, and nobody knows whether
+    all show the same contact."""
+    sheet_frames = threading.local()  # two sheets may be drawn at once
+
+    def draw(self: Any, _: Any, inputs: Any) -> Any:
+        sheet_frames.now = [row["frames"][3] for row in inputs["rows"]]
+        return dict(sheet=dict(type="base64", value=order.A_PICTURE))
+
+    def judge(self: Any, *_: Any) -> Any:
+        rows = [dict(A_PASS if frame in wrong else RIGHT, row=number)
+                for number, frame in enumerate(sheet_frames.now, start=1)]
+        return dict(rows=rows, same_contact_in_all_rows=True)
+
+    monkeypatch.setattr(contact_judge, "MOST_ROWS", 3)
+    monkeypatch.setattr(contact_judge, "ROWS_BESIDE", 2)
+    monkeypatch.setattr(JudgedWorkflows, "answer_judge_sheet", draw)
+    monkeypatch.setattr(JudgedWorkflows, "answer_kick3d_contact_judge", judge)
+    run = run_chain(tmp_path / "run", runner.KickChain, BOTH, monkeypatch)
+    sheets = [[row["frames"][3] for row in inputs["rows"]]
+              for inputs in run.workflows.given("judge-sheet")]
+    assert sheets[0] == shown[0] and sorted(sheets[1:len(shown)]) == shown[1:]
+    stored = json.loads((run.out / runner.CORRECTIONS_FILE).read_text())
+    assert stored["same_contact_in_all_rows"] is same
+
+
+def test_the_contacts_on_time_are_the_surest() -> None:
+    """A doubtful or wrong one is never compared with."""
+    late = dict(RIGHT, timing="late")
+    assert contact_judge.surest({1: [late], 2: [A_PASS, RIGHT], 3: [RIGHT], 4: [RIGHT], 5: [DOUBT]}
+                                ) == {2: 1, 3: 0}
+    assert contact_judge.surest({1: [late], 2: [A_PASS]}) == {1: 0}
+
+
+# ---- a late shot
+@pytest.mark.parametrize("chain_class", CHAINS)
+def test_the_judge_does_not_wait_for_ever(tmp_path: Path, chain_class: type,
+                                          monkeypatch: pytest.MonkeyPatch) -> None:
+    """The others go on without the late one, which is judged beside them once it comes."""
+    monkeypatch.setattr(runner, "SECONDS_AFTER_THE_OTHERS", 0.5)
+    monkeypatch.setattr(order, "FakeWorkflows", JudgedWorkflows)
+    late = ("kick3d-contact-exact", 5)
+    run = order.RunInBackground(tmp_path / "run",
+                                functools.partial(chain_class, contact_settings=BOTH), [late])
+    run.wait_until(lambda: {0, 1} <= {event["shot"] for event in run.events("camera")
+                                      if event["accepted"]})
+    run.release[late].set()
+    run.job.result(order.LONGEST_WAIT)
+    assert judged_outcomes(run) == AS_USUAL
+    sheets = [[row["frames"][3] for row in inputs["rows"]]
+              for inputs in run.workflows.given("judge-sheet")]
+    assert sheets == [[42, 142, 242], [42, 151, 251], [42, 151, 542]]
+    assert {event["shot"]: event["judged_in_pass"] for event in run.events("contact_judged")} == {
+        0: 1, 1: 1, 2: 1, 5: 2}
+    assert run.chain.used_shots() == [0, 1]  # no camera is found for 5
 
 
 @pytest.mark.parametrize("most_rows, sheets", [
@@ -408,11 +577,12 @@ def test_with_too_few_views_left_every_later_step_says_why(
 @pytest.mark.parametrize("chain_class", CHAINS)
 def test_without_an_answer_of_the_judge_the_contacts_stay(
         tmp_path: Path, chain_class: type, monkeypatch: pytest.MonkeyPatch) -> None:
-    """The run goes on as without it."""
+    """The run goes on as without it, and the file says that nobody judged them."""
     monkeypatch.setattr(JudgedWorkflows, "judge_fails", True)
     run = run_chain(tmp_path / "run", chain_class, BOTH, monkeypatch)
     last = {event["shot"]: event["frame"] for event in run.events("contact")}
     assert (last[0], last[1], last[2]) == (42, 142, 242)
+    assert {outcome for outcome, _ in judged_outcomes(run).values()} == {"request_failed"}
 
 
 def test_the_step_by_itself_gives_what_the_chain_finds(tmp_path: Path,
