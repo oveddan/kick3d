@@ -39,3 +39,9 @@ contact eval's truth files. `--clips` takes another list in the form of `clips.j
 
 The limits in `contact_by_ball.py` were set while looking at Serie A, Lamine Yamal and seven shots of Bellingham, and
 `FURTHEST_FROM_ROUGH` after a wrong answer in "Pulisic, for Milan". The other clips were not used for setting them.
+
+## What it does not do
+
+It takes the kick and the player from the rough frame. Started at another player, it finds a contact there: on Lamine
+Yamal, page shot 10, a start at 4029 on a teammate gives `found` at 4030, where the ball only flies past him. The strike
+is at about 4000. So `found` does not mean that the right kick was meant.
