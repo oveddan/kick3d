@@ -1,10 +1,10 @@
 """The 17 joints and the tips of the boots of one person in one look, from ViTPose's whole-body head.
 
-    pipeline/vitpose/.venv/bin/python -B pipeline/workflows_run/pose_server.py
+    pipeline/workflow/.venv/bin/python -B pipeline/workflows_run/pose_server.py
 
 kit.py starts one for each run and stops it. It is not the page's own service on port 8782, which
-stays free. It takes a free port and prints "ready on port N". It ends when the program that started
-it does.
+stays free. It takes a free port and prints "ready on port N on DEVICE". It ends when the program
+that started it does.
 
 Asked and answered as pipeline/live/vitpose_server.py (POST /), and each person has `toes` and `toe_conf`
 too, left first. As in pipeline/whole_move/pose_server.py, whose parts it uses, all questions that wait are
@@ -101,7 +101,7 @@ def main() -> None:
     threading.Thread(target=end_with_parent, args=(os.getppid(),), daemon=True).start()
     service.Handler.pose = WholeBodyTogether()
     server = ThreadingHTTPServer(("127.0.0.1", 0), service.Handler)
-    print("ready on port %d" % server.server_port, flush=True)
+    print("ready on port %d on %s" % (server.server_port, DEVICE), flush=True)
     server.serve_forever()
 
 

@@ -34,6 +34,7 @@ import hashlib
 import itertools
 import json
 import math
+import multiprocessing
 import os
 import queue
 import re
@@ -3026,4 +3027,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    # the default on a Mac; on Linux a worker would otherwise copy this process, threads and all
+    multiprocessing.set_start_method("spawn")
     main()

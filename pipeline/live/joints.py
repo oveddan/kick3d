@@ -36,6 +36,7 @@ UPRIGHT_BONUS = 0.10        # a turned picture must beat the upright one by this
 KEEP = 8                    # people kept per view
 LABEL = {"rfdetr": "RF-DETR", "vitpose": "ViTPose+ huge", "ours": "RF-DETR Pose, fine-tuned"}
 SERVICE = os.environ.get("KICK3D_VITPOSE", "http://127.0.0.1:8782")
+SERVICE_SECONDS = int(os.environ.get("KICK3D_VITPOSE_SECONDS", 20))  # the longest wait for one answer; the whole move sets more on a CPU
 TOE_NAMES = ["left_toe", "right_toe"]
 TOE_CONF = 0.20             # toes the model itself gives less than this are not used
 SAME_ANKLE = 0.15           # of the body's size in the picture: the toe model's ankle must be this near to one of his
@@ -167,7 +168,7 @@ def look_vitpose(picture, box):
     image, inner, crop = cut(picture, box)
     body = json.dumps({"items": [{"image": image, "box": inner}]}).encode()
     try:
-        with client._OPENER.open(urllib.request.Request(SERVICE, body, {"Content-Type": "application/json"}), timeout=20) as r:
+        with client._OPENER.open(urllib.request.Request(SERVICE, body, {"Content-Type": "application/json"}), timeout=SERVICE_SECONDS) as r:
             answer = json.loads(r.read())
         people = [dict(p, xy=np.array(p["xy"], float) + crop[:2], conf=np.array(p["conf"], float)) for p in answer["items"][0]["people"]]
     except (OSError, ValueError, KeyError) as error:
@@ -182,7 +183,7 @@ def look_with(pose, picture, box):
         try:
             return dict(look_vitpose(picture, box), pose="vitpose", note=None)
         except PoseError as error:
-            note = "%s; RF-DETR was used instead. Start it with: pipeline/vitpose/.venv/bin/python -B pipeline/live/vitpose_server.py" % error
+            note = "%s; RF-DETR was used instead. Start it with: pipeline/workflow/.venv/bin/python -B pipeline/live/vitpose_server.py" % error
     if pose == "ours":
         try:
             return dict(look(picture, box, ask_ours, SCORE_OURS), pose="ours", note=None)
