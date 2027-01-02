@@ -22,6 +22,7 @@ import fields  # noqa: E402
 import verdicts  # noqa: E402
 from ball_search import STEP_SECONDS  # noqa: E402
 from goalkeeper_side import FILE_NAME, IN_SCENE, LATE, folder_of  # noqa: E402
+from setup_views import path_in_scene  # noqa: E402
 from tell import LAPTOP, tell  # noqa: E402
 from verdict_rules import OWN_MOTION, worst_of  # noqa: E402
 
@@ -181,7 +182,7 @@ def main() -> None:
         made=dict(how="built offline", date=str(datetime.date.today()),
                   source=MADE_BY + " from " + str(CLIP.run.parent.name), by_hand=[]),
         units=fields.UNITS, axes=fields.AXES, time_zero=fields.TIME_ZERO,
-        video=dict(path=str(CLIP.video.relative_to(clip.ROOT.parent)), fps=float(CLIP.frames_per_second),
+        video=dict(path=path_in_scene(CLIP.video, clip.ROOT.parent), fps=float(CLIP.frames_per_second),
                    width=WIDTH, height=HEIGHT, frames=state["frames_read"]),
         joint_names=fields.JOINT_NAMES, players=players(bodies, state), ball=ball(answer),
         events=[*events, dict(name="shot", t=0.0, player="scorer"), *at_goal_line(answer)],

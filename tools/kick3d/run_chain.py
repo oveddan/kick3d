@@ -73,13 +73,10 @@ def check_name(name: str) -> None:
         raise CannotStart("there is a whole move of this name already (%s): name another folder" % taken[0])
 
 
-def check_video(video: Path, for_whole_move: bool = False) -> None:
-    """The video must be there, and for the whole move inside this project: its scene names the video by its
-    place in the project, and it would find out only at its end, with everything paid."""
+def check_video(video: Path) -> None:
+    """The video must be there. It may be anywhere on this machine."""
     if not video.is_file():
         raise CannotStart("no such video: %s" % video)
-    if for_whole_move and not video.resolve().is_relative_to(PROJECT):
-        raise CannotStart("the whole move takes only a video inside this project: put it in %s" % (PROJECT / "video"))
 
 
 @contextlib.contextmanager
@@ -142,7 +139,7 @@ def say(text: str) -> None:
 def run_chain(video: Path, out: Path, with_whole_move: bool) -> int:
     """Video in, everything of the kick out. Returns the exit status."""
     video, out = video.resolve(), out.resolve()
-    check_video(video, with_whole_move)
+    check_video(video)
     check_out(out)
     if with_whole_move:
         check_name(out.name)
@@ -187,7 +184,7 @@ def why_no_whole_move(run_folder: Path) -> str | None:
 def run_whole_move(run_folder: Path, video: Path) -> int:
     """The whole move from a run that is finished. Returns the exit status."""
     run_folder, video = run_folder.resolve(), video.resolve()
-    check_video(video, for_whole_move=True)
+    check_video(video)
     check_name(run_folder.name)
     if not (run_folder / "events.jsonl").is_file():
         raise CannotStart("no events.jsonl in %s" % run_folder)
