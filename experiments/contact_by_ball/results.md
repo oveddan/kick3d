@@ -17,8 +17,10 @@ Made by `score.py`. Frames count in each view's own pictures. "Typical" is the m
 | Pulisic, for Milan against Como | 4 | 2 | 2 | 0 | 2 of 2 | 1 of 2 | 0 of 2 | 0 of 2 | 1 of 4 | 4 |
 | Pulisic, for Milan, on the break | 4 | 2 | 1 | 1 | 1 of 2 | 1 of 2 | - | - | 1 of 2 | 0.5 |
 | **all** | 100 | 66 | 24 | 10 | 56 of 62 | 55 of 62 | 9 of 22 | 16 of 22 | 71 of 88 | 1 |
+| **4 clips used for setting limits** | 42 | 27 | 13 | 2 | 26 of 27 | 25 of 27 | 6 of 13 | 11 of 13 | 36 of 42 | 1 |
+| **8 clips not used for setting limits** | 58 | 39 | 11 | 8 | 30 of 35 | 30 of 35 | 3 of 9 | 5 of 9 | 35 of 46 | 1 |
 
-The rough frame moved by 0.2 and 0.4 s both ways: the frame stays the same in 57 of 66 found shots. Looked at a second time, with the models asked anew: the same frame in 22 of 22 found shots, at most 0 apart.
+The rough frame moved by 0.2 and 0.4 s both ways: the frame stays the same in 57 of 66 found shots. Looked at a second time: the same frame in 22 of 22 found shots, at most 0 apart, with identical detections in 22. Identical detections show that nothing is random, not how the frame would change with others.
 
 ## Every picked shot
 

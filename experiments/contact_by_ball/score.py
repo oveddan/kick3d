@@ -1,11 +1,12 @@
 """Scores the contact frames read off ball and boot against the model's and the eval's. Free.
 
     pipeline/workflow/.venv/bin/python -I -B experiments/contact_by_ball/score.py --project FOLDER \\
-        --truth FOLDER [--clips FILE] [--out FOLDER] [--second FOLDER] [--results FOLDER]
+        --truth FOLDER [--clip NAME] [--clips FILE] [--out FOLDER] [--second FOLDER] [--results FOLDER]
 
---truth: a folder with the contact eval's truth files. --second: looks of a second pass over the same
-shots. Writes results.json, results.md and reference/CLIP.json into --results (the folder of this
-file by default).
+--truth: a folder with the contact eval's truth files. --clip: only this clip, by its name or the name
+of its truth file. --second: looks of a second pass over the same shots. Writes results.json,
+results.md and reference/CLIP.json into --results: the folder of this file, or with --clip the one
+of --out.
 """
 import argparse
 import json
@@ -52,9 +53,12 @@ def score_shot(clip: Row, shot: Shot, entry: Row | None, folders: list[Path],
         if not file.exists():
             continue
         looks = json.loads(file.read_text())
+        if folder is folders[0]:
+            first_looks = looks
         contact = contact_from_looks(looks, frames_per_second, shot.rough)
         if folder is not folders[0]:
-            row.update(again=contact.frame, again_verdict=contact.verdict)
+            row.update(again=contact.frame, again_verdict=contact.verdict,
+                       again_same_detections=looks == first_looks)
             continue
         row.update(frame=contact.frame, first=contact.first, last=contact.last,
                    verdict=contact.verdict, why=contact.why, **numbers_of(contact))
@@ -123,6 +127,19 @@ def shot_table(rows: list[Row]) -> str:
     return "\n".join(lines)
 
 
+def clip_table(clips: list[Row], rows: list[Row]) -> str:
+    """One line a clip, the total, and the clips apart that the limits were not set on."""
+    lines = [HEAD] + [table_row(clip["name"], [row for row in rows if row["clip"] == clip["name"]])
+                      for clip in clips]
+    lines.append(table_row("**all**", rows))
+    for name, used in (("used for setting limits", True), ("not used for setting limits", False)):
+        names = [clip["name"] for clip in clips if clip.get("used_for_limits", False) is used]
+        if names:
+            lines.append(table_row("**%d clips %s**" % (len(names), name),
+                                   [row for row in rows if row["clip"] in names]))
+    return "\n".join(lines)
+
+
 def steadiness(rows: list[Row]) -> str:
     """Whether another start, or looking a second time, gives another frame."""
     found = [row for row in rows if row["verdict"] == "found"]
@@ -133,8 +150,11 @@ def steadiness(rows: list[Row]) -> str:
     twice = [row for row in found if row.get("again") is not None]
     if twice:
         apart = [abs(row["again"] - row["frame"]) for row in twice]
-        text += (" Looked at a second time, with the models asked anew: the same frame in %d of %d "
-                 "found shots, at most %d apart." % (apart.count(0), len(apart), max(apart)))
+        text += (" Looked at a second time: the same frame in %d of %d found shots, at most %d apart, "
+                 "with identical detections in %d. Identical detections show that nothing is random, not "
+                 "how the frame would change with others." % (
+                     apart.count(0), len(apart), max(apart),
+                     sum(row["again_same_detections"] for row in twice)))
     return text
 
 
@@ -157,36 +177,48 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", type=Path, required=True)
     parser.add_argument("--truth", type=Path, required=True)
+    parser.add_argument("--clip")
     parser.add_argument("--clips", type=Path, default=HERE / "clips.json")
     parser.add_argument("--out", type=Path, default=HERE / "out")
     parser.add_argument("--second", type=Path)
-    parser.add_argument("--results", type=Path, default=HERE)
+    parser.add_argument("--results", type=Path)
     chosen = parser.parse_args()
+    if not chosen.truth.is_dir():
+        parser.error("no folder %s" % chosen.truth)
+    clips = [clip for clip in json.loads(chosen.clips.read_text())
+             if chosen.clip in (None, clip["name"], clip["truth"])]
+    if not clips:
+        parser.error("no clip %s in %s" % (chosen.clip, chosen.clips))
+    results = chosen.results or (chosen.out if chosen.clip else HERE)
     folders = [chosen.out] + ([chosen.second] if chosen.second else [])
-    (chosen.results / "reference").mkdir(parents=True, exist_ok=True)
     everything: list[Row] = []
-    lines = [HEAD]
-    for clip in json.loads(chosen.clips.read_text()):
+    references: dict[str, Row] = {}
+    for clip in clips:
         video, frames_per_second, shots = read_run(
             chosen.project / "app/explorer/runs" / clip["run"])
         file = chosen.truth / (clip["truth"] + ".json")
         truth = json.loads(file.read_text())["shots"] if file.exists() else None
         rows = [score_shot(clip, shot, truth_of(truth, shot), folders, frames_per_second)
                 for shot in shots]
-        lines.append(table_row(clip["name"], rows))
-        (chosen.results / "reference" / (clip["truth"] + ".json")).write_text(
-            json.dumps(reference(clip, video, rows), indent=1, ensure_ascii=False) + "\n")
+        references[clip["truth"]] = reference(clip, video, rows)
         everything += rows
-    lines.append(table_row("**all**", everything))
-    (chosen.results / "results.json").write_text(
+    missing = sum(row["why"] == "not looked at" for row in everything)
+    if missing:
+        parser.error("no kept detections for %d of %d shots in %s: look.py makes them" % (
+            missing, len(everything), chosen.out / "looks"))
+    (results / "reference").mkdir(parents=True, exist_ok=True)
+    for name, intervals in references.items():
+        (results / "reference" / (name + ".json")).write_text(
+            json.dumps(intervals, indent=1, ensure_ascii=False) + "\n")
+    (results / "results.json").write_text(
         json.dumps(everything, indent=1, ensure_ascii=False) + "\n")
-    (chosen.results / "results.md").write_text("\n\n".join([
+    (results / "results.md").write_text("\n\n".join([
         "# The contact frame from ball and boot, against the model's",
         "Made by `score.py`. Frames count in each view's own pictures. \"Typical\" is the median. "
         "The eval's frames were marked by eye, by an AI. \"Right\" is within %d frames of them." % NEAR,
-        "\n".join(lines), steadiness(everything), "## Every picked shot",
+        clip_table(clips, everything), steadiness(everything), "## Every picked shot",
         shot_table(everything)]) + "\n")
-    print("\n".join(lines), steadiness(everything), sep="\n")
+    print(clip_table(clips, everything), steadiness(everything), "Written to %s" % results, sep="\n")
 
 
 if __name__ == "__main__":

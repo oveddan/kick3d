@@ -79,7 +79,7 @@ def tile_of(picture: Any, frame: int, contact: Contact, by_model: int | None) ->
     scale = TILE / size
 
     def place(point: Any) -> tuple[int, int]:
-        return tuple(int(v) for v in np.round((np.asarray(point) - [left, top]) * scale))
+        return tuple(int(value) for value in np.round((np.asarray(point) - [left, top]) * scale))
 
     if not np.isnan(evidence.ball[at]).any():
         cv2.circle(tile, place(evidence.ball[at]), int(0.75 * evidence.ball_width * scale), BALL, 1,
@@ -148,6 +148,7 @@ def main() -> None:
     parser.add_argument("shots", nargs="*", help="like 7fq5-PfVlCg:9, the shot counted from 0")
     chosen = parser.parse_args()
     (chosen.out / "strips").mkdir(parents=True, exist_ok=True)
+    drawn = 0
     for clip in json.loads(chosen.clips.read_text()):
         video, frames_per_second, shots = read_run(
             chosen.project / "app/explorer/runs" / clip["run"])
@@ -163,8 +164,13 @@ def main() -> None:
                 clip["name"], shot.number + 1, in_words(contact))
             made = strip(film, contact, title, shot.by_model, shot.rough)
             if made is not None:
-                cv2.imwrite(str(chosen.out / "strips" / ("%s_%d.jpg" % (clip["truth"], shot.number))),
-                            made, [cv2.IMWRITE_JPEG_QUALITY, 88])
+                picture = chosen.out / "strips" / ("%s_%d.jpg" % (clip["truth"], shot.number))
+                cv2.imwrite(str(picture), made, [cv2.IMWRITE_JPEG_QUALITY, 88])
+                print(picture)
+                drawn += 1
+    if not drawn:
+        raise SystemExit("Nothing to draw: no kept detections in %s for what was asked" % (
+            chosen.out / "looks"))
 
 
 if __name__ == "__main__":

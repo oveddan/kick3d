@@ -20,6 +20,9 @@ Box = list[float]  # left, top, right, bottom in pixels
 
 SECONDS_BEFORE, SECONDS_AFTER = 1.5, 1.0  # of the rough frame: the pictures looked at
 
+# Limits in seconds follow the film's frame rate. Those in pictures do not: they say how exactly a
+# frame can be read, and were tried on films of 24 to 60 pictures a second.
+
 # The size of a ball, and which finds can be one.
 BALL_IN_HEIGHTS = 0.12  # a ball's width against a player's height in the picture
 SURE_FIND = 0.6  # confidence, 0 to 1: such finds near the kicker say how large the ball is
@@ -66,7 +69,7 @@ WORTH_OF_STAYING = 0.5  # of a change after which the ball stays at the boot: a 
 AS_STRONG = 0.6  # another change that counts this share of the chosen one: which one is the kick?
 CLEAR_ENOUGH = 10.0  # the clearness of a change that is believed
 LONGEST_SURE_INTERVAL = 7  # pictures
-MOST_HIDDEN = 4  # pictures without the ball just at the change
+MOST_HIDDEN = 4  # pictures without the ball just at the change, or without the boot
 
 
 class Change(NamedTuple):
@@ -104,7 +107,7 @@ class Contact(NamedTuple):
     last: int | None  # nor after this one
     verdict: str  # "found", "uncertain" or "not found"
     why: str | None  # what is missing, where it is not "found"
-    foot: str | None  # "left" or "right", by the pose model's naming
+    foot: str | None  # "left" or "right", as the pose model names it in the first picture
     changes: list[Change]  # every change of the ball's motion with a boot at the ball
     evidence: Evidence | None
 
@@ -167,6 +170,8 @@ def width_of_ball(looks: list[Look]) -> float | None:
     if not heights:
         return None
     by_height = BALL_IN_HEIGHTS * float(np.median(heights))
+    if by_height <= 0:
+        return None
     sure = [ball["short"] for look in looks for ball in look["balls"]
             if ball["conf"] >= SURE_FIND and ball["by"] == "detector"
             and SMALLEST_BALL <= ball["short"] / by_height <= LARGEST_BALL]
@@ -415,8 +420,9 @@ def decide(at_boot: list[Change], counts: list[float], evidence: Evidence) -> Co
     rivals = [at_boot[number] for number in order[1:]
               if counts[number] >= AS_STRONG * counts[order[0]]
               and not kick.first <= at_boot[number].moment <= kick.last]
-    unseen = np.isnan(evidence.ball).any(axis=1)[
-        np.abs(frames - kick.moment) <= LONGEST_SURE_INTERVAL / 2]
+    at_change = np.abs(frames - kick.moment) <= LONGEST_SURE_INTERVAL / 2
+    ball_unseen = np.isnan(evidence.ball[at_change]).any(axis=1).sum()
+    boot_unseen = np.isnan(evidence.ankles[at_change, kick.foot]).any(axis=1).sum()
     why = None
     if rivals:
         why = "two candidates: also at %s" % ", ".join(
@@ -429,8 +435,10 @@ def decide(at_boot: list[Change], counts: list[float], evidence: Evidence) -> Co
         why = "the change of speed is not clear"
     elif signs_apart(kick) > FURTHEST_APART:
         why = "the boot is closest %.0f pictures from the change of speed" % signs_apart(kick)
-    elif unseen.sum() > MOST_HIDDEN:
+    elif ball_unseen > MOST_HIDDEN:
         why = "the ball is hidden just at the change of speed"
+    elif boot_unseen > MOST_HIDDEN:
+        why = "the boot is not seen just at the change of speed"
     elif last - first > LONGEST_SURE_INTERVAL:
         why = "the change of speed is spread over %d pictures" % (last - first)
     first, last = min(first, frame - 1), max(last, frame + 1)

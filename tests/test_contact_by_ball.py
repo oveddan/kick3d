@@ -1,4 +1,5 @@
 """The contact frame from made-up tracks of a ball and two boots."""
+import json
 import sys
 from collections.abc import Callable
 from pathlib import Path
@@ -9,6 +10,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).parents[1] / "pipeline/workflows_run"))
 import contact_by_ball  # noqa: E402
+import contact_by_ball_looks  # noqa: E402
 from contact_by_ball import Contact, contact_from_looks  # noqa: E402
 
 FRAMES_PER_SECOND = 50.0
@@ -222,3 +224,113 @@ def test_touch_far_from_the_rough_frame_is_uncertain() -> None:
     contact = contact_of(make_looks(ball, swing(ball)), rough=KICK - 40)
     assert contact.verdict == "uncertain"
     assert "rough frame" in contact.why
+
+
+def test_boot_only_guessed_across_a_hole_is_not_enough() -> None:
+    """The line across the hole passes over the ball, but nobody saw the boot there."""
+    ball = struck(0.5, 30)
+
+    def through(frame: float) -> tuple[float, float]:
+        return ball(KICK)[0] + 9 * (frame - KICK), GROUND
+
+    looks = make_looks(ball, through)
+    assert_found_at(contact_of(looks), KICK)
+    for look in looks:
+        if abs(look["frame"] - KICK) <= 2:
+            look["ankles"], look["toes"] = [None, look["ankles"][1]], [None, look["toes"][1]]
+    contact = contact_of(looks)
+    assert contact.verdict == "uncertain"
+    assert "boot is not seen" in contact.why
+
+
+def test_switch_to_a_spare_ball_is_never_a_sure_contact() -> None:
+    """The boot passes over a lying ball and hides it, and another ball is seen in the meantime."""
+    lying = struck(0, 0)
+    for balls_away in (2, 3, 4, 6):
+        looks = make_looks(lying, swing(lying), range(KICK - 5, KICK + 6),
+                           spare=lambda frame: (500 + balls_away * BALL, GROUND))
+        assert contact_of(looks).verdict != "found"
+
+
+def test_kick_close_to_either_end_of_what_was_looked_at() -> None:
+    for kick in (FIRST + 3, FIRST + 5, LAST - 5, LAST - 3):
+        ball = struck(0.5, 30, kick)
+        assert_found_at(contact_of(make_looks(ball, swing(ball, kick)), rough=kick), kick)
+    for kick in (FIRST, LAST):
+        ball = struck(0.5, 30, kick)
+        assert contact_of(make_looks(ball, swing(ball, kick)), rough=kick).verdict != "found"
+
+
+@pytest.mark.parametrize("frames_per_second", [23.976, 25, 30, 50, 60])
+def test_every_frame_rate_gives_the_frame(frames_per_second: float) -> None:
+    ball = struck(0.5, 30)
+    contact = contact_from_looks(make_looks(ball, swing(ball)), frames_per_second, KICK)
+    assert_found_at(contact, KICK)
+
+
+def test_finds_and_boxes_without_a_size() -> None:
+    ball = struck(0.5, 30)
+    looks = make_looks(ball, swing(ball))
+    no_box = [dict(look, box=[5, 5, 5, 5]) for look in looks]
+    no_ball = [dict(look, balls=[dict(each, short=0.0, long=0.0) for each in look["balls"]])
+               for look in looks]
+    for broken in (no_box, no_ball, []):
+        assert contact_of(broken).verdict == "not found"
+
+
+# ---- what is seen in the pictures
+
+def person_at(middle_x: float) -> dict[str, Any]:
+    """A person as the pose model gives one, 200 pixels tall."""
+    down = np.linspace(400, 600, 17)
+    return dict(xy=np.column_stack([np.full(17, middle_x), down]), conf=np.full(17, 0.9), turn=0)
+
+
+def test_kicker_is_followed_both_ways_and_balls_come_back_in_place(
+        monkeypatch: pytest.MonkeyPatch) -> None:
+    class Film:
+        def grab(self, frames: list[int]) -> dict[int, Any]:
+            return {frame: np.full((1080, 1920, 3), frame, np.uint8) for frame in frames}
+
+    def people(picture: Any, box: Any) -> dict[str, Any]:
+        frame = int(picture[0, 0, 0])
+        another = person_at(1500.0)
+        return dict(people=[another, person_at(800.0 + 5 * frame)])
+
+    def ask(name: str, inputs: dict[str, Any]) -> list[dict[str, Any]]:
+        ring = [[100, 100], [120, 100], [120, 120], [100, 120]]
+        return [dict(found=dict(finds=[dict(ring=ring, conf=0.9, by="detector")]),
+                     asked_sam3=False) for _ in inputs["image"]]
+
+    monkeypatch.setattr(contact_by_ball_looks.joints, "look_vitpose", people)
+    monkeypatch.setattr(contact_by_ball_looks, "add_toes", lambda looks, pictures: None)
+    looks = contact_by_ball_looks.look_at_stretch(Film(), 10, 40, 25, [850, 380, 1000, 620], ask)
+    assert [look["frame"] for look in looks] == list(range(10, 41))
+    for look in looks:
+        assert look["ankles"][0][0] == pytest.approx(800 + 5 * look["frame"])
+        # The cut is a square of three of his heights round him, made smaller to be sent.
+        box = look["box"]
+        half = 1.5 * max(box[2] - box[0], box[3] - box[1])
+        left = (box[0] + box[2]) / 2 - half
+        scale = max(1.0, 2 * half / 720)
+        assert look["balls"][0]["xy"][0] == pytest.approx(left + 110 * scale, abs=3)
+
+
+# ---- the committed results
+
+EXPERIMENT = Path(__file__).parents[1] / "experiments/contact_by_ball"
+
+
+def test_tables_follow_from_the_committed_results() -> None:
+    sys.path.insert(0, str(EXPERIMENT))
+    import score
+    clips = json.loads((EXPERIMENT / "clips.json").read_text())
+    rows = json.loads((EXPERIMENT / "results.json").read_text())
+    text = (EXPERIMENT / "results.md").read_text()
+    assert score.clip_table(clips, rows) in text
+    assert score.steadiness(rows) in text
+    assert score.shot_table(rows) in text
+    for clip in clips:
+        kept = json.loads((EXPERIMENT / "reference" / (clip["truth"] + ".json")).read_text())
+        mine = [row for row in rows if row["clip"] == clip["name"]]
+        assert kept == score.reference(clip, kept["video"], mine)
