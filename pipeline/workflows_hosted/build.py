@@ -3,6 +3,8 @@
 kick3d-picture         a contact picture -> the kicker's joints and the ball, drawn on it as well.
 kick3d-pick            the sheets of all shots -> which shots show the kick.
 kick3d-contact         a sheet of numbered tiles -> the rough contact frame.
+kick3d-contact-goal    the same, told which contact is meant; it may answer that the shot has none.
+kick3d-contact-judge   the contacts of all shots on one sheet -> which are the scoring contact.
 kick3d-body            people in several views with known cameras -> one 3D body.
 kick3d-views-to-body   the first and the last in one.
 
@@ -19,6 +21,7 @@ from typing import Any
 HERE = Path(__file__).resolve().parent
 LIVE = HERE.parent / "live"
 PICK = HERE.parent / "step1/pick"
+PROMPTS = HERE / "prompts"  # texts that are the default of an input
 
 # Parts of a definition, as the JSON the Workflow engine reads: nested, of mixed values.
 Definition = dict[str, Any]
@@ -170,6 +173,11 @@ def image_input(name: str) -> Input:
 def request_input(name: str) -> Input:
     """An input given once a request."""
     return {"type": "WorkflowParameter", "name": name}
+
+
+def prompt_input(file: str) -> Input:
+    """The input `prompt`: the whole question to the model. If it is not given, this file's text."""
+    return dict(request_input("prompt"), default_value=(PROMPTS / file).read_text().strip())
 
 
 def input_per_picture(name: str, kind: str) -> Input:
@@ -354,6 +362,33 @@ def contact() -> Definition:
                             "confidence": "$steps.coarse.confidence"})
 
 
+def contact_goal() -> Definition:
+    """kick3d-contact-goal: the rough frame of the scoring contact, or none. The question is an
+    input. Other values of it are in prompts/: with scoring_contact_candidates.txt it names up to
+    three moments."""
+    names = {"frame": "integer", "seen": "string", "ball_in_net": "integer",
+             "candidates": "list_of_values"}
+    read_tile = ours("ScoringContact", "The named tile as a frame number, or none and what is seen.",
+                     ["tile_answer", "frames"], names, shots_code(), "run_scoring_contact")
+    steps = [gemini("name_tile", "$inputs.sheet", "$inputs.prompt", TOKENS_FOR_ONE_SHOT),
+             step("ScoringContact", "coarse", tile_answer="$steps.name_tile.output",
+                  frames="$inputs.frames")]
+    return workflow([image_input("sheet"), input_per_picture("frames", WHOLE_LIST),
+                     prompt_input("scoring_contact.txt")], [read_tile], steps,
+                    {name: "$steps.coarse." + name for name in names})
+
+
+def contact_judge() -> Definition:
+    """kick3d-contact-judge: one row of the sheet a shot. The instructions are an input."""
+    names = {"rows": WHOLE_LIST, "same_contact_in_all_rows": "boolean"}
+    read_rows = ours("ReadJudge", "The judge's rows.", ["answer"], names,
+                     (HERE / "blocks/judge.py").read_text(), "run_read_judge")
+    steps = [gemini("judge", "$inputs.sheet", "$inputs.prompt", TOKENS_FOR_ALL_SHOTS),
+             step("ReadJudge", "read", answer="$steps.judge.output")]
+    return workflow([image_input("sheet"), prompt_input("judge.txt")], [read_rows], steps,
+                    {name: "$steps.read." + name for name in names})
+
+
 # ---- kick3d-body and kick3d-views-to-body: one 3D body
 BODY = {"body": "dictionary", "joints": WHOLE_LIST, "verdict": "string"}  # outputs and their kinds
 BODY_OUTPUTS = {name: "$steps.body3d." + name for name in BODY}
@@ -415,6 +450,8 @@ ALL: dict[str, Callable[[], Definition]] = {
     "kick3d-picture": picture,
     "kick3d-pick": pick,
     "kick3d-contact": contact,
+    "kick3d-contact-goal": contact_goal,
+    "kick3d-contact-judge": contact_judge,
     "kick3d-body": body,
     "kick3d-views-to-body": views_to_body,
 }

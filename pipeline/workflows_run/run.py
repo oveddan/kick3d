@@ -29,6 +29,7 @@ definitions that were really asked for one event; an event names them.
 """
 import argparse
 import base64
+import functools
 import hashlib
 import itertools
 import json
@@ -88,6 +89,30 @@ class Contact(TypedDict):
     boxes_seen: dict[str, Any]  # every box Gemini gave: {six_frames, contact_frame}, [frame, box] each
 
 
+class ContactSettings(NamedTuple):
+    """What is on in the contact step. All off: it asks what it always asked.
+
+    goal_words: the rough and the exact step are told which contact is meant, and a shot may have
+    none. judge: the rough step names up to three moments a shot, all are judged side by side, and a
+    shot where none is right is asked about once more. The first question is then not that of
+    goal_words, which may answer "none".
+    rough_prompt, judge_prompt: other texts for the input `prompt` of kick3d-contact-goal and
+    kick3d-contact-judge than their defaults.
+    """
+
+    goal_words: bool = False
+    judge: bool = False
+    rough_prompt: str | None = None
+    judge_prompt: str | None = None
+
+
+class ContactsFound(NamedTuple):
+    """What the contact step found: see `find_contacts`."""
+
+    contacts: dict[int, dict[str, Any]]  # by shot: {frame, why, coarse, kicker_box, ...}
+    corrections: list[dict[str, Any]]  # what the judge said of each, and what came of it
+
+
 class LoadedModules(NamedTuple):
     """The modules that can only be imported while the program runs: see `load_modules`."""
 
@@ -95,6 +120,15 @@ class LoadedModules(NamedTuple):
     client: ModuleType
     engine: ModuleType
     hosted: ModuleType
+
+
+class RememberedView(NamedTuple):
+    """What there was about one shot before its contact was moved: `KickChain.remember_view`."""
+
+    contact: dict[str, Any]  # the fields of its event
+    told: dict[str, Event]  # the last event of each of STEPS_OF_A_VIEW
+    facts: list[tuple[bool, Any]]  # for each of `facts_by_shot`: whether it is there, and what it is
+    is_in_sets: list[bool]  # for each of `sets_of_shots`
 
 
 class MotionResult(NamedTuple):
@@ -117,8 +151,11 @@ STEPS = {  # definition: (where it runs, its file)
     "kick3d-sheets": (LOCAL, "workflows_run/hosted/kick3d-sheets.json"),
     "kick3d-pick": (HOSTED, "workflows_hosted/kick3d-pick.json"),
     "kick3d-contact": (HOSTED, "workflows_hosted/kick3d-contact.json"),
+    "kick3d-contact-goal": (HOSTED, "workflows_hosted/kick3d-contact-goal.json"),
     "contact-frames": (LOCAL, "workflows_run/local/contact-frames.json"),
     "kick3d-contact-exact": (HOSTED, "workflows_hosted/contact_exact/kick3d-contact-exact.json"),
+    "judge-sheet": (LOCAL, "workflows_run/local/judge-sheet.json"),
+    "kick3d-contact-judge": (HOSTED, "workflows_hosted/kick3d-contact-judge.json"),
     "contact-to-camera": (LOCAL, "workflows_run/local/contact-to-camera.json"),
     "kick3d-picture": (HOSTED, "workflows_hosted/kick3d-picture.json"),
     "contact-toes": (LOCAL, "workflows_run/local/contact-toes.json"),
@@ -220,11 +257,33 @@ WORDS_ABOUT_THE_GOAL = (
     "The main kick is the touch that sends the ball into the goal, or at it: the last one by an"
     " attacker before the ball reaches the goal or the goalkeeper. A pass or a cross to him before"
     " that is not it.")
+# KICK3D_CONTACT_GOAL_WORDS=1: the rough step asks kick3d-contact-goal, and the exact step has the
+# same definition of the contact in place of the description. KICK3D_CONTACT_JUDGE=1: contact_judge.py.
+CONTACT_SETTINGS = ContactSettings(goal_words=os.environ.get("KICK3D_CONTACT_GOAL_WORDS") == "1",
+                                   judge=os.environ.get("KICK3D_CONTACT_JUDGE") == "1")
+# For the exact step: the sentences of workflows_hosted/prompts/scoring_contact.txt.
+WORDS_ABOUT_THE_SCORING_CONTACT = (
+    "The main kick is the scoring contact: the touch by an attacker that produces the goal this"
+    " highlight is about. It may be a kick, a header or a penalty, and it still counts if the ball is"
+    " then deflected in by a defender or the goalkeeper. For an own goal it is the defender's touch"
+    " that sends the ball in. These are NOT it: a pass or a cross to the scorer before it, a dribbling"
+    " touch, an earlier attempt that is saved or blocked before someone else scores, a touch by the"
+    " goalkeeper.")
+# Why a shot has no rough contact, by what kick3d-contact-goal says it shows.
+SEEN_INSTEAD = {"pass_or_cross_only": "only a pass or a cross is seen",
+                "other_touch_only": "only other touches are seen", "no_touch": "no touch is seen",
+                "uncertain": "it cannot be told", "scoring_contact": "no tile was named"}
+# With the judge the rough step names up to three moments a shot, and the judge chooses.
+FILE_OF_QUESTION_FOR_CANDIDATES = "workflows_hosted/prompts/scoring_contact_candidates.txt"
+MOST_CANDIDATES = 3
+CORRECTIONS_FILE = "contact_corrections.json"  # of a run; contact_corrections.py adds them up
+TRIES_WITH_THE_JUDGE = 2  # of its requests, and of a search after its word, if one fails
 SECONDS_LATER = 0.8  # the stretch of the last ask: a rough frame at a cross is before the shot
 PICTURES_OF_ONE_ANSWER = 2
 # kick3d-contact-exact looks once more at the picture it named. If it sees that the ball has left the
 # boot by then, the contact was earlier: it is asked again with only the pictures before that one.
 BALL_IS_GONE = "gone"
+WHY_NO_TILE = "kick3d-contact named no tile"
 USUAL_LOOKS_BACK = 2
 # So often at most, a shot. 0: never, the first answer counts.
 LOOKS_BACK = int(os.environ.get("KICK3D_CONTACT_LOOKS_BACK") or USUAL_LOOKS_BACK)
@@ -279,6 +338,7 @@ VIEWS_WITHOUT_STRAGGLERS = 3
 # Asked for early and again for the final result. The same question is not sent twice.
 REMEMBERED = {"kick3d-body", "kick3d-motion-further", "ball-crops", "kick3d-ball-looks",
               "kick3d-ball", "kick3d-ball-streaks"}
+STEPS_OF_A_VIEW = ("camera", "joints")  # their events rest on the contact frame of one shot
 STEPS_SHOWN_EARLY = ("body3d", "body3d_seq", "ball")
 # Roboflow's own refusals, in the text of an error, and what they mean.
 REFUSED_BY_ROBOFLOW = re.compile(r"\bHTTP (?:Error )?(402|429)\b")
@@ -533,7 +593,7 @@ class Refused(Exception):
     not sent another way."""
 
 
-def load_modules() -> LoadedModules:
+def load_modules(with_cameras: bool = True) -> LoadedModules:
     """Imports the engine and the clients, and starts the camera workers.
 
     Not at the top of the file: each camera worker imports this file again and needs none of it. The
@@ -543,7 +603,8 @@ def load_modules() -> LoadedModules:
     folders = (HERE, ROOT / "workflows_local", ROOT / "workflows_hosted", ROOT.parent / "tools/keyhelper")
     sys.path[:0] = [str(folder) for folder in folders]
     import kit
-    kit.start()
+    if with_cameras:
+        kit.start()
     import client
     import engine
     import hosted
@@ -746,6 +807,7 @@ class Events:
         self.final_steps: set[str] = set()
         # The best body at contact shown so far, the last of equals: {verdict, from_shots}.
         self.best_early_body: Event | None = None
+        self.told_of_view: dict[ShotNumber, dict[str, Event]] = {}  # the last of STEPS_OF_A_VIEW
 
     def write(self, step: str, asked_definitions: AskedDefinitions, main: str | None = None, /,
               **data: Any) -> None:
@@ -781,7 +843,23 @@ class Events:
                 **self._fields_about_definitions(list(asked_definitions), main)
             })
             self.last_time_of_step[step] = round(seconds_since_start(), 1)
+            if step in STEPS_OF_A_VIEW:
+                self.told_of_view.setdefault(shot, {})[step] = json.loads(line)
             self._write_line(line)
+
+    def tell_again(self, told: dict[str, Event]) -> None:
+        """Writes events of a view once more, as they were: its old contact counts again."""
+        with self.events_lock:
+            for step, event in told.items():
+                self.told_of_view.setdefault(event["shot"], {})[step] = event
+                again = {name: value for name, value in event.items() if name != "provisional"}
+                self._write_line(json.dumps({**again, "t": round(seconds_since_start(), 2)}))
+
+    def forget_early_body(self, shot: ShotNumber) -> None:
+        """A provisional body made with this view is no longer one to compare with."""
+        with self.events_lock:
+            if self.best_early_body and shot in (self.best_early_body["from_shots"] or []):
+                self.best_early_body = None
 
     def write_call(self, call: Event) -> None:
         """That a call has started, or has ended: then with its `seconds` and `error`. Nothing is
@@ -925,12 +1003,24 @@ class KickChain:
     answer, once for each such request under way.
     late_shots: left out because that answer took too long.
     without_kicker: the shots in whose box ViTPose saw no player. No 3D is made from them.
+    With a judge of the contacts: waiting_for_judge, where the shots wait for it; corrections, what
+    it said; rough_sheet_by_shot, {shot: (sheet, frames of its tiles)}, to ask again.
     """
 
     def __init__(self, video: Path, out: Path, cuts: str, workflows: Workflows,
-                 events: Events, cutoff_seconds: float | None = None) -> None:
+                 events: Events, cutoff_seconds: float | None = None,
+                 contact_settings: ContactSettings = CONTACT_SETTINGS) -> None:
         """cuts: "hosted" or "local", where the cuts are found. cutoff_seconds: None waits for
         every shot; see `wait_for_shots`."""
+        self.contact_settings = contact_settings
+        self.waiting_for_judge: Any = None  # contact_judge.py `WaitingForJudge`
+        self.judged_so_far: Any = None  # contact_judge.py `JudgedSoFar`
+        self.corrections: list[dict[str, Any]] = []
+        self.rough_sheet_by_shot: dict[ShotNumber, tuple[dict[str, str], list[FrameNumber]]] = {}
+        self.why_no_rough_contact: dict[ShotNumber, str] = {}
+        # with the judge, by shot: the rough candidates, and then the contacts beside the first
+        self.rough_candidates: dict[ShotNumber, list[Answer]] = {}
+        self.other_contacts: dict[ShotNumber, list[Contact]] = {}
         self.video, self.out, self.where_cuts_are_found = str(video), out, cuts
         self.workflows, self.events = workflows, events
         self.thread_pool = workflows.thread_pool
@@ -945,7 +1035,6 @@ class KickChain:
         self.asked_again: set[ShotNumber] = set()
         self.better_by_second: list[ShotNumber] = []
         self.body_job: Future | None = None
-        self.first_body: Future = Future()  # as soon as it is there, before any second opinion
         self.contact_by_shot: dict[ShotNumber, dict[str, Any]] = {}  # the events' fields
         self.camera_found_by_shot: dict[ShotNumber, dict[str, Any]] = {}
         self.without_result: list[str] | None = None
@@ -954,12 +1043,33 @@ class KickChain:
         self.shots_looking_back: list[ShotNumber] = []
         self.late_shots: list[ShotNumber] = []
         self.without_kicker: set[ShotNumber] = set()
+        self.why_no_3d: str | None = None  # the judge left too few views
+        if CONTACT_BY_VIEWS:  # where nothing moves, the same body is asked for twice
+            self.workflows.remembered = {"kick3d-body"}
 
     def run(self) -> None:
         """All steps."""
         self.find_shots()
-        self.find_kicks()
+        self.settle_contacts()
         self.combine_views()
+
+    def settle_contacts(self) -> None:
+        """The contact of each view, for good. The order in which one is settled:
+
+        1. The model names the event in each shot: roughly over the whole shot, then exactly.
+        2. With the judge: all contacts side by side, and a wrong one is asked for again from 1.
+           No camera and no joints are made before its word.
+        3. With CONTACT_BY_VIEWS: a view that shows another moment of the same kick is moved. That
+           takes cameras and joints, so they are made of the contacts of 2; those of a moved view
+           are thrown away and made again (`forget_view`).
+
+        The body, the motion and the ball that count are worked out only after this.
+        """
+        self.find_kicks()
+        # TIMING CHECK: a step that times a contact from the ball and the boot belongs here. A frame
+        # it changes goes through write_contact and work_from_contact, as in move_contact.
+        if CONTACT_BY_VIEWS:
+            self.move_contacts()
 
     def stop_if_out_of_credits(self) -> None:
         """Ends the run once Roboflow has refused a call for want of credits: `done` says so."""
@@ -1010,17 +1120,26 @@ class KickChain:
     def find_kicks(self) -> None:
         """Picks the shots that show the kick, and works on each until its joints are there."""
         asked_definitions = []
+        self.expect_judge()
         sheet_jobs, rough_contact_jobs, asked_for_rough = self.start_sheets_and_rough_contacts(
             asked_definitions)
         jobs = {}
+        # shots that wait for the judge must not take the threads of those it waits for
+        threads = (ThreadPoolExecutor(max(len(self.shots), 1)) if self.waiting_for_judge
+                   else self.thread_pool)
         for pick in self.pick_shots([job.result() for job in sheet_jobs], asked_definitions):
-            self.events.write("pick", asked_definitions, "kick3d-pick", **pick)
+            self.write_pick(asked_definitions, pick)
             if pick["picked"]:
                 shot = pick["shot"]
-                jobs[shot] = self.thread_pool.submit(self.work_on_shot, shot, pick["description"],
-                                                     rough_contact_jobs[shot],
-                                                     asked_for_rough[shot])
+                jobs[shot] = threads.submit(self.work_on_shot, shot, pick["description"],
+                                            rough_contact_jobs[shot], asked_for_rough[shot])
         self.wait_for_shots(jobs)
+
+    def write_pick(self, asked_definitions: AskedDefinitions, pick: Answer) -> None:
+        """The event of a label, which the judge waits for too."""
+        self.events.write("pick", asked_definitions, "kick3d-pick", **pick)
+        if self.waiting_for_judge:
+            self.waiting_for_judge.note_pick(pick["shot"], pick["picked"])
 
     def start_sheets_and_rough_contacts(
         self, asked_definitions: AskedDefinitions
@@ -1111,16 +1230,64 @@ class KickChain:
         sheets_of_shot = sheet_job.result()
         frames = sheets_of_shot["frames"]
         sheet = dict(type="base64", value=sheets_of_shot["coarse"])
+        self.rough_sheet_by_shot[shot] = sheet, frames
         try:
-            frame = self.workflows.ask("kick3d-contact", dict(sheet=[sheet], frames=[frames]),
-                                       asked_definitions)["frame"]
+            if self.contact_settings.judge:
+                frame, why = self.ask_rough_candidates(shot, asked_definitions)
+            elif self.contact_settings.goal_words:
+                frame, why = self.ask_rough_scoring_contact(shot, asked_definitions)
+            else:
+                frame = self.workflows.ask("kick3d-contact", dict(sheet=[sheet], frames=[frames]),
+                                           asked_definitions)["frame"]
+                why = WHY_NO_TILE if frame is None else None
         except Exception as error:
             self.write_rough_contact(shot, None, frames, describe_failure(error),
                                      asked_definitions)
             raise
-        why = "kick3d-contact named no tile" if frame is None else None
+        if frame is None:
+            self.why_no_rough_contact[shot] = why
         self.write_rough_contact(shot, frame, frames, why, asked_definitions)
         return frame
+
+    def ask_rough_candidates(self, shot: ShotNumber, asked_definitions: AskedDefinitions
+                             ) -> tuple[FrameNumber | None, str | None]:
+        """The likeliest rough frame, or None and why there is none. All go to `rough_candidates`."""
+        import contact_judge
+        sheet, frames = self.rough_sheet_by_shot[shot]
+        question = self.contact_settings.rough_prompt or question_for_candidates()
+        named = self.workflows.ask(
+            "kick3d-contact-goal", dict(sheet=[sheet], frames=[frames], prompt=question),
+            asked_definitions)["candidates"]
+        if not named:
+            return None, WHY_NO_TILE
+        different = contact_judge.different_moments(
+            [one["frame"] for one in named], self.pictures_per_second, contact_judge.SECONDS_APART)
+        self.rough_candidates[shot] = [named[place] for place in different[:MOST_CANDIDATES]]
+        return named[0]["frame"], None
+
+    def ask_rough_scoring_contact(
+        self, shot: ShotNumber, asked_definitions: AskedDefinitions, feedback: str = ""
+    ) -> tuple[FrameNumber | None, str | None]:
+        """The rough frame of the scoring contact, or None and why this shot has none.
+
+        feedback: what was wrong with a first answer; it is put behind the question.
+        """
+        sheet, frames = self.rough_sheet_by_shot[shot]
+        question = self.prompt_of("kick3d-contact-goal", self.contact_settings.rough_prompt)
+        answer = self.workflows.ask(
+            "kick3d-contact-goal",
+            dict(sheet=[sheet], frames=[frames], prompt=with_feedback(question, feedback)),
+            asked_definitions)
+        if answer["frame"] is not None:
+            return answer["frame"], None
+        seen = SEEN_INSTEAD.get(answer["seen"], "the answer cannot be read")
+        return None, "no scoring contact in this shot: " + seen
+
+    def prompt_of(self, name: str, given: str | None) -> str:
+        """The text for the input `prompt` of a definition: the given one, else its default."""
+        return given or next(wanted["default_value"]
+                             for wanted in self.workflows.definitions[name]["inputs"]
+                             if wanted["name"] == "prompt")
 
     def write_rough_contact(self, shot: ShotNumber, frame: FrameNumber | None,
                             frames: list[FrameNumber], why: str | None,
@@ -1143,31 +1310,58 @@ class KickChain:
 
         rough_contact_job: gives its rough contact frame. asked_definitions: those asked for it.
         """
-        view, picture = self.find_view(shot, description, rough_contact_job, asked_definitions)
+        contact = self.find_contact(shot, description, rough_contact_job, asked_definitions)
+        if self.is_left_out(shot):
+            return
+        if contact["frame"] is None:
+            self.write_missing_camera(shot, [], None, "no contact frame")
+            return
+        self.work_from_contact(shot, contact)
+
+    def work_from_contact(self, shot: ShotNumber, contact: Contact) -> None:
+        """Everything about one shot that is worked out from its contact frame. A view whose contact
+        was moved comes here again."""
+        view, picture = self.find_view(shot, contact)
         if not view:
             return
         at_contact = self.thread_pool.submit(self.look_at_contact, view, picture)
-        self.follow_kicker(view, [])
+        try:
+            self.follow_kicker(view, [])
+        finally:  # nothing about this contact is told after this has ended
+            wait([at_contact])
         at_contact.result()
 
-    def find_view(
-        self, shot: ShotNumber, description: str | None, rough_contact_job: Future,
-        asked_definitions: AskedDefinitions
-    ) -> tuple[View | None, dict[str, str] | None]:
-        """Contact and camera of one shot, for `work_on_shot`. Returns its view, empty or None
-        without a camera or if the shot no longer counts, and the contact picture."""
-        contact = self.find_contact(shot, description, rough_contact_job, asked_definitions)
-        if self.is_left_out(shot):
-            return None, None
-        if contact["frame"] is None:
-            self.write_missing_camera(shot, [], None, "no contact frame")
-            return None, None
+    def find_view(self, shot: ShotNumber,
+                  contact: Contact) -> tuple[View | None, dict[str, str] | None]:
+        """The camera of one shot, for `work_from_contact`. Returns its view, empty or None without
+        a camera or if the shot no longer counts, and the contact picture."""
         view, picture = self.find_camera(shot, contact)
         if not view or self.is_left_out(shot):
             return None, None
         self.looks_by_shot[shot] = []
         self.view_by_shot[shot] = view
         return view, picture
+
+    def forget_view(self, shot: ShotNumber) -> None:
+        """Throws away everything that was worked out from the contact frame of this shot."""
+        if shot in self.view_by_shot:
+            self.events.forget_early_body(shot)
+        for of_each_shot in self.facts_by_shot():
+            of_each_shot.pop(shot, None)
+        for shots in self.sets_of_shots():
+            shots.discard(shot)
+        if shot in self.better_by_second:
+            self.better_by_second.remove(shot)
+
+    def facts_by_shot(self) -> list[dict[ShotNumber, Any]]:
+        """Every {shot: what follows from its contact frame}."""
+        return [self.view_by_shot, self.looks_by_shot, self.failure_by_shot, self.picture_by_shot,
+                self.camera_found_by_shot]
+
+    def sets_of_shots(self) -> list[set[ShotNumber]]:
+        """Every set of shots that follows from their contact frames."""
+        return [self.vitpose_at_contact, self.vitpose_in_motion, self.asked_again,
+                self.without_kicker]
 
     def find_contact(self, shot: ShotNumber, description: str | None, rough_contact_job: Future,
                      asked_definitions: AskedDefinitions) -> Contact:
@@ -1180,32 +1374,309 @@ class KickChain:
         try:
             coarse = rough_contact_job.result()
             if coarse is None:
-                contact = dict(missing_contact, why="kick3d-contact named no tile")
+                contact = dict(missing_contact,
+                               why=self.why_no_rough_contact.get(shot, WHY_NO_TILE))
+            elif self.contact_settings.judge:
+                contact = self.find_candidates(shot, description, asked_definitions)
+                coarse = contact.get("coarse", coarse)
             else:
                 contact = self.ask_exact_contact(shot, description, coarse, asked_definitions)
         except Exception as error:  # noqa: BLE001
             contact = dict(missing_contact, why=describe_failure(error))
+        self.write_contact(shot, contact, coarse, asked_definitions)
+        if self.waiting_for_judge is None:
+            return contact
+        judged = self.waiting_for_judge.outcome_of(shot, contact)
+        if judged is not contact and not self.is_left_out(shot):
+            # of a dropped one the coarse frame stays as it was first found
+            self.write_contact(shot, judged, judged.get("coarse", coarse),
+                               ["kick3d-contact-judge"], judged=True)
+        return judged
+
+    def find_candidates(self, shot: ShotNumber, description: str | None,
+                        asked_definitions: AskedDefinitions) -> Contact:
+        """The exact contact of every rough candidate, side by side. Returns the likeliest that was
+        found; the others go to `other_contacts`, for the judge."""
+        import contact_judge
+
+        def find(candidate: Answer) -> Contact:
+            """One of them. A failure is an answer without a frame."""
+            try:
+                contact = self.ask_exact_contact(shot, description, candidate["frame"],
+                                                 asked_definitions)
+            except Exception as error:  # noqa: BLE001
+                contact = dict(frame=None, confidence=None, kicker_box=None,
+                               why=describe_failure(error))
+            return dict(contact, coarse=candidate["frame"], shows=candidate["shows"])
+
+        candidates = self.rough_candidates[shot]
+        with ThreadPoolExecutor(len(candidates)) as own_pool:
+            answers = list(own_pool.map(find, candidates))
+        found = [contact for contact in answers if contact["frame"] is not None]
+        if not found:
+            return answers[0]
+        different = contact_judge.different_moments(
+            [contact["frame"] for contact in found], self.pictures_per_second,
+            contact_judge.SECONDS_OF_ONE_CONTACT)
+        self.other_contacts[shot] = [found[place] for place in different[1:]]
+        return found[0]
+
+    def write_contact(self, shot: ShotNumber, contact: Contact, coarse: FrameNumber | None,
+                      asked_definitions: AskedDefinitions, **more: Any) -> None:
+        """The event of a contact, and its trace. more: further fields.
+
+        Every contact is written here, so here everything from an earlier one of the shot ends.
+        """
+        self.forget_view(shot)
         exact = "kick3d-contact-exact"
+        rough = "kick3d-contact-goal" if self.contact_settings.goal_words else "kick3d-contact"
         fields = self.contact_by_shot[shot] = dict(
-            method=exact if exact in asked_definitions else "kick3d-contact",
+            method=exact if exact in asked_definitions or more else rough,
             frame=contact["frame"], confidence=contact["confidence"], why=contact["why"],
             coarse=coarse,
             # top, left, bottom, right in thousandths of the whole picture
             kicker_box=contact["kicker_box"])
         fields.update({name: contact[name] for name in ("ball", "boxes_seen", "looked_back_from")
                        if contact.get(name)})
+        fields.update(more)
         self.events.write("contact", asked_definitions, exact, shot=shot, **fields)
         if contact["frame"] is not None:
             self.write_trace(shot, contact, coarse)
-        return contact
+        elif more:  # the trace of the answer that no longer counts
+            (self.out / ("trace_%d.json" % shot)).unlink(missing_ok=True)
+
+    # ---- the judge: all contacts side by side, then one more try for the wrong ones
+    def expect_judge(self) -> None:
+        """With a judge, every picked shot waits for it after its contact."""
+        if self.contact_settings.judge:
+            import contact_judge
+            self.judged_so_far = contact_judge.JudgedSoFar()
+            longest = self.cutoff_seconds
+            self.waiting_for_judge = contact_judge.WaitingForJudge(
+                range(len(self.shots)), self.judge_contacts,
+                SECONDS_AFTER_THE_OTHERS if longest is None else longest)
+
+    def judge_contacts(self, contacts: dict[ShotNumber, Contact]) -> dict[ShotNumber, Contact]:
+        """The contacts that count: of each shot the candidate that shows the scoring contact, else
+        what a second search found.
+
+        contacts: of every picked shot, or in a later pass of those that came late. Those are
+        compared with the right ones of the passes before. Writes a `contact_judged` event a shot
+        and CORRECTIONS_FILE.
+        """
+        import contact_judge
+        started, asked_definitions, so_far = time.time(), [], self.judged_so_far
+        contacts = {shot: contact for shot, contact in contacts.items() if not self.is_left_out(shot)}
+        so_far.passes += 1
+        so_far.contacts.update(contacts)
+        candidates = {shot: [contact, *self.other_contacts.get(shot, [])]
+                      for shot, contact in contacts.items() if contact["frame"] is not None}
+        if not candidates:
+            return contacts
+        right_before = {shot: [contact] for shot, contact in so_far.right.items()}
+        verdicts, same = self.judge_candidates(candidates, right_before, asked_definitions)
+        wrong = {shot: contact_judge.feedback_sentence(said[0]) for shot, said in verdicts.items()
+                 if contact_judge.choose(said) is None}
+        second, second_verdicts = {}, {}
+        if wrong:
+            with ThreadPoolExecutor(len(wrong)) as own_pool:
+                answers = own_pool.map(lambda shot: self.find_contact_again(shot, wrong[shot]), wrong)
+                second = dict(zip(wrong, answers))
+            found_again = {shot: [contact] for shot, contact in second.items()
+                           if contact["frame"] is not None}
+            if found_again:
+                # beside those that were right, to compare; what is said of these now does not count
+                beside = {shot: [candidates[shot][contact_judge.choose(said)]]
+                          for shot, said in verdicts.items() if shot not in wrong}
+                said_again, _ = self.ask_judge(found_again, {**right_before, **beside}, "second",
+                                               asked_definitions)
+                second_verdicts = {shot: said_again[shot][0] for shot in found_again}
+        judged, corrections = contact_judge.decide_between(candidates, verdicts, second,
+                                                           second_verdicts)
+        so_far.add(judged, corrections, same, time.time() - started)
+        self.corrections = so_far.corrections
+        self.why_no_3d = contact_judge.why_too_few({**so_far.contacts, **so_far.judged},
+                                                   so_far.corrections)
+        self.write_corrections(corrections, wrong, second, asked_definitions)
+        return {**contacts, **judged}
+
+    def judge_candidates(self, candidates: dict[ShotNumber, list[Contact]],
+                         right_before: dict[ShotNumber, list[Contact]],
+                         asked_definitions: AskedDefinitions
+                         ) -> tuple[dict[ShotNumber, list[Answer]], bool | None]:
+        """The verdicts on the candidates of each shot, and whether all rows show the same contact.
+
+        All at once if they fit one sheet. Else the first of each shot, and then the others of those
+        shots whose first is not the scoring contact, beside the right ones. right_before: the right
+        contacts of an earlier pass.
+        """
+        import contact_judge
+        if contact_judge.is_one_sheet(sum(map(len, candidates.values())), len(right_before)):
+            return self.ask_judge(candidates, right_before, "first", asked_definitions)
+        verdicts, same = self.ask_judge({shot: some[:1] for shot, some in candidates.items()},
+                                        right_before, "first", asked_definitions)
+        is_right = {shot: said[0]["event"] == contact_judge.SCORING_CONTACT
+                    for shot, said in verdicts.items()}
+        others = {shot: some[1:] for shot, some in candidates.items()
+                  if some[1:] and not is_right[shot]}
+        if others:
+            beside = {shot: some[:1] for shot, some in candidates.items() if is_right[shot]}
+            said, _ = self.ask_judge(others, {**right_before, **beside}, "candidates",
+                                     asked_definitions)
+            for shot in others:
+                verdicts[shot] = verdicts[shot] + said[shot]
+        return verdicts, same
+
+    def ask_judge(self, contacts: dict[ShotNumber, list[Contact]],
+                  beside: dict[ShotNumber, list[Contact]], which: str,
+                  asked_definitions: AskedDefinitions
+                  ) -> tuple[dict[ShotNumber, list[Answer]], bool | None]:
+        """The verdict on each of these contacts, and whether all show the same one.
+
+        beside: right contacts, to compare with. which: "first", "candidates" or "second", for the
+        names of the sheets' files. With too many rows for one sheet, a request a sheet. Every sheet
+        has some of `beside`. If there are none, the first sheet is judged alone, and the contacts it
+        is surest of stand on all others; without such a one the sheets cannot be compared.
+        """
+        import contact_judge
+        rows_by_shot = {shot: len(some) for shot, some in contacts.items()}
+        sheets = contact_judge.plan_sheets(rows_by_shot, sorted(beside))
+        name = which + ("_pass%d" % self.judged_so_far.passes if self.judged_so_far.passes > 1 else "")
+        verdicts, same = {}, []
+        if len(sheets) > 1 and not beside:
+            shots = sheets[0]
+            verdicts, same_on_first = self.ask_about_sheet_twice(
+                {shot: contacts[shot] for shot in shots}, name, asked_definitions)
+            same.append(same_on_first)
+            beside = {shot: [contacts[shot][place]]
+                      for shot, place in contact_judge.surest(verdicts).items()}
+            sheets = [shots, *contact_judge.plan_sheets(
+                {shot: rows for shot, rows in rows_by_shot.items() if shot not in shots},
+                sorted(beside))]
+        asked_before, shown = len(same), {**contacts, **beside}
+        with ThreadPoolExecutor(len(sheets)) as own_pool:
+            answers = list(own_pool.map(lambda number: self.ask_about_sheet_twice(
+                {shot: shown[shot] for shot in sheets[number]},
+                name + ("_%d" % (number + 1) if number else ""), asked_definitions),
+                range(asked_before, len(sheets))))
+        for of_sheet, same_on_sheet in answers:
+            same.append(same_on_sheet)
+            verdicts.update({shot: said for shot, said in of_sheet.items() if shot not in beside})
+        are_tied = beside or len(sheets) == 1 and self.judged_so_far.passes == 1
+        return verdicts, contact_judge.all_same([*same, *([] if are_tied else [None])])
+
+    def ask_about_sheet_twice(self, contacts: dict[ShotNumber, list[Contact]], name: str,
+                              asked_definitions: AskedDefinitions
+                              ) -> tuple[dict[ShotNumber, list[Answer]], bool | None]:
+        """As `ask_about_sheet`. A request that fails is made once more; then the verdicts say that
+        it failed."""
+        import contact_judge
+        for _ in range(TRIES_WITH_THE_JUDGE):
+            try:
+                return self.ask_about_sheet(contacts, name, asked_definitions)
+            except Exception:  # noqa: BLE001
+                traceback.print_exc()
+        return {shot: [contact_judge.failed_request()] * len(some)
+                for shot, some in contacts.items()}, None
+
+    def ask_about_sheet(self, contacts: dict[ShotNumber, list[Contact]], name: str,
+                        asked_definitions: AskedDefinitions
+                        ) -> tuple[dict[ShotNumber, list[Answer]], bool | None]:
+        """One request to the judge. name: of the sheet's file."""
+        import contact_judge
+        shots = sorted(contacts)
+        rows = [dict(contact_judge.plan_row(contact, self.shots[shot], self.pictures_per_second),
+                     view=view)
+                for view, shot in enumerate(shots, start=1) for contact in contacts[shot]]
+        sheet = self.workflows.ask("judge-sheet", dict(path=self.video, rows=rows),
+                                   asked_definitions)["sheet"]
+        self.save_picture("sheets/judge_%s.jpg" % name, sheet["value"])
+        question = self.prompt_of("kick3d-contact-judge", self.contact_settings.judge_prompt)
+        answer = self.workflows.ask("kick3d-contact-judge", dict(sheet=[sheet], prompt=question),
+                                    asked_definitions)
+        verdicts = iter(contact_judge.read_verdicts(answer["rows"], len(rows)))
+        return ({shot: list(itertools.islice(verdicts, len(contacts[shot]))) for shot in shots},
+                answer["same_contact_in_all_rows"])
+
+    def find_contact_again(self, shot: ShotNumber, feedback: str) -> Contact:
+        """Rough and exact contact once more, told what was wrong. Has the rough frame in `coarse`.
+
+        A request that fails is made once more; then the answer has `request_failed`.
+        """
+        missing_contact = dict(frame=None, confidence=None, kicker_box=None)
+        for _ in range(TRIES_WITH_THE_JUDGE):
+            coarse, asked_definitions = None, []
+            try:
+                coarse, why = self.ask_rough_scoring_contact(shot, asked_definitions, feedback)
+                if coarse is None:
+                    return dict(missing_contact, why=why, coarse=None)
+                contact = self.ask_exact_contact(shot, None, coarse, asked_definitions, feedback)
+                return dict(contact, coarse=coarse)
+            except Exception as error:  # noqa: BLE001
+                why = describe_failure(error)
+        return dict(missing_contact, why=why, coarse=coarse, request_failed=True)
+
+    def write_corrections(self, corrections: list[Event], wrong: dict[ShotNumber, str],
+                          second: dict[ShotNumber, Contact],
+                          asked_definitions: AskedDefinitions) -> None:
+        """What the judge said and what came of it: an event for each shot of this pass, and one file
+        for all passes."""
+        import contact_judge
+        so_far = self.judged_so_far
+        for row in corrections:
+            shot = row["shot"]
+            row.update(first_coarse=self.contact_by_shot[shot]["coarse"],
+                       second_coarse=second.get(shot, {}).get("coarse"),
+                       added_to_prompt=wrong.get(shot),
+                       second_why=second.get(shot, {}).get("why"), judged_in_pass=so_far.passes)
+            self.events.write("contact_judged", asked_definitions, "kick3d-contact-judge", **row)
+        content = dict(video=Path(self.video).name, seconds=round(so_far.seconds, 1),
+                       same_contact_in_all_rows=contact_judge.all_same(so_far.same),
+                       goal_words=self.contact_settings.goal_words, why_no_3d=self.why_no_3d,
+                       shots=so_far.corrections,
+                       without_contact=[dict(shot=shot, why=contact["why"])
+                                        for shot, contact in sorted(so_far.contacts.items())
+                                        if shot not in so_far.judged])
+        (self.out / CORRECTIONS_FILE).write_text(json.dumps(content, indent=1) + "\n")
+
+    def contacts_of(self, descriptions: dict[ShotNumber, str | None]) -> ContactsFound:
+        """The contact step alone, for `find_contacts`. descriptions: of each picked shot, or None."""
+        self.expect_judge()
+        own_pool = ThreadPoolExecutor(max(2 * len(descriptions), 1))  # these wait for each other
+
+        def find(shot: ShotNumber, description: str | None) -> None:
+            sheet_job, asked_definitions = Future(), []
+            try:
+                sheet_job.set_result(self.draw_sheets(shot, []))
+            except Exception as error:  # noqa: BLE001
+                sheet_job.set_exception(error)
+            rough_contact_job = own_pool.submit(self.find_rough_contact, shot, sheet_job,
+                                                asked_definitions)
+            self.find_contact(shot, description, rough_contact_job, asked_definitions)
+
+        if self.waiting_for_judge:
+            for shot in range(len(self.shots)):
+                self.waiting_for_judge.note_pick(shot, shot in descriptions)
+        for job in [own_pool.submit(find, *item) for item in descriptions.items()]:
+            job.result()
+        return ContactsFound({shot: self.contact_by_shot[shot] for shot in sorted(descriptions)},
+                             self.corrections)
+
+    def words_for_exact(self, description: str | None, feedback: str) -> str:
+        """What the exact step is told about the kick: with the goal words these, for every shot."""
+        if self.contact_settings.goal_words or feedback:
+            return with_feedback(WORDS_ABOUT_THE_SCORING_CONTACT, feedback)
+        return description or ""
 
     def ask_exact_contact(self, shot: ShotNumber, description: str | None, coarse: FrameNumber,
-                          asked_definitions: AskedDefinitions) -> Contact:
-        """The exact contact frame, from every picture round the rough one."""
+                          asked_definitions: AskedDefinitions, feedback: str = "") -> Contact:
+        """The exact contact frame, from every picture round the rough one. feedback: what was
+        wrong with a first answer."""
+        words = self.words_for_exact(description, feedback)
         try:
             if CONTACT_ASKS > 1:
-                return self.ask_contact_often(shot, description, coarse, asked_definitions)
-            return self.ask_contact_once(shot, description, coarse, asked_definitions)
+                return self.ask_contact_often(shot, words, coarse, asked_definitions)
+            return self.ask_contact_once(shot, words, coarse, asked_definitions)
         finally:
             self.exact_asked_at.pop(shot, None)
 
@@ -1238,7 +1709,7 @@ class KickChain:
 
         return contact_with_ball_at_boot(ask_about_first(len(numbers)), look_back, numbers)
 
-    def ask_contact_often(self, shot: ShotNumber, description: str | None, coarse: FrameNumber,
+    def ask_contact_often(self, shot: ShotNumber, words: str, coarse: FrameNumber,
                           asked_definitions: AskedDefinitions) -> Contact:
         """The earliest contact of several asks at once, the last of them in a later stretch; see
         `earliest_contact`.
@@ -1246,8 +1717,8 @@ class KickChain:
         All are told that the touch towards the goal is meant. When two answers differ, the later
         one is mostly wrong: the ball has left by then. Without a contact in any, the first answer.
         """
-        words = " ".join([description, WORDS_ABOUT_THE_GOAL] if description
-                         else [WORDS_ABOUT_THE_GOAL])
+        if not words.startswith(WORDS_ABOUT_THE_SCORING_CONTACT):  # these say it already
+            words = " ".join([words, WORDS_ABOUT_THE_GOAL] if words else [WORDS_ABOUT_THE_GOAL])
         later = coarse + round(SECONDS_LATER * self.pictures_per_second)
         own_pool = ThreadPoolExecutor(CONTACT_ASKS)
         jobs = [own_pool.submit(self.ask_contact_once, shot, words, middle, asked_definitions)
@@ -1453,14 +1924,7 @@ class KickChain:
     def find_body(self, views: list[View]) -> Event:
         """The one 3D body at contact."""
         asked_definitions = []
-        try:
-            body, seconds = self.ask_for_body(views, asked_definitions)
-        except BaseException as error:
-            if not self.first_body.done():
-                self.first_body.set_exception(error)
-            raise
-        if not self.first_body.done():
-            self.first_body.set_result(body)
+        body, seconds = self.ask_for_body(views, asked_definitions)
         unclear_views = self.unclear_views(body, views) if SECOND_OPINION_ON else []
         if unclear_views:
             if body["verdict"] != "refused":
@@ -1575,6 +2039,8 @@ class KickChain:
                      asked_definitions: AskedDefinitions) -> tuple[Event, float]:
         """The body at contact from these views, and the seconds it took."""
         started = time.time()
+        if self.why_no_3d:
+            return refused_event(self.why_no_3d), 0.0
         try:
             contact_views = [
                 dict(shot=view["shot"], camera=view["camera"], score=view["score"],
@@ -1625,10 +2091,10 @@ class KickChain:
                         toe_notes: list[str]) -> MotionResult:
         """The motion, with the views followed further out if it asks for that."""
         views_in_numbers, further = [], {}
+        if self.why_no_3d:
+            return MotionResult(refused_event(self.why_no_3d, times=[]), None, [], {})
         try:
             views_in_numbers = self.views_as_numbers(views, asked_definitions, toe_notes)
-            if CONTACT_BY_VIEWS and self.move_contacts(views, views_in_numbers):
-                views_in_numbers = self.views_as_numbers(views, asked_definitions, toe_notes)
             answer = self.ask_motion(views_in_numbers, asked_definitions)
             further = {
                 int(shot): reach
@@ -1646,13 +2112,14 @@ class KickChain:
         return MotionResult(motion, answer, views_in_numbers, further)
 
     # ---- contact frames corrected by the other views
-    def move_contacts(self, views: list[View], views_in_numbers: list[Answer]) -> bool:
+    def move_contacts(self) -> None:
         """Moves the contact of each view that shows another moment than the others (see
-        contact_in_step.py) and has the body at contact worked out again. Whether any moved.
+        contact_in_step.py), and works that view out again from its new contact.
 
         A failure moves nothing: the contacts stay as they were found.
         """
         import contact_in_step
+        views = [self.view_by_shot[shot] for shot in self.used_shots()]
         asked_definitions = []
 
         def solve(sets_of_views: list[list[Answer]]) -> list[Event]:
@@ -1663,45 +2130,80 @@ class KickChain:
                                                     asked_definitions)["body"], sets_of_views))
 
         try:
-            moves = contact_in_step.find_moves(views_in_numbers, self.first_body.result(), solve)
+            body, _ = self.ask_for_body(views, asked_definitions)
+            if body["verdict"] == "good":  # nothing to mend, so no need to wait for the numbers
+                return
+            views_in_numbers = self.views_as_numbers(
+                [view for view in views if view["shot"] not in self.without_kicker],
+                asked_definitions, [])
+            moves = contact_in_step.find_moves(views_in_numbers, body, solve)
         except Exception:  # noqa: BLE001
             traceback.print_exc()
-            return False
+            return
         if not moves:
-            return False
-        self.body_job.result()  # it still uses the views as they are
-        self.better_by_second.clear()
+            return
+        self.wait_for_early_work()  # it still uses the views as they are
         numbers = {row["shot"]: row for row in views_in_numbers}
         with ThreadPoolExecutor(len(moves)) as own_pool:
             list(own_pool.map(lambda shot: self.move_contact(shot, moves[shot], numbers[shot]),
                               moves))
-        self.body_job = self.thread_pool.submit(self.find_body, views)
-        return True
+
+    def wait_for_early_work(self) -> None:
+        """Waits for what is worked out from the views so far, for the page: nothing here."""
 
     def move_contact(self, shot: ShotNumber, offset: int, numbers: Answer) -> None:
-        """Makes the picture `offset` pictures away the contact of this view, and tells it: events
-        `contact`, `camera` and `joints` come again, the first two with `moved_by`."""
+        """Makes the picture `offset` pictures away the contact of this view. All that follows from a
+        contact is made and told again. If that gives no view, the contact stays as it was found.
+
+        Of the old answers only one thing is used: where the kicker is in the new picture.
+        """
         import contact_in_step
-        view, asked_definitions = self.view_by_shot[shot], ["kick3d-body"]
-        frame = view["contact"] + offset
-        box = contact_in_step.moved_box(view["box"], numbers["people"], offset)
-        camera = dict(view["camera"],
-                      **contact_in_step.unpacked_camera(numbers["cameras"][str(offset)]))
-        picture = self.workflows.ask_contact_picture(self.video, frame, [])
-        view.update(contact=frame, box=box, camera=camera)
-        self.looks_by_shot[shot] = [dict(look, offset=look["offset"] - offset)
-                                    for look in self.looks_by_shot[shot]]
-        contact = dict(self.contact_by_shot[shot], frame=frame, method="the other views",
-                       kicker_box=contact_in_step.in_thousandths(box), moved_by=offset)
-        self.save_picture("contact_%d.jpg" % shot, picture["value"])
-        self.write_trace(shot, contact, contact["coarse"])
-        self.events.write("contact", asked_definitions, shot=shot, **contact)
-        found = dict(self.camera_found_by_shot[shot], frame=frame, camera=camera, moved_by=offset)
-        self.events.write("camera", ["contact-to-camera"], shot=shot, **found)
-        with ThreadPoolExecutor(1) as own_pool:  # the camera is followed anew from this picture
-            following = own_pool.submit(self.follow_kicker, view, [])
-            self.look_at_contact(view, picture)
-            following.result()
+        before = self.remember_view(shot)
+        try:
+            view = self.view_by_shot[shot]
+            box = contact_in_step.moved_box(view["box"], numbers["people"], offset)
+            contact = Contact(frame=view["contact"] + offset, confidence=None, why=None,
+                              kicker_box=contact_in_step.in_thousandths(box))
+            self.write_contact(shot, contact, before.contact["coarse"], ["kick3d-body"],
+                               method="the other views", moved_by=offset)
+            self.work_from_contact(shot, contact)
+            why = self.why_move_failed(shot)
+        except Exception as error:  # noqa: BLE001
+            traceback.print_exc()
+            why = describe_failure(error)
+        if why:
+            self.take_back_move(shot, before, dict(moved_by=offset, why=why))
+
+    def why_move_failed(self, shot: ShotNumber) -> str | None:
+        """Why there is no view at the contact it was moved to, or None if there is one."""
+        if shot not in self.view_by_shot:
+            return "no camera was found there"
+        return "no player was found there" if shot in self.without_kicker else None
+
+    def remember_view(self, shot: ShotNumber) -> RememberedView:
+        """All there is about a view, to come back to."""
+        return RememberedView(
+            self.contact_by_shot[shot], dict(self.events.told_of_view.get(shot, {})),
+            [(shot in of_each_shot, of_each_shot.get(shot)) for of_each_shot in self.facts_by_shot()],
+            [shot in shots for shots in self.sets_of_shots()])
+
+    def take_back_move(self, shot: ShotNumber, before: RememberedView, move_undone: Event) -> None:
+        """Makes the contact count that was found first, with its camera and joints as they were.
+        Nothing is asked again. move_undone: {moved_by, why}, for the event."""
+        found = before.contact
+        more = {name: value for name, value in found.items()
+                if name not in ("frame", "confidence", "why", "coarse", "kicker_box")}
+        self.write_contact(shot, found, found["coarse"], ["kick3d-body"],
+                           **dict(more, move_undone=move_undone))
+        for of_each_shot, (is_there, fact) in zip(self.facts_by_shot(), before.facts):
+            if is_there:
+                of_each_shot[shot] = fact
+        for shots, is_in in zip(self.sets_of_shots(), before.is_in_sets):
+            if is_in:
+                shots.add(shot)
+        if shot in self.picture_by_shot:
+            self.save_picture("contact_%d.jpg" % shot, self.picture_by_shot[shot]["value"])
+        self.events.tell_again(before.told)
 
     def write_motion(self, motion: Event, started: float, asked_definitions: AskedDefinitions,
                      toe_notes: list[str], further: dict[ShotNumber, list[int]],
@@ -1765,7 +2267,7 @@ class KickChain:
         started, asked_definitions, seen = time.time(), [], []
         no_ball = dict(contact=None, launch=None, track=[])
         if motion.answer is None:
-            ball = refused_event("no motion step to look from", **no_ball)
+            ball = refused_event(self.why_no_3d or "no motion step to look from", **no_ball)
         else:
             try:
                 ball = self.look_for_ball(motion.answer, motion.views_in_numbers, asked_definitions,
@@ -1967,6 +2469,7 @@ class EarlyKickChain(KickChain):
     def find_kicks(self) -> None:
         """Works on every shot, and waits for the contact pictures of those that are picked."""
         asked_definitions = []
+        self.expect_judge()
         self.events.unconfirmed_shots.update(range(len(self.shots)))
         sheet_jobs, rough_contact_jobs, asked_for_rough = self.start_sheets_and_rough_contacts(
             asked_definitions)
@@ -1982,7 +2485,7 @@ class EarlyKickChain(KickChain):
         else:
             picked = []
             for pick in self.pick_shots([job.result() for job in sheet_jobs], asked_definitions):
-                self.events.write("pick", asked_definitions, "kick3d-pick", **pick)
+                self.write_pick(asked_definitions, pick)
                 if pick["picked"]:
                     picked.append(pick["shot"])
         self.wait_for_shots({shot: jobs[shot] for shot in picked})
@@ -2004,19 +2507,41 @@ class EarlyKickChain(KickChain):
         except Exception as error:  # noqa: BLE001
             label = dict(shot=shot, picked=True, kind=None, description=None,
                          why="no label, kept: " + describe_failure(error))
-        self.events.write("pick", asked_definitions, "kick3d-pick", **label)
+        self.write_pick(asked_definitions, label)
         return label["picked"]
 
-    def work_on_shot(self, shot: ShotNumber, description: str | None, rough_contact_job: Future,
-                     asked_definitions: AskedDefinitions) -> None:
-        """Contact, camera and joints at contact. What `views_as_numbers` needs goes on after."""
-        view, picture = self.find_view(shot, description, rough_contact_job, asked_definitions)
+    def work_from_contact(self, shot: ShotNumber, contact: Contact) -> None:
+        """Camera and joints at contact. What `views_as_numbers` needs goes on after."""
+        view, picture = self.find_view(shot, contact)
         if not view:
             return
         # a copy: `look_at_contact` adds the people to the view at the same time
         self.numbers_job_by_shot[shot] = self.thread_pool.submit(self.follow_and_ask_for_numbers,
                                                                  View(**view))
         self.look_at_contact(view, picture)
+
+    def facts_by_shot(self) -> list[dict[ShotNumber, Any]]:
+        """Also the numbers that were asked for early."""
+        return [*super().facts_by_shot(), self.numbers_job_by_shot]
+
+    def why_move_failed(self, shot: ShotNumber) -> str | None:
+        """Also if its numbers, asked for early, cannot be had: that raises their error."""
+        numbers_job = self.numbers_job_by_shot.get(shot)
+        if numbers_job:
+            numbers_job.result()
+        return super().why_move_failed(shot)
+
+    def take_back_move(self, shot: ShotNumber, before: RememberedView, move_undone: Event) -> None:
+        """Not while the numbers at the other contact are still being made."""
+        numbers_job = self.numbers_job_by_shot.get(shot)
+        if numbers_job:
+            wait([numbers_job])
+        super().take_back_move(shot, before, move_undone)
+
+    def wait_for_early_work(self) -> None:
+        """For the body that is shown early."""
+        if self.early_body_job:
+            wait([self.early_body_job])
 
     def show_views_so_far(self, ready_views: list[ShotNumber]) -> None:
         """Asks for a body if there are new views and the last such request has ended."""
@@ -2080,6 +2605,7 @@ class PerShotKickChain(EarlyKickChain):
     def find_kicks(self) -> None:
         """Runs the pipeline of every shot, and waits for them."""
         shots = range(len(self.shots))
+        self.expect_judge()
         self.events.unconfirmed_shots.update(shots)
         # threads of their own for work that waits for other work: at most four a shot
         self.waiting_threads = ThreadPoolExecutor(max(4 * len(shots), 1))
@@ -2093,8 +2619,8 @@ class PerShotKickChain(EarlyKickChain):
         try:
             sheet_job.set_result(self.draw_sheets(shot, asked_definitions))
         except Exception as error:  # noqa: BLE001
-            self.events.write("pick", asked_definitions, shot=shot, picked=False, kind=None,
-                              description=None, why=describe_failure(error))
+            self.write_pick(asked_definitions, dict(shot=shot, picked=False, kind=None,
+                                                    description=None, why=describe_failure(error)))
             return
         rough_contact_job = self.thread_pool.submit(self.find_rough_contact, shot, sheet_job,
                                                     asked_for_rough)
@@ -2104,25 +2630,22 @@ class PerShotKickChain(EarlyKickChain):
             work.result()
 
     def ask_exact_contact(self, shot: ShotNumber, description: str | None, coarse: FrameNumber,
-                          asked_definitions: AskedDefinitions) -> Contact:
+                          asked_definitions: AskedDefinitions, feedback: str = "") -> Contact:
         """As before, but not for a shot that was dropped in the meantime."""
         if self.is_left_out(shot):
             raise RuntimeError("the shot was dropped")
-        return super().ask_exact_contact(shot, description, coarse, asked_definitions)
+        return super().ask_exact_contact(shot, description, coarse, asked_definitions, feedback)
 
-    def work_on_shot(self, shot: ShotNumber, description: str | None, rough_contact_job: Future,
-                     asked_definitions: AskedDefinitions) -> None:
-        """Contact, then camera and joints side by side. The numbers of the view go on after."""
-        contact = self.find_contact(shot, description, rough_contact_job, asked_definitions)
-        if self.is_left_out(shot):
-            return
-        if contact["frame"] is None:
-            self.write_missing_camera(shot, [], None, "no contact frame")
-            return
+    def work_from_contact(self, shot: ShotNumber, contact: Contact) -> None:
+        """Camera and joints side by side. The numbers of the view go on after."""
         seen_at_contact = View(shot=shot, contact=contact["frame"],
                                box=box_in_pixels(contact["kicker_box"]))
         joints_job = self.waiting_threads.submit(self.find_joints_at_contact, seen_at_contact)
-        view, _ = self.find_camera(shot, contact)
+        try:
+            view, _ = self.find_camera(shot, contact)
+        except Exception:  # nothing about this contact is told after this has ended
+            wait([joints_job])
+            raise
         if view and not self.is_left_out(shot):
             self.looks_by_shot[shot] = []
             self.numbers_job_by_shot[shot] = self.waiting_threads.submit(
@@ -2170,6 +2693,14 @@ class PerShotKickChain(EarlyKickChain):
         self.late_shots = shots
 
     # ---- body, motion and ball from the views so far
+    def wait_for_early_work(self) -> None:
+        """Also for the early motion, and then the early ball, which that one starts."""
+        super().wait_for_early_work()
+        if self.early_motion_job:
+            wait([self.early_motion_job])
+        if self.early_ball_job:
+            wait([self.early_ball_job])
+
     def show_views_so_far(self, ready_views: list[ShotNumber]) -> None:
         """Starts what there are new views for. Of each step one at a time."""
         shots = [shot for shot in ready_views if self.view_by_shot[shot].get("people")]
@@ -2221,6 +2752,31 @@ class PerShotKickChain(EarlyKickChain):
             looks = dict(looks=looks_to_show(seen, ball)) if seen else {}
             self.write_ball(ball, started, asked_definitions, provisional=True, from_shots=shots,
                             **looks)
+
+
+# ---- the contact step by itself
+def find_contacts(video: Path, shots: list[list[Any]], pictures_per_second: float, out: Path,
+                  settings: ContactSettings = CONTACT_SETTINGS,
+                  picked: dict[ShotNumber, str | None] | None = None,
+                  workflows: Workflows | None = None) -> ContactsFound:
+    """The contact of each picked shot, or why it has none, and what the judge said.
+
+    The chain's own steps (`KickChain.find_contact`, `judge_contacts`), without anything before or
+    after. shots: [first frame, last frame, ...] of each. out: an empty folder for events, sheets and
+    CORRECTIONS_FILE. picked: {shot: its description or None}; None takes every shot, without one.
+    workflows: to make the calls another way; else as the chain, without its camera workers.
+    """
+    (out / "sheets").mkdir(parents=True, exist_ok=True)
+    if workflows is None:
+        workflows = Workflows(out, Events(out), load_modules(with_cameras=False))
+    chain = KickChain(video, out, "local", workflows, workflows.events, contact_settings=settings)
+    chain.shots, chain.pictures_per_second = shots, pictures_per_second
+    return chain.contacts_of(dict.fromkeys(range(len(shots))) if picked is None else picked)
+
+
+def with_feedback(text: str, feedback: str) -> str:
+    """A prompt or words with what was wrong with the first answer behind it."""
+    return "%s\n%s" % (text, feedback) if feedback else text
 
 
 def has_contact(job: Future) -> bool:
@@ -2279,6 +2835,13 @@ def is_free(job: Future | None) -> bool:
 
 
 # ---- the whole program
+@functools.cache
+def question_for_candidates() -> str:
+    """Only for runs with the judge. They read it before `forbid_stored_runs`; from then on no such
+    file can be opened."""
+    return (ROOT / FILE_OF_QUESTION_FOR_CANDIDATES).read_text()
+
+
 def forbid_stored_runs(out: Path) -> None:
     """Stops the program if this process opens a file of any earlier run or an answer key.
 
@@ -2367,6 +2930,8 @@ def write_settings(events: Events, arguments: argparse.Namespace) -> None:
                  **(dict(contact_asks=CONTACT_ASKS) if CONTACT_ASKS > 1 else {}),
                  **(dict(contact_looks_back=LOOKS_BACK) if LOOKS_BACK != USUAL_LOOKS_BACK else {}),
                  **(dict(contact_by_views=True) if CONTACT_BY_VIEWS else {}),
+                 **(dict(contact_goal_words=True) if CONTACT_SETTINGS.goal_words else {}),
+                 **(dict(contact_judge=True) if CONTACT_SETTINGS.judge else {}),
                  **(dict(ball_at_both_feet=True) if BALL_AT_BOTH_FEET else {}),
                  **(dict(ball_in_step=True) if BALL_IN_STEP else {}),
                  **(dict(pick_each=True) if PICK_EACH and arguments.early else {}),
@@ -2425,6 +2990,8 @@ def main() -> None:
     arguments = read_arguments()
     modules = wait_for_video(arguments) if arguments.wait else None
     out = arguments.out.resolve()
+    if CONTACT_SETTINGS.judge:
+        question_for_candidates()
     forbid_stored_runs(out)
     make_empty_folder(out)
     events = Events(out)
