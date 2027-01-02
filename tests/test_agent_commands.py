@@ -380,10 +380,10 @@ def test_joints_does_not_start_without_the_pose_service(tmp_path: Path) -> None:
     assert answer.returncode == 2 and "pipeline/live/vitpose_server.py" in answer.stderr
 
 
-def test_whole_move_does_not_start_with_a_video_outside_the_project(tmp_path: Path) -> None:
+def test_whole_move_takes_a_video_outside_the_project(tmp_path: Path) -> None:
     (tmp_path / "video.mp4").touch()
-    answer = call("run", tmp_path / "video.mp4", "--out", tmp_path / "out", "--whole-move")
-    assert answer.returncode == 2 and "inside this project" in answer.stderr
+    answer = call("run", tmp_path / "video.mp4", "--out", tmp_path / "out", "--whole-move", KICK3D_KEYHELPER="http://127.0.0.1:9")
+    assert "inside this project" not in answer.stderr and "key-helper: " in answer.stderr  # the next thing that is missing
 
 
 def test_reading_needs_no_packages(tmp_path: Path) -> None:

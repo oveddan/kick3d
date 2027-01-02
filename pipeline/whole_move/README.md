@@ -73,7 +73,7 @@ a joint that is not known.
 | `step` | When | Its own fields |
 |---|---|---|
 | `whole_start` | once, first | `name`; `shots`: the views used; `left_out`: `{shot: reason}`; `window`: `[from, to]`, the most that is looked at; `body_solver`: whether one body is fitted to each man (`KICK3D_WHOLE_SOLVER=1`) |
-| `whole_cameras` | once a view, in any order | `shot`; `from`, `to`; `pictures`: how many have a camera; `line_miss_px`: middle distance from the painted lines |
+| `whole_cameras` | once a view, in any order | `shot`; `from`, `to`; `pictures`: how many have a camera; `line_miss_px`: middle distance from the painted lines; `why`: list, in how many pictures the lines found run one way only, so that they were not used, and where the view's cameras end early; empty if neither |
 | `whole_scorer` | once a view, in any order | `shot`; `from`, `to`; `pictures`: in how many he was found |
 | `whole_clocks` | once | `late`: `{shot: seconds}`; `miss_cm`: `{shot: number}`; `used`: list of shots; `left_out`: `{shot: reason}` |
 | `whole_ball` | once a batch | `points`: `[{"time", "place"}]`, only the new ones; `direction`: `"back"`, `"ahead"` or `"between"`; `rough`: always `true` |
@@ -106,7 +106,7 @@ a joint that is not known.
 One line of each kind (made up, to show the shape):
 
     {"t": 0.0, "step": "whole_start", "where": "This laptop, local code", "what": "The live run is read: three views show enough before the shot.", "name": "seriea", "shots": [0, 6, 8], "left_out": {"3": "the same camera place as shot 6"}, "window": [-5.0, 2.5]}
-    {"t": 19.6, "step": "whole_cameras", "where": "This laptop, local code", "what": "Every picture of this view now has a camera, held on the painted lines.", "shot": 8, "from": -4.96, "to": 1.2, "pictures": 309, "line_miss_px": 0.93}
+    {"t": 19.6, "step": "whole_cameras", "where": "This laptop, local code", "what": "Every picture of this view now has a camera, held on the painted lines.", "shot": 8, "from": -4.96, "to": 1.2, "pictures": 309, "line_miss_px": 0.93, "why": []}
     {"t": 41.2, "step": "whole_scorer", "where": "This laptop, local code", "what": "The scorer is followed back and forth from the shot in this view.", "shot": 6, "from": -4.96, "to": 0.0, "pictures": 123}
     {"t": 54.0, "step": "whole_clocks", "where": "This laptop, local code", "what": "The views are lined up in time by the scorer's joints.", "late": {"0": 0.0, "6": 0.053, "8": 0.04}, "miss_cm": {"0": 0.8, "6": 1.8, "8": 0.8}, "used": [0, 6, 8], "left_out": {}}
     {"t": 61.3, "step": "whole_ball", "where": "Roboflow, hosted Workflow", "workflow": ["kick3d-ball-looks"], "what": "The ball is found in several views and placed in 3D where they meet.", "points": [{"time": -0.08, "place": [12.66, 7.13, 0.23]}, {"time": -0.16, "place": [13.11, 7.29, 0.48]}], "direction": "back", "rough": true}

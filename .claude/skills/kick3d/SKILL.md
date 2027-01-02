@@ -56,8 +56,8 @@ python tools/kick3d/kick3d.py pictures pipeline/workflows_run/out/my-clip --crop
 - The clip needs the kick from at least two angles, better three, with painted lines or the goal in view.
   Footage is not in the repository: ask for a file, and put it in `video/`, which git ignores.
 - `--out` must be new or empty. `pipeline/workflows_run/out/` is ignored by git.
-- `--whole-move` adds the pass, the shot, the scorer, the passer and the goalkeeper over several seconds. It takes
-  only a clip inside the repository's folder. Its files go to `pipeline/whole_move/out/NAME` and
+- `--whole-move` adds the pass, the shot, the scorer, the passer and the goalkeeper over several seconds.
+  The page can play the video beside the 3D only if the clip is inside the repository's folder. Its files go to `pipeline/whole_move/out/NAME` and
   `pipeline/live/out/scenes/auto-NAME.json`, NAME being the last part of `--out` (letters, digits, hyphens). Later, from a finished run: `kick3d.py whole-move RUN_DIR video/clip.mp4`.
 - stdout has one JSON event a line (format: `app/explorer/README.md`), stderr has the log. Run it in the
   background and read `report` at any time: it copes with a run that is still going.

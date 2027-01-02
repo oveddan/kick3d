@@ -16,8 +16,7 @@ and single blocks, which print JSON:
     python tools/kick3d/kick3d.py rerun RUN_DIR --out DIR
 
 `run`, `whole-move`, a hosted `workflow` and `rerun --ball` are paid. Before them: a key helper is up (tools/keyhelper/README.md), its
-address is in KICK3D_KEYHELPER, the model files are on this machine (tools/setup/check.py), and for the whole move the
-video is inside this repository's folder. Stopping a command stops all it started. The rest is in
+address is in KICK3D_KEYHELPER, and the model files are on this machine (tools/setup/check.py). Stopping a command stops all it started. The rest is in
 .claude/skills/kick3d/SKILL.md.
 
 Exit status: 0 it is there; 1 it broke off; 2 the command is wrong, nothing was started; 3 it came to its end
@@ -56,9 +55,9 @@ import single_blocks  # noqa: E402
 WRONG_COMMAND = 2
 BEFORE_A_RUN = """Video in, 3D of the kick out. Events on stdout, one JSON object a line.
 
-Needed first: a key helper that is up (tools/keyhelper/README.md) with its address in KICK3D_KEYHELPER, the model files
-on this machine (tools/setup/check.py), and for --whole-move a video inside this repository's folder. If one is missing,
-nothing starts and nothing is paid.
+Needed first: a key helper that is up (tools/keyhelper/README.md) with its address in KICK3D_KEYHELPER, and the model
+files on this machine (tools/setup/check.py). If one is missing, nothing starts
+and nothing is paid.
 Costs 35 to 86 paid calls to Roboflow, retries not counted, and with --whole-move 7 to 179 more (stored runs).
 The rest is in .claude/skills/kick3d/SKILL.md."""
 

@@ -38,7 +38,7 @@ class Made(TypedDict):
 class VideoFile(TypedDict):
     """The video that all frame numbers count in, from 0."""
 
-    path: str  # from the project folder
+    path: str  # from the project folder; the whole path of a video outside it
     fps: float
     width: int
     height: int

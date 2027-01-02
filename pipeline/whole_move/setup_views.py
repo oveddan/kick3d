@@ -132,6 +132,11 @@ def between_feet(joints: list) -> list[float]:
     return np.mean(ankles, axis=0).tolist()
 
 
+def path_in_scene(video: Path, project: Path) -> str:
+    """How a scene names its video: from the project folder if it is in there, else by its whole path."""
+    return str(video.relative_to(project) if video.is_relative_to(project) else video)
+
+
 def packet_times(video: Path) -> list[int]:
     """The time stamp of every picture, in the order they are shown, without decoding any."""
     with av.open(str(video)) as container:
