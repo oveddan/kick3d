@@ -1,0 +1,364 @@
+{
+ "upload": {
+  "status": "completed",
+  "sent": {
+   "train": 848,
+   "valid": 112
+  },
+  "uploaded": 951,
+  "duplicates": 9,
+  "annotated": 951,
+  "videosStaged": 0,
+  "refusedMedia": 0,
+  "chunkCount": 10,
+  "failedChunks": 0
+ },
+ "version": "3",
+ "settings": {
+  "preprocessing": {
+   "auto-orient": true,
+   "resize": {
+    "width": 1024,
+    "height": 1024,
+    "format": "Stretch to"
+   }
+  },
+  "augmentation": {}
+ },
+ "about": {
+  "images": 3649,
+  "splits": {
+   "test": 2,
+   "valid": 364,
+   "train": 3283
+  },
+  "preprocessing": {
+   "auto-orient": true,
+   "resize": {
+    "width": 1024,
+    "height": 1024,
+    "format": "Stretch to"
+   }
+  },
+  "augmentation": {}
+ },
+ "check": {
+  "kept under its twin's name": 4,
+  "others": 2698,
+  "pictures": 951,
+  "boxes": 917,
+  "with another count": 0,
+  "moved": 0,
+  "splits": {
+   "train": 3283,
+   "valid": 364,
+   "test": 2
+  }
+ },
+ "verified": true,
+ "training": {
+  "trainingId": "d27e8387222672f52293",
+  "status": "finished",
+  "jobId": "kick-pose-v9-ball-3-pwzaz",
+  "started_from": "3d-sports/kick-pose-v9-ball-2-rfdetr-small-t1",
+  "recipe": {
+   "schema_version": 1,
+   "input": {
+    "width": 1024,
+    "height": 1024,
+    "resize": {
+     "enabled": false,
+     "format": "Stretch to",
+     "width": 1024,
+     "height": 1024
+    },
+    "resolution": 1024,
+    "splits": [
+     "train",
+     "valid",
+     "test"
+    ]
+   },
+   "online_preprocessing": [],
+   "online_augmentation": {
+    "splits": [
+     "train"
+    ],
+    "probability": 1,
+    "steps": [
+     {
+      "name": "flip",
+      "params": {
+       "horizontal": true,
+       "vertical": false,
+       "probability": 0.5
+      }
+     },
+     {
+      "name": "brightness",
+      "params": {
+       "percent": 20,
+       "brighten": true,
+       "darken": true,
+       "probability": 0.4
+      }
+     },
+     {
+      "name": "saturation",
+      "params": {
+       "percent": 35,
+       "probability": 0.4
+      }
+     },
+     {
+      "name": "hue",
+      "params": {
+       "degrees": 12,
+       "probability": 0.3
+      }
+     },
+     {
+      "name": "motion-blur",
+      "params": {
+       "pixels": 14,
+       "angle": 45,
+       "hdr_frames": 1,
+       "probability": 0.2
+      }
+     }
+    ]
+   },
+   "source_version": {
+    "dataset_id": "tqckqi06SHjFYf2eSgD1",
+    "version_id": "3",
+    "baked_preprocessing": {
+     "auto-orient": {
+      "enabled": true
+     },
+     "resize": {
+      "enabled": true,
+      "width": 1024,
+      "height": 1024,
+      "format": "Stretch to"
+     }
+    },
+    "baked_augmentation": {},
+    "assertions": {
+     "resize_baked": true,
+     "augmentation_baked": false
+    }
+   },
+   "hyperparameters": {
+    "epochs": 40
+   }
+  },
+  "models": [
+   {
+    "modelId": "3d-sports/kick-pose-v9-ball-3-rfdetr-small-t1",
+    "modelType": "rfdetr-small",
+    "status": "finished",
+    "metrics": {
+     "map50": 87.07,
+     "precision": 94,
+     "recall": 85
+    }
+   }
+  ],
+  "epochs_done": 40
+ },
+ "match_shared_labels": {
+  "project": "kick-pose-v9-ball-match",
+  "upload": {
+   "status": "completed",
+   "sent": 3458,
+   "complete": true,
+   "uploaded": 3458,
+   "duplicates": 0,
+   "annotated": 0,
+   "videosStaged": 0,
+   "refusedMedia": 0,
+   "chunkCount": 35,
+   "failedChunks": 0
+  },
+  "version": "1",
+  "settings": {
+   "preprocessing": {
+    "auto-orient": true,
+    "resize": {
+     "width": 1024,
+     "height": 1024,
+     "format": "Stretch to"
+    }
+   },
+   "augmentation": {}
+  }
+ },
+ "match": {
+  "project": "kick-pose-v9-ball-match-2",
+  "annotation_group": "match-ball",
+  "upload": {
+   "uploaded": 3458,
+   "duplicates": 0,
+   "annotated": 3458,
+   "videosStaged": 0,
+   "refusedMedia": 0,
+   "chunkCount": 35,
+   "failedChunks": 0,
+   "status": "completed",
+   "sent": 3458,
+   "complete": true
+  },
+  "version": "1",
+  "settings": {
+   "preprocessing": {
+    "auto-orient": true,
+    "resize": {
+     "width": 1024,
+     "height": 1024,
+     "format": "Stretch to"
+    }
+   },
+   "augmentation": {}
+  },
+  "about": {
+   "images": 3458,
+   "splits": {
+    "test": 2,
+    "valid": 345,
+    "train": 3111
+   },
+   "preprocessing": {
+    "auto-orient": true,
+    "resize": {
+     "width": 1024,
+     "height": 1024,
+     "format": "Stretch to"
+    }
+   },
+   "augmentation": {}
+  },
+  "check": {
+   "others": 0,
+   "pictures": 3458,
+   "boxes": 2937,
+   "with another count": 0,
+   "moved": 0,
+   "splits": {
+    "train": 3111,
+    "valid": 345,
+    "test": 2
+   }
+  },
+  "verified": true,
+  "training": {
+   "trainingId": "07788a38b307dae8c1d7",
+   "status": "finished",
+   "jobId": "kick-pose-v9-ball-match-2-1-pddzk",
+   "started_from": "3d-sports/kick-pose-v9-ball-2-rfdetr-small-t1",
+   "recipe": {
+    "schema_version": 1,
+    "input": {
+     "width": 1024,
+     "height": 1024,
+     "resize": {
+      "enabled": false,
+      "format": "Stretch to",
+      "width": 1024,
+      "height": 1024
+     },
+     "resolution": 1024,
+     "splits": [
+      "train",
+      "valid",
+      "test"
+     ]
+    },
+    "online_preprocessing": [],
+    "online_augmentation": {
+     "splits": [
+      "train"
+     ],
+     "probability": 1,
+     "steps": [
+      {
+       "name": "flip",
+       "params": {
+        "horizontal": true,
+        "vertical": false,
+        "probability": 0.5
+       }
+      },
+      {
+       "name": "brightness",
+       "params": {
+        "percent": 20,
+        "brighten": true,
+        "darken": true,
+        "probability": 0.4
+       }
+      },
+      {
+       "name": "saturation",
+       "params": {
+        "percent": 35,
+        "probability": 0.4
+       }
+      },
+      {
+       "name": "hue",
+       "params": {
+        "degrees": 12,
+        "probability": 0.3
+       }
+      },
+      {
+       "name": "motion-blur",
+       "params": {
+        "pixels": 14,
+        "angle": 45,
+        "hdr_frames": 1,
+        "probability": 0.2
+       }
+      }
+     ]
+    },
+    "source_version": {
+     "dataset_id": "FsNFg8dEk76CwALZjIAc",
+     "version_id": "1",
+     "baked_preprocessing": {
+      "auto-orient": {
+       "enabled": true
+      },
+      "resize": {
+       "enabled": true,
+       "width": 1024,
+       "height": 1024,
+       "format": "Stretch to"
+      }
+     },
+     "baked_augmentation": {},
+     "assertions": {
+      "resize_baked": true,
+      "augmentation_baked": false
+     }
+    },
+    "hyperparameters": {
+     "epochs": 40
+    }
+   },
+   "models": [
+    {
+     "modelId": "3d-sports/kick-pose-v9-ball-match-2-1-rfdetr-small-t1",
+     "modelType": "rfdetr-small",
+     "status": "finished",
+     "metrics": {
+      "map50": 87.45,
+      "precision": 90.8,
+      "recall": 83.7
+     }
+    }
+   ],
+   "epochs_done": 28
+  }
+ }
+}
