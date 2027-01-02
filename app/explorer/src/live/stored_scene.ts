@@ -1,6 +1,6 @@
 // The types of the stored scenes that live.html?scene=NAME plays: pipeline/live/out/scenes/NAME.json. Metres and
 // seconds, time 0 at the shot. Only types, like live_events.ts.
-import type { BallKind } from '../show/ball_kind.js';
+import type { PointKind } from '../show/ball_kind.js';
 import type { FilePlacedJoint } from '../show/placed_from_ball.js';
 import type { PlacedJoint } from '../show/scene_model.js';
 import type { Camera, GroundPlace, Place } from '../show/space.js';
@@ -34,7 +34,7 @@ export interface ScenePlayer {
 export interface SceneBall {
   readonly t: number;
   readonly xyz: Place;
-  readonly kind: BallKind;
+  readonly kind: PointKind;
 }
 
 export interface FormatPlayer {

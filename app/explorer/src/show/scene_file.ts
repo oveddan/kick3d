@@ -272,7 +272,7 @@ function ballOf(
     const path = `ball.points[${index}].`;
     const { xyz: position } = point;
     if (!isPlace(position)) refuse(`${path}xyz`, 'should be [x, y, z]');
-    return { time: needed(point, 't', 'number', path), position, ...(point.kind === 'fitted' && { kind: 'fitted' as const }) };
+    return { time: needed(point, 't', 'number', path), position, ...((point.kind === 'fitted' || point.kind === 'interpolated') && { kind: 'fitted' as const }) };
   });
   const filled = (ball.filled ?? []).map((point, index): BallPoint => {
     const path = `ball.filled[${index}].`;

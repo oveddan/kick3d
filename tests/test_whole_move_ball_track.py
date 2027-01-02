@@ -275,6 +275,25 @@ def test_the_step_fills_nothing_where_a_touch_went_with_a_wrong_place(tmp_path):
     assert (ball["touches"], ball.get("filled")) == ([], None)
 
 
+def test_the_step_puts_the_way_between_in_place_of_a_jump(tmp_path):
+    """No step to it is faster than a ball, so only the way out and back says that it is wrong."""
+    points = cross(*CROSSING)
+    points[15]["xyz"][0] += 0.8
+    answer = dict(answer_of(points), touches=[touch_at(points[15]["t"])])
+    _, ball = ball_after_main(tmp_path, [sighting(instant) for instant in CROSSING], answer)
+    assert (ball["ball"][15]["t"], ball["ball"][15]["kind"]) == (points[15]["t"], "interpolated")
+    assert ball["touches"] == [] and "filled" not in ball
+    assert [row["moved_m"] for row in ball["quality"]["repaired"]] == [pytest.approx(0.8, abs=0.02)]
+
+
+def test_touches_are_found_again_by_the_rule_of_the_definition(tmp_path):
+    definition = json.loads((PIPELINE / "workflows_run/hosted/kick3d-ball-track.json").read_text())
+    defaults = {each["name"]: each["default_value"] for each in definition["inputs"] if "default_value" in each}
+    program = MAIN_PROGRAM.split("def answer_to")[0] + "print(json.dumps(ball_track.TOUCH_RULE._asdict()))"
+    assert json.loads(run(tmp_path, program, None)) == {
+        name: defaults[name] for name in ("window", "change", "friction", "low")}
+
+
 def test_the_step_fills_nothing_where_two_touches_became_one(tmp_path):
     """The definition has one on each side of the hole; the paths meet in it."""
     turn = [1.5, 12.0, 0.3]
@@ -328,3 +347,26 @@ def test_a_hole_after_the_shot_is_not_closed_by_filled_places(tmp_path):
     result_of(tmp_path, "judge_ball", answer, -2.0, STEP, module="verdicts")
     said = json.loads((tmp_path / "verdicts.json").read_text())["ball"]
     assert "after the shot it is known until 0.20 s, longest hole 0.08 s" in said["why"]
+
+
+@pytest.mark.parametrize("quality, verdict, words", [
+    (dict(repaired=[dict(t=-1.2, why="interpolated", moved_m=0.8)], jumps_left=0), "good",
+     "at -1.20 s it was measured where no ball can have been; there it is now its way between the places beside it"),
+    (dict(repaired=[dict(t=-1.2, why="left out", moved_m=None)]), "good",
+     "at -1.20 s it was measured where no ball can have been; there it is now a hole"),
+    (dict(repaired=[], jumps_left=2), "rough", "2 places are still where no ball can have been"),
+    (dict(unexplained_turns=[dict(t=-1.2, change_ms=12.0, nearest_m=2.1)]),
+     "rough", "it turns in the air at -1.20 s with nobody near it"),
+], ids=["interpolated", "left out", "left", "turns"])
+def test_the_verdict_counts_what_no_ball_can_have_done(tmp_path, quality, verdict, words):
+    result_of(tmp_path, "judge_way", quality, module="verdicts")
+    said = json.loads((tmp_path / "verdicts.json").read_text())["ball"]
+    assert said["verdict"] == verdict and said["why"] == [words]
+
+
+def test_an_interpolated_place_does_not_count_as_measured(tmp_path):
+    points = cross(*range(-50, 1))
+    points[15]["kind"] = "interpolated"
+    result_of(tmp_path, "judge_ball", answer_of(points), -2.0, STEP, module="verdicts")
+    said = json.loads((tmp_path / "verdicts.json").read_text())["ball"]
+    assert "98% of the instants" in " ".join(said["why"])

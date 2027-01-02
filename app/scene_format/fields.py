@@ -93,7 +93,7 @@ class BallPoint(TypedDict):
 
     t: float
     xyz: Point
-    kind: Literal["measured", "fitted"]
+    kind: Literal["measured", "fitted", "interpolated"]
 
 
 class FilledPoint(TypedDict):

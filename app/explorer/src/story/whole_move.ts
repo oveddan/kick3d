@@ -64,7 +64,7 @@ export class WholeMove3d extends Group {
     const ball = sceneBallAt(this.scene, time);
     if (ball || !this.isUnfinished) return ball;
     const latest = this.scene.ball.findLast(({ t }) => t <= time);
-    return latest && time - latest.t < BALL_STAYS ? latest : null;
+    return latest && time - latest.t < BALL_STAYS ? { xyz: latest.xyz, kind: kindBetween(latest.kind, latest.kind) } : null;
   }
   // The ball's points up to one of them that are joined as measured, or as fitted; broken where the ball is not known.
   private pathUntil(count: number, kind: BallKind): Place[][] {

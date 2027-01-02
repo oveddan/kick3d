@@ -45,6 +45,7 @@ from typing import NamedTuple
 import cv2
 import numpy as np
 
+import ball_jumps
 import goalkeeper_side
 import longer_players
 import quick
@@ -448,6 +449,7 @@ class WholeMove:
         for side in sides:
             side.result()
         self.finish_state()
+        ball_jumps.note_turns(self.folder)
         with_goalkeeper = self.goalkeeper is not None and self.goalkeeper.is_ready()
         self.step("scene", *(["--goalkeeper"] if with_goalkeeper else []))
 
