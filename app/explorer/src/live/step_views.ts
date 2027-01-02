@@ -15,7 +15,7 @@ export interface StepView {
   readonly click: string; // where a click on a shot goes
 }
 export const STEP_VIEWS: Readonly<Record<StepName, StepView>> = {
-  video: { stage: 'a short excerpt round the first kick, with its sound', controls: [], facts: 'panel', shots: 'every shot', click: 'a short excerpt round the kick of the shot' },
+  video: { stage: 'the shot of the first kick, with its sound', controls: [], facts: 'panel', shots: 'every shot', click: 'the shot, from its start' },
   cuts: { stage: 'a still of each shot, with where it was cut', controls: ['shot to shot'], facts: 'panel', shots: 'every shot', click: 'start of the shot' },
   pick: { stage: 'a still of each shot, with its label', controls: ['shot to shot'], facts: 'panel', shots: 'every shot, dropped ones struck out', click: 'start of the shot' },
   contact: { stage: 'the contact picture of each shot', controls: ['shot to shot'], facts: 'panel', shots: 'the kept shots', click: 'a second before contact, held at contact' },

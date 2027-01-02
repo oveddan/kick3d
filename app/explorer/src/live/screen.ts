@@ -138,7 +138,7 @@ export function screenOf(state: PageState): Screen {
     isOutOfCamera: state.isOutOfCamera && stage.kind === 'clip in 3D',
     isStageMaximised: state.isStageMaximised && !state.isAsking && isIn3d(stage),
     shotBar,
-    footageNote: isLimitOff(run) ? 'Testing: footage limit off' : null,
+    footageNote: isLimitOff(run) ? null : `Footage limit: ${run.longestFootage} s of a shot`,
     runAgain: runAgainOf(run),
     barNote: shotBar.length < run.shots.length ? `${shotBar.length} of ${plural(run.shots.length, 'shot')}` : '',
     tiles: tilesOf(run, stage),

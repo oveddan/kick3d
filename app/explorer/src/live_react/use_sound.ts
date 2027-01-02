@@ -3,7 +3,7 @@
 // with whatever is on the stage, so turning it on or off never touches the picture, and there are never two sounds.
 import { useEffect, useRef } from 'react';
 import type { Excerpt } from '../live/footage.js';
-import { playedPart } from '../live/footage.js';
+import { hasPlayedOut, playedPart } from '../live/footage.js';
 import type { Run } from '../live/run_model.js';
 import type { Dispatch } from '../live/page_state.js';
 import type { Stage } from '../live/stage_choice.js';
@@ -102,5 +102,5 @@ export function useStageSound(file: string | null, isOn: boolean, momentNow: () 
 // Turns the sound on or off. An excerpt that has already ended then plays once more, so that there is something to hear.
 export function switchSound(isOn: boolean, stage: Stage, video: HTMLVideoElement | null, dispatch: Dispatch): void {
   dispatch({ type: 'sound', isOn: !isOn });
-  if (!isOn && stage.kind === 'video' && video?.paused && video.currentTime >= stage.excerpt.to - 0.05) dispatch({ type: 'play again' });
+  if (!isOn && stage.kind === 'video' && video && hasPlayedOut(stage.excerpt, video)) dispatch({ type: 'play again' });
 }

@@ -6,6 +6,7 @@ import { FIRST_AIM } from '../live/stage_choice.js';
 import { toStoredScene } from '../live/scene_play.js';
 import { readAddress, writeAddress } from '../live/selection_url.js';
 import type { FormatScene, StoredScene } from '../live/stored_scene.js';
+import { longestFootageIn } from '../live/footage.js';
 import type { RunLink, StartChoice } from './run_link.js';
 import { isSoundFile, useSoundFile } from './use_sound.js';
 import { changeQuery, linkUntil, listenTo, startReplay, startRun, upload } from './run_link.js';
@@ -21,7 +22,7 @@ function openingState(): PageState {
   const { runName, selection } = readAddress(location.hash);
   const query = new URLSearchParams(location.search);
   const opensAt = Math.max(0, Number(query.get('open')) || 0);
-  return { ...freshState(selection, runName, query.get('units') === 'metric', query.get('footage') === 'full' ? Infinity : undefined), aim: { ...FIRST_AIM, opensAt }, isStageMaximised: query.get('view') === '3d', isHowItRan: query.get('view') === 'how' };
+  return { ...freshState(selection, runName, query.get('units') === 'metric', longestFootageIn(query.get('footage'))), aim: { ...FIRST_AIM, opensAt }, isStageMaximised: query.get('view') === '3d', isHowItRan: query.get('view') === 'how' };
 }
 export function useRun(): RunControls {
   const [state, dispatch] = useReducer(reduce, undefined, openingState);

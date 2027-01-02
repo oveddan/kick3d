@@ -1,17 +1,23 @@
-// How much of the broadcast's own footage the page plays: never more than this of one shot at a time. Every player of
-// footage, and of its sound, asks here for its start and its end, plays once from the one to the other, and holds there.
+// How much of the broadcast's own footage the page plays: each shot through, or no more than a run's `longestFootage` of one
+// shot at a time. Every player of footage, and of its sound, asks here for its start and its end, plays once from the one to
+// the other, and holds there.
 import { INTO_FRAME } from '../show/constants.js';
 import { foundContacts, framesPerSecond } from './run_facts.js';
 import type { Run } from './run_model.js';
 
-// Only the testing switch (`footage=full` in the address) lifts that, for a run's `longestFootage`.
 export const AFTER_CUT = 2; // frames: the first pictures of a shot can still show the one before
 const BEFORE_KICK = 1.8; // seconds of an excerpt that lead up to the kick
 const AFTER_SHOT = 2; // seconds of the whole move's sound that follow the shot: the crowd
 
 export interface Excerpt { readonly from: number; readonly to: number } // seconds; the same twice: a still
 
-// Whether a run's shots are played through: for testing only.
+// Returns the limit that `footage` in the page's address asks for: a number of seconds (`footage=4`). None of it, `full`, and
+// what is no length of time: no limit.
+export function longestFootageIn(wanted: string | null): number {
+  const seconds = Number(wanted);
+  return seconds > 0 ? seconds : Infinity;
+}
+// Whether a run's shots are played through, as they are unless the address sets a limit.
 export const isLimitOff = ({ longestFootage }: Run) => longestFootage === Infinity;
 // Returns an excerpt cut off where it would be too long.
 export const noLonger = ({ from, to }: Excerpt, { longestFootage }: Run): Excerpt => ({ from, to: Math.max(from, Math.min(to, from + longestFootage)) });
@@ -30,11 +36,13 @@ export function footageAround(run: Run, shot: number, moment: number | null): Ex
   return excerptOfFrames(run, Math.max(first, Math.min(wanted, last - AFTER_CUT - longest)), last - AFTER_CUT);
 }
 // Returns the excerpt that stands for the whole video: the first shot's kick. Until the run has found that it is the one the presenter
-// chose to open with (`open` in the address), which is no result of the run.
+// chose to open with (`open` in the address), which is no result of the run: without a limit it plays on to the end of the video.
 export function highlightOf(run: Run, opensAt: number): Excerpt {
   const kick = foundContacts(run)[0];
   return kick ? footageAround(run, kick.shot, kick.frame) : { from: opensAt, to: opensAt + run.longestFootage };
 }
+// Whether a video has come to the end of its excerpt. One without an end stops where the file does, and is then `ended`.
+export const hasPlayedOut = ({ to }: Excerpt, { ended, paused, currentTime }: Pick<HTMLVideoElement, 'ended' | 'paused' | 'currentTime'>): boolean => ended || (paused && currentTime >= to - 0.05);
 // Returns the part of a clock from contact that is heard, or seen as footage: all of a short one, else the last part up to a little after the shot.
 export function playedPart([from, to]: readonly [from: number, to: number], run: Run): Excerpt {
   if (isLimitOff(run)) return { from, to };
