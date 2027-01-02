@@ -2,8 +2,9 @@
 import type { Bone } from '../geometry.js';
 import { line } from '../geometry.js';
 import type { BodyJoints } from '../live/live_events.js';
-import type { Eye, ToCanvas } from '../live/pitch_3d.js';
+import type { CanvasPoint, Eye, ToCanvas } from '../live/pitch_3d.js';
 import { meanPlace, range, visibleGround } from '../live/pitch_3d.js';
+import type { Place } from '../show/space.js';
 import { COCO_BONES, FACE_JOINTS } from '../live/run_model.js';
 import { WEAK_OPACITY } from '../show/placed_from_ball.js';
 import { drawDisc, drawPlacedJoint, thickLine } from './canvas_tools.js';
@@ -30,8 +31,10 @@ export interface Person {
   readonly faint?: ReadonlySet<number>; // placed by the ball: the limbs to them are faint, as on the page of the scenes
   readonly colour: string;
 }
+// For an eye that stands among the players: lines are cut where they go behind it, and a limb is as thick as it is near.
+export interface FromAmong { readonly pathToCanvas: (places: readonly Place[]) => (CanvasPoint | null)[]; readonly thicknessAt: (place: Place) => number }
 // Draws his shadow, the limbs and the head.
-export function drawPerson(drawing: CanvasRenderingContext2D, toCanvas: ToCanvas, focal: number, person: Person, thickness: number): void {
+export function drawPerson(drawing: CanvasRenderingContext2D, toCanvas: ToCanvas, focal: number, person: Person, thickness: number, among?: FromAmong): void {
   const { joints, sure, placed = new Set<number>(), faint = new Set<number>(), colour } = person;
   const limbs = COCO_BONES.flatMap((bone) => {
     const from = joints[bone[0]];
@@ -43,7 +46,8 @@ export function drawPerson(drawing: CanvasRenderingContext2D, toCanvas: ToCanvas
   for (const { from, to, isSure, isPlaced, isFaint } of limbs) {
     drawing.globalAlpha = isFaint ? strength * WEAK_OPACITY : strength;
     drawing.setLineDash(isSure ? [] : [4 * thickness, 9 * thickness]);
-    line(drawing, [toCanvas(from), toCanvas(to)], isPlaced ? `${colour}80` : isSure ? colour : `${colour}aa`, thickLine((isSure ? 7 : 4) * thickness));
+    const width = among ? among.thicknessAt(meanPlace([from, to])) : thickness;
+    line(drawing, among ? among.pathToCanvas([from, to]) : [toCanvas(from), toCanvas(to)], isPlaced ? `${colour}80` : isSure ? colour : `${colour}aa`, thickLine((isSure ? 7 : 4) * width));
   }
   drawing.globalAlpha = strength;
   drawing.setLineDash([]);
@@ -55,7 +59,7 @@ export function drawPerson(drawing: CanvasRenderingContext2D, toCanvas: ToCanvas
   const face = faceOf(joints);
   if (!face.length) return;
   const head = toCanvas(meanPlace(face));
-  if (leftShoulder && rightShoulder) line(drawing, [toCanvas(meanPlace([leftShoulder, rightShoulder])), head], colour, 7 * thickness);
+  if (leftShoulder && rightShoulder) line(drawing, [toCanvas(meanPlace([leftShoulder, rightShoulder])), head], colour, 7 * (among ? among.thicknessAt(meanPlace(face)) : thickness));
   if (head) drawDisc(drawing, head, 0.11 * focal / head[2], colour);
 }
 // Draws one plain shadow on the grass below him: the shape of his limbs there would read as a second body.

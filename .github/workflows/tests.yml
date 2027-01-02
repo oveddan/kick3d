@@ -1,0 +1,54 @@
+name: tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          enable-cache: true
+          cache-dependency-glob: pipeline/*/uv.lock
+      - name: Set up without the model weights
+        run: python3 tools/setup/setup.py --no-weights
+      - name: Check that the environments and the page are there
+        run: uv run --no-project --python 3.9 tools/setup/check.py --page --skip weights --skip service  # 3.9 is the oldest it promises to work with
+      - name: Python tests
+        run: pipeline/workflow/.venv/bin/python -B -m pytest tests -q -rs
+      - name: Types of the page
+        run: npm run typecheck
+      - name: Build of the page
+        run: npm run build
+      - name: Tests of the page
+        run: npm test
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: Build the image without the model weights
+        run: docker compose build
+      - name: Python tests in the image
+        run: docker compose run --rm tests

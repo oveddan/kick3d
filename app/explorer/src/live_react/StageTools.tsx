@@ -12,16 +12,18 @@ interface StageToolsProps {
   readonly stage: RefObject<HTMLDivElement | null>;
   readonly isBeforeSolver: boolean | null; // null: nothing was solved, or it is not on show
   readonly isWithClips: boolean | null; // null: there are none to put beside it
+  readonly isThroughEyes: boolean | null; // null: there are none to look through
   readonly isOutOfCamera: boolean | null; // null: there is no clip on the stage
   readonly canGrow: boolean; // larger, and full screen
   readonly isMaximised: boolean;
   readonly dispatch: Dispatch;
 }
-export function StageTools({ speaker, stage, isBeforeSolver, isWithClips, isOutOfCamera, canGrow, isMaximised, dispatch }: StageToolsProps) {
+export function StageTools({ speaker, stage, isBeforeSolver, isWithClips, isThroughEyes, isOutOfCamera, canGrow, isMaximised, dispatch }: StageToolsProps) {
   return (
     <div id="stagetools">
       {speaker}
       {isBeforeSolver !== null && <SolverSwitch isBefore={isBeforeSolver} dispatch={dispatch} />}
+      {isThroughEyes !== null && <button type="button" aria-pressed={isThroughEyes} onClick={() => dispatch({ type: 'through the eyes', isThrough: !isThroughEyes })}>The scorer{'\u2019'}s eyes</button>}
       {isWithClips !== null && <button type="button" aria-pressed={isWithClips} onClick={() => dispatch({ type: 'with the clips', isWith: !isWithClips })}>With the clips</button>}
       {isOutOfCamera !== null && <button type="button" aria-keyshortcuts="C" onClick={() => dispatch({ type: 'out of the camera', isOut: !isOutOfCamera })}>{isOutOfCamera ? 'Back to the clip' : 'Turn into 3D'} (C)</button>}
       {isMaximised && isOutOfCamera !== null && <WiderButton words="Free 3D view" dispatch={dispatch} />}

@@ -58,7 +58,7 @@ const NOTHING_PLACED: readonly (readonly boolean[])[] = [];
 const AT_CONTACT: readonly TimelineMark[] = [{ time: 0, name: 'Contact' }];
 
 // Everything in it belongs to one run: LivePage makes it anew for the next.
-export function Stage({ viewNumber, run, screen: { stage, sound, words, tiles, shotBar, controls, isBeforeSolver, isWithClips, isOutOfCamera, isStageMaximised, footageNote }, soundFile, aimCount, credit, playback, kit, video, playhead, dispatch }: StageProps) {
+export function Stage({ viewNumber, run, screen: { stage, sound, words, tiles, shotBar, controls, isBeforeSolver, isWithClips, isThroughEyes, isOutOfCamera, isStageMaximised, footageNote }, soundFile, aimCount, credit, playback, kit, video, playhead, dispatch }: StageProps) {
   const box = useRef<HTMLDivElement>(null);
   const stills = useStills(run);
   const motion = useMemo(() => (isBeforeSolver ? motionBeforeSolver(run) : run.motion), [run, isBeforeSolver]);
@@ -83,7 +83,7 @@ export function Stage({ viewNumber, run, screen: { stage, sound, words, tiles, s
   const speaker = sound && <SoundButton sound={sound} player={clockSpan && player} onSwitch={() => switchSound(sound.isOn, stage, video.current, dispatch)} />;
   const content = useMemo(() => (clipOf === 'whole' ? whole && moveContent(whole, moments, kit) : clipOf === 'motion' ? motion && motionContent(run, motion, placed, kit) : clipOf && run.body?.joints ? bodyContent(run, run.body.joints, kit) : null), [clipOf, whole, moments, motion, placed, run, kit]);
   const contact = stage.kind === 'picture' && stage.of === 'contact' ? contactIn3d(run, stage.shot) : null;
-  const move = stage.kind === 'whole move in 3D' && whole && { shown: whole, moments, events, isFinished: run.whole?.scene != null, playback, kit };
+  const move = stage.kind === 'whole move in 3D' && whole && { shown: whole, moments, events, isFinished: run.whole?.scene != null, isThroughEyes: isThroughEyes === true, playback, kit };
   return (
     <div id="stagebox" ref={box} className={isStageMaximised ? 'maximised' : ''}>
       <VideoStage run={run} stage={stage} aimCount={aimCount} kit={kit} video={video} playhead={playhead} places={shotBar} onPlayAgain={() => dispatch({ type: 'play again' })} />
@@ -98,7 +98,7 @@ export function Stage({ viewNumber, run, screen: { stage, sound, words, tiles, s
       {clipView && content && <ClipIn3d key={`${viewNumber} ${clipShot} ${clipOf}`} run={run} view={clipView} content={content} player={player} slowerAt={slowerAt} isOut={isOutOfCamera} kit={kit} dispatch={dispatch} />}
       {move && (isWithClips ? <MoveWithClips key={viewNumber} {...move} run={run} slowerAt={slowerAt} dispatch={dispatch} /> : <Move3d key={viewNumber} {...move} />)}
       {isIn3d(stage) && !isThroughCamera(stage) && <StageWords words={words} />}
-      {isIn3d(stage) && <StageTools speaker={speaker} stage={box} isBeforeSolver={showsMotion && run.solved && controls.has('before or after') ? isBeforeSolver : null} isWithClips={isWithClips} isOutOfCamera={stage.kind === 'clip in 3D' ? isOutOfCamera : null} canGrow={controls.has('size')} isMaximised={isStageMaximised} dispatch={dispatch} />}
+      {isIn3d(stage) && <StageTools speaker={speaker} stage={box} isBeforeSolver={showsMotion && run.solved && controls.has('before or after') ? isBeforeSolver : null} isWithClips={isWithClips} isThroughEyes={isThroughEyes} isOutOfCamera={stage.kind === 'clip in 3D' ? isOutOfCamera : null} canGrow={controls.has('size')} isMaximised={isStageMaximised} dispatch={dispatch} />}
       {isIn3d(stage) && !isThroughCamera(stage) && words.origin && <p id="stageorigin">{words.origin}</p>}
       {(credit || footageNote) && <p id="stagecredit">{footageNote && <small>{footageNote} </small>}<FootageCredit credit={credit} /></p>}
       {clockSpan && !isOfMove && <Timeline key={`kick ${viewNumber}`} span={clockSpan} marks={AT_CONTACT} player={player} speeds={KICK_SPEEDS} />}

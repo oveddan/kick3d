@@ -98,6 +98,7 @@ experiments/checks/accuracy/cache/
 scene_contact/
 app/explorer/runs/
 pipeline/live/out/
+/out/
 */work/
 pipeline/*/work/
 training/pose_finetunes/*/work/
@@ -180,3 +181,7 @@ experiments/one_view_ball/results/pictures.jsonl
 /experiments/camera_from_body/
 /experiments/steady_contact/
 /experiments/video_streaming_api/
+/tools/setup/.lock
+
+# the round of missed balls: pictures cut from the footage, model answers, what was sent
+training/ball_detector/missed_balls/work/

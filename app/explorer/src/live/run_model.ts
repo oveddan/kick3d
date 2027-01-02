@@ -51,10 +51,10 @@ export interface WholeMove {
   loadedCount: number; // goes up with each scene that is loaded
 }
 
-export const LONGEST_FOOTAGE_SECONDS = 3.5; // of the video, however slowly it plays
+export const LONGEST_FOOTAGE_SECONDS = 3.5; // of the video, however slowly it plays: the limit to switch to; off by default
 // Returns a run of which nothing is known yet.
-export const freshRun = (wantedMode: string | null = null, longestFootage = LONGEST_FOOTAGE_SECONDS) => ({
-  longestFootage, // seconds of any one shot that the page plays (footage.ts); Infinity: for testing
+export const freshRun = (wantedMode: string | null = null, longestFootage = Infinity) => ({
+  longestFootage, // seconds of any one shot that the page plays (footage.ts); Infinity: no limit
   wantedMode, // the mode that was asked for
   localVideo: null as string | null, // the address of a file dropped on the page
   video: null as VideoEvent | null,

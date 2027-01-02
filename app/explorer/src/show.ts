@@ -52,6 +52,7 @@ declare global {
 
 // Returns the small remark on the stage: why there is no pose on this picture, or ''.
 function remarkOnStage(clock: ReplayClock, view: StageView): string {
+  if (view.isThroughEyes) return view.hasEyesNow() ? '' : 'Not measured at this moment';
   if (view.isVideoOff) return view.has3dNow() ? '' : 'No 3D at this moment';
   const isExpected = view.state === 'angle' && view.showsPose && clock.isPictureReady();
   if (!isExpected) return '';

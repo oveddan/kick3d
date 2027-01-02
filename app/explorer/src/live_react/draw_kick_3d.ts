@@ -14,6 +14,7 @@ import type { Sheet } from './canvas_tools.js';
 import { focalOn, placedDisc, thickLine } from './canvas_tools.js';
 import { BALL_COLOUR, drawBall3d } from './draw_ball_3d.js';
 import { drawSights } from './draw_sights.js';
+import type { FromAmong } from './draw_person_3d.js';
 import { drawGround, drawPerson } from './draw_person_3d.js';
 import { sureBones } from './draw_picture.js';
 import type { PageKit } from './page_kit.js';
@@ -77,7 +78,7 @@ export function drawKickMotion(sheet: Sheet, run: Run, motion: MotionEvent, time
   drawMotionOn(sheet.drawing, { toCanvas, focal: eye.focal, tilt: eye.tilt, thickness }, run, motion, time, placed, kit);
 }
 // How things are put on the canvas, whatever the eye is.
-export interface Lens { readonly toCanvas: ToCanvas; readonly focal: number; readonly tilt: number; readonly thickness: number }
+export interface Lens { readonly toCanvas: ToCanvas; readonly focal: number; readonly tilt: number; readonly thickness: number; readonly among?: FromAmong; readonly headless?: object | null } // headless: the player whose own head is not drawn
 // Draws the kicker at a time, the way of his foot, and the ball.
 export function drawMotionOn(drawing: CanvasRenderingContext2D, lens: Lens, run: Run, motion: MotionEvent, time: number, placed: ReadonlySet<number>, kit: PageKit): void {
   const { toCanvas, focal, thickness } = lens;

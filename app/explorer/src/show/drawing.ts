@@ -2,7 +2,7 @@
 // `solidity` goes from 0 (on the video: thin lines, no grass) to 1 (the free 3D view: full bodies).
 import { depthOf } from '../geometry.js';
 import {
-  PICTURE_HEIGHT, PICTURE_WIDTH, directionOfPixel, isInPicture, pixelsPerMetre, positionOf, toPicture,
+  PICTURE_HEIGHT, PICTURE_WIDTH, cutPiece, directionOfPixel, isInPicture, pixelsPerMetre, positionOf, toPicture,
 } from './camera_math.js';
 import type { BallKind } from './ball_kind.js';
 import { coneOf } from './camera_stands.js';
@@ -94,9 +94,9 @@ function strokePieces(
 ): void {
   context.strokeStyle = colour;
   for (let index = 1; index < points.length; index += 1) {
-    const start = points[index - 1];
-    const end = points[index];
-    if (depthOf(camera, start) < NEAREST_DEPTH || depthOf(camera, end) < NEAREST_DEPTH) continue;
+    const piece = cutPiece(camera, points[index - 1], points[index], NEAREST_DEPTH);
+    if (!piece) continue;
+    const { start, end } = piece;
     const from = toPicture(camera, start);
     const to = toPicture(camera, end);
     if (!from || !to) continue;
@@ -347,6 +347,17 @@ function roundShade(
   return shade;
 }
 
+// Returns a part of the body without what is behind the camera or too close to it; null where all of it is.
+function cutPart(camera: Camera, part: BodyPart): BodyPart | null {
+  const piece = cutPiece(camera, part.start, part.end, NEAREST_DEPTH);
+  if (!piece) return null;
+  const radiusAt = (share: number) => mix(part.startRadius, part.endRadius, share);
+  return {
+    ...part, start: piece.start, end: piece.end,
+    startRadius: radiusAt(piece.startShare), endRadius: radiusAt(piece.endShare),
+  };
+}
+
 // Returns the radius in pixels of a part of the body at a point.
 function radiusInPicture(
   camera: Camera, point: Place, metres: number, solidity: number, { isHead, thinness = 1 }: BodyPart,
@@ -410,8 +421,8 @@ export function drawPlayer(
   const { joints, colour, kickingJoints = [], kickingColour, sureJoints, thinness = 1 } = player;
   const depthOfPart = (part: BodyPart) => depthOf(camera, middleOf(part.start, part.end));
   const isDrawn = (part: BodyPart) => sureJoints && part.joints.every((joint) => sureJoints[joint]);
-  const parts = partsOfBody(joints)
-    .filter((part) => depthOfPart(part) > NEAREST_DEPTH && !isDrawn(part));
+  const parts = partsOfBody(joints).filter((part) => !isDrawn(part))
+    .map((part) => cutPart(camera, part)).filter(isTruthy);
   parts.sort((first, second) => depthOfPart(second) - depthOfPart(first));
   for (const part of parts) {
     const isKickingLeg = part.joints.length === 2

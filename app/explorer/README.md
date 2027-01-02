@@ -59,7 +59,7 @@ The address after `#` opens a run while the server that ran it is still up; afte
 
  `live.js` is compiled from `src/live.ts` (`npm run build`). To add a step, add its type to `src/live/live_events.ts` and a case to `apply` in `src/live.ts`; the sentence for each step is in `whatItDoes`, the Workflows it calls in `STEP_WORKFLOWS`.
 
-A second version of this page, in React, opens with `live.html?page=react` (the rest of the address is the same, and `&step=camera&shot=3` after the run's name keeps what is selected). Its parts are in `src/live_react/`; its state (`page_state.ts`) and what follows from it (`screen.ts`) are in `src/live/`. `npm run build` makes it into `show/live_react.js`.
+A second version of this page, in React, opens with `live.html?page=react` (the rest of the address is the same, and `&step=camera&shot=3` after the run's name keeps what is selected). Each shot's footage plays through; `&footage=4` plays at most 4 seconds of a shot. Its parts are in `src/live_react/`; its state (`page_state.ts`) and what follows from it (`screen.ts`) are in `src/live/`. `npm run build` makes it into `show/live_react.js`.
 
 The server adds its own events: `upload`/`download` (percent), `video`, `started`, `error`, `end`.
 

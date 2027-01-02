@@ -1,4 +1,4 @@
-// The video on the stage: a short excerpt that plays once and holds, or one picture held with what was found drawn on it.
+// The video on the stage: a shot, or an excerpt of it, that plays once and holds, or one picture held with what was found drawn on it.
 import { useEffect, useRef } from 'react';
 import type { CSSProperties, RefObject } from 'react';
 import type { PlaceOnBar } from '../live/bar_layout.js';
