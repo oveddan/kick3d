@@ -31,6 +31,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 sys.dont_write_bytecode = True
 import client  # noqa: E402
+from keyhelper import KEY_VARIABLES  # noqa: E402
 
 KEYS = {"openrouter": "test-openrouter-key+not/real=1",
         "roboflow": "test-roboflow-key/not+real=2",
@@ -477,7 +478,8 @@ def main():
         print(("PASS " if ok else "FAIL ") + name + ("  [%s]" % detail if detail and not ok else ""), flush=True)
 
     env = dict(os.environ, **OP_NAMES, PATH=str(secret / "bin") + os.pathsep + os.environ.get("PATH", ""), PYTHONDONTWRITEBYTECODE="1")
-    env.pop(client.ENV, None)
+    for variable in (client.ENV, *KEY_VARIABLES.values()):
+        env.pop(variable, None)          # a real key given in a variable would be used in place of the made-up ones
     os.environ.pop(client.ENV, None)     # a real helper may be running: never talk to it
 
     mine = work / "mine"

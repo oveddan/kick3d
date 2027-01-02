@@ -68,8 +68,8 @@ The page is never sent a proposal or a correction. Answers go to `blind/`. Order
 Both lists were made once by `flight_lists.py`. All pages work without internet; only the video link needs it.
 
 ## Commands (from the project folder)
-    pipeline/vitpose/.venv/bin/python -B training/labels/propose.py feet    # toes and heels, local
-    pipeline/vitpose/.venv/bin/python -B training/labels/propose.py join    # corrections already made are kept
+    pipeline/workflow/.venv/bin/python -B training/labels/propose.py feet    # toes and heels, local
+    pipeline/workflow/.venv/bin/python -B training/labels/propose.py join    # corrections already made are kept
     pipeline/workflow/.venv/bin/python -B training/labels/export.py         # training pictures only, nothing is uploaded
 
 Export leaves out flagged pictures he has not accepted. Unflagged ones go in unseen (101 now), mistakes included.
