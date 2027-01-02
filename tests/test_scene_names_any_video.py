@@ -79,7 +79,8 @@ def test_a_written_scene_does_not_say_where_on_this_machine_the_video_is(tmp_pat
         shots=[0], left_out={}, window=[-5.0, 2.5], kick_frame={"0": 7}, shot_range={"0": [0, 20]}, shot_speed={},
         cuts=[], frames_read=20, launch_place=[0.0, 0.0, 0.0], launch_velocity=[0.0, 0.0, 0.0], followed=[],
         scorer_wears_white=False, touches=[])
-    for name, content in (("state", state), ("ball", dict(ball=[], touches=[])), ("bodies_scorer", dict(times=[]))):
+    files = dict(state=state, ball=dict(ball=[], touches=[]), bodies_scorer=dict(times=[]), clocks=dict(late={"0": 0.0}))
+    for name, content in files.items():
         (folder / (name + ".json")).write_text(json.dumps(content))
     done = subprocess.run([sys.executable, "-B", "-c", WRITE_SCENE], capture_output=True, text=True, check=False,
                           env={**os.environ, "KICK3D_WHOLE_MOVE": str(folder)})
