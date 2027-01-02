@@ -36,18 +36,21 @@ def seen_by(camera, names):
     return lines
 
 camera = camera_at([52, -70, 20], [14, 2, 0], 2200)
+low_camera = lambda height: camera_at([44, 0, height], [0, 0, 0], 1900)  # behind the play, near the grass
 """ % (str(PIPELINE / "whole_move"), str(PIPELINE / "passer"))
 IS_HELD = START + """
-print(json.dumps(sparse_cameras.holds_both_ways(camera, seen_by(camera, sys.argv[1].split(",")))))
+names, height = sys.argv[1].split("@")
+camera = low_camera(float(height)) if height else camera
+print(json.dumps(sparse_cameras.why_not_held(camera, seen_by(camera, names.split(",")))))
 """
 HOLD = START + """
 names = sys.argv[1].split(",")
 view = object.__new__(sparse_cameras.View)
-view.pictures, view.cameras, view.lines, view.one_way, view.held_since_fit = {7: None}, {7: camera}, {}, set(), 0
+view.pictures, view.cameras, view.lines, view.not_held, view.held_since_fit = {7: None}, {7: camera}, {}, {}, 0
 sparse_cameras.find_lines = lambda picture, now, reach: seen_by(camera, names)
 held = view.hold(7)
-print(json.dumps(dict(held=held, has_lines=7 in view.lines, one_way=sorted(view.one_way), same=view.cameras[7] is camera,
-                      why=sparse_cameras.reasons(len(view.one_way), 1, []))))
+print(json.dumps(dict(held=held, has_lines=7 in view.lines, not_held=list(view.not_held.items()), same=view.cameras[7] is camera,
+                      why=sparse_cameras.reasons(len(view.not_held), 0, 1, []))))
 """
 OTHER_PLACE = START + """
 place, off = [52, -70, 20], [17, -17, 6]  # the camera's place, and how wrong it is at first
@@ -64,7 +67,7 @@ sparse_cameras.find_lines = lambda frame, now, reach: {
     name: pixels for name, pixels in seen_by(true[frame], NEAR + (MORE if frame == 4 else [])).items() if len(pixels) > 5}
 view = object.__new__(sparse_cameras.View)
 view.pictures = {frame: frame for frame in looks}
-view.cameras, view.lines, view.one_way, view.held_since_fit = {}, {}, set(), 0
+view.cameras, view.lines, view.not_held, view.held_since_fit = {}, {}, {}, 0
 refit, view.refit = view.refit, lambda: None
 for frame in range(4):
     view.cameras[frame] = first_guess(frame)
@@ -92,27 +95,42 @@ def answer_of(program: str, lines: str, folder: Path) -> object:
     return json.loads(answer.stdout.splitlines()[-1])
 
 
-@pytest.mark.parametrize(("lines", "is_held"), [
-    ("six_left,six_right", False),
-    ("box_left,box_right,six_left,six_right", False),  # however many
-    ("goal_line,six_front,box_front", False),
-    ("box_right,six_left,six_right,six_front", True),
-    ("goal_line,box_left", True),
-    ("box_front,arc", True),  # a curve runs both ways
+HELD, ONE_WAY, HARDLY_MOVE = "", "one way", "hardly move"
+
+
+@pytest.mark.parametrize(("lines", "why_not"), [
+    ("six_left,six_right", ONE_WAY),
+    ("box_left,box_right,six_left,six_right", ONE_WAY),  # however many
+    ("goal_line,six_front,box_front", ONE_WAY),
+    ("box_right,six_left,six_right,six_front", HELD),
+    ("goal_line,box_left", HELD),
+    ("box_front,arc", HELD),  # a curve runs both ways
 ])
-def test_only_lines_both_ways_hold_a_camera(lines: str, is_held: bool, tmp_path: Path) -> None:
-    assert answer_of(IS_HELD, lines, tmp_path) is is_held
+def test_only_lines_both_ways_hold_a_camera(lines: str, why_not: str, tmp_path: Path) -> None:
+    assert answer_of(IS_HELD, lines + "@", tmp_path) == why_not
+
+
+@pytest.mark.parametrize(("lines", "height", "why_not"), [
+    ("goal_line,box_left", 1.5, HELD),  # a slide of a meter moves the goal line by 1900 * 1.5 / 44 ** 2 = 1.5 pixels
+    ("goal_line,six_front", 1.5, ONE_WAY),
+    ("box_left,box_right", 1.5, ONE_WAY),
+    ("goal_line,box_left", 0.3, HARDLY_MOVE),  # 0.3 pixels: they cross, but nobody could tell
+])
+def test_a_camera_near_the_grass_is_held_by_lines_that_cross(
+        lines: str, height: float, why_not: str, tmp_path: Path) -> None:
+    assert answer_of(IS_HELD, "%s@%s" % (lines, height), tmp_path) == why_not
 
 
 def test_a_picture_with_parallel_lines_only_counts_as_one_without_lines(tmp_path: Path) -> None:
     refused = answer_of(HOLD, "box_left,box_right,six_left,six_right", tmp_path)
-    assert refused.pop("why")[0].startswith("in 1 of the 1 pictures")
-    assert refused == dict(held=False, has_lines=False, one_way=[7], same=True)
+    why = refused.pop("why")
+    assert len(why) == 1 and why[0].startswith("in 1 of the 1 pictures") and "one way only" in why[0]
+    assert refused == dict(held=False, has_lines=False, not_held=[[7, "one way"]], same=True)
 
 
 def test_a_picture_with_crossing_lines_is_held(tmp_path: Path) -> None:
     held = answer_of(HOLD, "box_left,box_right,six_left,goal_line", tmp_path)
-    assert held["held"] and held["has_lines"] and not held["one_way"] and not held["why"]
+    assert held["held"] and held["has_lines"] and not held["not_held"] and not held["why"]
 
 
 def test_lines_that_all_miss_move_the_camera_to_another_place(tmp_path: Path) -> None:

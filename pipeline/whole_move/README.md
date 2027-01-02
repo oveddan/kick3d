@@ -73,7 +73,7 @@ a joint that is not known.
 | `step` | When | Its own fields |
 |---|---|---|
 | `whole_start` | once, first | `name`; `shots`: the views used; `left_out`: `{shot: reason}`; `window`: `[from, to]`, the most that is looked at; `body_solver`: whether one body is fitted to each man (`KICK3D_WHOLE_SOLVER=1`) |
-| `whole_cameras` | once a view, in any order | `shot`; `from`, `to`; `pictures`: how many have a camera; `line_miss_px`: middle distance from the painted lines; `why`: list, in how many pictures the lines found run one way only, so that they were not used, and where the view's cameras end early; empty if neither |
+| `whole_cameras` | once a view, in any order | `shot`; `from`, `to`; `pictures`: how many have a camera; `line_miss_px`: middle distance from the painted lines; `why`: list, in how many pictures the lines found run one way only, or would hardly move if the camera slid, so that they were not used, and where the view's cameras end early; empty if none of these |
 | `whole_scorer` | once a view, in any order | `shot`; `from`, `to`; `pictures`: in how many he was found |
 | `whole_clocks` | once | `late`: `{shot: seconds}`; `miss_cm`: `{shot: number}`; `used`: list of shots; `left_out`: `{shot: reason}` |
 | `whole_ball` | once a batch | `points`: `[{"time", "place"}]`, only the new ones; `direction`: `"back"`, `"ahead"` or `"between"`; `rough`: always `true` |

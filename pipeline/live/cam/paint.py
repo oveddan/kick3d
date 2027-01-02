@@ -82,7 +82,9 @@ def grass(im):
 
 
 GREEN_HUES = (22, 90)           # OpenCV's 0 to 180: where the turf's own hue is looked for
-HUE_REACH = 16                  # either side of it; 90 % of the turf beside the lines of the fifteen clips looked at is within 10
+MIDDLE_HUES = (38, 54)          # and the middle of what is taken for grass stays in here, so that 38 to 54 always is, and never anything outside 22 to 70:
+                                # skin is below that, and a green board that fills the picture does not shut out the turf. The turf of the clips has 38 to 48
+HUE_REACH = 16                  # either side of that; 90 % of the turf beside the lines of the fifteen clips looked at is within 10
 PALE, DARK = 30, 30             # below this saturation or brightness no pixel is grass: paint, concrete, the net
 PALE_SHARE = 20                 # percent: the saturation that this share of the turf is below stands for its paler parts, such as a shaded half
 BESIDE_PAINT = 0.6              # next to a line the picture mixes paint and grass: this much of that saturation is still grass
@@ -92,13 +94,14 @@ TURF_STEP = 4                   # every so many pixels are measured
 
 
 def turf_look(hsv):
-    """(hue, least saturation) of the grass in this picture, measured in it: the commonest green hue, and a limit under the pixels of that hue.
+    """(middle hue, least saturation) of the grass in this picture, measured in it: the commonest green hue, kept within MIDDLE_HUES, and a limit under the pixels near that hue.
     A fixed limit does not do: the middle saturation of the turf is between 94 and 249 from clip to clip."""
     few = hsv[::TURF_STEP, ::TURF_STEP].reshape(-1, 3).astype(int); hue, saturation, brightness = few.T
     green = (hue >= GREEN_HUES[0]) & (hue <= GREEN_HUES[1]) & (saturation > PALE) & (brightness > DARK)
     if green.sum() < FEWEST_TURF * len(few): return None
-    turf_hue = int(np.argmax(np.convolve(np.bincount(hue[green], minlength=180), np.ones(5), "same")))
+    turf_hue = int(np.clip(np.argmax(np.convolve(np.bincount(hue[green], minlength=180), np.ones(5), "same")), *MIDDLE_HUES))
     turf = green & (np.abs(hue - turf_hue) <= HUE_REACH)
+    if not turf.any(): return None
     return turf_hue, float(np.clip(BESIDE_PAINT * np.percentile(saturation[turf], PALE_SHARE), PALE, MOST_ASKED))
 
 

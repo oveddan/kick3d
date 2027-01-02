@@ -133,8 +133,11 @@ def between_feet(joints: list) -> list[float]:
 
 
 def path_in_scene(video: Path, project: Path) -> str:
-    """How a scene names its video: from the project folder if it is in there, else by its whole path."""
-    return str(video.relative_to(project) if video.is_relative_to(project) else video)
+    """How a scene names its video: from the project folder if it is in there, else only by its file name.
+
+    A scene is served and passed on, so it must not tell where else on this machine the video is.
+    """
+    return str(video.relative_to(project)) if video.is_relative_to(project) else video.name
 
 
 def packet_times(video: Path) -> list[int]:

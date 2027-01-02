@@ -29,7 +29,7 @@ Metres and seconds. Time 0 is the foot meeting the ball at the shot. Origin at t
 | `examples` | only in a comparison, and may be left out. With it the page shows no 3D but single pictures, one at a time: `title`, `shot`, `frame`, `one_picture` and `several_views` (each a `name` and `joints`: x and y in pixels by the joint's name), `hand_marks` (the same, marked by a person), `wrong_joints` (ringed), two `figures` and `lines` |
 | `made` | `how` ("live run" or "built offline"), `date` of the source, `source` (the run or scene), `by_hand` (what a person chose, in sentences) |
 | `units`, `axes`, `time_zero` | the paragraph above, in the file |
-| `video` | `path` from the project folder (the whole path of a video outside it, which a page cannot load), `fps`, `width`, `height`, `frames` (how many) |
+| `video` | `path` from the project folder (of a video outside it only the file name, which a page cannot load), `fps`, `width`, `height`, `frames` (how many) |
 | `joint_names` | the 17 joints, in the order of every body |
 | `players` | see below |
 | `ball` | `points`: `t`, `xyz`, `kind` ("measured" or "fitted"). `filled`, which may be left out: `t` and `xyz` of places in short holes between the points, on the straight way; they are only drawn, and no number may come from them. `speed_off_foot`: `metres_per_second`, `verdict` (null: never judged), `show` (whether a page may show it), `why` |

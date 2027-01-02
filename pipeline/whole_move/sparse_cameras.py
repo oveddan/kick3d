@@ -13,7 +13,8 @@ lens, and only the turn and zoom change.
 A camera ends where the background is lost or no line was met for LONGEST_WITHOUT_LINES seconds.
 
 Lines that all run one way on the pitch do not hold a camera: it can slide along them, and they are met as well
-as before. Such a picture counts as one without lines (`holds_both_ways`), and the view's event says so.
+as before. Such a picture counts as one without lines (`why_not_held`), and the view's event says so.
+So does one whose lines cross but would hardly move in the picture if the camera slid: one far away, on the grass.
 Writes long_cams.pkl, the file the scripts of pipeline/passer/ read, and cameras.json with the facts.
 """
 import sys
@@ -40,7 +41,10 @@ FOLLOW_EVERY = 4  # pictures
 SEARCH_REACHES = (24, 10, 6)  # pixels
 FEWEST_LINES = 2
 WORST_LINE_MISS = 2.5  # pixels, the middle line
-FEWEST_PIXELS_A_METRE = 2.0  # that the lines must miss by if the camera slides a metre, whichever way
+CLEARLY_SEEN = 2.0  # pixels that the lines miss by if the camera slides a metre, whichever way: they hold it
+FEWEST_PIXELS_A_METRE = 0.5  # the same for a camera near the grass, if its lines do cross: there all lines move little
+LEAST_CROSSING = 0.03  # 1 - cos of the angle between two lines on the pitch: 14 degrees
+ONE_WAY, HARDLY_MOVE = "one way", "hardly move"  # why lines do not hold a camera
 FEWEST_LINES_FOR_PLACE = 4  # that are all met but missed by too much: the place may be wrong, not the lines
 SLIDE_METRES = 0.01
 MOST_MOVED = 40.0  # pixels that putting a camera on the lines may move the picture
@@ -103,22 +107,31 @@ def middle_miss(camera: Any, lines: Lines) -> float:
     return float(np.median(values))
 
 
-def holds_both_ways(camera: Any, lines: Lines) -> bool:
-    """Whether the camera cannot slide over the grass without leaving the lines.
+def why_not_held(camera: Any, lines: Lines) -> str:
+    """Empty if the lines hold the camera's place on the pitch, else what is wrong: ONE_WAY or HARDLY_MOVE.
 
-    The camera is moved a little along both sides of the pitch, and each line's rms miss a metre is
-    taken. In the direction in which all lines together miss by least, it must still be enough.
+    The camera is moved a little along both sides of the pitch. Each pixel's miss a metre, as a vector on the
+    pitch, points straight across its line: its length says how well a slide is seen, its direction which way
+    the line runs. Of both, the direction is taken in which all lines together say least.
     """
-    sideways = np.zeros((2, 2))
+    lengths, directions = np.zeros((2, 2)), np.zeros((2, 2))
     for name, pixels in lines.items():
         on_lines = nearest_on_lines(camera, {name: pixels})
-        changes = []
+        rows = []
         for nudge in np.eye(3)[:2] * SLIDE_METRES:
             slid = ptz_camera(camera.position + nudge, camera.rotation, camera.focal, camera.size,
                               image_kd(camera))
-            changes.append((misses(slid, on_lines) - misses(camera, on_lines)) / SLIDE_METRES)
-        sideways += np.array(changes) @ np.array(changes).T / len(pixels)
-    return bool(np.sqrt(max(np.linalg.eigvalsh(sideways)[0], 0.0)) >= FEWEST_PIXELS_A_METRE)
+            rows.append((misses(slid, on_lines) - misses(camera, on_lines)) / SLIDE_METRES)
+        changes = np.array(rows)
+        across = changes / np.maximum(np.linalg.norm(changes, axis=0), 1e-9)
+        lengths += changes @ changes.T / len(pixels)
+        directions += across @ across.T / len(pixels)
+    pixels_a_metre = np.sqrt(max(np.linalg.eigvalsh(lengths)[0], 0.0))
+    if pixels_a_metre >= CLEARLY_SEEN:
+        return ""
+    if np.linalg.eigvalsh(directions)[0] < LEAST_CROSSING:
+        return ONE_WAY
+    return "" if pixels_a_metre >= FEWEST_PIXELS_A_METRE else HARDLY_MOVE
 
 
 def turned_camera(base: Any, place: np.ndarray, lens: float, change: np.ndarray) -> Any:
@@ -218,16 +231,16 @@ class View:
         self.lines: dict[int, Lines] = {}
         self.ends: list[str] = []
         self.held_since_fit = 0
-        self.one_way: set[int] = set()  # pictures refused because their lines run one way only
+        self.not_held: dict[int, str] = {}  # pictures whose lines do not hold a camera, and why
 
     def hold(self, frame: int) -> bool:
         """Puts a picture's camera on the lines, if they agree with where it was followed to."""
         camera, lines = put_on_lines(self.pictures[frame], self.cameras[frame])
-        self.one_way.discard(frame)
+        self.not_held.pop(frame, None)
         if len(lines) < FEWEST_LINES:
             return False
-        if not holds_both_ways(camera, lines):
-            self.one_way.add(frame)
+        if why := why_not_held(camera, lines):
+            self.not_held[frame] = why
             return False
         if track.moved(self.cameras[frame], camera) > MOST_MOVED:
             return False
@@ -342,10 +355,12 @@ def between(camera: Any, other: Any, share: float) -> Any:
     return track.turned(camera, [zoom * share, *(turn * share)])
 
 
-def reasons(one_way: int, looked_at: int, ends: list[str]) -> list[str]:
+def reasons(one_way: int, hardly_move: int, looked_at: int, ends: list[str]) -> list[str]:
     """What the page may say about a view's cameras."""
-    unheld = ["in %d of the %d pictures looked at the painted lines found run one way only, which does not hold a "
-              "camera: there it was followed by the background" % (one_way, looked_at)] if one_way else []
+    unheld = ["in %d of the %d pictures looked at the painted lines found %s, which does not hold a "
+              "camera: there it was followed by the background" % (number, looked_at, what)
+              for number, what in ((one_way, "run one way only"),
+                                   (hardly_move, "would hardly move if the camera slid")) if number]
     return unheld + ["the cameras end early, at picture " + end for end in ends]
 
 
@@ -364,7 +379,7 @@ def cameras_of(shot: int) -> tuple[int, dict, dict]:
             view.hold(frame)
         for frame in sorted(view.lines):
             lines = find_lines(view.pictures[frame], view.cameras[frame], SEARCH_REACHES[-1])
-            if len(lines) >= FEWEST_LINES and holds_both_ways(view.cameras[frame], lines):
+            if len(lines) >= FEWEST_LINES and not why_not_held(view.cameras[frame], lines):
                 view.lines[frame] = lines
         view.refit()
     cameras = view.fill_between()
@@ -374,9 +389,11 @@ def cameras_of(shot: int) -> tuple[int, dict, dict]:
                if min(held) - loose <= frame <= max(held) + loose}
     line_misses = [middle_miss(view.cameras[frame], lines) for frame, lines in view.lines.items()]
     place = view.cameras[view.contact].position
+    not_held = [why for frame, why in view.not_held.items() if frame in view.cameras]
     facts = dict(
         pictures=[min(cameras), max(cameras), len(cameras)], grid=len(view.cameras),
-        held=len(view.lines), one_way=len(view.one_way & set(view.cameras)), ends=view.ends, place=np.round(place, 2).tolist(),
+        held=len(view.lines), one_way=not_held.count(ONE_WAY), hardly_move=not_held.count(HARDLY_MOVE),
+        ends=view.ends, place=np.round(place, 2).tolist(),
         moved_m=round(float(np.linalg.norm(place - stored_place)), 2),
         lines_px=[round(float(np.median(line_misses)), 2), round(max(line_misses), 2)]
         if line_misses else None,
@@ -386,7 +403,7 @@ def cameras_of(shot: int) -> tuple[int, dict, dict]:
          "Every picture of this view now has a camera, held on the painted lines.", shot=shot,
          **{"from": seconds_from_shot(shot, min(cameras)), "to": seconds_from_shot(shot, max(cameras))},
          pictures=len(cameras), line_miss_px=facts["lines_px"][0] if line_misses else None,
-         why=reasons(facts["one_way"], facts["grid"], view.ends))
+         why=reasons(facts["one_way"], facts["hardly_move"], facts["grid"], view.ends))
     return shot, dict(
         cams={frame: track.to_json(camera) for frame, camera in cameras.items()},
         lines={}, ends=view.ends), facts
