@@ -248,7 +248,7 @@ class Run:
         probe(p)
         if p.is_relative_to(VIDEOS):
             return p
-        DROPPED.mkdir(exist_ok=True)      # only video/ is served, so a file from elsewhere is copied in
+        DROPPED.mkdir(parents=True, exist_ok=True)      # only video/ is served, so a file from elsewhere is copied in
         to = copy_name(p.name, p.stat().st_size)
         if not to.exists():
             shutil.copyfile(p, to)
