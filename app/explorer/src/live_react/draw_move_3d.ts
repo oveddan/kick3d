@@ -1,24 +1,28 @@
 // Draws the whole move in 3D at one moment: the pitch, the ball's points, the players.
-import { line } from '../geometry.js';
+import { depthOf, line } from '../geometry.js';
+import { groundBefore } from '../live/clip_eye.js';
 import type { MoveMoments } from '../live/move_facts.js';
 import { moveEye, orbitAt } from '../live/move_framing.js';
 import type { Orbit, ToCanvas } from '../live/pitch_3d.js';
-import { between, canvasPlacer, range } from '../live/pitch_3d.js';
+import { between, canvasPlacer, meanPlace, range } from '../live/pitch_3d.js';
 import { COCO_BONES } from '../live/run_model.js';
 import type { PlayedScene } from '../live/scene_play.js';
 import { LONGEST_STEP, poseOf, sceneBallAt, SCENE_LOOKS } from '../live/scene_play.js';
+import type { ScorerEyes } from '../live/scorer_eyes.js';
+import { NEAREST_TO_EYES } from '../live/scorer_eyes.js';
 import type { ScenePlayer } from '../live/stored_scene.js';
 import { kindBetween } from '../show/ball_kind.js';
 import { jointsPlacedFromBall } from '../show/placed_from_ball.js';
 import type { Place } from '../show/space.js';
 import { present } from '../show/type_helpers.js';
 import type { Sheet } from './canvas_tools.js';
-import { focalOn, placedDisc } from './canvas_tools.js';
+import { focalOn, placedDisc, withoutFace } from './canvas_tools.js';
 import { BALL_COLOUR, drawBall3d } from './draw_ball_3d.js';
 import type { Lens } from './draw_kick_3d.js';
+import type { FromAmong } from './draw_person_3d.js';
 import { drawGround, drawPerson } from './draw_person_3d.js';
 import type { PageKit } from './page_kit.js';
-import { LINE_COLOUR } from './page_kit.js';
+import { GRASS, LINE_COLOUR } from './page_kit.js';
 
 export const GRASS_END = 70; // metres from the goal line to where the drawn grass stops
 const FAR_PITCH: readonly (readonly Place[])[] = [
@@ -54,21 +58,37 @@ export function drawMove(sheet: Sheet, { shown, moments }: MoveShown, time: numb
   drawPitch(drawing, toCanvas, focal, kit);
   drawMoveOn(drawing, { toCanvas, focal, tilt: orbit.tilt, thickness }, shown, time, kit);
 }
-export function drawPitch(drawing: CanvasRenderingContext2D, toCanvas: ToCanvas, focal: number, kit: PageKit): void {
-  for (const pitchLine of [...kit.pitch, ...FAR_PITCH]) line(drawing, pitchLine.map(toCanvas), LINE_COLOUR, 2);
+// Draws the same moment as the scorer sees it: without his own head, and the nearest players last, over those behind them.
+export function drawMoveThroughEyes({ drawing }: Sheet, shown: PlayedScene, time: number, eyes: ScorerEyes, kit: PageKit): void {
+  const { camera, toCanvas, pathToCanvas, focal, tilt } = eyes;
+  drawing.beginPath();
+  for (const corner of groundBefore(camera, GRASS_END)) { const point = toCanvas(corner); if (point) drawing.lineTo(point[0], point[1]); }
+  drawing.fillStyle = GRASS;
+  drawing.fill();
+  drawPitch(drawing, toCanvas, focal, kit, pathToCanvas);
+  const thicknessAt = (place: Place) => between(0.3, focal / Math.max(NEAREST_TO_EYES, depthOf(camera, place)) / 115, THICKEST);
+  const depthOfPlayer = (player: ScenePlayer) => { const body = poseOf(player, time, shown.longestStep)?.filter((joint) => joint !== null); return body?.length ? depthOf(camera, meanPlace(body)) : 0; };
+  const players = shown.players.map((player) => ({ player, depth: depthOfPlayer(player) })).sort((first, second) => second.depth - first.depth).map(({ player }) => player);
+  drawMoveOn(drawing, { toCanvas, focal, tilt, thickness: 1, among: { pathToCanvas, thicknessAt }, headless: shown.scorer }, { ...shown, players }, time, kit);
+}
+const THICKEST = 12; // times 7 CSS pixels, for a limb right before his eyes
+type PathToCanvas = FromAmong['pathToCanvas'];
+export function drawPitch(drawing: CanvasRenderingContext2D, toCanvas: ToCanvas, focal: number, kit: PageKit, pathToCanvas: PathToCanvas = (places) => places.map(toCanvas)): void {
+  for (const pitchLine of [...kit.pitch, ...FAR_PITCH]) line(drawing, pathToCanvas(pitchLine), LINE_COLOUR, 2);
   const disc = placedDisc(drawing, toCanvas, focal);
   for (const spot of SPOTS) disc(spot, 0.11, LINE_COLOUR, 1);
 }
 // Draws the players and the ball at a time, whatever the eye is.
-export function drawMoveOn(drawing: CanvasRenderingContext2D, { toCanvas, focal, tilt, thickness }: Lens, shown: PlayedScene, time: number, kit: PageKit): void {
+export function drawMoveOn(drawing: CanvasRenderingContext2D, { toCanvas, focal, tilt, thickness, among, headless }: Lens, shown: PlayedScene, time: number, kit: PageKit): void {
   const passer = shown.players.find((player) => player.role === 'passer');
   if (passer) drawPasserPath(drawing, toCanvas, passer, time, roleColour('passer', kit));
   drawBallPath(drawing, toCanvas, shown, time, kit.colours.trail);
-  const drawnPlayers = shown.players.map((player) => ({ joints: poseOf(player, time, shown.longestStep), colour: roleColour(player.role, kit), strength: strengthAt(player, time, shown), faint: jointsPlacedFromBall(player, time) }));
+  const bodyOf = (player: ScenePlayer) => { const body = poseOf(player, time, shown.longestStep); return body && player === headless ? withoutFace(body) : body; };
+  const drawnPlayers = shown.players.map((player) => ({ joints: bodyOf(player), colour: roleColour(player.role, kit), strength: strengthAt(player, time, shown), faint: jointsPlacedFromBall(player, time) }));
   for (const { joints, colour, strength, faint } of drawnPlayers) {
     if (!joints) continue;
     drawing.globalAlpha = strength;
-    drawPerson(drawing, toCanvas, focal, { joints, sure: new Set(COCO_BONES), faint, colour }, thickness);
+    drawPerson(drawing, toCanvas, focal, { joints, sure: new Set(COCO_BONES), faint, colour }, thickness, among);
     drawing.globalAlpha = 1;
   }
   const ballNow = sceneBallAt(shown, time);

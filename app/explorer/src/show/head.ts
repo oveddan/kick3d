@@ -9,7 +9,7 @@ import type { Place } from './space.js';
 import { present } from './type_helpers.js';
 
 const EAR_TO_EAR = 0.175; // metres, the middle of what the two whole scenes measure
-const HEAD_ABOVE_SHOULDERS = 0.25; // metres, along the trunk
+export const HEAD_ABOVE_SHOULDERS = 0.25; // metres, along the trunk
 const SHORTEST_NOSE = 0.04; // metres from between the ears: nearer, the direction is only noise
 const LARGEST_TURN = 45; // degrees off its neighbours at which a direction is dropped
 const LARGEST_STEP_TURN = 20; // degrees from one instant to the next at which both are dropped
@@ -22,7 +22,7 @@ const unit = (vector: Place) => eachAxis(vector, (value) => value / lengthOf(vec
 
 // Returns the point between the ears, or null. A missing ear is put opposite the other one, along
 // the line of the eyes.
-function betweenEars(joints: Body): Joint {
+export function betweenEars(joints: Body): Joint {
   const { leftEye, rightEye, leftEar, rightEar } = JOINT;
   if (joints[leftEar] && joints[rightEar]) return middleOf(joints[leftEar], joints[rightEar]);
   if (!joints[leftEye] || !joints[rightEye]) return null;

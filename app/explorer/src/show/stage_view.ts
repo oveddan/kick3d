@@ -20,6 +20,7 @@ import { drawLabels } from './labels.js';
 import type { Label } from './labels.js';
 import { areLabelsShown } from './labels_shown.js';
 import type { PlayerBox } from './name_places.js';
+import { eyeViewAt } from './eye_view.js';
 import { THEME } from './theme.js';
 import { framed } from './framing.js';
 import { mix } from './interpolation.js';
@@ -30,6 +31,7 @@ import type { ReplayClock } from './replay_clock.js';
 import { flightMilliseconds } from './settings.js';
 import { momentAtFrame } from './scene_model.js';
 import type { Misses, SeenMoment, ShownAngle } from './scene_model.js';
+import { withoutHeadOf } from './scene_world.js';
 import type { SceneWorld, Viewpoint } from './scene_world.js';
 import { sightingsOn } from './sighting.js';
 import { eachAxis } from './space.js';
@@ -111,6 +113,7 @@ interface Look {
   readonly bodySolidity?: number;
   readonly videoOpacity: number;
   readonly cardCamera?: Camera | null; // the video stands in the 3D before this one
+  readonly eyesOf?: string; // the player it is seen through the eyes of: his own head is not drawn
 }
 
 // The last drawing, for measuring and for what is under the pointer.
@@ -148,6 +151,7 @@ export class StageView {
   #turnedRig: FreeRig | null = null;
   #flight: RunningFlight | null = null;
   #rig: FreeRig | null = null; // of the free view, once it was entered
+  #eyesOf = ''; // in the free view: the id of the player whose eyes it is seen through; '': the free camera
   #driftsAlone = true;
   readonly #closeUp = new CloseUp();
   #blend: Blend | null = null; // the two pictures that are blended now
@@ -199,6 +203,16 @@ export class StageView {
     return this.state === 'angle' && this.clock.angle === angle;
   }
 
+  // Whether the 3D is seen through a player's eyes.
+  get isThroughEyes(): boolean {
+    return this.state === 'free' && this.#eyesOf !== '';
+  }
+
+  // Whether the player whose eyes it is seen through was measured at the present time.
+  hasEyesNow(): boolean {
+    return Boolean(eyeViewAt(this.world.model, this.#eyesOf, this.clock.time)?.isMeasured);
+  }
+
   // Whether there is 3D to see at the present time.
   has3dNow(): boolean {
     const { players, ball } = this.world.at(this.clock.time);
@@ -248,9 +262,17 @@ export class StageView {
 
   // ---- moving the camera
 
+  // Has the free view go with the head of the player a viewpoint names, if it names one.
+  #lookThroughEyesOf(viewpoint?: Viewpoint): void {
+    this.#eyesOf = viewpoint?.eyesOf ?? '';
+    this.stage.toggleAttribute('data-eyes', this.#eyesOf !== ''); // there is nothing to drag then
+  }
+
   // Flies from the replay angle out to the free view, or between two places of the free view.
   flyToFreeView(viewpoint?: Viewpoint): void {
     if (this.state === 'flight') return;
+    this.#lookThroughEyesOf(viewpoint);
+    if (this.isThroughEyes) return; // a cut: his head is nowhere near the way of a flight
     if (this.state === 'free') {
       const to = this.#rigOfViewpoint(viewpoint ?? this.world.viewpoints()[0]);
       this.#startFlight({ from: present(this.#rig), to, goesTo: 'free' });
@@ -278,6 +300,7 @@ export class StageView {
 
   // Starts in the free view without a flight: at a viewpoint, or near the shot's own camera.
   showAtOnce(viewpoint?: Viewpoint): void {
+    this.#lookThroughEyesOf(viewpoint);
     const { angle } = this.clock;
     const camera = this.#nearestCamera(angle);
     if (viewpoint || !camera) {
@@ -430,6 +453,7 @@ export class StageView {
   // Returns the rig the viewer may turn by hand, or null. With the video hidden, it starts at the
   // angle's own camera.
   #rigToTurn(): FreeRig | null {
+    if (this.isThroughEyes) return null; // his head turns the view
     if (this.state === 'free') return this.#rig;
     if (!this.isVideoOff) return null;
     const start = this.#rigWithoutVideo();
@@ -530,6 +554,8 @@ export class StageView {
   // Returns how to draw now.
   #presentLook(now: number, elapsed: number): Look {
     if (this.state === 'flight' && this.#flight) return this.#lookInFlight(this.#flight, now);
+    const eyes = this.isThroughEyes && eyeViewAt(this.world.model, this.#eyesOf, this.clock.time);
+    if (eyes) return { camera: eyes.camera, solidity: 1, videoOpacity: 0, time: this.clock.time, eyesOf: this.#eyesOf };
     if (this.state === 'free') {
       const rig = present(this.#rig);
       if (this.#driftsAlone && this.clock.isPlaying) {
@@ -642,14 +668,15 @@ export class StageView {
 
   // Draws the present moment through a camera, with the labels last.
   #drawWorld(
-    camera: Camera, { solidity, bodySolidity = solidity, time, misses, videoOpacity }: Look,
+    camera: Camera, { solidity, bodySolidity = solidity, time, misses, videoOpacity, eyesOf }: Look,
   ): void {
     const { context, clock } = this;
     drawGround(context, camera, { solidity, showsLines: this.showsLines });
-    this.#drawCameras(camera, time, bodySolidity === 1);
+    this.#drawCameras(camera, time, bodySolidity === 1 && !eyesOf);
     const isWanted = this.showsPose && (clock.angle.isInMotion || !this.#showsVideo);
     if (!isWanted && bodySolidity === 0) return;
-    const things = this.world.at(time, misses, sightingsOn(clock.angle, time, videoOpacity));
+    const all = this.world.at(time, misses, sightingsOn(clock.angle, time, videoOpacity));
+    const things = eyesOf ? withoutHeadOf(all, eyesOf) : all;
     const drawn: LastDrawn = {
       camera, time, zoom: this.#closeUp.zoom, players: things.players, names: [],
     };

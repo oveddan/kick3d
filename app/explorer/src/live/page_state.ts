@@ -24,6 +24,7 @@ export interface PageState {
   readonly isStageMaximised: boolean; // a 3D view fills the window; any other view stays in the frame
   readonly isBeforeSolver: boolean; // the switch of the body solver is on "before"
   readonly isWithClips: boolean; // the whole move has the clips beside it
+  readonly isThroughEyes: boolean; // the whole move is seen through the scorer's eyes
   readonly isOutOfCamera: boolean; // the clip on the stage was turned out of its camera into the 3D
   readonly isMetric: boolean;
   readonly soundFile: string | null; // the address of the run's video with its sound, where there is one
@@ -59,11 +60,12 @@ export type PageAction =
   | { readonly type: 'markings only'; readonly isOnly: boolean } // in the picture of a camera
   | { readonly type: 'contact as named'; readonly isAsNamed: boolean } // in the picture of a contact
   | { readonly type: 'out of the camera'; readonly isOut: boolean }
-  | { readonly type: 'with the clips'; readonly isWith: boolean };
+  | { readonly type: 'with the clips'; readonly isWith: boolean }
+  | { readonly type: 'through the eyes'; readonly isThrough: boolean };
 export type Dispatch = (action: PageAction) => void;
 
 // How every view opens, from its address as from a click.
-const AS_OPENED = { isStageMaximised: false, isBeforeSolver: false, isWithClips: false, isOutOfCamera: false } as const;
+const AS_OPENED = { isStageMaximised: false, isBeforeSolver: false, isWithClips: false, isThroughEyes: false, isOutOfCamera: false } as const;
 // Returns the page before anything has happened.
 export const freshState = (selection: Selection, runName: string | null, isMetric: boolean, longestFootage?: number): PageState => ({
   run: freshRun(null, longestFootage), runNumber: 0, runName, selection, viewNumber: 0, aim: FIRST_AIM, isOpeningStored: false, isReconnecting: false, isAsking: false, ...AS_OPENED, isMetric, soundFile: null, isSoundOn: false, isHowItRan: false, reason: null,
@@ -102,6 +104,7 @@ export function reduce(state: PageState, action: PageAction): PageState {
     case 'contact as named': return { ...state, aim: { ...state.aim, isAtContact: true, isAsNamed: action.isAsNamed, count: state.aim.count + 1 } };
     case 'out of the camera': return { ...state, isOutOfCamera: action.isOut };
     case 'with the clips': return { ...state, isWithClips: action.isWith };
+    case 'through the eyes': return { ...state, isThroughEyes: action.isThrough };
   }
 }
 

@@ -9,15 +9,17 @@ import { bodyAtTime } from './scene_model.js';
 import type { Joint, Misses, Player, SceneModel } from './scene_model.js';
 import { numberSetting } from './settings.js';
 
+type Measured = Pick<Player, 'times' | 'joints'> & Partial<Pick<Player, 'support' | 'placedFromBall'>>;
+
 // Whether a joint was measured in enough views at an instant.
-function isSupported(player: Player, instant: number, joint: number): boolean {
+function isSupported(player: Measured, instant: number, joint: number): boolean {
   if (isPlacedFromBall(player, player.times[instant], joint)) return false;
   const views = player.support?.[instant]?.[joint];
   return views === undefined || views === null || views >= numberSetting('min_views');
 }
 
 // Returns a player's joints at an instant, null in place of those that fail the rule.
-export function sureJoints(player: Player, instant: number): Joint[] {
+export function sureJoints(player: Measured, instant: number): Joint[] {
   return player.joints[instant].map((joint, index) => (
     isSupported(player, instant, index) ? joint : null
   ));
